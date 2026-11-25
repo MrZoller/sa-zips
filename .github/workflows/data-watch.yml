@@ -37,6 +37,7 @@ jobs:
       issues: write # to tell the owner about a new month or a failing watch
     env:
       DRY_RUN: ${{ github.event_name == 'pull_request' }}
+      OWNER: ${{ github.repository_owner }}
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -80,9 +81,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -s "$RUNNER_TEMP/notices/issue-title.txt" ]; then
-            gh issue create --repo "$GITHUB_REPOSITORY" \
-              --title "$(cat "$RUNNER_TEMP/notices/issue-title.txt")" \
-              --body-file "$RUNNER_TEMP/notices/issue-body.md"
+            title="$(cat "$RUNNER_TEMP/notices/issue-title.txt")"
+            body="$RUNNER_TEMP/notices/issue-body.md"
+            # Assigned to the owner, so it reaches them even if they stop watching the repository.
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body" --assignee "$OWNER" \
+              || gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
           fi
 
       # One open issue at a time, so a watch that stays broken does not
@@ -110,4 +113,5 @@ jobs:
             echo
             echo "Days without a check leave a gap in the record. Close this issue once the watch runs again."
           } > "$RUNNER_TEMP/failing.md"
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/failing.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/failing.md" --assignee "$OWNER" \
+            || gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/failing.md"

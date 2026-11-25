@@ -309,7 +309,7 @@ Running since November 25, 2026. Once a day a job asks the city's service for th
 - It shows the first day a new month appears, whether months already posted change, and for how long. A revision nobody recorded cannot be recovered later.
 - It compares counts. The city's last-modified stamp is recorded but not relied on.
 - It does not publish. The site stays a monthly edition, and what the watch records feeds the next entry in the corrections log. Once the site is live, a change that would alter a published verdict is raised with the owner. That check is not built yet.
-- It opens a note for the owner when a new month appears, and when the watch itself fails.
+- It tells the owner through GitHub's own notifications: an issue when a new month appears, an issue when the watch itself fails, and a comment every Monday on one standing issue that says which posted months changed, by how much, and whether the check ran every day. All three are assigned to the owner.
 - It watches totals by zip and month. A record that moves between offense types without changing a zip's monthly total goes unseen until the monthly job's snapshots are compared.
 
 The code is in `watch/`, with its own notes in [`watch/README.md`](../watch/README.md). The record is on the repository's `watch-data` branch, which holds counts only.
