@@ -75,4 +75,8 @@ The phases are set out in the [spec](docs/spec.md#phases). In short:
 
 SA Zips is an independent, non-commercial project by [Chris Zoller](https://zoller.ai). It is not affiliated with the City of San Antonio or the San Antonio Police Department.
 
-No license has been chosen for this repository yet.
+## License
+
+The code, documents and designs in this repository are under the [MIT License](LICENSE).
+
+The police data is the City of San Antonio's, published on Open Data SA under a Creative Commons Attribution license. That license covers the data and the figures drawn from it, and it asks for credit to the city. The fonts in the designs are not part of this repository; each is under the SIL Open Font License.
