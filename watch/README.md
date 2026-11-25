@@ -37,7 +37,15 @@ Zip values are recorded as the city writes them, including "Not Listed" and "Out
 4. If a file lost more than a tenth of its rows, stop and record nothing for it. That is more likely a half-loaded file than a revision. A person can accept it by running the job by hand with "accept shrink" ticked.
 5. Write the changes, then the new counts.
 
-When a month appears for the first time, the job opens a GitHub issue that says so. When the job fails, it opens one issue and leaves it open until someone closes it.
+## What it tells the owner
+
+Everything goes through GitHub's own notifications, so there is nothing else to run.
+
+- **A new month.** The first time a month appears in either file, the job opens an issue that says so.
+- **A failing watch.** When the job fails, it opens one issue and leaves it open until someone closes it.
+- **A weekly summary.** Every Monday morning a second job, in [`data-watch-weekly.yml`](../.github/workflows/data-watch-weekly.yml), reads the record and adds a comment to one standing issue: which posted months the city changed and by how much, any new month, and whether the check ran every day. Without it, a change to a posted month would be written down and never mentioned.
+
+All three are assigned to the repository's owner, so they arrive even if the owner stops watching the repository.
 
 ## What it does not do
 
@@ -52,6 +60,7 @@ It needs Python 3.9 or later and nothing else.
 ```
 python watch/watch.py work/watch --dry-run     # check against a local record, write nothing
 python watch/watch.py work/watch               # check and record
+python watch/summary.py work/watch             # the weekly summary, for the week ending yesterday
 python -m unittest discover -s watch           # the tests, which never touch the network
 ```
 

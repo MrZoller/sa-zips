@@ -1,0 +1,64 @@
+name: Weekly watch summary
+
+# Once a week, read the record the daily watch keeps and say what moved:
+# which posted months the city changed, any new month, and whether the check
+# ran every day. It goes as a comment on one standing issue, assigned to the
+# owner. See watch/README.md.
+
+on:
+  schedule:
+    # Mondays at 14:23 UTC: 8:23 am in San Antonio in winter, 9:23 am in summer.
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+  # On a pull request that touches the watch, write the summary without posting it.
+  pull_request:
+    paths:
+      - "watch/**"
+      - ".github/workflows/data-watch-weekly.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # to post the summary
+    env:
+      DRY_RUN: ${{ github.event_name == 'pull_request' }}
+      OWNER: ${{ github.repository_owner }}
+      TITLE: Weekly summary of the data watch
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Get the record
+        uses: actions/checkout@v7
+        with:
+          ref: watch-data
+          path: record
+
+      - name: Write the summary
+        run: python3 watch/summary.py record --out "$RUNNER_TEMP/weekly.md"
+
+      - name: Post it
+        if: ${{ env.DRY_RUN != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # One standing issue holds every week's summary, so nothing piles up.
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            {
+              echo "Every Monday the weekly job adds a comment here: what the city changed in months it had already posted, any new month, and whether the daily check ran every day."
+              echo
+              echo "Close this issue to start a fresh one. The next summary opens a new issue if none is open."
+            } > "$RUNNER_TEMP/standing.md"
+            url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/standing.md" --assignee "$OWNER" \
+              || gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/standing.md")
+            number="${url##*/}"
+          fi
+          gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/weekly.md"
