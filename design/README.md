@@ -19,8 +19,41 @@ Each image is the full page at phone width (390px, shown at 2x).
 | Corrections log | [corrections-log.png](screens/corrections-log.png) | `AlmanacCorrections.dc.html` | Entries are samples; the log starts empty |
 | Share card, brief | [share-card-brief.png](screens/share-card-brief.png) | `AlmanacShareBrief.dc.html` | How a shared link previews |
 | Share card, receipt | [share-card-receipt.png](screens/share-card-receipt.png) | `AlmanacShareReceipt.dc.html` | How a shared link previews |
+| The mark | [mark.png](screens/mark.png) | `AlmanacMark.dc.html` | The postmark: its two cuts, real sizes and rules |
+| Logo directions | [logo-directions.png](screens/logo-directions.png) | `AlmanacLogos.dc.html` | The six directions the postmark was chosen from |
+| Favicon options | [favicon-options.png](screens/favicon-options.png) | `AlmanacFavicon.dc.html` | An earlier round: the range bar and the letters SA |
 
 Not designed yet: the list of all zips that the quiet-month front page links to, and the Compare screen planned for version 1.1.
+
+## The mark
+
+The site's mark is a postmark. Zip codes come from the mail, and a postmark gives a place and a date, which is what every page is. It was chosen on November 25, 2026.
+
+![The postmark, full cut](logo/postmark-tile.svg)
+
+`logo/` holds the files a site needs. Every letter in them is an outline, so they need no fonts.
+
+| File | What it is |
+| --- | --- |
+| `postmark.svg` | The full cut, ink only, for use on the paper color |
+| `postmark-tile.svg` | The full cut on a paper square |
+| `postmark-plain.svg` | The plain cut, ink only: one ring and SA |
+| `favicon.svg` | The plain cut on a paper square, for browser tabs |
+| `favicon.ico`, `favicon-16.png`, `favicon-32.png` | The plain cut for older browsers, at 16, 32 and 48px |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | The full cut on paper, for a phone's home screen |
+
+Use the full cut at 48px and up and the plain cut below that. The rules are in the [design system](design-system/README.md#iconography): ink on paper only, nothing added to it, and never a seal or a badge.
+
+To draw the files again:
+
+```
+cd scripts/render && npm install && cd ../..
+pip install fonttools brotli uharfbuzz playwright pillow
+python scripts/mkmark.py scripts/render/node_modules/@fontsource-variable design/logo
+CHROME=/path/to/chrome python scripts/export_mark.py design/logo
+```
+
+Not decided: whether the mark sits in the masthead, and whether its middle carries the month of the edition. The mark's screen shows the idea.
 
 ## Source files
 

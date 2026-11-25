@@ -96,7 +96,17 @@ Written as markup. Sizes are in px.
 
 ## Iconography
 
-None. The only marks are the circle, the square and the map, plus a small chevron on the month picker. No other icons, no emoji and no illustrations.
+One mark, a postmark. Zip codes come from the mail, and a postmark gives a place and a date, which is what every page is.
+
+- **Full cut.** Two rings, SAN ANTONIO over the top and TEXAS under the bottom in the label face, and SA in the display face in the middle. For 48px and up: the home screen, share images, print.
+- **Plain cut.** One ring and SA. For browser tabs and anything under 48px.
+- Ink on paper, or paper on ink. Never `red` or `navy`.
+- Nothing is added to it: no star, no seal, no "official", no "City of". It names a place and nothing more, because the site is independent.
+- Keep clear space around it at least as wide as the gap between its two rings.
+- It is never used as a status marker.
+- Every letter in the files is an outline, so the mark needs no fonts.
+
+Apart from the mark, the only shapes are the circle, the square and the map, plus a small chevron on the month picker. No other icons, no emoji and no illustrations.
 
 ## Don't
 
@@ -105,3 +115,4 @@ None. The only marks are the circle, the square and the map, plus a small chevro
 - Don't show a count without its usual range.
 - Don't rank zips.
 - Don't call a month final or provisional. Date it.
+- Don't dress the mark up as a seal or a badge.

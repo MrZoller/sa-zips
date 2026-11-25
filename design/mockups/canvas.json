@@ -160,6 +160,30 @@
       "w": 390,
       "x": 940,
       "y": 0
+    },
+    "AlmanacFavicon.dc.html": {
+      "h": 2040,
+      "page": "almanac",
+      "title": "Favicon options",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "AlmanacLogos.dc.html": {
+      "h": 2774,
+      "page": "almanac",
+      "title": "Logo directions",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "AlmanacMark.dc.html": {
+      "h": 2162,
+      "page": "almanac",
+      "title": "The mark: a postmark",
+      "w": 390,
+      "x": 5170,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -216,7 +240,10 @@
     "AlmanacAbout.dc.html",
     "AlmanacMethods.dc.html",
     "AlmanacCorrections.dc.html",
-    "AlmanacFrontQuiet.dc.html"
+    "AlmanacFrontQuiet.dc.html",
+    "AlmanacFavicon.dc.html",
+    "AlmanacLogos.dc.html",
+    "AlmanacMark.dc.html"
   ],
   "pages": [
     {

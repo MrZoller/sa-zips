@@ -19,7 +19,7 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | --- | --- |
 | [`docs/spec.md`](docs/spec.md) | The product spec: principles, data sources, rules, screens, phases and open questions |
 | [`docs/flag-rule-test.md`](docs/flag-rule-test.md) | How the rule for "unusual" was tested, and why it takes two months running |
-| [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files |
+| [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files, and the mark with its icon files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
 | [`watch/`](watch/README.md) | The daily watch: a job that records when the city posts a new month and when it changes an old one |
 | [`scripts/`](scripts/README.md) | Exploration scripts that fetch the city's data, apply the rules and draw the maps |

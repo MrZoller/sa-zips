@@ -249,6 +249,8 @@ Type:
 
 Components: masthead with a double rule, kicker and headline, ruled section label with a count, zip row with its range bar, monthly bars, the boxed "How we know" teaser and a footer note.
 
+Mark: a postmark, chosen November 25, 2026 over five other directions. Zip codes come from the mail, and a postmark gives a place and a date, which is what every page is. It has two cuts. The full cut has two rings, SAN ANTONIO and TEXAS around them and SA in the middle, for 48 px and up. The plain cut is one ring and SA, for browser tabs. It is ink on paper, never red or navy, and nothing is added to it: no star, no seal, no "official", because the site is independent. The icon files are in the repository under design/logo, with every letter as an outline.
+
 Fonts: all three faces are open-licensed (SIL Open Font License). Proposed: self-host them so the site makes no third-party requests.
 
 ## Spanish
@@ -399,7 +401,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Nine decisions are still open, and the seven ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
+Ten decisions are still open, and the seven ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
 
 - [ ] What does the "NOR" disposition mean exactly? It decides every "ended with no report" figure. Ask the city.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -416,6 +418,7 @@ Nine decisions are still open, and the seven ticked ones are settled. Of the ope
 - [x] Spanish: offer the site in Spanish as well as English? Templated sentences would make it cheap, but the wording needs a fluent reviewer.
 - [x] Agent access: publish a data file and a plain-text copy beside every page, each carrying the same caveats, so AI agents can read and quote the site correctly?
 - [ ] Who reviews the Spanish wording before it goes live?
+- [ ] Does the postmark sit in the masthead, with the month of the edition in its middle? Mocked up on the mark's screen as an idea.
 - [x] Should "too few to judge" be decided per measure? 78239 averages 25 offenses a month but 295 calls, with 2,326 timed calls in the last 12 months. The page-level rule hides its waits and call outcomes.
 
 ## Worked example: October 2026

@@ -62,6 +62,8 @@ python scripts/fetch_zip.py data/small 78239
 | Script | What it does |
 | --- | --- |
 | `render_boards.py` | Renders mockup screens at phone width with the real fonts. See [`design/README.md`](../design/README.md) |
+| `mkmark.py <fonts dir> <out dir>` | Draws the mark, a postmark, as SVG files with every letter turned into an outline |
+| `export_mark.py <dir>` | Turns those SVG files into the PNG and ICO files a site needs |
 | `spec_pdf_to_md.py <spec.pdf> <out.md>` | Turns a PDF export of the planning doc into Markdown. It produced `docs/spec.md` |
 | `explore.py`, `analyze.py`, `extra.py` | First looks at one zip's calls file: volumes, waits, call types and outcomes |
 | `off.py` | A first look at one zip's offenses file |
@@ -73,6 +75,7 @@ These ran once and will not run again as they stand.
 
 - `brief_rules.py` worked out the 78213 brief under the first rule.
 - `dates_line.py` added the dates line to the mockups and took out the word "provisional".
+- `favicon_options.py`, `logo_directions.py` and `mark_board.py` wrote the three boards about the mark. The first two take the file to write. The third takes the folder of the mark's SVG files, then the file to write.
 - `rework_a.py`, `rework_b.py`, `rework_c.py` and `mk_quiet.py` rewrote the mockup files in place when the rule changed. They look for text that the rewrite itself replaced. They are kept because they show how each figure on the screens was produced from the rule output.
 
 ## Known gaps
