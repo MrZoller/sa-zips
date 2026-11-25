@@ -75,7 +75,7 @@ Each quirk below changed a number or a claim during exploration, so each needs a
 | 30 of the 51 zips have land outside San Antonio | Show a coverage note on those pages. See the Coverage section |
 | Hospitals and police substations draw many reports | Flag zips that contain them |
 | Totals differ from official FBI counts | Say so on the methods page |
-| Recent months get revised | Label the latest month provisional and keep snapshots. The daily watch measures how much |
+| The city can change any month at any time | Date every page by its pull, log every published figure that changes, and keep snapshots. The daily watch measures how much moves and when |
 | The offenses file's last-modified stamp moves daily while its counts stay the same | Compare counts, never the stamp |
 | The firewall in front of the city's service refuses some query wording, such as `substr()` | Use wording it accepts, such as `LEFT()`, and treat an HTTP 403 as a wording problem first |
 | Service areas and zips do not nest | Offer them as two separate views |
@@ -151,7 +151,7 @@ These are draft rules, version 0. They produced the mockup's figures, and severa
 - **Category minimum:** a category is flagged only above a monthly average still to be set. Without one, "3 forgeries against a usual 0 to 2" gets flagged.
 - **Citywide check first:** test the city total with the same rule before the zips. If the whole city moved, say that once.
 - **Callouts:** at most three per page, ordered by size of departure.
-- **Latest month:** labeled provisional until the next refresh confirms it.
+- **Dates:** every page gives the last day its records cover and the day SA Zips pulled them from the city. No month is called final or provisional, because the city can change any month at any time. Decided November 25, 2026, replacing a "provisional" label on the latest month.
 - **Waits:** for non-emergency calls, the median, the 75th and 90th percentiles, the share over an hour, and the median by hour of call. Emergency calls get a median and a count.
 - **Stored form:** waits are saved as histograms per zip and month, so any set of zips can be combined correctly. Medians cannot be averaged.
 - **Outcomes:** the share of calls ending in a written report, no report, or a cancellation, by call type.
@@ -175,7 +175,7 @@ The scripts behind this test are in the project repository, under scripts: flag_
 
 ## Screens and controls
 
-Every screen of the first version is mocked up. Compare waits for version 1.1.
+Every screen of the first version is mocked up. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections.
 
 | Screen | What it holds | Status |
 | --- | --- | --- |
@@ -269,8 +269,8 @@ Every page has a data file and a plain-text copy beside it, so AI agents and oth
 
 - Addresses are predictable, for example /78213/2026-10.json and /78213/2026-10.txt beside /78213/2026-10. Each page links to its two copies.
 - Each copy carries the page's figures, usual ranges, flags and receipt links, in both languages.
-- Each copy also carries the caveats: this is not a ranking, how much of the zip San Antonio police cover, the latest month is provisional, and offenses are reports, not convictions. An agent that quotes a number then has the context with it.
-- Each copy names its source, the date it was computed and how to cite it.
+- Each copy also carries the caveats: this is not a ranking, how much of the zip San Antonio police cover, that the city can still change its records, and that offenses are reports, not convictions. An agent that quotes a number then has the context with it.
+- Each copy names its source, the last day its records cover, the day they were pulled and how to cite it.
 - Pages are static, with every word in the page as text, so a plain fetch gets everything. Map labels are text too.
 - An llms.txt index at the site root lists the address patterns and the definitions. It is a proposed convention, so nothing depends on it.
 
@@ -329,8 +329,8 @@ Every figure can be traced to the city's records, and every rule is public.
 - **Receipts** on every claim, in one format.
 - **A methods page** with all rules, category mappings and known limits.
 - **Open code,** so anyone can rerun the monthly job.
-- **Dates on everything:** each page shows the date of the city file it was computed from.
-- **A corrections log,** fed by the revision notes. Each monthly refresh gets one entry that counts the published figures that moved, with the full list in a data file. A change that alters a verdict gets its own line, with the number before and after. Rule changes are logged too. Entries are never edited or removed; a wrong entry is corrected by a new one.
+- **Dates on everything:** every page carries a dates line of two sentences. The first gives the last day the records cover and the day SA Zips pulled them: "Records through October 31, 2026, as pulled from the city's files on November 24, 2026." The second says that if the city later changes a number shown, the corrections log says so. The date is always the site's own pull date, never the city's last-modified stamp, which moves when nothing has changed. "Last updated" is never used alone, because it does not say whether the site or the data is meant. Two more lines wait until the daily watch has a few months of history: when the next edition is expected, and when the city's files were last checked.
+- **A corrections log,** fed by the revision notes. Each monthly pull is compared with every figure already published, for old months as well as new, and gets one entry that counts the figures that moved, with the full list in a data file. A change that alters a verdict gets its own line, with the number before and after. Rule changes are logged too. Entries are never edited or removed; a wrong entry is corrected by a new one.
 - **A standing statement** that this is not a ranking of safe or dangerous places, and that the site is independent of the city.
 - **Attribution** to Open Data SA on every page, as the license requires.
 
@@ -375,7 +375,7 @@ The site has one FAQ page with eight questions, linked from the footer of every 
 - Counts and dates inside an answer are filled in by the build, never typed by hand.
 1. **Is this an official city or police site?** No. SA Zips is independent and is not affiliated with the City of San Antonio or the San Antonio Police Department. It is a non-commercial project by Chris Zoller, built on data the city publishes.
 2. **Where does the data come from?** From two files the San Antonio Police Department publishes on Open Data SA, the city's open data site: Calls for Service and Offenses. The city licenses them for reuse with credit. Map shapes come from the U.S. Census Bureau and the city.
-3. **How often is it updated, and can numbers change?** Once a month, after the city refreshes its files early in the month. The latest month is marked provisional, because the city keeps revising its files. When a figure the site has published changes, the corrections log records it.
+3. **How often is it updated, and can numbers change?** Once a month, after the city adds the month that just ended. Every page gives the day its records were pulled. The city can change any month at any time, and when a figure the site has published changes, the corrections log records it.
 4. **What do "usual range" and "unusually high" mean?** A zip's usual range is the lowest and highest count from its own past year. A zip is unusually high or unusually low when it is outside that range two months running, by a wide margin both times. One month outside is called above or below its usual range and is not flagged, because about eight zips land there every month by chance. The methods page has the exact rule.
 5. **Why does my zip say "too few to judge", or show only part of the zip?** Every zip where San Antonio police have recorded offenses has a brief. Where a zip averages fewer than 30 offenses a month, its crime figures are marked too few to judge and are never flagged, because small counts swing too much. Many zips also reach into other cities, such as Castle Hills or Alamo Heights, which have their own police. Only the San Antonio part is counted, and each brief's map shows what is left out.
 6. **Which zip is safest?** SA Zips does not rank zips and never calls one safe or dangerous. Counts depend on how many people live, work and visit in a zip and on how much police activity there is, so zips cannot be compared fairly with each other. Each zip is compared only with its own past.
@@ -407,7 +407,7 @@ Nine decisions are still open, and the seven ticked ones are settled. Of the ope
 - [ ] How does the citywide check change zip flags when the whole city moves?
 - [x] One definition of usual range. The 78213 brief mockup uses a 10th-to-90th percentile band for calls, while receipts use lowest to highest. Pick one.
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
-- [ ] How provisional is the latest month? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. Decide after two or three monthly cycles.
+- [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
 - [ ] Which zip lists define West Side, South Side and the other named sides?
 - [ ] Are the summary sentences templated or model-written? If model-written, they must be generated from the computed figures and checked.
 - [ ] Name and domain: SA Zips and sazips.com. Availability is not verified.

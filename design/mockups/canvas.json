@@ -14,7 +14,7 @@
     },
     "AlmanacBrief.dc.html": {
       "expand": "fill",
-      "h": 5867,
+      "h": 5979,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78213",
@@ -24,7 +24,7 @@
     },
     "AlmanacBriefSmall.dc.html": {
       "expand": "fill",
-      "h": 4247,
+      "h": 4386,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78239, crime too few to judge",
@@ -54,7 +54,7 @@
     },
     "AlmanacFront.dc.html": {
       "expand": "fill",
-      "h": 2468,
+      "h": 2584,
       "is_interactive": true,
       "page": "almanac",
       "title": "Front page",
@@ -64,13 +64,13 @@
     },
     "AlmanacFrontQuiet.dc.html": {
       "expand": "fill",
-      "h": 2429,
+      "h": 2545,
       "is_interactive": true,
       "page": "almanac",
       "title": "Front page, nothing unusual (July)",
       "w": 390,
       "x": 0,
-      "y": 2600
+      "y": 2716
     },
     "AlmanacMethods.dc.html": {
       "expand": "fill",
@@ -84,7 +84,7 @@
     },
     "AlmanacReceipt.dc.html": {
       "expand": "fill",
-      "h": 2520,
+      "h": 2570,
       "is_interactive": true,
       "page": "almanac",
       "title": "Receipt for 78216",
