@@ -21,24 +21,12 @@ def inner(name):
 
 
 FULL, TILE, PLAIN, TAB = inner("postmark.svg"), inner("postmark-tile.svg"), inner("postmark-plain.svg"), inner("favicon.svg")
+DATED = inner("postmark-2026-10.svg")
 
 
 def mark(body, size, style="", label="SA Zips mark"):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 512 512" role="img" aria-label="{label}" '
             f'style="display: block; flex: none; {style}">{body}</svg>')
-
-
-def dated(size):
-    """An idea, drawn with live text: the month of the edition in the middle of the ring."""
-    face = f'fill="{INK}" font-family="\'Libre Franklin\', Arial, sans-serif" font-weight="700"'
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 32 32" role="img" aria-label="Postmark dated October 2026" style="display: block; flex: none">'
-            f'<circle cx="16" cy="16" r="13.6" fill="none" stroke="{INK}" stroke-width="1.5"/><circle cx="16" cy="16" r="8.3" fill="none" stroke="{INK}" stroke-width="0.8"/>'
-            f'<path id="dt" d="M 6.45 16 A 9.55 9.55 0 0 1 25.55 16" fill="none"/><path id="db" d="M 4 16 A 12 12 0 0 0 28 16" fill="none"/>'
-            f'<text {face} font-size="3.3" letter-spacing="0.5"><textPath href="#dt" startOffset="50%" text-anchor="middle">SAN ANTONIO</textPath></text>'
-            f'<text {face} font-size="3.3" letter-spacing="0.5"><textPath href="#db" startOffset="50%" text-anchor="middle">TEXAS</textPath></text>'
-            f'<text x="16" y="15.1" text-anchor="middle" {face} font-size="4.6" letter-spacing="0.3">OCT</text>'
-            f'<rect x="11.2" y="16.15" width="9.6" height="0.45" fill="{INK}"/>'
-            f'<text x="16" y="20.4" text-anchor="middle" {face} font-size="4.1" letter-spacing="0.2">2026</text></svg>')
 
 
 def tab(dark):
@@ -83,6 +71,11 @@ BODY = f'''<div style="width: 390px; box-sizing: border-box; padding: 20px 20px 
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 14px">
+{label("Dated cut")}
+<div style="display: flex; align-items: center; gap: 18px">{mark(DATED, 128, label="Postmark: San Antonio, Texas, October 2026")}<p style="flex: 1; margin: 0; font-size: 18px; line-height: 1.45">The full cut with a month and year in the middle in place of SA. Only in the front page's masthead.</p></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
 {label("At real size")}
 <div style="display: flex; gap: 12px; align-items: flex-start">
 <div style="flex: none; display: flex; flex-direction: column; gap: 5px"><div style="width: 84px; height: 92px; background: #8E9AA8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px">{mark(TILE, 60, "border-radius: 13.5px")}<span style="{SYS}; font-size: 11px; color: #FFFFFF">SA Zips</span></div><div style="{LABEL}">Home screen</div></div>
@@ -107,16 +100,18 @@ BODY = f'''<div style="width: 390px; box-sizing: border-box; padding: 20px 20px 
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 14px">
-{label("An idea, not applied")}
+{label("In use")}
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; background: {FILL}">
-<div style="display: flex; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid {INK}; {KICK}"><span>San Antonio, Texas</span><span>Español</span></div>
-<div style="display: flex; align-items: center; gap: 14px; padding: 4px 0">{dated(84)}<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 44px; line-height: 0.95; letter-spacing: -0.02em">SA Zips</div><div style="font-size: 16px; line-height: 1.2; font-style: italic">Police data, zip by zip</div></div></div>
-<div style="border-top: 1px solid {INK}; border-bottom: 1px solid {INK}; height: 3px"></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid {INK}; {KICK}"><span>October 2026</span><span>Español</span></div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4px 0">{mark(DATED, 84, label="Postmark: San Antonio, Texas, October 2026")}<div style="display: flex; flex-direction: column; gap: 10px"><div style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 52px; line-height: 0.95; letter-spacing: -0.03em">SA Zips</div><div style="font-size: 16px; line-height: 1.2; font-style: italic">Police data, zip by zip</div></div></div>
+<div style="border-top: 4px double {INK}"></div>
 </div>
-<p style="margin: 0; font-size: 18px; line-height: 1.45">In the masthead, the middle of the ring could carry the month of the edition, so each month is postmarked. No screen uses this yet.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.45">The front page carries the dated cut in its masthead, so each month's edition is postmarked.</p>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: {FILL}; {KICK}"><span style="display: flex; align-items: center; gap: 7px">{mark(PLAIN, 20)}SA Zips</span><span>October 2026</span><span>Español</span></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.45">Every other page carries the plain cut beside the name in its top strip, as the way home. Share images do the same.</p>
 </section>
 
-<footer style="border-top: 1px solid {INK}; padding-top: 12px; font-size: 16px; line-height: 1.45; color: {SOFT}">The files are in the repository under design/logo: favicon.svg, favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png and postmark.svg.</footer>
+<footer style="border-top: 1px solid {INK}; padding-top: 12px; font-size: 16px; line-height: 1.45; color: {SOFT}">The files are in the repository under design/logo: favicon.svg, favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, postmark.svg, and a dated postmark for each month.</footer>
 </div>'''
 
 PAGE = f'''<!doctype html>

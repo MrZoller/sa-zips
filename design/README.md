@@ -41,19 +41,18 @@ The site's mark is a postmark. Zip codes come from the mail, and a postmark give
 | `favicon.svg` | The plain cut on a paper square, for browser tabs |
 | `favicon.ico`, `favicon-16.png`, `favicon-32.png` | The plain cut for older browsers, at 16, 32 and 48px |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | The full cut on paper, for a phone's home screen |
+| `postmark-2026-10.svg`, `postmark-2026-07.svg` | The dated cut for the two months in the mockups. The build will draw one for each month |
 
-Use the full cut at 48px and up and the plain cut below that. The rules are in the [design system](design-system/README.md#iconography): ink on paper only, nothing added to it, and never a seal or a badge.
+Use the full cut at 48px and up and the plain cut below that. The front page's masthead carries the dated cut, with the month of the edition in the middle, and every other page carries the plain cut beside the name in its top strip. The rules are in the [design system](design-system/README.md#iconography): ink on paper only, nothing added to it, and never a seal or a badge.
 
 To draw the files again:
 
 ```
 cd scripts/render && npm install && cd ../..
 pip install fonttools brotli uharfbuzz playwright pillow
-python scripts/mkmark.py scripts/render/node_modules/@fontsource-variable design/logo
+python scripts/mkmark.py scripts/render/node_modules/@fontsource-variable design/logo 2026-10 2026-07
 CHROME=/path/to/chrome python scripts/export_mark.py design/logo
 ```
-
-Not decided: whether the mark sits in the masthead, and whether its middle carries the month of the edition. The mark's screen shows the idea.
 
 ## Source files
 

@@ -35,7 +35,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - Every screen opens with a sentence, and the chart is the evidence.
 - Fixed terms: usual range, unusually high, unusually low, above its usual range, below its usual range, too few to judge, offenses reported.
 - Red marks unusually high and nothing else. Navy marks unusually low and nothing else. Follow the design system for everything else.
-- The mark is a postmark, ink on paper. Nothing is added to it: no star, no seal, no "official". It must never suggest the city or the police.
+- The mark is a postmark, ink on paper. Nothing is added to it: no star, no seal, no "official". It must never suggest the city or the police. The front page's masthead carries it with the month of the edition in the middle, and every other page carries the plain cut beside the name in its top strip.
 
 ## The project
 

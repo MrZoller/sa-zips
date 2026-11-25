@@ -1,22 +1,26 @@
 """Draw the SA Zips mark, a postmark, as files that need no fonts.
 
-    python scripts/mkmark.py <fonts dir> <out dir>
+    python scripts/mkmark.py <fonts dir> <out dir> [YYYY-MM ...]
 
 <fonts dir> holds the @fontsource-variable packages (scripts/render/node_modules/
 @fontsource-variable after `npm install` in scripts/render). Every letter is
 turned into an outline, so the files look the same everywhere.
 
-Two cuts of one mark:
+Three cuts of one mark:
   full   two rings, SAN ANTONIO and TEXAS around them, SA in the middle.
          For 48px and up.
   plain  one ring and SA. For browser tabs and anything under 48px, where the
          ring lettering would be a smudge.
+  dated  the full cut with a month and year in the middle in place of SA.
+         For the front page's masthead: each month's edition is postmarked.
+         One file is written for each YYYY-MM given.
 
 Ink on paper only. Red and navy mean unusually high and unusually low and
 nothing else, so the mark never uses them.
 
 Needs: pip install fonttools brotli uharfbuzz
 """
+import calendar
 import math
 import sys
 from io import BytesIO
@@ -108,23 +112,41 @@ def svg(body, ground, title):
             f'<title>{title}</title>{back}{body}</svg>\n')
 
 
-def full(serif, sans):
+MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+
+
+def frame(sans):
+    """The two rings and the lettering between them, shared by the full and dated cuts."""
     outer, outer_w, inner, inner_w, size = 13.6, 1.5, 8.3, 0.8, 3.3
-    body = ring(outer, outer_w) + ring(inner, inner_w)
+    rings = ring(outer, outer_w) + ring(inner, inner_w)
     # Both lines of lettering sit midway between the two rings. The top line stands on
     # its baseline and the bottom line hangs from it, so their baselines differ by a capital's height.
     middle = ((inner + inner_w / 2) + (outer - outer_w / 2)) / 2
     half = size * sans.cap / 2
     letters = sans.arc("SAN ANTONIO", middle - half, size, 0.5, top=True) + sans.arc("TEXAS", middle + half, size, 0.5, top=False)
+    return rings, letters
+
+
+def full(serif, sans):
+    rings, letters = frame(sans)
     letters += serif.line("SA", 16, 19.4, 9.5, -0.3)
-    return body + f'<path fill="{INK}" d="{letters}"/>'
+    return rings + f'<path fill="{INK}" d="{letters}"/>'
+
+
+def dated(sans, month):
+    """The full cut with a month in the middle, such as OCT over 2026 for "2026-10"."""
+    year, number = month.split("-")
+    rings, letters = frame(sans)
+    letters += sans.line(MONTHS[int(number) - 1], 16, 15.1, 4.6, 0.3) + sans.line(year, 16, 20.4, 4.1, 0.2)
+    rule = f'<rect x="{num(11.2 * U)}" y="{num(16.15 * U)}" width="{num(9.6 * U)}" height="{num(0.45 * U)}" fill="{INK}"/>'
+    return rings + rule + f'<path fill="{INK}" d="{letters}"/>'
 
 
 def plain(serif):
     return ring(13.4, 2.0) + f'<path fill="{INK}" d="{serif.line("SA", 16, 21.1, 14.5, -0.5)}"/>'
 
 
-def main(fonts, out):
+def main(fonts, out, *months):
     fonts, out = Path(fonts), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     serif = Face(fonts / "fraunces/files/fraunces-latin-opsz-normal.woff2", opsz=9, wght=700)
@@ -135,10 +157,13 @@ def main(fonts, out):
         "postmark-plain.svg": svg(plain(serif), False, "SA Zips"),
         "favicon.svg": svg(plain(serif), True, "SA Zips"),                    # the plain cut on a paper square
     }
+    for month in months:
+        name = f"{calendar.month_name[int(month[5:])]} {month[:4]}"
+        files[f"postmark-{month}.svg"] = svg(dated(sans, month), False, f"Postmark: San Antonio, Texas, {name}")
     for name, text in files.items():
         (out / name).write_text(text, encoding="utf-8")
         print(name, len(text), "bytes")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:])

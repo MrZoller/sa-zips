@@ -54,7 +54,7 @@
     },
     "AlmanacFront.dc.html": {
       "expand": "fill",
-      "h": 2584,
+      "h": 2586,
       "is_interactive": true,
       "page": "almanac",
       "title": "Front page",
@@ -64,13 +64,13 @@
     },
     "AlmanacFrontQuiet.dc.html": {
       "expand": "fill",
-      "h": 2545,
+      "h": 2547,
       "is_interactive": true,
       "page": "almanac",
       "title": "Front page, nothing unusual (July)",
       "w": 390,
       "x": 0,
-      "y": 2716
+      "y": 2718
     },
     "AlmanacMethods.dc.html": {
       "expand": "fill",
@@ -178,7 +178,7 @@
       "y": 0
     },
     "AlmanacMark.dc.html": {
-      "h": 2162,
+      "h": 2518,
       "page": "almanac",
       "title": "The mark: a postmark",
       "w": 390,
