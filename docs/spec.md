@@ -54,7 +54,7 @@ Fields in use:
 - **Offenses:** report ID, report date, NIBRS code name, NIBRS group, crime against (person, property or society), service area, zip code.
 - **Arrests:** report ID, report date, anonymized person ID, offense, severity, service area, zip code.
 
-The city refreshes the files early each month with the prior month's data, and revises them in between. The calls file was last modified November 4 and the offenses file November 24. The city's own [Police Response Dashboard](https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Police-Response-Dashboard) is built on the same files.
+The city posts whole months and states no schedule. On November 25, 2026 both files ended on October 31 and neither held a November record. The calls file was last modified on November 4. The offenses file's last-modified stamp moves every day, but between November 24 and 25 none of its 2,880 zip-month counts changed, and every row in it carries one date, November 1, 2026. So the stamp is not evidence of a change, and how much the city revises months it has already posted is not yet measured. A daily watch, described under How it runs, records both. The city's own [Police Response Dashboard](https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Police-Response-Dashboard) is built on the same files.
 
 ## Data quirks
 
@@ -75,7 +75,9 @@ Each quirk below changed a number or a claim during exploration, so each needs a
 | 30 of the 51 zips have land outside San Antonio | Show a coverage note on those pages. See the Coverage section |
 | Hospitals and police substations draw many reports | Flag zips that contain them |
 | Totals differ from official FBI counts | Say so on the methods page |
-| Recent months get revised | Label the latest month provisional and keep snapshots |
+| Recent months get revised | Label the latest month provisional and keep snapshots. The daily watch measures how much |
+| The offenses file's last-modified stamp moves daily while its counts stay the same | Compare counts, never the stamp |
+| The firewall in front of the city's service refuses some query wording, such as `substr()` | Use wording it accepts, such as `LEFT()`, and treat an HTTP 403 as a wording problem first |
 | Service areas and zips do not nest | Offer them as two separate views |
 | Offense and arrest reports share no IDs | No report-to-arrest link. Side-by-side counts only |
 | DWI arrests are incomplete in the arrests file | Do not publish DWI arrest counts |
@@ -276,17 +278,49 @@ Every page has a data file and a plain-text copy beside it, so AI agents and oth
 
 A monthly job turns the city's files into small summary files, and the website only displays them.
 
-1. After the city's monthly refresh, pull the calls and offenses files through the city's query service.
+1. When the daily watch reports a new month in the city's files, pull the calls and offenses files through the city's query service.
 2. Save a dated snapshot of what was pulled.
 3. Compute for each zip and month: counts, usual ranges, flags, wait histograms, outcomes and receipts.
 4. Compare against the previous snapshot. Where a published figure changed, write a revision note.
-5. A person reviews the month's flags before anything is published.
-6. Write the summaries as static files in both languages, with a data file and a text copy beside each page, and rebuild the site.
-7. Publish to a static host.
+5. Write the summaries as static files in both languages, with a data file and a text copy beside each page.
+6. Open a pull request with the new month. Code checks and a reviewer agent report on it, as set out under Checks and review.
+7. The owner reads the month's flags and the reports, then merges. Merging rebuilds and publishes the site. Nothing is published before that.
 
 No server runs when someone visits. The site calls the city's service only when a reader opens the records link on a receipt.
 
-The language, site generator, host and map library are not chosen. The exploration used Python against the city's query service, which handled filtered pulls and citywide aggregates over 6.58 million rows. The exploration scripts, the mockups and the design system are kept in the project's GitHub repository, MrZoller/sa-zips.
+### Built with
+
+Decided November 25, 2026.
+
+- **Python** for the monthly job and the site build. Pages are plain HTML filled in from Jinja2 templates.
+- **GitHub Actions** runs the daily watch and the monthly job. The code, the mockups and the design system are in the project's GitHub repository, MrZoller/sa-zips.
+- **Cloudflare** hosts the site. Its free plan allows 20,000 files per site. The site is estimated at about 18,200 files at launch, which is 66 zips times 46 months times 6 files, and it grows by about 400 a month before receipts are counted. Plan on the paid tier by launch, from $5 a month for 100,000 files, or publish fewer files. Limits as of November 2026.
+- **Object storage** holds the dated snapshots of the city's files. They do not go in the repository.
+- **No map library.** Every map is a static image drawn by the monthly job.
+
+The exploration used Python against the city's query service, which handled filtered pulls and citywide aggregates over 6.58 million rows.
+
+### The daily watch
+
+Running since November 25, 2026. Once a day a job asks the city's service for the number of records by zip and month in both files, compares the answer with the one before, and records every change.
+
+- It shows the first day a new month appears, whether months already posted change, and for how long. A revision nobody recorded cannot be recovered later.
+- It compares counts. The city's last-modified stamp is recorded but not relied on.
+- It does not publish. The site stays a monthly edition, and what the watch records feeds the next entry in the corrections log. Once the site is live, a change that would alter a published verdict is raised with the owner. That check is not built yet.
+- It opens a note for the owner when a new month appears, and when the watch itself fails.
+- It watches totals by zip and month. A record that moves between offense types without changing a zip's monthly total goes unseen until the monthly job's snapshots are compared.
+
+The code is in `watch/`, with its own notes in [`watch/README.md`](../watch/README.md). The record is on the repository's `watch-data` branch, which holds counts only.
+
+### Checks and review
+
+Decided November 25, 2026. Nothing in this list can change a number, a sentence or a flag, and nothing in it can publish.
+
+1. **Code checks run first.** Zip totals must add up to the city's row counts. Each flag is recomputed directly from the city's query service, apart from the snapshot it was first computed from.
+2. **One reviewer agent reads the monthly pull request.** It is an AI model with no memory of how the month was produced. It reports sentences that do not match their numbers, wording that ranks zips or calls a place safe or dangerous, and flags that look like a fault in the data rather than a change in the zip.
+3. **The owner decides.** The reviewer's report is advice, and only the owner merges.
+
+This does not settle whether summary sentences are templated or model-written, which is still an open question.
 
 ## Trust and corrections
 
@@ -354,7 +388,7 @@ The first version covers offenses and calls for zips and the city. Everything el
 
 | Phase | What is in it |
 | --- | --- |
-| Now | Settle the open questions. Validate the rules over history. Start archiving the 311 file monthly |
+| Now | Settle the open questions. Validate the rules over history. Run the daily watch on the city's files, started November 25, 2026. Start archiving the 311 file monthly |
 | Version 1 | Offenses and calls. Zips and the city. Front page, zip brief, receipts, month picker, methods page, FAQ, permanent addresses, a data file and text copy of every page. Built in English and Spanish; Spanish goes live once its wording is reviewed |
 | Quiet period | Run two or three monthly cycles before sharing widely, to see whether flags survive the city's revisions |
 | Version 1.1 | Service areas, build-your-own groups, compare, per-resident rates |
@@ -365,7 +399,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Ten decisions are still open, and the six ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
+Nine decisions are still open, and the seven ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
 
 - [ ] What does the "NOR" disposition mean exactly? It decides every "ended with no report" figure. Ask the city.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -373,11 +407,11 @@ Ten decisions are still open, and the six ticked ones are settled. Of the open o
 - [ ] How does the citywide check change zip flags when the whole city moves?
 - [x] One definition of usual range. The 78213 brief mockup uses a 10th-to-90th percentile band for calls, while receipts use lowest to highest. Pick one.
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
-- [ ] How provisional is the latest month? Only saved snapshots will show how much late filing there is.
+- [ ] How provisional is the latest month? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. Decide after two or three monthly cycles.
 - [ ] Which zip lists define West Side, South Side and the other named sides?
 - [ ] Are the summary sentences templated or model-written? If model-written, they must be generated from the computed figures and checked.
 - [ ] Name and domain: SA Zips and sazips.com. Availability is not verified.
-- [ ] Language, site generator, host and map library.
+- [x] Language, site generator, host and map library. Settled November 25, 2026: Python with Jinja2 templates, GitHub Actions, Cloudflare, and no map library. Recorded under How it runs.
 - [x] Mockup fixes: the 78213 summary does not mention crime, and its "Lowest in 2 years" label disagrees with the flag rule, which calls that month normal.
 - [x] Spanish: offer the site in Spanish as well as English? Templated sentences would make it cheap, but the wording needs a fluent reviewer.
 - [x] Agent access: publish a data file and a plain-text copy beside every page, each carrying the same caveats, so AI agents can read and quote the site correctly?

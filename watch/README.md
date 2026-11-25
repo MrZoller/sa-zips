@@ -1,0 +1,80 @@
+# The daily watch
+
+Once a day a job asks the city's query service how many records its two police files hold for every zip and month. It compares the answer with the one before and writes down what changed. It publishes nothing and judges nothing.
+
+It has run since November 25, 2026. The site depends on three things it measures:
+
+- **When a new month appears.** The city states no schedule. On November 25, 2026 both files ended on October 31 and neither held a November record, so the city posts whole months.
+- **Whether posted months change.** The site calls the latest month provisional. This record will show whether that is true, and for which months.
+- **How long a month keeps moving.** That decides when a month can stop being called provisional, which is an open question in the spec.
+
+Revisions cannot be recovered later. A count the city changes before anyone wrote it down is gone.
+
+## Why it compares counts
+
+The city's "last modified" stamp is not evidence of a change. On November 25, 2026 the stamp on the offenses file had moved since the day before, and all 2,880 of its zip-month counts were the same. Every row in that file also carries one date, November 1, 2026, in a column named `DateTime`. The city does not document the column; it looks like the day the file was built.
+
+So the watch records both stamps and relies on neither. Only a change in a count is a change.
+
+## What it records
+
+The record lives on the [`watch-data`](https://github.com/MrZoller/sa-zips/tree/watch-data) branch, apart from the code, so `main` only changes through a pull request. That branch holds counts and nothing else. The city's records themselves are never committed.
+
+| File | What it holds |
+| --- | --- |
+| `counts/offenses.csv` | Offenses reported, by zip and month, as of the last check |
+| `counts/calls.csv` | Calls, by zip and month, as of the last check |
+| `changes.csv` | Every count that changed, appeared or disappeared, and when the watch first saw it. A blank `before` means the count is new |
+| `checks.csv` | One line per file per check: when, how many rows, the newest record, what moved, and both stamps. A failed check gets a line too, so a gap in the record is visible |
+
+Zip values are recorded as the city writes them, including "Not Listed" and "Out of Jurisdiction". Times are UTC.
+
+## How it decides
+
+1. Ask for the count of records by zip and month, the total rows, and the oldest and newest record dates.
+2. If the counts match the record, note the check and stop.
+3. If they differ, wait a minute and ask again. Only two readings in a row that agree are believed. A file caught in the middle of a reload stays out of the record.
+4. If a file lost more than a tenth of its rows, stop and record nothing for it. That is more likely a half-loaded file than a revision. A person can accept it by running the job by hand with "accept shrink" ticked.
+5. Write the changes, then the new counts.
+
+When a month appears for the first time, the job opens a GitHub issue that says so. When the job fails, it opens one issue and leaves it open until someone closes it.
+
+## What it does not do
+
+- **It does not publish or republish.** The site is a monthly edition. What the watch records feeds the next entry in the corrections log.
+- **It does not judge.** No usual ranges, no flags. Once the site is live, a change that would alter a published verdict should be raised with the owner. That check is not built yet.
+- **It does not see inside a zip's month.** It watches totals. A record that moves from one offense type to another, without changing the zip's total for the month, goes unseen. The monthly job's dated snapshots will cover that.
+
+## Running it
+
+It needs Python 3.9 or later and nothing else.
+
+```
+python watch/watch.py work/watch --dry-run     # check against a local record, write nothing
+python watch/watch.py work/watch               # check and record
+python -m unittest discover -s watch           # the tests, which never touch the network
+```
+
+The first run against an empty folder takes about two minutes, because it reads each file twice. To check against the real record, check out the `watch-data` branch into a folder and point the script at it:
+
+```
+git worktree add record watch-data
+python watch/watch.py record --dry-run
+```
+
+The schedule is in [`.github/workflows/data-watch.yml`](../.github/workflows/data-watch.yml): every day at 23:17 UTC, which is early evening in San Antonio. The same workflow runs on any pull request that touches this folder, without recording anything, to prove the watch still works from GitHub's network.
+
+## Two things to know about the city's service
+
+- A firewall sits in front of it and refuses some query wording. `substr()` in a query gets an HTTP 403; `LEFT()` passes. A 403 after a change to the queries most likely means the wording, not the network.
+- One query returns at most 32,000 rows. The counts by zip and month are about 2,900 rows for offenses and 3,400 for calls, and grow by about 70 a month. The watch refuses a reply that reaches the limit.
+
+## If the record branch is lost
+
+The workflow expects the `watch-data` branch to exist. To start a new one:
+
+```
+git worktree add --orphan -b watch-data record
+python watch/watch.py record
+cd record && git add -A && git commit -m "Start the record" && git push origin watch-data
+```
