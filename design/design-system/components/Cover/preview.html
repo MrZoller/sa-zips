@@ -1,0 +1,45 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<style>
+html, body { margin: 0; }
+.cover { position: relative; width: 960px; height: 288px; background: var(--paper); overflow: hidden; }
+.cover svg { position: absolute; left: 0; top: 0; display: block; }
+.b-ink { fill: var(--ink); }
+.b-red { fill: var(--red); }
+.b-navy { fill: var(--navy); }
+.b-fill { fill: var(--fill); }
+.rule { stroke: var(--hairline); stroke-width: 1; }
+.words { position: absolute; left: 40px; bottom: 36px; width: 440px; }
+.name { font-family: var(--font-display); font-weight: 700; font-size: 104px; line-height: 0.95; letter-spacing: -0.03em; color: var(--ink); }
+.tag { margin-top: 12px; font-family: var(--font-body); font-style: italic; font-size: 14px; line-height: 1.3; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="cover">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!--
+blocks: ink 160x288, red 300x128, navy 140x140, fill 140x140; every side a multiple of space-1 (4px), gaps of 20px (space-page)
+arrangement: a newspaper page: one tall ink column at the left, a wide red block above two square blocks, flush to the top, right and bottom edges
+pattern: editorial, serif, rules and not cards, so four hairline rules (hairline token, 1px) cross the blocks at a 64px pitch like the lines of a page
+scales: space-1 for sides, space-page for gaps, radius-none for every corner
+-->
+<rect class="b-ink" x="480" y="0" width="160" height="288"></rect>
+<rect class="b-red" x="660" y="0" width="300" height="128"></rect>
+<rect class="b-navy" x="660" y="148" width="140" height="140"></rect>
+<rect class="b-fill" x="820" y="148" width="140" height="140"></rect>
+<line class="rule" x1="480" y1="48.5" x2="960" y2="48.5"></line>
+<line class="rule" x1="480" y1="112.5" x2="960" y2="112.5"></line>
+<line class="rule" x1="480" y1="176.5" x2="960" y2="176.5"></line>
+<line class="rule" x1="480" y1="240.5" x2="960" y2="240.5"></line>
+</svg>
+<div class="words">
+<div class="name">SA Zips</div>
+<div class="tag">Police data, zip by zip</div>
+</div>
+</div>
+</body>
+</html>

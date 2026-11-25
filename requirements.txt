@@ -1,0 +1,9 @@
+# For the exploration scripts in scripts/
+pandas>=2
+numpy
+shapely>=2
+# Rendering the mockups (scripts/render_boards.py)
+playwright
+pillow
+# Converting a PDF export of the spec (scripts/spec_pdf_to_md.py)
+pdfplumber

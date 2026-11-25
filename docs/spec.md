@@ -1,0 +1,419 @@
+# SA Zips: product spec (draft)
+
+Chris Zoller. First drafted November 24, 2026. Exported from the planning doc on November 25, 2026.
+
+## Summary
+
+SA Zips is a mobile-first website that turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal. The city already publishes the data and a dashboard; SA Zips adds judgment: a verdict first, with the proof one tap away.
+
+This draft records what was decided in a design session on November 24, 2026. Every screen of the first version is mocked up with real 2026 figures, starting with the [front page, zip brief and receipt](../design/README.md). Nothing is built yet, and the open questions at the end must be settled first.
+
+## Purpose and principles
+
+The site is for residents who want to know what is going on where they live without learning a dashboard.
+
+- **Verdict first, chart second.** Each section opens with a plain answer such as "Normal month". The chart is evidence.
+- **One published rule for "unusual".** Every zip and every month gets the same test. Nothing is hand-picked.
+- **Say "normal" when it is.** Most months are. Saying so is what makes a flag mean something.
+- **Good news counts.** A drop gets the same prominence as a spike.
+- **Each zip is judged against its own past,** never against other zips.
+- **Human-scale wording.** "1 in 10 waited over an hour", not "90th percentile 67:52".
+- **Few callouts.** At most three per page, ordered by how surprising and how large they are.
+- **Three controls only:** where, when and compare. No filters or settings.
+- **Every claim has a receipt:** its numbers, rule, source and date, one tap away.
+
+## Non-goals
+
+The site will not rank places, track people or show anything live.
+
+- No ranking of zips as safest or most dangerous, and no sortable table of zip totals.
+- No address-level or incident-level maps. Zip code is the finest grain.
+- No real-time feed. The data is monthly.
+- Nothing about individuals. The arrests file carries an anonymized person ID; use counts only.
+- No accounts, custom dashboards or user-built queries in the first version.
+- No official look. The site is independent of the City of San Antonio and SAPD, and says so.
+
+## Data sources
+
+All police data comes from the city's Open Data SA portal under a Creative Commons Attribution license, through a query service that supports filters and SQL.
+
+| Source | Coverage as of November 24, 2026 | Used for |
+| --- | --- | --- |
+| [SAPD Calls for Service](https://data.sanantonio.gov/dataset/sapd-calls-for-service) | 6.58 million calls, January 2023 to October 2026 | Waits, call types, how calls end |
+| [SAPD Offenses](https://data.sanantonio.gov/dataset/sapd-offenses) | 559,843 offenses in 512,214 reports, January 2023 to October 2026 | Reported crime and front-page flags |
+| [SAPD Arrests](https://data.sanantonio.gov/dataset/sapd-arrests) | 212,738 rows in 136,158 arrest reports, January 2023 to October 2026 | Later: counts only |
+| Fire Department Calls for Service | 1.21 million calls, January 2024 to October 2026 | Later: fire and EMS waits |
+| 311 Service Calls | 516,000 requests, a rolling 12 months only | Later: city service response |
+| City map layers | Service areas, council districts, neighboring cities, public safety facilities | Groupings and flags |
+| Census zip-area boundaries | Shapes for 51 zips, pulled for the mockup map | The map |
+| Census population by zip area | 2020 counts for the 51 zips, pulled | Per-resident rates |
+
+Fields in use:
+
+- **Calls:** incident number, response date and time, priority, problem, service area, emergency or non-emergency type, response seconds, weekday, disposition group, disposition type, postal code.
+- **Offenses:** report ID, report date, NIBRS code name, NIBRS group, crime against (person, property or society), service area, zip code.
+- **Arrests:** report ID, report date, anonymized person ID, offense, severity, service area, zip code.
+
+The city refreshes the files early each month with the prior month's data, and revises them in between. The calls file was last modified November 4 and the offenses file November 24. The city's own [Police Response Dashboard](https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Police-Response-Dashboard) is built on the same files.
+
+## Data quirks
+
+Each quirk below changed a number or a claim during exploration, so each needs a rule in the build.
+
+| Quirk | Handling |
+| --- | --- |
+| Zip is the only location on a record | Every grouping is a set of whole zips |
+| 79 postal codes appear in calls, and 62 have 5,000 or more | Every zip gets a brief. A measure with too few records is marked too few to judge |
+| 210,931 calls (3.2%) list no zip | Count them in city totals, not in any zip |
+| An "Out of Jurisdiction" bucket sits in the zip field | Exclude it from zip counts. It was once miscounted as a zip |
+| One report can list several offenses | Count offenses, which matches the city's totals. Say "offenses", not "reports" |
+| A call is not a crime | Keep calls and offenses in separate sections and wording |
+| About 4 in 10 calls have no usable response time | Report waits only for calls with a recorded arrival, and show that share |
+| Response times under 4 seconds are officer-initiated | Exclude them, as the city does |
+| Emergency calls are rare per zip: 107 timed calls in 78213 in 12 months | Show a median with its count, and no finer percentiles |
+| The "NOR" disposition is not defined in the city's notes | Treated as "no report" for now. Confirm with the city |
+| 30 of the 51 zips have land outside San Antonio | Show a coverage note on those pages. See the Coverage section |
+| Hospitals and police substations draw many reports | Flag zips that contain them |
+| Totals differ from official FBI counts | Say so on the methods page |
+| Recent months get revised | Label the latest month provisional and keep snapshots |
+| Service areas and zips do not nest | Offer them as two separate views |
+| Offense and arrest reports share no IDs | No report-to-arrest link. Side-by-side counts only |
+| DWI arrests are incomplete in the arrests file | Do not publish DWI arrest counts |
+| The 311 file holds only 12 months | Archive it monthly, starting now |
+| History starts in January 2023 | Flags start in February 2024, the first month with 13 months behind it |
+
+## Coverage: where SAPD's data stops
+
+30 of the 51 zips have land outside San Antonio, so SAPD's files cover only part of them. Eight are less than half inside the city. Shares are by land area, not population, measured on November 24, 2026 from the city's boundary layers and Census zip-area shapes.
+
+Who is not in the data:
+
+- **Other cities with their own police.** Sixteen touch these zips: Alamo Heights, Balcones Heights, Castle Hills, China Grove, Elmendorf, Helotes, Hill Country Village, Hollywood Park, Kirby, Leon Valley, Live Oak, Olmos Park, Shavano Park, Terrell Hills, Universal City and Windcrest.
+- **Land outside any city.** This is taken to be unincorporated county land and military bases, which other agencies serve. What each area is has not been checked.
+- **Campus and other police inside the city.** Not measured.
+
+| Zip | In San Antonio | In other cities | Outside any city |
+| --- | --- | --- | --- |
+| 78253 | 3% | None | 97% |
+| 78245 | 16% | None | 84% |
+| 78252 | 19% | None | 81% |
+| 78254 | 29% | Helotes 2% | 69% |
+| 78244 | 40% | None | 60% |
+| 78231 | 42% | Shavano Park 58% | 0% |
+| 78257 | 42% | None | 58% |
+| 78221 | 49% | None | 51% |
+| 78223 | 50% | Elmendorf 1% | 49% |
+| 78233 | 66% | Live Oak 33%, Universal City 1% | 0% |
+| 78209 | 66% | Alamo Heights 18%, Terrell Hills 16% | 0% |
+| 78232 | 69% | Hill Country Village 18%, Hollywood Park 12% | 1% |
+| 78213 | 70% | Castle Hills 28%, Balcones Heights 1% | 0% |
+| 78227 | 71% | None | 29% |
+| 78238 | 77% | Leon Valley 23% | 0% |
+| 78222 | 78% | China Grove 1% | 21% |
+| 78226 | 80% | None | 20% |
+| 78219 | 87% | Kirby 13% | 0% |
+| 78256 | 88% | None | 12% |
+| 78220 | 90% | None | 10% |
+| 78258 | 90% | None | 10% |
+| 78240 | 90% | Leon Valley 10% | 0% |
+| 78212 | 91% | Olmos Park 9% | 0% |
+| 78259 | 92% | None | 8% |
+| 78201 | 92% | Balcones Heights 8% | 0% |
+| 78230 | 96% | Shavano Park 4% | 0% |
+| 78218 | 96% | Windcrest 4% | 0% |
+| 78249 | 97% | Shavano Park 3% | 0% |
+| 78214 | 97% | None | 3% |
+| 78216 | 99% | Castle Hills 1% | 0% |
+
+The other 21 zips are fully inside San Antonio: 78202, 78203, 78204, 78205, 78207, 78208, 78210, 78211, 78215, 78217, 78224, 78225, 78228, 78229, 78235, 78237, 78242, 78247, 78248, 78250 and 78251.
+
+What the site does about it:
+
+- **A coverage note** near the top of every partly covered zip's page, naming the other cities and saying their calls and offenses are not counted.
+- **Flags stay valid.** Each zip is compared with its own past, and its coverage is the same every month.
+- **No per-resident rates** for a partly covered zip. Its population includes people SAPD does not serve.
+- **The map** draws other cities and outside-city land as not covered.
+- **Search** explains coverage when someone types a zip that is mostly outside the city.
+- **The methods page** lists every agency that is not included.
+
+Two of October's three flagged zips are partly covered: 78216 at 99% and 78240 at 90%. This section assumes SAPD's jurisdiction matches the city limits layer.
+
+## Rules and definitions
+
+These are draft rules, version 0. They produced the mockup's figures, and several depend on the open questions at the end.
+
+- **Month:** a calendar month, by report date for offenses and response date for calls. Months are compared per day, so a short month is not marked low, and a page shows the usual range for a month of the same length.
+- **Usual range:** the lowest and highest of the 12 months before last month, per day. This month and last month are both measured against it.
+- **Flag:** a zip is "unusually high" or "unusually low" when this month and last month are both outside the usual range, on the same side, and each sits at least two standard deviations from that 12-month average. The standard deviation is the sample form, which divides by 11. One month outside the range, or two months without that margin, is called "above" or "below" its usual range. It gets a plain marker and counts as normal on the front page. Adopted November 24, 2026, replacing a one-month rule; the test behind the change is recorded below.
+- **Minimum volume:** each measure is judged on its own. Reported crime is judged only if the zip averages 30 or more offenses a month, and 51 zips qualify today. Calls are judged only if the zip averages 30 or more calls a month. A measure below its line is marked "too few to judge": its totals and usual range, with no flags and no breakdowns by type. Wait times appear when a zip has at least 100 timed calls in the last 12 months, and call outcomes appear for call types with at least 50 calls. Both numbers are starting values. The front page counts only zips judged on reported crime. 15 zips fall below the offense line today. No zip is ever missing. All 15 get a brief, however short, including the 7 that average under one offense a month. A zip with no San Antonio police records at all still gets a short page that says so and explains why.
+- **Category minimum:** a category is flagged only above a monthly average still to be set. Without one, "3 forgeries against a usual 0 to 2" gets flagged.
+- **Citywide check first:** test the city total with the same rule before the zips. If the whole city moved, say that once.
+- **Callouts:** at most three per page, ordered by size of departure.
+- **Latest month:** labeled provisional until the next refresh confirms it.
+- **Waits:** for non-emergency calls, the median, the 75th and 90th percentiles, the share over an hour, and the median by hour of call. Emergency calls get a median and a count.
+- **Stored form:** waits are saved as histograms per zip and month, so any set of zips can be combined correctly. Medians cannot be averaged.
+- **Outcomes:** the share of calls ending in a written report, no report, or a cancellation, by call type.
+- **Comparisons:** a zip against its own past first, and against the city as rates of change second. Per-resident rates are shown only for zips fully inside San Antonio.
+- **Category names:** plain words mapped from the city's codes, such as Theft for Larceny/Theft and Burglary for Breaking and Entering. The full mapping table is still to be written.
+
+### How the flag rule was tested
+
+Run on November 24, 2026, on reported offenses for the 51 judged zips, January 2025 to October 2026. Each figure is flags a month, set against the number chance alone would give with nothing going on.
+
+- One month outside the range and two standard deviations out, the old rule: 4.0 against 3.9. Lows outnumbered highs 63 to 24, and February 2025 marked 14 zips low.
+- The same rule per day: 4.2 against 3.9. February's bunching went away, but 31-day winter months took it up.
+- Three standard deviations, per day: 0.9 against 0.8.
+- Judging zips against the city when the city itself is flagged: 3.8 against 3.9.
+- Two months running, per day, the rule adopted: 1.1 against 0.3. Of 22 flags that could be followed, 15 were still more than one standard deviation out the next month. 9 of 22 months flag nothing, and the worst has 5.
+- One month outside the range with no other test: 8.05 against 7.85.
+
+Lows still outnumber highs under the adopted rule, 19 to 6, because the citywide trend is down.
+
+The scripts behind this test are in the project repository, under scripts: flag_test.py, flag_null.py and flag_fixes.py.
+
+## Screens and controls
+
+Every screen of the first version is mocked up. Compare waits for version 1.1.
+
+| Screen | What it holds | Status |
+| --- | --- | --- |
+| Front page | The month's verdict sentence, a line on the city, a map with flagged zips lit, a row per flagged zip, a zip search. In a month with nothing unusual, about 4 months in 10: the headline says all were normal, then come any zips that are no longer unusual, the zips outside their range that month with a note that they are not flagged, and a link to the full list of zips as the receipt | Mocked up for October 2026, with three flags, and for July 2026, with none |
+| Zip brief | Summary sentences, reported crime, calls, waits, how calls end, comparison with the city, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge |
+| Receipt | The claim, its numbers, the rule, what was counted, the source with a live link to the records, caveats, the date | Mocked up for 78216, unusually low two months running |
+| Compare | Two or three zips or groups side by side | Not designed |
+| Methods | Every rule, mapping and known limit on one page | Mocked up; the full names table is still to come |
+| FAQ | Eight plain questions with short answers that link to the methods page, the About page or a receipt | Mocked up |
+| About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up; contact address and code link still to come |
+| Corrections log | Corrections, city revisions and rule changes, newest first, each with what was published and what stands now | Mocked up with sample entries |
+
+Controls:
+
+- **Where:** tap the map or type a zip.
+- **When:** any month from January 2023. Flags start in February 2024.
+- **Compare:** add up to two more zips or groups.
+- **Share:** one Share link on each brief and each receipt. It opens the phone's share sheet, or copies the link on a desktop. No social logos and no third-party scripts.
+
+Groupings, from most to least solid:
+
+1. The whole city.
+2. SAPD's seven service areas: West, Prue, South, North, East, Central and Downtown. Every record is already tagged with one.
+3. Build your own: a set of zips saved in the link.
+4. Named sides of town, offered as presets. These are editorial definitions and must be published as zip lists.
+
+Every zip, month and receipt has a permanent address, and a shared link previews the one-line finding with its count and usual range. The site is designed for phones first.
+
+Each zip brief carries a small locator map under its masthead. It shows the zip in solid black, any part outside San Antonio hatched and named, two or three highways, the adjacent zips as links, and an inset of the whole city. The monthly job draws it as a static image from Census zip shapes, the city's boundary files and Census primary roads. It has no pan or zoom.
+
+A shared link shows a preview card. Its title is the finding with the count and usual range, for example "78216: 411 offenses reported in October, below its usual 443 to 583 for a second month". Its description adds one fact and says each zip is compared only with its own past and this is not a ranking. Its picture is the page's share image once those exist; until then every link shows one plain site image.
+
+## Design direction: Almanac
+
+The site looks like a small printed almanac: serif type on warm paper, black rules and one red accent. Chris chose it on November 24, 2026 over two other directions, Signal (transit signage) and Ledger (a printed receipt). The Almanac screens in the [mockup](../design/README.md) are the visual contract, and the [SA Zips design system](../design/design-system/README.md) holds the tokens.
+
+Principles:
+
+- Words lead. Every screen opens with a sentence headline, and charts back it up.
+- Ink on paper. Red marks only "unusually high". This month and last month are ink unless the zip is flagged. Navy marks only "unusually low".
+- Shape as well as color. High is a circle and low is a square, so a flag never depends on color alone.
+- Rules and space, not cards. No shadows, gradients, rounded cards, pill badges, emoji or decorative icons.
+- Phone first. One column, 480 px at most, touch targets at least 44 px.
+
+Colors, on a paper background of #F3F0E8:
+
+| Token | Hex | Use | Contrast on paper |
+| --- | --- | --- | --- |
+| ink | #15130F | Text, rules, usual-range band, an unflagged current month | 16.3 to 1 |
+| ink-soft | #4A463D | Captions and labels | 8.3 to 1 |
+| red | #C8321A | Unusually high only: marker and flagged bar | 4.7 to 1 |
+| red-text | #B32A14 | Kickers and link hover | 5.7 to 1 |
+| navy | #1E3A5F | Unusually low only: marker and flagged bar | 10.1 to 1 |
+| bar | #857F71 | Earlier-month bars, chart axes | 3.5 to 1 |
+| hairline | #BDB7A8 | Row dividers, decorative only | 1.8 to 1 |
+| fill | #E7E1D3 | Normal zips on the map | 1.1 to 1 |
+
+Text needs 4.5 to 1 and chart marks need 3 to 1. The bar color was darkened from the first mockup's #9A9486, which reached only 2.7 to 1.
+
+Type:
+
+| Role | Face | Size |
+| --- | --- | --- |
+| Masthead | Fraunces 700 | 68 px |
+| Headline | Fraunces 600 | 37 px |
+| Section heading | Fraunces 600 | 26 px |
+| Zip and count numerals | Fraunces 600 | 34 and 28 px |
+| Body | Newsreader 400 | 18 px, line height 1.45 |
+| Captions | Newsreader italic | 15 px |
+| Labels and kickers | Libre Franklin 700, capitals, 0.14 em tracking | 11 to 12 px |
+
+Components: masthead with a double rule, kicker and headline, ruled section label with a count, zip row with its range bar, monthly bars, the boxed "How we know" teaser and a footer note.
+
+Fonts: all three faces are open-licensed (SIL Open Font License). Proposed: self-host them so the site makes no third-party requests.
+
+## Spanish
+
+The site is built in English and Spanish from the first version, and Spanish goes live once a fluent reader has reviewed the wording. Decided November 24, 2026.
+
+- Every word on the site lives in one strings file per language. Summary sentences are filled from templates in each language, never machine-translated at build time.
+- Spanish pages mirror the English ones under /es/, for example /es/78213/2026-10. A language link sits in the masthead strip of every page.
+- The fixed terms are reviewed first: usual range, unusually high, unusually low, above its usual range, below its usual range, offenses reported, and the category names.
+- Layouts leave slack, because Spanish runs longer than English.
+- Numbers keep U.S. formatting in both languages.
+
+This relies on templated summary sentences, which is still an open question. If they end up model-written, each language needs its own generation and its own check.
+
+## Agent access
+
+Every page has a data file and a plain-text copy beside it, so AI agents and other tools can read and quote the site correctly. Decided November 24, 2026.
+
+- Addresses are predictable, for example /78213/2026-10.json and /78213/2026-10.txt beside /78213/2026-10. Each page links to its two copies.
+- Each copy carries the page's figures, usual ranges, flags and receipt links, in both languages.
+- Each copy also carries the caveats: this is not a ranking, how much of the zip San Antonio police cover, the latest month is provisional, and offenses are reports, not convictions. An agent that quotes a number then has the context with it.
+- Each copy names its source, the date it was computed and how to cite it.
+- Pages are static, with every word in the page as text, so a plain fetch gets everything. Map labels are text too.
+- An llms.txt index at the site root lists the address patterns and the definitions. It is a proposed convention, so nothing depends on it.
+
+## How it runs
+
+A monthly job turns the city's files into small summary files, and the website only displays them.
+
+1. After the city's monthly refresh, pull the calls and offenses files through the city's query service.
+2. Save a dated snapshot of what was pulled.
+3. Compute for each zip and month: counts, usual ranges, flags, wait histograms, outcomes and receipts.
+4. Compare against the previous snapshot. Where a published figure changed, write a revision note.
+5. A person reviews the month's flags before anything is published.
+6. Write the summaries as static files in both languages, with a data file and a text copy beside each page, and rebuild the site.
+7. Publish to a static host.
+
+No server runs when someone visits. The site calls the city's service only when a reader opens the records link on a receipt.
+
+The language, site generator, host and map library are not chosen. The exploration used Python against the city's query service, which handled filtered pulls and citywide aggregates over 6.58 million rows. The exploration scripts, the mockups and the design system are kept in the project's GitHub repository, MrZoller/sa-zips.
+
+## Trust and corrections
+
+Every figure can be traced to the city's records, and every rule is public.
+
+- **Receipts** on every claim, in one format.
+- **A methods page** with all rules, category mappings and known limits.
+- **Open code,** so anyone can rerun the monthly job.
+- **Dates on everything:** each page shows the date of the city file it was computed from.
+- **A corrections log,** fed by the revision notes. Each monthly refresh gets one entry that counts the published figures that moved, with the full list in a data file. A change that alters a verdict gets its own line, with the number before and after. Rule changes are logged too. Entries are never edited or removed; a wrong entry is corrected by a new one.
+- **A standing statement** that this is not a ranking of safe or dangerous places, and that the site is independent of the city.
+- **Attribution** to Open Data SA on every page, as the license requires.
+
+Wording standards:
+
+- "Offenses reported" and "calls". Never "crimes" for calls.
+- "Unusually high" or "unusually low" for flags, always relative to the zip's own range.
+- Never "safest", "most dangerous" or similar.
+
+Before launch, ask the city's Integrated Community Safety Office to confirm the definitions the site relies on.
+
+## About, contact and corrections
+
+The site names its maker, takes mail through a project address, and treats corrections as a public record. Being useful comes first; standing as public work under the maker's name comes second. The site is not monetized.
+
+About page:
+
+- The maker's name, Chris Zoller, with one line on who he is by trade and why he built the site. The name links to zoller.ai.
+- A plain statement that the site is independent and non-commercial, with no ads and nothing for sale.
+- Links to the open code and the methods page.
+- No employer named. Everything runs on personal accounts.
+- A short credit in the footer of every page.
+
+Contact:
+
+- One project address on sazips.com, forwarded to an inbox already in use. The exact address is still to be chosen.
+- No personal email address, phone number or street address anywhere on the site.
+
+Corrections:
+
+- A "Report a problem" link on every receipt, pre-filled with the zip, month and claim.
+- Two cases, stated on the page. If the site's math is wrong, it is fixed and logged. If the city's data is wrong, the reader is pointed to the city.
+- Reader-reported fixes go in the same public corrections log as the revision notes.
+- Any promise about response time stays modest. This is a personal project.
+
+## FAQ
+
+The site has one FAQ page with eight questions, linked from the footer of every page. Decided November 24, 2026. The answers below are a first draft.
+
+- Each answer is two or three sentences and links to the methods page, the About page or a receipt for depth, so nothing is explained twice.
+- The answers live in the strings file, so they exist in both languages and in the plain-text copy.
+- Counts and dates inside an answer are filled in by the build, never typed by hand.
+1. **Is this an official city or police site?** No. SA Zips is independent and is not affiliated with the City of San Antonio or the San Antonio Police Department. It is a non-commercial project by Chris Zoller, built on data the city publishes.
+2. **Where does the data come from?** From two files the San Antonio Police Department publishes on Open Data SA, the city's open data site: Calls for Service and Offenses. The city licenses them for reuse with credit. Map shapes come from the U.S. Census Bureau and the city.
+3. **How often is it updated, and can numbers change?** Once a month, after the city refreshes its files early in the month. The latest month is marked provisional, because the city keeps revising its files. When a figure the site has published changes, the corrections log records it.
+4. **What do "usual range" and "unusually high" mean?** A zip's usual range is the lowest and highest count from its own past year. A zip is unusually high or unusually low when it is outside that range two months running, by a wide margin both times. One month outside is called above or below its usual range and is not flagged, because about eight zips land there every month by chance. The methods page has the exact rule.
+5. **Why does my zip say "too few to judge", or show only part of the zip?** Every zip where San Antonio police have recorded offenses has a brief. Where a zip averages fewer than 30 offenses a month, its crime figures are marked too few to judge and are never flagged, because small counts swing too much. Many zips also reach into other cities, such as Castle Hills or Alamo Heights, which have their own police. Only the San Antonio part is counted, and each brief's map shows what is left out.
+6. **Which zip is safest?** SA Zips does not rank zips and never calls one safe or dangerous. Counts depend on how many people live, work and visit in a zip and on how much police activity there is, so zips cannot be compared fairly with each other. Each zip is compared only with its own past.
+7. **How can I check a number myself?** Every claim has a "How we know" link. It opens a receipt with the months behind the number, what was counted, and a link to the same records on the city's site.
+8. **Where can I get more detail, or report an error?** The methods page explains every rule, and the city's [Police Response Dashboard](https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Police-Response-Dashboard) is built on the same files. To report an error, use the "Report a problem" link on any receipt. A mistake in the site's math is fixed and logged, and for a mistake in the city's data the page points you to the city. This site cannot take crime reports, so contact San Antonio police for that.
+
+## Phases
+
+The first version covers offenses and calls for zips and the city. Everything else waits.
+
+| Phase | What is in it |
+| --- | --- |
+| Now | Settle the open questions. Validate the rules over history. Start archiving the 311 file monthly |
+| Version 1 | Offenses and calls. Zips and the city. Front page, zip brief, receipts, month picker, methods page, FAQ, permanent addresses, a data file and text copy of every page. Built in English and Spanish; Spanish goes live once its wording is reviewed |
+| Quiet period | Run two or three monthly cycles before sharing widely, to see whether flags survive the city's revisions |
+| Version 1.1 | Service areas, build-your-own groups, compare, per-resident rates |
+| Version 2 | Fire and EMS tab, 311 tab, arrest counts |
+| Later | Email alert, share images, named sides of town |
+
+First readers come from low-key channels: a post in r/sanantonio, per-zip links that preview well, the owner's own neighborhood, and a request to list the site on the city portal's showcase.
+
+## Open questions
+
+Ten decisions are still open, and the six ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
+
+- [ ] What does the "NOR" disposition mean exactly? It decides every "ended with no report" figure. Ask the city.
+- [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
+- [ ] What is the minimum count for flagging a category?
+- [ ] How does the citywide check change zip flags when the whole city moves?
+- [x] One definition of usual range. The 78213 brief mockup uses a 10th-to-90th percentile band for calls, while receipts use lowest to highest. Pick one.
+- [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
+- [ ] How provisional is the latest month? Only saved snapshots will show how much late filing there is.
+- [ ] Which zip lists define West Side, South Side and the other named sides?
+- [ ] Are the summary sentences templated or model-written? If model-written, they must be generated from the computed figures and checked.
+- [ ] Name and domain: SA Zips and sazips.com. Availability is not verified.
+- [ ] Language, site generator, host and map library.
+- [x] Mockup fixes: the 78213 summary does not mention crime, and its "Lowest in 2 years" label disagrees with the flag rule, which calls that month normal.
+- [x] Spanish: offer the site in Spanish as well as English? Templated sentences would make it cheap, but the wording needs a fluent reviewer.
+- [x] Agent access: publish a data file and a plain-text copy beside every page, each carrying the same caveats, so AI agents can read and quote the site correctly?
+- [ ] Who reviews the Spanish wording before it goes live?
+- [x] Should "too few to judge" be decided per measure? 78239 averages 25 offenses a month but 295 calls, with 2,326 timed calls in the last 12 months. The page-level rule hides its waits and call outcomes.
+
+## Worked example: October 2026
+
+The build should reproduce these figures, which came from the city's files as of November 24, 2026.
+
+Citywide:
+
+- 10,593 offenses in October 2026, against 11,587 in October 2025.
+- 109,727 offenses from January through October 2026, matching the city's published total.
+- 138,193 calls in October 2026, against 145,521 in October 2025.
+- Non-emergency wait over the last 12 months: median 17:34, 90th percentile 66:18.
+- 48 of 51 zips normal and 3 flagged. Nine of the 48 were outside their usual range in October alone.
+
+Flagged zips, by offenses:
+
+| Zip | Service area | September | October | Usual range for October | Flag |
+| --- | --- | --- | --- | --- | --- |
+| 78235 | South | 62 | 82 | 22 to 62 | High |
+| 78216 | North | 387 | 411 | 443 to 583 | Low |
+| 78240 | Prue | 224 | 247 | 269 to 334 | Low |
+
+Zip 78213:
+
+- 171 offenses, 5.5 a day. The usual range is 6.4 to 8.6 a day, which is 197 to 265 for a 31-day month, and October is past the flag line of 5.6. September's 201 was inside its range, so the zip is not flagged. The brief calls it below its usual range.
+- 2,041 calls, down 16.8% from October 2025. The usual range for October is 1,993 to 2,453, so it is inside. September's 1,859 was below its range.
+- Non-emergency wait over the last 12 months: median 17:22, 90th percentile 67:52, from 14,714 timed calls.
+- City non-emergency wait over the same 12 months: median 17:34, 90th percentile 66:18. The brief compares the two and does not rank zips.
+
+Zip 78216 receipt:
+
+- The 12 months before the pair, September 2025 to August 2026, in offenses a day: 18.8, 16.0, 18.0, 16.4, 14.3, 17.7, 16.9, 16.4, 16.6, 15.4, 15.9, 15.5. The average is 16.5 and the flag line is 14.0.
+- September 2026: 387 offenses, 12.9 a day. October 2026: 411 offenses in 379 reports, 13.3 a day. They are the zip's two lowest months since January 2023.
+- Theft in October: 147, against a usual 179 to 240.
+- 78205, the earlier receipt example, had 354 offenses in October against a usual 214 to 311, and 306 in September against a usual 208 to 301. September was not two standard deviations out, so 78205 now reads above its usual range.

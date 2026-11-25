@@ -1,1 +1,78 @@
-# sa-zips
+# SA Zips
+
+SA Zips turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal, and every claim has a receipt one tap behind it.
+
+**Status, November 25, 2026: design phase.** The spec, the mockups and the exploration scripts are here. The monthly job and the site itself are not built yet.
+
+![The front page, a zip brief and a receipt](design/screens/overview.png)
+
+## What the site will do
+
+- **Front page.** One sentence on the month, such as "48 of 51 zip codes had a normal October. Three didn't."
+- **A brief for every zip.** Reported crime, police calls, wait times and how calls end, each compared with the zip's own past year.
+- **A receipt for every claim.** The months behind the number, the rule that flagged it, and a link to the same records on the city's site.
+- **No rankings.** Zips are never compared with each other or called safe or dangerous. The data is by zip code only, with no addresses and nothing about any person.
+
+## What is in this repository
+
+| Path | What it holds |
+| --- | --- |
+| [`docs/spec.md`](docs/spec.md) | The product spec: principles, data sources, rules, screens, phases and open questions |
+| [`docs/flag-rule-test.md`](docs/flag-rule-test.md) | How the rule for "unusual" was tested, and why it takes two months running |
+| [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files |
+| [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
+| [`scripts/`](scripts/README.md) | Exploration scripts that fetch the city's data, apply the rules and draw the maps |
+| [`CLAUDE.md`](CLAUDE.md) | Short working notes for coding agents |
+
+## The rule, in brief
+
+Each zip is measured against its own past, per day, so a short month is not marked low.
+
+- **Usual range:** the lowest and highest of the 12 months before last month.
+- **Unusually high or low:** this month and last month are both outside that range, on the same side, and each is at least two standard deviations from the 12-month average.
+- **Above or below its usual range:** outside the range, but not for two months running. It is not flagged. About 8 of 51 zips land here every month by chance.
+- **Too few to judge:** the zip averages fewer than 30 a month of that measure.
+
+A one-month version of this rule flagged about as many zips as chance alone would. [The test](docs/flag-rule-test.md) has the numbers.
+
+## Data
+
+All police data comes from [Open Data SA](https://data.sanantonio.gov/), the City of San Antonio's open data site, under a Creative Commons Attribution license.
+
+- [SAPD Offenses](https://data.sanantonio.gov/dataset/sapd-offenses): reported crime.
+- [SAPD Calls for Service](https://data.sanantonio.gov/dataset/sapd-calls-for-service): calls, wait times and how calls end.
+- Zip code shapes and roads come from the U.S. Census Bureau. City limits come from the city's map layers.
+
+No data is committed here. The scripts fetch it into `data/`, which git ignores.
+
+## Running the exploration scripts
+
+The scripts are written to be run from the repository root.
+
+```
+pip install -r requirements.txt
+
+# every offense's zip and date, about 560,000 rows
+python scripts/fetch_cols.py data/off/off_all.json f36bb931-8fb4-481c-83d9-a3589108bb20 "Zip_Code,Report_Date"
+
+# the test of the flag rule
+python scripts/flag_test.py
+python scripts/flag_null.py
+python scripts/flag_fixes.py
+```
+
+[`scripts/README.md`](scripts/README.md) lists every script and what it needs.
+
+## What comes next
+
+The phases are set out in the [spec](docs/spec.md#phases). In short:
+
+1. Settle the remaining open questions and choose the language, site generator and host.
+2. Build version 1: offenses and calls, zips and the city, in English and Spanish.
+3. Run two or three monthly cycles quietly, to see how much the city revises its files, before sharing the site widely.
+
+## About
+
+SA Zips is an independent, non-commercial project by [Chris Zoller](https://zoller.ai). It is not affiliated with the City of San Antonio or the San Antonio Police Department.
+
+No license has been chosen for this repository yet.

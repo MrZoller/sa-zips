@@ -1,0 +1,81 @@
+# Scripts
+
+These are the exploration scripts from the design phase. They fetched the city's data, worked out every figure in the mockups, tested the flag rule and drew the maps. They are not the production pipeline: most were written for one question, and several have the month under study (October 2026) written into them.
+
+Run them from the repository root. Data goes in `data/` and working output in `work/`; git ignores both.
+
+```
+pip install -r requirements.txt
+```
+
+## Fetching data
+
+All police data comes from the city's query service at `https://data.sanantonio.gov/api/3/action/`.
+
+| Script | Usage | What it fetches |
+| --- | --- | --- |
+| `fields.py` | `python scripts/fields.py` | Lists the portal's police datasets and their fields |
+| `fetch_cols.py` | `fetch_cols.py <out.json> <resource id> "<fields>"` | Chosen columns for every row of a file |
+| `fetch_res.py` | `fetch_res.py <out.json> <resource id> <field> <value>` | Every row of a file where one field has one value |
+| `fetch_off.py` | `fetch_off.py <out dir> <zip> [<zip> ...]` | All offense records for each zip, as `off_<zip>.json` |
+| `fetch_zip.py` | `fetch_zip.py <out dir> <zip>` | All calls for one zip, as `cfs_<zip>.json` |
+| `fetch_geo.py` | `fetch_geo.py <flags.json> <out.geojson>` | Census zip shapes for the zips in a flags file |
+| `fetch_bounds.py` | `fetch_bounds.py <out dir> <flags.json>` | City limits, the other cities, and finer zip shapes |
+| `fetch_small.py` | `fetch_small.py <out dir> <zip>` | Zip shapes around one zip, for a locator map |
+| `fetch_roads.py` | `fetch_roads.py <zcta.geojson> <out dir> <zip>` | Census primary and secondary roads around a zip |
+
+Resource ids: SAPD Offenses is `f36bb931-8fb4-481c-83d9-a3589108bb20` and SAPD Calls for Service is `9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5`.
+
+The files the later scripts expect:
+
+```
+python scripts/fetch_cols.py data/off/off_all.json f36bb931-8fb4-481c-83d9-a3589108bb20 "Zip_Code,Report_Date"
+python scripts/fetch_off.py data/off 78213 78216 78240 78235
+python scripts/fetch_zip.py data/sapd 78213
+python scripts/fetch_zip.py data/small 78239
+```
+
+## Rules and figures
+
+| Script | What it does |
+| --- | --- |
+| `rules2.py` | Applies the adopted rule to October 2026: the city, every zip, and calls for 78213 and 78239. Writes `work/flagtest/rules2.json` and the flag list for the map |
+| `receipt2.py` | Works out the receipt for 78216: month by month, by offense type, reports counted |
+| `quiet.py [YYYY-MM]` | Counts flags month by month under the adopted rule. Given a month, it also lists that month's zips outside their range and any that are no longer flagged |
+| `coverage.py <bounds dir> <out.json>` | Measures how much of each zip lies inside San Antonio, in other cities, or outside any city |
+
+## Testing the flag rule
+
+`flag_test.py`, `flag_null.py` and `flag_fixes.py` are the test written up in [`docs/flag-rule-test.md`](../docs/flag-rule-test.md). Run them in that order; the second reads what the first writes.
+
+## Maps
+
+| Script | Usage | What it draws |
+| --- | --- | --- |
+| `mkmap_styles.py` | `mkmap_styles.py <zips.geojson> <flags.json> <out dir>` | The front-page map in three styles; `map-almanac.svg` is the one in use |
+| `mkmap_quiet.py` | `mkmap_quiet.py <zips.geojson> <flags.json> <out dir> <quiet.json>` | The same map with a dot on each zip listed under `dots` |
+| `mklocator.py` | `mklocator.py <zcta dir> <roads dir> <out dir> <zip> '<config json>'` | A locator map for one zip: the zip in black, land outside San Antonio hatched, highways, and a list of label positions |
+| `mkmap.py` | `mkmap.py <zips.geojson> <flags.json> <out.svg>` | The first front-page map, since replaced |
+
+## Other
+
+| Script | What it does |
+| --- | --- |
+| `render_boards.py` | Renders mockup screens at phone width with the real fonts. See [`design/README.md`](../design/README.md) |
+| `spec_pdf_to_md.py <spec.pdf> <out.md>` | Turns a PDF export of the planning doc into Markdown. It produced `docs/spec.md` |
+| `explore.py`, `analyze.py`, `extra.py` | First looks at one zip's calls file: volumes, waits, call types and outcomes |
+| `off.py` | A first look at one zip's offenses file |
+| `glance.py`, `flags_out.py` | The first citywide pass over offenses, under the one-month rule that has since been replaced |
+
+## `one-off/`
+
+These ran once and will not run again as they stand.
+
+- `brief_rules.py` worked out the 78213 brief under the first rule.
+- `rework_a.py`, `rework_b.py`, `rework_c.py` and `mk_quiet.py` rewrote the mockup files in place when the rule changed. They look for text that the rewrite itself replaced. They are kept because they show how each figure on the screens was produced from the rule output.
+
+## Known gaps
+
+- The month under study is written into `rules2.py` and `receipt2.py`.
+- Calls for 78213 and 78239 sit in two different folders, `data/sapd` and `data/small`, for no good reason.
+- There is no script yet that saves a dated snapshot of the city's files, which the monthly job will need in order to see revisions.

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SA Zips front page, Almanac</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Libre+Franklin:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F0E8}
+a{color:#15130F}a:hover{color:#B32A14}
+a.btn:hover{color:#F3F0E8}
+input::placeholder{color:#4A463D;opacity:1}
+.m{flex:1;background:#857F71}
+.m.now{background:#1E3A5F}
+</style>
+</helmet>
+<div style="background: #F3F0E8; color: #15130F; font-family: Newsreader, Georgia, serif; padding: 6px 20px 36px; box-sizing: border-box">
+<div style="max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+
+<header style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid #15130F"><span>San Antonio, Texas</span><span>October 2026</span><a href="#es" lang="es" hreflang="es" style="display: flex; align-items: center; min-height: 44px; font-weight: 700">Español</a></div>
+<div style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 68px; line-height: 0.95; letter-spacing: -0.03em; text-align: center; padding-top: 4px">SA Zips</div>
+<div style="font-style: italic; font-size: 17px; text-align: center">Police data, zip by zip</div>
+<div style="border-top: 4px double #15130F"></div>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 5px">
+<span style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">Month</span>
+<button type="button" style="height: 44px; border: 1px solid #15130F; background: transparent; border-radius: 0; padding: 0 12px; font-family: Newsreader, Georgia, serif; font-size: 17px; color: #15130F; display: flex; align-items: center; justify-content: space-between; gap: 8px">October 2026<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#15130F" stroke-width="1.5" stroke-linecap="square"><path d="M3 6l5 5 5-5"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<label for="zipfind-almanac" style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">Find a zip</label>
+<input id="zipfind-almanac" type="text" inputmode="numeric" placeholder="78213" style="height: 44px; box-sizing: border-box; width: 100%; border: 1px solid #15130F; background: transparent; border-radius: 0; padding: 0 12px; font-family: Newsreader, Georgia, serif; font-size: 17px; color: #15130F">
+</div>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #B32A14">The month at a glance</div>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 37px; line-height: 1.06; letter-spacing: -0.015em">48 of 51 zip codes had a normal October. Three didn't.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.45">Citywide there were 10,593 offenses reported, inside the usual range and down 9% from last October.</p>
+</section>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #15130F; padding-top: 14px">
+<img src="/_blob/e8164dec9c12d08118cd33a36ccca4eb" alt="Map of San Antonio zip codes. Unusually high: 78235. Unusually low: 78216 and 78240. The other 48 are normal." style="width: 100%; height: auto; display: block">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 12px; font-weight: 500; color: #4A463D">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #C8321A"></span>Unusually high</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; background: #1E3A5F"></span>Unusually low</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; background: #E7E1D3; border: 1px solid #15130F; box-sizing: border-box"></span>Normal</span>
+</div>
+<figcaption style="font-style: italic; font-size: 15px; line-height: 1.4; color: #4A463D">Each zip is judged against its own past year, never against other zips.</figcaption>
+</figure>
+
+<section style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase"><span>Unusually high</span><span style="flex: 1; border-top: 1px solid #15130F"></span><span>1</span></div>
+<a href="#receipt" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 0; text-decoration: none; color: #15130F">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -0.01em">78235</span><span style="font-style: italic; font-size: 15px; color: #4A463D">South</span></div><div style="text-align: right"><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1">82</span></div></div>
+<div aria-hidden="true" style="position: relative; height: 11px"><div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 1px solid #857F71"></div><div style="position: absolute; left: 21.5%; width: 39.0%; top: 3px; height: 5px; background: #15130F"></div><div style="position: absolute; left: calc(80.0% - 6px); top: 0; width: 11px; height: 11px; border-radius: 50%; background: #C8321A; box-shadow: 0 0 0 2px #F3F0E8"></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 12px; font-weight: 500; color: #4A463D"><span>Usual range 22 to 62. September was above its range too.</span><span style="font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #15130F; text-decoration: underline">How we know</span></div>
+</a>
+
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 8px"><span>Unusually low</span><span style="flex: 1; border-top: 1px solid #15130F"></span><span>2</span></div>
+<a href="AlmanacReceipt.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 0; border-bottom: 1px solid #BDB7A8; text-decoration: none; color: #15130F">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -0.01em">78216</span><span style="font-style: italic; font-size: 15px; color: #4A463D">North</span></div><div style="text-align: right"><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1">411</span></div></div>
+<div aria-hidden="true" style="position: relative; height: 11px"><div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 1px solid #857F71"></div><div style="position: absolute; left: 60.8%; width: 19.2%; top: 3px; height: 5px; background: #15130F"></div><div style="position: absolute; left: calc(56.4% - 6px); top: 0; width: 11px; height: 11px; background: #1E3A5F; box-shadow: 0 0 0 2px #F3F0E8"></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 12px; font-weight: 500; color: #4A463D"><span>Usual range 443 to 583. September was below its range too.</span><span style="font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #15130F; text-decoration: underline">How we know</span></div>
+</a>
+<a href="#receipt" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 0; text-decoration: none; color: #15130F">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -0.01em">78240</span><span style="font-style: italic; font-size: 15px; color: #4A463D">Prue</span></div><div style="text-align: right"><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1">247</span></div></div>
+<div aria-hidden="true" style="position: relative; height: 11px"><div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 1px solid #857F71"></div><div style="position: absolute; left: 64.4%; width: 15.6%; top: 3px; height: 5px; background: #15130F"></div><div style="position: absolute; left: calc(59.2% - 6px); top: 0; width: 11px; height: 11px; background: #1E3A5F; box-shadow: 0 0 0 2px #F3F0E8"></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 12px; font-weight: 500; color: #4A463D"><span>Usual range 269 to 334. September was below its range too.</span><span style="font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #15130F; text-decoration: underline">How we know</span></div>
+</a>
+<p style="margin: 0; font-style: italic; font-size: 15px; line-height: 1.4; color: #4A463D">The dark band on each bar is the zip's usual range. The mark is October.</p>
+</section>
+
+<section style="border: 1px solid #15130F; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">How we know · 78216</div>
+<div role="img" aria-label="Offenses a day in 78216 over fourteen months. The last two, September and October, are the lowest." style="height: 56px; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid #15130F">
+<div class="m" style="height: 56px"></div><div class="m" style="height: 48px"></div><div class="m" style="height: 54px"></div><div class="m" style="height: 49px"></div><div class="m" style="height: 42px"></div><div class="m" style="height: 53px"></div><div class="m" style="height: 50px"></div><div class="m" style="height: 49px"></div><div class="m" style="height: 49px"></div><div class="m" style="height: 46px"></div><div class="m" style="height: 47px"></div><div class="m" style="height: 46px"></div><div class="m now" style="height: 38px"></div><div class="m now" style="height: 39px"></div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.45">September and October were each lower than any of the twelve months before them, and well below their average.</p>
+<a href="AlmanacReceipt.dc.html" style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; min-height: 44px">See the full receipt</a>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #15130F; padding-top: 14px">
+<div style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">Everything else</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.45">The other 48 zip codes were not unusual. Nine of them were outside their usual range in October alone. About eight are in any month, by chance.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.45">Pick a zip to see its full brief.</p>
+<a class="btn" href="AlmanacBrief.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; background: #15130F; color: #F3F0E8; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; text-align: center">See an example brief: 78213</a>
+</section>
+
+<footer style="border-top: 1px solid #15130F; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.45; color: #4A463D">
+<div style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #15130F">How to read this</div>
+<div>A flag means the zip was outside its own usual range two months running, by a wide margin both times.</div>
+<div>It is a reason to look closer, not a verdict. Small zips can jump on a handful of reports.</div>
+<div>Counts are offenses reported to San Antonio police. Months are compared per day, and recent months can still change.</div>
+<div>This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. Independent, not affiliated with the City of San Antonio.</div>
+<nav aria-label="Site" style="display: flex; flex-wrap: wrap; gap: 0 18px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase"><a href="AlmanacFaq.dc.html" style="display: flex; align-items: center; min-height: 44px">Questions</a><a href="AlmanacAbout.dc.html" style="display: flex; align-items: center; min-height: 44px">About</a><a href="AlmanacMethods.dc.html" style="display: flex; align-items: center; min-height: 44px">Methods</a><a href="AlmanacCorrections.dc.html" style="display: flex; align-items: center; min-height: 44px">Corrections</a></nav>
+<div style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 12px; line-height: 1.6; font-weight: 500; color: #4A463D">A project by <a href="https://zoller.ai">Chris Zoller</a>.</div>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2468}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
