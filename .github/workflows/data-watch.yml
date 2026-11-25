@@ -1,0 +1,113 @@
+name: Daily data watch
+
+# Once a day, ask the city's query service how many records its police files
+# hold for every zip and month, and write down what changed. The record goes
+# to the watch-data branch. Nothing is published. See watch/README.md.
+
+on:
+  schedule:
+    # 23:17 UTC is 5:17 pm in San Antonio in winter and 6:17 pm in summer.
+    - cron: "17 23 * * *"
+  workflow_dispatch:
+    inputs:
+      accept_shrink:
+        description: Record a file even if it lost more than a tenth of its rows
+        type: boolean
+        default: false
+  # On a pull request that touches the watch, run it without recording
+  # anything, to prove it still works from GitHub's network.
+  pull_request:
+    paths:
+      - "watch/**"
+      - ".github/workflows/data-watch.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-watch-${{ github.event_name == 'pull_request' && github.ref || 'record' }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # to add to the watch-data branch
+      issues: write # to tell the owner about a new month or a failing watch
+    env:
+      DRY_RUN: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Get the record
+        uses: actions/checkout@v7
+        with:
+          ref: watch-data
+          path: record
+
+      - name: Run the tests
+        run: python3 -m unittest discover -s watch
+
+      - name: Check the city's files
+        id: check
+        env:
+          ACCEPT_SHRINK: ${{ inputs.accept_shrink }}
+        run: |
+          options=()
+          if [ "$DRY_RUN" = "true" ]; then options+=(--dry-run); fi
+          if [ "$ACCEPT_SHRINK" = "true" ]; then options+=(--accept-shrink); fi
+          python3 watch/watch.py record --notices "$RUNNER_TEMP/notices" "${options[@]}"
+
+      - name: Save the record
+        if: ${{ !cancelled() && steps.check.conclusion != 'skipped' && env.DRY_RUN != 'true' }}
+        working-directory: record
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to record."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -F "$RUNNER_TEMP/notices/commit.txt"
+          git push origin HEAD:watch-data
+
+      - name: Tell the owner about a new month
+        if: ${{ !cancelled() && steps.check.conclusion != 'skipped' && env.DRY_RUN != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s "$RUNNER_TEMP/notices/issue-title.txt" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "$(cat "$RUNNER_TEMP/notices/issue-title.txt")" \
+              --body-file "$RUNNER_TEMP/notices/issue-body.md"
+          fi
+
+      # One open issue at a time, so a watch that stays broken does not
+      # open a new issue every day.
+      - name: Tell the owner the watch is failing
+        if: ${{ failure() && env.DRY_RUN != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: The daily data watch is failing
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "in:title \"$TITLE\"" --json number --jq length)
+          if [ "$open" != "0" ]; then
+            echo "An issue is already open."
+            exit 0
+          fi
+          {
+            echo "The daily watch on the city's files failed."
+            echo
+            if [ -s "$RUNNER_TEMP/notices/commit.txt" ]; then
+              sed -e '1,2d' -e 's/^/- /' "$RUNNER_TEMP/notices/commit.txt"
+              echo
+            fi
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "Days without a check leave a gap in the record. Close this issue once the watch runs again."
+          } > "$RUNNER_TEMP/failing.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/failing.md"

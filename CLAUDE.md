@@ -1,14 +1,23 @@
 # SA Zips: working notes
 
-SA Zips will be a mobile-first static website that turns San Antonio's public police data into a plain-language monthly brief for every zip code. This repository is in the design phase: a spec, mockups and exploration scripts. No site code exists yet.
+SA Zips will be a mobile-first static website that turns San Antonio's public police data into a plain-language monthly brief for every zip code. This repository is in the design phase: a spec, mockups and exploration scripts. The one thing that runs is the daily watch on the city's files. No site code exists yet.
 
 ## Where things are
 
 - `docs/spec.md` is the product spec and the source of truth. If code and the spec disagree, say so; do not pick one quietly.
 - `docs/flag-rule-test.md` explains why "unusual" takes two months running.
 - `design/screens/` has an image of every screen. `design/mockups/` has their source. `design/design-system/README.md` is the brand book.
+- `watch/` is the daily watch, described in `watch/README.md`. It uses the standard library only and has tests: `python -m unittest discover -s watch`.
 - `scripts/` holds exploration scripts, described in `scripts/README.md`. Run them from the repository root.
-- `data/`, `work/` and `render/` are local only. The city's data is fetched, never committed.
+- `data/`, `work/`, `render/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there.
+
+## How it is built
+
+- Python, with pages from Jinja2 templates. GitHub Actions runs the jobs. Cloudflare hosts the site. Snapshots of the city's files go to object storage. No map library: maps are static images.
+- The daily watch records and never publishes. It compares counts, because the city's last-modified stamp moves when nothing changed.
+- Nothing reaches `main` or the live site except through a pull request the owner merges.
+- A reviewer agent may report on a pull request. It may not change a number, a sentence or a flag, and it may not publish.
+- The city's firewall refuses some query wording. `substr()` gets an HTTP 403; `LEFT()` passes.
 
 ## Rules that must hold
 

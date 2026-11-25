@@ -2,7 +2,7 @@
 
 SA Zips turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal, and every claim has a receipt one tap behind it.
 
-**Status, November 25, 2026: design phase.** The spec, the mockups and the exploration scripts are here. The monthly job and the site itself are not built yet.
+**Status, November 25, 2026: design phase.** The spec, the mockups and the exploration scripts are here, and a daily watch on the city's files is running. The monthly job and the site itself are not built yet.
 
 ![The front page, a zip brief and a receipt](design/screens/overview.png)
 
@@ -21,6 +21,7 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | [`docs/flag-rule-test.md`](docs/flag-rule-test.md) | How the rule for "unusual" was tested, and why it takes two months running |
 | [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
+| [`watch/`](watch/README.md) | The daily watch: a job that records when the city posts a new month and when it changes an old one |
 | [`scripts/`](scripts/README.md) | Exploration scripts that fetch the city's data, apply the rules and draw the maps |
 | [`CLAUDE.md`](CLAUDE.md) | Short working notes for coding agents |
 
@@ -43,7 +44,19 @@ All police data comes from [Open Data SA](https://data.sanantonio.gov/), the Cit
 - [SAPD Calls for Service](https://data.sanantonio.gov/dataset/sapd-calls-for-service): calls, wait times and how calls end.
 - Zip code shapes and roads come from the U.S. Census Bureau. City limits come from the city's map layers.
 
-No data is committed here. The scripts fetch it into `data/`, which git ignores.
+The city's records are never committed here. The scripts fetch them into `data/`, which git ignores. The daily watch keeps one thing, counts by zip and month, on the [`watch-data`](https://github.com/MrZoller/sa-zips/tree/watch-data) branch.
+
+## The daily watch
+
+The city states no schedule for its files, and its "last modified" stamp moves on days when nothing in the file changed. So once a day a job asks the city's service for the count of records by zip and month, compares it with the day before, and writes down what moved. It publishes nothing. [`watch/README.md`](watch/README.md) explains what it records and why.
+
+## How it will be built
+
+- **Python**, with pages filled in from Jinja2 templates. No map library: every map is a static image.
+- **GitHub Actions** for the daily watch and the monthly job. The monthly job opens a pull request, and nothing is published until the owner merges it.
+- **Cloudflare** for hosting, with dated snapshots of the city's files in object storage.
+
+The [spec](docs/spec.md#how-it-runs) has the reasons and the limits.
 
 ## Running the exploration scripts
 
@@ -67,7 +80,7 @@ python scripts/flag_fixes.py
 
 The phases are set out in the [spec](docs/spec.md#phases). In short:
 
-1. Settle the remaining open questions and choose the language, site generator and host.
+1. Settle the remaining open questions, and let the daily watch build a record of how the city's files change.
 2. Build version 1: offenses and calls, zips and the city, in English and Spanish.
 3. Run two or three monthly cycles quietly, to see how much the city revises its files, before sharing the site widely.
 
