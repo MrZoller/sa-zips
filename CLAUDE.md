@@ -27,7 +27,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - **One rule for unusual, applied to every zip and month.** Months are compared per day. The usual range is the lowest and highest of the 12 months before last month. A zip is unusually high or low only when this month and last month are both outside that range, on the same side, and each is at least two sample standard deviations from that 12-month average. One month outside is "above" or "below" its usual range and is not flagged. Under 30 a month is "too few to judge".
 - **Every claim has a receipt.** A figure on a page must be reproducible from the city's files, with the rule and the source shown.
 - **Say normal when it is.** Most months are. The front page must work in a month with no flags.
-- **The latest month is provisional.** The city revises its files, so published figures that change go in the corrections log.
+- **Every page is dated.** Each page gives the last day its records cover and the day they were pulled, never the city's last-modified stamp. No month is called final or provisional, because the city can change any month at any time. A published figure that changes goes in the corrections log.
 
 ## Voice and look
 

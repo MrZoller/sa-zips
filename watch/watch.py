@@ -411,8 +411,8 @@ def notice(outcomes: list, now: str):
         elif outcome not in arrivals:
             lines += ["", f"Not there yet: {FILES[outcome.name]['title']}, "
                       f"newest record {outcome.reading.last_record}."]
-    lines += ["", "The month is provisional. The watch keeps recording any change to it"
-              " in `changes.csv` on the `watch-data` branch."]
+    lines += ["", "The city can still change this month, like any other. The watch keeps recording"
+              " every change in `changes.csv` on the `watch-data` branch."]
     return title, "\n".join(lines) + "\n"
 
 

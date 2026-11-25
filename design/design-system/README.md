@@ -12,6 +12,7 @@ This system was built from the Almanac front-page mockup on November 24, 2026. I
 - Never rank zips, and never call a zip safe or dangerous. Each zip is compared only with its own past.
 - A number comes with its comparison: the count first, then the usual range.
 - Every claim has a receipt one tap away, labelled "How we know".
+- Date every page: "Records through October 31, 2026, as pulled from the city's files on November 24, 2026." Never call a month final or provisional, because the city can change any month at any time. Never write "last updated" on its own, which does not say whether the site or the data is meant.
 
 ## Color
 
@@ -89,6 +90,7 @@ Written as markup. Sizes are in px.
 - **Name table.** Two columns under `label` headings, split by 1px `hairline` rules: the site's plain word in `body`, then the city's own label in the label face at 13px in `ink-soft`.
 - **Log entry.** On the corrections log, newest first under a section label for each month: the date in `label` at the left and the kind (Correction, City revision or Rule change) in `kicker` at the right, both in `ink`, then a headline in the display face at 24px and a line or two in `body`. Kinds are told apart by their words, never by color.
 - **Before and after.** Two cells side by side, split by a 1px `hairline`: "Published" and "Now" in `label`, each over a `numeral` and its status with the status marker. For a change in wording, two stacked rows labelled "Before" and "Now".
+- **Dates line.** In the footer of the front page and of every brief, above the source credit: "How current this is" in `kicker`, then two sentences in the footer's own text. The first gives the last day the records cover and the day SA Zips pulled them. The second says that a later change by the city goes in the corrections log. On a receipt the first sentence closes the Source paragraph, and the second sits under "Keep in mind". The date is always the site's pull date, never the city's last-modified stamp.
 - **Footer links.** At the end of every page: Questions, About, Methods and Corrections in `kicker` style, underlined, each 44px tall, then the credit line in `label`.
 - **Footer note.** `label` text in `ink-soft` over a 1px `ink` rule.
 
@@ -102,3 +104,4 @@ None. The only marks are the circle, the square and the map, plus a small chevro
 - Don't use pill badges, cards, drop shadows or rounded corners.
 - Don't show a count without its usual range.
 - Don't rank zips.
+- Don't call a month final or provisional. Date it.

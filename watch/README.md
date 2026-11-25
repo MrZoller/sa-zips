@@ -5,8 +5,8 @@ Once a day a job asks the city's query service how many records its two police f
 It has run since November 25, 2026. The site depends on three things it measures:
 
 - **When a new month appears.** The city states no schedule. On November 25, 2026 both files ended on October 31 and neither held a November record, so the city posts whole months.
-- **Whether posted months change.** The site calls the latest month provisional. This record will show whether that is true, and for which months.
-- **How long a month keeps moving.** That decides when a month can stop being called provisional, which is an open question in the spec.
+- **Whether posted months change.** The site dates every page by its pull, because the city can change any month at any time. This record shows how often that happens, and to which months.
+- **How long a month keeps moving.** If changes stop after a month or two, the site can say so. That is an open question in the spec.
 
 Revisions cannot be recovered later. A count the city changes before anyone wrote it down is gone.
 

@@ -72,6 +72,7 @@ python scripts/fetch_zip.py data/small 78239
 These ran once and will not run again as they stand.
 
 - `brief_rules.py` worked out the 78213 brief under the first rule.
+- `dates_line.py` added the dates line to the mockups and took out the word "provisional".
 - `rework_a.py`, `rework_b.py`, `rework_c.py` and `mk_quiet.py` rewrote the mockup files in place when the rule changed. They look for text that the rewrite itself replaced. They are kept because they show how each figure on the screens was produced from the rule output.
 
 ## Known gaps
