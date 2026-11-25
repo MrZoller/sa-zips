@@ -44,7 +44,7 @@ Three open-licensed faces. Mockups load them from Google Fonts. The site should 
 
 | Style | Face | Size |
 | --- | --- | --- |
-| `masthead` | Fraunces 700 | 68px |
+| `masthead` | Fraunces 700 | 60px |
 | `headline` | Fraunces 600 | 37px |
 | `section` | Fraunces 600 | 26px |
 | `numeral-lg` | Fraunces 600 | 34px |
@@ -75,7 +75,7 @@ Font link for a mockup:
 
 Written as markup. Sizes are in px.
 
-- **Masthead.** A date strip in `kicker` over a 1px rule, with the language link at its right end, the name in `masthead`, an italic tagline, then the double rule.
+- **Masthead.** On the front page: a strip in `kicker` over a 1px rule, with the month at its left end and the language link at its right, then the dated postmark at 92px beside the name in `masthead` with an italic tagline under it, then the double rule. On every other page the strip starts with the plain postmark at 20px and the name, as the link home.
 - **Kicker and headline.** The kicker in `kicker` and `red-text`, the headline in `headline`.
 - **Section label.** `kicker` text, a 1px `ink` rule filling the row, then a count.
 - **Zip row.** The zip in `numeral-lg`, the area in `caption`, the count in `numeral` at the right, the range bar, then "Usual range 443 to 583. September was below its range too." in `label`, then "How we know" in `kicker` style, underlined. A compact form, for zips that are outside their range but not flagged, drops the range bar: the zip at 24px, the count at 22px, and one `label` line led by an `ink` marker.
@@ -96,7 +96,18 @@ Written as markup. Sizes are in px.
 
 ## Iconography
 
-None. The only marks are the circle, the square and the map, plus a small chevron on the month picker. No other icons, no emoji and no illustrations.
+One mark, a postmark. Zip codes come from the mail, and a postmark gives a place and a date, which is what every page is.
+
+- **Full cut.** Two rings, SAN ANTONIO over the top and TEXAS under the bottom in the label face, and SA in the display face in the middle. For 48px and up: the home screen, share images, print.
+- **Plain cut.** One ring and SA. For browser tabs and anything under 48px, and beside the name in the top strip of every page but the front page.
+- **Dated cut.** The full cut with a month and year in the middle in place of SA, such as OCT over 2026. Only in the front page's masthead, so each month's edition is postmarked.
+- Ink on paper, or paper on ink. Never `red` or `navy`.
+- Nothing is added to it: no star, no seal, no "official", no "City of". It names a place and nothing more, because the site is independent.
+- Keep clear space around it at least as wide as the gap between its two rings.
+- It is never used as a status marker.
+- Every letter in the files is an outline, so the mark needs no fonts.
+
+Apart from the mark, the only shapes are the circle, the square and the map, plus a small chevron on the month picker. No other icons, no emoji and no illustrations.
 
 ## Don't
 
@@ -105,3 +116,4 @@ None. The only marks are the circle, the square and the map, plus a small chevro
 - Don't show a count without its usual range.
 - Don't rank zips.
 - Don't call a month final or provisional. Date it.
+- Don't dress the mark up as a seal or a badge.

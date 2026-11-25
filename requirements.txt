@@ -7,3 +7,7 @@ playwright
 pillow
 # Converting a PDF export of the spec (scripts/spec_pdf_to_md.py)
 pdfplumber
+# Drawing the mark (scripts/mkmark.py)
+fonttools
+brotli
+uharfbuzz

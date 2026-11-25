@@ -6,7 +6,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 
 - `docs/spec.md` is the product spec and the source of truth. If code and the spec disagree, say so; do not pick one quietly.
 - `docs/flag-rule-test.md` explains why "unusual" takes two months running.
-- `design/screens/` has an image of every screen. `design/mockups/` has their source. `design/design-system/README.md` is the brand book.
+- `design/screens/` has an image of every screen. `design/mockups/` has their source. `design/design-system/README.md` is the brand book. `design/logo/` has the mark and its icon files.
 - `watch/` is the daily watch, described in `watch/README.md`. It uses the standard library only and has tests: `python -m unittest discover -s watch`.
 - `scripts/` holds exploration scripts, described in `scripts/README.md`. Run them from the repository root.
 - `data/`, `work/`, `render/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there.
@@ -35,6 +35,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - Every screen opens with a sentence, and the chart is the evidence.
 - Fixed terms: usual range, unusually high, unusually low, above its usual range, below its usual range, too few to judge, offenses reported.
 - Red marks unusually high and nothing else. Navy marks unusually low and nothing else. Follow the design system for everything else.
+- The mark is a postmark, ink on paper. Nothing is added to it: no star, no seal, no "official". It must never suggest the city or the police. The front page's masthead carries it with the month of the edition in the middle, and every other page carries the plain cut beside the name in its top strip.
 
 ## The project
 
