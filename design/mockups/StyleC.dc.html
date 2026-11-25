@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style C, Ledger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#D9D6CE}
+a{color:#1A1A1A}a:hover{color:#C1121F}
+.ld{flex:1;border-bottom:2px dotted #1A1A1A;margin:0 6px;transform:translateY(-4px)}
+</style>
+</helmet>
+<div style="background: #D9D6CE; color: #1A1A1A; font-family: 'IBM Plex Mono', Menlo, Consolas, monospace; padding: 18px 14px 36px; box-sizing: border-box">
+<div style="max-width: 420px; margin: 0 auto; background: #FFFFFF; padding: 26px 18px 24px; display: flex; flex-direction: column; gap: 18px">
+
+<header style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.3em; padding-left: 0.3em">SA ZIPS</div>
+<div style="font-size: 12px; letter-spacing: 0.14em">SAN ANTONIO, ZIP BY ZIP</div>
+<div style="font-size: 12px; letter-spacing: 0.14em; color: #555555">OCTOBER 2026</div>
+</header>
+
+<div style="border-top: 1px dashed #1A1A1A"></div>
+
+<section style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 500">
+<div style="display: flex; align-items: baseline"><span>ZIPS CHECKED</span><span class="ld"></span><span>51</span></div>
+<div style="display: flex; align-items: baseline"><span>NORMAL</span><span class="ld"></span><span>46</span></div>
+<div style="display: flex; align-items: baseline; color: #C1121F; font-weight: 700"><span>UNUSUALLY HIGH</span><span class="ld" style="border-color: #C1121F"></span><span>2</span></div>
+<div style="display: flex; align-items: baseline; color: #1D3557; font-weight: 700"><span>UNUSUALLY LOW</span><span class="ld" style="border-color: #1D3557"></span><span>3</span></div>
+</section>
+
+<div style="align-self: center; border: 3px solid #C1121F; color: #C1121F; padding: 8px 16px; font-weight: 700; font-size: 21px; letter-spacing: 0.08em; transform: rotate(-4deg); margin: 6px 0 2px">46 OF 51 NORMAL</div>
+
+<p style="margin: 0; font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 16px; line-height: 1.5">Five zip codes moved outside their own usual range in October. Citywide there were 10,593 offenses reported, inside the usual range and down 9% from last October.</p>
+
+<div style="border-top: 1px dashed #1A1A1A"></div>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em">WHERE TO LOOK</h2>
+<img src="/_blob/79fd60bfd8dc03e12eb983c080cdbeb7" alt="Map of San Antonio zip codes. Unusually high this month: 78205 and 78235. Unusually low: 78230, 78227 and 78221. The other 46 are normal." style="width: 100%; height: auto; display: block">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; letter-spacing: 0.06em">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #C1121F"></span>HIGH</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; background: #1D3557"></span>LOW</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border: 1px dashed #1A1A1A; box-sizing: border-box"></span>NORMAL</span>
+</div>
+<p style="margin: 0; font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 14px; line-height: 1.45; color: #555555">Each zip is judged against its own past 12 months, never against other zips.</p>
+</section>
+
+<div style="border-top: 1px dashed #1A1A1A"></div>
+
+<section style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em">ITEMS FLAGGED</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px dashed #9A9A9A">
+<div style="display: flex; align-items: baseline"><span style="font-weight: 700; font-size: 22px; line-height: 1">78205</span><span style="font-size: 12px; letter-spacing: 0.08em; color: #555555; margin-left: 8px">DOWNTOWN</span><span class="ld"></span><span style="font-weight: 700; font-size: 22px; line-height: 1">354</span></div>
+<div aria-hidden="true" style="position: relative; height: 12px"><div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 2px dotted #9A9A9A"></div><div style="position: absolute; left: 48.4%; width: 21.9%; top: 3px; height: 6px; background: #1A1A1A"></div><div style="position: absolute; left: calc(80% - 6px); top: 0; width: 12px; height: 12px; border-radius: 50%; background: #C1121F; box-shadow: 0 0 0 2px #FFFFFF"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.06em"><span style="color: #555555">USUAL 214 TO 311</span><span style="font-weight: 700; color: #C1121F">HIGH</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px dashed #9A9A9A">
+<div style="display: flex; align-items: baseline"><span style="font-weight: 700; font-size: 22px; line-height: 1">78235</span><span style="font-size: 12px; letter-spacing: 0.08em; color: #555555; margin-left: 8px">SOUTH</span><span class="ld"></span><span style="font-weight: 700; font-size: 22px; line-height: 1">82</span></div>
+<div aria-hidden="true" style="position: relative; height: 12px"><div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 2px dotted #9A9A9A"></div><div style="position: absolute; left: 21.5%; width: 39%; top: 3px; height: 6px; background: #1A1A1A"></div><div style="position: absolute; left: calc(80% - 6px); top: 0; width: 12px; height: 12px; border-radius: 50%; background: #C1121F; box-shadow: 0 0 0 2px #FFFFFF"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.06em"><span style="color: #555555">USUAL 22 TO 62</span><span style="font-weight: 700; color: #C1121F">HIGH</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px dashed #9A9A9A">
+<div style="display: flex; align-items: baseline"><span style="font-weight: 700; font-size: 22px; line-height: 1">78221</span><span style="font-size: 12px; letter-spacing: 0.08em; color: #555555; margin-left: 8px">SOUTH</span><span class="ld"></span><span style="font-weight: 700; font-size: 22px; line-height: 1">228</span></div>
+<div aria-hidden="true" style="position: relative; height: 12px"><div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 2px dotted #9A9A9A"></div><div style="position: absolute; left: 59.9%; width: 20.1%; top: 3px; height: 6px; background: #1A1A1A"></div><div style="position: absolute; left: calc(55.1% - 6px); top: 0; width: 12px; height: 12px; background: #1D3557; box-shadow: 0 0 0 2px #FFFFFF"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.06em"><span style="color: #555555">USUAL 248 TO 331</span><span style="font-weight: 700; color: #1D3557">LOW</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px dashed #9A9A9A">
+<div style="display: flex; align-items: baseline"><span style="font-weight: 700; font-size: 22px; line-height: 1">78230</span><span style="font-size: 12px; letter-spacing: 0.08em; color: #555555; margin-left: 8px">PRUE</span><span class="ld"></span><span style="font-weight: 700; font-size: 22px; line-height: 1">254</span></div>
+<div aria-hidden="true" style="position: relative; height: 12px"><div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 2px dotted #9A9A9A"></div><div style="position: absolute; left: 64.9%; width: 15.1%; top: 3px; height: 6px; background: #1A1A1A"></div><div style="position: absolute; left: calc(60.1% - 6px); top: 0; width: 12px; height: 12px; background: #1D3557; box-shadow: 0 0 0 2px #FFFFFF"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.06em"><span style="color: #555555">USUAL 274 TO 338</span><span style="font-weight: 700; color: #1D3557">LOW</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0">
+<div style="display: flex; align-items: baseline"><span style="font-weight: 700; font-size: 22px; line-height: 1">78227</span><span style="font-size: 12px; letter-spacing: 0.08em; color: #555555; margin-left: 8px">WEST</span><span class="ld"></span><span style="font-weight: 700; font-size: 22px; line-height: 1">311</span></div>
+<div aria-hidden="true" style="position: relative; height: 12px"><div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 2px dotted #9A9A9A"></div><div style="position: absolute; left: 60.4%; width: 19.6%; top: 3px; height: 6px; background: #1A1A1A"></div><div style="position: absolute; left: calc(59.8% - 6px); top: 0; width: 12px; height: 12px; background: #1D3557; box-shadow: 0 0 0 2px #FFFFFF"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.06em"><span style="color: #555555">USUAL 314 TO 416</span><span style="font-weight: 700; color: #1D3557">LOW</span></div>
+</div>
+</section>
+
+<div style="border-top: 1px dashed #1A1A1A"></div>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em">RECEIPT 78205 / OCT 2026</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 4px; font-size: 13px">
+<div><span style="color: #555555">OCT </span>270</div><div><span style="color: #555555">NOV </span>288</div><div><span style="color: #555555">DEC </span>302</div><div><span style="color: #555555">JAN </span>214</div>
+<div><span style="color: #555555">FEB </span>263</div><div><span style="color: #555555">MAR </span>268</div><div><span style="color: #555555">APR </span>290</div><div><span style="color: #555555">MAY </span>229</div>
+<div><span style="color: #555555">JUN </span>276</div><div><span style="color: #555555">JUL </span>311</div><div><span style="color: #555555">AUG </span>282</div><div><span style="color: #555555">SEP </span>306</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<div style="display: flex; align-items: baseline"><span>AVG OF PRIOR 12</span><span class="ld"></span><span>275</span></div>
+<div style="display: flex; align-items: baseline; font-weight: 700; color: #C1121F"><span>THIS MONTH</span><span class="ld" style="border-color: #C1121F"></span><span>354</span></div>
+</div>
+<p style="margin: 0; font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 15px; line-height: 1.45">Higher than every one of the prior 12 months.</p>
+<a href="#receipt" style="display: flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em">SEE THE FULL RECEIPT</a>
+</section>
+
+<div style="border-top: 1px dashed #1A1A1A"></div>
+
+<footer style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 11.5px; letter-spacing: 0.08em; color: #555555">
+<div>NOT A RANKING. INDEPENDENT.</div>
+<div>NOT AFFILIATED WITH THE CITY OF SAN ANTONIO.</div>
+<div>SOURCE: SAPD OFFENSES, OPEN DATA SA</div>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

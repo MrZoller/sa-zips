@@ -1,0 +1,56 @@
+# Design
+
+Mockups of every screen in the first version, in the Almanac direction: serif type on warm paper, black rules, and one red accent. All figures are real, taken from the city's files as of November 24, 2026, except where a screen says otherwise.
+
+## Screens
+
+Each image is the full page at phone width (390px, shown at 2x).
+
+| Screen | Image | Source file | Notes |
+| --- | --- | --- | --- |
+| Front page, October 2026 | [front-page.png](screens/front-page.png) | `AlmanacFront.dc.html` | Three zips flagged |
+| Front page, July 2026 | [front-page-quiet-month.png](screens/front-page-quiet-month.png) | `AlmanacFrontQuiet.dc.html` | A month with nothing unusual |
+| Zip brief, 78213 | [brief-78213.png](screens/brief-78213.png) | `AlmanacBrief.dc.html` | Crime below its usual range for one month |
+| Zip brief, 78239 | [brief-78239-too-few-to-judge.png](screens/brief-78239-too-few-to-judge.png) | `AlmanacBriefSmall.dc.html` | Crime too few to judge; calls judged |
+| Receipt, 78216 | [receipt-78216.png](screens/receipt-78216.png) | `AlmanacReceipt.dc.html` | Unusually low two months running |
+| Methods | [methods.png](screens/methods.png) | `AlmanacMethods.dc.html` | The names table is partial |
+| Questions | [questions.png](screens/questions.png) | `AlmanacFaq.dc.html` | Eight questions |
+| About | [about.png](screens/about.png) | `AlmanacAbout.dc.html` | Contact address and code link are placeholders |
+| Corrections log | [corrections-log.png](screens/corrections-log.png) | `AlmanacCorrections.dc.html` | Entries are samples; the log starts empty |
+| Share card, brief | [share-card-brief.png](screens/share-card-brief.png) | `AlmanacShareBrief.dc.html` | How a shared link previews |
+| Share card, receipt | [share-card-receipt.png](screens/share-card-receipt.png) | `AlmanacShareReceipt.dc.html` | How a shared link previews |
+
+Not designed yet: the list of all zips that the quiet-month front page links to, and the Compare screen planned for version 1.1.
+
+## Source files
+
+`mockups/` holds the files as they sit on the design canvas where they were drawn.
+
+- **`Almanac*.dc.html`** are the current screens. Each is one artboard: a `<helmet>` block with the fonts and a few styles, then plain HTML with inline styles.
+- **`Front.dc.html`, `Main.dc.html`, `Receipt.dc.html`** are the first wireframes. **`StyleA.dc.html`, `StyleB.dc.html`, `StyleC.dc.html`** are the three style directions that were compared; A became Almanac. These six predate the current rules and are kept for the record.
+- **`canvas.json`** is the canvas index: which page each artboard is on, and its position and size.
+- **`assets/`** holds the map images. On the canvas they are served from `/_blob/<id>` addresses; `assets/assets.json` maps each address to its file here. The mapping for the three oldest maps (the wireframe and styles B and C) is inferred from which screen uses them.
+
+The files reference `./support.js`, which belongs to the canvas and is not included. To see a screen outside the canvas, render it:
+
+```
+cd scripts/render && npm install && cd ../..
+pip install playwright pillow
+CHROME=/path/to/chrome python scripts/render_boards.py AlmanacFront AlmanacBrief
+```
+
+That writes a full-page image and a contact sheet for each screen to `render/`.
+
+## Design system
+
+[`design-system/README.md`](design-system/README.md) is the brand book: voice, color, type, layout and components. `design-system/tokens.json` holds the tokens.
+
+The short version:
+
+- **Words lead.** Every screen opens with a sentence headline, and charts back it up.
+- **Red means unusually high and nothing else.** Navy means unusually low and nothing else. Everything unflagged is ink.
+- **Shape as well as color.** High is a circle, low is a square, unflagged is an ink circle, and too few to judge is a hollow ring.
+- **Rules and space, not cards.** No shadows, rounded corners, pill badges or emoji.
+- **Phone first.** One column, 480px at most, with touch targets of at least 44px.
+
+Fonts are Fraunces, Newsreader and Libre Franklin, all under the SIL Open Font License.

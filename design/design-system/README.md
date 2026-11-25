@@ -1,0 +1,104 @@
+# SA Zips
+
+SA Zips turns San Antonio's public police data into a plain monthly brief for each zip code. The look is called Almanac: a small printed almanac or a newspaper front page, with serif type on warm paper, black rules and one red accent.
+
+This system was built from the Almanac front-page mockup on November 24, 2026. It holds tokens and rules and has no component bundle: screens are written as plain markup using the values here.
+
+## Voice
+
+- Open every screen with a sentence a neighbor would say: "48 of 51 zip codes had a normal October. Three didn't."
+- Use plain words: "offenses reported", "usual range", "unusually high", "unusually low". No "anomaly", no "z-score".
+- A zip is "unusually high" or "unusually low" only when it is outside its usual range two months running. One month outside is "above" or "below" its usual range. It gets an `ink` marker, never `red` or `navy`.
+- Never rank zips, and never call a zip safe or dangerous. Each zip is compared only with its own past.
+- A number comes with its comparison: the count first, then the usual range.
+- Every claim has a receipt one tap away, labelled "How we know".
+
+## Color
+
+One theme, paper. Everything is ink on paper, and color is used only where it carries meaning.
+
+| Token | Use |
+| --- | --- |
+| `paper` | Page background. |
+| `ink` | Text, rules, the usual-range band, and the current month when it is normal. |
+| `ink-soft` | Captions and small labels. |
+| `red` | Unusually high, only: the round marker and a flagged bar. Never decoration. |
+| `red-text` | Red words: the kicker over a headline and link hover. |
+| `navy` | Unusually low, only: the square marker and a flagged bar. |
+| `bar` | Earlier months in a bar chart, chart axes, a third chart segment. Marks, not text. |
+| `hairline` | Dividers between rows. Decorative. |
+| `fill` | Normal zips on the map and the second segment of a split bar, always edged in `ink`. |
+
+- High is a circle and low is a square, so a flag never rests on color alone. A solid `ink` circle means not flagged, and a hollow `ink` ring means too few to judge.
+- Text is `ink`, `ink-soft` or `red-text` on `paper`.
+- No other colors, tints, gradients or shadows.
+
+## Type
+
+Three open-licensed faces. Mockups load them from Google Fonts. The site should self-host them.
+
+- Display, Fraunces: the masthead, headlines, section headings and every large numeral.
+- Body, Newsreader: sentences and italic captions.
+- Label, Libre Franklin: capitals labels, kickers, axis labels and buttons.
+
+| Style | Face | Size |
+| --- | --- | --- |
+| `masthead` | Fraunces 700 | 68px |
+| `headline` | Fraunces 600 | 37px |
+| `section` | Fraunces 600 | 26px |
+| `numeral-lg` | Fraunces 600 | 34px |
+| `numeral` | Fraunces 600 | 28px |
+| `body` | Newsreader 400 | 18px, line height 1.45 |
+| `body-sm` | Newsreader 400 | 16px |
+| `caption` | Newsreader italic | 15px |
+| `kicker` | Libre Franklin 700, capitals, 0.14em tracking | 11px |
+| `label` | Libre Franklin 500 | 12px |
+
+Sentences never go below 16px.
+
+Font link for a mockup:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Libre+Franklin:wght@500;600;700&display=swap">
+```
+
+## Layout
+
+- One column, 480px at most, with `space-page` at the sides on a phone.
+- Sections are separated by a 1px `ink` rule and `space-4`. The masthead ends in a 4px double rule.
+- Rows are separated by a 1px `hairline`.
+- No cards, rounded corners or shadows. A box is a 1px `ink` border, used sparingly: the "How we know" teaser and one note per screen.
+- Touch targets are at least 44px tall.
+
+## Components
+
+Written as markup. Sizes are in px.
+
+- **Masthead.** A date strip in `kicker` over a 1px rule, with the language link at its right end, the name in `masthead`, an italic tagline, then the double rule.
+- **Kicker and headline.** The kicker in `kicker` and `red-text`, the headline in `headline`.
+- **Section label.** `kicker` text, a 1px `ink` rule filling the row, then a count.
+- **Zip row.** The zip in `numeral-lg`, the area in `caption`, the count in `numeral` at the right, the range bar, then "Usual range 443 to 583. September was below its range too." in `label`, then "How we know" in `kicker` style, underlined. A compact form, for zips that are outside their range but not flagged, drops the range bar: the zip at 24px, the count at 22px, and one `label` line led by an `ink` marker.
+- **Range bar.** An 11px strip: a 1px `bar` axis, a 5px `ink` band for the usual range, and an 11px marker for this month with a 2px `paper` ring. The marker is a `red` circle when high, a `navy` square when low and an `ink` circle when normal. On the methods page a range bar can carry one more mark, a 1px `ink` tick 27px tall for the flag line, with its name and value in `label` above it.
+- **Monthly bars.** Earlier months in `bar` with `space-1` gaps on a 1px `ink` baseline. Bars show counts per day. This month and last month are `ink`, or `red` or `navy` when the zip is flagged. Two dashed 1px `ink` lines across the chart mark the usual range, which is drawn from the 12 months before last month.
+- **Split bar.** A 12px bar edged in `ink` with up to three segments: `ink`, `fill` and `bar`.
+- **Locator map.** On a zip brief, under the masthead. A framed static map, 7 wide by 4 tall: the zip in solid `ink`, any part outside San Antonio hatched in `ink` on `paper` and named, land outside San Antonio elsewhere on the map hatched in `bar`, neighboring zips in `fill` edged in `ink`, highways in `ink-soft` with a `paper` casing, and a boxed inset of the whole city. Labels are live text over the image: the zip in the display face in `paper`, or in `ink` on a `paper` chip when the covered part is too small to hold it, neighbors as underlined links in the label face, highways in small capitals. No pan or zoom.
+- **Button.** A solid `ink` block with `paper` text in `kicker`, square, 48px tall. One per screen.
+- **Share link.** One on each brief and each receipt: a text button in `kicker` style, underlined, 44px tall. It opens the device's share sheet, or copies the link where there is none. No social logos and no third-party scripts.
+- **Share image.** The picture a shared link shows, 1200 by 630: the name and month over a 1px rule, the status with its marker, the zip in the display face, the count at the right, then the range bar and its usual range. All on `paper`.
+- **Definition row.** For rules and terms: the term in the display face at 22px, with its status marker in front when it names one, then the meaning in `body`. Rows are split by 1px `hairline` rules. Minor terms take `label` in place of the display face.
+- **Name table.** Two columns under `label` headings, split by 1px `hairline` rules: the site's plain word in `body`, then the city's own label in the label face at 13px in `ink-soft`.
+- **Log entry.** On the corrections log, newest first under a section label for each month: the date in `label` at the left and the kind (Correction, City revision or Rule change) in `kicker` at the right, both in `ink`, then a headline in the display face at 24px and a line or two in `body`. Kinds are told apart by their words, never by color.
+- **Before and after.** Two cells side by side, split by a 1px `hairline`: "Published" and "Now" in `label`, each over a `numeral` and its status with the status marker. For a change in wording, two stacked rows labelled "Before" and "Now".
+- **Footer links.** At the end of every page: Questions, About, Methods and Corrections in `kicker` style, underlined, each 44px tall, then the credit line in `label`.
+- **Footer note.** `label` text in `ink-soft` over a 1px `ink` rule.
+
+## Iconography
+
+None. The only marks are the circle, the square and the map, plus a small chevron on the month picker. No other icons, no emoji and no illustrations.
+
+## Don't
+
+- Don't add colors or use red for emphasis.
+- Don't use pill badges, cards, drop shadows or rounded corners.
+- Don't show a count without its usual range.
+- Don't rank zips.

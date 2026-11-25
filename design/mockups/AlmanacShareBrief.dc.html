@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared link preview, brief</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Libre+Franklin:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 400px; box-sizing: border-box; padding: 20px; background: #E4E4E7; display: flex; flex-direction: column; justify-content: center; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="aspect-ratio: 1200 / 630; box-sizing: border-box; padding: 14px 16px; background: #F3F0E8; color: #15130F; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; border-bottom: 1px solid #15130F; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase"><span>SA Zips</span><span>October 2026</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; align-items: center; gap: 6px; font-family: 'Libre Franklin', Arial, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase"><span style="width: 9px; height: 9px; border-radius: 50%; background: #15130F"></span>Below its usual range</div>
+<div style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 46px; line-height: 0.9; letter-spacing: -0.03em">78213</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px">
+<div style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 0.9">171</div>
+<div style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 10px; font-weight: 500; color: #4A463D">offenses reported</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; height: 11px"><div style="position: absolute; left: 0; right: 0; top: 5px; border-top: 1px solid #857F71"></div><div style="position: absolute; left: 59.5%; width: 20.5%; top: 3px; height: 5px; background: #15130F"></div><div style="position: absolute; left: calc(51.6% - 6px); top: 0; width: 11px; height: 11px; border-radius: 50%; background: #15130F; box-shadow: 0 0 0 2px #F3F0E8"></div></div>
+<div style="font-family: 'Libre Franklin', Arial, sans-serif; font-size: 10px; font-weight: 500; color: #4A463D">Usual range 197 to 265</div>
+</div>
+</div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 15px; font-weight: 600; line-height: 1.3; color: #111111">78213 in October: 171 offenses reported, below its usual 197 to 265</div>
+<div style="font-size: 13px; line-height: 1.35; color: #52525B">Police calls were normal at 2,041. Each zip is compared only with its own past, and this is not a ranking.</div>
+<div style="font-size: 12px; line-height: 1.35; color: #52525B">sazips.com</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":400}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

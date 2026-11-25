@@ -1,0 +1,236 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AlmanacAbout.dc.html": {
+      "expand": "fill",
+      "h": 1825,
+      "is_interactive": true,
+      "page": "almanac",
+      "title": "About",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "AlmanacBrief.dc.html": {
+      "expand": "fill",
+      "h": 5867,
+      "is_interactive": true,
+      "page": "almanac",
+      "title": "Brief for 78213",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "AlmanacBriefSmall.dc.html": {
+      "expand": "fill",
+      "h": 4247,
+      "is_interactive": true,
+      "page": "almanac",
+      "title": "Brief for 78239, crime too few to judge",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "AlmanacCorrections.dc.html": {
+      "expand": "fill",
+      "h": 2952,
+      "is_interactive": true,
+      "page": "almanac",
+      "title": "Corrections log",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "AlmanacFaq.dc.html": {
+      "expand": "fill",
+      "h": 3117,
+      "is_interactive": true,
+      "page": "almanac",
+      "title": "Questions and answers",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "AlmanacFront.dc.html": {
+      "expand": "fill",
+      "h": 2468,
+      "is_interactive": true,
+      "page": "almanac",
+      "title": "Front page",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "AlmanacFrontQuiet.dc.html": {
+      "expand": "fill",
+      "h": 2429,
+      "is_interactive": true,
+      "page": "almanac",
+      "title": "Front page, nothing unusual (July)",
+      "w": 390,
+      "x": 0,
+      "y": 2600
+    },
+    "AlmanacMethods.dc.html": {
+      "expand": "fill",
+      "h": 7891,
+      "is_interactive": true,
+      "page": "almanac",
+      "title": "Methods",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "AlmanacReceipt.dc.html": {
+      "expand": "fill",
+      "h": 2520,
+      "is_interactive": true,
+      "page": "almanac",
+      "title": "Receipt for 78216",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "AlmanacShareBrief.dc.html": {
+      "h": 400,
+      "page": "almanac",
+      "title": "Shared link: brief",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "AlmanacShareReceipt.dc.html": {
+      "h": 400,
+      "page": "almanac",
+      "title": "Shared link: receipt",
+      "w": 390,
+      "x": 1410,
+      "y": 520
+    },
+    "Front.dc.html": {
+      "expand": "fill",
+      "h": 2250,
+      "is_interactive": true,
+      "title": "SA Zips front page, October 2026",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 4850,
+      "title": "78213 brief, October 2026",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Receipt.dc.html": {
+      "expand": "fill",
+      "h": 1850,
+      "is_interactive": true,
+      "title": "Receipt for 78205",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "StyleA.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "page": "styles",
+      "title": "A · Almanac",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "StyleB.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "page": "styles",
+      "title": "B · Signal",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "StyleC.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "page": "styles",
+      "title": "C · Ledger",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-24T21:56:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/1JxmNuG1MEXwri9s97EGG5",
+      "copiedAt": "2026-11-25T00:03:27Z",
+      "namespace": "sazips",
+      "title": "SA Zips",
+      "version": "1795565000-2ed4"
+    }
+  ],
+  "launch": {
+    "page": "almanac",
+    "view": "canvas"
+  },
+  "notes": {
+    "almanac-title": {
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "almanac",
+      "text": "Almanac, the chosen direction",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "styles-title": {
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "styles",
+      "text": "Three style directions",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Front.dc.html",
+    "Receipt.dc.html",
+    "StyleA.dc.html",
+    "StyleB.dc.html",
+    "StyleC.dc.html",
+    "AlmanacFront.dc.html",
+    "AlmanacReceipt.dc.html",
+    "AlmanacBrief.dc.html",
+    "AlmanacShareBrief.dc.html",
+    "AlmanacShareReceipt.dc.html",
+    "AlmanacBriefSmall.dc.html",
+    "AlmanacFaq.dc.html",
+    "AlmanacAbout.dc.html",
+    "AlmanacMethods.dc.html",
+    "AlmanacCorrections.dc.html",
+    "AlmanacFrontQuiet.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "wireframes",
+      "name": "Wireframes"
+    },
+    {
+      "id": "styles",
+      "name": "Style directions"
+    },
+    {
+      "id": "almanac",
+      "name": "Almanac"
+    }
+  ],
+  "title": "Zip code police brief: 78213 mockup"
+}
