@@ -23,6 +23,7 @@ All police data comes from the city's query service at `https://data.sanantonio.
 | `fetch_bounds.py` | `fetch_bounds.py <out dir> <flags.json>` | City limits, the other cities, and finer zip shapes |
 | `fetch_small.py` | `fetch_small.py <out dir> <zip>` | Zip shapes around one zip, for a locator map |
 | `fetch_roads.py` | `fetch_roads.py <zcta.geojson> <out dir> <zip>` | Census primary and secondary roads around a zip |
+| `fetch_call_tables.py` | `fetch_call_tables.py <first month> <last month> <out dir> [--zips <zip> ...]` | The two call tables, added up by the city's service: `waits.csv` (calls by zip, month, type, hour and seconds waited) and `outcomes.csv` (calls by zip, month, kind and outcome). Every zip unless some are named |
 
 Resource ids: SAPD Offenses is `f36bb931-8fb4-481c-83d9-a3589108bb20` and SAPD Calls for Service is `9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5`.
 

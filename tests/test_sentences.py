@@ -137,6 +137,10 @@ class Brief78213(unittest.TestCase):
         self.assertEqual([line.key for line in self.five],
                          ["brief.crime.below", "brief.calls.inside", "brief.kinds.inside_all", "brief.wait.typical", "brief.outcome.no_report"])
 
+    def test_the_citys_few_other_outcomes_count_toward_the_total_and_are_never_named(self):
+        line = sentences.outcome(WORDS, {"no_report": 40, "report": 10, "cancelled": 0, "other": 50})
+        self.assertEqual((line.key, line.text), ("brief.outcome.no_report", "Two in five calls ended with no report written."))
+
     def test_a_kind_that_stands_out_is_named(self):
         # Not what the site says: fight calls and major crashes are too few to judge. With no minimum, both
         # would read "above", and this is the sentence the mockup carried before the minimum was set.

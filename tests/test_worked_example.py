@@ -3,6 +3,8 @@
 docs/spec.md says the build should reproduce these figures. The counts are the
 city's two files as the daily watch recorded them on November 25, 2026, by zip
 and month (tests/fixtures/counts-2026-11-25). They hold no records, only counts.
+The wait and outcome figures come from two more tables of counts, pinned the
+same day for the two zips with a mocked-up brief (tests/fixtures/calls-2026-11-25).
 
 If one of these fails, either the rule changed or a figure in the spec is
 wrong. Say which; do not quietly edit the number.
@@ -12,12 +14,21 @@ import csv
 import unittest
 from pathlib import Path
 
-from sazips import counts, edition, months, rules
+from sazips import counts, edition, months, outcomes, rules, waits
+from sazips.sentences import minutes
 
 FIXTURES = Path(__file__).parent / "fixtures" / "counts-2026-11-25"
 OFFENSES = counts.load(FIXTURES / "offenses.csv")
 CALLS = counts.load(FIXTURES / "calls.csv")
 TYPES = Path(__file__).parent / "fixtures" / "types-2026-11-25" / "worked-examples.csv"
+
+# The two call tables for 78213 and 78239, November 2025 to October 2026, as the
+# city's service added them up on November 25, 2026: calls counted by the seconds
+# they waited and by how they ended (tests/fixtures/calls-2026-11-25).
+CALL_TABLES = Path(__file__).parent / "fixtures" / "calls-2026-11-25"
+WAITS = waits.load(CALL_TABLES / "waits.csv")
+OUTCOMES = outcomes.load(CALL_TABLES / "outcomes.csv")
+YEAR = months.span("2025-11", "2026-10")   # "the last 12 months" in the October 2026 edition
 
 
 def type_series(file, zip_code, kind):
@@ -34,6 +45,11 @@ def shown(v):
 
 def last_month(v):
     return (v.last.side, v.last.count, v.last.usual_low, v.last.usual_high)
+
+
+def clock(seconds):
+    """Whole seconds the way the spec writes a wait: "17:22"."""
+    return f"{seconds // 60}:{seconds % 60:02d}"
 
 
 class TheFiles(unittest.TestCase):
@@ -250,6 +266,130 @@ class WhenTheCityMoves(unittest.TestCase):
         outside, with_city, against_city, other = self.tally(CALLS)
         self.assertEqual(outside, [("2026-01", rules.BELOW)])
         self.assertEqual((with_city, against_city, other), (3, 0, 36))
+
+
+class Waits78213(unittest.TestCase):
+    """ "How long is the wait?" on the 78213 brief: the last 12 months."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.waited = WAITS.waited(YEAR, ["78213"])
+
+    def test_non_emergency_calls(self):
+        got = self.waited.non_emergency
+        self.assertEqual(got.timed, 14_714)
+        self.assertEqual((clock(got.median), clock(got.three_in_four), clock(got.nine_in_ten)), ("17:22", "34:49", "67:52"))
+        self.assertEqual((minutes(got.median), minutes(got.three_in_four), minutes(got.nine_in_ten)), (17, 35, 68))
+
+    def test_the_median_falls_between_two_calls(self):
+        self.assertEqual(WAITS.tally(YEAR, ["78213"]).percentile(1, 2) * 2, 2083)   # 1,041.5 seconds, said as 17:22
+
+    def test_about_1_in_8_waited_more_than_an_hour(self):
+        got = self.waited.non_emergency
+        self.assertEqual(got.over_an_hour, 1_797)
+        self.assertEqual(round(got.over_an_hour / got.timed * 100, 1), 12.2)
+
+    def test_the_share_of_calls_the_waits_rest_on(self):
+        got = self.waited.non_emergency
+        self.assertEqual((got.calls, got.no_arrival, got.by_officer), (25_111, 6_946, 3_451))
+        self.assertEqual(round(got.timed / got.calls * 100, 1), 58.6)   # about 4 in 10 have no usable time
+
+    def test_emergency_calls_are_few_and_get_a_median_and_a_count(self):
+        got = self.waited.emergency
+        self.assertEqual((got.calls, got.timed, clock(got.median), minutes(got.median)), (141, 107, "4:18", 4))
+
+    def test_by_hour_of_the_call(self):
+        by_hour = {hour: minutes(reading.median) for hour, reading in self.waited.by_hour.items()}
+        self.assertEqual((by_hour[13], by_hour[21]), (55, 39))
+        others = [minute for hour, minute in by_hour.items() if hour not in (13, 21)]
+        self.assertEqual((min(others), max(others)), (11, 25))
+        self.assertEqual(min(reading.timed for reading in self.waited.by_hour.values()), 260)   # every hour has its 100
+
+    def test_the_9_pm_hour_is_39_minutes_not_40(self):
+        # 39 minutes 29 seconds. The mockup said 40 until November 25, 2026: it had rounded 39.48 to 39.5 first.
+        self.assertEqual(clock(self.waited.by_hour[21].median), "39:29")
+
+
+class HowCallsEnd78213(unittest.TestCase):
+    """ "What people call about, and how it ends" on the 78213 brief: the last 12 months."""
+
+    def test_all_calls(self):
+        got = OUTCOMES.ending(YEAR, ["78213"])
+        self.assertEqual((got.calls, got.no_report, got.report, got.cancelled, got.other), (25_252, 17_095, 7_344, 813, 0))
+        self.assertEqual(got.percent("report"), 29)
+
+    def test_the_kinds_on_the_mockup(self):
+        by_kind = OUTCOMES.by_kind(YEAR, ["78213"])
+        self.assertEqual({kind: (by_kind[kind].calls, by_kind[kind].percent("report")) for kind in (
+            "Shoplifting", "Burglary Vehicle", "Theft of Vehicle", "Shot Fired/Heard",
+            "Disturbance", "911 Hang Up", "Disturbance Loud Music", "Burglary Alarm")},
+            {"Shoplifting": (201, 88), "Burglary Vehicle": (284, 71), "Theft of Vehicle": (255, 57), "Shot Fired/Heard": (783, 54),
+             "Disturbance": (2_529, 24), "911 Hang Up": (2_581, 20), "Disturbance Loud Music": (881, 9), "Burglary Alarm": (680, 3)})
+
+    def test_how_many_kinds_have_the_50_calls(self):
+        by_kind = OUTCOMES.by_kind(YEAR, ["78213"])
+        self.assertEqual((len(by_kind), sum(1 for ending in by_kind.values() if ending.enough)), (121, 61))
+
+
+class TheSmallZip78239(unittest.TestCase):
+    """The same two sections on the 78239 brief, where crime is too few to judge and calls are not."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.waited = WAITS.waited(YEAR, ["78239"])
+
+    def test_non_emergency_calls(self):
+        got = self.waited.non_emergency
+        self.assertEqual(got.timed, 2_313)
+        self.assertEqual((clock(got.median), clock(got.three_in_four), clock(got.nine_in_ten)), ("21:44", "43:12", "77:52"))
+        self.assertEqual((minutes(got.median), minutes(got.three_in_four), minutes(got.nine_in_ten)), (22, 43, 78))
+        self.assertEqual((got.over_an_hour, round(got.over_an_hour / got.timed * 100, 1)), (364, 15.7))   # about 1 in 6
+
+    def test_emergency_calls_are_too_few(self):
+        got = self.waited.emergency
+        self.assertEqual((got.timed, got.enough, got.median), (13, False, None))
+
+    def test_half_the_hours_have_under_100_timed_calls(self):
+        short = [hour for hour, reading in self.waited.by_hour.items() if not reading.enough]
+        self.assertEqual(short, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12])
+        self.assertTrue(all(self.waited.by_hour[hour].median is None for hour in short))
+
+    def test_how_calls_end(self):
+        got = OUTCOMES.ending(YEAR, ["78239"])
+        self.assertEqual((got.calls, got.no_report, got.report, got.cancelled), (3_511, 2_244, 1_144, 123))
+        self.assertEqual(got.percent("report"), 33)
+
+    def test_the_kinds_on_the_mockup(self):
+        by_kind = OUTCOMES.by_kind(YEAR, ["78239"])
+        self.assertEqual({kind: (by_kind[kind].calls, by_kind[kind].percent("report")) for kind in (
+            "Accident Major", "Theft of Vehicle", "Theft", "Accident Minor", "911 Hang Up", "Disturbance", "Welfare Check", "Burglary Alarm")},
+            {"Accident Major": (104, 95), "Theft of Vehicle": (51, 80), "Theft": (106, 57), "Accident Minor": (232, 56),
+             "911 Hang Up": (284, 21), "Disturbance": (394, 19), "Welfare Check": (239, 13), "Burglary Alarm": (107, 2)})
+        self.assertEqual(sum(1 for ending in by_kind.values() if ending.enough), 19)
+
+
+class TheCallTablesAgree(unittest.TestCase):
+    """The wait table, the outcome table and the counts the daily watch keeps all count the same calls."""
+
+    def test_month_by_month_with_the_counts_by_zip(self):
+        for zip_code in ("78213", "78239"):
+            for month in YEAR:
+                in_waits = WAITS.tally([month], [zip_code]).calls + WAITS.tally([month], [zip_code], waits.EMERGENCY).calls
+                self.assertEqual((in_waits, OUTCOMES.ending([month], [zip_code]).calls),
+                                 (CALLS.by_zip[zip_code][month],) * 2, (zip_code, month))
+
+    def test_kind_by_kind_with_the_counts_by_type(self):
+        pinned = counts.load_types(TYPES, "calls")
+        kinds = sorted(kind for (zip_code, kind) in pinned if zip_code == "78213")
+        self.assertEqual(len(kinds), 18)
+        for kind in kinds:
+            for month in YEAR:
+                self.assertEqual(OUTCOMES.ending([month], ["78213"], [kind]).calls, pinned[("78213", kind)].get(month, 0), (kind, month))
+
+    def test_two_zips_together_are_their_calls_added_up(self):
+        both = WAITS.waited(YEAR, ["78213", "78239"]).non_emergency
+        self.assertEqual((both.timed, clock(both.median), clock(both.nine_in_ten)), (17_027, "17:53", "69:13"))
+        self.assertEqual(WAITS.waited(YEAR).non_emergency, both)   # the pinned table holds these two zips and no others
 
 
 class TwentyTwoMonths(unittest.TestCase):
