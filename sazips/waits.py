@@ -41,6 +41,7 @@ ENOUGH = 100      # timed calls needed before a wait is given
 ENOUGH_IN_AN_HOUR = 50   # and before one hour of the day is given its own
 AN_HOUR = 3600
 COLUMNS = ["zip", "month", "type", "hour", "seconds", "count"]
+CITY_COLUMNS = ["first", "last", "type", "seconds", "count"]   # the whole city summed over a run of months
 
 
 def whole(value) -> int:
@@ -177,6 +178,65 @@ class Waits:
             if cell.no_arrival:
                 out.append([zip_code, month, kind, hour, "", cell.no_arrival])
         return sorted(out, key=lambda row: (row[0], row[1], row[2], row[3], -1 if row[4] == "" else row[4]))
+
+
+@dataclass
+class City:
+    """Every call in a run of months, the whole city together: one Tally for each type of call.
+
+    The whole city's wait table is close to a row for each timed call, too large to keep with the tests or to read
+    again for each brief. Its sum over a run of months is small, and gives the same waits to the second.
+    """
+
+    first: str      # the run of months, both included
+    last: str
+    tallies: dict = field(default_factory=dict)   # the city's word for the type of call -> Tally
+
+    def covers(self, months) -> bool:
+        """Whether this is the sum of exactly these months."""
+        months = sorted(months)
+        return bool(months) and (months[0], months[-1]) == (self.first, self.last)
+
+    def reading(self, kind: str = NON_EMERGENCY) -> Reading:
+        return read(self.tallies.get(kind, Tally()))
+
+    def rows(self) -> list:
+        """One row for each number of seconds, in the order of CITY_COLUMNS: 0 for calls an officer started, empty for no arrival."""
+        out = []
+        for kind, tally in sorted(self.tallies.items()):
+            if tally.no_arrival:
+                out.append([self.first, self.last, kind, "", tally.no_arrival])
+            if tally.by_officer:
+                out.append([self.first, self.last, kind, 0, tally.by_officer])
+            out += [[self.first, self.last, kind, seconds, tally.waited[seconds]] for seconds in sorted(tally.waited)]
+        return out
+
+
+def city(table: Waits, months) -> City:
+    """The whole city's sum over `months`, from a table that holds every zip."""
+    months = sorted(months)
+    return City(months[0], months[-1], {kind: table.tally(months, kind=kind) for kind in (EMERGENCY, NON_EMERGENCY)})
+
+
+def load_city(path) -> City:
+    out = None
+    with open(path, newline="") as handle:
+        for row in csv.DictReader(handle):
+            if out is None:
+                out = City(row["first"], row["last"])
+            elif (row["first"], row["last"]) != (out.first, out.last):
+                raise ValueError(f"{path} mixes two runs of months: {out.first} to {out.last}, and {row['first']} to {row['last']}")
+            out.tallies.setdefault(row["type"], Tally()).add(seconds_of(row["seconds"]), int(row["count"]))
+    if out is None:
+        raise ValueError(f"{path} holds no calls")
+    return out
+
+
+def save_city(summed: City, path) -> None:
+    with open(path, "w", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(CITY_COLUMNS)
+        writer.writerows(summed.rows())
 
 
 def seconds_of(text):

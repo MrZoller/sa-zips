@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="{{ text_href }}">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+<noscript><style>.fold .more { display: flex !important; } .show-all { display: none; }</style></noscript>
+</head>
+<body>
+{% macro ending(row, kind="") %}<div class="ending{% if kind %} {{ kind }}{% endif %}{% if row.more %} more{% endif %}"><div class="top"><span class="name">{{ row.name }} <span class="label">{{ row.calls }}</span></span><span class="n">{{ row.percent }}%</span></div><div class="split" aria-hidden="true">{% for part in row.parts %}<div class="{{ part.how }}" style="flex: {{ part.share }} 0 0"></div>{% endfor %}</div></div>{% endmacro -%}
+<div class="page">
+<div class="column brief">
+
+<header class="masthead">
+<div class="strip"><a class="home" href="{{ home }}"><svg width="20" height="20" viewBox="0 0 512 512" aria-hidden="true">{{ postmark | safe }}</svg>{{ ui.site.name }}</a><span>{{ edition }}</span><a href="{{ other_language.href }}" lang="{{ other_language.code }}" hreflang="{{ other_language.code }}">{{ other_language.label }}</a></div>
+<div class="kicker red brief-kicker">{{ ui.brief.kicker }}</div>
+<h1 class="brief-zip">{{ zip }}</h1>
+<p class="brief-lead">{{ lead }}</p>
+<div class="double-rule brief-rule"></div>
+</header>
+
+{% if small %}<section class="stack">
+<div class="status kicker few">{{ ui.brief.small }}</div>
+<h2 class="small-headline">{{ opening.headline }}</h2>
+{% for paragraph in opening.paragraphs %}<p class="body">{{ paragraph }}</p>
+{% endfor %}<div class="actions plain"><button type="button" class="text-button" data-do="share">{{ ui.brief.share }}</button><button type="button" class="text-button" data-do="print">{{ ui.brief.print }}</button></div>
+</section>
+{% else %}<section class="five">
+<div class="kicker red">{{ ui.brief.five }}</div>
+<ol>
+{% for sentence in opening.sentences %}<li><span class="n" aria-hidden="true">{{ loop.index }}</span><span class="body">{{ sentence }}</span></li>
+{% endfor %}</ol>
+<div class="actions plain"><button type="button" class="text-button" data-do="share">{{ ui.brief.share }}</button><button type="button" class="text-button" data-do="print">{{ ui.brief.print }}</button></div>
+</section>
+{% endif %}
+<section class="section">
+<h2>{{ calls.heading }}</h2>
+<div class="status kicker {{ calls.status.side }}">{{ calls.status.label }}</div>
+{% if calls.intro %}<p class="caption">{{ calls.intro }}</p>
+{% endif %}{% if calls.cells %}<div class="pair">
+{% for cell in calls.cells %}<div><span class="label">{{ cell.label }}</span><span class="figure">{{ cell.value }}</span><span class="label">{{ cell.note }}</span></div>
+{% endfor %}</div>
+{% endif %}<div class="chart long" role="img" aria-label="{{ calls.chart.alt }}">
+{% for bar in calls.chart.bars %}<div class="bar{% if bar.now %} now{% endif %}" style="height: {{ bar.height }}px"></div>{% endfor %}
+<div class="usual" aria-hidden="true" style="bottom: {{ calls.chart.band_bottom }}px; height: {{ calls.chart.band_height }}px"></div>
+</div>
+<div class="axis label">{% for month in calls.chart.axis %}<span>{{ month }}</span>{% endfor %}</div>
+{% if calls.caption %}<p class="caption">{{ calls.caption }}</p>
+{% endif %}
+{% for part in calls.parts %}<h3{% if part.ring %} class="ring"{% endif %}>{{ part.heading }}</h3>
+<div class="kinds fold" id="kinds-{{ part.key }}">
+{% for row in part.rows %}<div class="kind{% if row.more %} more{% endif %}">{% if row.status %}<span class="named"><span class="name">{{ row.name }}</span><span class="label mark {{ row.side }}">{{ row.status }}</span></span>{% else %}<span class="name">{{ row.name }}</span>{% endif %}<span class="figures"><span class="label">{{ row.usual }}</span><span class="n">{{ row.count }}</span></span></div>
+{% endfor %}</div>
+{% if part.show %}<div class="show-all"><button type="button" class="text-button" data-do="show" aria-expanded="false" aria-controls="kinds-{{ part.key }}">{{ part.show }}</button></div>
+{% endif %}{% if part.note %}<p class="caption">{{ part.note }}</p>
+{% endif %}{% endfor %}</section>
+
+<section class="section">
+<h2>{{ ui.brief.waits.heading }}</h2>
+<p class="caption">{{ ui.brief.waits.intro }}</p>
+<div class="pair">
+{% for cell in waits.cells %}<div><span class="label">{{ cell.label }}</span><span class="figure">{{ cell.value }}</span><span class="label">{{ cell.note }}</span></div>
+{% endfor %}</div>
+{% if waits.within %}<div class="within">
+{% for cell in waits.within %}<div><span class="label">{{ cell.label }}</span><span class="figure">{{ cell.value }}</span></div>
+{% endfor %}</div>
+{% endif %}{% if waits.over %}<p class="body">{{ waits.over }}</p>
+{% endif %}
+<h3>{{ ui.brief.waits.hours }}</h3>
+{% if waits.hours.bars %}<div class="chart hours" role="img" aria-label="{{ waits.hours.alt }}">
+{% for bar in waits.hours.bars %}<div class="bar{% if bar.slowest %} now{% endif %}" style="height: {{ bar.height }}px"></div>{% endfor %}
+</div>
+<div class="axis label">{% for hour in waits.hours.axis %}<span>{{ hour }}</span>{% endfor %}</div>
+{% if waits.hours.key %}<p class="label key">{{ waits.hours.key }}</p>
+{% endif %}{% endif %}<p class="body">{{ waits.hours.said }}</p>
+{% for note in waits.hours.notes %}<p class="caption">{{ note }}</p>
+{% endfor %}</section>
+
+<section class="section">
+<h2>{{ ui.brief.ended.heading }}</h2>
+<p class="caption">{{ ui.brief.ended.intro }}</p>
+<div class="legend label">
+<span><span class="swatch report"></span>{{ ui.brief.ended.report }}</span>
+<span><span class="swatch normal"></span>{{ ui.brief.ended.no_report }}</span>
+<span><span class="swatch cancelled"></span>{{ ui.brief.ended.cancelled }}</span>
+</div>
+<div class="endings fold" id="endings">
+{% for row in ended.rows %}{{ ending(row) }}
+{% endfor %}{% if ended.officers %}<h3{% if ended.officers_more %} class="more"{% endif %}>{{ ui.brief.ended.officers }}</h3>
+{% for row in ended.officers %}{{ ending(row) }}
+{% endfor %}{% endif %}{% if ended.smaller %}{{ ending(ended.smaller, "smaller") }}
+{% endif %}</div>
+{% if ended.show %}<div class="show-all"><button type="button" class="text-button" data-do="show" aria-expanded="false" aria-controls="endings">{{ ended.show }}</button></div>
+{% endif %}<p class="body">{{ ended.said }}</p>
+<p class="caption">{{ ended.note }}</p>
+</section>
+
+<section class="section">
+<h2>{{ ui.brief.city.heading }}</h2>
+<div class="beside">
+<div class="head"><span></span><span class="here">{{ zip }}</span><span>{{ ui.brief.city.city }}</span></div>
+{% for row in city.rows %}<div class="line"><span>{{ row.label }}</span><span class="here">{{ row.here }}</span><span class="there">{{ row.city }}</span></div>
+{% endfor %}</div>
+<p class="body">{{ city.said }}</p>
+</section>
+
+<section class="section">
+<h2>{{ ui.look.label }}</h2>
+<p class="body">{{ look.lead }}</p>
+<div class="look">
+<div class="part"><span class="label">{{ ui.look.who }}</span><span class="text">{{ look.who }}</span>{% for link in look.saffe %}<a class="text-link start" href="{{ link.href }}">{{ link.label }}</a>{% endfor %}<a class="text-link start" href="{{ look.lookup }}">{{ ui.look.lookup }}</a></div>
+<div class="part"><span class="label">{{ ui.look.city }}</span><span class="text">{{ ui.look.city_text }}</span><a class="text-link start" href="{{ look.dashboard }}">{{ ui.look.city_link }}</a></div>
+<div class="part"><span class="label">{{ ui.look.ai }}</span><span class="text">{{ look.ai }}</span>
+<button type="button" class="button outline" data-do="copy" data-done="{{ ui.brief.copied }}">{{ ui.brief.copy_button }}</button>
+</div>
+</div>
+</section>
+
+<footer class="footer" data-address="{{ address }}">
+<div class="kicker">{{ ui.brief.how_to_read }}</div>
+{% for line in read %}<div>{{ line }}</div>
+{% endfor %}<div class="kicker again">{{ ui.brief.current }}</div>
+{% for line in dates %}<div>{{ line }}</div>
+{% endfor %}<div>{{ ui.brief.source }}</div>
+<nav class="site-nav" aria-label="{{ ui.site.name }}">{% for link in nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</nav>
+<div class="credit">{{ credit | safe }}</div>
+</footer>
+
+</div>
+</div>
+<pre id="page-text" hidden>{{ text }}</pre>
+<script src="{{ root }}assets/site.js" defer></script>
+</body>
+</html>

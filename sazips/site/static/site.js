@@ -1,6 +1,7 @@
 // SA Zips. The only script on the site, and none of it comes from anyone else.
-// It makes the month picker and the zip box go to a page, and runs the share,
-// print and copy buttons. Without it every page still reads the same.
+// It makes the month picker and the zip box go to a page, runs the share, print
+// and copy buttons, and opens a long list. Without it every page still reads the
+// same, and a long list is shown whole.
 (function () {
   var form = document.querySelector("form.controls");
   if (form) {
@@ -33,6 +34,15 @@
       // The phone's own share sheet where there is one; otherwise the link is copied.
       if (navigator.share) navigator.share({ title: document.title, url: window.location.href }).catch(function () {});
       else copy(window.location.href, button);
+    }
+    if (what === "show") {
+      // A long list shows its first eight rows. This opens the rest in place and takes the button away.
+      var list = document.getElementById(button.getAttribute("aria-controls"));
+      if (!list) return;
+      var first = list.querySelector(".more");
+      list.classList.add("open");
+      button.parentNode.hidden = true;
+      if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
     }
     if (what === "copy") {
       var page = document.getElementById("page-text");

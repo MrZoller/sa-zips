@@ -14,7 +14,7 @@ import csv
 from pathlib import Path
 
 from . import areas as areas_module
-from . import counts, edition, kinds, months, outcomes, rules, sentences, starts, waits
+from . import brief, counts, edition, kinds, months, outcomes, rules, sentences, starts, waits
 
 FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
@@ -24,7 +24,7 @@ PULLED = "2026-11-25"
 # Strings that are parts of sentences, not sentences. They are listed at the end.
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
           "brief.kinds.item.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.types.usual", "receipt.count.",
-          "names.", "places.", "look.who.saffe")
+          "names.", "places.", "look.who.saffe", "brief.text.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
 CALL_TABLES = FIXTURES / "calls-2026-11-25"
 AREAS = FIXTURES / "areas-2026-11-25" / "areas.csv"
@@ -57,8 +57,12 @@ SECTIONS = [
     ("brief.kinds.", "Brief, sentence 3: kinds of call"),
     ("brief.wait.", "Brief, sentence 4: the wait"),
     ("brief.outcome.", "Brief, sentence 5: how calls end"),
+    ("brief.chart.", "Brief: the chart of calls by month"),
+    ("brief.over.", "Brief: waits of more than an hour"),
     ("brief.hours.", "Brief: the wait by hour of the call"),
     ("brief.ended.", "Brief: what people call about, and how it ends"),
+    ("brief.city.", "Brief: the wait beside the city's"),
+    ("brief.read.", "Brief: how to read this"),
     ("small.", "Brief for a zip whose crime is too few to judge"),
     ("dates.", "Every page: the dates line"),
 ]
@@ -212,6 +216,41 @@ for status, said in (("inside", "inside their usual range"), ("above", "above th
     WHEN[f"small.calls.{status}"] = f"Calls can be judged, and are {said}."
 
 
+WHEN.update({
+    "brief.chart.alt_inside": "Read aloud in place of the chart, when the month is inside the usual range.",
+    "brief.chart.alt_above": "Read aloud in place of the chart, when the month is above the usual range.",
+    "brief.chart.alt_below": "Read aloud in place of the chart, when the month is below the usual range.",
+    "brief.chart.caption": "Under the chart, on a brief that opens with five sentences.",
+    "brief.over.none": "No timed non-emergency call waited more than an hour.",
+    "brief.over.one_in": "Some did: the share is given as 1 in so many, to the nearest whole number.",
+    "brief.over.most": "More than two in three did.",
+    "brief.over.rare": "Fewer than 1 in 100 did.",
+    "brief.city.equal": "The zip's typical wait and the city's are the same to the second.",
+    "brief.city.same_shorter": "The zip's typical wait is shorter than the city's by under a minute.",
+    "brief.city.same_longer": "The zip's typical wait is longer than the city's by under a minute.",
+    "brief.city.shorter": "The zip's typical wait is shorter by a minute or more. The gap is given to the nearest minute.",
+    "brief.city.longer": "The zip's typical wait is longer by a minute or more.",
+    "brief.city.few": "The zip has too few timed calls to give a typical wait.",
+    "brief.read.waits": "At the foot of a brief, when the zip had any calls in the 12 months.",
+    "brief.read.here.crime_kinds": "On a brief whose crime is too few to judge, after what that means. Calls can be judged, and some kinds of call cannot.",
+    "brief.read.here.crime": "The same, when no kind of call is listed as too few.",
+    "brief.read.here.all_kinds": "Crime and calls are both too few to judge, and so are some kinds of call.",
+    "brief.read.here.all": "Crime and calls are both too few to judge, and no kind of call is listed as too few.",
+})
+for last, last_said in (("inside", "inside the range"), ("above", "above the range"), ("below", "below the range")):
+    for this, this_said in (("inside", "inside it"), ("above", "above it"), ("below", "below it")):
+        if (last, this) != ("inside", "inside"):
+            WHEN[f"brief.chart.pair.{last}_{this}"] = f"After the caption: last month was {last_said}, and this month is {this_said}."
+
+
+def brief_tables() -> brief.Tables:
+    """The tables pinned for the two zips with a mocked-up brief."""
+    return brief.Tables(
+        offenses=counts.load(COUNTS / "offenses.csv"), calls=counts.load(COUNTS / "calls.csv"), kinds=counts.load_types(TYPES, "calls"),
+        waits=waits.load(CALL_TABLES / "waits.csv"), outcomes=outcomes.load(CALL_TABLES / "outcomes.csv"),
+        starts=starts.load(CALL_TABLES / "starts.csv"), city_waits=waits.load_city(CALL_TABLES / "city-waits.csv"))
+
+
 def is_block(key: str) -> bool:
     return key.startswith(BLOCKS) or key.startswith(FIXED)
 
@@ -300,6 +339,19 @@ def examples(words: sentences.Words) -> dict:
         keep(sentences.ended(words, listing), there)
         for line in sentences.ended_notes(words, listing).values():
             keep(line, there)
+    # The chart of calls by month on a brief, for every zip and month on record.
+    for month in months.span(edition.first_judgeable(calls), calls.last):
+        for zip_code, verdict in sorted(edition.build(calls, month).zips.items()):
+            keep(sentences.chart_alt(words, verdict, max(calls.first, months.shift(month, -24))), f"{zip_code}, {months.name(month)}")
+            for line in sentences.chart_caption(words, verdict):
+                keep(line, f"{zip_code}, {months.name(month)}")
+    # The rest of a brief's page, for the two zips whose call tables are pinned.
+    tables = brief_tables()
+    for zip_code in ("78239", given["zip"]):
+        said = sentences.brief_page(words, brief.build(tables, zip_code, given["month"]))
+        for line in [said["over"], said["city"]] + [line for group in said["read"] for line in group]:
+            if line is not None and not line.key.startswith(FIXED):
+                keep(line, f"{zip_code}, the 12 months to {months.name(given['month'])}")
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
     return found

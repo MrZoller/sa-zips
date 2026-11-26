@@ -437,6 +437,49 @@ class TheCallTablesAgree(unittest.TestCase):
         self.assertEqual(WAITS.waited(YEAR).non_emergency, both)   # the pinned table holds these two zips and no others
 
 
+class TheCityBesideAZip(unittest.TestCase):
+    """ "Compared with the city" on a brief: how much each changed, and one typical wait.
+
+    The whole city's wait table is too large to pin. Its sum over the 12 months is pinned instead: one row for each
+    number of seconds, 15,588 rows where the table has about 812,000. It gives the same waits to the second.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.city = waits.load_city(CALL_TABLES / "city-waits.csv")
+
+    def test_the_citys_wait_is_17_34_from_784_590_timed_calls(self):
+        wait = self.city.reading()
+        self.assertTrue(self.city.covers(YEAR))
+        self.assertEqual((wait.timed, clock(wait.median), clock(wait.nine_in_ten)), (784_590, "17:34", "66:18"))
+        # Citywide about half of calls cannot be timed: about 1 in 4 has no arrival recorded and about 3 in 10 an officer started.
+        self.assertEqual((wait.calls, wait.no_arrival, wait.by_officer), (1_663_234, 399_719, 478_925))
+
+    def test_the_sum_counts_every_call_the_watch_counted(self):
+        both = self.city.reading().calls + self.city.reading(waits.EMERGENCY).calls
+        self.assertEqual(both, sum(CALLS.city[month] for month in YEAR))   # 1,668,505
+
+    def test_78213_is_12_seconds_under_the_city_and_78239_is_about_four_minutes_over(self):
+        for zip_code, median, apart in (("78213", "17:22", -12), ("78239", "21:44", 250)):
+            here = WAITS.waited(YEAR, [zip_code]).non_emergency
+            self.assertEqual((clock(here.median), here.median - self.city.reading().median), (median, apart))
+
+    def test_calls_over_12_months_against_the_12_before(self):
+        before = months.span("2024-11", "2025-10")
+        total = lambda series, span: sum(series.get(month, 0) for month in span)
+        for name, series, now, then, said in (("78213", CALLS.by_zip["78213"], 25_252, 28_730, ("down", 12)),
+                                              ("78239", CALLS.by_zip["78239"], 3_511, 3_102, ("up", 13)),
+                                              ("the city", CALLS.city, 1_668_505, 1_718_411, ("down", 3))):
+            self.assertEqual((total(series, YEAR), total(series, before), sentences.moved(total(series, YEAR), total(series, before))), (now, then, said), name)
+
+    def test_the_share_of_calls_a_wait_rests_on(self):
+        # "Waits cover the 59% of calls with a recorded arrival", at the foot of the 78213 brief, and 66% on 78239's.
+        for zip_code, timed, calls, percent in (("78213", 14_821, 25_252, 59), ("78239", 2_326, 3_511, 66)):
+            waited = WAITS.waited(YEAR, [zip_code])
+            self.assertEqual((waited.non_emergency.timed + waited.emergency.timed, waited.non_emergency.calls + waited.emergency.calls), (timed, calls))
+            self.assertEqual(round(100 * timed / calls), percent)
+
+
 class StartedByOfficers(unittest.TestCase):
     """About 3 in 10 rows in the calls file are work officers start themselves, logged as a call with no wait."""
 
