@@ -25,7 +25,7 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | [`docs/hour-minimum-test.md`](docs/hour-minimum-test.md) | Why an hour of the day needs 50 timed calls before its typical wait is shown |
 | [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files, and the mark with its icon files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
-| [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py`. It also fills the site's sentences from the templates in `strings/en.toml`, and reads wait times and call outcomes from three tables of counts (`waits.py`, `outcomes.py`, `starts.py`) |
+| [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py`. It also fills the site's sentences from the templates in `strings/en.toml`, reads wait times and call outcomes from three tables of counts (`waits.py`, `outcomes.py`, `starts.py`), and judges every kind of call in a zip for its brief (`kinds.py`) |
 | [`sazips/site/`](sazips/site/build.py) | The page builder: a template, a stylesheet and the map, laid out from the engine's verdicts and the sentences |
 | `tests/` | Tests for the engine, the sentences and the pages, which reproduce the spec's worked examples and the mockups' words from pinned tables of counts |
 | [`watch/`](watch/README.md) | The daily watch: a job that records when the city posts a new month and when it changes an old one |

@@ -128,26 +128,30 @@ class Brief78213(unittest.TestCase):
         self.assertEqual([line.text for line in self.five], [
             "Reported crime was low: 171 offenses, below the usual range of 197 to 265. One low month does not count as unusual.",
             "Police calls were normal: 2,041, inside the usual range of 1,993 to 2,453 and down 17% from last October, against 5% citywide.",
-            "No kind of call stood out. All five kinds with enough calls to judge were inside their usual range.",
+            "One kind of call stood out: 29 assist the public calls, below the usual 31 to 57.",
             "A typical non-emergency call waited 17 minutes. One in ten waited more than 68 minutes.",
             "Two of every three calls ended with no report written.",
         ])
 
     def test_which_strings_they_came_from(self):
         self.assertEqual([line.key for line in self.five],
-                         ["brief.crime.below", "brief.calls.inside", "brief.kinds.inside_all", "brief.wait.typical", "brief.outcome.no_report"])
+                         ["brief.crime.below", "brief.calls.inside", "brief.kinds.out_one", "brief.wait.typical", "brief.outcome.no_report"])
 
     def test_the_citys_few_other_outcomes_count_toward_the_total_and_are_never_named(self):
         line = sentences.outcome(WORDS, {"no_report": 40, "report": 10, "cancelled": 0, "other": 50})
         self.assertEqual((line.key, line.text), ("brief.outcome.no_report", "Two in five calls ended with no report written."))
 
     def test_a_kind_that_stands_out_is_named(self):
-        # Not what the site says: fight calls and major crashes are too few to judge. With no minimum, both
-        # would read "above", and this is the sentence the mockup carried before the minimum was set.
-        names = {"Fight": "fight calls", "Accident Major": "major crashes"}
-        loose = [(names[code], rules.judge(catalogue.type_series("calls", "78213", [code]), "2026-10", "2023-01", minimum=0)) for code in names]
+        # Not what the site says: luck could explain both, so fights and major crashes are too few to judge. With no
+        # minimum, and so no chance check, both would read "above", and the sentence would name them.
+        loose = [(WORDS.call(code)["said"], rules.judge(catalogue.type_series("calls", "78213", [code]), "2026-10", "2023-01", minimum=0))
+                 for code in ("Fight", "Accident Major")]
         self.assertEqual(sentences.kinds(WORDS, loose).text,
-                         "Two kinds of call stood out: 19 fight calls, above the usual 7 to 13, and 45 major crashes, above the usual 17 to 41.")
+                         "Two kinds of call stood out: 19 fight calls, above the usual 7 to 13, and 45 major crash calls, above the usual 17 to 41.")
+
+    def test_every_kind_is_judged_and_none_are_grouped_by_hand(self):
+        self.assertEqual(len(self.kinds), 15)   # the 14 kinds people start that are inside their range, and the one called out
+        self.assertEqual([name for name, v in self.kinds if v.status != rules.INSIDE], ["assist the public"])
 
 
 class Brief78239(unittest.TestCase):
@@ -159,7 +163,7 @@ class Brief78239(unittest.TestCase):
             "San Antonio police recorded 28 offenses here in October.",
             "That is inside this zip's usual range of 17 to 37, but counts this small swing too much to judge.",
             "Last October had 19, and nine more reports would read as a 47% jump.",
-            "So crime here is never flagged.",
+            "So crime here is called out only when a change is more than luck could explain.",
             "Police calls are frequent enough to judge, and October's 284 were inside their usual range.",
         ])
 

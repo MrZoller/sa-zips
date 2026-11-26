@@ -11,16 +11,14 @@ the strings file.
 from __future__ import annotations
 
 import csv
-import json
 from pathlib import Path
 
 from . import areas as areas_module
-from . import counts, edition, months, outcomes, rules, sentences, starts, waits
+from . import counts, edition, kinds, months, outcomes, rules, sentences, starts, waits
 
 FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
 TYPES = FIXTURES / "types-2026-11-25" / "worked-examples.csv"
-BRIEF = FIXTURES / "brief-78213-2026-10.json"
 PULLED = "2026-11-25"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
@@ -119,6 +117,7 @@ WHEN = {
     "brief.ended.both": "Two or more kinds the public starts have 50 calls, and they do not all lead to a report equally often.",
     "brief.ended.all": "There is no such contrast to draw.",
     "brief.ended.fold.show": "On the button under the first eight rows, when the list has more.",
+    "brief.kinds.fold.show": "On the button under the first eight rows of a list of kinds, when the list has more.",
     "brief.ended.smaller.none": "Under the list, when every kind has 50 calls.",
     "brief.ended.smaller.one": "Under the list, when one kind has fewer than 50 calls.",
     "brief.ended.smaller.other": "Under the list, when two or more kinds have fewer than 50 calls.",
@@ -133,7 +132,7 @@ WHEN = {
     "small.swing.fewer_one": "One fewer offense than the same month last year.",
     "small.swing.fewer": "Fewer offenses than the same month last year.",
     "small.swing.same": "The same count as the same month last year.",
-    "small.calls.never": "Always, after the lines above.",
+    "small.calls.only": "Always, after the lines above.",
     "small.calls.few": "Calls average under 30 a month too.",
     "dates.records": "On every page.",
     "dates.changes": "On every page, after the line above.",
@@ -227,15 +226,17 @@ def type_series(file: str, zip_code: str, codes: list) -> dict:
     return series
 
 
-def brief_inputs() -> dict:
-    """What the 78213 brief's last three sentences need: the kinds of call from the pinned list, the wait and the outcomes from the pinned tables."""
-    pinned = json.loads(BRIEF.read_text())
-    call_kinds = [(group["in_a_sentence"], rules.judge(type_series("calls", pinned["zip"], group["city_codes"]), pinned["month"], "2023-01"))
-                  for group in pinned["kinds_of_call"]["groups"]]
+def brief_inputs(zip_code: str = "78213", month: str = "2026-10") -> dict:
+    """What a brief's last three sentences need, from the pinned tables: every kind of call judged, the wait and the outcomes."""
+    pinned = {"zip": zip_code, "month": month}
+    words = sentences.Words.load("en")
     year = months.span(months.shift(pinned["month"], -11), pinned["month"])
+    by_officers = starts.load(CALL_TABLES / "starts.csv").by_officers(year)
+    listed = kinds.judge(counts.load_types(TYPES, "calls"), pinned["zip"], pinned["month"], "2023-01", by_officers)
+    call_kinds = [(words.call(kind.name)["said"], kind.verdict) for kind in listed.judged]
     wait = waits.load(CALL_TABLES / "waits.csv").waited(year, [pinned["zip"]]).non_emergency
     endings = outcomes.load(CALL_TABLES / "outcomes.csv").ending(year, [pinned["zip"]]).counted()
-    return {"zip": pinned["zip"], "month": pinned["month"], "call_kinds": call_kinds, "endings": endings,
+    return {"zip": pinned["zip"], "month": pinned["month"], "call_kinds": call_kinds, "kinds": listed, "endings": endings,
             "median_seconds": wait.median, "slowest_seconds": wait.nine_in_ten}
 
 
@@ -285,6 +286,7 @@ def examples(words: sentences.Words) -> dict:
     given = brief_inputs()
     where = f"{given['zip']}, {months.name(given['month'])}"
     keep(sentences.kinds(words, given["call_kinds"]), where)
+    keep(words.line("brief.kinds.fold.show", count=words.count(len(given["kinds"].inside))), where)
     keep(sentences.wait(words, given["median_seconds"], given["slowest_seconds"]), where)
     keep(sentences.outcome(words, given["endings"]), where)
     year = months.span(months.shift(given["month"], -11), given["month"])
