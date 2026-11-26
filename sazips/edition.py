@@ -20,6 +20,7 @@ class Edition:
     city: rules.Verdict
     zips: dict               # zip -> Verdict, every zip in the file
     no_longer_unusual: tuple  # zips flagged last month and not this month
+    flagged_last_month: dict  # zip -> HIGH or LOW, as last month's edition judged it
 
     def _where(self, test) -> list:
         return [z for z, v in sorted(self.zips.items()) if test(v)]
@@ -67,14 +68,16 @@ def build(counts: Counts, month: str) -> Edition:
     zips = {z: rules.judge(counts.by_zip[z], month, first) for z in counts.zips}
     before = months.shift(month, -1)
     try:
-        was = {z for z in counts.zips if rules.judge(counts.by_zip[z], before, first).flagged}
+        then = {z: rules.judge(counts.by_zip[z], before, first) for z in counts.zips}
+        was = {z: v.status for z, v in sorted(then.items()) if v.flagged}
     except rules.NotEnoughHistory:
-        was = set()  # the first month that can be judged has no edition before it
+        was = {}  # the first month that can be judged has no edition before it
     return Edition(
         month=month,
         city=rules.judge(counts.city, month, first),
         zips=zips,
         no_longer_unusual=tuple(sorted(z for z in was if not zips[z].flagged)),
+        flagged_last_month=was,
     )
 
 

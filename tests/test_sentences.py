@@ -1,0 +1,206 @@
+"""The site's sentences, reproduced from the pinned counts.
+
+The first classes check that the templates in sazips/strings/en.toml give the
+sentences on the mockups, word for word, from the engine's own verdicts. If one
+fails, either a string changed or the rule did. Say which.
+"""
+
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+from sazips import catalogue, counts, edition, rules, sentences
+
+FIXTURES = Path(__file__).parent / "fixtures" / "counts-2026-11-25"
+OFFENSES = counts.load(FIXTURES / "offenses.csv")
+CALLS = counts.load(FIXTURES / "calls.csv")
+WORDS = sentences.Words.load("en")
+DOC = Path(__file__).parent.parent / "docs" / "sentences.md"
+
+
+def texts(lines):
+    return {key: line.text for key, line in lines.items()}
+
+
+class FrontPageOctober2026(unittest.TestCase):
+    """The front page mockup for a month with three flags."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.page = sentences.front_page(WORDS, edition.build(OFFENSES, "2026-10"))
+
+    def test_headline_and_city(self):
+        self.assertEqual(self.page["headline"].text, "48 of 51 zip codes had a normal October. Three didn't.")
+        self.assertEqual(self.page["city"].text,
+                         "Citywide there were 10,593 offenses reported, inside the usual range and down 9% from last October.")
+        self.assertIsNone(self.page["with_city"])      # the city is inside its range, so nothing more is said
+
+    def test_flagged_rows(self):
+        self.assertEqual(texts(self.page["flagged"]), {
+            "78216": "Usual range 443 to 583. September was below its range too.",
+            "78235": "Usual range 22 to 62. September was above its range too.",
+            "78240": "Usual range 269 to 334. September was below its range too.",
+        })
+
+    def test_the_line_into_the_78216_receipt(self):
+        self.assertEqual(self.page["teaser"]["78216"].text,
+                         "September and October were each lower than any of the twelve months before them, and well below their average.")
+
+    def test_everything_else(self):
+        # The mockup said "in October alone". Two of the nine were outside in September too, so the sentence now says what is true of all nine.
+        self.assertEqual(self.page["rest"].text,
+                         "The other 48 zip codes were not unusual. Nine of them were outside their usual range in October "
+                         "without being flagged. About eight are in any month, by chance.")
+        self.assertEqual(self.page["outside"], {})     # counted, not listed, in a month with flags
+
+    def test_78217_is_no_longer_unusual(self):
+        self.assertEqual(texts(self.page["no_longer"]),
+                         {"78217": "Usual range 233 to 303. Unusually low in September, back inside in October."})
+
+
+class FrontPageJuly2026(unittest.TestCase):
+    """The front page mockup for a month with nothing unusual."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.page = sentences.front_page(WORDS, edition.build(OFFENSES, "2026-07"))
+
+    def test_headline_and_city(self):
+        self.assertEqual(self.page["headline"].text, "All 51 zip codes had a normal July.")
+        self.assertEqual(self.page["city"].text,
+                         "Citywide there were 11,549 offenses reported, inside the usual range and down 4% from last July.")
+
+    def test_no_longer_unusual(self):
+        self.assertEqual(texts(self.page["no_longer"]),
+                         {"78225": "Usual range 61 to 108. Unusually high in June, back inside in July."})
+
+    def test_zips_outside_their_range(self):
+        self.assertEqual(self.page["outside_note"].text,
+                         "None of these is flagged. About eight zips land outside their usual range in any month by chance. "
+                         "A zip is flagged only when it is well outside two months running.")
+        self.assertEqual(texts(self.page["outside"]), {
+            "78209": "Below its usual range of 211 to 273.",
+            "78231": "Below its usual range of 30 to 55.",
+            "78240": "Below its usual range of 293 to 334.",
+            "78249": "Above its usual range of 303 to 366. Above it in June too.",
+            "78259": "Below its usual range of 87 to 122. Below it in June too.",
+        })
+
+    def test_everything_else(self):
+        self.assertEqual(self.page["rest"].text, "The other 46 zip codes were inside their usual range.")
+        self.assertEqual((self.page["flagged"], self.page["teaser"]), ({}, {}))
+
+
+class WhenTheCityMoves(unittest.TestCase):
+    """The city is said once, and the flagged zips that moved with it are counted."""
+
+    def page(self, month):
+        return sentences.front_page(WORDS, edition.build(OFFENSES, month))
+
+    def test_january_2026(self):
+        page = self.page("2026-01")
+        self.assertEqual(page["headline"].text, "46 of 51 zip codes had a normal January. Five didn't.")
+        self.assertEqual(page["city"].text, "Citywide there were 10,409 offenses reported, unusually low against a usual 11,022 to 12,093.")
+        self.assertEqual(page["with_city"].text, "All five flagged zips were low along with the city.")
+
+    def test_november_2025_the_city_is_below_its_range_for_one_month(self):
+        page = self.page("2025-11")
+        self.assertEqual(page["city"].text,
+                         "Citywide there were 10,666 offenses reported, below the usual range of 10,798 to 11,968 and down 5% from last November.")
+        self.assertEqual(page["with_city"].text, "Both flagged zips were low along with the city.")
+
+    def test_january_2025_one_flagged_zip(self):
+        self.assertEqual(self.page("2025-01")["with_city"].text, "The one flagged zip was low along with the city.")
+
+
+class Brief78213(unittest.TestCase):
+    """ "The month in five sentences" on the 78213 mockup, October 2026."""
+
+    @classmethod
+    def setUpClass(cls):
+        crime, called = edition.build(OFFENSES, "2026-10"), edition.build(CALLS, "2026-10")
+        given = catalogue.brief_inputs()
+        cls.kinds = given["call_kinds"]
+        cls.five = sentences.brief(WORDS, crime.zips["78213"], called.zips["78213"], crime.city, called.city,
+                                   given["call_kinds"], given["median_seconds"], given["slowest_seconds"], given["endings"])
+
+    def test_the_five_sentences(self):
+        self.assertEqual([line.text for line in self.five], [
+            "Reported crime was low: 171 offenses, below the usual range of 197 to 265. One low month does not count as unusual.",
+            "Police calls were normal: 2,041, inside the usual range of 1,993 to 2,453 and down 17% from last October, against 5% citywide.",
+            "No kind of call stood out. All five kinds with enough calls to judge were inside their usual range.",
+            "A typical non-emergency call waited 17 minutes. One in ten waited more than 68 minutes.",
+            "Two of every three calls ended with no report written.",
+        ])
+
+    def test_which_strings_they_came_from(self):
+        self.assertEqual([line.key for line in self.five],
+                         ["brief.crime.below", "brief.calls.inside", "brief.kinds.inside_all", "brief.wait.typical", "brief.outcome.no_report"])
+
+    def test_a_kind_that_stands_out_is_named(self):
+        # Not what the site says: fight calls and major crashes are too few to judge. With no minimum, both
+        # would read "above", and this is the sentence the mockup carried before the minimum was set.
+        names = {"Fight": "fight calls", "Accident Major": "major crashes"}
+        loose = [(names[code], rules.judge(catalogue.type_series("calls", "78213", [code]), "2026-10", "2023-01", minimum=0)) for code in names]
+        self.assertEqual(sentences.kinds(WORDS, loose).text,
+                         "Two kinds of call stood out: 19 fight calls, above the usual 7 to 13, and 45 major crashes, above the usual 17 to 41.")
+
+
+class Brief78239(unittest.TestCase):
+    """The lead of the 78239 mockup, where reported crime is too few to judge."""
+
+    def test_the_lead(self):
+        crime, called = edition.build(OFFENSES, "2026-10"), edition.build(CALLS, "2026-10")
+        self.assertEqual([line.text for line in sentences.small_brief(WORDS, crime.zips["78239"], called.zips["78239"])], [
+            "San Antonio police recorded 28 offenses here in October.",
+            "That is inside this zip's usual range of 17 to 37, but counts this small swing too much to judge.",
+            "Last October had 19, and nine more reports would read as a 47% jump.",
+            "So crime here is never flagged.",
+            "Police calls are frequent enough to judge, and October's 284 were inside their usual range.",
+        ])
+
+
+class Figures(unittest.TestCase):
+    def test_percent_rounds_halves_up(self):
+        self.assertEqual([sentences.percent(a, b) for a, b in ((91, 100), (105, 200), (201, 200), (100, 100))], [9, 48, 1, 0])
+        self.assertEqual(sentences.percent(215, 200), 8)    # 7.5 rounds up
+
+    def test_minutes(self):
+        self.assertEqual([sentences.minutes(s) for s in (1042, 4072, 89, 90)], [17, 68, 1, 2])
+
+    def test_a_share_in_plain_words(self):
+        said = lambda a, b: WORDS.fraction(Fraction(a, b), "calls")
+        self.assertEqual(said(17_095, 25_252), "two of every three calls")       # 67.7%, within 1.5 points of two thirds
+        self.assertEqual(said(2_244, 3_511), "about two of every three calls")   # 63.9%
+        self.assertEqual(said(1, 2), "half of all calls")
+        self.assertEqual(said(12, 100), "one in eight calls")
+
+    def test_counts_up_to_ten_are_words(self):
+        self.assertEqual([WORDS.count(n) for n in (0, 1, 9, 10, 11, 48)], ["zero", "one", "nine", "ten", "11", "48"])
+
+    def test_dates(self):
+        self.assertEqual(sentences.dates(WORDS, "2026-10-31", "2026-11-24")[0].text,
+                         "Records through October 31, 2026, as pulled from the city's files on November 24, 2026.")
+
+
+class TheStringsFile(unittest.TestCase):
+    def test_every_sentence_says_when_it_is_used(self):
+        for key in WORDS.keys():
+            if not catalogue.is_block(key):
+                self.assertIn(key, catalogue.WHEN, key)
+        self.assertEqual([key for key in catalogue.WHEN if key not in set(WORDS.keys())], [])
+
+    def test_every_month_on_record_can_be_written(self):
+        # Every front page, every brief sentence on both files, and every small brief: no missing string, no unfilled field.
+        found = catalogue.examples(WORDS)
+        self.assertGreaterEqual(len(found), 60)
+        for where, text in found.values():
+            self.assertNotIn("{", text, where)
+
+    def test_the_catalogue_is_current(self):
+        self.assertEqual(DOC.read_text(), catalogue.render(),
+                         "docs/sentences.md is out of date: run python -m sazips.catalogue > docs/sentences.md")
+
+
+if __name__ == "__main__":
+    unittest.main()

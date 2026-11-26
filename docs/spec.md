@@ -329,7 +329,7 @@ The same three steps apply to every string added later. This is not a native rea
 - Layouts leave slack, because Spanish runs longer than English.
 - Numbers keep U.S. formatting in both languages.
 
-This relies on templated summary sentences, which is still an open question. If they end up model-written, each language needs its own generation, and the check above would have to run every month.
+This relies on templated summary sentences, which were chosen on November 25, 2026. The check above runs once for each string, not every month.
 
 ## Agent access
 
@@ -365,7 +365,19 @@ Built November 25, 2026, as the first piece of the monthly job. It is the `sazip
 - The rule is written once, in one file, and knows nothing about zips, offenses or calls. The same code judges every measure.
 - Its arithmetic is exact, so the same counts give the same verdict on any machine. No rounding decides a flag.
 - Its tests reproduce the worked example at the end of this spec, the quiet July front page, and the 22-month totals from the test of the flag rule.
-- It does not yet break a measure down by type, compute waits or outcomes, or write a page.
+- It does not yet break a measure down by type, compute waits or outcomes, or write a page. It does fill the sentences a page will carry, described next.
+
+### The sentences
+
+Every sentence the site fills in from its figures comes from a template. No model writes or rewrites a sentence when the site is built. Decided November 25, 2026.
+
+- The words are in one strings file per language, `sazips/strings/en.toml` for English. `sazips/sentences.py` picks which sentence fits and fills in the figures, and does nothing else.
+- A sentence can only say what its figures say, so the same counts always give the same page, and a test can check every word.
+- The first draft covers the front page, the five summary sentences of a brief, and the lead of a brief whose crime is too few to judge. It was taken from the mockups and reproduces their sentences word for word from the engine's verdicts. The wording is the owner's to change.
+- docs/sentences.md lists every sentence with when it is used and a real example, found by running the code over every month on record. A sentence with no example has not been needed yet. A test keeps that file in step with the strings file.
+- Counts of zips, kinds and months up to ten are written as words, and counts of records as digits. Percents are whole, with halves rounded up. A share is said as the nearest plain fraction, such as "two of every three calls", with "about" when it is more than 1.5 points away.
+- A sentence about one month never claims more than the rule knows. "One low month does not count as unusual" is used only when last month was inside the range; when both months were outside without the margin a flag needs, the sentence says so.
+- A model still has two jobs, both outside the build: drafting wording for the owner to approve, and reviewing the monthly pull request.
 
 ### Built with
 
@@ -478,7 +490,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Five decisions are still open, and the thirteen ticked ones are settled. Of the open ones, the first three change what the site says; the rest change how it is built.
+Five decisions are still open, and the fourteen ticked ones are settled. Of the open ones, the first four change what the site says; the last changes how it is built.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -488,8 +500,9 @@ Five decisions are still open, and the thirteen ticked ones are settled. Of the 
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
 - [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
 - [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026.
+- [ ] Does a month with flags also list the zips that are no longer unusual? The quiet month's mockup does. October 2026 has one, 78217, and its mockup has no place for it. Found by the sentence templates on November 25, 2026.
 - [ ] Which zip lists define West Side, South Side and the other named sides?
-- [ ] Are the summary sentences templated or model-written? If model-written, they must be generated from the computed figures and checked.
+- [x] Are the summary sentences templated or model-written? Settled November 25, 2026: templated. No model writes a sentence when the site is built. The first draft of the templates is recorded under How it runs.
 - [x] Name and domain: SA Zips and sazips.com. Settled November 25, 2026: the owner has registered sazips.com.
 - [x] Language, site generator, host and map library. Settled November 25, 2026: Python with Jinja2 templates, GitHub Actions, Cloudflare, and no map library. Recorded under How it runs.
 - [x] Mockup fixes: the 78213 summary does not mention crime, and its "Lowest in 2 years" label disagrees with the flag rule, which calls that month normal.
@@ -509,7 +522,8 @@ Citywide:
 - 109,727 offenses from January through October 2026, matching the city's published total.
 - 138,193 calls in October 2026, against 145,521 in October 2025.
 - Non-emergency wait over the last 12 months: median 17:34, 90th percentile 66:18.
-- 48 of 51 zips normal and 3 flagged. Nine of the 48 were outside their usual range in October alone.
+- 48 of 51 zips normal and 3 flagged. Nine of the 48 were outside their usual range in October without being flagged. Two of the nine, 78205 and 78223, were outside it in September too, so the page no longer says "in October alone".
+- One zip is no longer unusual: 78217 was unusually low in September and is back inside its range of 233 to 303.
 
 Flagged zips, by offenses:
 

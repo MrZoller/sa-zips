@@ -1,0 +1,83 @@
+{
+  "about": "Inputs for the 78213 brief's five sentences that the rules engine does not produce yet. Counts and seconds only, no records.",
+  "zip": "78213",
+  "month": "2026-10",
+  "kinds_of_call": {
+    "note": "The seven groups on the 78213 mockup. The site's full table of plain names is still to be written.",
+    "groups": [
+      {
+        "label": "Fights",
+        "in_a_sentence": "fight calls",
+        "city_codes": [
+          "Fight"
+        ]
+      },
+      {
+        "label": "Major crashes",
+        "in_a_sentence": "major crashes",
+        "city_codes": [
+          "Accident Major"
+        ]
+      },
+      {
+        "label": "Gunfire calls",
+        "in_a_sentence": "gunfire calls",
+        "city_codes": [
+          "Shot Fired/Heard",
+          "Shots Fired Just Occurred",
+          "Shooting In Progress",
+          "Disturbance (Gun Involved)"
+        ]
+      },
+      {
+        "label": "Vehicle theft, break-ins",
+        "in_a_sentence": "vehicle thefts and break-ins",
+        "city_codes": [
+          "Theft of Vehicle",
+          "Burglary Vehicle",
+          "Theft of Vehicle In Progress",
+          "Burglary Vehicle In Progres",
+          "Burglary Vehicle In Progress"
+        ]
+      },
+      {
+        "label": "Burglary",
+        "in_a_sentence": "burglary calls",
+        "city_codes": [
+          "Burglary",
+          "Burglary (In Progress)"
+        ]
+      },
+      {
+        "label": "Theft and shoplifting",
+        "in_a_sentence": "theft and shoplifting calls",
+        "city_codes": [
+          "Theft",
+          "Theft In Progress",
+          "Shoplifting",
+          "Shoplifting In Progress"
+        ]
+      },
+      {
+        "label": "Loud music and noise",
+        "in_a_sentence": "loud music and noise calls",
+        "city_codes": [
+          "Disturbance Loud Music",
+          "Disturbance Fireworks"
+        ]
+      }
+    ]
+  },
+  "wait": {
+    "note": "Non-emergency calls with a recorded arrival, November 2025 to October 2026, as pulled November 24, 2026.",
+    "median_seconds": 1042,
+    "slowest_tenth_seconds": 4072,
+    "timed_calls": 14714
+  },
+  "endings": {
+    "note": "All calls, November 2025 to October 2026, as pulled November 25, 2026. The city's NOR, Cleared and Cancelled groups.",
+    "no_report": 17095,
+    "report": 7344,
+    "cancelled": 813
+  }
+}

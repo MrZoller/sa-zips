@@ -19,10 +19,11 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | --- | --- |
 | [`docs/spec.md`](docs/spec.md) | The product spec: principles, data sources, rules, screens, phases and open questions |
 | [`docs/flag-rule-test.md`](docs/flag-rule-test.md) | How the rule for "unusual" was tested, and why it takes two months running |
+| [`docs/sentences.md`](docs/sentences.md) | Every sentence the site can say, with when it is used and a real example |
 | [`docs/type-and-city-tests.md`](docs/type-and-city-tests.md) | Why a type of offense or call needs 30 a month to be judged, and why a citywide move changes no zip's flag |
 | [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files, and the mark with its icon files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
-| [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py` |
+| [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py`. It also fills the site's sentences from the templates in `strings/en.toml` |
 | `tests/` | The engine's tests, which reproduce the spec's worked examples from a pinned table of counts |
 | [`watch/`](watch/README.md) | The daily watch: a job that records when the city posts a new month and when it changes an old one |
 | [`scripts/`](scripts/README.md) | Exploration scripts that fetch the city's data, apply the rules and draw the maps |

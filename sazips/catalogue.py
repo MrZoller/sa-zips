@@ -1,0 +1,229 @@
+"""Write docs/sentences.md: every sentence the site can say, with when it is used and a real example.
+
+    python -m sazips.catalogue > docs/sentences.md
+
+The examples come from the counts pinned under tests/fixtures, by running the
+same code the site will run over every month on record. A sentence with no
+example has not been needed yet. A test keeps docs/sentences.md in step with
+the strings file.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+from . import counts, edition, months, rules, sentences
+
+FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
+COUNTS = FIXTURES / "counts-2026-11-25"
+TYPES = FIXTURES / "types-2026-11-25" / "worked-examples.csv"
+BRIEF = FIXTURES / "brief-78213-2026-10.json"
+PULLED = "2026-11-25"
+
+# Strings that are parts of sentences, not sentences. They are listed at the end.
+BLOCKS = ("numbers.", "months.", "dates.day", "change.", "city_change.", "fractions.", "things.", "lists.", "brief.kinds.item.")
+
+SECTIONS = [
+    ("front.headline.", "Front page: the headline"),
+    ("front.city.", "Front page: the line on the city"),
+    ("front.with_city.", "Front page: when the city itself is outside its range"),
+    ("front.row.flagged.", "Front page: a flagged zip"),
+    ("front.teaser.", "Front page: the line that leads into a receipt"),
+    ("front.row.no_longer.", "Front page: a zip that is no longer unusual"),
+    ("front.row.outside.", "Front page: a zip outside its range, not flagged"),
+    ("front.outside.", "Front page: the note over those zips"),
+    ("front.rest.", "Front page: everything else"),
+    ("brief.crime.", "Brief, sentence 1: reported crime"),
+    ("brief.calls.", "Brief, sentence 2: police calls"),
+    ("brief.kinds.", "Brief, sentence 3: kinds of call"),
+    ("brief.wait.", "Brief, sentence 4: the wait"),
+    ("brief.outcome.", "Brief, sentence 5: how calls end"),
+    ("small.", "Brief for a zip whose crime is too few to judge"),
+    ("dates.", "Every page: the dates line"),
+]
+
+SIDE = {"high": "unusually high", "low": "unusually low"}
+WHEN = {
+    "front.headline.all": "No zip is flagged.",
+    "front.headline.one": "One zip is flagged.",
+    "front.headline.some": "Two or more zips are flagged.",
+    "front.city.inside": "The city is inside its usual range.",
+    "front.city.above": "The city is above its usual range this month, and not flagged.",
+    "front.city.below": "The city is below its usual range this month, and not flagged.",
+    "front.city.high": "The city is unusually high.",
+    "front.city.low": "The city is unusually low.",
+    "front.outside.note": "A month with no flags, over the list of zips outside their range.",
+    "front.rest.flags.none": "A month with flags, and no other zip outside its range.",
+    "front.rest.flags.one": "A month with flags, and one other zip outside its range.",
+    "front.rest.flags.some": "A month with flags, and two or more other zips outside their range. They are counted here, not listed.",
+    "front.rest.quiet.all": "A month with no flags and no zip outside its range.",
+    "front.rest.quiet.other": "A month with no flags. The zips outside their range are listed above this line.",
+    "front.teaser.low": "Under a zip flagged unusually low.",
+    "front.teaser.high": "Under a zip flagged unusually high.",
+    "front.row.flagged.high": "A zip flagged unusually high.",
+    "front.row.flagged.low": "A zip flagged unusually low.",
+    "front.row.outside.above": "Above its range this month, and inside it last month.",
+    "front.row.outside.below": "Below its range this month, and inside it last month.",
+    "front.row.outside.above_again": "Above its range this month and last, without the margin a flag needs.",
+    "front.row.outside.below_again": "Below its range this month and last, without the margin a flag needs.",
+    "brief.kinds.none": "No kind of call averages 30 a month in this zip.",
+    "brief.kinds.inside_one": "One kind can be judged, and it is inside its range.",
+    "brief.kinds.inside_both": "Two kinds can be judged, and both are inside their range.",
+    "brief.kinds.inside_all": "Three or more kinds can be judged, and all are inside their range.",
+    "brief.kinds.out_one": "One kind is outside its range.",
+    "brief.kinds.out_some": "Two or three kinds are outside their range.",
+    "brief.kinds.out_many": "More than three kinds are outside their range. The three furthest from average are named.",
+    "brief.wait.typical": "The zip has enough timed calls to give a typical wait.",
+    "brief.wait.few": "The zip has too few timed calls.",
+    "brief.outcome.no_report": "Most calls ended with no report.",
+    "brief.outcome.report": "Most calls ended with a written report.",
+    "brief.outcome.cancelled": "Most calls were cancelled.",
+    "small.count.none": "No offenses this month.",
+    "small.count.one": "One offense this month.",
+    "small.count.other": "Two or more offenses this month.",
+    "small.range.inside": "The count is inside the zip's usual range.",
+    "small.range.above": "The count is above the zip's usual range.",
+    "small.range.below": "The count is below the zip's usual range.",
+    "small.swing.more_one": "One more offense than the same month last year.",
+    "small.swing.more": "More offenses than the same month last year.",
+    "small.swing.fewer_one": "One fewer offense than the same month last year.",
+    "small.swing.fewer": "Fewer offenses than the same month last year.",
+    "small.swing.same": "The same count as the same month last year.",
+    "small.calls.never": "Always, after the lines above.",
+    "small.calls.few": "Calls average under 30 a month too.",
+    "dates.records": "On every page.",
+    "dates.changes": "On every page, after the line above.",
+}
+for side, said in SIDE.items():
+    opposite, same_way = ("below", "above") if side == "high" else ("above", "below")
+    word = side
+    WHEN.update({
+        f"front.with_city.{word}.one": f"The city is on the {word} side of its range, and the one flagged zip is {said} too.",
+        f"front.with_city.{word}.both": f"The city is on the {word} side of its range, and both flagged zips are {said} too.",
+        f"front.with_city.{word}.all": f"The city is on the {word} side of its range, and all three or more flagged zips are {said} too.",
+        f"front.with_city.{word}.some": f"The city is on the {word} side of its range, and some of the flagged zips are {said}, not all.",
+        f"front.with_city.{word}.none": f"The city is on the {word} side of its range, and no flagged zip is {said}.",
+        f"front.row.no_longer.{word}.inside": f"Flagged {said} last month, and inside its range now.",
+        f"front.row.no_longer.{word}.{same_way}": f"Flagged {said} last month, and still {same_way} its range, but not flagged.",
+        f"front.row.no_longer.{word}.{opposite}": f"Flagged {said} last month, and {opposite} its range now.",
+        f"front.row.no_longer.{word}.few": f"Flagged {said} last month, and its yearly average has since fallen under 30 a month.",
+    })
+for measure, noun in (("crime", "Reported crime"), ("calls", "Police calls")):
+    WHEN.update({
+        f"brief.{measure}.inside": f"{noun} inside its usual range.",
+        f"brief.{measure}.inside_plain": "The same, when the same month a year earlier has nothing to compare with.",
+        f"brief.{measure}.below": f"{noun} below its range this month, and inside it last month.",
+        f"brief.{measure}.above": f"{noun} above its range this month, and inside it last month.",
+        f"brief.{measure}.below_again": f"{noun} below its range this month and last, without the margin a flag needs.",
+        f"brief.{measure}.above_again": f"{noun} above its range this month and last, without the margin a flag needs.",
+        f"brief.{measure}.low": f"{noun} unusually low.",
+        f"brief.{measure}.high": f"{noun} unusually high.",
+    })
+WHEN["brief.calls.few"] = "Calls average under 30 a month."
+for status, said in (("inside", "inside their usual range"), ("above", "above their usual range"), ("below", "below their usual range"),
+                     ("high", "unusually high"), ("low", "unusually low")):
+    WHEN[f"small.calls.{status}"] = f"Calls can be judged, and are {said}."
+
+
+def is_block(key: str) -> bool:
+    return key.startswith(BLOCKS)
+
+
+def type_series(file: str, zip_code: str, codes: list) -> dict:
+    """Monthly counts for one kind of call: the sum of its city codes, from the pinned table."""
+    series = {}
+    with open(TYPES, newline="") as handle:
+        for row in csv.DictReader(handle):
+            if (row["file"], row["zip"]) == (file, zip_code) and row["type"] in codes:
+                series[row["month"]] = series.get(row["month"], 0) + int(row["count"])
+    return series
+
+
+def brief_inputs() -> dict:
+    """What the 78213 brief's last three sentences need, from the pinned figures."""
+    pinned = json.loads(BRIEF.read_text())
+    call_kinds = [(group["in_a_sentence"], rules.judge(type_series("calls", pinned["zip"], group["city_codes"]), pinned["month"], "2023-01"))
+                  for group in pinned["kinds_of_call"]["groups"]]
+    endings = {key: pinned["endings"][key] for key in ("no_report", "report", "cancelled")}
+    return {"zip": pinned["zip"], "month": pinned["month"], "call_kinds": call_kinds, "endings": endings,
+            "median_seconds": pinned["wait"]["median_seconds"], "slowest_seconds": pinned["wait"]["slowest_tenth_seconds"]}
+
+
+def examples(words: sentences.Words) -> dict:
+    """The most recent real use of each sentence: key -> (where, text)."""
+    offenses, calls = counts.load(COUNTS / "offenses.csv"), counts.load(COUNTS / "calls.csv")
+    found = {}
+
+    def keep(line, where):
+        if line is not None:
+            found[line.key] = (where, line.text)
+
+    for month in months.span(edition.first_judgeable(offenses), offenses.last):
+        crime, called, label = edition.build(offenses, month), edition.build(calls, month), months.name(month)
+        for value in sentences.front_page(words, crime).values():
+            if isinstance(value, dict):
+                for zip_code, line in value.items():
+                    keep(line, f"{zip_code}, {label}")
+            else:
+                keep(value, label)
+        for zip_code in crime.judged:
+            keep(sentences.measure(words, "crime", crime.zips[zip_code], crime.city), f"{zip_code}, {label}")
+        for zip_code, verdict in sorted(called.zips.items()):
+            keep(sentences.measure(words, "calls", verdict, called.city), f"{zip_code}, {label}")
+        for zip_code in crime.too_few:
+            if zip_code in called.zips:
+                for line in sentences.small_brief(words, crime.zips[zip_code], called.zips[zip_code]):
+                    keep(line, f"{zip_code}, {label}")
+    given = brief_inputs()
+    where = f"{given['zip']}, {months.name(given['month'])}"
+    keep(sentences.kinds(words, given["call_kinds"]), where)
+    keep(sentences.wait(words, given["median_seconds"], given["slowest_seconds"]), where)
+    keep(sentences.outcome(words, given["endings"]), where)
+    for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
+        keep(line, months.name(offenses.last))
+    return found
+
+
+def render(language: str = "en") -> str:
+    words = sentences.Words.load(language)
+    found = examples(words)
+    keys = [key for key in words.keys() if not is_block(key)]
+    used = sum(1 for key in keys if key in found)
+    out = [
+        "# The site's sentences",
+        "",
+        "A first draft of every sentence SA Zips fills in from its figures, taken from the mockups. The wording is the owner's to change.",
+        "",
+        "- The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.",
+        "- No model writes a sentence when the site is built, so the same counts always give the same words.",
+        "- Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. "
+        "The example shown is the most recent.",
+        f"- {used} of the {len(keys)} sentences have been needed so far. The rest are marked \"not needed yet\".",
+        "- Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.",
+        "- This file is written by `python -m sazips.catalogue`. Change the strings file, not this.",
+        "",
+    ]
+    for prefix, title in SECTIONS:
+        section = [key for key in keys if key.startswith(prefix)]
+        if not section:
+            continue
+        out += [f"## {title}", ""]
+        for key in section:
+            out += [f"**{WHEN[key]}** `{key}`", "", f"> {words.raw(key)}", ""]
+            if key in found:
+                where, text = found[key]
+                out += [f"{where}: {text}", ""]
+            else:
+                out += ["Not needed yet.", ""]
+    out += ["## Building blocks", "", "Parts that the sentences above are filled with.", ""]
+    for key in words.keys():
+        if is_block(key) and not key.startswith(("numbers.", "months.")):
+            out.append(f"- `{key}`: {words.raw(key)}")
+    out += ["", f"- Numbers as words: {', '.join(words.raw('numbers.words'))}.", f"- Months: {', '.join(words.raw('months.names'))}.", ""]
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    print(render(), end="")

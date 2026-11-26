@@ -9,6 +9,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - `docs/type-and-city-tests.md` explains why a type needs 30 a month to be judged, and why a citywide move changes no zip's flag.
 - `design/screens/` has an image of every screen. `design/mockups/` has their source. `design/design-system/README.md` is the brand book. `design/logo/` has the mark and its icon files.
 - `sazips/` is the rules engine: `python -m sazips <counts.csv> <YYYY-MM>`. The rule is `sazips/rules.py` and lives nowhere else. Its tests are in `tests/`: `python -m unittest discover -s tests -t .`
+- `sazips/strings/en.toml` holds every sentence the site fills in, and `sazips/sentences.py` picks and fills them. `docs/sentences.md` lists them with real examples and is written by `python -m sazips.catalogue > docs/sentences.md`. To change wording, change the strings file and run that.
 - `watch/` is the daily watch, described in `watch/README.md`. It uses the standard library only and has tests: `python -m unittest discover -s watch`.
 - `scripts/` holds exploration scripts, described in `scripts/README.md`. Run them from the repository root.
 - `data/`, `work/`, `render/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there. One dated copy of those counts is pinned under `tests/fixtures/` for the worked-example tests, beside a small table of counts by type for five series those tests use.
@@ -28,6 +29,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - **Calls are not crimes.** Say "offenses reported" for the offenses file and "calls" for the calls file, and keep them in separate sections.
 - **One rule for unusual, applied to every zip and month.** Months are compared per day. The usual range is the lowest and highest of the 12 months before last month. A zip is unusually high or low only when this month and last month are both outside that range, on the same side, and each is at least two sample standard deviations from that 12-month average. One month outside is "above" or "below" its usual range and is not flagged. Under 30 a month is "too few to judge", and that line also holds for each type of offense or call within a zip.
 - **The city is said once.** The city total is judged first by the same rule. When it is outside its usual range, the front page says so once. No zip's flag changes because of it.
+- **Sentences come from templates.** No model writes or rewrites a sentence when the site is built. A sentence can only say what its figures say.
 - **Every claim has a receipt.** A figure on a page must be reproducible from the city's files, with the rule and the source shown.
 - **Say normal when it is.** Most months are. The front page must work in a month with no flags.
 - **Never say why.** The figures show what changed, not why. The "Look further" block on a brief or receipt points to who to ask, the city's dashboard and a copy of the page as text. It holds fixed links only: no news stories, no search queries, no suggested prompts.
