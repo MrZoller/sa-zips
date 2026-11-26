@@ -1,0 +1,231 @@
+file,zip,type,month,count
+calls,78213,Accident Major,2023-01,32
+calls,78213,Accident Major,2023-02,29
+calls,78213,Accident Major,2023-03,38
+calls,78213,Accident Major,2023-04,37
+calls,78213,Accident Major,2023-05,41
+calls,78213,Accident Major,2023-06,53
+calls,78213,Accident Major,2023-07,23
+calls,78213,Accident Major,2023-08,22
+calls,78213,Accident Major,2023-09,28
+calls,78213,Accident Major,2023-10,39
+calls,78213,Accident Major,2023-11,25
+calls,78213,Accident Major,2023-12,50
+calls,78213,Accident Major,2024-01,31
+calls,78213,Accident Major,2024-02,37
+calls,78213,Accident Major,2024-03,44
+calls,78213,Accident Major,2024-04,44
+calls,78213,Accident Major,2024-05,36
+calls,78213,Accident Major,2024-06,37
+calls,78213,Accident Major,2024-07,46
+calls,78213,Accident Major,2024-08,31
+calls,78213,Accident Major,2024-09,31
+calls,78213,Accident Major,2024-10,30
+calls,78213,Accident Major,2024-11,36
+calls,78213,Accident Major,2024-12,38
+calls,78213,Accident Major,2025-01,33
+calls,78213,Accident Major,2025-02,30
+calls,78213,Accident Major,2025-03,26
+calls,78213,Accident Major,2025-04,33
+calls,78213,Accident Major,2025-05,31
+calls,78213,Accident Major,2025-06,30
+calls,78213,Accident Major,2025-07,26
+calls,78213,Accident Major,2025-08,34
+calls,78213,Accident Major,2025-09,28
+calls,78213,Accident Major,2025-10,36
+calls,78213,Accident Major,2025-11,25
+calls,78213,Accident Major,2025-12,36
+calls,78213,Accident Major,2026-01,28
+calls,78213,Accident Major,2026-02,23
+calls,78213,Accident Major,2026-03,34
+calls,78213,Accident Major,2026-04,16
+calls,78213,Accident Major,2026-05,41
+calls,78213,Accident Major,2026-06,26
+calls,78213,Accident Major,2026-07,30
+calls,78213,Accident Major,2026-08,26
+calls,78213,Accident Major,2026-09,39
+calls,78213,Accident Major,2026-10,45
+calls,78213,Fight,2023-01,12
+calls,78213,Fight,2023-02,6
+calls,78213,Fight,2023-03,9
+calls,78213,Fight,2023-04,12
+calls,78213,Fight,2023-05,5
+calls,78213,Fight,2023-06,10
+calls,78213,Fight,2023-07,10
+calls,78213,Fight,2023-08,10
+calls,78213,Fight,2023-09,12
+calls,78213,Fight,2023-10,9
+calls,78213,Fight,2023-11,10
+calls,78213,Fight,2023-12,11
+calls,78213,Fight,2024-01,10
+calls,78213,Fight,2024-02,14
+calls,78213,Fight,2024-03,10
+calls,78213,Fight,2024-04,10
+calls,78213,Fight,2024-05,19
+calls,78213,Fight,2024-06,5
+calls,78213,Fight,2024-07,8
+calls,78213,Fight,2024-08,7
+calls,78213,Fight,2024-09,9
+calls,78213,Fight,2024-10,18
+calls,78213,Fight,2024-11,11
+calls,78213,Fight,2024-12,17
+calls,78213,Fight,2025-01,9
+calls,78213,Fight,2025-02,5
+calls,78213,Fight,2025-03,20
+calls,78213,Fight,2025-04,13
+calls,78213,Fight,2025-05,9
+calls,78213,Fight,2025-06,9
+calls,78213,Fight,2025-07,10
+calls,78213,Fight,2025-08,12
+calls,78213,Fight,2025-09,10
+calls,78213,Fight,2025-10,13
+calls,78213,Fight,2025-11,7
+calls,78213,Fight,2025-12,10
+calls,78213,Fight,2026-01,7
+calls,78213,Fight,2026-02,7
+calls,78213,Fight,2026-03,8
+calls,78213,Fight,2026-04,11
+calls,78213,Fight,2026-05,12
+calls,78213,Fight,2026-06,8
+calls,78213,Fight,2026-07,12
+calls,78213,Fight,2026-08,7
+calls,78213,Fight,2026-09,10
+calls,78213,Fight,2026-10,19
+offenses,78213,Assault Offenses,2023-01,39
+offenses,78213,Assault Offenses,2023-02,59
+offenses,78213,Assault Offenses,2023-03,58
+offenses,78213,Assault Offenses,2023-04,56
+offenses,78213,Assault Offenses,2023-05,56
+offenses,78213,Assault Offenses,2023-06,60
+offenses,78213,Assault Offenses,2023-07,56
+offenses,78213,Assault Offenses,2023-08,57
+offenses,78213,Assault Offenses,2023-09,54
+offenses,78213,Assault Offenses,2023-10,51
+offenses,78213,Assault Offenses,2023-11,58
+offenses,78213,Assault Offenses,2023-12,72
+offenses,78213,Assault Offenses,2024-01,58
+offenses,78213,Assault Offenses,2024-02,51
+offenses,78213,Assault Offenses,2024-03,68
+offenses,78213,Assault Offenses,2024-04,60
+offenses,78213,Assault Offenses,2024-05,58
+offenses,78213,Assault Offenses,2024-06,52
+offenses,78213,Assault Offenses,2024-07,63
+offenses,78213,Assault Offenses,2024-08,72
+offenses,78213,Assault Offenses,2024-09,62
+offenses,78213,Assault Offenses,2024-10,55
+offenses,78213,Assault Offenses,2024-11,63
+offenses,78213,Assault Offenses,2024-12,48
+offenses,78213,Assault Offenses,2025-01,48
+offenses,78213,Assault Offenses,2025-02,57
+offenses,78213,Assault Offenses,2025-03,49
+offenses,78213,Assault Offenses,2025-04,59
+offenses,78213,Assault Offenses,2025-05,35
+offenses,78213,Assault Offenses,2025-06,66
+offenses,78213,Assault Offenses,2025-07,49
+offenses,78213,Assault Offenses,2025-08,55
+offenses,78213,Assault Offenses,2025-09,47
+offenses,78213,Assault Offenses,2025-10,53
+offenses,78213,Assault Offenses,2025-11,46
+offenses,78213,Assault Offenses,2025-12,48
+offenses,78213,Assault Offenses,2026-01,49
+offenses,78213,Assault Offenses,2026-02,58
+offenses,78213,Assault Offenses,2026-03,53
+offenses,78213,Assault Offenses,2026-04,62
+offenses,78213,Assault Offenses,2026-05,62
+offenses,78213,Assault Offenses,2026-06,59
+offenses,78213,Assault Offenses,2026-07,43
+offenses,78213,Assault Offenses,2026-08,66
+offenses,78213,Assault Offenses,2026-09,62
+offenses,78213,Assault Offenses,2026-10,46
+offenses,78213,Larceny/Theft Offenses,2023-01,136
+offenses,78213,Larceny/Theft Offenses,2023-02,120
+offenses,78213,Larceny/Theft Offenses,2023-03,129
+offenses,78213,Larceny/Theft Offenses,2023-04,117
+offenses,78213,Larceny/Theft Offenses,2023-05,109
+offenses,78213,Larceny/Theft Offenses,2023-06,91
+offenses,78213,Larceny/Theft Offenses,2023-07,129
+offenses,78213,Larceny/Theft Offenses,2023-08,138
+offenses,78213,Larceny/Theft Offenses,2023-09,96
+offenses,78213,Larceny/Theft Offenses,2023-10,115
+offenses,78213,Larceny/Theft Offenses,2023-11,129
+offenses,78213,Larceny/Theft Offenses,2023-12,137
+offenses,78213,Larceny/Theft Offenses,2024-01,126
+offenses,78213,Larceny/Theft Offenses,2024-02,111
+offenses,78213,Larceny/Theft Offenses,2024-03,125
+offenses,78213,Larceny/Theft Offenses,2024-04,103
+offenses,78213,Larceny/Theft Offenses,2024-05,94
+offenses,78213,Larceny/Theft Offenses,2024-06,103
+offenses,78213,Larceny/Theft Offenses,2024-07,95
+offenses,78213,Larceny/Theft Offenses,2024-08,98
+offenses,78213,Larceny/Theft Offenses,2024-09,99
+offenses,78213,Larceny/Theft Offenses,2024-10,72
+offenses,78213,Larceny/Theft Offenses,2024-11,97
+offenses,78213,Larceny/Theft Offenses,2024-12,82
+offenses,78213,Larceny/Theft Offenses,2025-01,62
+offenses,78213,Larceny/Theft Offenses,2025-02,62
+offenses,78213,Larceny/Theft Offenses,2025-03,74
+offenses,78213,Larceny/Theft Offenses,2025-04,70
+offenses,78213,Larceny/Theft Offenses,2025-05,80
+offenses,78213,Larceny/Theft Offenses,2025-06,79
+offenses,78213,Larceny/Theft Offenses,2025-07,95
+offenses,78213,Larceny/Theft Offenses,2025-08,74
+offenses,78213,Larceny/Theft Offenses,2025-09,61
+offenses,78213,Larceny/Theft Offenses,2025-10,62
+offenses,78213,Larceny/Theft Offenses,2025-11,97
+offenses,78213,Larceny/Theft Offenses,2025-12,68
+offenses,78213,Larceny/Theft Offenses,2026-01,63
+offenses,78213,Larceny/Theft Offenses,2026-02,52
+offenses,78213,Larceny/Theft Offenses,2026-03,76
+offenses,78213,Larceny/Theft Offenses,2026-04,93
+offenses,78213,Larceny/Theft Offenses,2026-05,83
+offenses,78213,Larceny/Theft Offenses,2026-06,83
+offenses,78213,Larceny/Theft Offenses,2026-07,68
+offenses,78213,Larceny/Theft Offenses,2026-08,57
+offenses,78213,Larceny/Theft Offenses,2026-09,59
+offenses,78213,Larceny/Theft Offenses,2026-10,49
+offenses,78216,Larceny/Theft Offenses,2023-01,249
+offenses,78216,Larceny/Theft Offenses,2023-02,280
+offenses,78216,Larceny/Theft Offenses,2023-03,344
+offenses,78216,Larceny/Theft Offenses,2023-04,296
+offenses,78216,Larceny/Theft Offenses,2023-05,318
+offenses,78216,Larceny/Theft Offenses,2023-06,306
+offenses,78216,Larceny/Theft Offenses,2023-07,375
+offenses,78216,Larceny/Theft Offenses,2023-08,355
+offenses,78216,Larceny/Theft Offenses,2023-09,312
+offenses,78216,Larceny/Theft Offenses,2023-10,339
+offenses,78216,Larceny/Theft Offenses,2023-11,281
+offenses,78216,Larceny/Theft Offenses,2023-12,275
+offenses,78216,Larceny/Theft Offenses,2024-01,304
+offenses,78216,Larceny/Theft Offenses,2024-02,337
+offenses,78216,Larceny/Theft Offenses,2024-03,294
+offenses,78216,Larceny/Theft Offenses,2024-04,332
+offenses,78216,Larceny/Theft Offenses,2024-05,290
+offenses,78216,Larceny/Theft Offenses,2024-06,305
+offenses,78216,Larceny/Theft Offenses,2024-07,381
+offenses,78216,Larceny/Theft Offenses,2024-08,359
+offenses,78216,Larceny/Theft Offenses,2024-09,317
+offenses,78216,Larceny/Theft Offenses,2024-10,309
+offenses,78216,Larceny/Theft Offenses,2024-11,222
+offenses,78216,Larceny/Theft Offenses,2024-12,255
+offenses,78216,Larceny/Theft Offenses,2025-01,260
+offenses,78216,Larceny/Theft Offenses,2025-02,234
+offenses,78216,Larceny/Theft Offenses,2025-03,238
+offenses,78216,Larceny/Theft Offenses,2025-04,201
+offenses,78216,Larceny/Theft Offenses,2025-05,205
+offenses,78216,Larceny/Theft Offenses,2025-06,189
+offenses,78216,Larceny/Theft Offenses,2025-07,291
+offenses,78216,Larceny/Theft Offenses,2025-08,182
+offenses,78216,Larceny/Theft Offenses,2025-09,229
+offenses,78216,Larceny/Theft Offenses,2025-10,179
+offenses,78216,Larceny/Theft Offenses,2025-11,220
+offenses,78216,Larceny/Theft Offenses,2025-12,218
+offenses,78216,Larceny/Theft Offenses,2026-01,180
+offenses,78216,Larceny/Theft Offenses,2026-02,217
+offenses,78216,Larceny/Theft Offenses,2026-03,211
+offenses,78216,Larceny/Theft Offenses,2026-04,220
+offenses,78216,Larceny/Theft Offenses,2026-05,224
+offenses,78216,Larceny/Theft Offenses,2026-06,186
+offenses,78216,Larceny/Theft Offenses,2026-07,223
+offenses,78216,Larceny/Theft Offenses,2026-08,204
+offenses,78216,Larceny/Theft Offenses,2026-09,155
+offenses,78216,Larceny/Theft Offenses,2026-10,147

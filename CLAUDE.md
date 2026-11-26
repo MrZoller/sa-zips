@@ -6,11 +6,12 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 
 - `docs/spec.md` is the product spec and the source of truth. If code and the spec disagree, say so; do not pick one quietly.
 - `docs/flag-rule-test.md` explains why "unusual" takes two months running.
+- `docs/type-and-city-tests.md` explains why a type needs 30 a month to be judged, and why a citywide move changes no zip's flag.
 - `design/screens/` has an image of every screen. `design/mockups/` has their source. `design/design-system/README.md` is the brand book. `design/logo/` has the mark and its icon files.
 - `sazips/` is the rules engine: `python -m sazips <counts.csv> <YYYY-MM>`. The rule is `sazips/rules.py` and lives nowhere else. Its tests are in `tests/`: `python -m unittest discover -s tests -t .`
 - `watch/` is the daily watch, described in `watch/README.md`. It uses the standard library only and has tests: `python -m unittest discover -s watch`.
 - `scripts/` holds exploration scripts, described in `scripts/README.md`. Run them from the repository root.
-- `data/`, `work/`, `render/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there. One dated copy of those counts is pinned under `tests/fixtures/` for the worked-example tests.
+- `data/`, `work/`, `render/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there. One dated copy of those counts is pinned under `tests/fixtures/` for the worked-example tests, beside a small table of counts by type for five series those tests use.
 
 ## How it is built
 
@@ -25,7 +26,8 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - **No rankings.** Never compare zips with each other, and never call a place safe or dangerous. Each zip is compared with its own past, and with the city only by how much each changed.
 - **Zip level only.** No addresses, no incident maps, nothing about any person.
 - **Calls are not crimes.** Say "offenses reported" for the offenses file and "calls" for the calls file, and keep them in separate sections.
-- **One rule for unusual, applied to every zip and month.** Months are compared per day. The usual range is the lowest and highest of the 12 months before last month. A zip is unusually high or low only when this month and last month are both outside that range, on the same side, and each is at least two sample standard deviations from that 12-month average. One month outside is "above" or "below" its usual range and is not flagged. Under 30 a month is "too few to judge".
+- **One rule for unusual, applied to every zip and month.** Months are compared per day. The usual range is the lowest and highest of the 12 months before last month. A zip is unusually high or low only when this month and last month are both outside that range, on the same side, and each is at least two sample standard deviations from that 12-month average. One month outside is "above" or "below" its usual range and is not flagged. Under 30 a month is "too few to judge", and that line also holds for each type of offense or call within a zip.
+- **The city is said once.** The city total is judged first by the same rule. When it is outside its usual range, the front page says so once. No zip's flag changes because of it.
 - **Every claim has a receipt.** A figure on a page must be reproducible from the city's files, with the rule and the source shown.
 - **Say normal when it is.** Most months are. The front page must work in a month with no flags.
 - **Every page is dated.** Each page gives the last day its records cover and the day they were pulled, never the city's last-modified stamp. No month is called final or provisional, because the city can change any month at any time. A published figure that changes goes in the corrections log.
@@ -35,6 +37,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - Plain words a neighbor would use: "1 in 10 waited over an hour", not "90th percentile 67:52".
 - Every screen opens with a sentence, and the chart is the evidence.
 - Fixed terms: usual range, unusually high, unusually low, above its usual range, below its usual range, too few to judge, offenses reported.
+- Where a zip sits is given as its patrol area, spelled out: "Northwest patrol area", never a bare "Prue" or "North". The city's files call these service areas and call Northwest "Prue".
 - Red marks unusually high and nothing else. Navy marks unusually low and nothing else. Follow the design system for everything else.
 - The mark is a postmark, ink on paper. Nothing is added to it: no star, no seal, no "official". It must never suggest the city or the police. The front page's masthead carries it with the month of the edition in the middle, and every other page carries the plain cut beside the name in its top strip.
 

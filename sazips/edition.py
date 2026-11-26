@@ -1,8 +1,9 @@
 """One month's verdicts for one measure: the city first, then every zip.
 
-The city is judged by the same rule as the zips and reported beside them. How
-a citywide move should change what is said about the zips is an open question
-in the spec, so nothing here uses the city's verdict to alter a zip's.
+The city is judged by the same rule as the zips and reported beside them. When
+the city is outside its own usual range the front page says so once, and no
+zip's verdict changes because of it: each zip is still judged against its own
+past. Decided November 25, 2026; docs/type-and-city-tests.md has the test.
 """
 
 from __future__ import annotations
@@ -44,6 +45,21 @@ class Edition:
     def normal(self) -> list:
         """Judged and not flagged. The front page counts these as normal."""
         return self._where(lambda v: v.judged and not v.flagged)
+
+    @property
+    def city_outside(self) -> bool:
+        """The city is outside its own usual range this month, flagged or not."""
+        return self.city.flagged or self.city.outside
+
+    @property
+    def flagged_with_city(self) -> list:
+        """Flagged zips on the same side as the city, in a month when the city is outside its range.
+
+        This is for the one sentence that says the city moved. It changes no verdict.
+        """
+        if not self.city_outside:
+            return []
+        return self._where(lambda v: v.flagged and v.this.side == self.city.this.side)
 
 
 def build(counts: Counts, month: str) -> Edition:

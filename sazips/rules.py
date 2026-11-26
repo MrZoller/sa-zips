@@ -11,12 +11,14 @@ In words (docs/spec.md, Rules and definitions):
   * One month outside, or two without that margin, is above or below its usual
     range. It is not flagged.
   * A measure that averages under 30 a month over those 12 months is too few
-    to judge.
+    to judge. A measure is a zip's offenses or its calls, or one kind of
+    offense or call within a zip. The line is the same for all of them.
 
 Nothing here knows about zips, offenses or calls. It takes a series of monthly
 counts and a month. The arithmetic is exact (fractions, not floats), so the
 same counts give the same verdict on any machine. docs/flag-rule-test.md has
-the test over history that led to this rule.
+the test over history that led to this rule, and docs/type-and-city-tests.md
+the one that set the same minimum for kinds of offense and call.
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ from . import months
 
 BASELINE = 12   # months in the usual range
 MARGIN = 2      # sample standard deviations from the average that count as a wide margin
-MINIMUM = 30    # a measure is judged only if it averages this many a month
+MINIMUM = 30    # a measure is judged only if it averages this many a month; kinds of offense and call too
 
 # Status codes, and the fixed words the site uses for each.
 HIGH, LOW, ABOVE, BELOW, INSIDE, FEW = "high", "low", "above", "below", "inside", "few"

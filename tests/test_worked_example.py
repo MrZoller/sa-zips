@@ -8,6 +8,7 @@ If one of these fails, either the rule changed or a figure in the spec is
 wrong. Say which; do not quietly edit the number.
 """
 
+import csv
 import unittest
 from pathlib import Path
 
@@ -16,6 +17,14 @@ from sazips import counts, edition, months, rules
 FIXTURES = Path(__file__).parent / "fixtures" / "counts-2026-11-25"
 OFFENSES = counts.load(FIXTURES / "offenses.csv")
 CALLS = counts.load(FIXTURES / "calls.csv")
+TYPES = Path(__file__).parent / "fixtures" / "types-2026-11-25" / "worked-examples.csv"
+
+
+def type_series(file, zip_code, kind):
+    """Monthly counts of one kind of offense or call in one zip, from the pinned table."""
+    with open(TYPES, newline="") as handle:
+        return {row["month"]: int(row["count"]) for row in csv.DictReader(handle)
+                if (row["file"], row["zip"], row["type"]) == (file, zip_code, kind)}
 
 
 def shown(v):
@@ -165,6 +174,82 @@ class July2026(unittest.TestCase):
         self.assertEqual(self.ed.no_longer_unusual, ("78225",))
         self.assertEqual(shown(self.ed.zips["78225"]), (rules.INSIDE, 76, 61, 108))
         self.assertEqual(edition.build(OFFENSES, "2026-06").zips["78225"].status, rules.HIGH)
+
+
+class TypesInOctober2026(unittest.TestCase):
+    """A kind of offense or call is judged by the same rule and the same 30 a month.
+
+    Decided November 25, 2026. docs/type-and-city-tests.md has the test over history.
+    """
+
+    def judge(self, file, zip_code, kind, **options):
+        return rules.judge(type_series(file, zip_code, kind), "2026-10", "2023-01", **options)
+
+    def test_78216_theft_is_unusually_low(self):
+        v = self.judge("offenses", "78216", "Larceny/Theft Offenses")
+        self.assertEqual(shown(v), (rules.LOW, 147, 179, 240))
+        self.assertEqual(last_month(v), (rules.BELOW, 155, 174, 232))
+
+    def test_78213_theft_is_below_its_range_and_assault_is_inside(self):
+        theft = self.judge("offenses", "78213", "Larceny/Theft Offenses")
+        self.assertEqual(shown(theft), (rules.BELOW, 49, 57, 100))
+        self.assertEqual(last_month(theft), (rules.INSIDE, 59, 56, 97))
+        self.assertEqual(shown(self.judge("offenses", "78213", "Assault Offenses")), (rules.INSIDE, 46, 43, 66))
+
+    def test_78213_fights_and_major_crashes_are_too_few_to_judge(self):
+        for kind, average, expected in (("Fight", 9.3, (19, 7, 13)), ("Accident Major", 29.1, (45, 17, 41))):
+            v = self.judge("calls", "78213", kind)
+            self.assertEqual(shown(v), (rules.FEW,) + expected)        # the count and the usual range still show
+            self.assertEqual(round(float(v.average_count), 1), average)
+            # Only the minimum holds them back: with none, each would read above its usual range.
+            self.assertEqual(self.judge("calls", "78213", kind, minimum=0).status, rules.ABOVE)
+
+
+class WhenTheCityMoves(unittest.TestCase):
+    """The city is judged first and said once. No zip's verdict changes because of it."""
+
+    def test_january_2026_the_city_and_five_zips_are_unusually_low(self):
+        ed = edition.build(OFFENSES, "2026-01")
+        self.assertEqual(shown(ed.city), (rules.LOW, 10_409, 11_022, 12_093))
+        self.assertTrue(ed.city_outside)
+        self.assertEqual(ed.flagged, ["78214", "78215", "78221", "78224", "78237"])
+        self.assertEqual({ed.zips[z].status for z in ed.flagged}, {rules.LOW})
+        self.assertEqual(ed.flagged_with_city, ed.flagged)
+        self.assertEqual((len(ed.judged), len(ed.normal)), (51, 46))
+
+    def test_december_2025(self):
+        ed = edition.build(OFFENSES, "2025-12")
+        self.assertEqual(shown(ed.city), (rules.LOW, 10_722, 11_157, 12_093))
+        self.assertEqual(ed.flagged_with_city, ["78201", "78228", "78242"])
+
+    def test_october_2026_the_city_is_inside_so_nothing_is_said(self):
+        ed = edition.build(OFFENSES, "2026-10")
+        self.assertFalse(ed.city_outside)
+        self.assertEqual(ed.flagged_with_city, [])
+
+    def tally(self, table):
+        """Months the city was outside its range, and zip flags in and out of those months."""
+        outside, with_city, against_city, other = [], 0, 0, 0
+        for month in months.span("2025-01", "2026-10"):
+            ed = edition.build(table, month)
+            if ed.city_outside:
+                outside.append((month, ed.city.status))
+                with_city += len(ed.flagged_with_city)
+                against_city += len(ed.flagged) - len(ed.flagged_with_city)
+            else:
+                other += len(ed.flagged)
+        return outside, with_city, against_city, other
+
+    def test_offenses_over_22_months(self):
+        outside, with_city, against_city, other = self.tally(OFFENSES)
+        self.assertEqual(outside, [("2025-01", rules.BELOW), ("2025-02", rules.BELOW), ("2025-11", rules.BELOW),
+                                   ("2025-12", rules.LOW), ("2026-01", rules.LOW)])
+        self.assertEqual((with_city, against_city, other), (13, 0, 12))
+
+    def test_calls_over_22_months(self):
+        outside, with_city, against_city, other = self.tally(CALLS)
+        self.assertEqual(outside, [("2026-01", rules.BELOW)])
+        self.assertEqual((with_city, against_city, other), (3, 0, 36))
 
 
 class TwentyTwoMonths(unittest.TestCase):
