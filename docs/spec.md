@@ -72,7 +72,7 @@ Each quirk below changed a number or a claim during exploration, so each needs a
 | About 4 in 10 calls have no usable response time | Report waits only for calls with a recorded arrival, and show that share |
 | Response times under 4 seconds are officer-initiated | Exclude them, as the city does |
 | Emergency calls are rare per zip: 107 timed calls in 78213 in 12 months | Show a median with its count, and no finer percentiles |
-| The "NOR" disposition is not defined in the city's notes | Treated as "no report" for now. Confirm with the city |
+| The "NOR" disposition is not defined in the file's own notes | It means No Official Report: the officer wrote no report and closed the call with a short code. Shown as "no report". Sources are under Open questions |
 | 30 of the 51 zips have land outside San Antonio | Show a coverage note on those pages. See the Coverage section |
 | Hospitals and police substations draw many reports | Flag zips that contain them |
 | Totals differ from official FBI counts | Say so on the methods page |
@@ -412,9 +412,9 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Nine decisions are still open, and the nine ticked ones are settled. Of the open ones, the first six change what the site says; the rest change how it is built.
+Eight decisions are still open, and the ten ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
 
-- [ ] What does the "NOR" disposition mean exactly? It decides every "ended with no report" figure. Ask the city.
+- [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
 - [ ] What is the minimum count for flagging a category?
 - [ ] How does the citywide check change zip flags when the whole city moves?
