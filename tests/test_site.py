@@ -179,7 +179,8 @@ class Receipt78216(unittest.TestCase):
             ("Vehicle theft", "usual 23 to 55", "29"), ("Assault", "usual 70 to 88", "90")])
         self.assertEqual(types["said"], "Most of the drop is theft. Theft and vandalism were below their usual range in October. "
                                         "Both were below their usual range in September as well. Assault went the other way in October, above its usual range.")
-        self.assertEqual(types["listed"], "Only types that average 30 or more a month here are listed.")
+        self.assertEqual(types["listed"], "Types that average 30 or more a month here are listed. "
+                                          "A smaller type is listed only when its change is more than luck could explain.")
 
     def test_counted_source_and_what_to_keep_in_mind(self):
         self.assertEqual(self.page["counted"], [
@@ -220,9 +221,11 @@ class OtherReceipts(unittest.TestCase):
         self.assertEqual(page["side"], rules.HIGH)
         self.assertEqual(page["last"], "September was above its range too, with 62 against a usual 22 to 60.")
         self.assertEqual(page["mind"][0], "More reports can mean more crime or more reporting. These figures cannot tell which.")
-        # No type of offense averages 30 a month in 78235, so none is listed.
-        self.assertEqual((page["types"]["rows"], page["types"]["listed"]), ([], None))
-        self.assertEqual(page["types"]["said"], "No type of offense averages 30 a month in this zip, so none is broken out.")
+        # No type of offense averages 30 a month in 78235. Until November 26, 2026 that left the receipt with nothing to say.
+        # Theft averages 18 and came in at 44, which luck would do 1 time in 713,685, so it is listed and named.
+        self.assertEqual(page["types"]["rows"], [{"name": "Theft", "usual": "usual 9 to 36", "count": "44"}])
+        self.assertEqual(page["types"]["said"], "Most of the rise is theft. Theft was above its usual range in October.")
+        self.assertFalse(any("luck" in line for line in page["why"]))   # the zip itself averages over 30, so no chance check is cited
         self.assertIn("</html>", build.render_receipt(page))
 
     def test_no_type_makes_up_most_of_the_drop(self):

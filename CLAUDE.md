@@ -7,6 +7,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - `docs/spec.md` is the product spec and the source of truth. If code and the spec disagree, say so; do not pick one quietly.
 - `docs/flag-rule-test.md` explains why "unusual" takes two months running.
 - `docs/type-and-city-tests.md` explains why a type needs 30 a month to be judged, and why a citywide move changes no zip's flag.
+- `docs/small-numbers-test.md` explains why a measure under 30 a month is judged by a chance check, and why the check stops at 30.
 - `docs/hour-minimum-test.md` explains why an hour of the day needs 50 timed calls before its wait is shown.
 - `design/screens/` has an image of every screen. `design/mockups/` has their source. `design/design-system/README.md` is the brand book. `design/logo/` has the mark and its icon files.
 - `sazips/` is the rules engine: `python -m sazips <counts.csv> <YYYY-MM>`. The rule is `sazips/rules.py` and lives nowhere else. Its tests are in `tests/`: `python -m unittest discover -s tests -t .`
@@ -30,7 +31,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - **No rankings.** Never compare zips with each other, and never call a place safe or dangerous. Each zip is compared with its own past, and with the city only by how much each changed.
 - **Zip level only.** No addresses, no incident maps, nothing about any person.
 - **Calls are not crimes.** Say "offenses reported" for the offenses file and "calls" for the calls file, and keep them in separate sections.
-- **One rule for unusual, applied to every zip and month.** Months are compared per day. The usual range is the lowest and highest of the 12 months before last month. A zip is unusually high or low only when this month and last month are both outside that range, on the same side, and each is at least two sample standard deviations from that 12-month average. One month outside is "above" or "below" its usual range and is not flagged. Under 30 a month is "too few to judge", and that line also holds for each type of offense or call within a zip.
+- **One rule for unusual, applied to every zip and month.** Months are compared per day. The usual range is the lowest and highest of the 12 months before last month. A zip is unusually high or low only when this month and last month are both outside that range, on the same side, and each is at least two sample standard deviations from that 12-month average. One month outside is "above" or "below" its usual range and is not flagged. A measure that averages under 30 a month must also clear a chance check: a month counts as outside only if luck alone would put it that far out less than 1 time in 1,000. One that does not is "too few to judge". That holds for a zip and for each type of offense or call within it, and every type the city defines is judged: none are grouped by hand.
 - **The city is said once.** The city total is judged first by the same rule. When it is outside its usual range, the front page says so once. No zip's flag changes because of it.
 - **Sentences come from templates.** No model writes or rewrites a sentence when the site is built. A sentence can only say what its figures say.
 - **Every claim has a receipt.** A figure on a page must be reproducible from the city's files, with the rule and the source shown.

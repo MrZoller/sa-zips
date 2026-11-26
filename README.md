@@ -21,6 +21,7 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | [`docs/flag-rule-test.md`](docs/flag-rule-test.md) | How the rule for "unusual" was tested, and why it takes two months running |
 | [`docs/sentences.md`](docs/sentences.md) | Every sentence the site can say, with when it is used and a real example |
 | [`docs/type-and-city-tests.md`](docs/type-and-city-tests.md) | Why a type of offense or call needs 30 a month to be judged, and why a citywide move changes no zip's flag |
+| [`docs/small-numbers-test.md`](docs/small-numbers-test.md) | Why a measure under 30 a month is judged by a chance check and not left out, and why the check stops at 30 |
 | [`docs/hour-minimum-test.md`](docs/hour-minimum-test.md) | Why an hour of the day needs 50 timed calls before its typical wait is shown |
 | [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files, and the mark with its icon files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
@@ -38,7 +39,7 @@ Each zip is measured against its own past, per day, so a short month is not mark
 - **Usual range:** the lowest and highest of the 12 months before last month.
 - **Unusually high or low:** this month and last month are both outside that range, on the same side, and each is at least two standard deviations from the 12-month average.
 - **Above or below its usual range:** outside the range, but not for two months running. It is not flagged. About 8 of 51 zips land here every month by chance.
-- **Too few to judge:** the zip averages fewer than 30 a month of that measure.
+- **Too few to judge:** the zip averages fewer than 30 a month of that measure, and its change is no more than luck could explain. A small measure is still called out when luck alone would put the month that far out less than 1 time in 1,000: 20 where there are usually none is, and 1 is not. [The test](docs/small-numbers-test.md) has the numbers.
 
 A one-month version of this rule flagged about as many zips as chance alone would. [The test](docs/flag-rule-test.md) has the numbers.
 

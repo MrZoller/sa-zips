@@ -1,6 +1,7 @@
 """The rule on made-up series, one behavior at a time."""
 
 import unittest
+from fractions import Fraction
 
 from sazips import months, rules
 
@@ -111,13 +112,66 @@ class TwoMonthsRunning(unittest.TestCase):
 
 
 class TooFew(unittest.TestCase):
-    def test_under_thirty_a_month_is_too_few_even_with_a_spike(self):
-        s = {m: 20 for m in months.span(FIRST, MONTH)}
-        s["2026-09"], s[MONTH] = 90, 90
-        v = judge(s)
-        self.assertEqual((v.status, v.words, v.judged, v.flagged), (rules.FEW, "too few to judge", False, False))
+    """Under 30 a month a measure is small. It is called out only when luck could not explain the change."""
+
+    def flat(self, count, last, this):
+        s = {m: count for m in months.span(FIRST, MONTH)}
+        s["2026-09"], s[MONTH] = last, this
+        return judge(s)
+
+    def test_a_small_measure_inside_its_range_is_too_few_to_judge(self):
+        v = self.flat(20, 20, 20)
+        self.assertEqual((v.status, v.words, v.judged, v.flagged, v.small), (rules.FEW, "too few to judge", False, False, True))
         # Its range is still shown: 20 in the longest months, and 20 in a 28-day month is 22 at October's length.
         self.assertEqual((v.this.usual_low, v.this.usual_high), (20, 22))
+        self.assertIsNone(v.this.by_chance)   # inside the range, so there is nothing to ask of chance
+
+    def test_outside_its_range_by_no_more_than_luck_could_explain_is_still_too_few(self):
+        v = self.flat(20, 20, 30)
+        self.assertEqual((v.status, v.this.side), (rules.FEW, rules.ABOVE))
+        self.assertTrue(Fraction(1, 30) < v.this.by_chance < Fraction(1, 28))   # luck does this 1 time in 29
+
+    def test_a_jump_too_big_for_luck_is_called_out_for_one_month(self):
+        v = self.flat(20, 20, 45)
+        self.assertEqual((v.status, v.words, v.judged, v.flagged), (rules.ABOVE, "above its usual range", True, False))
+        self.assertLess(v.this.by_chance, rules.CHANCE)
+
+    def test_two_such_months_running_are_unusually_high(self):
+        v = self.flat(20, 90, 90)
+        self.assertEqual((v.status, v.words, v.flagged), (rules.HIGH, "unusually high", True))
+
+    def test_one_such_month_after_one_that_luck_could_explain_is_not_a_flag(self):
+        v = self.flat(20, 30, 90)   # September is outside and two standard deviations out, but luck could do it
+        self.assertEqual((v.last.side, v.last.wide, v.status), (rules.ABOVE, True, rules.ABOVE))
+
+    def test_the_low_side_works_the_same_way(self):
+        self.assertEqual(self.flat(20, 20, 9).status, rules.FEW)         # luck does this 1 time in 192
+        self.assertEqual(self.flat(20, 20, 5).status, rules.BELOW)
+        self.assertEqual(self.flat(20, 4, 5).status, rules.LOW)
+
+    def test_the_owners_example_twenty_where_there_were_none(self):
+        self.assertEqual(self.flat(0, 0, 20).words, "above its usual range")
+        self.assertEqual(self.flat(0, 20, 20).words, "unusually high")
+
+    def test_one_where_there_were_none_is_luck_one_time_in_thirteen(self):
+        v = self.flat(0, 0, 1)
+        self.assertEqual((v.status, v.this.by_chance), (rules.FEW, Fraction(31, 396)))   # October's 31 days of the 396 with the 12 months before
+        self.assertEqual(self.flat(0, 1, 1).status, rules.FEW)
+
+    def test_the_chance_check_is_exact(self):
+        # Four reports in all, each landing in a 31-day month with chance 31 in 396: all four, or at least three of them.
+        self.assertEqual(rules.by_chance(4, 31, 0, 365, rules.ABOVE), Fraction(31, 396) ** 4)
+        self.assertEqual(rules.by_chance(3, 31, 1, 365, rules.ABOVE), Fraction(31, 396) ** 4 + 4 * Fraction(31, 396) ** 3 * Fraction(365, 396))
+        # None of 240 landing here.
+        self.assertEqual(rules.by_chance(0, 31, 240, 365, rules.BELOW), Fraction(365, 396) ** 240)
+
+    def test_at_thirty_or_more_chance_is_not_asked(self):
+        v = self.flat(30, 36, 36)
+        self.assertEqual((v.small, v.this.by_chance, v.last.by_chance), (False, None, None))
+        # Luck alone puts 36 where 30 is usual 1 time in 5. At 30 or more the flag stands as it always did:
+        # the check would drop slow, steady changes that last (docs/small-numbers-test.md).
+        self.assertEqual(v.status, rules.HIGH)
+        self.assertGreater(rules.by_chance(36, 31, 360, 365, rules.ABOVE), Fraction(1, 6))
 
     def test_exactly_thirty_a_month_is_judged(self):
         s = {m: 30 for m in months.span(FIRST, MONTH)}

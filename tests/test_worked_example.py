@@ -215,12 +215,48 @@ class TypesInOctober2026(unittest.TestCase):
         self.assertEqual(shown(self.judge("offenses", "78213", "Assault Offenses")), (rules.INSIDE, 46, 43, 66))
 
     def test_78213_fights_and_major_crashes_are_too_few_to_judge(self):
-        for kind, average, expected in (("Fight", 9.3, (19, 7, 13)), ("Accident Major", 29.1, (45, 17, 41))):
+        for kind, average, expected, odds in (("Fight", 9.3, (19, 7, 13), 149), ("Accident Major", 29.1, (45, 17, 41), 136)):
             v = self.judge("calls", "78213", kind)
             self.assertEqual(shown(v), (rules.FEW,) + expected)        # the count and the usual range still show
             self.assertEqual(round(float(v.average_count), 1), average)
-            # Only the minimum holds them back: with none, each would read above its usual range.
+            # Each is above its range, but luck alone does that about 1 time in 140. The line is 1 in 1,000.
+            self.assertEqual((v.this.side, round(1 / v.this.by_chance)), (rules.ABOVE, odds))
+            # With no minimum, and so no chance check, each would read above its usual range.
             self.assertEqual(self.judge("calls", "78213", kind, minimum=0).status, rules.ABOVE)
+
+
+class SmallNumbers(unittest.TestCase):
+    """Under 30 a month a measure is called out only when luck could not explain the change: under 1 time in 1,000.
+
+    Decided November 26, 2026. docs/small-numbers-test.md has the test over history.
+    """
+
+    def test_78235_theft_is_called_out_where_it_was_too_few_to_judge(self):
+        v = rules.judge(type_series("offenses", "78235", "Larceny/Theft Offenses"), "2026-10", "2023-01")
+        self.assertEqual(shown(v), (rules.ABOVE, 44, 9, 36))
+        self.assertEqual((round(float(v.average_count), 1), round(1 / v.this.by_chance)), (18.2, 713_685))
+
+    def test_78235_vehicle_theft_is_not(self):
+        v = rules.judge(type_series("offenses", "78235", "Motor Vehicle Theft"), "2026-10", "2023-01")
+        self.assertEqual(shown(v), (rules.FEW, 9, 1, 7))
+        self.assertEqual(round(1 / v.this.by_chance), 48)
+
+    def test_october_2026_has_the_same_zips_judged_as_before(self):
+        october = edition.build(OFFENSES, "2026-10")
+        self.assertEqual((len(october.judged), len(october.too_few), len(october.flagged)), (51, 16, 3))
+
+    def test_in_22_months_four_small_zip_months_would_have_been_called_out(self):
+        found = []
+        for name, table in (("offenses", OFFENSES), ("calls", CALLS)):
+            for month in months.span("2025-01", "2026-10"):
+                for zip_code, counted in sorted(table.by_zip.items()):
+                    if not (len(zip_code) == 5 and zip_code.isdigit()):
+                        continue
+                    v = rules.judge(counted, month, "2023-01")
+                    if v.small and v.judged:
+                        found.append((name, month, zip_code, v.status, v.this.count, v.this.usual_low, v.this.usual_high))
+        self.assertEqual(found, [("offenses", "2025-06", "78264", rules.ABOVE, 18, 2, 9), ("offenses", "2026-09", "78241", rules.ABOVE, 4, 0, 1),
+                                 ("calls", "2025-10", "78279", rules.ABOVE, 10, 0, 5), ("calls", "2026-09", "78261", rules.BELOW, 1, 6, 21)])
 
 
 class WhenTheCityMoves(unittest.TestCase):
