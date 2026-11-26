@@ -1,0 +1,2 @@
+# Building the pages (python -m sazips.site). The rules engine and the sentences need nothing.
+jinja2>=3.1,<4

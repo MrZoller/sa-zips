@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ headline }} {{ city }}">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+</head>
+<body>
+<div class="page">
+<div class="column">
+
+<header class="masthead">
+<div class="strip"><span>{{ edition }}</span><a href="{{ other_language.href }}" lang="{{ other_language.code }}" hreflang="{{ other_language.code }}">{{ other_language.label }}</a></div>
+<div class="masthead-mark"><svg width="92" height="92" viewBox="0 0 512 512" role="img" aria-label="{{ postmark.label }}">{{ postmark.inner | safe }}</svg><div class="stack"><div class="masthead-name">{{ ui.site.name }}</div><div class="masthead-tagline">{{ ui.site.tagline }}</div></div></div>
+<div class="double-rule"></div>
+</header>
+
+<form class="controls" data-root="{{ root }}" data-month="{{ month }}">
+<div class="control">
+<label class="kicker" for="month">{{ ui.front.month }}</label>
+<select id="month" name="month">{% for option in months %}
+<option value="{{ option.href }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+</select>
+</div>
+<div class="control">
+<label class="kicker" for="zip">{{ ui.front.find }}</label>
+<input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="{{ ui.front.find_example }}">
+</div>
+</form>
+
+<section class="stack">
+<div class="kicker red">{{ ui.front.kicker }}</div>
+<h1 class="headline">{{ headline }}</h1>
+<p class="body">{{ city }}{% if with_city %} {{ with_city }}{% endif %}</p>
+</section>
+
+<figure class="map">
+<img src="{{ map.src }}" width="{{ map.width }}" height="{{ map.height }}" alt="{{ map.alt }}">
+<div class="legend label">
+{% for item in legend %}<span><span class="swatch {{ item.swatch }}"></span>{{ item.label }}</span>
+{% endfor %}</div>
+<figcaption class="caption">{{ ui.front.map_caption }}</figcaption>
+</figure>
+{% if groups %}
+<section class="rows">
+{% for group in groups %}<div class="group kicker{% if not loop.first %} next{% endif %}"><span>{{ group.label }}</span><span class="rule"></span><span>{{ group.rows | length }}</span></div>
+{% for row in group.rows %}<a class="zip-row{% if not loop.last %} divided{% endif %}" href="{{ row.href }}">
+<div class="zip-head"><div class="zip-where"><span class="zip">{{ row.zip }}</span><span class="area">{{ row.area }}</span></div><span class="count">{{ row.count }}</span></div>
+<div class="range" aria-hidden="true"><div class="range-axis"></div><div class="range-band" style="left: {{ row.band_left }}%; width: {{ row.band_width }}%"></div><div class="range-mark {{ row.mark }}" style="left: calc({{ row.mark_left }}% - 6px)"></div></div>
+{% if row.how %}<div class="zip-note label"><span>{{ row.note }}</span><span class="how">{{ ui.front.how_we_know }}</span></div>
+{% else %}<div class="label">{{ row.note }}</div>
+{% endif %}</a>
+{% endfor %}{% endfor %}<p class="caption">{{ bar_caption }}</p>
+</section>
+{% endif %}{% if outside %}
+<section class="rows">
+<div class="group kicker"><span>{{ outside.label }}</span><span class="rule"></span><span>{{ outside.rows | length }}</span></div>
+<p class="body outside-note">{{ outside.note }}</p>
+{% for row in outside.rows %}<a class="zip-row compact{% if not loop.last %} divided{% endif %}" href="{{ row.href }}">
+<div class="zip-head"><div class="zip-where"><span class="zip">{{ row.zip }}</span><span class="area">{{ row.area }}</span></div><span class="count">{{ row.count }}</span></div>
+<div class="outside-line label"><span>{{ row.note }}</span></div>
+</a>
+{% endfor %}</section>
+{% endif %}
+<section class="box">
+<div class="kicker">{{ box.label }}</div>
+{% if box.bars %}<div class="months {{ box.side }}" role="img" aria-label="{{ box.bars_label }}">
+{% for bar in box.bars %}<div{% if bar.now %} class="now"{% endif %} style="height: {{ bar.height }}px"></div>{% endfor %}
+</div>
+{% endif %}<p class="body small">{{ box.text }}</p>
+<a class="text-link" href="{{ box.href }}">{{ box.link }}</a>
+</section>
+
+<section class="ruled">
+<div class="kicker">{{ ui.front.rest }}</div>
+<p class="body">{{ rest }}</p>
+<p class="body">{{ ui.front.pick }}</p>
+</section>
+
+<footer class="footer">
+<div class="kicker">{{ ui.front.read }}</div>
+{% for line in ui.front.read_lines %}<div>{{ line }}</div>
+{% endfor %}<div class="kicker again">{{ ui.front.current }}</div>
+{% for line in dates %}<div>{{ line }}</div>
+{% endfor %}<div>{{ ui.front.source }}</div>
+<nav class="site-nav" aria-label="{{ ui.site.name }}">{% for link in nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</nav>
+<div class="credit">{{ credit | safe }}</div>
+</footer>
+
+</div>
+</div>
+<script src="{{ root }}assets/site.js" defer></script>
+</body>
+</html>

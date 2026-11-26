@@ -2,7 +2,7 @@
 
 SA Zips turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal, and every claim has a receipt one tap behind it.
 
-**Status, November 25, 2026: designed, and building has started.** The spec and the mockups are done. A daily watch on the city's files is running, and the rules engine reproduces the spec's worked example. The monthly job and the site itself are not built yet.
+**Status, November 25, 2026: designed, and building has started.** The spec and the mockups are done. A daily watch on the city's files is running. The rules engine reproduces the spec's worked example, the sentences come from templates, and the first page, the citywide front page, is built from them and matches its mockup. The rest of the pages and the monthly job that publishes them are not built yet.
 
 ![The front page, a zip brief and a receipt](design/screens/overview.png)
 
@@ -24,7 +24,8 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files, and the mark with its icon files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
 | [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py`. It also fills the site's sentences from the templates in `strings/en.toml` |
-| `tests/` | The engine's tests, which reproduce the spec's worked examples from a pinned table of counts |
+| [`sazips/site/`](sazips/site/build.py) | The page builder: a template, a stylesheet and the map, laid out from the engine's verdicts and the sentences |
+| `tests/` | Tests for the engine, the sentences and the pages, which reproduce the spec's worked examples and the mockups' words from pinned tables of counts |
 | [`watch/`](watch/README.md) | The daily watch: a job that records when the city posts a new month and when it changes an old one |
 | [`scripts/`](scripts/README.md) | Exploration scripts that fetch the city's data, apply the rules and draw the maps |
 | [`CLAUDE.md`](CLAUDE.md) | Short working notes for coding agents |
@@ -42,14 +43,27 @@ A one-month version of this rule flagged about as many zips as chance alone woul
 
 ## Running the rules engine
 
-It needs Python 3.9 or later and nothing else.
+It needs Python 3.11 or later and nothing else.
 
 ```
 python -m sazips tests/fixtures/counts-2026-11-25/offenses.csv 2026-10
-python -m unittest discover -s tests -t .
 ```
 
 The first line prints October 2026 as the rule sees it: the city, the three flagged zips and the nine outside their usual range. The table of counts has three columns, zip, month and count, which is what the daily watch records. To judge the latest counts, check out the `watch-data` branch and point the engine at `counts/offenses.csv` or `counts/calls.csv`.
+
+## Building the front page
+
+The pages are laid out with Jinja2, the one thing to install.
+
+```
+pip install -r requirements-site.txt
+python -m sazips.site tests/fixtures/counts-2026-11-25/offenses.csv tests/fixtures/areas-2026-11-25/areas.csv 2026-10 --pulled 2026-11-24 --latest
+python -m unittest discover -s tests -t .
+```
+
+The second line writes October's front page under `build/`, which git ignores: the page, its map, the stylesheet and the one small script. Add `--fonts scripts/render/node_modules/@fontsource-variable` to copy in the three typefaces after `npm install` in `scripts/render`. The third line runs every test for the engine, the sentences and the page.
+
+`scripts/compare_page.py` sets a built page beside its mockup and marks every pixel that differs.
 
 ## Data
 
@@ -96,7 +110,7 @@ python scripts/flag_fixes.py
 The phases are set out in the [spec](docs/spec.md#phases). In short:
 
 1. Settle the remaining open questions, and let the daily watch build a record of how the city's files change.
-2. Build version 1: offenses and calls, zips and the city, in English and Spanish. The rules engine is the first piece.
+2. Build version 1: offenses and calls, zips and the city, in English and Spanish. The rules engine, the sentences and the front page are done; the zip brief is next.
 3. Run two or three monthly cycles quietly, to see how much the city revises its files, before sharing the site widely.
 
 ## About

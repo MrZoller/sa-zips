@@ -4,6 +4,9 @@
 /work/
 # Local renders of the mockups
 /render/
+# The built site (python -m sazips.site)
+/build/
+.venv/
 # A local checkout of the watch-data branch (see watch/README.md)
 /record/
 node_modules

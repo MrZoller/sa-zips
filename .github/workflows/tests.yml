@@ -1,7 +1,8 @@
 name: Tests
 
-# The rules engine and the daily watch each have tests that never touch the
-# network. They run on every pull request and on every change to main.
+# The rules engine, the sentences, the pages and the daily watch each have
+# tests that never touch the network. They run on every pull request and on
+# every change to main.
 
 on:
   pull_request:
@@ -19,8 +20,12 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v7
 
-      - name: The rules engine
-        run: python3 -m unittest discover -s tests -t .
+      # The pages are built with Jinja2. Everything else uses the standard library only.
+      - name: Install Jinja2
+        run: python3 -m venv .venv && .venv/bin/pip install --quiet -r requirements-site.txt
+
+      - name: The rules engine, the sentences and the pages
+        run: .venv/bin/python -m unittest discover -s tests -t .
 
       - name: The daily watch
         run: python3 -m unittest discover -s watch

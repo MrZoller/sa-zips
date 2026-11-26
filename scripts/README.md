@@ -68,6 +68,13 @@ python scripts/citywide_check_test.py tests/fixtures/counts-2026-11-25/offenses.
 
 `patrol_areas.py <last month, YYYY-MM> [zip ...]` prints the patrol area each zip's row names: the SAPD service area on most of its records in the 12 months ending that month, and a second when it is on at least a fifth of them. `python scripts/patrol_areas.py 2026-10` lists every zip, the split ones first.
 
+## Checking a built page
+
+| Script | Usage | What it does |
+| --- | --- | --- |
+| `compare_page.py` | `compare_page.py <built.html> <mockup board>` | Draws a built page and its mockup 390px wide, compares the words line by line, and writes the two side by side with every differing pixel marked, in `work/compare/` |
+| `make_zip_shapes.py` | `make_zip_shapes.py <zips.geojson> sazips/site/data/zip_shapes.json` | Turns Census zip shapes, fetched by `fetch_geo.py`, into the small file the front page's map is drawn from |
+
 ## Maps
 
 | Script | Usage | What it draws |
