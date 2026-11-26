@@ -14,7 +14,7 @@
     },
     "AlmanacBrief.dc.html": {
       "expand": "fill",
-      "h": 6914,
+      "h": 6935,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78213",
@@ -24,7 +24,7 @@
     },
     "AlmanacBriefSmall.dc.html": {
       "expand": "fill",
-      "h": 5645,
+      "h": 5668,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78239, crime too few to judge",
@@ -44,7 +44,7 @@
     },
     "AlmanacFaq.dc.html": {
       "expand": "fill",
-      "h": 3156,
+      "h": 3208,
       "is_interactive": true,
       "page": "almanac",
       "title": "Questions and answers",
@@ -74,7 +74,7 @@
     },
     "AlmanacMethods.dc.html": {
       "expand": "fill",
-      "h": 7988,
+      "h": 7996,
       "is_interactive": true,
       "page": "almanac",
       "title": "Methods",
@@ -84,7 +84,7 @@
     },
     "AlmanacReceipt.dc.html": {
       "expand": "fill",
-      "h": 3364,
+      "h": 3385,
       "is_interactive": true,
       "page": "almanac",
       "title": "Receipt for 78216",

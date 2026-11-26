@@ -10,15 +10,27 @@ In words (docs/spec.md, Rules and definitions):
     standard deviations from the 12-month average.
   * One month outside, or two without that margin, is above or below its usual
     range. It is not flagged.
-  * A measure that averages under 30 a month over those 12 months is too few
-    to judge. A measure is a zip's offenses or its calls, or one kind of
-    offense or call within a zip. The line is the same for all of them.
+  * A measure that averages under 30 a month over those 12 months is small,
+    and chance alone moves a small count a long way. So a small measure must
+    also clear a chance check: a month counts as outside only if a count that
+    far out would come by chance less than 1 time in 1,000. One that does not
+    is too few to judge. A measure is a zip's offenses or its calls, or one
+    kind of offense or call within a zip. The line is the same for all of them.
+  * The chance check is exact and has nothing to tune but the 1,000. Take the
+    month's count and the 12 baseline months' counts together. Had the rate
+    not changed, each of those reports would fall in this month with a chance
+    equal to the month's share of the days. The check asks how often as many
+    as this, or as few, would fall here. One where there were none: 1 time in
+    13. Twenty where there were none: never.
 
 Nothing here knows about zips, offenses or calls. It takes a series of monthly
 counts and a month. The arithmetic is exact (fractions, not floats), so the
 same counts give the same verdict on any machine. docs/flag-rule-test.md has
-the test over history that led to this rule, and docs/type-and-city-tests.md
-the one that set the same minimum for kinds of offense and call.
+the test over history that led to this rule, docs/type-and-city-tests.md the
+one that set the same line for kinds of offense and call, and
+docs/small-numbers-test.md the one that replaced a flat minimum with the
+chance check. A measure at 30 or more is judged exactly as before: the check
+is not applied there, because it would drop slow, steady changes that last.
 """
 
 from __future__ import annotations
@@ -31,7 +43,8 @@ from . import months
 
 BASELINE = 12   # months in the usual range
 MARGIN = 2      # sample standard deviations from the average that count as a wide margin
-MINIMUM = 30    # a measure is judged only if it averages this many a month; kinds of offense and call too
+MINIMUM = 30    # under this many a month a measure is small and must also clear the chance check; kinds of offense and call too
+CHANCE = Fraction(1, 1000)   # a small measure's month counts as outside only if chance would put it there less often than this
 
 # Status codes, and the fixed words the site uses for each.
 HIGH, LOW, ABOVE, BELOW, INSIDE, FEW = "high", "low", "above", "below", "inside", "few"
@@ -62,6 +75,7 @@ class Reading:
     usual_high: int    # the low end rounded up, the high end rounded down
     flag_low: float    # counts at the flag lines for a month this long
     flag_high: float
+    by_chance: Fraction | None = None   # for a small measure outside its range: how often chance alone would put a month this far out
 
 
 @dataclass(frozen=True)
@@ -93,9 +107,27 @@ class Verdict:
         return self.status != FEW
 
     @property
+    def small(self) -> bool:
+        """Averages under the minimum, so any call-out also cleared the chance check."""
+        return self.average_count < MINIMUM
+
+    @property
     def outside(self) -> bool:
         """Outside its usual range this month, but not flagged."""
         return self.status in (ABOVE, BELOW)
+
+
+def by_chance(count: int, days: int, base_total: int, base_days: int, side: str) -> Fraction:
+    """How often chance alone would put a month's count this far out, had the rate not changed.
+
+    `count` reports came in a month of `days` days, and `base_total` in the `base_days` days of the baseline. With the
+    rate unchanged, each of those reports falls in this month with chance days / (days + base_days). The answer is the
+    chance that `count` or more of them do (side ABOVE), or `count` or fewer (side BELOW). Whole numbers throughout.
+    """
+    reports = count + base_total
+    here = range(count, reports + 1) if side == ABOVE else range(0, count + 1)
+    ways = sum(math.comb(reports, n) * days ** n * base_days ** (reports - n) for n in here)
+    return Fraction(ways, (days + base_days) ** reports)
 
 
 def judge(series, month: str, first: str, minimum: int = MINIMUM) -> Verdict:
@@ -121,6 +153,11 @@ def judge(series, month: str, first: str, minimum: int = MINIMUM) -> Verdict:
     variance = sum((r - average) ** 2 for r in rates) / (BASELINE - 1)  # the sample form
     spread = math.sqrt(variance)
 
+    base_total = sum(count(m) for m in base_months)
+    base_days = sum(months.days_in(m) for m in base_months)
+    average_count = Fraction(base_total, BASELINE)
+    small = average_count < minimum
+
     def reading(m):
         r, days = rate(m), months.days_in(m)
         side = ABOVE if r > high else BELOW if r < low else INSIDE
@@ -132,14 +169,18 @@ def judge(series, month: str, first: str, minimum: int = MINIMUM) -> Verdict:
             usual_low=math.ceil(low * days), usual_high=math.floor(high * days),
             flag_low=(float(average) - MARGIN * spread) * days,
             flag_high=(float(average) + MARGIN * spread) * days,
+            by_chance=by_chance(count(m), days, base_total, base_days, side) if small and side != INSIDE else None,
         )
 
+    def out(r):
+        """Outside its usual range and, for a small measure, by more than chance could explain."""
+        return r.side != INSIDE and (not small or r.by_chance < CHANCE)
+
     this, last = reading(month), reading(months.shift(month, -1))
-    average_count = Fraction(sum(count(m) for m in base_months), BASELINE)
-    if average_count < minimum:
-        status = FEW
-    elif this.side == last.side != INSIDE and this.wide and last.wide:
+    if this.side == last.side and this.wide and last.wide and out(this) and out(last):
         status = HIGH if this.side == ABOVE else LOW
+    elif small:
+        status = this.side if out(this) else FEW
     else:
         status = this.side
 

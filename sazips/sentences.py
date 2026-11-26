@@ -346,6 +346,7 @@ def receipt(words: Words, zip_code: str, v: rules.Verdict, series: dict, first: 
         "why": words.line(f"receipt.why.{side}", last_month=last_month, month=month, average=rate(v.average_per_day)),
         "extreme": words.line(f"receipt.why.{'lowest' if side == rules.LOW else 'highest'}", first=words.month_year(first))
                    if extreme(v, series, first) else None,
+        "small": words.line(f"receipt.why.small.{side}") if v.small else None,
         "types_label": words.line("receipt.types.label", month=month),
         "types": [{"name": words.offense(name)["label"], "usual": words.raw("receipt.types.usual").format(**usual(words, t.this)),
                    "count": words.number(t.this.count)} for name, t in judged],
@@ -380,7 +381,7 @@ def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, addr
         t["month"].format(month=words.month_year(m, short=True), rate=rate(Fraction(n, months.days_in(m)))) for m, n in v.baseline))
     lines = [t["title"].format(zip=zip_code, month=words.month_year(v.this.month)), "",
              t["status"].format(status=capital(v.words)) + " " + said["headline"].text + " " + said["last"].text,
-             said["why"].text + (" " + said["extreme"].text if said["extreme"] else ""), months_line]
+             " ".join(line.text for line in (said["why"], said["extreme"], said["small"]) if line), months_line]
     if said["types"]:
         lines.append(t["types"].format(month=words.month(v.this.month), items="; ".join(
             t["type"].format(name=row["name"], count=row["count"], low=row["usual"].split(" ")[1], high=row["usual"].split(" ")[-1]) for row in said["types"])))

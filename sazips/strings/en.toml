@@ -172,7 +172,8 @@ low = "Police calls were unusually low: {count}, below the usual range of {low} 
 high = "Police calls were unusually high: {count}, above the usual range of {low} to {high} for a second month."
 few = "Police calls here are too few to judge: {count} in {month}."
 
-# Kinds of call. Only kinds that average 30 or more a month in the zip are judged.
+# Kinds of call. Every kind the city defines is judged. One that averages under 30 a month in the zip is
+# called out only when its change is more than chance could explain (sazips/rules.py).
 [brief.kinds]
 none = "No kind of call has enough calls here to judge."
 inside_one = "No kind of call stood out. The one kind with enough calls to judge was inside its usual range."
@@ -284,12 +285,18 @@ high = "{last_month} and {month} were each higher than every one of the 12 month
 lowest = "They are also this zip's two lowest months since the city's records begin, in {first}."
 highest = "They are also this zip's two highest months since the city's records begin, in {first}."
 
-# "What drove it": the month by type of offense. Only types that average 30 or more a month in the zip are judged.
+# Added for a zip that averages under 30 offenses a month: the chance check it also had to clear.
+[receipt.why.small]
+low = "This zip averages under 30 offenses a month, where luck alone moves the count a long way. So each month also had to be lower than luck could explain: fewer than 1 time in 1,000."
+high = "This zip averages under 30 offenses a month, where luck alone moves the count a long way. So each month also had to be higher than luck could explain: fewer than 1 time in 1,000."
+
+# "What drove it": the month by type of offense. A type that averages 30 or more a month in the zip is listed.
+# A smaller type is listed only when its change is more than chance could explain.
 [receipt.types]
 label = "{month}, by type of offense"
 usual = "usual {low} to {high}"
-none = "No type of offense averages 30 a month in this zip, so none is broken out."
-listed = "Only types that average 30 or more a month here are listed."
+none = "No type of offense averages 30 a month in this zip, and none changed by more than luck could explain, so none is broken out."
+listed = "Types that average 30 or more a month here are listed. A smaller type is listed only when its change is more than luck could explain."
 
 # The type that accounts for more than half of the gap between this month and the 12-month average.
 [receipt.types.most]
@@ -352,7 +359,7 @@ computed = "Computed {pulled}. Independent, not affiliated with the City of San 
 [receipt.text]
 title = "SA Zips receipt · zip {zip} · {month}"
 status = "Finding: {status}."
-rule = "The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day."
+rule = "The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A zip, or a type within it, that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000."
 months = "The 12 months before, in offenses a day: {items}."
 month = "{month} {rate}"
 types = "By type in {month}: {items}."

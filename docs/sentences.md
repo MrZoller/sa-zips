@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 109 of the 161 sentences have been needed so far. The rest are marked "not needed yet".
+- 110 of the 163 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -375,6 +375,18 @@ Not needed yet.
 
 78235, October 2026: They are also this zip's two highest months since the city's records begin, in January 2023.
 
+**Added when the zip is unusually low and averages under 30 offenses a month.** `receipt.why.small.low`
+
+> This zip averages under 30 offenses a month, where luck alone moves the count a long way. So each month also had to be lower than luck could explain: fewer than 1 time in 1,000.
+
+Not needed yet.
+
+**Added when the zip is unusually high and averages under 30 offenses a month.** `receipt.why.small.high`
+
+> This zip averages under 30 offenses a month, where luck alone moves the count a long way. So each month also had to be higher than luck could explain: fewer than 1 time in 1,000.
+
+Not needed yet.
+
 ## Receipt: what drove it, by type of offense
 
 **Over the list of types.** `receipt.types.label`
@@ -383,17 +395,17 @@ Not needed yet.
 
 78240, October 2026: October, by type of offense
 
-**No type of offense averages 30 a month in the zip.** `receipt.types.none`
+**No type of offense averages 30 a month in the zip, and no smaller type is called out.** `receipt.types.none`
 
-> No type of offense averages 30 a month in this zip, so none is broken out.
+> No type of offense averages 30 a month in this zip, and none changed by more than luck could explain, so none is broken out.
 
-78235, October 2026: No type of offense averages 30 a month in this zip, so none is broken out.
+Not needed yet.
 
 **Under the list, whenever a type is listed.** `receipt.types.listed`
 
-> Only types that average 30 or more a month here are listed.
+> Types that average 30 or more a month here are listed. A smaller type is listed only when its change is more than luck could explain.
 
-78240, October 2026: Only types that average 30 or more a month here are listed.
+78240, October 2026: Types that average 30 or more a month here are listed. A smaller type is listed only when its change is more than luck could explain.
 
 **The zip is unusually low, and one type makes up more than half of the drop from its 12-month average.** `receipt.types.most.low`
 
@@ -405,7 +417,7 @@ Not needed yet.
 
 > Most of the rise is {type}.
 
-Not needed yet.
+78235, October 2026: Most of the rise is theft.
 
 **The zip is unusually low, and no type makes up more than half of the drop.** `receipt.types.most.low_none`
 
@@ -435,7 +447,7 @@ Not needed yet.
 
 > {Types} was above its usual range in {month}.
 
-Not needed yet.
+78235, October 2026: Theft was above its usual range in October.
 
 **Two or more types are above their own usual range this month.** `receipt.types.outside.high.other`
 
@@ -1080,7 +1092,7 @@ Parts that the sentences above are filled with.
 - `receipt.types.usual`: usual {low} to {high}
 - `receipt.text.title`: SA Zips receipt · zip {zip} · {month}
 - `receipt.text.status`: Finding: {status}.
-- `receipt.text.rule`: The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day.
+- `receipt.text.rule`: The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A zip, or a type within it, that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000.
 - `receipt.text.months`: The 12 months before, in offenses a day: {items}.
 - `receipt.text.month`: {month} {rate}
 - `receipt.text.types`: By type in {month}: {items}.

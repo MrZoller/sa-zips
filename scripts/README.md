@@ -58,6 +58,7 @@ These are the tests written up in [`docs/type-and-city-tests.md`](../docs/type-a
 | `fetch_type_counts.py` | `fetch_type_counts.py <offenses or calls> <out.csv>` | Fetches counts by zip, month and type, one query a month |
 | `category_minimum_test.py` | `category_minimum_test.py <types.csv>` | Runs the rule on every zip-and-type series with no minimum, by size, against chance. Also counts the types a brief has left at each minimum |
 | `citywide_check_test.py` | `citywide_check_test.py <counts.csv>` | Month by month: the city's verdict, the zip flags on each side, and what judging a zip by its share of the city would change |
+| `beyond_chance_test.py` | `beyond_chance_test.py <types.csv>` | Tests a chance check in place of the flat minimum of 30: what it calls out by size, against chance and shuffled series, whether it lasts, and what it would take away at 30 or more. Needs numpy and scipy. Written up in `docs/small-numbers-test.md` |
 | `hour_minimum_test.py` | `hour_minimum_test.py <waits.csv> <first month> <last month>` | For each line tried, how many hours of the day would be left blank, and how far a typical wait from that many calls lands from the truth. Needs the whole city's wait table from `fetch_call_tables.py`. Written up in `docs/hour-minimum-test.md` |
 
 ```
@@ -107,6 +108,7 @@ These ran once and will not run again as they stand.
 - `nor_definition.py` replaced the mockups' note that "NOR" was an assumption with what it means.
 - `look_further.py` added the "Look further" block to the receipt and both briefs.
 - `receipt_types.py` brought the receipt mockup's "What drove it" in line with the built page: every type that averages 30 a month, and a sentence from the templates.
+- `mock_small_numbers.py` reworded the mockups that said a measure under 30 a month is never called out, brought three lines of the methods mockup up to date, and took three sample rows of plain names off it to stay inside the canvas.
 - `mock_list_and_hours.py` rewrote two sections of both brief mockups from the pinned call tables: the list of kinds of call, folded after eight rows, and the chart of waits by hour, with the slowest hour in ink.
 - `mock_follow_ups.py` added the "No longer unusual" row to the October front page, the request for ideas to the About and FAQ pages, and the print link beside Share.
 - `masthead_mark.py` put the postmark into the mockups: dated in the front page's masthead, plain in every other top strip.

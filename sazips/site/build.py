@@ -226,7 +226,7 @@ def receipt_context(counts, areas: dict, types: dict, reports: dict, zip_code: s
         "months": [{"month": words.month_year(r.month), "rate": sentences.rate(r.per_day),
                     "count": words.raw("receipt.count.one" if r.count == 1 else "receipt.count.other").format(count=words.number(r.count))}
                    for r in (v.last, v.this)],
-        "why": [said["why"].text] + ([said["extreme"].text] if said["extreme"] else []),
+        "why": [line.text for line in (said["why"], said["extreme"], said["small"]) if line],
         "types": {"label": said["types_label"].text, "rows": said["types"], "said": " ".join(line.text for line in said["drove"]),
                   "listed": said["listed"].text if said["listed"] else None},
         "counted": [said["counted"][0].text, " ".join(line.text for line in said["counted"][1:])],
