@@ -65,5 +65,52 @@ class TheTable(unittest.TestCase):
         self.assertIn("78201,2026-10,Burglary Alarm,NOR,5", lines)   # the city's own words are kept
 
 
+class TheListOnABrief(unittest.TestCase):
+    """Every call is somewhere in the list: a kind with 50 calls on its own row, the smaller kinds added together."""
+
+    def setUp(self):
+        table = outcomes.Outcomes()
+        for kind, report, no_report, cancelled in (("Disturbance", 20, 79, 1), ("Shoplifting", 54, 6, 0), ("Burglary Alarm", 2, 58, 0),
+                                                   ("Welfare Check", 20, 80, 0), ("Patrol By", 1, 199, 0), ("Fight", 10, 39, 0), ("Prowler", 0, 9, 1)):
+            for outcome, count in (("Cleared", report), ("NOR", no_report), ("Cancelled Call", cancelled)):
+                if count:
+                    table.add("78201", "2026-10", kind, outcome, count)
+        self.listing = outcomes.listing(table, ["2026-10"], ["78201"], by_officers={"Patrol By", "Traffic Stop"})
+
+    def test_kinds_people_start_most_calls_first_and_by_name_when_level(self):
+        self.assertEqual([(kind.name, kind.ending.calls) for kind in self.listing.people],
+                         [("Disturbance", 100), ("Welfare Check", 100), ("Burglary Alarm", 60), ("Shoplifting", 60)])
+
+    def test_kinds_officers_start_are_listed_apart(self):
+        self.assertEqual([kind.name for kind in self.listing.officers], ["Patrol By"])
+        self.assertEqual(self.listing.listed, 5)
+
+    def test_kinds_under_50_calls_are_added_together_so_no_call_is_left_out(self):
+        self.assertEqual((self.listing.smaller_kinds, self.listing.smaller.calls, self.listing.smaller.report), (2, 59, 10))
+        on_rows = sum(kind.ending.calls for kind in self.listing.people + self.listing.officers)
+        self.assertEqual(on_rows + self.listing.smaller.calls, self.listing.everything.calls)
+        self.assertEqual(self.listing.everything.calls, 579)
+
+    def test_the_most_and_least_likely_to_end_in_a_report_are_kinds_people_start(self):
+        self.assertEqual((self.listing.most.name, self.listing.least.name), ("Shoplifting", "Burglary Alarm"))   # not Patrol By, at 1 in 200
+
+    def test_level_shares_go_to_the_kind_with_more_calls(self):
+        table = outcomes.Outcomes()
+        for kind, calls in (("Theft", 60), ("Fraud", 100), ("Noise", 80)):
+            table.add("78201", "2026-10", kind, "Cleared", calls // 2 if kind != "Noise" else 8)
+            table.add("78201", "2026-10", kind, "NOR", calls - (calls // 2 if kind != "Noise" else 8))
+        listing = outcomes.listing(table, ["2026-10"])
+        self.assertEqual((listing.most.name, listing.least.name), ("Fraud", "Noise"))
+
+    def test_with_nothing_to_set_apart_no_kind_is_named(self):
+        table = outcomes.Outcomes()
+        for kind in ("Theft", "Fraud"):
+            table.add("78201", "2026-10", kind, "Cleared", 30)
+            table.add("78201", "2026-10", kind, "NOR", 30)
+        listing = outcomes.listing(table, ["2026-10"])
+        self.assertEqual((listing.most, listing.least), (None, None))
+        self.assertEqual(outcomes.listing(outcomes.Outcomes(), ["2026-10"]).most, None)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,11 @@ names = ["January", "February", "March", "April", "May", "June", "July", "August
 [months.short]
 names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
+# The hours of the day, from midnight, as a chart's axis and a sentence write them.
+[hours]
+names = ["12 am", "1 am", "2 am", "3 am", "4 am", "5 am", "6 am", "7 am", "8 am", "9 am", "10 am", "11 am",
+         "12 pm", "1 pm", "2 pm", "3 pm", "4 pm", "5 pm", "6 pm", "7 pm", "8 pm", "9 pm", "10 pm", "11 pm"]
+
 [dates]
 day = "{month} {day}, {year}"
 month = "{month} {year}"
@@ -195,6 +200,38 @@ cancelled = "{Fraction} were cancelled."
 # ------------------------------------------- brief, crime too few to judge
 # The lead of a brief for a zip that averages under 30 offenses a month.
 
+# Under "Typical wait by hour of the call". An hour is given a wait from 100 timed calls, like any other wait.
+# Every hour that has them is on the chart; the sentence names the slowest and gives the range of the rest.
+[brief.hours]
+all = "Calls placed around {slowest} waited the longest, a typical {minutes} minutes. Other hours ran {low} to {high}."
+all_flat = "Calls placed around {slowest} waited the longest, a typical {minutes} minutes. Every other hour ran {low}."
+some = "Of the {count} hours with enough calls to judge, calls placed around {slowest} waited the longest, a typical {minutes} minutes. The others ran {low} to {high}."
+some_flat = "Of the {count} hours with enough calls to judge, calls placed around {slowest} waited the longest, a typical {minutes} minutes. The others all ran {low}."
+two = "Two hours have enough calls to judge. Calls placed around {slowest} waited a typical {minutes} minutes, and around {other} {low}."
+one = "Only calls placed around {slowest} have enough timed calls to judge. They waited a typical {minutes} minutes."
+none = "No hour of the day has the 100 timed calls it takes to give a typical wait."
+
+# What the chart leaves blank, and why.
+[brief.hours.few]
+one = "The other hour has under 100 timed calls, too few to give a typical wait."
+other = "The other {count} hours have under 100 timed calls each, too few to give a typical wait."
+
+# Under "What people call about, and how it ends". The list holds every kind with its 50 calls; this sentence
+# is drawn from the kinds the public starts. Kinds officers start are listed apart (sazips/starts.py).
+[brief.ended]
+both = "The kind most likely to lead to a written report was {most}, at {most_percent}%. The least likely was {least}, at {least_percent}%. Across all calls, {all}% did."
+all = "Across all calls, {all}% led to a written report."
+
+# The list folds after eight rows on a phone. The button opens the rest in place.
+[brief.ended.fold]
+show = "Show all {count} kinds"
+
+# Why the list stops where it does, said under it (docs/spec.md, Every limit, and its reason).
+[brief.ended.smaller]
+none = "Every kind of call here has 50 calls or more, so each has its own row."
+one = "Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the one smaller kind is in the last row."
+other = "Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the {count} smaller kinds are added together in the last row."
+
 [small.count]
 none = "San Antonio police recorded no offenses here in {month}."
 one = "San Antonio police recorded one offense here in {month}."
@@ -351,6 +388,172 @@ said = "drug offenses"
 [names.offenses."Breaking & Entering"]
 label = "Burglary"
 said = "burglary"
+
+# The site's plain names for the city's kinds of call ("Problem" in the calls file): a label for a row, and how
+# a sentence says it. With no `said`, a sentence uses the label with a small first letter. A kind with no row here
+# keeps the city's own name. That is so where the city's wording is unclear to us or should not be softened:
+# "Crime Plan - High Visibility", "CRT Follow Up", "SAPD Call - Emerg", "DOA", "Suicide In Progress" and others.
+[names.calls."911 Hang Up"]
+label = "911 hang-up"
+[names.calls."Abandoned Vehicle"]
+label = "Abandoned vehicle"
+[names.calls."Accident Major"]
+label = "Major crash"
+[names.calls."Accident Minor"]
+label = "Minor crash"
+[names.calls."Accident Private Property"]
+label = "Crash on private property"
+[names.calls."Animal Bite in Progress"]
+label = "Animal bite in progress"
+[names.calls."Animal Related"]
+label = "Animal related"
+[names.calls."Assault"]
+label = "Assault"
+[names.calls."Assault In Progress"]
+label = "Assault in progress"
+[names.calls."Assist the Public"]
+label = "Assist the public"
+[names.calls."Automatic Crash Alert"]
+label = "Automatic crash alert"
+[names.calls."Burglary"]
+label = "Burglary"
+[names.calls."Burglary (In Progress)"]
+label = "Burglary in progress"
+[names.calls."Burglary Alarm"]
+label = "Burglar alarm"
+[names.calls."Burglary Vehicle"]
+label = "Vehicle break-in"
+[names.calls."Burglary Vehicle In Progress"]
+label = "Vehicle break-in in progress"
+[names.calls."Criminal Mischief"]
+label = "Criminal mischief"
+[names.calls."Criminal Mischief In Progres"]
+label = "Criminal mischief in progress"
+[names.calls."DWI"]
+label = "DWI"
+said = "DWI"
+[names.calls."Disturbance"]
+label = "Disturbance"
+[names.calls."Disturbance (Gun Involved)"]
+label = "Disturbance with a gun"
+[names.calls."Disturbance (Knife Involved)"]
+label = "Disturbance with a knife"
+[names.calls."Disturbance Barking Dog"]
+label = "Barking dog"
+[names.calls."Disturbance Family"]
+label = "Family disturbance"
+[names.calls."Disturbance Fireworks"]
+label = "Fireworks"
+[names.calls."Disturbance Loud Music"]
+label = "Loud music"
+[names.calls."Disturbance Neighbor"]
+label = "Neighbor disturbance"
+[names.calls."Drunk"]
+label = "Drunk person"
+[names.calls."Family Violence"]
+label = "Family violence"
+[names.calls."Fight"]
+label = "Fight"
+[names.calls."Fire"]
+label = "Fire"
+[names.calls."Forgery"]
+label = "Forgery"
+[names.calls."Holdup Alarm In Progress"]
+label = "Holdup alarm in progress"
+[names.calls."Homeless Camp"]
+label = "Homeless camp"
+[names.calls."Homeless Related"]
+label = "Homeless related"
+[names.calls."Homeless Welfare Check"]
+label = "Homeless welfare check"
+[names.calls."ID Theft"]
+label = "Identity theft"
+[names.calls."Information"]
+label = "Information"
+[names.calls."Injured/Sick Person"]
+label = "Injured or sick person"
+[names.calls."Lewd Conduct"]
+label = "Lewd conduct"
+[names.calls."Mental Health Disturbance"]
+label = "Mental health disturbance"
+[names.calls."Mental Health In Progress"]
+label = "Mental health, in progress"
+[names.calls."Mental Health Routine"]
+label = "Mental health, routine"
+[names.calls."Miscellaneous"]
+label = "Miscellaneous"
+[names.calls."Missing Person - Endangered"]
+label = "Missing person, endangered"
+[names.calls."Missing Person/Runaway"]
+label = "Missing person or runaway"
+[names.calls."On Site Activity"]
+label = "On-site activity"
+[names.calls."Ordinance Violation"]
+label = "Ordinance violation"
+[names.calls."Overdose In Progress"]
+label = "Overdose in progress"
+[names.calls."PARKING INSPECTION"]
+label = "Parking inspection"
+[names.calls."Panhandler"]
+label = "Panhandling"
+[names.calls."Patrol By"]
+label = "Patrol-by"
+[names.calls."Prisoner Transport"]
+label = "Prisoner transport"
+[names.calls."Property Found"]
+label = "Found property"
+[names.calls."Property Lost"]
+label = "Lost property"
+[names.calls."Prowler"]
+label = "Prowler"
+[names.calls."Recovered Stolen Property"]
+label = "Recovered stolen property"
+[names.calls."Shooting"]
+label = "Shooting"
+[names.calls."Shooting In Progress"]
+label = "Shooting in progress"
+[names.calls."Shoplifting"]
+label = "Shoplifting"
+[names.calls."Shoplifting In Progress"]
+label = "Shoplifting in progress"
+[names.calls."Shot Fired/Heard"]
+label = "Shots fired or heard"
+[names.calls."Shots Fired Just Occurred"]
+label = "Shots fired, just occurred"
+[names.calls."Suspicious Person"]
+label = "Suspicious person"
+[names.calls."Suspicious Person with Gun"]
+label = "Suspicious person with a gun"
+[names.calls."Suspicious Person with Knife"]
+label = "Suspicious person with a knife"
+[names.calls."Suspicious Vehicle"]
+label = "Suspicious vehicle"
+[names.calls."Theft"]
+label = "Theft"
+[names.calls."Theft In Progress"]
+label = "Theft in progress"
+[names.calls."Theft of Vehicle"]
+label = "Stolen vehicle"
+[names.calls."Theft of Vehicle In Progress"]
+label = "Vehicle theft in progress"
+[names.calls."Threats"]
+label = "Threats"
+[names.calls."Traffic Related"]
+label = "Traffic related"
+[names.calls."Traffic Stop"]
+label = "Traffic stop"
+[names.calls."Traffic Violation"]
+label = "Traffic violation"
+[names.calls."Violation of Protective Order"]
+label = "Protective order violation"
+[names.calls."Visitation Violation"]
+label = "Visitation violation"
+[names.calls."Wanted Person"]
+label = "Wanted person"
+[names.calls."Welfare Check"]
+label = "Welfare check"
+[names.calls."Wrong Way Driver"]
+label = "Wrong-way driver"
 
 # ---------------------------------------------------------------- look further
 # The block that closes a brief or a receipt. Fixed links only: docs/spec.md, Look further.

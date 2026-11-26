@@ -1,6 +1,6 @@
 # SA Zips: working notes
 
-SA Zips will be a mobile-first static website that turns San Antonio's public police data into a plain-language monthly brief for every zip code. The design is done and building has started. The daily watch runs on a schedule, and the monthly job is being built in `sazips/`: the rules engine, the sentences, the front page, a receipt for each flagged zip, and the two tables a brief's waits and call outcomes are read from. Briefs and the other pages are not generated yet.
+SA Zips will be a mobile-first static website that turns San Antonio's public police data into a plain-language monthly brief for every zip code. The design is done and building has started. The daily watch runs on a schedule, and the monthly job is being built in `sazips/`: the rules engine, the sentences, the front page, a receipt for each flagged zip, and the tables a brief's waits and call outcomes are read from. Briefs and the other pages are not generated yet.
 
 ## Where things are
 
@@ -10,11 +10,11 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - `design/screens/` has an image of every screen. `design/mockups/` has their source. `design/design-system/README.md` is the brand book. `design/logo/` has the mark and its icon files.
 - `sazips/` is the rules engine: `python -m sazips <counts.csv> <YYYY-MM>`. The rule is `sazips/rules.py` and lives nowhere else. Its tests are in `tests/`: `python -m unittest discover -s tests -t .`
 - `sazips/strings/en.toml` holds every sentence the site fills in, and `sazips/sentences.py` picks and fills them. `docs/sentences.md` lists them with real examples and is written by `python -m sazips.catalogue > docs/sentences.md`. To change wording, change the strings file and run that.
-- `sazips/waits.py` and `sazips/outcomes.py` hold the two call tables: calls counted by the whole seconds they waited, and by how they ended. `scripts/fetch_call_tables.py <first> <last> <folder> [--zips ...]` asks the city's service to add them up. Read a wait through `waits.read`, which gives none from under 100 timed calls; do not work one out another way.
+- `sazips/waits.py`, `sazips/outcomes.py` and `sazips/starts.py` hold the three call tables: calls counted by the whole seconds they waited, by how they ended, and, for the whole city, by whether an officer started them. `scripts/fetch_call_tables.py <first> <last> <folder> [--zips ...]` asks the city's service to add them up. Read a wait through `waits.read`, which gives none from under 100 timed calls; do not work one out another way.
 - `sazips/site/` builds the pages with Jinja2: `python -m sazips.site <offenses.csv> <areas.csv> <YYYY-MM> --pulled <YYYY-MM-DD>` writes the front page under `build/`, and with `--types <types.csv> --reports <reports.csv>` a receipt and its text copy for each flagged zip. One template a page, one stylesheet (`static/site.css`) and one small script. In a template, never name a value `copy`, `items`, `keys` or `values`: Jinja2 returns the table's own method. `scripts/compare_page.py` compares a built page with its mockup, words and pixels. The page tests need Jinja2 (`requirements-site.txt`); nothing else in `sazips/` does.
 - `watch/` is the daily watch, described in `watch/README.md`. It uses the standard library only and has tests: `python -m unittest discover -s watch`.
 - `scripts/` holds exploration scripts, described in `scripts/README.md`. Run them from the repository root.
-- `data/`, `work/`, `render/`, `build/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there. One dated copy of those counts is pinned under `tests/fixtures/` for the worked-example tests, beside tables of counts by type, records by patrol area and police reports for the zips those tests use, and the two call tables for 78213 and 78239.
+- `data/`, `work/`, `render/`, `build/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there. One dated copy of those counts is pinned under `tests/fixtures/` for the worked-example tests, beside tables of counts by type, records by patrol area and police reports for the zips those tests use, and the call tables for 78213 and 78239.
 
 ## How it is built
 
@@ -34,6 +34,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - **Sentences come from templates.** No model writes or rewrites a sentence when the site is built. A sentence can only say what its figures say.
 - **Every claim has a receipt.** A figure on a page must be reproducible from the city's files, with the rule and the source shown.
 - **Say normal when it is.** Most months are. The front page must work in a month with no flags.
+- **Every limit has a reason.** If a page leaves something out, folds it away or adds it into a total, the spec must say why: too few to judge, no room on a phone, or not what the section is about. Room justifies a fold, never a cut. Before adding a cutoff, add its row to "Every limit, and its reason" in the spec.
 - **Never say why.** The figures show what changed, not why. The "Look further" block on a brief or receipt points to who to ask, the city's dashboard and a copy of the page as text. It holds fixed links only: no news stories, no search queries, no suggested prompts.
 - **Every page is dated.** Each page gives the last day its records cover and the day they were pulled, never the city's last-modified stamp. No month is called final or provisional, because the city can change any month at any time. A published figure that changes goes in the corrections log.
 

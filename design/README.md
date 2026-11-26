@@ -10,8 +10,8 @@ Each image is the full page at phone width (390px, shown at 2x).
 | --- | --- | --- | --- |
 | Front page, October 2026 | [front-page.png](screens/front-page.png) | `AlmanacFront.dc.html` | Three zips flagged, and one no longer unusual |
 | Front page, July 2026 | [front-page-quiet-month.png](screens/front-page-quiet-month.png) | `AlmanacFrontQuiet.dc.html` | A month with nothing unusual |
-| Zip brief, 78213 | [brief-78213.png](screens/brief-78213.png) | `AlmanacBrief.dc.html` | Crime below its usual range for one month |
-| Zip brief, 78239 | [brief-78239-too-few-to-judge.png](screens/brief-78239-too-few-to-judge.png) | `AlmanacBriefSmall.dc.html` | Crime too few to judge; calls judged |
+| Zip brief, 78213 | [brief-78213.png](screens/brief-78213.png) | `AlmanacBrief.dc.html` | Crime below its usual range for one month. The list of kinds of call is shown folded after its first eight rows |
+| Zip brief, 78239 | [brief-78239-too-few-to-judge.png](screens/brief-78239-too-few-to-judge.png) | `AlmanacBriefSmall.dc.html` | Crime too few to judge; calls judged. Waits are charted for the 13 hours with enough timed calls |
 | Receipt, 78216 | [receipt-78216.png](screens/receipt-78216.png) | `AlmanacReceipt.dc.html` | Unusually low two months running |
 | Methods | [methods.png](screens/methods.png) | `AlmanacMethods.dc.html` | The names table is partial. The canvas shows at most 8,000 px of a board, and this one is close to that |
 | Questions | [questions.png](screens/questions.png) | `AlmanacFaq.dc.html` | The first eight questions; the headline gives no count |

@@ -9,7 +9,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-from sazips import catalogue, counts, edition, rules, sentences
+from sazips import catalogue, counts, edition, outcomes, rules, sentences, waits
 
 FIXTURES = Path(__file__).parent / "fixtures" / "counts-2026-11-25"
 OFFENSES = counts.load(FIXTURES / "offenses.csv")
@@ -185,6 +185,87 @@ class Figures(unittest.TestCase):
     def test_dates(self):
         self.assertEqual(sentences.dates(WORDS, "2026-10-31", "2026-11-24")[0].text,
                          "Records through October 31, 2026, as pulled from the city's files on November 24, 2026.")
+
+
+def by_hour(timed: dict) -> dict:
+    """Readings for 24 hours. `timed` is hour -> the typical wait in minutes; every other hour has too few timed calls."""
+    blank = waits.Reading(calls=40, timed=30, by_officer=0, no_arrival=10)
+    return {hour: waits.Reading(calls=200, timed=150, by_officer=0, no_arrival=50, median=timed[hour] * 60) if hour in timed else blank
+            for hour in range(24)}
+
+
+class WaitsByHour(unittest.TestCase):
+    """Every hour with 100 timed calls is on the chart. The sentence names the slowest and gives the range of the rest."""
+
+    def say(self, timed):
+        return [(line.key, line.text) for line in sentences.hours(WORDS, by_hour(timed))]
+
+    def test_every_hour_has_enough(self):
+        timed = {hour: 12 + hour for hour in range(24)} | {13: 55}
+        self.assertEqual(self.say(timed), [("brief.hours.all", "Calls placed around 1 pm waited the longest, a typical 55 minutes. Other hours ran 12 to 35.")])
+
+    def test_some_hours_have_too_few_and_the_page_says_so(self):
+        self.assertEqual(self.say({10: 20, 13: 61, 17: 15, 20: 40}), [
+            ("brief.hours.some", "Of the four hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 15 to 40."),
+            ("brief.hours.few.other", "The other 20 hours have under 100 timed calls each, too few to give a typical wait.")])
+
+    def test_one_hour_short(self):
+        timed = {hour: 20 for hour in range(23)} | {0: 30}
+        self.assertEqual(self.say(timed), [
+            ("brief.hours.some_flat", "Of the 23 hours with enough calls to judge, calls placed around 12 am waited the longest, a typical 30 minutes. The others all ran 20."),
+            ("brief.hours.few.one", "The other hour has under 100 timed calls, too few to give a typical wait.")])
+
+    def test_two_hours_one_hour_and_none(self):
+        self.assertEqual(self.say({9: 20, 21: 44})[0], ("brief.hours.two", "Two hours have enough calls to judge. Calls placed around 9 pm waited a typical 44 minutes, and around 9 am 20."))
+        self.assertEqual(self.say({12: 33})[0], ("brief.hours.one", "Only calls placed around 12 pm have enough timed calls to judge. They waited a typical 33 minutes."))
+        self.assertEqual(self.say({}), [("brief.hours.none", "No hour of the day has the 100 timed calls it takes to give a typical wait.")])
+
+    def test_when_two_hours_are_level_the_earlier_is_named(self):
+        self.assertIn("around 6 am waited the longest", self.say({hour: 20 for hour in range(24)} | {6: 50, 18: 50})[0][1])
+
+
+class HowKindsOfCallEnd(unittest.TestCase):
+    def listing(self, kinds, by_officers=frozenset()):
+        table = outcomes.Outcomes()
+        for kind, (report, no_report) in kinds.items():
+            table.add("78201", "2026-10", kind, "Cleared", report)
+            table.add("78201", "2026-10", kind, "NOR", no_report)
+        return outcomes.listing(table, ["2026-10"], ["78201"], by_officers)
+
+    def test_the_most_and_least_likely_are_named_by_their_plain_names(self):
+        line = sentences.ended(WORDS, self.listing({"Shoplifting": (88, 12), "Burglary Alarm": (3, 97), "Disturbance": (24, 76)}))
+        self.assertEqual((line.key, line.text), ("brief.ended.both",
+                         "The kind most likely to lead to a written report was shoplifting, at 88%. The least likely was burglar alarm, at 3%. Across all calls, 38% did."))
+
+    def test_a_kind_officers_start_is_never_the_one_named(self):
+        kinds = {"Shoplifting": (88, 12), "Disturbance": (24, 76), "Patrol By": (1, 199)}
+        self.assertIn("The least likely was disturbance, at 24%.", sentences.ended(WORDS, self.listing(kinds, {"Patrol By"})).text)
+
+    def test_a_kind_with_no_plain_name_keeps_the_citys_own(self):
+        line = sentences.ended(WORDS, self.listing({"SAPD Call - Emerg": (60, 40), "DWI": (30, 70)}))
+        self.assertIn("was SAPD Call - Emerg, at 60%. The least likely was DWI, at 30%.", line.text)
+
+    def test_with_one_kind_only_the_whole_is_given(self):
+        line = sentences.ended(WORDS, self.listing({"Disturbance": (24, 76), "Fight": (5, 5)}))
+        self.assertEqual((line.key, line.text), ("brief.ended.all", "Across all calls, 26% led to a written report."))
+
+    def test_a_long_list_folds_after_eight_rows_and_says_how_many_it_holds(self):
+        kinds = {f"Kind {n}": (10 + n, 90) for n in range(9)} | {"Rare": (1, 4), "Rarer": (0, 2)}
+        notes = sentences.ended_notes(WORDS, self.listing(kinds))
+        self.assertEqual(notes["show"].text, "Show all nine kinds")
+        self.assertEqual(notes["smaller"].text, "Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, "
+                                               "so the two smaller kinds are added together in the last row.")
+
+    def test_a_short_list_has_no_fold(self):
+        notes = sentences.ended_notes(WORDS, self.listing({"Disturbance": (24, 76), "Fight": (30, 30)}))
+        self.assertEqual((notes["show"], notes["smaller"].key), (None, "brief.ended.smaller.none"))
+
+    def test_plain_names_for_kinds_of_call(self):
+        self.assertEqual(WORDS.call("Burglary Vehicle"), {"label": "Vehicle break-in", "said": "vehicle break-in"})
+        self.assertEqual(WORDS.call("911 Hang Up"), {"label": "911 hang-up", "said": "911 hang-up"})
+        self.assertEqual(WORDS.call("DWI"), {"label": "DWI", "said": "DWI"})
+        self.assertEqual(WORDS.call("CRT Follow Up"), {"label": "CRT Follow Up", "said": "CRT Follow Up"})
+        self.assertEqual((WORDS.hour(0), WORDS.hour(12), WORDS.hour(23)), ("12 am", "12 pm", "11 pm"))
 
 
 class TheStringsFile(unittest.TestCase):

@@ -23,7 +23,7 @@ All police data comes from the city's query service at `https://data.sanantonio.
 | `fetch_bounds.py` | `fetch_bounds.py <out dir> <flags.json>` | City limits, the other cities, and finer zip shapes |
 | `fetch_small.py` | `fetch_small.py <out dir> <zip>` | Zip shapes around one zip, for a locator map |
 | `fetch_roads.py` | `fetch_roads.py <zcta.geojson> <out dir> <zip>` | Census primary and secondary roads around a zip |
-| `fetch_call_tables.py` | `fetch_call_tables.py <first month> <last month> <out dir> [--zips <zip> ...]` | The two call tables, added up by the city's service: `waits.csv` (calls by zip, month, type, hour and seconds waited) and `outcomes.csv` (calls by zip, month, kind and outcome). Every zip unless some are named |
+| `fetch_call_tables.py` | `fetch_call_tables.py <first month> <last month> <out dir> [--zips <zip> ...]` | The three call tables, added up by the city's service: `waits.csv` (calls by zip, month, type, hour and seconds waited), `outcomes.csv` (calls by zip, month, kind and outcome) and `starts.csv` (for the whole city, calls by month and kind, and how many an officer started). The first two hold every zip unless some are named |
 
 Resource ids: SAPD Offenses is `f36bb931-8fb4-481c-83d9-a3589108bb20` and SAPD Calls for Service is `9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5`.
 
@@ -106,6 +106,7 @@ These ran once and will not run again as they stand.
 - `nor_definition.py` replaced the mockups' note that "NOR" was an assumption with what it means.
 - `look_further.py` added the "Look further" block to the receipt and both briefs.
 - `receipt_types.py` brought the receipt mockup's "What drove it" in line with the built page: every type that averages 30 a month, and a sentence from the templates.
+- `mock_list_and_hours.py` rewrote two sections of both brief mockups from the pinned call tables: the list of kinds of call, folded after eight rows, and the chart of waits by hour, with the slowest hour in ink.
 - `mock_follow_ups.py` added the "No longer unusual" row to the October front page, the request for ideas to the About and FAQ pages, and the print link beside Share.
 - `masthead_mark.py` put the postmark into the mockups: dated in the front page's masthead, plain in every other top strip.
 - `favicon_options.py`, `logo_directions.py` and `mark_board.py` wrote the three boards about the mark. The first two take the file to write. The third takes the folder of the mark's SVG files, then the file to write.

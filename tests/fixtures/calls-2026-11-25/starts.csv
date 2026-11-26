@@ -1,0 +1,1602 @@
+month,type,by_officer,calls
+2025-11,911 Hang Up,0,11350
+2025-11,ALARMS FORCED,0,1
+2025-11,ARSON RESPONSE,0,9
+2025-11,ASSIST OUTSIDE AGENCY,0,1
+2025-11,Abandoned Vehicle,26,867
+2025-11,Accident Major,15,3116
+2025-11,Accident Major Officer,2,9
+2025-11,Accident Minor,54,7057
+2025-11,Accident Minor Officer,13,23
+2025-11,Accident Private Property,3,732
+2025-11,Animal Bite,0,48
+2025-11,Animal Bite in Progress,0,72
+2025-11,Animal Related,18,841
+2025-11,Assault,8,789
+2025-11,Assault In Progress,1,2404
+2025-11,Assist the Public,75,1979
+2025-11,Burglary,11,907
+2025-11,Burglary (In Progress),0,612
+2025-11,Burglary Alarm,0,3854
+2025-11,Burglary Vehicle,16,1255
+2025-11,Burglary Vehicle In Progress,0,195
+2025-11,C-Ordinance Viol,0,4
+2025-11,CRT Follow Up,229,242
+2025-11,Child Locked in Vehicle,0,51
+2025-11,Crime Plan - High Visibility,984,1068
+2025-11,Crime Plan - Proactive,10,11
+2025-11,Criminal Mischief,11,752
+2025-11,Criminal Mischief In Progres,0,270
+2025-11,Cutting,1,11
+2025-11,Cutting In Progress,0,57
+2025-11,DOA,0,354
+2025-11,DWI,180,441
+2025-11,Disturbance,17,11580
+2025-11,Disturbance (Gun Involved),1,387
+2025-11,Disturbance (Knife Involved),1,143
+2025-11,Disturbance Barking Dog,0,138
+2025-11,Disturbance Child Protect Serv,0,37
+2025-11,Disturbance Family,3,2606
+2025-11,Disturbance Family Gun Inv,0,35
+2025-11,Disturbance Family Knife Inv,0,45
+2025-11,Disturbance Fireworks,0,91
+2025-11,Disturbance Loud Music,1,2647
+2025-11,Disturbance Neighbor,6,690
+2025-11,Disturbance Neighbor Gun Inv,0,15
+2025-11,Disturbance Neighbor Knife In,0,4
+2025-11,Drowning,0,4
+2025-11,Drunk,4,80
+2025-11,Family Violence,7,203
+2025-11,Family Violence Gun Inv,0,1
+2025-11,Family Violence Knife Inv,0,1
+2025-11,Fight,6,530
+2025-11,Fight Gun Involved,0,22
+2025-11,Fight Knife Involved,0,8
+2025-11,Fire,6,273
+2025-11,Fire Only-Grass,1,5
+2025-11,Forgery,4,192
+2025-11,Forgery In Progress,0,22
+2025-11,Graffiti In Progress,0,17
+2025-11,High Water,0,4
+2025-11,High Water Rescue,0,2
+2025-11,Holdup Alarm In Progress,0,306
+2025-11,Holdup Alarm Res In Progress,0,78
+2025-11,Homeless Camp,92,428
+2025-11,Homeless Related,186,1008
+2025-11,Homeless Welfare Check,2,78
+2025-11,ID Theft,2,307
+2025-11,Information,38,1591
+2025-11,Injured/Sick Person,10,479
+2025-11,Internet Predator,0,2
+2025-11,Lewd Conduct,3,409
+2025-11,Liquor Law Violation,1,34
+2025-11,Mental Health Disturbance,7,701
+2025-11,Mental Health In Progress,2,344
+2025-11,Mental Health Routine,207,1182
+2025-11,Miscellaneous,407,3098
+2025-11,Missing Person - Endangered,1,276
+2025-11,Missing Person/Runaway,3,565
+2025-11,Move to Another Location,0,1
+2025-11,Narcotic Laws,21,461
+2025-11,Officer EMS In Trouble in Pro,0,2
+2025-11,Officer In Trouble In Progres,0,21
+2025-11,On Site Activity,13777,14127
+2025-11,Ordinance Violation,65,256
+2025-11,Overdose,0,3
+2025-11,Overdose In Progress,0,118
+2025-11,Panhandler,13,219
+2025-11,Patrol By,10817,12300
+2025-11,Prisoner Transport,329,333
+2025-11,Property Found,48,385
+2025-11,Property Lost,5,222
+2025-11,Prowler,0,162
+2025-11,Rape,3,79
+2025-11,Rape In Progress,0,22
+2025-11,Recovered Stolen Property,40,291
+2025-11,Robbery,2,22
+2025-11,Robbery In Progress,1,55
+2025-11,Robbery of Individual,1,45
+2025-11,Robbery of Individual Progres,0,73
+2025-11,SAPD Call - Emerg,0,511
+2025-11,SAPD Call - NonEmerg,0,156
+2025-11,Sexual Offense-Child,5,113
+2025-11,Shooting,3,73
+2025-11,Shooting In Progress,0,161
+2025-11,Shoplifting,1,209
+2025-11,Shoplifting In Progress,1,173
+2025-11,Shot Fired/Heard,7,1396
+2025-11,Shots Fired Just Occurred,0,100
+2025-11,Suicide,0,5
+2025-11,Suicide In Progress,0,295
+2025-11,Suspicious Person,6,3015
+2025-11,Suspicious Person with Gun,0,143
+2025-11,Suspicious Person with Knife,1,76
+2025-11,Suspicious Vehicle,4,1744
+2025-11,Suspicious Vehicle with Gun,0,63
+2025-11,Theft,40,2709
+2025-11,Theft In Progress,1,533
+2025-11,Theft of Vehicle,5,1006
+2025-11,Theft of Vehicle In Progress,0,80
+2025-11,Threat - Bomb with Device,0,2
+2025-11,Threats,2,892
+2025-11,Threats Bomb,0,3
+2025-11,Traffic Related,11242,16754
+2025-11,Traffic Stop,785,862
+2025-11,Traffic Violation,137,1483
+2025-11,Vice,21,47
+2025-11,Violation Sex Off Reg,10,10
+2025-11,Violation of Protective Order,6,124
+2025-11,Visitation Violation,8,448
+2025-11,Wanted Person,120,382
+2025-11,Weapons,0,21
+2025-11,Welfare Check,9,4951
+2025-11,Wrong Way Driver,2,105
+2025-12,911 Hang Up,1,11076
+2025-12,ARSON RESPONSE,0,13
+2025-12,Abandoned Vehicle,28,844
+2025-12,Accident Major,15,3083
+2025-12,Accident Major Officer,1,11
+2025-12,Accident Minor,70,6985
+2025-12,Accident Minor Officer,7,16
+2025-12,Accident Private Property,5,815
+2025-12,Animal Bite,0,53
+2025-12,Animal Bite in Progress,0,60
+2025-12,Animal Related,8,844
+2025-12,Assault,10,698
+2025-12,Assault In Progress,0,2380
+2025-12,Assist the Public,103,2006
+2025-12,Burglary,5,905
+2025-12,Burglary (In Progress),0,635
+2025-12,Burglary Alarm,1,4027
+2025-12,Burglary Vehicle,15,1251
+2025-12,Burglary Vehicle In Progress,0,191
+2025-12,C-Ordinance Viol,2,2
+2025-12,CRT Follow Up,221,234
+2025-12,Child Locked in Vehicle,1,45
+2025-12,Crime Plan - High Visibility,1120,1197
+2025-12,Crime Plan - Proactive,9,9
+2025-12,Criminal Mischief,21,766
+2025-12,Criminal Mischief In Progres,0,277
+2025-12,Cutting,0,7
+2025-12,Cutting In Progress,0,56
+2025-12,DOA,0,362
+2025-12,DWI,190,487
+2025-12,Disturbance,31,11559
+2025-12,Disturbance (Gun Involved),0,366
+2025-12,Disturbance (Knife Involved),0,146
+2025-12,Disturbance Barking Dog,0,145
+2025-12,Disturbance Child Protect Serv,1,35
+2025-12,Disturbance Family,3,2432
+2025-12,Disturbance Family Gun Inv,0,41
+2025-12,Disturbance Family Knife Inv,0,51
+2025-12,Disturbance Fireworks,0,944
+2025-12,Disturbance Loud Music,0,2848
+2025-12,Disturbance Neighbor,7,611
+2025-12,Disturbance Neighbor Gun Inv,0,19
+2025-12,Disturbance Neighbor Knife In,0,6
+2025-12,Drowning,0,1
+2025-12,Drunk,1,108
+2025-12,Family Violence,15,230
+2025-12,Family Violence Gun Inv,0,3
+2025-12,Family Violence Knife Inv,0,2
+2025-12,Fight,1,490
+2025-12,Fight Gun Involved,0,10
+2025-12,Fight Knife Involved,0,8
+2025-12,Fire,6,331
+2025-12,Fire Only-Grass,0,2
+2025-12,Forgery,2,207
+2025-12,Forgery In Progress,0,14
+2025-12,Graffiti In Progress,0,17
+2025-12,High Water Rescue,0,1
+2025-12,Holdup Alarm In Progress,0,307
+2025-12,Holdup Alarm Res In Progress,0,96
+2025-12,Homeless Camp,105,458
+2025-12,Homeless Related,138,847
+2025-12,Homeless Welfare Check,3,94
+2025-12,ID Theft,0,335
+2025-12,Information,52,1534
+2025-12,Injured/Sick Person,10,429
+2025-12,Internet Predator,0,3
+2025-12,Lewd Conduct,0,335
+2025-12,Liquor Law Violation,0,41
+2025-12,Mental Health Disturbance,7,758
+2025-12,Mental Health In Progress,0,406
+2025-12,Mental Health Routine,232,1221
+2025-12,Miscellaneous,490,3077
+2025-12,Missing Person - Endangered,1,288
+2025-12,Missing Person/Runaway,5,546
+2025-12,Move to Another Location,0,1
+2025-12,Narcotic Laws,19,386
+2025-12,Officer EMS In Trouble in Pro,0,2
+2025-12,Officer In Trouble In Progres,0,34
+2025-12,On Site Activity,14144,14514
+2025-12,Ordinance Violation,86,243
+2025-12,Overdose,1,10
+2025-12,Overdose In Progress,0,134
+2025-12,Panhandler,14,249
+2025-12,Patrol By,10926,12174
+2025-12,Prisoner Transport,324,327
+2025-12,Property Found,46,415
+2025-12,Property Lost,7,243
+2025-12,Prowler,0,162
+2025-12,Rape,2,71
+2025-12,Rape In Progress,0,28
+2025-12,Recovered Stolen Property,48,296
+2025-12,Robbery,1,11
+2025-12,Robbery In Progress,0,36
+2025-12,Robbery of Individual,1,44
+2025-12,Robbery of Individual Progres,0,70
+2025-12,SAPD Call - Emerg,0,534
+2025-12,SAPD Call - NonEmerg,0,137
+2025-12,SWAT,0,1
+2025-12,Sexual Offense-Child,10,124
+2025-12,Shooting,1,71
+2025-12,Shooting In Progress,0,153
+2025-12,Shoplifting,11,242
+2025-12,Shoplifting In Progress,1,204
+2025-12,Shot Fired/Heard,4,1968
+2025-12,Shots Fired Just Occurred,1,158
+2025-12,Suicide,0,5
+2025-12,Suicide In Progress,0,326
+2025-12,Suspicious Person,4,2960
+2025-12,Suspicious Person with Gun,0,140
+2025-12,Suspicious Person with Knife,0,76
+2025-12,Suspicious Vehicle,2,1684
+2025-12,Suspicious Vehicle with Gun,0,42
+2025-12,Theft,46,2717
+2025-12,Theft In Progress,2,522
+2025-12,Theft of Vehicle,8,1037
+2025-12,Theft of Vehicle In Progress,0,92
+2025-12,Threat - Bomb with Device,0,7
+2025-12,Threats,6,952
+2025-12,Threats Bomb,0,6
+2025-12,Threats Bomb In Progress,0,2
+2025-12,Traffic Related,11585,17016
+2025-12,Traffic Stop,855,926
+2025-12,Traffic Violation,206,1424
+2025-12,Vice,19,46
+2025-12,Violation Sex Off Reg,4,4
+2025-12,Violation of Protective Order,1,150
+2025-12,Visitation Violation,9,413
+2025-12,Wanted Person,93,331
+2025-12,Weapons,3,16
+2025-12,Welfare Check,16,4956
+2025-12,Wrong Way Driver,0,86
+2026-01,911 Hang Up,0,10990
+2026-01,ARSON RESPONSE,0,13
+2026-01,ASSIST OUTSIDE AGENCY,0,3
+2026-01,Abandoned Vehicle,32,809
+2026-01,Accident Major,14,2718
+2026-01,Accident Major Officer,3,8
+2026-01,Accident Minor,53,5910
+2026-01,Accident Minor Officer,10,21
+2026-01,Accident Private Property,8,649
+2026-01,Animal Bite,2,37
+2026-01,Animal Bite in Progress,0,57
+2026-01,Animal Related,9,925
+2026-01,Assault,12,689
+2026-01,Assault In Progress,0,2224
+2026-01,Assist the Public,77,1818
+2026-01,Automatic Crash Alert,0,190
+2026-01,Burglary,9,875
+2026-01,Burglary (In Progress),0,641
+2026-01,Burglary Alarm,4,4073
+2026-01,Burglary Vehicle,15,1184
+2026-01,Burglary Vehicle In Progress,0,172
+2026-01,C-Ordinance Viol,0,3
+2026-01,CRT Follow Up,222,240
+2026-01,Child Locked in Vehicle,0,37
+2026-01,Crime Plan - High Visibility,1254,1364
+2026-01,Crime Plan - Proactive,10,11
+2026-01,Criminal Mischief,11,685
+2026-01,Criminal Mischief In Progres,0,236
+2026-01,Cutting,0,8
+2026-01,Cutting In Progress,0,81
+2026-01,DOA,1,378
+2026-01,DWI,201,458
+2026-01,Disturbance,26,10537
+2026-01,Disturbance (Gun Involved),0,324
+2026-01,Disturbance (Knife Involved),0,137
+2026-01,Disturbance Barking Dog,0,159
+2026-01,Disturbance Child Protect Serv,0,36
+2026-01,Disturbance Family,0,2308
+2026-01,Disturbance Family Gun Inv,0,34
+2026-01,Disturbance Family Knife Inv,0,47
+2026-01,Disturbance Fireworks,1,590
+2026-01,Disturbance Loud Music,0,2052
+2026-01,Disturbance Neighbor,8,630
+2026-01,Disturbance Neighbor Gun Inv,0,19
+2026-01,Disturbance Neighbor Knife In,0,8
+2026-01,Drowning,0,1
+2026-01,Drunk,2,79
+2026-01,Family Violence,11,218
+2026-01,Family Violence Gun Inv,0,1
+2026-01,Family Violence Knife Inv,0,4
+2026-01,Fight,1,479
+2026-01,Fight Gun Involved,0,12
+2026-01,Fight Knife Involved,0,9
+2026-01,Fire,10,483
+2026-01,Fire Only-Grass,0,8
+2026-01,Forgery,3,221
+2026-01,Forgery In Progress,0,15
+2026-01,Graffiti In Progress,0,8
+2026-01,High Water,0,2
+2026-01,Holdup Alarm In Progress,0,237
+2026-01,Holdup Alarm Res In Progress,0,86
+2026-01,Homeless Camp,143,451
+2026-01,Homeless Related,129,859
+2026-01,Homeless Welfare Check,2,121
+2026-01,ID Theft,1,417
+2026-01,INSPECTION RANDOM ID,0,1
+2026-01,Information,32,1571
+2026-01,Injured/Sick Person,12,430
+2026-01,Internet Predator,0,7
+2026-01,Lewd Conduct,3,319
+2026-01,Liquor Law Violation,0,19
+2026-01,Mental Health Disturbance,10,693
+2026-01,Mental Health In Progress,0,379
+2026-01,Mental Health Routine,206,1343
+2026-01,Miscellaneous,451,3095
+2026-01,Missing Person - Endangered,2,242
+2026-01,Missing Person/Runaway,1,504
+2026-01,Move to Another Location,1,1
+2026-01,Narcotic Laws,14,404
+2026-01,Officer In Trouble In Progres,1,18
+2026-01,On Site Activity,14394,14752
+2026-01,Ordinance Violation,82,235
+2026-01,Overdose,1,10
+2026-01,Overdose In Progress,0,134
+2026-01,Panhandler,10,265
+2026-01,Patrol By,11858,12945
+2026-01,Prisoner Transport,350,354
+2026-01,Property Found,43,369
+2026-01,Property Lost,2,257
+2026-01,Prowler,0,208
+2026-01,Rape,2,67
+2026-01,Rape In Progress,0,27
+2026-01,Recovered Stolen Property,53,263
+2026-01,Robbery,0,17
+2026-01,Robbery In Progress,0,43
+2026-01,Robbery of Individual,1,41
+2026-01,Robbery of Individual Progres,1,71
+2026-01,SAPD Call - Emerg,0,539
+2026-01,SAPD Call - NonEmerg,0,158
+2026-01,Sexual Offense-Child,6,134
+2026-01,Shooting,1,103
+2026-01,Shooting In Progress,0,194
+2026-01,Shoplifting,6,198
+2026-01,Shoplifting In Progress,0,232
+2026-01,Shot Fired/Heard,5,1683
+2026-01,Shots Fired Just Occurred,0,146
+2026-01,Suicide,0,1
+2026-01,Suicide In Progress,0,303
+2026-01,Suspicious Person,3,2814
+2026-01,Suspicious Person with Gun,0,144
+2026-01,Suspicious Person with Knife,0,52
+2026-01,Suspicious Vehicle,13,1569
+2026-01,Suspicious Vehicle with Gun,0,41
+2026-01,Theft,39,2638
+2026-01,Theft In Progress,1,511
+2026-01,Theft of Vehicle,9,900
+2026-01,Theft of Vehicle In Progress,0,95
+2026-01,Threat - Bomb with Device,0,2
+2026-01,Threats,4,853
+2026-01,Threats Bomb,0,1
+2026-01,Threats Bomb In Progress,0,4
+2026-01,Traffic Related,12637,17382
+2026-01,Traffic Stop,802,858
+2026-01,Traffic Violation,110,1246
+2026-01,Vice,34,59
+2026-01,Violation Sex Off Reg,7,7
+2026-01,Violation of Protective Order,2,144
+2026-01,Visitation Violation,8,439
+2026-01,Wanted Person,110,357
+2026-01,Weapons,0,13
+2026-01,Welfare Check,14,4991
+2026-01,Wrong Way Driver,0,178
+2026-02,911 Hang Up,0,10403
+2026-02,ALARMS DOTL,0,1
+2026-02,ARSON RESPONSE,0,5
+2026-02,ASSIST OUTSIDE AGENCY,0,1
+2026-02,Abandoned Vehicle,24,790
+2026-02,Accident Major,15,2622
+2026-02,Accident Major Officer,2,6
+2026-02,Accident Minor,48,6031
+2026-02,Accident Minor Officer,7,23
+2026-02,Accident Private Property,5,648
+2026-02,Animal Bite,0,59
+2026-02,Animal Bite in Progress,0,58
+2026-02,Animal Related,11,716
+2026-02,Assault,12,721
+2026-02,Assault In Progress,0,2214
+2026-02,Assist the Public,53,1769
+2026-02,Austin-Threat to Life,0,1
+2026-02,Automatic Crash Alert,0,396
+2026-02,Burglary,8,773
+2026-02,Burglary (In Progress),1,562
+2026-02,Burglary Alarm,3,3252
+2026-02,Burglary Vehicle,12,1245
+2026-02,Burglary Vehicle In Progress,0,178
+2026-02,C-Ordinance Viol,2,3
+2026-02,CRT Follow Up,232,248
+2026-02,Child Locked in Vehicle,1,40
+2026-02,Crime Plan - High Visibility,1144,1237
+2026-02,Crime Plan - Proactive,7,7
+2026-02,Criminal Mischief,15,701
+2026-02,Criminal Mischief In Progres,0,278
+2026-02,Cutting,1,9
+2026-02,Cutting In Progress,0,48
+2026-02,DOA,1,298
+2026-02,DWI,168,411
+2026-02,Disturbance,27,10726
+2026-02,Disturbance (Gun Involved),0,300
+2026-02,Disturbance (Knife Involved),0,124
+2026-02,Disturbance Barking Dog,0,138
+2026-02,Disturbance Child Protect Serv,0,47
+2026-02,Disturbance Family,1,2251
+2026-02,Disturbance Family Gun Inv,0,35
+2026-02,Disturbance Family Knife Inv,0,40
+2026-02,Disturbance Fireworks,0,56
+2026-02,Disturbance Loud Music,0,1871
+2026-02,Disturbance Neighbor,2,566
+2026-02,Disturbance Neighbor Gun Inv,0,11
+2026-02,Disturbance Neighbor Knife In,0,6
+2026-02,Drunk,4,120
+2026-02,Family Violence,16,228
+2026-02,Family Violence Gun Inv,0,3
+2026-02,Family Violence Knife Inv,0,4
+2026-02,Fight,1,459
+2026-02,Fight Gun Involved,0,20
+2026-02,Fight Knife Involved,0,10
+2026-02,Fire,16,401
+2026-02,Fire Only-Grass,0,21
+2026-02,Forgery,7,166
+2026-02,Forgery In Progress,0,16
+2026-02,Graffiti In Progress,1,12
+2026-02,Holdup Alarm In Progress,0,238
+2026-02,Holdup Alarm Res In Progress,0,77
+2026-02,Homeless Camp,127,472
+2026-02,Homeless Related,161,894
+2026-02,Homeless Welfare Check,3,73
+2026-02,ID Theft,0,388
+2026-02,Information,42,1590
+2026-02,Injured/Sick Person,16,533
+2026-02,Internet Predator,0,7
+2026-02,Lewd Conduct,3,408
+2026-02,Liquor Law Violation,0,27
+2026-02,Mental Health Disturbance,11,639
+2026-02,Mental Health In Progress,0,337
+2026-02,Mental Health Routine,193,1190
+2026-02,Miscellaneous,440,2955
+2026-02,Missing Person - Endangered,4,263
+2026-02,Missing Person/Runaway,3,544
+2026-02,Move to Another Location,0,1
+2026-02,Narcotic Laws,30,477
+2026-02,Officer EMS In Trouble in Pro,0,1
+2026-02,Officer In Trouble In Progres,0,28
+2026-02,On Site Activity,14502,14801
+2026-02,Ordinance Violation,107,299
+2026-02,Overdose,0,10
+2026-02,Overdose In Progress,0,130
+2026-02,Panhandler,22,258
+2026-02,Patrol By,10441,11451
+2026-02,Prisoner Transport,346,347
+2026-02,Property Found,57,354
+2026-02,Property Lost,3,236
+2026-02,Prowler,0,170
+2026-02,Rape,5,78
+2026-02,Rape In Progress,0,22
+2026-02,Recovered Stolen Property,59,283
+2026-02,Robbery,0,9
+2026-02,Robbery In Progress,0,43
+2026-02,Robbery of Individual,0,39
+2026-02,Robbery of Individual Progres,0,58
+2026-02,SAFD CALLTAKER ACA,0,2
+2026-02,SAPD Call - Emerg,0,536
+2026-02,SAPD Call - NonEmerg,0,177
+2026-02,Sexual Offense-Child,10,147
+2026-02,Shooting,0,63
+2026-02,Shooting In Progress,0,173
+2026-02,Shoplifting,5,170
+2026-02,Shoplifting In Progress,0,147
+2026-02,Shot Fired/Heard,1,1483
+2026-02,Shots Fired Just Occurred,2,127
+2026-02,Suicide,0,6
+2026-02,Suicide In Progress,0,318
+2026-02,Suspicious Person,13,2763
+2026-02,Suspicious Person with Gun,0,131
+2026-02,Suspicious Person with Knife,0,63
+2026-02,Suspicious Vehicle,8,1628
+2026-02,Suspicious Vehicle with Gun,0,56
+2026-02,Theft,35,2551
+2026-02,Theft In Progress,2,497
+2026-02,Theft of Vehicle,9,935
+2026-02,Theft of Vehicle In Progress,0,89
+2026-02,Threats,3,932
+2026-02,Threats Bomb,0,9
+2026-02,Threats Bomb In Progress,0,1
+2026-02,Traffic Related,13668,18853
+2026-02,Traffic Stop,797,878
+2026-02,Traffic Violation,187,1499
+2026-02,Vice,26,57
+2026-02,Violation Sex Off Reg,8,8
+2026-02,Violation of Protective Order,3,138
+2026-02,Visitation Violation,8,395
+2026-02,Wanted Person,123,368
+2026-02,Weapons,3,16
+2026-02,Welfare Check,13,4448
+2026-02,Wrong Way Driver,2,132
+2026-03,911 Hang Up,0,12455
+2026-03,ARSON RESPONSE,0,17
+2026-03,Abandoned Vehicle,29,930
+2026-03,Accident Major,7,3009
+2026-03,Accident Major Officer,1,5
+2026-03,Accident Minor,78,7121
+2026-03,Accident Minor Officer,13,21
+2026-03,Accident Private Property,4,795
+2026-03,Animal Bite,1,43
+2026-03,Animal Bite in Progress,0,69
+2026-03,Animal Related,11,830
+2026-03,Assault,15,811
+2026-03,Assault In Progress,0,2523
+2026-03,Assist the Public,88,2127
+2026-03,Automatic Crash Alert,1,472
+2026-03,Burglary,8,844
+2026-03,Burglary (In Progress),1,620
+2026-03,Burglary Alarm,2,3957
+2026-03,Burglary Vehicle,13,1508
+2026-03,Burglary Vehicle In Progress,0,247
+2026-03,C-Ordinance Viol,0,1
+2026-03,CRT Follow Up,171,186
+2026-03,Child Locked in Vehicle,0,46
+2026-03,Crime Plan - High Visibility,885,933
+2026-03,Crime Plan - Proactive,3,3
+2026-03,Criminal Mischief,27,754
+2026-03,Criminal Mischief In Progres,0,308
+2026-03,Cutting,1,10
+2026-03,Cutting In Progress,0,71
+2026-03,DOA,1,369
+2026-03,DWI,232,542
+2026-03,Disturbance,32,12015
+2026-03,Disturbance (Gun Involved),0,384
+2026-03,Disturbance (Knife Involved),0,162
+2026-03,Disturbance Barking Dog,0,191
+2026-03,Disturbance Child Protect Serv,0,37
+2026-03,Disturbance Family,5,2532
+2026-03,Disturbance Family Gun Inv,0,33
+2026-03,Disturbance Family Knife Inv,0,29
+2026-03,Disturbance Fireworks,0,36
+2026-03,Disturbance Loud Music,1,2288
+2026-03,Disturbance Neighbor,4,717
+2026-03,Disturbance Neighbor Gun Inv,0,18
+2026-03,Disturbance Neighbor Knife In,0,8
+2026-03,Drowning,0,6
+2026-03,Drunk,3,119
+2026-03,Family Violence,7,198
+2026-03,Family Violence Gun Inv,0,1
+2026-03,Family Violence Knife Inv,0,1
+2026-03,Fight,3,547
+2026-03,Fight Gun Involved,0,19
+2026-03,Fight Knife Involved,0,8
+2026-03,Fire,8,399
+2026-03,Fire Only-Grass,0,30
+2026-03,Forgery,2,189
+2026-03,Forgery In Progress,0,18
+2026-03,Graffiti In Progress,4,26
+2026-03,High Water,0,3
+2026-03,Holdup Alarm In Progress,0,278
+2026-03,Holdup Alarm Res In Progress,0,87
+2026-03,Homeless Camp,139,501
+2026-03,Homeless Related,178,986
+2026-03,Homeless Welfare Check,3,65
+2026-03,ID Theft,1,444
+2026-03,Information,62,1813
+2026-03,Injured/Sick Person,8,538
+2026-03,Internet Predator,0,7
+2026-03,Lewd Conduct,4,447
+2026-03,Liquor Law Violation,0,32
+2026-03,Mental Health Disturbance,12,744
+2026-03,Mental Health In Progress,2,444
+2026-03,Mental Health Routine,257,1372
+2026-03,Miscellaneous,543,3454
+2026-03,Missing Person - Endangered,1,314
+2026-03,Missing Person/Runaway,2,529
+2026-03,Narcotic Laws,21,518
+2026-03,Officer EMS In Trouble in Pro,0,2
+2026-03,Officer In Trouble In Progres,0,15
+2026-03,On Site Activity,15445,15741
+2026-03,Ordinance Violation,102,332
+2026-03,Overdose,0,14
+2026-03,Overdose In Progress,1,142
+2026-03,Panhandler,33,303
+2026-03,Patrol By,10268,11481
+2026-03,Prisoner Transport,370,374
+2026-03,Property Found,51,446
+2026-03,Property Lost,5,282
+2026-03,Prowler,0,187
+2026-03,Rape,5,70
+2026-03,Rape In Progress,0,30
+2026-03,Recovered Stolen Property,46,319
+2026-03,Robbery,1,15
+2026-03,Robbery In Progress,0,50
+2026-03,Robbery of Individual,0,40
+2026-03,Robbery of Individual Progres,0,71
+2026-03,SAPD Call - Emerg,0,508
+2026-03,SAPD Call - NonEmerg,0,170
+2026-03,Sexual Offense-Child,10,144
+2026-03,Shooting,1,96
+2026-03,Shooting In Progress,0,206
+2026-03,Shoplifting,6,184
+2026-03,Shoplifting In Progress,0,171
+2026-03,Shot Fired/Heard,2,1575
+2026-03,Shots Fired Just Occurred,0,140
+2026-03,Suicide,0,3
+2026-03,Suicide In Progress,0,346
+2026-03,Suspicious Person,9,3168
+2026-03,Suspicious Person with Gun,0,172
+2026-03,Suspicious Person with Knife,0,80
+2026-03,Suspicious Vehicle,7,1872
+2026-03,Suspicious Vehicle with Gun,0,52
+2026-03,TERMINAL INSPECTION,0,1
+2026-03,Theft,47,2890
+2026-03,Theft In Progress,1,601
+2026-03,Theft of Vehicle,8,1055
+2026-03,Theft of Vehicle In Progress,1,99
+2026-03,Threat - Bomb with Device,0,1
+2026-03,Threats,5,1005
+2026-03,Threats Bomb,0,5
+2026-03,Threats Bomb In Progress,0,7
+2026-03,Traffic Related,13569,19589
+2026-03,Traffic Stop,922,995
+2026-03,Traffic Violation,119,1557
+2026-03,Vice,41,70
+2026-03,Violation Sex Off Reg,7,8
+2026-03,Violation of Protective Order,4,146
+2026-03,Visitation Violation,5,418
+2026-03,Wanted Person,111,419
+2026-03,Weapons,0,18
+2026-03,Welfare Check,21,5188
+2026-03,Wrong Way Driver,0,102
+2026-04,911 Hang Up,0,11559
+2026-04,ALARMS,0,1
+2026-04,ARSON RESPONSE,0,13
+2026-04,Abandoned Vehicle,31,876
+2026-04,Accident Major,20,2708
+2026-04,Accident Major Officer,0,2
+2026-04,Accident Minor,53,6303
+2026-04,Accident Minor Officer,7,20
+2026-04,Accident Private Property,3,760
+2026-04,Animal Bite,0,43
+2026-04,Animal Bite in Progress,0,67
+2026-04,Animal Related,9,820
+2026-04,Assault,11,863
+2026-04,Assault In Progress,0,2460
+2026-04,Assist the Public,66,1956
+2026-04,Austin-Pot Threat Life/Prop,0,1
+2026-04,Automatic Crash Alert,0,475
+2026-04,Burglary,6,910
+2026-04,Burglary (In Progress),0,669
+2026-04,Burglary Alarm,3,3652
+2026-04,Burglary Vehicle,35,1792
+2026-04,Burglary Vehicle In Progress,0,249
+2026-04,CRT Follow Up,194,209
+2026-04,Child Locked in Vehicle,1,63
+2026-04,Crime Plan - High Visibility,847,896
+2026-04,Crime Plan - Proactive,2,2
+2026-04,Criminal Mischief,12,784
+2026-04,Criminal Mischief In Progres,0,294
+2026-04,Cutting,0,9
+2026-04,Cutting In Progress,0,62
+2026-04,DOA,2,310
+2026-04,DWI,193,442
+2026-04,Disturbance,34,11818
+2026-04,Disturbance (Gun Involved),0,389
+2026-04,Disturbance (Knife Involved),1,165
+2026-04,Disturbance Barking Dog,1,108
+2026-04,Disturbance Child Protect Serv,0,23
+2026-04,Disturbance Family,2,2558
+2026-04,Disturbance Family Gun Inv,0,31
+2026-04,Disturbance Family Knife Inv,0,48
+2026-04,Disturbance Fireworks,0,80
+2026-04,Disturbance Loud Music,3,2103
+2026-04,Disturbance Neighbor,9,673
+2026-04,Disturbance Neighbor Gun Inv,0,16
+2026-04,Disturbance Neighbor Knife In,0,12
+2026-04,Drowning,0,1
+2026-04,Drunk,1,147
+2026-04,Family Violence,10,183
+2026-04,Family Violence Gun Inv,0,1
+2026-04,Family Violence Knife Inv,0,1
+2026-04,Fight,4,519
+2026-04,Fight Gun Involved,0,20
+2026-04,Fight Knife Involved,0,16
+2026-04,Fire,6,253
+2026-04,Fire Only-Grass,0,15
+2026-04,Forgery,1,199
+2026-04,Forgery In Progress,0,23
+2026-04,Graffiti In Progress,0,11
+2026-04,High Water,4,83
+2026-04,High Water Rescue,0,46
+2026-04,Holdup Alarm In Progress,0,284
+2026-04,Holdup Alarm Res In Progress,0,100
+2026-04,Homeless Camp,86,417
+2026-04,Homeless Related,161,977
+2026-04,Homeless Welfare Check,5,105
+2026-04,ID Theft,4,359
+2026-04,Information,40,1599
+2026-04,Injured/Sick Person,18,676
+2026-04,Internet Predator,0,10
+2026-04,Lewd Conduct,9,484
+2026-04,Liquor Law Violation,0,39
+2026-04,Mental Health Disturbance,13,710
+2026-04,Mental Health In Progress,0,412
+2026-04,Mental Health Routine,247,1351
+2026-04,Miscellaneous,475,3436
+2026-04,Missing Person - Endangered,5,284
+2026-04,Missing Person/Runaway,3,606
+2026-04,Move to Another Location,0,1
+2026-04,Narcotic Laws,26,472
+2026-04,Officer EMS In Trouble in Pro,0,1
+2026-04,Officer In Trouble In Progres,0,33
+2026-04,On Site Activity,14030,14367
+2026-04,Ordinance Violation,75,289
+2026-04,Overdose,1,10
+2026-04,Overdose In Progress,0,129
+2026-04,Panhandler,29,310
+2026-04,Patrol By,10468,11558
+2026-04,Prisoner Transport,358,363
+2026-04,Property Found,69,403
+2026-04,Property Lost,7,239
+2026-04,Prowler,0,198
+2026-04,Rape,5,72
+2026-04,Rape In Progress,0,22
+2026-04,Recovered Stolen Property,34,293
+2026-04,Robbery,0,14
+2026-04,Robbery In Progress,0,38
+2026-04,Robbery of Individual,1,40
+2026-04,Robbery of Individual Progres,1,83
+2026-04,SAPD Call - Emerg,0,592
+2026-04,SAPD Call - NonEmerg,0,161
+2026-04,Sexual Offense-Child,17,158
+2026-04,Shooting,1,73
+2026-04,Shooting In Progress,0,201
+2026-04,Shoplifting,6,196
+2026-04,Shoplifting In Progress,1,215
+2026-04,Shot Fired/Heard,4,1454
+2026-04,Shots Fired Just Occurred,0,149
+2026-04,Suicide,0,9
+2026-04,Suicide In Progress,0,368
+2026-04,Suspicious Person,5,3002
+2026-04,Suspicious Person with Gun,0,174
+2026-04,Suspicious Person with Knife,0,83
+2026-04,Suspicious Vehicle,7,1739
+2026-04,Suspicious Vehicle with Gun,0,57
+2026-04,Theft,38,2719
+2026-04,Theft In Progress,2,582
+2026-04,Theft of Vehicle,6,945
+2026-04,Theft of Vehicle In Progress,0,77
+2026-04,Threat - Bomb with Device,0,5
+2026-04,Threats,5,944
+2026-04,Threats Bomb,0,7
+2026-04,Threats Bomb In Progress,0,2
+2026-04,Traffic Related,10631,16326
+2026-04,Traffic Stop,837,887
+2026-04,Traffic Violation,90,1663
+2026-04,Vice,36,85
+2026-04,Violation Sex Off Reg,6,7
+2026-04,Violation of Protective Order,2,142
+2026-04,Visitation Violation,12,384
+2026-04,Wanted Person,106,396
+2026-04,Weapons,5,23
+2026-04,Welfare Check,7,5249
+2026-04,Wrong Way Driver,0,98
+2026-05,911 Hang Up,0,12634
+2026-05,ARSON RESPONSE,0,13
+2026-05,ASSIST OUTSIDE AGENCY,0,3
+2026-05,Abandoned Vehicle,56,985
+2026-05,Accident Major,10,3062
+2026-05,Accident Major Officer,3,10
+2026-05,Accident Minor,71,6715
+2026-05,Accident Minor Officer,10,19
+2026-05,Accident Private Property,6,864
+2026-05,Animal Bite,0,55
+2026-05,Animal Bite in Progress,0,77
+2026-05,Animal Related,7,951
+2026-05,Assault,16,913
+2026-05,Assault In Progress,0,2657
+2026-05,Assist the Public,73,2196
+2026-05,Automatic Crash Alert,0,608
+2026-05,Burglary,1,960
+2026-05,Burglary (In Progress),0,714
+2026-05,Burglary Alarm,1,4496
+2026-05,Burglary Vehicle,20,1466
+2026-05,Burglary Vehicle In Progress,0,228
+2026-05,C-Ordinance Viol,7,7
+2026-05,CRT Follow Up,208,213
+2026-05,Child Locked in Vehicle,0,48
+2026-05,Crime Plan - High Visibility,622,693
+2026-05,Crime Plan - Proactive,4,4
+2026-05,Criminal Mischief,21,810
+2026-05,Criminal Mischief In Progres,0,300
+2026-05,Cutting,1,15
+2026-05,Cutting In Progress,0,110
+2026-05,DOA,0,345
+2026-05,DWI,185,480
+2026-05,Disturbance,30,12784
+2026-05,Disturbance (Gun Involved),1,405
+2026-05,Disturbance (Knife Involved),1,175
+2026-05,Disturbance Barking Dog,0,142
+2026-05,Disturbance Child Protect Serv,0,29
+2026-05,Disturbance Family,4,2889
+2026-05,Disturbance Family Gun Inv,1,48
+2026-05,Disturbance Family Knife Inv,0,47
+2026-05,Disturbance Fireworks,0,131
+2026-05,Disturbance Loud Music,2,2456
+2026-05,Disturbance Neighbor,4,778
+2026-05,Disturbance Neighbor Gun Inv,0,15
+2026-05,Disturbance Neighbor Knife In,0,4
+2026-05,Drowning,0,4
+2026-05,Drunk,4,158
+2026-05,Family Violence,15,222
+2026-05,Family Violence Gun Inv,0,3
+2026-05,Family Violence Knife Inv,0,3
+2026-05,Fight,2,553
+2026-05,Fight Gun Involved,0,25
+2026-05,Fight Knife Involved,0,21
+2026-05,Fire,4,338
+2026-05,Fire Only-Grass,0,12
+2026-05,Forgery,3,204
+2026-05,Forgery In Progress,0,18
+2026-05,Graffiti In Progress,0,14
+2026-05,High Water,7,104
+2026-05,High Water Rescue,0,98
+2026-05,Holdup Alarm In Progress,0,282
+2026-05,Holdup Alarm Res In Progress,0,93
+2026-05,Homeless Camp,61,365
+2026-05,Homeless Related,105,987
+2026-05,Homeless Welfare Check,1,96
+2026-05,ID Theft,0,408
+2026-05,Information,46,1721
+2026-05,Injured/Sick Person,18,672
+2026-05,Internet Predator,0,4
+2026-05,Lewd Conduct,1,531
+2026-05,Liquor Law Violation,0,51
+2026-05,Mental Health Disturbance,13,738
+2026-05,Mental Health In Progress,0,452
+2026-05,Mental Health Routine,270,1395
+2026-05,Miscellaneous,434,3483
+2026-05,Missing Person - Endangered,4,331
+2026-05,Missing Person/Runaway,4,611
+2026-05,Move to Another Location,0,1
+2026-05,Narcotic Laws,15,463
+2026-05,Officer EMS In Trouble in Pro,0,2
+2026-05,Officer In Trouble In Progres,0,23
+2026-05,On Site Activity,13645,13964
+2026-05,Ordinance Violation,68,278
+2026-05,Overdose,1,9
+2026-05,Overdose In Progress,0,126
+2026-05,Panhandler,23,324
+2026-05,Patrol By,10383,11609
+2026-05,Prisoner Transport,380,383
+2026-05,Property Found,57,400
+2026-05,Property Lost,6,241
+2026-05,Prowler,0,180
+2026-05,Rape,3,75
+2026-05,Rape In Progress,0,27
+2026-05,Recovered Stolen Property,36,317
+2026-05,Robbery,0,20
+2026-05,Robbery In Progress,0,47
+2026-05,Robbery of Individual,0,48
+2026-05,Robbery of Individual Progres,0,108
+2026-05,SAPD Call - Emerg,0,616
+2026-05,SAPD Call - NonEmerg,0,160
+2026-05,SECURITY VIOLATION,0,1
+2026-05,Sexual Offense-Child,12,144
+2026-05,Shooting,2,93
+2026-05,Shooting In Progress,0,194
+2026-05,Shoplifting,3,245
+2026-05,Shoplifting In Progress,1,218
+2026-05,Shot Fired/Heard,4,1544
+2026-05,Shots Fired Just Occurred,0,137
+2026-05,Suicide,0,8
+2026-05,Suicide In Progress,0,358
+2026-05,Suspicious Person,8,3287
+2026-05,Suspicious Person with Gun,0,161
+2026-05,Suspicious Person with Knife,0,113
+2026-05,Suspicious Vehicle,4,1801
+2026-05,Suspicious Vehicle with Gun,0,51
+2026-05,Theft,43,2612
+2026-05,Theft In Progress,0,606
+2026-05,Theft of Vehicle,6,1039
+2026-05,Theft of Vehicle In Progress,0,117
+2026-05,Threat - Bomb with Device,0,3
+2026-05,Threats,3,1037
+2026-05,Threats Bomb,0,2
+2026-05,Traffic Related,8841,15244
+2026-05,Traffic Stop,917,983
+2026-05,Traffic Violation,207,1726
+2026-05,Vice,29,82
+2026-05,Violation Sex Off Reg,6,6
+2026-05,Violation of Protective Order,3,160
+2026-05,Visitation Violation,11,353
+2026-05,Wanted Person,99,394
+2026-05,Weapons,2,24
+2026-05,Welfare Check,23,5599
+2026-05,Wrong Way Driver,0,139
+2026-06,911 Hang Up,0,12216
+2026-06,ALARMS FIRE,0,1
+2026-06,ARSON RESPONSE,0,9
+2026-06,ASSIST OUTSIDE AGENCY,0,1
+2026-06,Abandoned Vehicle,36,1014
+2026-06,Accident Major,11,2741
+2026-06,Accident Major Officer,3,7
+2026-06,Accident Minor,70,6263
+2026-06,Accident Minor Officer,7,17
+2026-06,Accident Private Property,3,843
+2026-06,Animal Bite,1,54
+2026-06,Animal Bite in Progress,0,70
+2026-06,Animal Related,8,858
+2026-06,Assault,16,824
+2026-06,Assault In Progress,2,2593
+2026-06,Assist the Public,78,2198
+2026-06,Automatic Crash Alert,0,482
+2026-06,Burglary,8,960
+2026-06,Burglary (In Progress),0,720
+2026-06,Burglary Alarm,5,4127
+2026-06,Burglary Vehicle,22,1350
+2026-06,Burglary Vehicle In Progress,0,213
+2026-06,CRT Follow Up,218,218
+2026-06,Child Locked in Vehicle,0,48
+2026-06,Crime Plan - High Visibility,652,718
+2026-06,Crime Plan - Proactive,2,2
+2026-06,Criminal Mischief,12,795
+2026-06,Criminal Mischief In Progres,1,300
+2026-06,Cutting,0,10
+2026-06,Cutting In Progress,1,80
+2026-06,DOA,0,310
+2026-06,DWI,160,451
+2026-06,Disturbance,32,12222
+2026-06,Disturbance (Gun Involved),0,390
+2026-06,Disturbance (Knife Involved),0,175
+2026-06,Disturbance Barking Dog,0,108
+2026-06,Disturbance Child Protect Serv,0,44
+2026-06,Disturbance Family,4,2635
+2026-06,Disturbance Family Gun Inv,0,38
+2026-06,Disturbance Family Knife Inv,0,49
+2026-06,Disturbance Fireworks,0,65
+2026-06,Disturbance Loud Music,3,2016
+2026-06,Disturbance Neighbor,0,696
+2026-06,Disturbance Neighbor Gun Inv,0,22
+2026-06,Disturbance Neighbor Knife In,0,6
+2026-06,Drowning,0,9
+2026-06,Drunk,2,115
+2026-06,Family Violence,12,214
+2026-06,Family Violence Gun Inv,0,1
+2026-06,Family Violence Knife Inv,0,2
+2026-06,Fight,2,536
+2026-06,Fight Gun Involved,0,19
+2026-06,Fight Knife Involved,0,10
+2026-06,Fire,3,299
+2026-06,Fire Only-Grass,0,5
+2026-06,Forgery,3,196
+2026-06,Forgery In Progress,0,17
+2026-06,Graffiti In Progress,1,9
+2026-06,High Water,1,85
+2026-06,High Water Rescue,0,79
+2026-06,Holdup Alarm In Progress,0,274
+2026-06,Holdup Alarm Res In Progress,0,92
+2026-06,Homeless Camp,43,335
+2026-06,Homeless Related,108,970
+2026-06,Homeless Welfare Check,1,96
+2026-06,ID Theft,1,383
+2026-06,Information,54,1620
+2026-06,Injured/Sick Person,19,611
+2026-06,Internet Predator,0,10
+2026-06,Lewd Conduct,1,548
+2026-06,Liquor Law Violation,0,38
+2026-06,Mental Health Disturbance,7,721
+2026-06,Mental Health In Progress,3,450
+2026-06,Mental Health Routine,245,1220
+2026-06,Miscellaneous,502,3469
+2026-06,Missing Person - Endangered,1,307
+2026-06,Missing Person/Runaway,1,475
+2026-06,Move to Another Location,0,2
+2026-06,Narcotic Laws,16,460
+2026-06,Officer EMS In Trouble in Pro,0,4
+2026-06,Officer In Trouble In Progres,0,31
+2026-06,On Site Activity,13948,14284
+2026-06,Ordinance Violation,48,236
+2026-06,Overdose,0,11
+2026-06,Overdose In Progress,0,132
+2026-06,Panhandler,24,302
+2026-06,Patrol By,9698,10652
+2026-06,Prisoner Transport,300,305
+2026-06,Property Found,35,361
+2026-06,Property Lost,6,235
+2026-06,Prowler,1,157
+2026-06,Rape,3,96
+2026-06,Rape In Progress,0,30
+2026-06,Recovered Stolen Property,41,323
+2026-06,Robbery,3,14
+2026-06,Robbery In Progress,0,57
+2026-06,Robbery of Individual,0,43
+2026-06,Robbery of Individual Progres,0,101
+2026-06,SAPD Call - Emerg,0,524
+2026-06,SAPD Call - NonEmerg,0,167
+2026-06,Sexual Offense-Child,13,131
+2026-06,Shooting,0,78
+2026-06,Shooting In Progress,0,198
+2026-06,Shoplifting,0,188
+2026-06,Shoplifting In Progress,1,181
+2026-06,Shot Fired/Heard,1,1014
+2026-06,Shots Fired Just Occurred,0,104
+2026-06,Suicide,0,6
+2026-06,Suicide In Progress,0,405
+2026-06,Suspicious Person,6,2961
+2026-06,Suspicious Person with Gun,0,136
+2026-06,Suspicious Person with Knife,0,87
+2026-06,Suspicious Vehicle,5,1664
+2026-06,Suspicious Vehicle with Gun,0,58
+2026-06,Theft,50,2752
+2026-06,Theft In Progress,1,556
+2026-06,Theft of Vehicle,7,1095
+2026-06,Theft of Vehicle In Progress,0,111
+2026-06,Threat - Bomb with Device,0,1
+2026-06,Threats,3,965
+2026-06,Threats Bomb,0,6
+2026-06,Threats Bomb In Progress,0,2
+2026-06,Traffic Related,10028,15738
+2026-06,Traffic Stop,590,631
+2026-06,Traffic Violation,122,1478
+2026-06,Vice,18,58
+2026-06,Violation Sex Off Reg,1,1
+2026-06,Violation of Protective Order,0,143
+2026-06,Visitation Violation,8,330
+2026-06,Wanted Person,81,308
+2026-06,Weapons,0,20
+2026-06,Welfare Check,22,5372
+2026-06,Wrong Way Driver,1,124
+2026-07,911 Hang Up,0,12721
+2026-07,ARSON RESPONSE,0,13
+2026-07,ASSIST EMS,0,1
+2026-07,ASSIST OUTSIDE AGENCY,0,1
+2026-07,Abandoned Vehicle,19,979
+2026-07,Accident Major,14,2715
+2026-07,Accident Major Officer,2,5
+2026-07,Accident Minor,45,5837
+2026-07,Accident Minor Officer,10,21
+2026-07,Accident Private Property,7,806
+2026-07,Animal Bite,0,46
+2026-07,Animal Bite in Progress,0,66
+2026-07,Animal Related,15,836
+2026-07,Assault,8,720
+2026-07,Assault In Progress,1,2462
+2026-07,Assist the Public,69,2172
+2026-07,Automatic Crash Alert,0,482
+2026-07,Burglary,6,953
+2026-07,Burglary (In Progress),0,696
+2026-07,Burglary Alarm,2,4270
+2026-07,Burglary Vehicle,25,1550
+2026-07,Burglary Vehicle In Progress,0,194
+2026-07,CRT Follow Up,217,219
+2026-07,Child Locked in Vehicle,0,48
+2026-07,Crime Plan - High Visibility,343,379
+2026-07,Crime Plan - Proactive,4,4
+2026-07,Criminal Mischief,20,797
+2026-07,Criminal Mischief In Progres,0,281
+2026-07,Cutting,0,14
+2026-07,Cutting In Progress,0,89
+2026-07,DOA,3,310
+2026-07,DWI,175,485
+2026-07,Disturbance,32,11953
+2026-07,Disturbance (Gun Involved),1,378
+2026-07,Disturbance (Knife Involved),0,173
+2026-07,Disturbance Barking Dog,0,111
+2026-07,Disturbance Child Protect Serv,0,52
+2026-07,Disturbance Family,1,2510
+2026-07,Disturbance Family Gun Inv,0,38
+2026-07,Disturbance Family Knife Inv,0,43
+2026-07,Disturbance Fireworks,1,871
+2026-07,Disturbance Loud Music,0,1896
+2026-07,Disturbance Neighbor,5,716
+2026-07,Disturbance Neighbor Gun Inv,0,16
+2026-07,Disturbance Neighbor Knife In,0,10
+2026-07,Drowning,0,8
+2026-07,Drunk,9,125
+2026-07,Family Violence,10,220
+2026-07,Family Violence Gun Inv,0,5
+2026-07,Family Violence Knife Inv,0,2
+2026-07,Fight,1,484
+2026-07,Fight Gun Involved,0,19
+2026-07,Fight Knife Involved,0,9
+2026-07,Fire,6,284
+2026-07,Fire Only-Grass,0,13
+2026-07,Forgery,2,187
+2026-07,Forgery In Progress,0,15
+2026-07,Graffiti In Progress,0,14
+2026-07,High Water,2,123
+2026-07,High Water Rescue,0,58
+2026-07,Holdup Alarm In Progress,0,304
+2026-07,Holdup Alarm Res In Progress,0,100
+2026-07,Homeless Camp,77,399
+2026-07,Homeless Related,110,1001
+2026-07,Homeless Welfare Check,2,86
+2026-07,ID Theft,1,422
+2026-07,INSPECTION PERIMETER,0,1
+2026-07,Information,52,1717
+2026-07,Injured/Sick Person,10,612
+2026-07,Internet Predator,0,3
+2026-07,Lewd Conduct,3,465
+2026-07,Liquor Law Violation,1,34
+2026-07,Mental Health Disturbance,12,706
+2026-07,Mental Health In Progress,1,476
+2026-07,Mental Health Routine,205,1305
+2026-07,Miscellaneous,424,3377
+2026-07,Missing Person - Endangered,5,315
+2026-07,Missing Person/Runaway,3,484
+2026-07,Narcotic Laws,23,488
+2026-07,Officer EMS In Trouble in Pro,0,2
+2026-07,Officer In Trouble In Progres,0,25
+2026-07,On Site Activity,15762,16177
+2026-07,Ordinance Violation,135,334
+2026-07,Overdose,2,12
+2026-07,Overdose In Progress,0,130
+2026-07,Panhandler,20,385
+2026-07,Patrol By,9901,10901
+2026-07,Prisoner Transport,368,373
+2026-07,Property Found,54,381
+2026-07,Property Lost,6,217
+2026-07,Prowler,0,171
+2026-07,Rape,0,81
+2026-07,Rape In Progress,0,29
+2026-07,Recovered Stolen Property,44,300
+2026-07,Robbery,1,15
+2026-07,Robbery In Progress,0,53
+2026-07,Robbery of Individual,2,49
+2026-07,Robbery of Individual Progres,0,86
+2026-07,SAPD Call - Emerg,0,543
+2026-07,SAPD Call - NonEmerg,0,140
+2026-07,SECURITY BREACH,0,1
+2026-07,Sexual Offense-Child,18,136
+2026-07,Shooting,0,90
+2026-07,Shooting In Progress,0,227
+2026-07,Shoplifting,8,210
+2026-07,Shoplifting In Progress,0,185
+2026-07,Shot Fired/Heard,0,1346
+2026-07,Shots Fired Just Occurred,0,144
+2026-07,Suicide,0,7
+2026-07,Suicide In Progress,0,315
+2026-07,Suspicious Person,3,2957
+2026-07,Suspicious Person with Gun,0,150
+2026-07,Suspicious Person with Knife,0,98
+2026-07,Suspicious Vehicle,9,1716
+2026-07,Suspicious Vehicle with Gun,0,42
+2026-07,Theft,55,2797
+2026-07,Theft In Progress,2,613
+2026-07,Theft of Vehicle,9,1093
+2026-07,Theft of Vehicle In Progress,0,92
+2026-07,Threat - Bomb with Device,0,2
+2026-07,Threats,8,1011
+2026-07,Threats Bomb,0,5
+2026-07,Threats Bomb In Progress,0,4
+2026-07,Traffic Related,10551,16336
+2026-07,Traffic Stop,789,879
+2026-07,Traffic Violation,51,1318
+2026-07,Vice,29,76
+2026-07,Violation Sex Off Reg,3,3
+2026-07,Violation of Protective Order,2,169
+2026-07,Visitation Violation,10,384
+2026-07,WEATHER RELATED,0,1
+2026-07,Wanted Person,108,383
+2026-07,Weapons,1,20
+2026-07,Welfare Check,20,5625
+2026-07,Wrong Way Driver,2,113
+2026-08,911 Hang Up,0,12784
+2026-08,AOA INSPECTION,6,6
+2026-08,ARSON RESPONSE,0,16
+2026-08,ASSIST OUTSIDE AGENCY,0,1
+2026-08,Abandoned Vehicle,52,1059
+2026-08,Accident Major,15,3018
+2026-08,Accident Major Officer,1,11
+2026-08,Accident Minor,53,6754
+2026-08,Accident Minor Officer,13,22
+2026-08,Accident Private Property,7,906
+2026-08,Animal Bite,0,40
+2026-08,Animal Bite in Progress,0,56
+2026-08,Animal Related,12,789
+2026-08,Assault,14,815
+2026-08,Assault In Progress,0,2562
+2026-08,Assist the Public,90,2241
+2026-08,Automatic Crash Alert,0,456
+2026-08,Burglary,10,828
+2026-08,Burglary (In Progress),0,676
+2026-08,Burglary Alarm,1,4126
+2026-08,Burglary Vehicle,23,1504
+2026-08,Burglary Vehicle In Progress,1,214
+2026-08,C-Ordinance Viol,0,2
+2026-08,CRT Follow Up,212,212
+2026-08,Child Locked in Vehicle,0,36
+2026-08,Crime Plan - High Visibility,337,395
+2026-08,Crime Plan - Proactive,3,3
+2026-08,Criminal Mischief,17,774
+2026-08,Criminal Mischief In Progres,1,300
+2026-08,Cutting,0,8
+2026-08,Cutting In Progress,1,60
+2026-08,DOA,2,322
+2026-08,DWI,159,463
+2026-08,Disturbance,27,11833
+2026-08,Disturbance (Gun Involved),0,372
+2026-08,Disturbance (Knife Involved),0,181
+2026-08,Disturbance Barking Dog,1,139
+2026-08,Disturbance Child Protect Serv,0,26
+2026-08,Disturbance Family,1,2645
+2026-08,Disturbance Family Gun Inv,0,51
+2026-08,Disturbance Family Knife Inv,0,45
+2026-08,Disturbance Fireworks,0,56
+2026-08,Disturbance Loud Music,2,1814
+2026-08,Disturbance Neighbor,3,594
+2026-08,Disturbance Neighbor Gun Inv,0,15
+2026-08,Disturbance Neighbor Knife In,0,3
+2026-08,Drowning,0,6
+2026-08,Drunk,10,130
+2026-08,Family Violence,13,227
+2026-08,Family Violence Gun Inv,0,3
+2026-08,Family Violence Knife Inv,0,1
+2026-08,Fight,0,534
+2026-08,Fight Gun Involved,0,11
+2026-08,Fight Knife Involved,0,12
+2026-08,Fire,8,471
+2026-08,Fire Only-Grass,0,21
+2026-08,Forgery,2,219
+2026-08,Forgery In Progress,0,22
+2026-08,Graffiti In Progress,1,11
+2026-08,High Water,3,50
+2026-08,High Water Rescue,1,53
+2026-08,Holdup Alarm In Progress,0,297
+2026-08,Holdup Alarm Res In Progress,0,84
+2026-08,Homeless Camp,80,397
+2026-08,Homeless Related,160,1101
+2026-08,Homeless Welfare Check,3,82
+2026-08,ID Theft,2,392
+2026-08,Information,52,1801
+2026-08,Injured/Sick Person,24,670
+2026-08,Internet Predator,0,7
+2026-08,K9 SWEEP,1,1
+2026-08,Lewd Conduct,2,457
+2026-08,Liquor Law Violation,0,35
+2026-08,Mental Health Disturbance,15,721
+2026-08,Mental Health In Progress,1,470
+2026-08,Mental Health Routine,278,1410
+2026-08,Miscellaneous,462,3753
+2026-08,Missing Person - Endangered,3,347
+2026-08,Missing Person/Runaway,6,520
+2026-08,Narcotic Laws,33,533
+2026-08,Officer EMS In Trouble in Pro,0,1
+2026-08,Officer In Trouble In Progres,0,27
+2026-08,On Site Activity,15150,15576
+2026-08,Ordinance Violation,129,341
+2026-08,Overdose,1,5
+2026-08,Overdose In Progress,1,166
+2026-08,PARKING INSPECTION,10,10
+2026-08,Panhandler,15,332
+2026-08,Patrol By,11163,12458
+2026-08,Prisoner Transport,396,399
+2026-08,Property Found,41,397
+2026-08,Property Lost,1,192
+2026-08,Prowler,0,148
+2026-08,Rape,3,114
+2026-08,Rape In Progress,0,24
+2026-08,Recovered Stolen Property,40,222
+2026-08,Robbery,2,13
+2026-08,Robbery In Progress,0,36
+2026-08,Robbery of Individual,0,50
+2026-08,Robbery of Individual Progres,0,83
+2026-08,SAPD Call - Emerg,0,568
+2026-08,SAPD Call - NonEmerg,0,159
+2026-08,Sexual Offense-Child,16,138
+2026-08,Shooting,2,70
+2026-08,Shooting In Progress,0,176
+2026-08,Shoplifting,4,183
+2026-08,Shoplifting In Progress,0,172
+2026-08,Shot Fired/Heard,2,1040
+2026-08,Shots Fired Just Occurred,1,112
+2026-08,Suicide,0,6
+2026-08,Suicide In Progress,0,383
+2026-08,Suspicious Person,7,3010
+2026-08,Suspicious Person with Gun,1,128
+2026-08,Suspicious Person with Knife,0,96
+2026-08,Suspicious Vehicle,7,1755
+2026-08,Suspicious Vehicle with Gun,0,55
+2026-08,Theft,48,2693
+2026-08,Theft In Progress,1,622
+2026-08,Theft of Vehicle,10,1052
+2026-08,Theft of Vehicle In Progress,0,79
+2026-08,Threat - Bomb with Device,0,2
+2026-08,Threats,4,952
+2026-08,Threats Bomb,0,1
+2026-08,Threats Bomb In Progress,0,2
+2026-08,Traffic Related,7627,14292
+2026-08,Traffic Stop,753,815
+2026-08,Traffic Violation,46,1493
+2026-08,Vice,20,71
+2026-08,Violation Sex Off Reg,1,1
+2026-08,Violation of Protective Order,4,148
+2026-08,Visitation Violation,10,463
+2026-08,Wanted Person,107,343
+2026-08,Weapons,0,24
+2026-08,Welfare Check,25,5678
+2026-08,Wrong Way Driver,0,70
+2026-09,911 Hang Up,0,11904
+2026-09,ALARMS,0,1
+2026-09,AOA INSPECTION,15,15
+2026-09,ARSON RESPONSE,0,10
+2026-09,ASSIST OUTSIDE AGENCY,0,2
+2026-09,Abandoned Vehicle,39,1058
+2026-09,Accident Major,13,2818
+2026-09,Accident Major Officer,1,11
+2026-09,Accident Minor,66,6615
+2026-09,Accident Minor Officer,8,13
+2026-09,Accident Private Property,4,865
+2026-09,Animal Bite,0,59
+2026-09,Animal Bite in Progress,0,52
+2026-09,Animal Related,11,685
+2026-09,Assault,15,841
+2026-09,Assault In Progress,0,2428
+2026-09,Assist the Public,69,2063
+2026-09,Automatic Crash Alert,0,437
+2026-09,Burglary,8,812
+2026-09,Burglary (In Progress),0,619
+2026-09,Burglary Alarm,1,3758
+2026-09,Burglary Vehicle,33,1376
+2026-09,Burglary Vehicle In Progress,0,196
+2026-09,CRT Follow Up,215,219
+2026-09,Child Locked in Vehicle,0,54
+2026-09,Crime Plan - High Visibility,388,453
+2026-09,Criminal Mischief,12,759
+2026-09,Criminal Mischief In Progres,0,255
+2026-09,Cutting,1,7
+2026-09,Cutting In Progress,0,70
+2026-09,DOA,0,318
+2026-09,DWI,114,382
+2026-09,Disturbance,19,11163
+2026-09,Disturbance (Gun Involved),0,416
+2026-09,Disturbance (Knife Involved),0,166
+2026-09,Disturbance Barking Dog,0,159
+2026-09,Disturbance Child Protect Serv,0,26
+2026-09,Disturbance Family,1,2454
+2026-09,Disturbance Family Gun Inv,0,32
+2026-09,Disturbance Family Knife Inv,0,37
+2026-09,Disturbance Fireworks,0,47
+2026-09,Disturbance Loud Music,1,1588
+2026-09,Disturbance Neighbor,7,611
+2026-09,Disturbance Neighbor Gun Inv,0,8
+2026-09,Disturbance Neighbor Knife In,0,10
+2026-09,Drowning,0,4
+2026-09,Drunk,4,137
+2026-09,Family Violence,13,194
+2026-09,Family Violence Gun Inv,0,1
+2026-09,Family Violence Knife Inv,0,2
+2026-09,Fight,3,493
+2026-09,Fight Gun Involved,0,21
+2026-09,Fight Knife Involved,0,11
+2026-09,Fire,5,284
+2026-09,Fire Only-Grass,0,12
+2026-09,Forgery,1,209
+2026-09,Forgery In Progress,0,16
+2026-09,Graffiti In Progress,0,7
+2026-09,High Water,9,16
+2026-09,High Water Rescue,0,1
+2026-09,Holdup Alarm In Progress,0,237
+2026-09,Holdup Alarm Res In Progress,0,101
+2026-09,Homeless Camp,52,387
+2026-09,Homeless Related,133,1089
+2026-09,Homeless Welfare Check,5,97
+2026-09,ID Theft,0,366
+2026-09,INSPECTION PRIM GATE,0,1
+2026-09,Information,51,1846
+2026-09,Injured/Sick Person,14,560
+2026-09,Internet Predator,0,11
+2026-09,Lewd Conduct,1,496
+2026-09,Liquor Law Violation,0,25
+2026-09,Mental Health Disturbance,5,633
+2026-09,Mental Health In Progress,0,430
+2026-09,Mental Health Routine,282,1260
+2026-09,Miscellaneous,503,3452
+2026-09,Missing Person - Endangered,6,324
+2026-09,Missing Person/Runaway,6,527
+2026-09,Move to Another Location,0,1
+2026-09,Narcotic Laws,28,484
+2026-09,Officer EMS In Trouble in Pro,0,1
+2026-09,Officer In Trouble In Progres,1,29
+2026-09,On Site Activity,13564,14004
+2026-09,Ordinance Violation,106,312
+2026-09,Overdose,0,11
+2026-09,Overdose In Progress,1,188
+2026-09,PARKING INSPECTION,21,21
+2026-09,Panhandler,27,316
+2026-09,Patrol By,10321,11415
+2026-09,Prisoner Transport,328,332
+2026-09,Property Found,53,393
+2026-09,Property Lost,4,233
+2026-09,Prowler,0,122
+2026-09,Rape,9,79
+2026-09,Rape In Progress,0,26
+2026-09,Recovered Stolen Property,22,237
+2026-09,Robbery,0,13
+2026-09,Robbery In Progress,0,34
+2026-09,Robbery of Individual,0,47
+2026-09,Robbery of Individual Progres,0,58
+2026-09,SAPD Call - Emerg,0,552
+2026-09,SAPD Call - NonEmerg,0,139
+2026-09,SWAT,0,1
+2026-09,Sexual Offense-Child,10,133
+2026-09,Shooting,0,72
+2026-09,Shooting In Progress,0,160
+2026-09,Shoplifting,5,177
+2026-09,Shoplifting In Progress,0,200
+2026-09,Shot Fired/Heard,1,1003
+2026-09,Shots Fired Just Occurred,0,89
+2026-09,Suicide,1,7
+2026-09,Suicide In Progress,0,380
+2026-09,Suspicious Person,9,2924
+2026-09,Suspicious Person with Gun,0,152
+2026-09,Suspicious Person with Knife,0,104
+2026-09,Suspicious Vehicle,6,1530
+2026-09,Suspicious Vehicle with Gun,0,46
+2026-09,TERMINAL INSPECTION,1,1
+2026-09,Theft,45,2762
+2026-09,Theft In Progress,1,559
+2026-09,Theft of Vehicle,5,935
+2026-09,Theft of Vehicle In Progress,1,87
+2026-09,Threat - Bomb with Device,0,3
+2026-09,Threats,5,1009
+2026-09,Threats Bomb,0,5
+2026-09,Threats Bomb In Progress,0,2
+2026-09,Traffic Related,7266,13166
+2026-09,Traffic Stop,750,829
+2026-09,Traffic Violation,31,1334
+2026-09,Vice,7,51
+2026-09,Violation Sex Off Reg,8,10
+2026-09,Violation of Protective Order,2,138
+2026-09,Visitation Violation,9,354
+2026-09,Wanted Person,86,319
+2026-09,Weapons,1,25
+2026-09,Welfare Check,28,5482
+2026-09,Wrong Way Driver,1,111
+2026-10,911 Hang Up,0,10839
+2026-10,ALARMS CHECKPOINT,0,1
+2026-10,ALARMS FIRE,0,1
+2026-10,AOA INSPECTION,18,18
+2026-10,ARSON RESPONSE,0,17
+2026-10,Abandoned Vehicle,27,890
+2026-10,Accident Major,17,3270
+2026-10,Accident Major Officer,2,15
+2026-10,Accident Minor,66,7086
+2026-10,Accident Minor Officer,8,18
+2026-10,Accident Private Property,4,854
+2026-10,Animal Bite,0,46
+2026-10,Animal Bite in Progress,0,49
+2026-10,Animal Related,6,755
+2026-10,Assault,15,870
+2026-10,Assault In Progress,0,2562
+2026-10,Assist the Public,82,2033
+2026-10,Automatic Crash Alert,0,534
+2026-10,Burglary,5,890
+2026-10,Burglary (In Progress),1,679
+2026-10,Burglary Alarm,5,3724
+2026-10,Burglary Vehicle,11,1234
+2026-10,Burglary Vehicle In Progress,1,197
+2026-10,C-Ordinance Viol,0,1
+2026-10,CRT Follow Up,203,203
+2026-10,Child Locked in Vehicle,0,40
+2026-10,Crime Plan - High Visibility,423,468
+2026-10,Crime Plan - Proactive,2,2
+2026-10,Criminal Mischief,14,792
+2026-10,Criminal Mischief In Progres,0,303
+2026-10,Cutting,1,6
+2026-10,Cutting In Progress,1,67
+2026-10,DOA,0,336
+2026-10,DWI,191,490
+2026-10,Disturbance,37,11658
+2026-10,Disturbance (Gun Involved),0,345
+2026-10,Disturbance (Knife Involved),0,147
+2026-10,Disturbance Barking Dog,0,144
+2026-10,Disturbance Child Protect Serv,0,33
+2026-10,Disturbance Family,1,2352
+2026-10,Disturbance Family Gun Inv,0,31
+2026-10,Disturbance Family Knife Inv,0,40
+2026-10,Disturbance Fireworks,0,54
+2026-10,Disturbance Loud Music,1,2289
+2026-10,Disturbance Neighbor,1,648
+2026-10,Disturbance Neighbor Gun Inv,0,19
+2026-10,Disturbance Neighbor Knife In,0,9
+2026-10,Drowning,0,1
+2026-10,Drunk,5,145
+2026-10,Family Violence,16,226
+2026-10,Family Violence Gun Inv,0,2
+2026-10,Family Violence Knife Inv,0,1
+2026-10,Fight,5,527
+2026-10,Fight Gun Involved,0,20
+2026-10,Fight Knife Involved,0,15
+2026-10,Fire,2,342
+2026-10,Fire Only-Grass,0,11
+2026-10,Forgery,2,239
+2026-10,Forgery In Progress,0,29
+2026-10,Graffiti In Progress,0,4
+2026-10,High Water,4,47
+2026-10,High Water Rescue,0,16
+2026-10,Holdup Alarm In Progress,0,296
+2026-10,Holdup Alarm Res In Progress,0,71
+2026-10,Homeless Camp,68,384
+2026-10,Homeless Related,179,1046
+2026-10,Homeless Welfare Check,2,83
+2026-10,ID Theft,0,353
+2026-10,Information,47,1895
+2026-10,Injured/Sick Person,21,580
+2026-10,Internet Predator,0,11
+2026-10,K9 SWEEP,3,3
+2026-10,Lewd Conduct,1,433
+2026-10,Liquor Law Violation,0,46
+2026-10,Mental Health Disturbance,7,606
+2026-10,Mental Health In Progress,0,415
+2026-10,Mental Health Routine,250,1190
+2026-10,Miscellaneous,560,3385
+2026-10,Missing Person - Endangered,5,304
+2026-10,Missing Person/Runaway,3,541
+2026-10,Move to Another Location,0,1
+2026-10,Narcotic Laws,29,493
+2026-10,Officer EMS In Trouble in Pro,0,2
+2026-10,Officer In Trouble In Progres,0,17
+2026-10,On Site Activity,14435,14869
+2026-10,Ordinance Violation,122,316
+2026-10,Overdose,0,7
+2026-10,Overdose In Progress,3,150
+2026-10,PARKING INSPECTION,21,21
+2026-10,Panhandler,12,267
+2026-10,Patrol By,11640,12752
+2026-10,Prisoner Transport,354,359
+2026-10,Property Found,53,383
+2026-10,Property Lost,6,226
+2026-10,Prowler,0,158
+2026-10,Rape,0,96
+2026-10,Rape In Progress,0,22
+2026-10,Recovered Stolen Property,33,248
+2026-10,Robbery,2,9
+2026-10,Robbery In Progress,1,47
+2026-10,Robbery of Individual,1,54
+2026-10,Robbery of Individual Progres,0,80
+2026-10,SAPD Call - Emerg,0,537
+2026-10,SAPD Call - NonEmerg,0,169
+2026-10,SWAT,0,1
+2026-10,Sexual Offense-Child,8,139
+2026-10,Shooting,0,69
+2026-10,Shooting In Progress,1,168
+2026-10,Shoplifting,12,219
+2026-10,Shoplifting In Progress,0,230
+2026-10,Shot Fired/Heard,0,1318
+2026-10,Shots Fired Just Occurred,0,118
+2026-10,Suicide,1,13
+2026-10,Suicide In Progress,0,312
+2026-10,Suspicious Person,2,3135
+2026-10,Suspicious Person with Gun,0,159
+2026-10,Suspicious Person with Knife,0,96
+2026-10,Suspicious Vehicle,4,1557
+2026-10,Suspicious Vehicle with Gun,0,36
+2026-10,TERMINAL INSPECTION,4,4
+2026-10,Theft,39,2977
+2026-10,Theft In Progress,1,610
+2026-10,Theft of Vehicle,7,991
+2026-10,Theft of Vehicle In Progress,0,79
+2026-10,Threat - Bomb with Device,0,2
+2026-10,Threats,5,911
+2026-10,Traffic Related,9302,15168
+2026-10,Traffic Stop,623,681
+2026-10,Traffic Violation,59,1359
+2026-10,Vice,9,33
+2026-10,Violation Sex Off Reg,8,8
+2026-10,Violation of Protective Order,2,136
+2026-10,Visitation Violation,12,433
+2026-10,Wanted Person,105,328
+2026-10,Weapons,0,15
+2026-10,Welfare Check,29,5171
+2026-10,Wrong Way Driver,0,108
