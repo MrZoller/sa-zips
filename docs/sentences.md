@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 110 of the 163 sentences have been needed so far. The rest are marked "not needed yet".
+- 111 of the 164 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -775,13 +775,13 @@ Not needed yet.
 
 > No kind of call stood out. All {judged} kinds with enough calls to judge were inside their usual range.
 
-78213, October 2026: No kind of call stood out. All five kinds with enough calls to judge were inside their usual range.
+Not needed yet.
 
 **One kind is outside its range.** `brief.kinds.out_one`
 
 > One kind of call stood out: {items}.
 
-Not needed yet.
+78213, October 2026: One kind of call stood out: 29 assist the public calls, below the usual 31 to 57.
 
 **Two or three kinds are outside their range.** `brief.kinds.out_some`
 
@@ -794,6 +794,12 @@ Not needed yet.
 > {Outside} kinds of call stood out. The three furthest out: {items}.
 
 Not needed yet.
+
+**On the button under the first eight rows of a list of kinds, when the list has more.** `brief.kinds.fold.show`
+
+> Show all {count} kinds
+
+78213, October 2026: Show all 14 kinds
 
 ## Brief, sentence 4: the wait
 
@@ -991,11 +997,11 @@ Not needed yet.
 
 78264, August 2026: Last August had the same number.
 
-**Always, after the lines above.** `small.calls.never`
+**Always, after the lines above.** `small.calls.only`
 
-> So crime here is never flagged.
+> So crime here is called out only when a change is more than luck could explain.
 
-78288, October 2026: So crime here is never flagged.
+78288, October 2026: So crime here is called out only when a change is more than luck could explain.
 
 **Calls can be judged, and are inside their usual range.** `small.calls.inside`
 
@@ -1083,10 +1089,10 @@ Parts that the sentences above are filled with.
 - `lists.last`:  and 
 - `front.map.alt_high`: Unusually high: {zips}.
 - `front.map.alt_low`: Unusually low: {zips}.
-- `brief.kinds.item.above`: {count} {name}, above the usual {low} to {high}
-- `brief.kinds.item.below`: {count} {name}, below the usual {low} to {high}
-- `brief.kinds.item.high`: {count} {name}, unusually high against a usual {low} to {high}
-- `brief.kinds.item.low`: {count} {name}, unusually low against a usual {low} to {high}
+- `brief.kinds.item.above`: {count} {name} calls, above the usual {low} to {high}
+- `brief.kinds.item.below`: {count} {name} calls, below the usual {low} to {high}
+- `brief.kinds.item.high`: {count} {name} calls, unusually high against a usual {low} to {high}
+- `brief.kinds.item.low`: {count} {name} calls, unusually low against a usual {low} to {high}
 - `receipt.count.one`: 1 offense
 - `receipt.count.other`: {count} offenses
 - `receipt.types.usual`: usual {low} to {high}
@@ -1112,7 +1118,7 @@ Parts that the sentences above are filled with.
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
 
-- Fixed text: 62 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Fixed text: 68 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering.
 - Plain names for 80 of the city's kinds of call, so far: 911 hang-up for 911 Hang Up; Abandoned vehicle for Abandoned Vehicle; Major crash for Accident Major; Minor crash for Accident Minor; Crash on private property for Accident Private Property; Animal bite in progress for Animal Bite in Progress; Animal related for Animal Related; Assault for Assault; Assault in progress for Assault In Progress; Assist the public for Assist the Public; Automatic crash alert for Automatic Crash Alert; Burglary for Burglary; Burglary in progress for Burglary (In Progress); Burglar alarm for Burglary Alarm; Vehicle break-in for Burglary Vehicle; Vehicle break-in in progress for Burglary Vehicle In Progress; Criminal mischief for Criminal Mischief; Criminal mischief in progress for Criminal Mischief In Progres; DWI for DWI; Disturbance for Disturbance; Disturbance with a gun for Disturbance (Gun Involved); Disturbance with a knife for Disturbance (Knife Involved); Barking dog for Disturbance Barking Dog; Family disturbance for Disturbance Family; Fireworks for Disturbance Fireworks; Loud music for Disturbance Loud Music; Neighbor disturbance for Disturbance Neighbor; Drunk person for Drunk; Family violence for Family Violence; Fight for Fight; Fire for Fire; Forgery for Forgery; Holdup alarm in progress for Holdup Alarm In Progress; Homeless camp for Homeless Camp; Homeless related for Homeless Related; Homeless welfare check for Homeless Welfare Check; Identity theft for ID Theft; Information for Information; Injured or sick person for Injured/Sick Person; Lewd conduct for Lewd Conduct; Mental health disturbance for Mental Health Disturbance; Mental health, in progress for Mental Health In Progress; Mental health, routine for Mental Health Routine; Miscellaneous for Miscellaneous; Missing person, endangered for Missing Person - Endangered; Missing person or runaway for Missing Person/Runaway; On-site activity for On Site Activity; Ordinance violation for Ordinance Violation; Overdose in progress for Overdose In Progress; Parking inspection for PARKING INSPECTION; Panhandling for Panhandler; Patrol-by for Patrol By; Prisoner transport for Prisoner Transport; Found property for Property Found; Lost property for Property Lost; Prowler for Prowler; Recovered stolen property for Recovered Stolen Property; Shooting for Shooting; Shooting in progress for Shooting In Progress; Shoplifting for Shoplifting; Shoplifting in progress for Shoplifting In Progress; Shots fired or heard for Shot Fired/Heard; Shots fired, just occurred for Shots Fired Just Occurred; Suspicious person for Suspicious Person; Suspicious person with a gun for Suspicious Person with Gun; Suspicious person with a knife for Suspicious Person with Knife; Suspicious vehicle for Suspicious Vehicle; Theft for Theft; Theft in progress for Theft In Progress; Stolen vehicle for Theft of Vehicle; Vehicle theft in progress for Theft of Vehicle In Progress; Threats for Threats; Traffic related for Traffic Related; Traffic stop for Traffic Stop; Traffic violation for Traffic Violation; Protective order violation for Violation of Protective Order; Visitation violation for Visitation Violation; Wanted person for Wanted Person; Welfare check for Welfare Check; Wrong-way driver for Wrong Way Driver.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.

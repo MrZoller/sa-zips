@@ -184,10 +184,14 @@ out_some = "{Outside} kinds of call stood out: {items}."
 out_many = "{Outside} kinds of call stood out. The three furthest out: {items}."
 
 [brief.kinds.item]
-above = "{count} {name}, above the usual {low} to {high}"
-below = "{count} {name}, below the usual {low} to {high}"
-high = "{count} {name}, unusually high against a usual {low} to {high}"
-low = "{count} {name}, unusually low against a usual {low} to {high}"
+above = "{count} {name} calls, above the usual {low} to {high}"
+below = "{count} {name} calls, below the usual {low} to {high}"
+high = "{count} {name} calls, unusually high against a usual {low} to {high}"
+low = "{count} {name} calls, unusually low against a usual {low} to {high}"
+
+# Under "Is this month unusual?": the button that opens a list past its first eight rows.
+[brief.kinds.fold]
+show = "Show all {count} kinds"
 
 [brief.wait]
 typical = "A typical non-emergency call waited {median} minutes. One in ten waited more than {slowest} minutes."
@@ -252,7 +256,7 @@ fewer = "Last {month} had {year_ago}, and {difference} fewer reports would read 
 same = "Last {month} had the same number."
 
 [small.calls]
-never = "So crime here is never flagged."
+only = "So crime here is called out only when a change is more than luck could explain."
 inside = "Police calls are frequent enough to judge, and {month}'s {count} were inside their usual range."
 above = "Police calls are frequent enough to judge, and {month}'s {count} were above their usual range of {low} to {high}."
 below = "Police calls are frequent enough to judge, and {month}'s {count} were below their usual range of {low} to {high}."
@@ -678,6 +682,15 @@ mind = "Keep in mind"
 report = "Report a problem with this receipt"
 copy_button = "Copy this receipt as text"
 copied = "Copied"
+
+# The brief's list of kinds of call under "Is this month unusual?" (sazips/kinds.py).
+[ui.brief.kinds]
+outside = "Outside their usual range"
+inside = "Inside their usual range"
+officers = "Started by officers"
+few = "Too few to judge"
+officers_note = "Police mostly start these themselves: a traffic stop or a patrol past an address is logged as a call. They are judged the same way and listed apart."
+few_note = "These average fewer than 30 calls a month here. A kind that small is called out only when its change is more than luck could explain. They get a count and a usual range, and no label."
 
 [ui.look]
 label = "Look further"

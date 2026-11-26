@@ -112,6 +112,11 @@ class Verdict:
         return self.average_count < MINIMUM
 
     @property
+    def departure(self) -> float:
+        """How far this month sits from the 12-month average, in standard deviations. With no spread at all, infinitely far."""
+        return abs(float(self.this.per_day - self.average_per_day)) / self.spread_per_day if self.spread_per_day else float("inf")
+
+    @property
     def outside(self) -> bool:
         """Outside its usual range this month, but not flagged."""
         return self.status in (ABOVE, BELOW)

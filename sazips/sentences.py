@@ -411,7 +411,7 @@ def measure(words: Words, name: str, v: rules.Verdict, city: rules.Verdict | Non
 
 def departure(v: rules.Verdict) -> float:
     """How far this month sits from the 12-month average, in standard deviations."""
-    return abs(float(v.this.per_day - v.average_per_day)) / v.spread_per_day if v.spread_per_day else float("inf")
+    return v.departure
 
 
 def kinds(words: Words, verdicts: list) -> Line:
@@ -510,6 +510,6 @@ def small_brief(words: Words, crime: rules.Verdict, calls: rules.Verdict) -> lis
         key = "same" if gap == 0 else ("more" if count > ago else "fewer") + ("_one" if gap == 1 else "")
         lines.append(words.line(f"small.swing.{key}", month=month, year_ago=words.number(ago),
                                 difference=words.count(gap), percent=percent(count, ago)))
-    lines.append(words.line("small.calls.never"))
+    lines.append(words.line("small.calls.only"))
     lines.append(words.line(f"small.calls.{calls.status}", month=month, **usual(words, calls.this)))
     return lines

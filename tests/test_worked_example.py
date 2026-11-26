@@ -14,7 +14,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from sazips import counts, edition, months, outcomes, rules, sentences, starts, waits
+from sazips import counts, edition, kinds, months, outcomes, rules, sentences, starts, waits
 from sazips.sentences import minutes
 
 FIXTURES = Path(__file__).parent / "fixtures" / "counts-2026-11-25"
@@ -422,11 +422,14 @@ class TheCallTablesAgree(unittest.TestCase):
 
     def test_kind_by_kind_with_the_counts_by_type(self):
         pinned = counts.load_types(TYPES, "calls")
-        kinds = sorted(kind for (zip_code, kind) in pinned if zip_code == "78213")
-        self.assertEqual(len(kinds), 18)
-        for kind in kinds:
-            for month in YEAR:
-                self.assertEqual(OUTCOMES.ending([month], ["78213"], [kind]).calls, pinned[("78213", kind)].get(month, 0), (kind, month))
+        for zip_code, on_record in (("78213", 128), ("78239", 118)):
+            kinds = sorted(kind for (z, kind) in pinned if z == zip_code)
+            self.assertEqual(len(kinds), on_record)   # every kind of call with a record in the zip since January 2023
+            for kind in kinds:
+                for month in YEAR:
+                    self.assertEqual(OUTCOMES.ending([month], [zip_code], [kind]).calls, pinned[(zip_code, kind)].get(month, 0), (zip_code, kind, month))
+            # And nothing is in the outcome table that the counts by type leave out.
+            self.assertEqual(sum(pinned[(zip_code, kind)].get(month, 0) for kind in kinds for month in YEAR), OUTCOMES.ending(YEAR, [zip_code]).calls)
 
     def test_two_zips_together_are_their_calls_added_up(self):
         both = WAITS.waited(YEAR, ["78213", "78239"]).non_emergency
@@ -513,6 +516,83 @@ class TheListOn78239(unittest.TestCase):
         self.assertEqual([line.text for line in sentences.hours(WORDS, WAITS.waited(YEAR, ["78239"]).by_hour)], [
             "Of the 20 hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 14 to 40.",
             "The other four hours have under 50 timed calls each, too few to give a typical wait."])
+
+
+class KindsOfCallInOctober(unittest.TestCase):
+    """ "Is this month unusual?" on a brief: every kind of call the city defines, judged, with none grouped by hand.
+
+    Decided November 26, 2026. Until then the 78213 mockup judged seven groups put together for it.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        types, by_officers = counts.load_types(TYPES, "calls"), STARTS.by_officers(YEAR)
+        cls.listed = {zip_code: kinds.judge(types, zip_code, "2026-10", "2023-01", by_officers) for zip_code in ("78213", "78239")}
+
+    def rows(self, part):
+        return [(WORDS.call(kind.name)["label"], kind.verdict.this.count, kind.verdict.this.usual_low, kind.verdict.this.usual_high) for kind in part]
+
+    def said(self, zip_code):
+        return sentences.kinds(WORDS, [(WORDS.call(kind.name)["said"], kind.verdict) for kind in self.listed[zip_code].judged]).text
+
+    def test_78213_has_one_kind_outside_its_range(self):
+        got = self.listed["78213"]
+        self.assertEqual(self.rows(got.outside), [("Assist the public", 29, 31, 57)])
+        self.assertEqual((got.outside[0].verdict.status, got.outside[0].verdict.small), (rules.BELOW, False))
+        self.assertEqual(self.said("78213"), "One kind of call stood out: 29 assist the public calls, below the usual 31 to 57.")
+
+    def test_78213_has_fourteen_inside_and_a_phone_shows_the_first_eight(self):
+        got = self.listed["78213"]
+        self.assertEqual(len(got.inside), 14)
+        self.assertEqual(self.rows(got.inside[:sentences.FOLD]), [
+            ("Disturbance", 227, 187, 253), ("911 hang-up", 211, 179, 261), ("Welfare check", 100, 81, 116), ("Loud music", 92, 51, 106),
+            ("Minor crash", 74, 43, 92), ("Suspicious person", 65, 50, 77), ("Assault in progress", 55, 48, 65), ("Theft", 54, 41, 59)])
+
+    def test_78213_kinds_officers_start_are_listed_apart(self):
+        got = self.listed["78213"].officers
+        self.assertEqual(self.rows(got), [("Traffic related", 144, 129, 228), ("On-site activity", 132, 88, 190), ("Patrol-by", 41, 27, 58),
+                                          ("Crime Plan - High Visibility", 0, 0, 159)])
+        self.assertEqual({kind.verdict.status for kind in got}, {rules.INSIDE})
+
+    def test_78213_has_103_too_few_to_judge(self):
+        got = self.listed["78213"]
+        self.assertEqual(len(got.few), 103)
+        self.assertEqual(self.rows(got.few[:sentences.FOLD]), [
+            ("Major crash", 45, 17, 41), ("Mental health, routine", 31, 8, 36), ("Stolen vehicle", 23, 12, 39), ("Neighbor disturbance", 22, 13, 33),
+            ("Threats", 21, 12, 31), ("Abandoned vehicle", 20, 18, 35), ("Fight", 19, 7, 13), ("Animal related", 18, 11, 27)])
+        # Three of them are kinds officers start. Nothing is said about a kind too few to judge, so who starts it changes nothing.
+        self.assertEqual([kind.name for kind in got.few if kind.name in STARTS.by_officers(YEAR)], ["CRT Follow Up", "Traffic Stop", "Crime Plan - Proactive"])
+        # 128 kinds are on record in the zip. Six had no call in the 14 months shown and are not listed.
+        self.assertEqual(len(got.outside) + len(got.inside) + len(got.officers) + len(got.few), 122)
+
+    def test_78213_two_small_kinds_are_above_their_range_and_not_called_out(self):
+        # Major crashes average 29.1 a month and fights 9.3. Luck alone would put each this far out about 1 time in 140,
+        # and a kind under 30 a month is called out only past 1 time in 1,000.
+        few = {kind.name: kind.verdict for kind in self.listed["78213"].few}
+        for name, count, low, high, odds in (("Accident Major", 45, 17, 41, 136), ("Fight", 19, 7, 13, 149)):
+            v = few[name]
+            self.assertEqual((v.this.count, v.this.usual_low, v.this.usual_high, v.this.side, v.status), (count, low, high, rules.ABOVE, rules.FEW))
+            self.assertEqual(round(1 / v.this.by_chance), odds)
+
+    def test_78239_fight_calls_are_called_out_by_the_chance_check(self):
+        got = self.listed["78239"]
+        self.assertEqual(self.rows(got.outside), [("Fight", 7, 0, 2)])
+        fights = got.outside[0].verdict
+        self.assertEqual((fights.status, fights.small, round(1 / fights.this.by_chance)), (rules.ABOVE, True, 2_566))   # 7 where the year held 12
+        self.assertEqual(self.said("78239"), "One kind of call stood out: 7 fight calls, above the usual 0 to 2.")
+
+    def test_78239_has_one_kind_at_30_a_month_and_the_rest_are_too_few(self):
+        got = self.listed["78239"]
+        self.assertEqual(self.rows(got.inside), [("Disturbance", 25, 20, 41)])
+        # No kind officers start reaches 30 a month here, so there is no "Started by officers" part: all five are too few to judge.
+        self.assertEqual((len(got.officers), len(got.few)), (0, 102))
+        self.assertEqual(self.rows(got.few[:sentences.FOLD]), [
+            ("911 hang-up", 29, 13, 30), ("Welfare check", 18, 8, 33), ("Loud music", 15, 2, 15), ("Minor crash", 11, 15, 27),
+            ("Burglar alarm", 10, 4, 12), ("Miscellaneous", 10, 3, 12), ("Traffic related", 10, 8, 20), ("Theft", 9, 4, 14)])
+        # Minor crashes are below their range, and luck could do that (1 time in 58), so they carry no label.
+        crashes = next(kind.verdict for kind in got.few if kind.name == "Accident Minor")
+        self.assertEqual((crashes.this.count, crashes.this.usual_low, crashes.this.usual_high, crashes.this.side), (11, 15, 27, rules.BELOW))
+        self.assertEqual(round(1 / crashes.this.by_chance), 58)
 
 
 class TwentyTwoMonths(unittest.TestCase):
