@@ -14,7 +14,7 @@
     },
     "AlmanacBrief.dc.html": {
       "expand": "fill",
-      "h": 5979,
+      "h": 6022,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78213",
@@ -44,7 +44,7 @@
     },
     "AlmanacFaq.dc.html": {
       "expand": "fill",
-      "h": 3117,
+      "h": 3078,
       "is_interactive": true,
       "page": "almanac",
       "title": "Questions and answers",
@@ -74,7 +74,7 @@
     },
     "AlmanacMethods.dc.html": {
       "expand": "fill",
-      "h": 7891,
+      "h": 7988,
       "is_interactive": true,
       "page": "almanac",
       "title": "Methods",

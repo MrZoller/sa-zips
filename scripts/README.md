@@ -48,6 +48,26 @@ python scripts/fetch_zip.py data/small 78239
 
 `flag_test.py`, `flag_null.py` and `flag_fixes.py` are the test written up in [`docs/flag-rule-test.md`](../docs/flag-rule-test.md). Run them in that order; the second reads what the first writes.
 
+## Testing the type minimum and the citywide check
+
+These are the tests written up in [`docs/type-and-city-tests.md`](../docs/type-and-city-tests.md).
+
+| Script | Usage | What it does |
+| --- | --- | --- |
+| `fetch_type_counts.py` | `fetch_type_counts.py <offenses or calls> <out.csv>` | Fetches counts by zip, month and type, one query a month |
+| `category_minimum_test.py` | `category_minimum_test.py <types.csv>` | Runs the rule on every zip-and-type series with no minimum, by size, against chance. Also counts the types a brief has left at each minimum |
+| `citywide_check_test.py` | `citywide_check_test.py <counts.csv>` | Month by month: the city's verdict, the zip flags on each side, and what judging a zip by its share of the city would change |
+
+```
+python scripts/fetch_type_counts.py offenses data/types/offenses.csv
+python scripts/category_minimum_test.py data/types/offenses.csv
+python scripts/citywide_check_test.py tests/fixtures/counts-2026-11-25/offenses.csv
+```
+
+## Patrol areas
+
+`patrol_areas.py <last month, YYYY-MM> [zip ...]` prints the patrol area each zip's row names: the SAPD service area on most of its records in the 12 months ending that month, and a second when it is on at least a fifth of them. `python scripts/patrol_areas.py 2026-10` lists every zip, the split ones first.
+
 ## Maps
 
 | Script | Usage | What it draws |

@@ -37,6 +37,9 @@ def report(ed: edition.Edition) -> str:
     out.append(f"City: {number(c.this.count)}, {c.words}: usual {number(c.this.usual_low)} to {number(c.this.usual_high)}.{change}")
     out.append(f"Zips judged: {len(ed.judged)}. Too few to judge: {len(ed.too_few)}. "
                f"Normal: {len(ed.normal)}. Flagged: {len(ed.flagged)}.")
+    if ed.city_outside:
+        out.append(f"The city is outside its usual range. Flagged on the same side as the city: "
+                   f"{len(ed.flagged_with_city)} of {len(ed.flagged)}. No zip's verdict changes.")
     for title, zips in (("Flagged", ed.flagged), ("Outside the usual range this month, not flagged", ed.outside),
                         ("No longer unusual", list(ed.no_longer_unusual))):
         out += ["", f"{title} ({len(zips)})"]

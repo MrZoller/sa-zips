@@ -79,7 +79,7 @@ Each quirk below changed a number or a claim during exploration, so each needs a
 | The city can change any month at any time | Date every page by its pull, log every published figure that changes, and keep snapshots. The daily watch measures how much moves and when |
 | The offenses file's last-modified stamp moves daily while its counts stay the same | Compare counts, never the stamp |
 | The firewall in front of the city's service refuses some query wording, such as `substr()` | Use wording it accepts, such as `LEFT()`, and treat an HTTP 403 as a wording problem first |
-| Service areas and zips do not nest | Offer them as two separate views |
+| Service areas and zips do not nest. Of the 76 zips with records in the last 12 months, 10 have a fifth or more of them in a second area | Offer them as two separate views. A zip's row names its patrol area by the rule under Screens and controls |
 | Offense and arrest reports share no IDs | No report-to-arrest link. Side-by-side counts only |
 | DWI arrests are incomplete in the arrests file | Do not publish DWI arrest counts |
 | The 311 file holds only 12 months | Archive it monthly, starting now |
@@ -149,8 +149,8 @@ These are draft rules, version 0. They produced the mockup's figures, and severa
 - **Usual range:** the lowest and highest of the 12 months before last month, per day. This month and last month are both measured against it.
 - **Flag:** a zip is "unusually high" or "unusually low" when this month and last month are both outside the usual range, on the same side, and each sits at least two standard deviations from that 12-month average. The standard deviation is the sample form, which divides by 11. One month outside the range, or two months without that margin, is called "above" or "below" its usual range. It gets a plain marker and counts as normal on the front page. Adopted November 24, 2026, replacing a one-month rule; the test behind the change is recorded below.
 - **Minimum volume:** each measure is judged on its own. Reported crime is judged only if the zip averages 30 or more offenses a month, and 51 zips qualify today. Calls are judged only if the zip averages 30 or more calls a month. A measure below its line is marked "too few to judge": its totals and usual range, with no flags and no breakdowns by type. Wait times appear when a zip has at least 100 timed calls in the last 12 months, and call outcomes appear for call types with at least 50 calls. Both numbers are starting values. The front page counts only zips judged on reported crime. 16 zips fall below the offense line today. No zip is ever missing. All 16 get a brief, however short, including the 8 that average under one offense a month. A zip with no San Antonio police records at all still gets a short page that says so and explains why.
-- **Category minimum:** a category is flagged only above a monthly average still to be set. Without one, "3 forgeries against a usual 0 to 2" gets flagged.
-- **Citywide check first:** test the city total with the same rule before the zips. If the whole city moved, say that once.
+- **Category minimum:** a type of offense or a kind of call is judged only if it averages 30 or more a month in that zip, the same line as for the zip's offenses or calls as a whole. Below it, the type shows its count and usual range with no label and is marked "too few to judge". Without a minimum, "3 forgeries against a usual 0 to 2" gets flagged. Decided November 25, 2026; the test is recorded below.
+- **Citywide check first:** test the city total with the same rule before the zips. When the city is outside its own usual range, the front page says so once, in the sentence under its headline, and says how many of the flagged zips moved the same way. No zip's flag changes. Decided November 25, 2026; the test is recorded below.
 - **Callouts:** at most three per page, ordered by size of departure.
 - **Dates:** every page gives the last day its records cover and the day SA Zips pulled them from the city. No month is called final or provisional, because the city can change any month at any time. Decided November 25, 2026, replacing a "provisional" label on the latest month.
 - **Waits:** for non-emergency calls, the median, the 75th and 90th percentiles, the share over an hour, and the median by hour of call. Emergency calls get a median and a count.
@@ -174,18 +174,38 @@ Lows still outnumber highs under the adopted rule, 19 to 6, because the citywide
 
 The scripts behind this test are in the project repository, under scripts: flag_test.py, flag_null.py and flag_fixes.py.
 
+### How the category minimum and the citywide check were tested
+
+Run on November 25, 2026, over the same 22 months. The full record is in docs/type-and-city-tests.md.
+
+Category minimum, with the rule run on every zip-and-type series and no minimum:
+
+- Under 10 a month, a flag is mostly noise. Offense types flag at 1.3 times chance and 30% of flags are still out the next month. For call types it is 46%.
+- From 10 to 30 a month, 60% of offense flags hold but only 48% of call flags.
+- At 30 and up, 68% of offense flags and 66% of call flags hold. Whole-zip flags hold 68%.
+- The cost: at 30 a typical zip has two offense types that can be judged, and 11 of the 51 zips have none. A typical zip keeps 15 call types.
+
+Citywide check, on offenses:
+
+- The city was outside its usual range in 5 of the 22 months, always on the low side. 13 of the 19 unusually low zip flags came in those five months, and no zip was flagged high in them.
+- The city was below the same month a year earlier in 21 of the 22 months, by 8.2% on average.
+- Flagging a zip on the city's side only when it moved more than the city would keep 14 of the 25 flags. It was not adopted: it adds a second rule, and judging a zip by its share of the city holds less well, 61% against 68%.
+- For calls the city was outside its range in one month of 22.
+
+The scripts are fetch_type_counts.py, category_minimum_test.py and citywide_check_test.py.
+
 ## Screens and controls
 
 Every screen of the first version is mocked up. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections.
 
 | Screen | What it holds | Status |
 | --- | --- | --- |
-| Front page | The month's verdict sentence, a line on the city, a map with flagged zips lit, a row per flagged zip, a zip search. In a month with nothing unusual, about 4 months in 10: the headline says all were normal, then come any zips that are no longer unusual, the zips outside their range that month with a note that they are not flagged, and a link to the full list of zips as the receipt | Mocked up for October 2026, with three flags, and for July 2026, with none |
+| Front page | The month's verdict sentence, a line on the city, a map with flagged zips lit, a row per flagged zip with its patrol area, a zip search. In a month with nothing unusual, about 4 months in 10: the headline says all were normal, then come any zips that are no longer unusual, the zips outside their range that month with a note that they are not flagged, and a link to the full list of zips as the receipt | Mocked up for October 2026, with three flags, and for July 2026, with none |
 | Zip brief | Summary sentences, reported crime, calls, waits, how calls end, comparison with the city, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge |
 | Receipt | The claim, its numbers, the rule, what was counted, the source with a live link to the records, caveats, the date | Mocked up for 78216, unusually low two months running |
 | Compare | Two or three zips or groups side by side | Not designed |
 | Methods | Every rule, mapping and known limit on one page | Mocked up; the full names table is still to come |
-| FAQ | Eight plain questions with short answers that link to the methods page, the About page or a receipt | Mocked up |
+| FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up |
 | About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up; contact address and code link still to come |
 | Corrections log | Corrections, city revisions and rule changes, newest first, each with what was published and what stands now | Mocked up with sample entries |
 
@@ -199,9 +219,11 @@ Controls:
 Groupings, from most to least solid:
 
 1. The whole city.
-2. SAPD's seven service areas: West, Prue, South, North, East, Central and Downtown. Every record is already tagged with one.
+2. SAPD's seven service areas: West, Prue, South, North, East, Central and Downtown. Every record is already tagged with one. The site calls them patrol areas and shows Prue as Northwest, the city's other name for it.
 3. Build your own: a set of zips saved in the link.
 4. Named sides of town, offered as presets. These are editorial definitions and must be published as zip lists.
+
+Patrol area on a zip's row: where a zip number appears in a list, the words after it say where it is, as in "78240, Northwest patrol area". The area is the one on most of the zip's records in the last 12 months, counting both files. A second area is named when it is on at least a fifth of them, as in "Central and North patrol areas" for 78213. The methods page gives the rule and says the city's files call these service areas and call Northwest "Prue". Decided November 25, 2026, replacing a bare "Prue" or "North" that nothing explained. scripts/patrol_areas.py prints every zip's label.
 
 Every zip, month and receipt has a permanent address, and a shared link previews the one-line finding with its count and usual range. The site is designed for phones first.
 
@@ -390,7 +412,7 @@ Corrections:
 
 ## FAQ
 
-The site has one FAQ page with eight questions, linked from the footer of every page. Decided November 24, 2026. The answers below are a first draft.
+The site has one FAQ page, linked from the footer of every page. Decided November 24, 2026. Its headline is "What people ask about SA Zips." and gives no count, so the list can grow; it starts with the eight questions below. The answers are a first draft.
 
 - Each answer is two or three sentences and links to the methods page, the About page or a receipt for depth, so nothing is explained twice.
 - The answers live in the strings file, so they exist in both languages and in the plain-text copy.
@@ -421,12 +443,12 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Seven decisions are still open, and the eleven ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
+Five decisions are still open, and the thirteen ticked ones are settled. Of the open ones, the first three change what the site says; the rest change how it is built.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
-- [ ] What is the minimum count for flagging a category?
-- [ ] How does the citywide check change zip flags when the whole city moves?
+- [x] What is the minimum count for flagging a category? Settled November 25, 2026: 30 a month in that zip, the same line as for everything else. The test is recorded under Rules and definitions.
+- [x] How does the citywide check change zip flags when the whole city moves? Settled November 25, 2026: it does not. The front page says once that the city is outside its usual range, and every zip is still judged against its own past. The test is recorded under Rules and definitions.
 - [x] One definition of usual range. The 78213 brief mockup uses a 10th-to-90th percentile band for calls, while receipts use lowest to highest. Pick one.
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
 - [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
@@ -456,11 +478,11 @@ Citywide:
 
 Flagged zips, by offenses:
 
-| Zip | Service area | September | October | Usual range for October | Flag |
+| Zip | Patrol area | September | October | Usual range for October | Flag |
 | --- | --- | --- | --- | --- | --- |
 | 78235 | South | 62 | 82 | 22 to 62 | High |
 | 78216 | North | 387 | 411 | 443 to 583 | Low |
-| 78240 | Prue | 224 | 247 | 269 to 334 | Low |
+| 78240 | Northwest | 224 | 247 | 269 to 334 | Low |
 
 Zip 78213:
 
@@ -468,10 +490,19 @@ Zip 78213:
 - 2,041 calls, down 16.8% from October 2025. The usual range for October is 1,993 to 2,453, so it is inside. September's 1,859 was below its range.
 - Non-emergency wait over the last 12 months: median 17:22, 90th percentile 67:52, from 14,714 timed calls.
 - City non-emergency wait over the same 12 months: median 17:34, 90th percentile 66:18. The brief compares the two and does not rank zips.
+- By type, with the minimum of 30 a month: theft was 49 against a usual 57 to 100, below its usual range, and assault was 46, inside 43 to 66. Fight calls (19, usual 7 to 13) average 9.3 a month and major crashes (45, usual 17 to 41) average 29.1, so both are too few to judge and carry no label. The five larger kinds of call on the brief are all inside their usual range.
+- Patrol area: Central and North. 57% of the zip's records in the last 12 months are in Central and 39% in North.
 
 Zip 78216 receipt:
 
 - The 12 months before the pair, September 2025 to August 2026, in offenses a day: 18.8, 16.0, 18.0, 16.4, 14.3, 17.7, 16.9, 16.4, 16.6, 15.4, 15.9, 15.5. The average is 16.5 and the flag line is 14.0.
 - September 2026: 387 offenses, 12.9 a day. October 2026: 411 offenses in 379 reports, 13.3 a day. They are the zip's two lowest months since January 2023.
-- Theft in October: 147, against a usual 179 to 240.
+- Theft in October: 147, against a usual 179 to 240. September's 155 was below its usual 174 to 232, and both months clear the flag line, so theft in 78216 is unusually low.
 - 78205, the earlier receipt example, had 354 offenses in October against a usual 214 to 311, and 306 in September against a usual 208 to 300. September was not two standard deviations out, so 78205 now reads above its usual range.
+
+A month when the city moved, January 2026:
+
+- 10,409 offenses citywide against a usual 11,022 to 12,093, and December's 10,722 was below its range too. The city is unusually low.
+- Five zips are flagged, all unusually low: 78214, 78215, 78221, 78224 and 78237. The other 46 of the 51 count as normal.
+- The front page says once that the city is unusually low. The five flags stand as they are.
+- Over the 22 months, 13 zip flags came in the five months when the city was outside its range. All 13 were on the city's side.
