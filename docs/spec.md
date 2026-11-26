@@ -63,7 +63,8 @@ Each quirk below changed a number or a claim during exploration, so each needs a
 | Quirk | Handling |
 | --- | --- |
 | Zip is the only location on a record | Every grouping is a set of whole zips |
-| 79 postal codes appear in calls, and 62 have 5,000 or more | Every zip gets a brief. A measure with too few records is marked too few to judge |
+| 77 zip codes appear in calls, and 61 have 5,000 or more. The offenses file has 67. Together the two files name 79 | Every zip gets a brief. A measure with too few records is marked too few to judge |
+| Twelve zips appear in calls and not in offenses. Four of them average 150 to 560 calls a month (78023, 78073, 78109 and 78112). Three belong to cities far from San Antonio (78404, 78681 and 78758), with 305 calls among them | Open question: which zips get a brief. Their offenses may sit in the "Out of Jurisdiction" bucket, which holds 5,268 |
 | 210,931 calls (3.2%) list no zip | Count them in city totals, not in any zip |
 | An "Out of Jurisdiction" bucket sits in the zip field | Exclude it from zip counts. It was once miscounted as a zip |
 | One report can list several offenses | Count offenses, which matches the city's totals. Say "offenses", not "reports" |
@@ -147,7 +148,7 @@ These are draft rules, version 0. They produced the mockup's figures, and severa
 - **Month:** a calendar month, by report date for offenses and response date for calls. Months are compared per day, so a short month is not marked low, and a page shows the usual range for a month of the same length.
 - **Usual range:** the lowest and highest of the 12 months before last month, per day. This month and last month are both measured against it.
 - **Flag:** a zip is "unusually high" or "unusually low" when this month and last month are both outside the usual range, on the same side, and each sits at least two standard deviations from that 12-month average. The standard deviation is the sample form, which divides by 11. One month outside the range, or two months without that margin, is called "above" or "below" its usual range. It gets a plain marker and counts as normal on the front page. Adopted November 24, 2026, replacing a one-month rule; the test behind the change is recorded below.
-- **Minimum volume:** each measure is judged on its own. Reported crime is judged only if the zip averages 30 or more offenses a month, and 51 zips qualify today. Calls are judged only if the zip averages 30 or more calls a month. A measure below its line is marked "too few to judge": its totals and usual range, with no flags and no breakdowns by type. Wait times appear when a zip has at least 100 timed calls in the last 12 months, and call outcomes appear for call types with at least 50 calls. Both numbers are starting values. The front page counts only zips judged on reported crime. 15 zips fall below the offense line today. No zip is ever missing. All 15 get a brief, however short, including the 7 that average under one offense a month. A zip with no San Antonio police records at all still gets a short page that says so and explains why.
+- **Minimum volume:** each measure is judged on its own. Reported crime is judged only if the zip averages 30 or more offenses a month, and 51 zips qualify today. Calls are judged only if the zip averages 30 or more calls a month. A measure below its line is marked "too few to judge": its totals and usual range, with no flags and no breakdowns by type. Wait times appear when a zip has at least 100 timed calls in the last 12 months, and call outcomes appear for call types with at least 50 calls. Both numbers are starting values. The front page counts only zips judged on reported crime. 16 zips fall below the offense line today. No zip is ever missing. All 16 get a brief, however short, including the 8 that average under one offense a month. A zip with no San Antonio police records at all still gets a short page that says so and explains why.
 - **Category minimum:** a category is flagged only above a monthly average still to be set. Without one, "3 forgeries against a usual 0 to 2" gets flagged.
 - **Citywide check first:** test the city total with the same rule before the zips. If the whole city moved, say that once.
 - **Callouts:** at most three per page, ordered by size of departure.
@@ -290,13 +291,23 @@ A monthly job turns the city's files into small summary files, and the website o
 
 No server runs when someone visits. The site calls the city's service only when a reader opens the records link on a receipt.
 
+### The rules engine
+
+Built November 25, 2026, as the first piece of the monthly job. It is the `sazips` package in the repository.
+
+- It takes a table of counts by zip and month, the same form the daily watch records, and judges any month: the city first, then every zip.
+- The rule is written once, in one file, and knows nothing about zips, offenses or calls. The same code judges every measure.
+- Its arithmetic is exact, so the same counts give the same verdict on any machine. No rounding decides a flag.
+- Its tests reproduce the worked example at the end of this spec, the quiet July front page, and the 22-month totals from the test of the flag rule.
+- It does not yet break a measure down by type, compute waits or outcomes, or write a page.
+
 ### Built with
 
 Decided November 25, 2026.
 
 - **Python** for the monthly job and the site build. Pages are plain HTML filled in from Jinja2 templates.
 - **GitHub Actions** runs the daily watch and the monthly job. The code, the mockups and the design system are in the project's GitHub repository, MrZoller/sa-zips.
-- **Cloudflare** hosts the site. Its free plan allows 20,000 files per site. The site is estimated at about 18,200 files at launch, which is 66 zips times 46 months times 6 files, and it grows by about 400 a month before receipts are counted. Plan on the paid tier by launch, from $5 a month for 100,000 files, or publish fewer files. Limits as of November 2026.
+- **Cloudflare** hosts the site. Its free plan allows 20,000 files per site. If all 79 zips in either file get a page, the site is about 21,800 files at launch, which is 79 zips times 46 months times 6 files, and it grows by about 470 a month before receipts are counted. That is over the free limit from the first day, so plan on the paid tier, from $5 a month for 100,000 files, or publish fewer files. Limits as of November 2026.
 - **Object storage** holds the dated snapshots of the city's files. They do not go in the repository.
 - **No map library.** Every map is a static image drawn by the monthly job.
 
@@ -390,7 +401,7 @@ The first version covers offenses and calls for zips and the city. Everything el
 
 | Phase | What is in it |
 | --- | --- |
-| Now | Settle the open questions. Validate the rules over history. Run the daily watch on the city's files, started November 25, 2026. Start archiving the 311 file monthly |
+| Now | Settle the open questions. Validate the rules over history. Run the daily watch on the city's files, started November 25, 2026. Build the rules engine, done the same day. Start archiving the 311 file monthly |
 | Version 1 | Offenses and calls. Zips and the city. Front page, zip brief, receipts, month picker, methods page, FAQ, permanent addresses, a data file and text copy of every page. Built in English and Spanish; Spanish goes live once its wording is reviewed |
 | Quiet period | Run two or three monthly cycles before sharing widely, to see whether flags survive the city's revisions |
 | Version 1.1 | Service areas, build-your-own groups, compare, per-resident rates |
@@ -401,7 +412,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Nine decisions are still open, and the eight ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
+Nine decisions are still open, and the nine ticked ones are settled. Of the open ones, the first six change what the site says; the rest change how it is built.
 
 - [ ] What does the "NOR" disposition mean exactly? It decides every "ended with no report" figure. Ask the city.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -410,9 +421,10 @@ Nine decisions are still open, and the eight ticked ones are settled. Of the ope
 - [x] One definition of usual range. The 78213 brief mockup uses a 10th-to-90th percentile band for calls, while receipts use lowest to highest. Pick one.
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
 - [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
+- [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026.
 - [ ] Which zip lists define West Side, South Side and the other named sides?
 - [ ] Are the summary sentences templated or model-written? If model-written, they must be generated from the computed figures and checked.
-- [ ] Name and domain: SA Zips and sazips.com. Availability is not verified.
+- [x] Name and domain: SA Zips and sazips.com. Settled November 25, 2026: the owner has registered sazips.com.
 - [x] Language, site generator, host and map library. Settled November 25, 2026: Python with Jinja2 templates, GitHub Actions, Cloudflare, and no map library. Recorded under How it runs.
 - [x] Mockup fixes: the 78213 summary does not mention crime, and its "Lowest in 2 years" label disagrees with the flag rule, which calls that month normal.
 - [x] Spanish: offer the site in Spanish as well as English? Templated sentences would make it cheap, but the wording needs a fluent reviewer.
@@ -423,7 +435,7 @@ Nine decisions are still open, and the eight ticked ones are settled. Of the ope
 
 ## Worked example: October 2026
 
-The build should reproduce these figures, which came from the city's files as of November 24, 2026.
+The build should reproduce these figures, which came from the city's files as of November 24, 2026. The rules engine's tests do so for every figure here that the rule produces, from a table of counts pinned on November 25, 2026.
 
 Citywide:
 
@@ -453,4 +465,4 @@ Zip 78216 receipt:
 - The 12 months before the pair, September 2025 to August 2026, in offenses a day: 18.8, 16.0, 18.0, 16.4, 14.3, 17.7, 16.9, 16.4, 16.6, 15.4, 15.9, 15.5. The average is 16.5 and the flag line is 14.0.
 - September 2026: 387 offenses, 12.9 a day. October 2026: 411 offenses in 379 reports, 13.3 a day. They are the zip's two lowest months since January 2023.
 - Theft in October: 147, against a usual 179 to 240.
-- 78205, the earlier receipt example, had 354 offenses in October against a usual 214 to 311, and 306 in September against a usual 208 to 301. September was not two standard deviations out, so 78205 now reads above its usual range.
+- 78205, the earlier receipt example, had 354 offenses in October against a usual 214 to 311, and 306 in September against a usual 208 to 300. September was not two standard deviations out, so 78205 now reads above its usual range.

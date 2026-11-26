@@ -1,6 +1,6 @@
 # Scripts
 
-These are the exploration scripts from the design phase. They fetched the city's data, worked out every figure in the mockups, tested the flag rule and drew the maps. They are not the production pipeline: most were written for one question, and several have the month under study (October 2026) written into them. The daily watch, which does run on a schedule, is in [`watch/`](../watch/README.md).
+These are the exploration scripts from the design phase. They fetched the city's data, worked out every figure in the mockups, tested the flag rule and drew the maps. They are not the production pipeline: most were written for one question, and several have the month under study (October 2026) written into them. The daily watch, which does run on a schedule, is in [`watch/`](../watch/README.md). The rule that `rules2.py` and `quiet.py` worked out is now real code with tests, in [`sazips/rules.py`](../sazips/rules.py).
 
 Run them from the repository root. Data goes in `data/` and working output in `work/`; git ignores both.
 
