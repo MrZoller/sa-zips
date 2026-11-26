@@ -200,7 +200,7 @@ Every screen of the first version is mocked up. Compare waits for version 1.1. E
 
 | Screen | What it holds | Status |
 | --- | --- | --- |
-| Front page | The month's verdict sentence, a line on the city, a map with flagged zips lit, a row per flagged zip with its patrol area, a zip search. In a month with nothing unusual, about 4 months in 10: the headline says all were normal, then come any zips that are no longer unusual, the zips outside their range that month with a note that they are not flagged, and a link to the full list of zips as the receipt | Mocked up for October 2026, with three flags, and for July 2026, with none |
+| Front page | The month's verdict sentence, a line on the city, a map with flagged zips lit, a row per flagged zip with its patrol area, a row for each zip that was flagged last month and is no longer unusual, a zip search. In a month with nothing unusual, about 4 months in 10: the headline says all were normal, then come any zips that are no longer unusual, the zips outside their range that month with a note that they are not flagged, and a link to the full list of zips as the receipt | Mocked up for October 2026, with three flags, and for July 2026, with none |
 | Zip brief | Summary sentences, reported crime, calls, waits, how calls end, comparison with the city, where to look further, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge |
 | Receipt | The claim, its numbers, the rule, what was counted, the source with a live link to the records, caveats, where to look further, the date | Mocked up for 78216, unusually low two months running |
 | Compare | Two or three zips or groups side by side | Not designed |
@@ -215,7 +215,7 @@ Controls:
 - **When:** any month from January 2023. Flags start in February 2024.
 - **Compare:** add up to two more zips or groups.
 - **Share:** one Share link on each brief and each receipt. It opens the phone's share sheet, or copies the link on a desktop. No social logos and no third-party scripts.
-- **Print:** one "Print this brief" or "Print this receipt" link beside Share. It opens the browser's print dialog, where a reader can also save a PDF. A print stylesheet drops the buttons and the navigation, and keeps the dates line, the source credit and the page's address, so a printout says how current it is and where it came from. The site makes no PDF files: that would add a file for every brief and receipt each month, and a saved file goes stale when the city changes a number. Decided November 25, 2026. The mockups do not show the link yet.
+- **Print:** one "Print this brief" or "Print this receipt" link beside Share. It opens the browser's print dialog, where a reader can also save a PDF. A print stylesheet drops the buttons and the navigation, and keeps the dates line, the source credit and the page's address, so a printout says how current it is and where it came from. The site makes no PDF files: that would add a file for every brief and receipt each month, and a saved file goes stale when the city changes a number. Decided November 25, 2026.
 
 Groupings, from most to least solid:
 
@@ -455,10 +455,9 @@ Feedback and requests, decided November 25, 2026:
 
 - The site asks for them in two places only: one line on the About page, and one sentence in the last answer on the FAQ page. Both point to the project address. There is no form, no account and no third-party widget.
 - The same line says what will not be added, because those will be the common requests: rankings of zip codes, street addresses, and maps of single incidents.
-- A first draft of the line: "Ideas for making this more useful are welcome at the project address. Three things will not be added: rankings of zip codes, street addresses, and maps of single incidents."
+- A first draft, on the About page under the address: "Ideas for making this more useful are welcome. Three things will not be added: rankings of zip codes, street addresses, and maps of single incidents." On the FAQ page: "Ideas for making the site more useful are welcome at the address on the About page."
 - Errors still go through "Report a problem" on a receipt, which carries the zip, month and claim.
 - Any promise about replies stays modest, as with corrections.
-- The About and FAQ mockups do not carry the line yet.
 
 Corrections:
 
@@ -481,7 +480,7 @@ The site has one FAQ page, linked from the footer of every page. Decided Novembe
 5. **Why does my zip say "too few to judge", or show only part of the zip?** Every zip where San Antonio police have recorded offenses has a brief. Where a zip averages fewer than 30 offenses a month, its crime figures are marked too few to judge and are never flagged, because small counts swing too much. Many zips also reach into other cities, such as Castle Hills or Alamo Heights, which have their own police. Only the San Antonio part is counted, and each brief's map shows what is left out.
 6. **Which zip is safest?** SA Zips does not rank zips and never calls one safe or dangerous. Counts depend on how many people live, work and visit in a zip and on how much police activity there is, so zips cannot be compared fairly with each other. Each zip is compared only with its own past.
 7. **How can I check a number myself?** Every claim has a "How we know" link. It opens a receipt with the months behind the number, what was counted, and a link to the same records on the city's site.
-8. **Where can I get more detail, or report an error?** The methods page explains every rule, and the city's [Police Response Dashboard](https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Police-Response-Dashboard) is built on the same files. To report an error, use the "Report a problem" link on any receipt. A mistake in the site's math is fixed and logged, and for a mistake in the city's data the page points you to the city. This site cannot take crime reports, so contact San Antonio police for that.
+8. **Where can I get more detail, report an error or suggest something?** The methods page explains every rule, and the city's [Police Response Dashboard](https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Police-Response-Dashboard) is built on the same files. To report an error, use the "Report a problem" link on any receipt. A mistake in the site's math is fixed and logged, and for a mistake in the city's data the page points you to the city. Ideas for making the site more useful are welcome at the address on the About page. This site cannot take crime reports, so contact San Antonio police for that.
 
 ## Phases
 
@@ -500,7 +499,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Five decisions are still open, and the fourteen ticked ones are settled. Of the open ones, the first four change what the site says; the last changes how it is built.
+Four decisions are still open, and the fifteen ticked ones are settled. Of the open ones, the first three change what the site says; the last changes how it is built.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -510,7 +509,7 @@ Five decisions are still open, and the fourteen ticked ones are settled. Of the 
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
 - [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
 - [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026.
-- [ ] Does a month with flags also list the zips that are no longer unusual? The quiet month's mockup does. October 2026 has one, 78217, and its mockup has no place for it. Found by the sentence templates on November 25, 2026.
+- [x] Does a month with flags also list the zips that are no longer unusual? Settled November 25, 2026: yes, every month. October 2026 has one, 78217, and its mockup now lists it under "No longer unusual". Found by the sentence templates.
 - [ ] Which zip lists define West Side, South Side and the other named sides?
 - [x] Are the summary sentences templated or model-written? Settled November 25, 2026: templated. No model writes a sentence when the site is built. The first draft of the templates is recorded under How it runs.
 - [x] Name and domain: SA Zips and sazips.com. Settled November 25, 2026: the owner has registered sazips.com.

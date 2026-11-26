@@ -4,7 +4,7 @@
   "boards": {
     "AlmanacAbout.dc.html": {
       "expand": "fill",
-      "h": 1825,
+      "h": 1941,
       "is_interactive": true,
       "page": "almanac",
       "title": "About",
@@ -44,7 +44,7 @@
     },
     "AlmanacFaq.dc.html": {
       "expand": "fill",
-      "h": 3078,
+      "h": 3156,
       "is_interactive": true,
       "page": "almanac",
       "title": "Questions and answers",
@@ -54,7 +54,7 @@
     },
     "AlmanacFront.dc.html": {
       "expand": "fill",
-      "h": 2586,
+      "h": 2731,
       "is_interactive": true,
       "page": "almanac",
       "title": "Front page",
@@ -70,7 +70,7 @@
       "title": "Front page, nothing unusual (July)",
       "w": 390,
       "x": 0,
-      "y": 2718
+      "y": 2863
     },
     "AlmanacMethods.dc.html": {
       "expand": "fill",

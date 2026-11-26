@@ -8,7 +8,7 @@ Each image is the full page at phone width (390px, shown at 2x).
 
 | Screen | Image | Source file | Notes |
 | --- | --- | --- | --- |
-| Front page, October 2026 | [front-page.png](screens/front-page.png) | `AlmanacFront.dc.html` | Three zips flagged |
+| Front page, October 2026 | [front-page.png](screens/front-page.png) | `AlmanacFront.dc.html` | Three zips flagged, and one no longer unusual |
 | Front page, July 2026 | [front-page-quiet-month.png](screens/front-page-quiet-month.png) | `AlmanacFrontQuiet.dc.html` | A month with nothing unusual |
 | Zip brief, 78213 | [brief-78213.png](screens/brief-78213.png) | `AlmanacBrief.dc.html` | Crime below its usual range for one month |
 | Zip brief, 78239 | [brief-78239-too-few-to-judge.png](screens/brief-78239-too-few-to-judge.png) | `AlmanacBriefSmall.dc.html` | Crime too few to judge; calls judged |
