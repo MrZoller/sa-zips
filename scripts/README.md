@@ -111,6 +111,7 @@ These ran once and will not run again as they stand.
 - `receipt_types.py` brought the receipt mockup's "What drove it" in line with the built page: every type that averages 30 a month, and a sentence from the templates.
 - `mock_small_numbers.py` reworded the mockups that said a measure under 30 a month is never called out, brought three lines of the methods mockup up to date, and took three sample rows of plain names off it to stay inside the canvas.
 - `mock_list_and_hours.py` rewrote two sections of both brief mockups from the pinned call tables: the list of kinds of call, folded after eight rows, and the chart of waits by hour, with the slowest hour in ink.
+- `mock_police_calls.py` gave the 78213 brief mockup's section on calls the layout of 78239's: headed "Police calls", with the month's totals over the chart. It can be run again.
 - `mock_brief_page.py` brought the two brief mockups in line with each other where building one page for both showed they differed: the order of "How to read this", one line of it on 78239, and the height of 78239's charts of months. It can be run again.
 - `mock_kinds.py` wrote the list of every kind of call under "Is this month unusual?" on both brief mockups, from the engine and the pinned counts by kind, in place of the seven groups put together by hand. It can be run again.
 - `mock_follow_ups.py` added the "No longer unusual" row to the October front page, the request for ideas to the About and FAQ pages, and the print link beside Share.

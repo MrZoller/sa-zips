@@ -220,7 +220,6 @@ WHEN.update({
     "brief.chart.alt_inside": "Read aloud in place of the chart, when the month is inside the usual range.",
     "brief.chart.alt_above": "Read aloud in place of the chart, when the month is above the usual range.",
     "brief.chart.alt_below": "Read aloud in place of the chart, when the month is below the usual range.",
-    "brief.chart.caption": "Under the chart, on a brief that opens with five sentences.",
     "brief.over.none": "No timed non-emergency call waited more than an hour.",
     "brief.over.one_in": "Some did: the share is given as 1 in so many, to the nearest whole number.",
     "brief.over.most": "More than two in three did.",
@@ -240,7 +239,7 @@ WHEN.update({
 for last, last_said in (("inside", "inside the range"), ("above", "above the range"), ("below", "below the range")):
     for this, this_said in (("inside", "inside it"), ("above", "above it"), ("below", "below it")):
         if (last, this) != ("inside", "inside"):
-            WHEN[f"brief.chart.pair.{last}_{this}"] = f"After the caption: last month was {last_said}, and this month is {this_said}."
+            WHEN[f"brief.chart.pair.{last}_{this}"] = f"Under the chart: last month was {last_said}, and this month is {this_said}."
 
 
 def brief_tables() -> brief.Tables:
@@ -343,8 +342,7 @@ def examples(words: sentences.Words) -> dict:
     for month in months.span(edition.first_judgeable(calls), calls.last):
         for zip_code, verdict in sorted(edition.build(calls, month).zips.items()):
             keep(sentences.chart_alt(words, verdict, max(calls.first, months.shift(month, -24))), f"{zip_code}, {months.name(month)}")
-            for line in sentences.chart_caption(words, verdict):
-                keep(line, f"{zip_code}, {months.name(month)}")
+            keep(sentences.chart_pair(words, verdict), f"{zip_code}, {months.name(month)}")
     # The rest of a brief's page, for the two zips whose call tables are pinned.
     tables = brief_tables()
     for zip_code in ("78239", given["zip"]):

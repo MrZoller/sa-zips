@@ -148,11 +148,8 @@ class TheSentences(unittest.TestCase):
         self.assertEqual(said(None), "Too few calls here have a recorded wait to set beside the city's.")
 
     def test_under_the_chart_the_two_black_bars_are_placed(self):
-        said = [line.text for line in sentences.chart_caption(WORDS, BRIEFS["78213"].calls)]
-        self.assertEqual(said, ["Calls a day, by month. The dashed lines mark the usual range, which for October is 1,993 to 2,453 calls. "
-                                "The two black bars are September and October.", "September dipped below the range, and October is back inside."])
-        # Both inside: the caption says what the chart shows and adds nothing.
-        self.assertEqual([line.key for line in sentences.chart_caption(WORDS, BRIEFS["78239"].calls)], ["brief.chart.caption"])
+        self.assertEqual(sentences.chart_pair(WORDS, BRIEFS["78213"].calls).text, "September dipped below the range, and October is back inside.")
+        self.assertIsNone(sentences.chart_pair(WORDS, BRIEFS["78239"].calls))     # both inside: the chart needs no line under it
 
     def test_the_slowest_hour_can_be_marked_for_bold(self):
         by_hour = BRIEFS["78213"].waited.by_hour
@@ -183,10 +180,12 @@ class Brief78213(unittest.TestCase):
 
     def test_calls_by_month(self):
         calls = self.page["calls"]
-        self.assertEqual((calls["heading"], calls["status"]), ("Is this month unusual?", {"side": "inside", "label": "Inside its usual range"}))
-        self.assertIsNone(calls["cells"])            # this mockup gives the month's totals in its five sentences
-        self.assertEqual(calls["caption"], "Calls a day, by month. The dashed lines mark the usual range, which for October is 1,993 to 2,453 calls. "
-                                           "The two black bars are September and October. September dipped below the range, and October is back inside.")
+        self.assertEqual((calls["heading"], calls["status"]), ("Police calls", {"side": "inside", "label": "Inside its usual range"}))
+        self.assertEqual(calls["intro"], "Calls to San Antonio police. A call is a request for police, not a confirmed crime. The dashed lines mark the usual range.")
+        self.assertEqual(calls["cells"], [{"label": "Calls in October", "value": "2,041", "note": "usual 1,993 to 2,453"},
+                                          {"label": "Against last October", "value": "Down 17%", "note": "city down 5%"}])
+        # One line under the chart, because September's bar is under the range and the totals do not say so.
+        self.assertEqual(calls["caption"], "September dipped below the range, and October is back inside.")
         chart = calls["chart"]
         self.assertEqual([bar["height"] for bar in chart["bars"]],
                          [114, 119, 118, 96, 98, 108, 104, 101, 100, 97, 93, 100, 104, 99, 94, 92, 98, 88, 90, 95, 95, 86, 84, 81, 86])
@@ -248,7 +247,8 @@ class Brief78213(unittest.TestCase):
         self.assertEqual(look["lead"], "These figures show what was counted. They cannot say why. Here is where to take a question.")
         self.assertEqual([link["label"] for link in look["saffe"]], ["SAFFE officers, Central substation", "SAFFE officers, North substation"])
         self.assertEqual([line.split(" ")[0] + " " + line.split(" ")[1] for line in self.page["read"]],
-                         ["A call", '"Usual range"', '"Unusual" means', "Waits cover", '"No report"'])
+                         ['"Usual range"', '"Unusual" means', "Waits cover", '"No report"'])
+        self.assertNotIn("A call is a request for police, not a confirmed crime.", self.page["read"])   # the section on calls has said it
         self.assertIn('Waits cover the 59% of calls with a recorded arrival. "Typical" means the median.', self.page["read"])
         self.assertEqual(self.page["dates"][0], "Records through October 31, 2026, as pulled from the city's files on November 24, 2026.")
 
@@ -265,7 +265,7 @@ class Brief78239(unittest.TestCase):
             "That is inside this zip's usual range of 17 to 37, but counts this small swing too much to judge. Last October had 19, and nine more reports would read as a 47% jump.",
             "So crime here is called out only when a change is more than luck could explain. Police calls are frequent enough to judge, and October's 284 were inside their usual range."])
 
-    def test_calls_by_month_with_the_months_totals(self):
+    def test_calls_by_month_is_laid_out_the_same(self):
         calls = self.page["calls"]
         self.assertEqual((calls["heading"], calls["status"]["label"], calls["caption"]), ("Police calls", "Inside its usual range", None))
         self.assertEqual(calls["intro"], "Calls to San Antonio police. A call is a request for police, not a confirmed crime. The dashed lines mark the usual range.")
@@ -300,8 +300,7 @@ class Brief78239(unittest.TestCase):
         self.assertEqual(read[0], '"Too few to judge" means the zip averages fewer than 30 a month of that measure, so luck alone swings its counts a long way. '
                                   "It is called out only when a change is more than luck could explain. "
                                   "Here that covers reported crime and the kinds of call listed as too few, not calls as a whole.")
-        self.assertEqual(len(read), 5)
-        self.assertNotIn("A call is a request for police, not a confirmed crime.", read)     # the section on calls has said it
+        self.assertEqual(read[1:], PAGES["78213"]["read"][:2] + ['Waits cover the 66% of calls with a recorded arrival. "Typical" means the median.'] + PAGES["78213"]["read"][3:])
 
 
 class ThePages(unittest.TestCase):

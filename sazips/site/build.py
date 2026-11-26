@@ -297,20 +297,17 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     else:
         opening = {"sentences": lead}
 
-    # Calls by month. The two mockups lay this section out differently, and each kind of brief follows its own (docs/spec.md, Open questions).
+    # Calls by month, laid out like "Reported crime": the month's totals, then the chart, then every kind of call.
     chart = long_chart(tables.calls.by_zip[zip_code], v, tables.calls.first)
-    calls = {"status": {"side": v.status, "label": page["status"][v.status]},
+    against = change(v.this.count, v.year_ago, page["calls"]) or page["calls"]["no_calls_then"]
+    calls = {"heading": page["calls"]["heading"], "status": {"side": v.status, "label": page["status"][v.status]}, "intro": page["calls"]["intro"],
+             "cells": [{"label": page["calls"]["count"].format(month=name), "value": words.number(v.this.count),
+                        "note": page["calls"]["usual"].format(low=words.number(v.this.usual_low), high=words.number(v.this.usual_high))},
+                       {"label": page["calls"]["against"].format(month=name), "value": against,
+                        "note": change(b.city_calls.this.count, b.city_calls.year_ago, page["calls"], "city_") or ""}],
              "chart": {"alt": said["chart_alt"].text, "bars": chart["bars"], "band_bottom": chart["band_bottom"], "band_height": chart["band_height"],
-                       "axis": [words.month_year(m, short=True) for m in chart["months"]]}}
-    if b.small:
-        against = change(v.this.count, v.year_ago, page["calls"]) or page["calls"]["no_calls_then"]
-        calls.update(heading=page["calls"]["heading"], intro=page["calls"]["intro"], caption=None, cells=[
-            {"label": page["calls"]["count"].format(month=name), "value": words.number(v.this.count),
-             "note": page["calls"]["usual"].format(low=words.number(v.this.usual_low), high=words.number(v.this.usual_high))},
-            {"label": page["calls"]["against"].format(month=name), "value": against,
-             "note": change(b.city_calls.this.count, b.city_calls.year_ago, page["calls"], "city_") or ""}])
-    else:
-        calls.update(heading=page["calls"]["question"], intro=None, cells=None, caption=" ".join(line.text for line in said["caption"]))
+                       "axis": [words.month_year(m, short=True) for m in chart["months"]]},
+             "caption": said["pair"].text if said["pair"] else None}
 
     # Every kind of call, in up to four parts. A part shows its first eight rows and opens the rest in place.
     def kind_row(listed, place: int) -> dict:

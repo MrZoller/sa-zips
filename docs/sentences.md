@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 128 of the 191 sentences have been needed so far. The rest are marked "not needed yet".
+- 127 of the 190 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -855,55 +855,49 @@ Not needed yet.
 
 78264, October 2026: Police calls a day, by month, from October 2024 to October 2026. October 2026 had 137 calls, below the usual range of 156 to 220.
 
-**Under the chart, on a brief that opens with five sentences.** `brief.chart.caption`
-
-> Calls a day, by month. The dashed lines mark the usual range, which for {month} is {low} to {high} calls. The two black bars are {last_month} and {month}.
-
-78758, October 2026: Calls a day, by month. The dashed lines mark the usual range, which for October is 0 to 0 calls. The two black bars are September and October.
-
-**After the caption: last month was below the range, and this month is inside it.** `brief.chart.pair.below_inside`
+**Under the chart: last month was below the range, and this month is inside it.** `brief.chart.pair.below_inside`
 
 > {last_month} dipped below the range, and {month} is back inside.
 
 78261, October 2026: September dipped below the range, and October is back inside.
 
-**After the caption: last month was above the range, and this month is inside it.** `brief.chart.pair.above_inside`
+**Under the chart: last month was above the range, and this month is inside it.** `brief.chart.pair.above_inside`
 
 > {last_month} rose above the range, and {month} is back inside.
 
 78254, October 2026: September rose above the range, and October is back inside.
 
-**After the caption: last month was inside the range, and this month is below it.** `brief.chart.pair.inside_below`
+**Under the chart: last month was inside the range, and this month is below it.** `brief.chart.pair.inside_below`
 
 > {month} fell below the range. {last_month} was inside it.
 
 78264, October 2026: October fell below the range. September was inside it.
 
-**After the caption: last month was inside the range, and this month is above it.** `brief.chart.pair.inside_above`
+**Under the chart: last month was inside the range, and this month is above it.** `brief.chart.pair.inside_above`
 
 > {month} rose above the range. {last_month} was inside it.
 
 78758, October 2026: October rose above the range. September was inside it.
 
-**After the caption: last month was below the range, and this month is below it.** `brief.chart.pair.below_below`
+**Under the chart: last month was below the range, and this month is below it.** `brief.chart.pair.below_below`
 
 > Both months are below the range.
 
 78240, October 2026: Both months are below the range.
 
-**After the caption: last month was above the range, and this month is above it.** `brief.chart.pair.above_above`
+**Under the chart: last month was above the range, and this month is above it.** `brief.chart.pair.above_above`
 
 > Both months are above the range.
 
 78154, October 2026: Both months are above the range.
 
-**After the caption: last month was below the range, and this month is above it.** `brief.chart.pair.below_above`
+**Under the chart: last month was below the range, and this month is above it.** `brief.chart.pair.below_above`
 
 > {last_month} was below the range, and {month} is above it.
 
 78219, February 2025: January was below the range, and February is above it.
 
-**After the caption: last month was above the range, and this month is below it.** `brief.chart.pair.above_below`
+**Under the chart: last month was above the range, and this month is below it.** `brief.chart.pair.above_below`
 
 > {last_month} was above the range, and {month} is below it.
 
@@ -1312,7 +1306,7 @@ Parts that the sentences above are filled with.
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
 
-- Fixed text: 137 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Fixed text: 136 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering.
 - Plain names for 80 of the city's kinds of call, so far: 911 hang-up for 911 Hang Up; Abandoned vehicle for Abandoned Vehicle; Major crash for Accident Major; Minor crash for Accident Minor; Crash on private property for Accident Private Property; Animal bite in progress for Animal Bite in Progress; Animal related for Animal Related; Assault for Assault; Assault in progress for Assault In Progress; Assist the public for Assist the Public; Automatic crash alert for Automatic Crash Alert; Burglary for Burglary; Burglary in progress for Burglary (In Progress); Burglar alarm for Burglary Alarm; Vehicle break-in for Burglary Vehicle; Vehicle break-in in progress for Burglary Vehicle In Progress; Criminal mischief for Criminal Mischief; Criminal mischief in progress for Criminal Mischief In Progres; DWI for DWI; Disturbance for Disturbance; Disturbance with a gun for Disturbance (Gun Involved); Disturbance with a knife for Disturbance (Knife Involved); Barking dog for Disturbance Barking Dog; Family disturbance for Disturbance Family; Fireworks for Disturbance Fireworks; Loud music for Disturbance Loud Music; Neighbor disturbance for Disturbance Neighbor; Drunk person for Drunk; Family violence for Family Violence; Fight for Fight; Fire for Fire; Forgery for Forgery; Holdup alarm in progress for Holdup Alarm In Progress; Homeless camp for Homeless Camp; Homeless related for Homeless Related; Homeless welfare check for Homeless Welfare Check; Identity theft for ID Theft; Information for Information; Injured or sick person for Injured/Sick Person; Lewd conduct for Lewd Conduct; Mental health disturbance for Mental Health Disturbance; Mental health, in progress for Mental Health In Progress; Mental health, routine for Mental Health Routine; Miscellaneous for Miscellaneous; Missing person, endangered for Missing Person - Endangered; Missing person or runaway for Missing Person/Runaway; On-site activity for On Site Activity; Ordinance violation for Ordinance Violation; Overdose in progress for Overdose In Progress; Parking inspection for PARKING INSPECTION; Panhandling for Panhandler; Patrol-by for Patrol By; Prisoner transport for Prisoner Transport; Found property for Property Found; Lost property for Property Lost; Prowler for Prowler; Recovered stolen property for Recovered Stolen Property; Shooting for Shooting; Shooting in progress for Shooting In Progress; Shoplifting for Shoplifting; Shoplifting in progress for Shoplifting In Progress; Shots fired or heard for Shot Fired/Heard; Shots fired, just occurred for Shots Fired Just Occurred; Suspicious person for Suspicious Person; Suspicious person with a gun for Suspicious Person with Gun; Suspicious person with a knife for Suspicious Person with Knife; Suspicious vehicle for Suspicious Vehicle; Theft for Theft; Theft in progress for Theft In Progress; Stolen vehicle for Theft of Vehicle; Vehicle theft in progress for Theft of Vehicle In Progress; Threats for Threats; Traffic related for Traffic Related; Traffic stop for Traffic Stop; Traffic violation for Traffic Violation; Protective order violation for Violation of Protective Order; Visitation violation for Visitation Violation; Wanted person for Wanted Person; Welfare check for Welfare Check; Wrong-way driver for Wrong Way Driver.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.

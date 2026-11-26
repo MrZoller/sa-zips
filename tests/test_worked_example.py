@@ -562,7 +562,7 @@ class TheListOn78239(unittest.TestCase):
 
 
 class KindsOfCallInOctober(unittest.TestCase):
-    """ "Is this month unusual?" on a brief: every kind of call the city defines, judged, with none grouped by hand.
+    """The list of kinds under "Police calls" on a brief: every kind of call the city defines, judged, with none grouped by hand.
 
     Decided November 26, 2026. Until then the 78213 mockup judged seven groups put together for it.
     """

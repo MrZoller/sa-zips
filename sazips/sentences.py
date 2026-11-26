@@ -544,13 +544,11 @@ def chart_alt(words: Words, v: rules.Verdict, first: str) -> Line:
     return words.line(f"brief.chart.alt_{v.this.side}", first=words.month_year(first), last=words.month_year(v.this.month), calls=calls, **usual(words, v.this))
 
 
-def chart_caption(words: Words, v: rules.Verdict) -> list:
-    """Under that chart: what it shows, then where its two black bars sit against the range, unless both are inside."""
-    named = {"month": words.month(v.this.month), "last_month": words.month(v.last.month)}
-    lines = [words.line("brief.chart.caption", **named, **usual(words, v.this))]
-    if (v.last.side, v.this.side) != (rules.INSIDE, rules.INSIDE):
-        lines.append(words.line(f"brief.chart.pair.{v.last.side}_{v.this.side}", **named))
-    return lines
+def chart_pair(words: Words, v: rules.Verdict) -> Line | None:
+    """Under the chart of calls by month: where its two black bars sit against the range. None when both are inside."""
+    if (v.last.side, v.this.side) == (rules.INSIDE, rules.INSIDE):
+        return None
+    return words.line(f"brief.chart.pair.{v.last.side}_{v.this.side}", month=words.month(v.this.month), last_month=words.month(v.last.month))
 
 
 def over_an_hour(words: Words, reading) -> Line | None:
@@ -582,16 +580,15 @@ def against_city(words: Words, here, city) -> Line:
 def read_lines(words: Words, b) -> list:
     """ "How to read this", at the foot of a brief: a list of lines, each a list of the sentences it joins.
 
-    The terms come in the order the page uses them. A brief whose crime is too few to judge says what that means and
-    what it covers here, and its section on calls has already said that a call is not a crime. Where the zip stops
-    and another police force begins is said with the map, which is not built yet.
+    The terms come in the order the page uses them. A brief whose crime is too few to judge starts with what that
+    means and what it covers here. What a call is has been said in the section on calls. Where the zip stops and
+    another police force begins is said with the map, which is not built yet.
     """
     fixed = lambda name: Line(f"ui.brief.read.{name}", words.raw(f"ui.brief.read.{name}"))
+    lines = []
     if b.small:
         here = ("crime" if b.calls.judged else "all") + ("_kinds" if b.kinds.few else "")
-        lines = [[fixed("few"), words.line(f"brief.read.here.{here}")]]
-    else:
-        lines = [[fixed("call")]]
+        lines.append([fixed("few"), words.line(f"brief.read.here.{here}")])
     lines += [[fixed("usual")], [fixed("unusual")]]
     if b.timed is not None:
         lines.append([words.line("brief.read.waits", percent=int(b.timed * 100 + Fraction(1, 2)))])
@@ -610,7 +607,7 @@ def brief_page(words: Words, b) -> dict:
     return {
         "lead": lead,
         "chart_alt": chart_alt(words, b.calls, months.shift(b.month, -24)),
-        "caption": chart_caption(words, b.calls),
+        "pair": chart_pair(words, b.calls),
         "over": over_an_hour(words, wait),
         "hours": hours(words, b.waited.by_hour),
         "ended": ended(words, b.listing),
