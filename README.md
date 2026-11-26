@@ -2,7 +2,7 @@
 
 SA Zips turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal, and every claim has a receipt one tap behind it.
 
-**Status, November 25, 2026: designed, and building has started.** The spec and the mockups are done. A daily watch on the city's files is running. The rules engine reproduces the spec's worked example, the sentences come from templates, and the first page, the citywide front page, is built from them and matches its mockup. The rest of the pages and the monthly job that publishes them are not built yet.
+**Status, November 25, 2026: designed, and building has started.** The spec and the mockups are done. A daily watch on the city's files is running. The rules engine reproduces the spec's worked example, the sentences come from templates, and the first pages, the citywide front page and the receipt behind each flag, are built from them and match their mockups. The zip briefs and the monthly job that publishes it all are not built yet.
 
 ![The front page, a zip brief and a receipt](design/screens/overview.png)
 
@@ -51,17 +51,18 @@ python -m sazips tests/fixtures/counts-2026-11-25/offenses.csv 2026-10
 
 The first line prints October 2026 as the rule sees it: the city, the three flagged zips and the nine outside their usual range. The table of counts has three columns, zip, month and count, which is what the daily watch records. To judge the latest counts, check out the `watch-data` branch and point the engine at `counts/offenses.csv` or `counts/calls.csv`.
 
-## Building the front page
+## Building the front page and its receipts
 
 The pages are laid out with Jinja2, the one thing to install.
 
 ```
 pip install -r requirements-site.txt
-python -m sazips.site tests/fixtures/counts-2026-11-25/offenses.csv tests/fixtures/areas-2026-11-25/areas.csv 2026-10 --pulled 2026-11-24 --latest
+python -m sazips.site tests/fixtures/counts-2026-11-25/offenses.csv tests/fixtures/areas-2026-11-25/areas.csv 2026-10 --pulled 2026-11-24 --latest \
+    --types tests/fixtures/types-2026-11-25/worked-examples.csv --reports tests/fixtures/reports-2026-11-25/reports.csv
 python -m unittest discover -s tests -t .
 ```
 
-The second line writes October's front page under `build/`, which git ignores: the page, its map, the stylesheet and the one small script. Add `--fonts scripts/render/node_modules/@fontsource-variable` to copy in the three typefaces after `npm install` in `scripts/render`. The third line runs every test for the engine, the sentences and the page.
+The second line writes October's front page under `build/`, which git ignores: the page, its map, the stylesheet and the one small script. With the two tables after `--types` and `--reports`, it also writes a receipt for each of the three flagged zips, and each receipt's copy as plain text. Add `--fonts scripts/render/node_modules/@fontsource-variable` to copy in the three typefaces after `npm install` in `scripts/render`. The third line runs every test for the engine, the sentences and the page.
 
 `scripts/compare_page.py` sets a built page beside its mockup and marks every pixel that differs.
 
@@ -110,7 +111,7 @@ python scripts/flag_fixes.py
 The phases are set out in the [spec](docs/spec.md#phases). In short:
 
 1. Settle the remaining open questions, and let the daily watch build a record of how the city's files change.
-2. Build version 1: offenses and calls, zips and the city, in English and Spanish. The rules engine, the sentences and the front page are done; the zip brief is next.
+2. Build version 1: offenses and calls, zips and the city, in English and Spanish. The rules engine, the sentences, the front page and the receipts are done; the zip brief is next.
 3. Run two or three monthly cycles quietly, to see how much the city revises its files, before sharing the site widely.
 
 ## About

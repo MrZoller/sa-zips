@@ -44,6 +44,12 @@ def percent(this: int, base: int) -> int:
     return int(Fraction(abs(this - base) * 100, base) + Fraction(1, 2))
 
 
+def rate(value: Fraction) -> str:
+    """A count per day with one decimal, halves rounded up: "13.3"."""
+    tenths = int(Fraction(value) * 10 + Fraction(1, 2))
+    return f"{tenths // 10}.{tenths % 10}"
+
+
 def minutes(seconds: int) -> int:
     """Seconds as whole minutes, halves rounded up."""
     return (int(seconds) + 30) // 60
@@ -87,6 +93,25 @@ class Words:
 
     def month(self, month: str) -> str:
         return self.raw("months.names")[months.split(month)[1] - 1]
+
+    def month_year(self, month: str, short: bool = False) -> str:
+        """ "September 2026", or "Sep 2026" for an axis."""
+        year, number = months.split(month)
+        name = self.raw("months.short.names" if short else "months.names")[number - 1]
+        return self.raw("dates.month").format(month=name, year=year)
+
+    def days(self, first: str, last: str) -> str:
+        """A run of days between two months, first day to last: "September 1 to October 31, 2026"."""
+        (first_year, first_month), (last_year, last_month) = months.split(first), months.split(last)
+        names = self.raw("months.names")
+        if first_year == last_year:
+            return self.raw("dates.span_year").format(first_month=names[first_month - 1], first_day=1, last_month=names[last_month - 1],
+                                                      last_day=months.days_in(last), year=last_year)
+        return self.raw("dates.span").format(first=self.day(f"{first}-01"), last=self.day(f"{last}-{months.days_in(last):02d}"))
+
+    def offense(self, city_name: str) -> dict:
+        """The site's plain name for one of the city's offense groups, as a label and inside a sentence."""
+        return self.raw("names.offenses").get(city_name, {"label": city_name, "said": city_name})
 
     def day(self, iso: str) -> str:
         """"2026-10-31" as the language writes a date."""
@@ -234,6 +259,124 @@ def front_page(words: Words, ed: Edition) -> dict:
 
 def dates(words: Words, last_day: str, pulled: str) -> list:
     return [words.line("dates.records", last_day=words.day(last_day), pulled=words.day(pulled)), words.line("dates.changes")]
+
+
+# --------------------------------------------------------------------- receipt
+
+def gap(v: rules.Verdict, side: str) -> Fraction:
+    """How far this month's count sits from the 12-month average, toward the flag's side, in records."""
+    away = v.average_per_day * months.days_in(v.this.month) - v.this.count
+    return away if side == rules.LOW else -away
+
+
+def extreme(v: rules.Verdict, series: dict, first: str) -> bool:
+    """Whether last month and this month are the two lowest (or highest) on record, counted per day."""
+    per_day = lambda m: Fraction(int(series.get(m, 0)), months.days_in(m))
+    pair = [per_day(v.last.month), per_day(v.this.month)]
+    rest = [per_day(m) for m in months.span(first, months.shift(v.this.month, -2))]
+    if not rest:
+        return False
+    return max(pair) < min(rest) if v.status == rules.LOW else min(pair) > max(rest)
+
+
+def drove(words: Words, v: rules.Verdict, types: list) -> list:
+    """ "What drove it": `types` is a list of (the city's name for a type of offense, its Verdict) for one zip and month."""
+    side = v.status
+    away, toward = (rules.ABOVE, rules.HIGH), (rules.BELOW, rules.LOW)
+    if side == rules.HIGH:
+        away, toward = toward, away
+    judged = sorted(((name, t) for name, t in types if t.judged), key=lambda pair: (-gap(pair[1], side), pair[0]))
+    if not judged:
+        return [words.line("receipt.types.none")]
+    said = lambda names: capital(words.listed(words.offense(name)["said"] for name in names))
+    month, last_month = words.month(v.this.month), words.month(v.last.month)
+    top_name, top = judged[0]
+    most = 2 * gap(top, side) > gap(v, side) > 0
+    lines = [words.line(f"receipt.types.most.{side}", type=words.offense(top_name)["said"]) if most
+             else words.line(f"receipt.types.most.{side}_none")]
+    outside = [name for name, t in judged if t.status in toward]
+    if outside:
+        lines.append(words.line(f"receipt.types.outside.{side}.{'one' if len(outside) == 1 else 'other'}", Types=said(outside), month=month))
+        before = [name for name, t in judged if t.status in toward and t.last.side == toward[0]]
+        if before:
+            key = ("it" if len(outside) == 1 else "both" if len(outside) == 2 else "all") if len(before) == len(outside) else \
+                  ("one" if len(before) == 1 else "other")
+            lines.append(words.line(f"receipt.types.before.{side}.{key}", Types=said(before), count=words.count(len(before)), last_month=last_month))
+    against = [name for name, t in judged if t.status in away]
+    if against:
+        lines.append(words.line(f"receipt.types.against.{side}.{'one' if len(against) == 1 else 'other'}", Types=said(against), month=month))
+    return lines
+
+
+def receipt(words: Words, zip_code: str, v: rules.Verdict, series: dict, first: str, types: list, reports: int | None, pulled: str) -> dict:
+    """Every filled sentence on the receipt of a flagged zip. `series` is the zip's monthly counts, `first` the first month on record."""
+    side = v.status
+    month, last_month = words.month(v.this.month), words.month(v.last.month)
+    span = [m for m, _ in v.baseline]
+    judged = sorted(((name, t) for name, t in types if t.judged), key=lambda pair: (-gap(pair[1], side), pair[0]))
+    low, high = rate(v.low_per_day), rate(v.high_per_day)
+    counted = [words.line("receipt.counted.what", zip=zip_code, days=words.days(v.last.month, v.this.month)), words.line("receipt.counted.per_day")]
+    if reports:
+        counted.append(words.line("receipt.counted.reports", month=month, count=words.number(v.this.count), reports=words.number(reports)))
+    last_day = f"{v.this.month}-{months.days_in(v.this.month):02d}"
+    mind = [words.line(f"receipt.mind.{side}")]
+    if zip_code in words.raw("places"):
+        mind.append(words.line(f"places.{zip_code}"))
+    mind.append(words.line("receipt.mind.changes"))
+    return {
+        "headline": words.line("receipt.headline.flagged", zip=zip_code, month=month, **usual(words, v.this)),
+        "last": words.line(f"receipt.last.{side}", last_month=last_month, **usual(words, v.last)),
+        "chart_alt": words.line("receipt.chart.alt", zip=zip_code, first=words.month_year(span[0]), last=words.month_year(v.this.month),
+                                low=low, high=high, last_month=words.month_year(v.last.month), last_rate=rate(v.last.per_day),
+                                month=words.month_year(v.this.month), rate=rate(v.this.per_day)),
+        "chart_caption": words.line("receipt.chart.caption", low=low, high=high, last_month=last_month, month=month),
+        "table": words.line("receipt.chart.table", first=words.month_year(span[0]), last=words.month_year(span[-1])),
+        "why": words.line(f"receipt.why.{side}", last_month=last_month, month=month, average=rate(v.average_per_day)),
+        "extreme": words.line(f"receipt.why.{'lowest' if side == rules.LOW else 'highest'}", first=words.month_year(first))
+                   if extreme(v, series, first) else None,
+        "types_label": words.line("receipt.types.label", month=month),
+        "types": [{"name": words.offense(name)["label"], "usual": words.raw("receipt.types.usual").format(**usual(words, t.this)),
+                   "count": words.number(t.this.count)} for name, t in judged],
+        "listed": words.line("receipt.types.listed") if judged else None,
+        "drove": drove(words, v, types),
+        "counted": counted,
+        "source": words.line("receipt.source.credit", records=dates(words, last_day, pulled)[0].text),
+        "open": words.line("receipt.source.open", count=words.number(v.last.count + v.this.count)),
+        "mind": mind,
+        "computed": words.line("receipt.foot.computed", pulled=words.day(pulled)),
+    }
+
+
+def look_further(words: Words, zip_code: str, areas: list, page: str) -> dict:
+    """The words of the "Look further" block. `areas` is the one or two patrol areas the zip's row names; `page` is "receipt" or "brief"."""
+    names = [words.raw("areas.names").get(area, area.title()) for area in areas]
+    if not names:
+        who = words.line("look.who.none")
+    elif len(names) == 1:
+        who = words.line("look.who.one", zip=zip_code, a=names[0])
+    else:
+        who = words.line("look.who.two", zip=zip_code, a=names[0], b=names[1])
+    return {"lead": words.line(f"look.lead.{page}"), "who": who, "copy": words.line(f"look.copy.{page}"),
+            "saffe": [(area, words.raw("look.who.saffe").format(a=name)) for area, name in zip(areas, names)]}
+
+
+def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, address: str) -> str:
+    """The receipt as plain text: what its copy button copies, and the file beside the page."""
+    t = words.raw("receipt.text")
+    span = [m for m, _ in v.baseline]
+    months_line = t["months"].format(items=words.raw("lists.comma").join(
+        t["month"].format(month=words.month_year(m, short=True), rate=rate(Fraction(n, months.days_in(m)))) for m, n in v.baseline))
+    lines = [t["title"].format(zip=zip_code, month=words.month_year(v.this.month)), "",
+             t["status"].format(status=capital(v.words)) + " " + said["headline"].text + " " + said["last"].text,
+             said["why"].text + (" " + said["extreme"].text if said["extreme"] else ""), months_line]
+    if said["types"]:
+        lines.append(t["types"].format(month=words.month(v.this.month), items="; ".join(
+            t["type"].format(name=row["name"], count=row["count"], low=row["usual"].split(" ")[1], high=row["usual"].split(" ")[-1]) for row in said["types"])))
+    lines.append(" ".join(line.text for line in said["drove"]))
+    lines += ["", " ".join(line.text for line in said["counted"]), t["rule"],
+              t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
+              said["source"].text, "", t["address"].format(address=address)]
+    return "\n".join(lines) + "\n"
 
 
 # ----------------------------------------------------------------------- brief

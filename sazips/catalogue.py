@@ -14,6 +14,7 @@ import csv
 import json
 from pathlib import Path
 
+from . import areas as areas_module
 from . import counts, edition, months, rules, sentences
 
 FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
@@ -23,8 +24,11 @@ BRIEF = FIXTURES / "brief-78213-2026-10.json"
 PULLED = "2026-11-25"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
-BLOCKS = ("numbers.", "months.", "dates.day", "change.", "city_change.", "fractions.", "things.", "lists.", "brief.kinds.item.",
-          "front.map.alt_high", "front.map.alt_low", "areas.")
+BLOCKS = ("numbers.", "months.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
+          "brief.kinds.item.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.types.usual", "receipt.count.",
+          "names.", "places.", "look.who.saffe")
+REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
+AREAS = FIXTURES / "areas-2026-11-25" / "areas.csv"
 FIXED = "ui."    # words that do not change with the figures: labels, headings and the footer
 
 SECTIONS = [
@@ -39,6 +43,16 @@ SECTIONS = [
     ("front.rest.", "Front page: everything else"),
     ("front.map.", "Front page: the map, in words"),
     ("front.bars.", "Front page: the small chart, in words"),
+    ("receipt.headline.", "Receipt: the claim"),
+    ("receipt.last.", "Receipt: last month"),
+    ("receipt.chart.", "Receipt: the chart"),
+    ("receipt.why.", "Receipt: why it was flagged"),
+    ("receipt.types.", "Receipt: what drove it, by type of offense"),
+    ("receipt.counted.", "Receipt: what was counted"),
+    ("receipt.source.", "Receipt: the source"),
+    ("receipt.mind.", "Receipt: keep in mind"),
+    ("receipt.foot.", "Receipt: the foot of the page"),
+    ("look.", "Look further, on a brief or a receipt"),
     ("brief.crime.", "Brief, sentence 1: reported crime"),
     ("brief.calls.", "Brief, sentence 2: police calls"),
     ("brief.kinds.", "Brief, sentence 3: kinds of call"),
@@ -106,6 +120,49 @@ WHEN = {
     "dates.records": "On every page.",
     "dates.changes": "On every page, after the line above.",
 }
+WHEN.update({
+    "receipt.headline.flagged": "At the top of every receipt.",
+    "receipt.chart.alt": "Read aloud in place of the chart.",
+    "receipt.chart.caption": "Under the chart.",
+    "receipt.chart.table": "Over the table of the 12 months.",
+    "receipt.types.label": "Over the list of types.",
+    "receipt.types.none": "No type of offense averages 30 a month in the zip.",
+    "receipt.types.listed": "Under the list, whenever a type is listed.",
+    "receipt.counted.what": "On every receipt.",
+    "receipt.counted.per_day": "On every receipt.",
+    "receipt.counted.reports": "When the number of police reports behind the month is known.",
+    "receipt.source.credit": "On every receipt.",
+    "receipt.source.open": "On the button that opens the two months' records at the city.",
+    "receipt.mind.changes": "On every receipt, last.",
+    "receipt.foot.computed": "On every receipt.",
+    "look.lead.receipt": "On a receipt.",
+    "look.lead.brief": "On a brief.",
+    "look.who.one": "The zip's row names one patrol area.",
+    "look.who.two": "The zip's row names two patrol areas.",
+    "look.who.none": "The zip's patrol area has no page on the city's site to link to.",
+    "look.copy.receipt": "On a receipt, over the copy button.",
+    "look.copy.brief": "On a brief, over the copy button.",
+})
+for side, said in SIDE.items():
+    opposite, same_way = ("below", "above") if side == "high" else ("above", "below")
+    move = "drop" if side == "low" else "rise"
+    WHEN.update({
+        f"receipt.last.{side}": f"The zip is {said}.",
+        f"receipt.why.{side}": f"The zip is {said}.",
+        f"receipt.why.{side}est": f"Last month and this month are also the two {side}est on record.",
+        f"receipt.mind.{side}": f"The zip is {said}.",
+        f"receipt.types.most.{side}": f"The zip is {said}, and one type makes up more than half of the {move} from its 12-month average.",
+        f"receipt.types.most.{side}_none": f"The zip is {said}, and no type makes up more than half of the {move}.",
+        f"receipt.types.outside.{side}.one": f"One type is {same_way} its own usual range this month.",
+        f"receipt.types.outside.{side}.other": f"Two or more types are {same_way} their own usual range this month.",
+        f"receipt.types.before.{side}.it": f"The one type named was {same_way} its range last month too.",
+        f"receipt.types.before.{side}.both": f"Both types named were {same_way} their range last month too.",
+        f"receipt.types.before.{side}.all": f"All three or more types named were {same_way} their range last month too.",
+        f"receipt.types.before.{side}.one": f"Only one of the types named was {same_way} its range last month too.",
+        f"receipt.types.before.{side}.other": f"Some of the types named, two or more, were {same_way} their range last month too.",
+        f"receipt.types.against.{side}.one": f"One type is {opposite} its range while the zip is {said}.",
+        f"receipt.types.against.{side}.other": f"Two or more types are {opposite} their range while the zip is {said}.",
+    })
 for side, said in SIDE.items():
     opposite, same_way = ("below", "above") if side == "high" else ("above", "below")
     word = side
@@ -186,6 +243,24 @@ def examples(words: sentences.Words) -> dict:
             if zip_code in called.zips:
                 for line in sentences.small_brief(words, crime.zips[zip_code], called.zips[zip_code]):
                     keep(line, f"{zip_code}, {label}")
+    # Receipts, for the flagged zips whose counts by type are pinned, and the block that closes them.
+    types, reports, areas = counts.load_types(TYPES, "offenses"), counts.load_reports(REPORTS), areas_module.load(AREAS)
+    for month in months.span(edition.first_judgeable(offenses), offenses.last):
+        for zip_code in edition.build(offenses, month).flagged:
+            mine = [(name, rules.judge(series, month, offenses.first)) for (z, name), series in sorted(types.items()) if z == zip_code]
+            if mine:
+                verdict = rules.judge(offenses.by_zip[zip_code], month, offenses.first)
+                for value in sentences.receipt(words, zip_code, verdict, offenses.by_zip[zip_code], offenses.first, mine,
+                                               reports.get((zip_code, month)), PULLED).values():
+                    for line in value if isinstance(value, list) else [value]:
+                        if isinstance(line, sentences.Line):
+                            keep(line, f"{zip_code}, {months.name(month)}")
+    for zip_code in sorted(areas):
+        named = [area for area in areas_module.named(areas[zip_code]) if area != "DOWNTOWN"]
+        for page in ("receipt", "brief"):
+            for line in sentences.look_further(words, zip_code, named, page).values():
+                if isinstance(line, sentences.Line):
+                    keep(line, zip_code)
     given = brief_inputs()
     where = f"{given['zip']}, {months.name(given['month'])}"
     keep(sentences.kinds(words, given["call_kinds"]), where)
@@ -229,10 +304,12 @@ def render(language: str = "en") -> str:
                 out += ["Not needed yet.", ""]
     out += ["## Building blocks", "", "Parts that the sentences above are filled with.", ""]
     for key in words.keys():
-        if is_block(key) and not key.startswith(("numbers.", "months.", FIXED)):
+        if is_block(key) and not key.startswith(("numbers.", "months.", "names.", FIXED)):
             out.append(f"- `{key}`: {words.raw(key)}")
     fixed = [key for key in words.keys() if key.startswith(FIXED)]
     out += ["", f"- Fixed text: {len(fixed)} labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file."]
+    named = words.raw("names.offenses")
+    out += ["- Plain names for the city's offense groups, so far: " + "; ".join(f"{v['label']} for {k}" for k, v in named.items()) + "."]
     out += [f"- Numbers as words: {', '.join(words.raw('numbers.words'))}.", f"- Months: {', '.join(words.raw('months.names'))}.", ""]
     return "\n".join(out)
 

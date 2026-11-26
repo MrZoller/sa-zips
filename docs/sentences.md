@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 66 of the 95 sentences have been needed so far. The rest are marked "not needed yet".
+- 103 of the 146 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -306,6 +306,332 @@ Not needed yet.
 > Offenses a day in {zip} over fourteen months. The last two, {last_month} and {month}, are the highest.
 
 78235, October 2026: Offenses a day in 78235 over fourteen months. The last two, September and October, are the highest.
+
+## Receipt: the claim
+
+**At the top of every receipt.** `receipt.headline.flagged`
+
+> {zip} had {count} offenses reported in {month}. Its usual range is {low} to {high}.
+
+78240, October 2026: 78240 had 247 offenses reported in October. Its usual range is 269 to 334.
+
+## Receipt: last month
+
+**The zip is unusually low.** `receipt.last.low`
+
+> {last_month} was below its range too, with {count} against a usual {low} to {high}.
+
+78240, October 2026: September was below its range too, with 224 against a usual 261 to 323.
+
+**The zip is unusually high.** `receipt.last.high`
+
+> {last_month} was above its range too, with {count} against a usual {low} to {high}.
+
+78235, October 2026: September was above its range too, with 62 against a usual 22 to 60.
+
+## Receipt: the chart
+
+**Read aloud in place of the chart.** `receipt.chart.alt`
+
+> Offenses reported a day in {zip}, each month from {first} to {last}. The first twelve months ranged from {low} to {high} a day. {last_month} was {last_rate} and {month} was {rate}.
+
+78240, October 2026: Offenses reported a day in 78240, each month from September 2025 to October 2026. The first twelve months ranged from 8.7 to 10.8 a day. September 2026 was 7.5 and October 2026 was 8.0.
+
+**Under the chart.** `receipt.chart.caption`
+
+> Offenses a day, by month. The dashed lines mark the usual range, {low} to {high} a day. The last two bars are {last_month} and {month}.
+
+78240, October 2026: Offenses a day, by month. The dashed lines mark the usual range, 8.7 to 10.8 a day. The last two bars are September and October.
+
+**Over the table of the 12 months.** `receipt.chart.table`
+
+> The 12 months before, {first} to {last}, in offenses a day
+
+78240, October 2026: The 12 months before, September 2025 to August 2026, in offenses a day
+
+## Receipt: why it was flagged
+
+**The zip is unusually low.** `receipt.why.low`
+
+> {last_month} and {month} were each lower than every one of the 12 months before them, and each was well below those months' average of {average} a day. A flag needs all of that, two months running.
+
+78240, October 2026: September and October were each lower than every one of the 12 months before them, and each was well below those months' average of 9.8 a day. A flag needs all of that, two months running.
+
+**The zip is unusually high.** `receipt.why.high`
+
+> {last_month} and {month} were each higher than every one of the 12 months before them, and each was well above those months' average of {average} a day. A flag needs all of that, two months running.
+
+78235, October 2026: September and October were each higher than every one of the 12 months before them, and each was well above those months' average of 1.3 a day. A flag needs all of that, two months running.
+
+**Last month and this month are also the two lowest on record.** `receipt.why.lowest`
+
+> They are also this zip's two lowest months since the city's records begin, in {first}.
+
+78240, October 2026: They are also this zip's two lowest months since the city's records begin, in January 2023.
+
+**Last month and this month are also the two highest on record.** `receipt.why.highest`
+
+> They are also this zip's two highest months since the city's records begin, in {first}.
+
+78235, October 2026: They are also this zip's two highest months since the city's records begin, in January 2023.
+
+## Receipt: what drove it, by type of offense
+
+**Over the list of types.** `receipt.types.label`
+
+> {month}, by type of offense
+
+78240, October 2026: October, by type of offense
+
+**No type of offense averages 30 a month in the zip.** `receipt.types.none`
+
+> No type of offense averages 30 a month in this zip, so none is broken out.
+
+78235, October 2026: No type of offense averages 30 a month in this zip, so none is broken out.
+
+**Under the list, whenever a type is listed.** `receipt.types.listed`
+
+> Only types that average 30 or more a month here are listed.
+
+78240, October 2026: Only types that average 30 or more a month here are listed.
+
+**The zip is unusually low, and one type makes up more than half of the drop from its 12-month average.** `receipt.types.most.low`
+
+> Most of the drop is {type}.
+
+78216, October 2026: Most of the drop is theft.
+
+**The zip is unusually high, and one type makes up more than half of the rise from its 12-month average.** `receipt.types.most.high`
+
+> Most of the rise is {type}.
+
+Not needed yet.
+
+**The zip is unusually low, and no type makes up more than half of the drop.** `receipt.types.most.low_none`
+
+> No one type accounts for most of the drop.
+
+78240, October 2026: No one type accounts for most of the drop.
+
+**The zip is unusually high, and no type makes up more than half of the rise.** `receipt.types.most.high_none`
+
+> No one type accounts for most of the rise.
+
+Not needed yet.
+
+**One type is below its own usual range this month.** `receipt.types.outside.low.one`
+
+> {Types} was below its usual range in {month}.
+
+78213, February 2025: Theft was below its usual range in February.
+
+**Two or more types are below their own usual range this month.** `receipt.types.outside.low.other`
+
+> {Types} were below their usual range in {month}.
+
+78240, October 2026: Vehicle theft, assault and vandalism were below their usual range in October.
+
+**One type is above its own usual range this month.** `receipt.types.outside.high.one`
+
+> {Types} was above its usual range in {month}.
+
+Not needed yet.
+
+**Two or more types are above their own usual range this month.** `receipt.types.outside.high.other`
+
+> {Types} were above their usual range in {month}.
+
+Not needed yet.
+
+**The one type named was below its range last month too.** `receipt.types.before.low.it`
+
+> It was below its usual range in {last_month} as well.
+
+78213, February 2025: It was below its usual range in January as well.
+
+**Both types named were below their range last month too.** `receipt.types.before.low.both`
+
+> Both were below their usual range in {last_month} as well.
+
+78216, October 2026: Both were below their usual range in September as well.
+
+**All three or more types named were below their range last month too.** `receipt.types.before.low.all`
+
+> All {count} were below their usual range in {last_month} as well.
+
+Not needed yet.
+
+**Only one of the types named was below its range last month too.** `receipt.types.before.low.one`
+
+> {Types} was below its usual range in {last_month} as well.
+
+78240, October 2026: Vandalism was below its usual range in September as well.
+
+**Some of the types named, two or more, were below their range last month too.** `receipt.types.before.low.other`
+
+> {Types} were below their usual range in {last_month} as well.
+
+Not needed yet.
+
+**The one type named was above its range last month too.** `receipt.types.before.high.it`
+
+> It was above its usual range in {last_month} as well.
+
+Not needed yet.
+
+**Both types named were above their range last month too.** `receipt.types.before.high.both`
+
+> Both were above their usual range in {last_month} as well.
+
+Not needed yet.
+
+**All three or more types named were above their range last month too.** `receipt.types.before.high.all`
+
+> All {count} were above their usual range in {last_month} as well.
+
+Not needed yet.
+
+**Only one of the types named was above its range last month too.** `receipt.types.before.high.one`
+
+> {Types} was above its usual range in {last_month} as well.
+
+Not needed yet.
+
+**Some of the types named, two or more, were above their range last month too.** `receipt.types.before.high.other`
+
+> {Types} were above their usual range in {last_month} as well.
+
+Not needed yet.
+
+**One type is above its range while the zip is unusually low.** `receipt.types.against.low.one`
+
+> {Types} went the other way in {month}, above its usual range.
+
+78216, October 2026: Assault went the other way in October, above its usual range.
+
+**Two or more types are above their range while the zip is unusually low.** `receipt.types.against.low.other`
+
+> {Types} went the other way in {month}, above their usual range.
+
+Not needed yet.
+
+**One type is below its range while the zip is unusually high.** `receipt.types.against.high.one`
+
+> {Types} went the other way in {month}, below its usual range.
+
+Not needed yet.
+
+**Two or more types are below their range while the zip is unusually high.** `receipt.types.against.high.other`
+
+> {Types} went the other way in {month}, below their usual range.
+
+Not needed yet.
+
+## Receipt: what was counted
+
+**On every receipt.** `receipt.counted.what`
+
+> Offenses reported to San Antonio police, located in zip {zip}, dated {days}. Every offense type the city publishes.
+
+78240, October 2026: Offenses reported to San Antonio police, located in zip 78240, dated September 1 to October 31, 2026. Every offense type the city publishes.
+
+**On every receipt.** `receipt.counted.per_day`
+
+> Months are compared per day, because some are longer than others.
+
+78240, October 2026: Months are compared per day, because some are longer than others.
+
+**When the number of police reports behind the month is known.** `receipt.counted.reports`
+
+> {month}'s {count} offenses came from {reports} reports, since one report can list several.
+
+78240, October 2026: October's 247 offenses came from 225 reports, since one report can list several.
+
+## Receipt: the source
+
+**On every receipt.** `receipt.source.credit`
+
+> SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. {records}
+
+78240, October 2026: SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. Records through October 31, 2026, as pulled from the city's files on November 25, 2026.
+
+**On the button that opens the two months' records at the city.** `receipt.source.open`
+
+> Open these {count} records at the city
+
+78240, October 2026: Open these 471 records at the city
+
+## Receipt: keep in mind
+
+**The zip is unusually low.** `receipt.mind.low`
+
+> Fewer reports can mean less crime or less reporting. These figures cannot tell which.
+
+78240, October 2026: Fewer reports can mean less crime or less reporting. These figures cannot tell which.
+
+**The zip is unusually high.** `receipt.mind.high`
+
+> More reports can mean more crime or more reporting. These figures cannot tell which.
+
+78235, October 2026: More reports can mean more crime or more reporting. These figures cannot tell which.
+
+**On every receipt, last.** `receipt.mind.changes`
+
+> If the city later changes these records, this receipt changes with them, and the corrections log says so.
+
+78240, October 2026: If the city later changes these records, this receipt changes with them, and the corrections log says so.
+
+## Receipt: the foot of the page
+
+**On every receipt.** `receipt.foot.computed`
+
+> Computed {pulled}. Independent, not affiliated with the City of San Antonio.
+
+78240, October 2026: Computed November 25, 2026. Independent, not affiliated with the City of San Antonio.
+
+## Look further, on a brief or a receipt
+
+**On a receipt.** `look.lead.receipt`
+
+> These figures show what changed. They cannot say why. Here is where to take the question.
+
+78758: These figures show what changed. They cannot say why. Here is where to take the question.
+
+**On a brief.** `look.lead.brief`
+
+> These figures show what was counted. They cannot say why. Here is where to take a question.
+
+78758: These figures show what was counted. They cannot say why. Here is where to take a question.
+
+**The zip's row names one patrol area.** `look.who.one`
+
+> {zip}'s records fall mostly in the {a} patrol area. Its SAFFE officers are police assigned to particular streets and neighborhoods. The city's address lookup names your council member and neighborhood association.
+
+78758: 78758's records fall mostly in the South patrol area. Its SAFFE officers are police assigned to particular streets and neighborhoods. The city's address lookup names your council member and neighborhood association.
+
+**The zip's row names two patrol areas.** `look.who.two`
+
+> {zip}'s records fall in the {a} and {b} patrol areas. Their SAFFE officers are police assigned to particular streets and neighborhoods. The city's address lookup names your council member and neighborhood association.
+
+78239: 78239's records fall in the North and East patrol areas. Their SAFFE officers are police assigned to particular streets and neighborhoods. The city's address lookup names your council member and neighborhood association.
+
+**The zip's patrol area has no page on the city's site to link to.** `look.who.none`
+
+> The city's address lookup names the police substation, the council member and the neighborhood association for an address.
+
+78215: The city's address lookup names the police substation, the council member and the neighborhood association for an address.
+
+**On a receipt, over the copy button.** `look.copy.receipt`
+
+> Copy this receipt as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind.
+
+78758: Copy this receipt as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind.
+
+**On a brief, over the copy button.** `look.copy.brief`
+
+> Copy this brief as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind.
+
+78758: Copy this brief as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind.
 
 ## Brief, sentence 1: reported crime
 
@@ -620,6 +946,9 @@ October 2026: If the city later changes a number shown here, the corrections log
 Parts that the sentences above are filled with.
 
 - `dates.day`: {month} {day}, {year}
+- `dates.month`: {month} {year}
+- `dates.span_year`: {first_month} {first_day} to {last_month} {last_day}, {year}
+- `dates.span`: {first} to {last}
 - `change.down`: down {percent}% from last {month}
 - `change.up`: up {percent}% from last {month}
 - `change.level`: level with last {month}
@@ -652,6 +981,21 @@ Parts that the sentences above are filled with.
 - `brief.kinds.item.below`: {count} {name}, below the usual {low} to {high}
 - `brief.kinds.item.high`: {count} {name}, unusually high against a usual {low} to {high}
 - `brief.kinds.item.low`: {count} {name}, unusually low against a usual {low} to {high}
+- `receipt.count.one`: 1 offense
+- `receipt.count.other`: {count} offenses
+- `receipt.types.usual`: usual {low} to {high}
+- `receipt.text.title`: SA Zips receipt · zip {zip} · {month}
+- `receipt.text.status`: Finding: {status}.
+- `receipt.text.rule`: The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day.
+- `receipt.text.months`: The 12 months before, in offenses a day: {items}.
+- `receipt.text.month`: {month} {rate}
+- `receipt.text.types`: By type in {month}: {items}.
+- `receipt.text.type`: {name} {count} (usual {low} to {high})
+- `receipt.text.mind`: Keep in mind: {lines}
+- `receipt.text.ranking`: This is not a ranking. Each zip is compared only with its own past.
+- `receipt.text.address`: This receipt: {address}
+- `places.78216`: 78216 holds the airport and a large mall, so its counts reflect visitors as much as residents.
+- `look.who.saffe`: SAFFE officers, {a} substation
 - `areas.one`: {a} patrol area
 - `areas.two`: {a} and {b} patrol areas
 - `areas.names.CENTRAL`: Central
@@ -662,6 +1006,7 @@ Parts that the sentences above are filled with.
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
 
-- Fixed text: 38 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Fixed text: 62 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.
 - Months: January, February, March, April, May, June, July, August, September, October, November, December.

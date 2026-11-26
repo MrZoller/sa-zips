@@ -104,6 +104,7 @@ These ran once and will not run again as they stand.
 - `dates_line.py` added the dates line to the mockups and took out the word "provisional".
 - `nor_definition.py` replaced the mockups' note that "NOR" was an assumption with what it means.
 - `look_further.py` added the "Look further" block to the receipt and both briefs.
+- `receipt_types.py` brought the receipt mockup's "What drove it" in line with the built page: every type that averages 30 a month, and a sentence from the templates.
 - `mock_follow_ups.py` added the "No longer unusual" row to the October front page, the request for ideas to the About and FAQ pages, and the print link beside Share.
 - `masthead_mark.py` put the postmark into the mockups: dated in the front page's masthead, plain in every other top strip.
 - `favicon_options.py`, `logo_directions.py` and `mark_board.py` wrote the three boards about the mark. The first two take the file to write. The third takes the folder of the mark's SVG files, then the file to write.

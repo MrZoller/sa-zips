@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ headline }} {{ last }}">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="{{ text_href }}">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+</head>
+<body>
+<div class="page">
+<div class="column">
+
+<header class="masthead receipt">
+<div class="strip"><span class="home"><svg width="20" height="20" viewBox="0 0 512 512" aria-hidden="true">{{ postmark | safe }}</svg>{{ ui.receipt.strip }}</span><span class="links"><a href="{{ other_language.href }}" lang="{{ other_language.code }}" hreflang="{{ other_language.code }}">{{ other_language.label }}</a><a href="{{ close }}">{{ ui.receipt.close }}</a></span></div>
+<div class="status kicker {{ side }}">{{ ui.receipt[side] }}</div>
+<h1 class="headline receipt">{{ headline }}</h1>
+<p class="body">{{ last }}</p>
+<div class="actions"><button type="button" class="text-button" data-do="share">{{ ui.receipt.share }}</button><button type="button" class="text-button" data-do="print">{{ ui.receipt.print }}</button></div>
+<div class="double-rule"></div>
+</header>
+
+<section class="stack {{ side }}">
+<div class="group kicker"><span>{{ ui.receipt.numbers }}</span><span class="rule"></span></div>
+<div class="chart {{ side }}" role="img" aria-label="{{ chart.alt }}">
+{% for bar in chart.bars %}<div class="bar{% if bar.now %} now{% endif %}" style="height: {{ bar.height }}px"></div>{% endfor %}
+<div class="usual" aria-hidden="true" style="bottom: {{ chart.band_bottom }}px; height: {{ chart.band_height }}px"></div>
+</div>
+<div class="axis label"><span>{{ chart.first }}</span><span>{{ chart.last }}</span></div>
+<p class="caption">{{ chart.caption }}</p>
+<div class="label">{{ table.label }}</div>
+<div class="year">
+{% for cell in table.cells %}<div><span class="m">{{ cell.month }}</span><span class="v">{{ cell.rate }}</span></div>
+{% endfor %}</div>
+<div class="rows">
+{% for row in months %}<div class="month-row"><span class="what"><span class="kicker">{{ row.month }}</span><span class="label">{{ row.count }}</span></span><span class="rate">{{ row.rate }}</span></div>
+{% endfor %}</div>
+</section>
+
+<section class="stack">
+<div class="group kicker"><span>{{ ui.receipt.why }}</span><span class="rule"></span></div>
+{% for line in why %}<p class="body">{{ line }}</p>
+{% endfor %}</section>
+
+<section class="stack">
+<div class="group kicker"><span>{{ ui.receipt.drove }}</span><span class="rule"></span></div>
+{% if types.rows %}<div class="label">{{ types.label }}</div>
+<div class="rows">
+{% for row in types.rows %}<div class="type-row"><span>{{ row.name }}</span><span class="figures"><span class="label">{{ row.usual }}</span><span class="count">{{ row.count }}</span></span></div>
+{% endfor %}</div>
+{% endif %}<p class="body">{{ types.said }}</p>
+{% if types.listed %}<p class="caption">{{ types.listed }}</p>
+{% endif %}</section>
+
+<section class="stack">
+<div class="group kicker"><span>{{ ui.receipt.counted }}</span><span class="rule"></span></div>
+{% for line in counted %}<p class="body">{{ line }}</p>
+{% endfor %}</section>
+
+<section class="stack">
+<div class="group kicker"><span>{{ ui.receipt.source }}</span><span class="rule"></span></div>
+<p class="body">{{ source.credit }}</p>
+<a class="button" href="{{ source.records }}">{{ source.open }}</a>
+<a class="text-link" href="{{ source.dataset }}">{{ ui.receipt.dataset }}</a>
+</section>
+
+<section class="box mind">
+<div class="kicker">{{ ui.receipt.mind }}</div>
+{% for line in mind %}<p class="body small">{{ line }}</p>
+{% endfor %}</section>
+
+<section class="stack">
+<div class="group kicker"><span>{{ ui.look.label }}</span><span class="rule"></span></div>
+<p class="body">{{ look.lead }}</p>
+<div class="look">
+<div class="part"><span class="label">{{ ui.look.who }}</span><span class="text">{{ look.who }}</span>{% for link in look.saffe %}<a class="text-link start" href="{{ link.href }}">{{ link.label }}</a>{% endfor %}<a class="text-link start" href="{{ look.lookup }}">{{ ui.look.lookup }}</a></div>
+<div class="part"><span class="label">{{ ui.look.city }}</span><span class="text">{{ ui.look.city_text }}</span><a class="text-link start" href="{{ look.dashboard }}">{{ ui.look.city_link }}</a></div>
+<div class="part"><span class="label">{{ ui.look.ai }}</span><span class="text">{{ look.ai }}</span>
+<button type="button" class="button outline" data-do="copy" data-done="{{ ui.receipt.copied }}">{{ ui.receipt.copy_button }}</button>
+</div>
+</div>
+</section>
+
+<a class="text-link start report" href="{{ report }}">{{ ui.receipt.report }}</a>
+
+<footer class="foot" data-address="{{ address }}"><div>{{ computed }}</div>
+<nav class="site-nav" aria-label="{{ ui.site.name }}">{% for link in nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</nav>
+<div>{{ credit | safe }}</div>
+</footer>
+
+</div>
+</div>
+<pre id="page-text" hidden>{{ text }}</pre>
+<script src="{{ root }}assets/site.js" defer></script>
+</body>
+</html>
