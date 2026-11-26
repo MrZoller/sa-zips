@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 62 of the 89 sentences have been needed so far. The rest are marked "not needed yet".
+- 66 of the 95 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -266,6 +266,46 @@ Not needed yet.
 > The other {inside} zip codes were inside their usual range.
 
 August 2026: The other 45 zip codes were inside their usual range.
+
+## Front page: the map, in words
+
+**A month with flags. Read aloud in place of the map.** `front.map.alt_flags`
+
+> Map of San Antonio zip codes. {flags} The other {normal} are normal.
+
+October 2026: Map of San Antonio zip codes. Unusually high: 78235. Unusually low: 78216 and 78240. The other 48 are normal.
+
+**A month with no flags and two or more zips outside their range.** `front.map.alt_quiet`
+
+> Map of San Antonio zip codes. None is unusual this month. {Outside} were outside their usual range in {month}: {zips}.
+
+August 2026: Map of San Antonio zip codes. None is unusual this month. Six were outside their usual range in August: 78217, 78219, 78240, 78242, 78253 and 78259.
+
+**A month with no flags and one zip outside its range.** `front.map.alt_quiet_one`
+
+> Map of San Antonio zip codes. None is unusual this month. One was outside its usual range in {month}: {zips}.
+
+Not needed yet.
+
+**A month with no flags and no zip outside its range.** `front.map.alt_quiet_none`
+
+> Map of San Antonio zip codes. None is unusual this month, and all {judged} are inside their usual range.
+
+Not needed yet.
+
+## Front page: the small chart, in words
+
+**Read aloud in place of the small chart for a zip flagged unusually low.** `front.bars.low`
+
+> Offenses a day in {zip} over fourteen months. The last two, {last_month} and {month}, are the lowest.
+
+78240, October 2026: Offenses a day in 78240 over fourteen months. The last two, September and October, are the lowest.
+
+**Read aloud in place of the small chart for a zip flagged unusually high.** `front.bars.high`
+
+> Offenses a day in {zip} over fourteen months. The last two, {last_month} and {month}, are the highest.
+
+78235, October 2026: Offenses a day in 78235 over fourteen months. The last two, September and October, are the highest.
 
 ## Brief, sentence 1: reported crime
 
@@ -604,10 +644,24 @@ Parts that the sentences above are filled with.
 - `things.calls`: calls
 - `lists.two`: {a}, and {b}
 - `lists.three`: {a}; {b}; and {c}
+- `lists.comma`: , 
+- `lists.last`:  and 
+- `front.map.alt_high`: Unusually high: {zips}.
+- `front.map.alt_low`: Unusually low: {zips}.
 - `brief.kinds.item.above`: {count} {name}, above the usual {low} to {high}
 - `brief.kinds.item.below`: {count} {name}, below the usual {low} to {high}
 - `brief.kinds.item.high`: {count} {name}, unusually high against a usual {low} to {high}
 - `brief.kinds.item.low`: {count} {name}, unusually low against a usual {low} to {high}
+- `areas.one`: {a} patrol area
+- `areas.two`: {a} and {b} patrol areas
+- `areas.names.CENTRAL`: Central
+- `areas.names.DOWNTOWN`: Downtown
+- `areas.names.EAST`: East
+- `areas.names.NORTH`: North
+- `areas.names.PRUE`: Northwest
+- `areas.names.SOUTH`: South
+- `areas.names.WEST`: West
 
+- Fixed text: 38 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.
 - Months: January, February, March, April, May, June, July, August, September, October, November, December.

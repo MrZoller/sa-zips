@@ -1,6 +1,6 @@
 # SA Zips: working notes
 
-SA Zips will be a mobile-first static website that turns San Antonio's public police data into a plain-language monthly brief for every zip code. The design is done and building has started. The daily watch runs on a schedule, and the rules engine in `sazips/` is the first piece of the monthly job. No page is generated yet.
+SA Zips will be a mobile-first static website that turns San Antonio's public police data into a plain-language monthly brief for every zip code. The design is done and building has started. The daily watch runs on a schedule, and the monthly job is being built in `sazips/`: the rules engine, the sentences, and the front page. Briefs, receipts and the other pages are not generated yet.
 
 ## Where things are
 
@@ -10,13 +10,14 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - `design/screens/` has an image of every screen. `design/mockups/` has their source. `design/design-system/README.md` is the brand book. `design/logo/` has the mark and its icon files.
 - `sazips/` is the rules engine: `python -m sazips <counts.csv> <YYYY-MM>`. The rule is `sazips/rules.py` and lives nowhere else. Its tests are in `tests/`: `python -m unittest discover -s tests -t .`
 - `sazips/strings/en.toml` holds every sentence the site fills in, and `sazips/sentences.py` picks and fills them. `docs/sentences.md` lists them with real examples and is written by `python -m sazips.catalogue > docs/sentences.md`. To change wording, change the strings file and run that.
+- `sazips/site/` builds the pages with Jinja2: `python -m sazips.site <offenses.csv> <areas.csv> <YYYY-MM> --pulled <YYYY-MM-DD>` writes the front page under `build/`. One template, one stylesheet (`static/site.css`) and one small script. `scripts/compare_page.py` compares a built page with its mockup, words and pixels. The page tests need Jinja2 (`requirements-site.txt`); nothing else in `sazips/` does.
 - `watch/` is the daily watch, described in `watch/README.md`. It uses the standard library only and has tests: `python -m unittest discover -s watch`.
 - `scripts/` holds exploration scripts, described in `scripts/README.md`. Run them from the repository root.
-- `data/`, `work/`, `render/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there. One dated copy of those counts is pinned under `tests/fixtures/` for the worked-example tests, beside a small table of counts by type for five series those tests use.
+- `data/`, `work/`, `render/`, `build/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there. One dated copy of those counts is pinned under `tests/fixtures/` for the worked-example tests, beside a small table of counts by type for five series those tests use.
 
 ## How it is built
 
-- Python, with pages from Jinja2 templates. GitHub Actions runs the jobs. Cloudflare hosts the site. Snapshots of the city's files go to object storage. No map library: maps are static images.
+- Python 3.11 or later, with pages from Jinja2 templates. A page asks no third party for anything: fonts, styles and the one script are served from the site. GitHub Actions runs the jobs. Cloudflare hosts the site. Snapshots of the city's files go to object storage. No map library: maps are static images.
 - The daily watch records and never publishes. It compares counts, because the city's last-modified stamp moves when nothing changed.
 - Nothing reaches `main` or the live site except through a pull request the owner merges.
 - A reviewer agent may report on a pull request. It may not change a number, a sentence or a flag, and it may not publish.

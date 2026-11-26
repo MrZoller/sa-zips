@@ -309,7 +309,7 @@ Components: masthead with the dated postmark and a double rule, kicker and headl
 
 Mark: a postmark, chosen November 25, 2026 over five other directions. Zip codes come from the mail, and a postmark gives a place and a date, which is what every page is. It has three cuts. The full cut has two rings, SAN ANTONIO and TEXAS between them and SA in the middle, for 48 px and up. The plain cut is one ring and SA, for browser tabs and for the top strip of every page but the front page, where it sits beside the name as the link home. The dated cut is the full cut with the month and year of the edition in the middle, and it sits in the front page's masthead, so each month's edition is postmarked. On Spanish pages the month is abbreviated in Spanish. The mark is ink on paper, never red or navy, and nothing is added to it: no star, no seal, no "official", because the site is independent. The icon files are in the repository under design/logo, with every letter as an outline.
 
-Fonts: all three faces are open-licensed (SIL Open Font License). Proposed: self-host them so the site makes no third-party requests.
+Fonts: all three faces are open-licensed (SIL Open Font License). The build serves them from the site itself, so a page makes no third-party requests.
 
 ## Spanish
 
@@ -366,7 +366,7 @@ Built November 25, 2026, as the first piece of the monthly job. It is the `sazip
 - The rule is written once, in one file, and knows nothing about zips, offenses or calls. The same code judges every measure.
 - Its arithmetic is exact, so the same counts give the same verdict on any machine. No rounding decides a flag.
 - Its tests reproduce the worked example at the end of this spec, the quiet July front page, and the 22-month totals from the test of the flag rule.
-- It does not yet break a measure down by type, compute waits or outcomes, or write a page. It does fill the sentences a page will carry, described next.
+- It does not yet break a measure down by type, or compute waits or outcomes. It fills the sentences a page carries and writes the front page, both described next.
 
 ### The sentences
 
@@ -379,6 +379,34 @@ Every sentence the site fills in from its figures comes from a template. No mode
 - Counts of zips, kinds and months up to ten are written as words, and counts of records as digits. Percents are whole, with halves rounded up. A share is said as the nearest plain fraction, such as "two of every three calls", with "about" when it is more than 1.5 points away.
 - A sentence about one month never claims more than the rule knows. "One low month does not count as unusual" is used only when last month was inside the range; when both months were outside without the margin a flag needs, the sentence says so.
 - A model still has two jobs, both outside the build: drafting wording for the owner to approve, and reviewing the monthly pull request.
+
+### The first page
+
+Built November 25, 2026: the front page for any month, in `sazips/site`. It is the first page the code writes.
+
+- `python -m sazips.site <offenses.csv> <areas.csv> <YYYY-MM> --pulled <YYYY-MM-DD>` writes the page, its map and the site's shared files under `build/`.
+- Nothing in it computes a figure or words a sentence. The verdicts come from the rules engine, the sentences from the templates, the labels and footer from the strings file, and a Jinja2 template lays them out.
+- The look is one stylesheet, `sazips/site/static/site.css`, written from the mockups' own values. The faces are served from the site itself, and the page asks no third party for anything.
+- The map is drawn from the Census Bureau's zip shapes, kept as a small file in the repository. A flagged zip is filled and named. In a month with no flags, each zip outside its range gets a dot.
+- A zip's patrol area comes from a table of its records by service area for the last 12 months, by the rule under Screens and controls.
+- The one script on the page makes the month picker and the zip box go to a page. Without it the page reads the same.
+
+Checked against the mockups, drawn in the same browser at the same width, by `scripts/compare_page.py`:
+
+| Month | Words | Pixels |
+| --- | --- | --- |
+| October 2026, three flags | Every line the same, less one mockup-only button | The same down to that button, but for the order the map's outlines are drawn in (0.03% of pixels) |
+| July 2026, no flags | Every line the same, less that button, plus the caption under the range bar | The same down to the map |
+
+Three things the page does that the mockups did not settle:
+
+- **Which receipt the box leads into.** In a month with flags, the "How we know" box shows one flagged zip: the one with the most offenses that month, so the example has the most records behind it. October's is 78216, as on the mockup.
+- **The caption under a range bar.** "The dark band on each bar is the zip's usual range" now appears wherever a row has a bar. The quiet month's mockup had a bar and no caption.
+- **Addresses.** A brief is at /78213/2026-10, as set under Agent access. New here: a month's front page at /2026-10/, with the latest month also at the top of the site; a receipt at /78216/2026-10/offenses; and the list of every zip at /2026-10/zips. They are in one place in the code and easy to change.
+
+Left out on purpose: the mockups' "See an example brief: 78213" button, which was there to move between mockups.
+
+Not built yet: briefs, receipts and the other pages the front page links to; the Spanish pages; the data file and text copy beside each page; and the dated postmark for months other than the two already drawn, which `scripts/mkmark.py` makes.
 
 ### Built with
 

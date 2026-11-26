@@ -23,7 +23,9 @@ BRIEF = FIXTURES / "brief-78213-2026-10.json"
 PULLED = "2026-11-25"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
-BLOCKS = ("numbers.", "months.", "dates.day", "change.", "city_change.", "fractions.", "things.", "lists.", "brief.kinds.item.")
+BLOCKS = ("numbers.", "months.", "dates.day", "change.", "city_change.", "fractions.", "things.", "lists.", "brief.kinds.item.",
+          "front.map.alt_high", "front.map.alt_low", "areas.")
+FIXED = "ui."    # words that do not change with the figures: labels, headings and the footer
 
 SECTIONS = [
     ("front.headline.", "Front page: the headline"),
@@ -35,6 +37,8 @@ SECTIONS = [
     ("front.row.outside.", "Front page: a zip outside its range, not flagged"),
     ("front.outside.", "Front page: the note over those zips"),
     ("front.rest.", "Front page: everything else"),
+    ("front.map.", "Front page: the map, in words"),
+    ("front.bars.", "Front page: the small chart, in words"),
     ("brief.crime.", "Brief, sentence 1: reported crime"),
     ("brief.calls.", "Brief, sentence 2: police calls"),
     ("brief.kinds.", "Brief, sentence 3: kinds of call"),
@@ -55,6 +59,12 @@ WHEN = {
     "front.city.high": "The city is unusually high.",
     "front.city.low": "The city is unusually low.",
     "front.outside.note": "A month with no flags, over the list of zips outside their range.",
+    "front.map.alt_flags": "A month with flags. Read aloud in place of the map.",
+    "front.map.alt_quiet": "A month with no flags and two or more zips outside their range.",
+    "front.map.alt_quiet_one": "A month with no flags and one zip outside its range.",
+    "front.map.alt_quiet_none": "A month with no flags and no zip outside its range.",
+    "front.bars.low": "Read aloud in place of the small chart for a zip flagged unusually low.",
+    "front.bars.high": "Read aloud in place of the small chart for a zip flagged unusually high.",
     "front.rest.flags.none": "A month with flags, and no other zip outside its range.",
     "front.rest.flags.one": "A month with flags, and one other zip outside its range.",
     "front.rest.flags.some": "A month with flags, and two or more other zips outside their range. They are counted here, not listed.",
@@ -128,7 +138,7 @@ for status, said in (("inside", "inside their usual range"), ("above", "above th
 
 
 def is_block(key: str) -> bool:
-    return key.startswith(BLOCKS)
+    return key.startswith(BLOCKS) or key.startswith(FIXED)
 
 
 def type_series(file: str, zip_code: str, codes: list) -> dict:
@@ -219,9 +229,11 @@ def render(language: str = "en") -> str:
                 out += ["Not needed yet.", ""]
     out += ["## Building blocks", "", "Parts that the sentences above are filled with.", ""]
     for key in words.keys():
-        if is_block(key) and not key.startswith(("numbers.", "months.")):
+        if is_block(key) and not key.startswith(("numbers.", "months.", FIXED)):
             out.append(f"- `{key}`: {words.raw(key)}")
-    out += ["", f"- Numbers as words: {', '.join(words.raw('numbers.words'))}.", f"- Months: {', '.join(words.raw('months.names'))}.", ""]
+    fixed = [key for key in words.keys() if key.startswith(FIXED)]
+    out += ["", f"- Fixed text: {len(fixed)} labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file."]
+    out += [f"- Numbers as words: {', '.join(words.raw('numbers.words'))}.", f"- Months: {', '.join(words.raw('months.names'))}.", ""]
     return "\n".join(out)
 
 

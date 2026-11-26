@@ -57,6 +57,9 @@ calls = "calls"
 [lists]
 two = "{a}, and {b}"
 three = "{a}; {b}; and {c}"
+# A plain list of names: "78209, 78231 and 78259".
+comma = ", "
+last = " and "
 
 # ---------------------------------------------------------------- front page
 
@@ -211,3 +214,84 @@ below = "Police calls are frequent enough to judge, and {month}'s {count} were b
 high = "Police calls are frequent enough to judge, and {month}'s {count} were unusually high, above their usual range of {low} to {high} for a second month."
 low = "Police calls are frequent enough to judge, and {month}'s {count} were unusually low, below their usual range of {low} to {high} for a second month."
 few = "Police calls here are too few to judge as well."
+
+# ------------------------------------------------------------ front page, more
+# What a screen reader says in place of the map and the small chart.
+
+[front.map]
+alt_flags = "Map of San Antonio zip codes. {flags} The other {normal} are normal."
+alt_high = "Unusually high: {zips}."
+alt_low = "Unusually low: {zips}."
+alt_quiet = "Map of San Antonio zip codes. None is unusual this month. {Outside} were outside their usual range in {month}: {zips}."
+alt_quiet_one = "Map of San Antonio zip codes. None is unusual this month. One was outside its usual range in {month}: {zips}."
+alt_quiet_none = "Map of San Antonio zip codes. None is unusual this month, and all {judged} are inside their usual range."
+
+[front.bars]
+low = "Offenses a day in {zip} over fourteen months. The last two, {last_month} and {month}, are the lowest."
+high = "Offenses a day in {zip} over fourteen months. The last two, {last_month} and {month}, are the highest."
+
+# --------------------------------------------------------------- patrol areas
+# The city's files call these service areas, and call Northwest "Prue".
+
+[areas]
+one = "{a} patrol area"
+two = "{a} and {b} patrol areas"
+
+[areas.names]
+CENTRAL = "Central"
+DOWNTOWN = "Downtown"
+EAST = "East"
+NORTH = "North"
+PRUE = "Northwest"
+SOUTH = "South"
+WEST = "West"
+
+# ----------------------------------------------------------------- fixed text
+# Words that do not change with the figures. {braces} here are a month, a zip or a count.
+
+[ui.site]
+name = "SA Zips"
+tagline = "Police data, zip by zip"
+maker = "Chris Zoller"
+credit = "A project by {maker}."
+other_language = "Español"
+edition = "{month} {year}"
+postmark = "Postmark: San Antonio, Texas, {month} {year}"
+questions = "Questions"
+about = "About"
+methods = "Methods"
+corrections = "Corrections"
+
+[ui.front]
+title = "SA Zips: San Antonio police data by zip code, {month} {year}"
+month = "Month"
+find = "Find a zip"
+find_example = "78213"
+kicker = "The month at a glance"
+legend_high = "Unusually high"
+legend_low = "Unusually low"
+legend_normal = "Normal"
+legend_outside = "Outside its usual range in {month}"
+legend_inside = "Inside"
+map_caption = "Each zip is judged against its own past year, never against other zips."
+group_high = "Unusually high"
+group_low = "Unusually low"
+group_no_longer = "No longer unusual"
+group_outside = "Outside its range in {month}"
+how_we_know = "How we know"
+bar_caption = "The dark band on each bar is the zip's usual range. The mark is {month}."
+box_zip = "How we know · {zip}"
+box_zip_link = "See the full receipt"
+box_all = "How we know · all {judged} zips"
+box_all_text = "Every zip's {month} count, its usual range and its reading are in one list, each with a link to the city's records."
+box_all_link = "See all {judged} zips"
+rest = "Everything else"
+pick = "Pick a zip to see its full brief."
+read = "How to read this"
+read_lines = [
+  "A flag means the zip was outside its own usual range two months running, by a wide margin both times.",
+  "It is a reason to look closer, not a verdict. Small zips can jump on a handful of reports.",
+  "Counts are offenses reported to San Antonio police. Months are compared per day.",
+]
+current = "How current this is"
+source = "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. Independent, not affiliated with the City of San Antonio."

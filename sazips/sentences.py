@@ -93,6 +93,18 @@ class Words:
         year, month, day = (int(part) for part in iso.split("-"))
         return self.raw("dates.day").format(month=self.raw("months.names")[month - 1], day=day, year=year)
 
+    def listed(self, names: list) -> str:
+        """Names in a row: "78209, 78231 and 78259"."""
+        names = list(names)
+        if len(names) < 2:
+            return "".join(names)
+        return self.raw("lists.comma").join(names[:-1]) + self.raw("lists.last") + names[-1]
+
+    def area(self, areas: list) -> str:
+        """ "Northwest patrol area", from the city's own names for the one or two areas a row names."""
+        names = [self.raw("areas.names").get(area, area.title()) for area in areas]
+        return self.raw("areas.one").format(a=names[0]) if len(names) == 1 else self.raw("areas.two").format(a=names[0], b=names[1])
+
     def fraction(self, share: Fraction, things: str) -> str:
         """A share as the nearest plain fraction: "two of every three calls"."""
         table = self.raw("fractions")
@@ -183,12 +195,32 @@ def teaser(words: Words, v: rules.Verdict) -> Line:
     return words.line(f"front.teaser.{v.status}", last_month=words.month(v.last.month), month=words.month(v.this.month))
 
 
+def map_alt(words: Words, ed: Edition) -> Line:
+    """What the map shows, in words, for a reader who cannot see it."""
+    month = words.month(ed.month)
+    if ed.flagged:
+        parts = [words.raw(f"front.map.alt_{side}").format(zips=words.listed(z for z in ed.flagged if ed.zips[z].status == side))
+                 for side in (rules.HIGH, rules.LOW) if any(ed.zips[z].status == side for z in ed.flagged)]
+        return words.line("front.map.alt_flags", flags=" ".join(parts), normal=words.count(len(ed.normal)))
+    if not ed.outside:
+        return words.line("front.map.alt_quiet_none", judged=words.count(len(ed.judged)))
+    key = "alt_quiet_one" if len(ed.outside) == 1 else "alt_quiet"
+    return words.line(f"front.map.{key}", Outside=capital(words.count(len(ed.outside))), month=month, zips=words.listed(ed.outside))
+
+
+def bars_label(words: Words, zip_code: str, v: rules.Verdict) -> Line:
+    """What the small chart over a receipt's teaser shows, in words."""
+    return words.line(f"front.bars.{v.status}", zip=zip_code, last_month=words.month(v.last.month), month=words.month(v.this.month))
+
+
 def front_page(words: Words, ed: Edition) -> dict:
     """Every filled sentence on a front page. A value is a Line, None, or a dict of Lines by zip."""
     quiet = not ed.flagged
     return {
         "headline": headline(words, ed),
         "city": city_line(words, ed),
+        "map_alt": map_alt(words, ed),
+        "bars": {z: bars_label(words, z, ed.zips[z]) for z in ed.flagged},
         "with_city": with_city(words, ed),
         "flagged": {z: flagged_row(words, ed.zips[z]) for z in ed.flagged},
         "teaser": {z: teaser(words, ed.zips[z]) for z in ed.flagged},
