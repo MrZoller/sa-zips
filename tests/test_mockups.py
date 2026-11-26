@@ -41,6 +41,14 @@ class TheBriefInTwoBoards(unittest.TestCase):
         self.assertEqual((rest["x"], rest["y"] > top["y"] + top["h"]), (top["x"], True))       # the second sits under the first
         self.assertTrue(all(board["h"] <= 8000 for board in boards.values()))                   # the most the canvas shows
 
+    def test_links_between_mockups_lead_to_a_board(self):
+        # On the canvas a link opens another board. One to the whole brief would lead nowhere, since the canvas shows its two halves.
+        import re
+        boards = json.loads((MOCKS / "canvas.json").read_text())["boards"]
+        for name in boards:
+            for target in re.findall(r'href="([A-Za-z]+\.dc\.html)"', (MOCKS / name).read_text()):
+                self.assertIn(target, boards, f"{name} links to {target}")
+
 
 if __name__ == "__main__":
     unittest.main()
