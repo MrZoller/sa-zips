@@ -256,15 +256,24 @@ Fonts: all three faces are open-licensed (SIL Open Font License). Proposed: self
 
 ## Spanish
 
-The site is built in English and Spanish from the first version, and Spanish goes live once a fluent reader has reviewed the wording. Decided November 24, 2026.
+The site is built in English and Spanish from the first version. Decided November 24, 2026.
+
+No fluent reviewer is available, so on November 25, 2026 the owner chose a review that needs none:
+
+1. An AI model writes the Spanish strings, with the screens and a glossary of the fixed terms in view.
+2. A second, independent system, Google Translate, turns each Spanish string back into English. A string that does not come back meaning the same thing is reworked.
+3. Every Spanish page says it is a translation and invites corrections through the "Report a problem" link.
+
+The same three steps apply to every string added later. This is not a native reader's review, which is why the label stays until one has read the pages.
 
 - Every word on the site lives in one strings file per language. Summary sentences are filled from templates in each language, never machine-translated at build time.
 - Spanish pages mirror the English ones under /es/, for example /es/78213/2026-10. A language link sits in the masthead strip of every page.
-- The fixed terms are reviewed first: usual range, unusually high, unusually low, above its usual range, below its usual range, offenses reported, and the category names.
+- The fixed terms are settled first, in a glossary: usual range, unusually high, unusually low, above its usual range, below its usual range, offenses reported, and the category names. Each has one Spanish form, used everywhere.
+- Sentences with numbers carry Spanish grammar in the template: singular and plural forms, and dates written the Spanish way, such as "31 de octubre de 2026".
 - Layouts leave slack, because Spanish runs longer than English.
 - Numbers keep U.S. formatting in both languages.
 
-This relies on templated summary sentences, which is still an open question. If they end up model-written, each language needs its own generation and its own check.
+This relies on templated summary sentences, which is still an open question. If they end up model-written, each language needs its own generation, and the check above would have to run every month.
 
 ## Agent access
 
@@ -402,7 +411,7 @@ The first version covers offenses and calls for zips and the city. Everything el
 | Phase | What is in it |
 | --- | --- |
 | Now | Settle the open questions. Validate the rules over history. Run the daily watch on the city's files, started November 25, 2026. Build the rules engine, done the same day. Start archiving the 311 file monthly |
-| Version 1 | Offenses and calls. Zips and the city. Front page, zip brief, receipts, month picker, methods page, FAQ, permanent addresses, a data file and text copy of every page. Built in English and Spanish; Spanish goes live once its wording is reviewed |
+| Version 1 | Offenses and calls. Zips and the city. Front page, zip brief, receipts, month picker, methods page, FAQ, permanent addresses, a data file and text copy of every page. Built in English and Spanish; Spanish goes live once its strings pass the check set out under Spanish, labeled as a translation |
 | Quiet period | Run two or three monthly cycles before sharing widely, to see whether flags survive the city's revisions |
 | Version 1.1 | Service areas, build-your-own groups, compare, per-resident rates |
 | Version 2 | Fire and EMS tab, 311 tab, arrest counts |
@@ -412,7 +421,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Eight decisions are still open, and the ten ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
+Seven decisions are still open, and the eleven ticked ones are settled. Of the open ones, the first five change what the site says; the rest change how it is built.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -429,7 +438,7 @@ Eight decisions are still open, and the ten ticked ones are settled. Of the open
 - [x] Mockup fixes: the 78213 summary does not mention crime, and its "Lowest in 2 years" label disagrees with the flag rule, which calls that month normal.
 - [x] Spanish: offer the site in Spanish as well as English? Templated sentences would make it cheap, but the wording needs a fluent reviewer.
 - [x] Agent access: publish a data file and a plain-text copy beside every page, each carrying the same caveats, so AI agents can read and quote the site correctly?
-- [ ] Who reviews the Spanish wording before it goes live?
+- [x] Who reviews the Spanish wording before it goes live? Settled November 25, 2026: no fluent reviewer is available. An AI model writes the strings, Google Translate turns them back into English as an independent check, and the Spanish pages are labeled as a translation that invites corrections.
 - [x] Does the postmark sit in the masthead, with the month of the edition in its middle? Settled November 25, 2026: yes on the front page, and the plain cut sits beside the name in every other page's top strip.
 - [x] Should "too few to judge" be decided per measure? 78239 averages 25 offenses a month but 295 calls, with 2,326 timed calls in the last 12 months. The page-level rule hides its waits and call outcomes.
 

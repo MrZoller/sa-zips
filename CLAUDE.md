@@ -43,6 +43,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - Independent and non-commercial, by Chris Zoller. Not affiliated with the City of San Antonio or SAPD, and every page says so.
 - No employer is named anywhere. Contact goes through a project address, never a personal one.
 - Attribute the data to Open Data SA on every page; the license requires it.
+- Spanish: every string comes from the Spanish strings file, written from a glossary of the fixed terms and checked by translating it back into English with a second system. Never translate at build time. Spanish pages are labeled as a translation.
 
 ## Before changing a rule
 
