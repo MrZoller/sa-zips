@@ -96,6 +96,7 @@ These ran once and will not run again as they stand.
 - `brief_rules.py` worked out the 78213 brief under the first rule.
 - `dates_line.py` added the dates line to the mockups and took out the word "provisional".
 - `nor_definition.py` replaced the mockups' note that "NOR" was an assumption with what it means.
+- `look_further.py` added the "Look further" block to the receipt and both briefs.
 - `masthead_mark.py` put the postmark into the mockups: dated in the front page's masthead, plain in every other top strip.
 - `favicon_options.py`, `logo_directions.py` and `mark_board.py` wrote the three boards about the mark. The first two take the file to write. The third takes the folder of the mark's SVG files, then the file to write.
 - `rework_a.py`, `rework_b.py`, `rework_c.py` and `mk_quiet.py` rewrote the mockup files in place when the rule changed. They look for text that the rewrite itself replaced. They are kept because they show how each figure on the screens was produced from the rule output.

@@ -30,6 +30,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - **The city is said once.** The city total is judged first by the same rule. When it is outside its usual range, the front page says so once. No zip's flag changes because of it.
 - **Every claim has a receipt.** A figure on a page must be reproducible from the city's files, with the rule and the source shown.
 - **Say normal when it is.** Most months are. The front page must work in a month with no flags.
+- **Never say why.** The figures show what changed, not why. The "Look further" block on a brief or receipt points to who to ask, the city's dashboard and a copy of the page as text. It holds fixed links only: no news stories, no search queries, no suggested prompts.
 - **Every page is dated.** Each page gives the last day its records cover and the day they were pulled, never the city's last-modified stamp. No month is called final or provisional, because the city can change any month at any time. A published figure that changes goes in the corrections log.
 
 ## Voice and look

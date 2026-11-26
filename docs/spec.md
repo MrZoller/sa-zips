@@ -201,8 +201,8 @@ Every screen of the first version is mocked up. Compare waits for version 1.1. E
 | Screen | What it holds | Status |
 | --- | --- | --- |
 | Front page | The month's verdict sentence, a line on the city, a map with flagged zips lit, a row per flagged zip with its patrol area, a zip search. In a month with nothing unusual, about 4 months in 10: the headline says all were normal, then come any zips that are no longer unusual, the zips outside their range that month with a note that they are not flagged, and a link to the full list of zips as the receipt | Mocked up for October 2026, with three flags, and for July 2026, with none |
-| Zip brief | Summary sentences, reported crime, calls, waits, how calls end, comparison with the city, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge |
-| Receipt | The claim, its numbers, the rule, what was counted, the source with a live link to the records, caveats, the date | Mocked up for 78216, unusually low two months running |
+| Zip brief | Summary sentences, reported crime, calls, waits, how calls end, comparison with the city, where to look further, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge |
+| Receipt | The claim, its numbers, the rule, what was counted, the source with a live link to the records, caveats, where to look further, the date | Mocked up for 78216, unusually low two months running |
 | Compare | Two or three zips or groups side by side | Not designed |
 | Methods | Every rule, mapping and known limit on one page | Mocked up; the full names table is still to come |
 | FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up |
@@ -230,6 +230,40 @@ Every zip, month and receipt has a permanent address, and a shared link previews
 Each zip brief carries a small locator map under its masthead. It shows the zip in solid black, any part outside San Antonio hatched and named, two or three highways, the adjacent zips as links, and an inset of the whole city. The monthly job draws it as a static image from Census zip shapes, the city's boundary files and Census primary roads. It has no pan or zoom.
 
 A shared link shows a preview card. Its title is the finding with the count and usual range, for example "78216: 411 offenses reported in October, below its usual 443 to 583 for a second month". Its description adds one fact and says each zip is compared only with its own past and this is not a ranking. Its picture is the page's share image once those exist; until then every link shows one plain site image.
+
+### Look further
+
+Every brief and every receipt closes its content with a "Look further" block. The figures show what changed and cannot say why, so the block says where to take the question. Decided November 25, 2026.
+
+It holds three things. All are fixed links that the build fills in from the zip's patrol area.
+
+- **Who to ask.** The SAFFE unit of each patrol area the zip's row names, linked to the city's page for that substation, with a line saying what SAFFE officers are: police assigned to particular streets and neighborhoods. Then the city's address lookup, which names the council member, the substation and the neighborhood association for an address, so a reader has someone to ask besides the police.
+- **The city's own view.** The city's Police Response Dashboard, which draws on the same two files and on arrest reports.
+- **For an AI assistant.** One button, "Copy this brief as text" or "Copy this receipt as text". It copies the page's plain-text copy, described under Agent access: the figures, the rule, what was counted, what to keep in mind and the source. The reader pastes it into any assistant and asks their own question, and the caveats travel with the numbers. The site calls no AI service and loads no third-party script.
+
+What the block never holds:
+
+- News articles or other stories. A story set beside a number implies it explains the number, and that claim has no receipt. Stories are also about incidents and people, which the site stays away from.
+- Ready-made search queries. News rarely names a zip code, and the site would appear to endorse whatever came back.
+- Suggested prompts, or any sentence of the site's own about why a number moved.
+
+The links, as found on the city's site on November 25, 2026:
+
+| Link | Address |
+| --- | --- |
+| Central substation and SAFFE unit | https://www.sa.gov/Directory/Departments/SAPD/About/Substations/Central |
+| East | https://www.sa.gov/Directory/Departments/SAPD/About/Substations/East |
+| North | https://www.sa.gov/Directory/Departments/SAPD/About/Substations/North |
+| Northwest (Prue in the files) | https://www.sa.gov/Directory/Departments/SAPD/About/Substations/Northwest-Prue |
+| South | https://www.sa.gov/Directory/Departments/SAPD/About/Substations/South |
+| West | https://www.sa.gov/Directory/Departments/SAPD/About/Substations/West |
+| Address lookup: council member, substation, neighborhood association | https://gis.sanantonio.gov/mycouncilmember/default.html |
+| Police Response Dashboard | https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Police-Response-Dashboard |
+
+Two things to settle in the build:
+
+- The files have a Downtown area, and the city's site has no substation page of that name. It is probably the area the site calls N. St. Mary's, by elimination, and that is not confirmed. Until it is, a zip in the Downtown patrol area gets the address lookup and no substation link.
+- The monthly job checks that each of these links still answers.
 
 ## Design direction: Almanac
 
@@ -307,6 +341,7 @@ Every page has a data file and a plain-text copy beside it, so AI agents and oth
 - Each copy names its source, the last day its records cover, the day they were pulled and how to cite it.
 - Pages are static, with every word in the page as text, so a plain fetch gets everything. Map labels are text too.
 - An llms.txt index at the site root lists the address patterns and the definitions. It is a proposed convention, so nothing depends on it.
+- A person can use the text copy too. The "Look further" block on each brief and receipt has a button that copies it, ready to paste into an AI assistant.
 
 ## How it runs
 
