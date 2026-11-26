@@ -17,7 +17,11 @@ What counts as a wait (docs/spec.md, Data quirks and Rules and definitions):
   * A call with no arrival recorded has no wait. It is still counted, so a
     page can say what share of calls its waits rest on.
   * A wait is given only from 100 timed calls. Emergency and non-emergency
-    calls are counted apart, and so is each hour of the day.
+    calls are counted apart.
+  * An hour of the day is given its wait from 50. The line was tested
+    (docs/hour-minimum-test.md): from 50 calls a typical wait lands within
+    about 5 minutes of the truth 9 times in 10, and half as many hours are
+    left blank as at 100. From 30 it is off by over 5 minutes 1 time in 5.
   * A percentile is read the way a spreadsheet reads one: line the waits up,
     shortest first, and where the mark falls between two of them take the
     point that far between. The arithmetic is exact (fractions, not floats)
@@ -34,6 +38,7 @@ from fractions import Fraction
 EMERGENCY, NON_EMERGENCY = "Emergency", "Non-Emergency"   # the city's two values for a call's type
 TIMED_FROM = 4    # seconds; under this an officer started the call
 ENOUGH = 100      # timed calls needed before a wait is given
+ENOUGH_IN_AN_HOUR = 50   # and before one hour of the day is given its own
 AN_HOUR = 3600
 COLUMNS = ["zip", "month", "type", "hour", "seconds", "count"]
 
@@ -100,7 +105,7 @@ class Tally:
 
 @dataclass(frozen=True)
 class Reading:
-    """The wait figures a page gives. The waits are whole seconds, and None under 100 timed calls."""
+    """The wait figures a page gives. The waits are whole seconds, and None when there are too few timed calls."""
 
     calls: int          # every call counted, with a wait or not
     timed: int          # calls with a wait
@@ -110,15 +115,17 @@ class Reading:
     three_in_four: int | None = None
     nine_in_ten: int | None = None
     over_an_hour: int | None = None   # timed calls that waited more than an hour
+    needed: int = ENOUGH              # timed calls it takes to give these waits
 
     @property
     def enough(self) -> bool:
-        return self.timed >= ENOUGH
+        return self.timed >= self.needed
 
 
-def read(tally: Tally) -> Reading:
-    counted = {"calls": tally.calls, "timed": tally.timed, "by_officer": tally.by_officer, "no_arrival": tally.no_arrival}
-    if tally.timed < ENOUGH:
+def read(tally: Tally, needed: int = ENOUGH) -> Reading:
+    """`needed` is the number of timed calls it takes: 100, or 50 for one hour of the day."""
+    counted = {"calls": tally.calls, "timed": tally.timed, "by_officer": tally.by_officer, "no_arrival": tally.no_arrival, "needed": needed}
+    if tally.timed < needed:
         return Reading(**counted)
     return Reading(**counted, median=whole(tally.percentile(1, 2)), three_in_four=whole(tally.percentile(3, 4)),
                    nine_in_ten=whole(tally.percentile(9, 10)), over_an_hour=tally.over(AN_HOUR))
@@ -158,7 +165,7 @@ class Waits:
         months = list(months)
         return Waited(non_emergency=read(self.tally(months, zips)),
                       emergency=read(self.tally(months, zips, EMERGENCY)),
-                      by_hour={hour: read(self.tally(months, zips, hour=hour)) for hour in range(24)})
+                      by_hour={hour: read(self.tally(months, zips, hour=hour), ENOUGH_IN_AN_HOUR) for hour in range(24)})
 
     def rows(self) -> list:
         """The table as rows in the order of COLUMNS, sorted, with an empty `seconds` for no arrival."""

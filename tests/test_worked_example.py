@@ -14,7 +14,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from sazips import counts, edition, months, outcomes, rules, waits
+from sazips import counts, edition, months, outcomes, rules, sentences, starts, waits
 from sazips.sentences import minutes
 
 FIXTURES = Path(__file__).parent / "fixtures" / "counts-2026-11-25"
@@ -28,6 +28,8 @@ TYPES = Path(__file__).parent / "fixtures" / "types-2026-11-25" / "worked-exampl
 CALL_TABLES = Path(__file__).parent / "fixtures" / "calls-2026-11-25"
 WAITS = waits.load(CALL_TABLES / "waits.csv")
 OUTCOMES = outcomes.load(CALL_TABLES / "outcomes.csv")
+STARTS = starts.load(CALL_TABLES / "starts.csv")   # the whole city, by kind of call: how many an officer started
+WORDS = sentences.Words.load("en")
 YEAR = months.span("2025-11", "2026-10")   # "the last 12 months" in the October 2026 edition
 
 
@@ -303,7 +305,7 @@ class Waits78213(unittest.TestCase):
         self.assertEqual((by_hour[13], by_hour[21]), (55, 39))
         others = [minute for hour, minute in by_hour.items() if hour not in (13, 21)]
         self.assertEqual((min(others), max(others)), (11, 25))
-        self.assertEqual(min(reading.timed for reading in self.waited.by_hour.values()), 260)   # every hour has its 100
+        self.assertEqual(min(reading.timed for reading in self.waited.by_hour.values()), 260)   # every hour has its 50 several times over
 
     def test_the_9_pm_hour_is_39_minutes_not_40(self):
         # 39 minutes 29 seconds. The mockup said 40 until November 25, 2026: it had rounded 39.48 to 39.5 first.
@@ -349,10 +351,14 @@ class TheSmallZip78239(unittest.TestCase):
         got = self.waited.emergency
         self.assertEqual((got.timed, got.enough, got.median), (13, False, None))
 
-    def test_half_the_hours_have_under_100_timed_calls(self):
+    def test_four_hours_have_under_50_timed_calls(self):
         short = [hour for hour, reading in self.waited.by_hour.items() if not reading.enough]
-        self.assertEqual(short, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12])
+        self.assertEqual(short, [3, 4, 5, 6])
+        self.assertEqual([self.waited.by_hour[hour].timed for hour in short], [35, 37, 44, 49])
         self.assertTrue(all(self.waited.by_hour[hour].median is None for hour in short))
+
+    def test_at_the_first_line_tried_100_eleven_hours_would_have_been_blank(self):
+        self.assertEqual(sum(1 for reading in self.waited.by_hour.values() if reading.timed < 100), 11)
 
     def test_how_calls_end(self):
         got = OUTCOMES.ending(YEAR, ["78239"])
@@ -390,6 +396,87 @@ class TheCallTablesAgree(unittest.TestCase):
         both = WAITS.waited(YEAR, ["78213", "78239"]).non_emergency
         self.assertEqual((both.timed, clock(both.median), clock(both.nine_in_ten)), (17_027, "17:53", "69:13"))
         self.assertEqual(WAITS.waited(YEAR).non_emergency, both)   # the pinned table holds these two zips and no others
+
+
+class StartedByOfficers(unittest.TestCase):
+    """About 3 in 10 rows in the calls file are work officers start themselves, logged as a call with no wait."""
+
+    def test_the_whole_city_over_the_12_months(self):
+        counted = STARTS.counted(YEAR)
+        self.assertEqual((len(counted), sum(calls for _, calls in counted.values()), sum(by_officer for by_officer, _ in counted.values())),
+                         (153, 1_668_505, 478_956))
+
+    def test_month_by_month_it_counts_the_calls_the_daily_watch_counts(self):
+        for month in YEAR:
+            self.assertEqual(sum(calls for (m, kind), (_, calls) in STARTS.cells.items() if m == month), CALLS.city[month], month)
+
+    def test_the_kinds_officers_mostly_start(self):
+        counted, by_officers = STARTS.counted(YEAR), STARTS.by_officers(YEAR)
+        large = sorted((kind for kind in by_officers if counted[kind][1] >= 600), key=lambda kind: -counted[kind][1])
+        self.assertEqual(large, ["Traffic Related", "On Site Activity", "Patrol By", "Traffic Stop", "Crime Plan - High Visibility",
+                                 "Prisoner Transport", "CRT Follow Up"])
+        self.assertEqual(len(by_officers), 13)
+
+    def test_the_kinds_divide_cleanly_which_is_why_half_is_a_safe_line(self):
+        shares = [by_officer / calls for by_officer, calls in STARTS.counted(YEAR).values() if calls >= 600]
+        self.assertEqual((len(shares), sum(1 for share in shares if share < 0.1), sum(1 for share in shares if share >= 0.9)), (92, 75, 6))
+        self.assertEqual([round(share, 2) for share in shares if 0.45 < share < 0.9], [0.65])   # Traffic Related, the one kind near the line
+
+
+class TheListOn78213(unittest.TestCase):
+    """ "What people call about, and how it ends": every kind with 50 calls, and the rest added together."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.listing = outcomes.listing(OUTCOMES, YEAR, ["78213"], STARTS.by_officers(YEAR))
+
+    def test_every_call_is_in_the_list(self):
+        got = self.listing
+        self.assertEqual((len(got.people), len(got.officers), got.listed, got.smaller_kinds), (56, 5, 61, 60))
+        on_rows = sum(kind.ending.calls for kind in got.people + got.officers)
+        self.assertEqual((on_rows, got.smaller.calls, got.everything.calls), (24_203, 1_049, 25_252))
+        self.assertEqual(got.smaller.percent("report"), 51)
+
+    def test_the_eight_rows_a_phone_shows_first(self):
+        rows = [(WORDS.call(kind.name)["label"], kind.ending.calls, kind.ending.percent("report")) for kind in self.listing.people[:8]]
+        self.assertEqual(rows, [("911 hang-up", 2_581, 20), ("Disturbance", 2_529, 24), ("Welfare check", 1_217, 14), ("Loud music", 881, 9),
+                                ("Minor crash", 834, 63), ("Shots fired or heard", 783, 54), ("Suspicious person", 771, 14), ("Family disturbance", 703, 29)])
+
+    def test_they_are_under_half_the_calls_which_is_why_the_list_does_not_stop_there(self):
+        first_eight = sum(kind.ending.calls for kind in self.listing.people[:8])
+        self.assertEqual((first_eight, round(first_eight / self.listing.everything.calls * 100)), (10_299, 41))
+
+    def test_the_kinds_officers_start(self):
+        self.assertEqual([(WORDS.call(kind.name)["label"], kind.ending.calls) for kind in self.listing.officers],
+                         [("Traffic related", 1_880), ("On-site activity", 1_489), ("Patrol-by", 504), ("Crime Plan - High Visibility", 411), ("Traffic stop", 89)])
+
+    def test_the_sentence_under_it(self):
+        self.assertEqual(sentences.ended(WORDS, self.listing).text,
+                         "The kind most likely to lead to a written report was shoplifting, at 88%. The least likely was burglar alarm, at 3%. Across all calls, 29% did.")
+
+    def test_the_hours(self):
+        self.assertEqual([line.text for line in sentences.hours(WORDS, WAITS.waited(YEAR, ["78213"]).by_hour)],
+                         ["Calls placed around 1 pm waited the longest, a typical 55 minutes. Other hours ran 11 to 39."])
+
+
+class TheListOn78239(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.listing = outcomes.listing(OUTCOMES, YEAR, ["78239"], STARTS.by_officers(YEAR))
+
+    def test_every_call_is_in_the_list(self):
+        got = self.listing
+        self.assertEqual((len(got.people), len(got.officers), got.smaller_kinds, got.smaller.calls, got.everything.calls), (16, 3, 83, 1_060, 3_511))
+        self.assertEqual(got.smaller.percent("report"), 41)
+
+    def test_the_sentence_under_it(self):
+        self.assertEqual(sentences.ended(WORDS, self.listing).text,
+                         "The kind most likely to lead to a written report was major crash, at 95%. The least likely was burglar alarm, at 2%. Across all calls, 33% did.")
+
+    def test_the_hours_that_have_their_50_are_shown_and_the_rest_are_named_as_too_few(self):
+        self.assertEqual([line.text for line in sentences.hours(WORDS, WAITS.waited(YEAR, ["78239"]).by_hour)], [
+            "Of the 20 hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 14 to 40.",
+            "The other four hours have under 50 timed calls each, too few to give a typical wait."])
 
 
 class TwentyTwoMonths(unittest.TestCase):

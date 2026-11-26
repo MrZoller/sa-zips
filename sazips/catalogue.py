@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from . import areas as areas_module
-from . import counts, edition, months, outcomes, rules, sentences, waits
+from . import counts, edition, months, outcomes, rules, sentences, starts, waits
 
 FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
@@ -24,7 +24,7 @@ BRIEF = FIXTURES / "brief-78213-2026-10.json"
 PULLED = "2026-11-25"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
-BLOCKS = ("numbers.", "months.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
+BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
           "brief.kinds.item.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.types.usual", "receipt.count.",
           "names.", "places.", "look.who.saffe")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
@@ -59,6 +59,8 @@ SECTIONS = [
     ("brief.kinds.", "Brief, sentence 3: kinds of call"),
     ("brief.wait.", "Brief, sentence 4: the wait"),
     ("brief.outcome.", "Brief, sentence 5: how calls end"),
+    ("brief.hours.", "Brief: the wait by hour of the call"),
+    ("brief.ended.", "Brief: what people call about, and how it ends"),
     ("small.", "Brief for a zip whose crime is too few to judge"),
     ("dates.", "Every page: the dates line"),
 ]
@@ -105,6 +107,21 @@ WHEN = {
     "brief.outcome.no_report": "Most calls ended with no report.",
     "brief.outcome.report": "Most calls ended with a written report.",
     "brief.outcome.cancelled": "Most calls were cancelled.",
+    "brief.hours.all": "Every hour of the day has 50 timed calls.",
+    "brief.hours.all_flat": "Every hour has 50 timed calls, and every hour but the slowest has the same typical wait.",
+    "brief.hours.some": "Three or more hours have 50 timed calls, and some have fewer.",
+    "brief.hours.some_flat": "The same, and every hour but the slowest has the same typical wait.",
+    "brief.hours.two": "Two hours have 50 timed calls.",
+    "brief.hours.one": "One hour has 50 timed calls.",
+    "brief.hours.none": "No hour has 50 timed calls.",
+    "brief.hours.few.one": "After the sentence above, when one hour has under 50 timed calls.",
+    "brief.hours.few.other": "After the sentence above, when two or more hours have under 50 timed calls.",
+    "brief.ended.both": "Two or more kinds the public starts have 50 calls, and they do not all lead to a report equally often.",
+    "brief.ended.all": "There is no such contrast to draw.",
+    "brief.ended.fold.show": "On the button under the first eight rows, when the list has more.",
+    "brief.ended.smaller.none": "Under the list, when every kind has 50 calls.",
+    "brief.ended.smaller.one": "Under the list, when one kind has fewer than 50 calls.",
+    "brief.ended.smaller.other": "Under the list, when two or more kinds have fewer than 50 calls.",
     "small.count.none": "No offenses this month.",
     "small.count.one": "One offense this month.",
     "small.count.other": "Two or more offenses this month.",
@@ -269,6 +286,17 @@ def examples(words: sentences.Words) -> dict:
     keep(sentences.kinds(words, given["call_kinds"]), where)
     keep(sentences.wait(words, given["median_seconds"], given["slowest_seconds"]), where)
     keep(sentences.outcome(words, given["endings"]), where)
+    year = months.span(months.shift(given["month"], -11), given["month"])
+    waited, ended = waits.load(CALL_TABLES / "waits.csv"), outcomes.load(CALL_TABLES / "outcomes.csv")
+    by_officers = starts.load(CALL_TABLES / "starts.csv").by_officers(year)
+    for zip_code in ("78239", given["zip"]):
+        there = f"{zip_code}, the 12 months to {months.name(given['month'])}"
+        for line in sentences.hours(words, waited.waited(year, [zip_code]).by_hour):
+            keep(line, there)
+        listing = outcomes.listing(ended, year, [zip_code], by_officers)
+        keep(sentences.ended(words, listing), there)
+        for line in sentences.ended_notes(words, listing).values():
+            keep(line, there)
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
     return found
@@ -307,13 +335,16 @@ def render(language: str = "en") -> str:
                 out += ["Not needed yet.", ""]
     out += ["## Building blocks", "", "Parts that the sentences above are filled with.", ""]
     for key in words.keys():
-        if is_block(key) and not key.startswith(("numbers.", "months.", "names.", FIXED)):
+        if is_block(key) and not key.startswith(("numbers.", "months.", "hours.", "names.", FIXED)):
             out.append(f"- `{key}`: {words.raw(key)}")
     fixed = [key for key in words.keys() if key.startswith(FIXED)]
     out += ["", f"- Fixed text: {len(fixed)} labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file."]
     named = words.raw("names.offenses")
     out += ["- Plain names for the city's offense groups, so far: " + "; ".join(f"{v['label']} for {k}" for k, v in named.items()) + "."]
-    out += [f"- Numbers as words: {', '.join(words.raw('numbers.words'))}.", f"- Months: {', '.join(words.raw('months.names'))}.", ""]
+    called = words.raw("names.calls")
+    out += [f"- Plain names for {len(called)} of the city's kinds of call, so far: " + "; ".join(f"{v['label']} for {k}" for k, v in called.items()) + "."]
+    out += [f"- Numbers as words: {', '.join(words.raw('numbers.words'))}.", f"- Months: {', '.join(words.raw('months.names'))}.",
+            f"- Hours: {', '.join(words.raw('hours.names'))}.", ""]
     return "\n".join(out)
 
 

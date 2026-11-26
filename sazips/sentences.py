@@ -22,6 +22,7 @@ from .edition import Edition
 
 STRINGS = Path(__file__).parent / "strings"
 CALLOUTS = 3                       # a page calls out at most three things
+FOLD = 8                           # rows of a long list a phone shows before "Show all": room, so a fold and never a cut
 EXACT = Fraction(15, 1000)         # a share within 1.5 points of a plain fraction is said without "about"
 OUTSIDE = (rules.ABOVE, rules.BELOW, rules.HIGH, rules.LOW)
 
@@ -112,6 +113,17 @@ class Words:
     def offense(self, city_name: str) -> dict:
         """The site's plain name for one of the city's offense groups, as a label and inside a sentence."""
         return self.raw("names.offenses").get(city_name, {"label": city_name, "said": city_name})
+
+    def call(self, city_name: str) -> dict:
+        """The site's plain name for one of the city's kinds of call, as a label and inside a sentence."""
+        named = self.raw("names.calls").get(city_name)
+        if named is None:
+            return {"label": city_name, "said": city_name}
+        return {"label": named["label"], "said": named.get("said", named["label"][0].lower() + named["label"][1:])}
+
+    def hour(self, hour: int) -> str:
+        """An hour of the day, 0 to 23, as the language writes it: "1 pm"."""
+        return self.raw("hours.names")[hour]
 
     def day(self, iso: str) -> str:
         """"2026-10-31" as the language writes a date."""
@@ -435,6 +447,50 @@ def outcome(words: Words, endings: dict) -> Line:
     most = max(("no_report", "report", "cancelled"), key=lambda how: endings.get(how, 0))
     share = words.fraction(Fraction(endings[most], total), words.raw("things.calls"))
     return words.line(f"brief.outcome.{most}", Fraction=capital(share))
+
+
+def hours(words: Words, by_hour: dict) -> list:
+    """Under "Typical wait by hour of the call". `by_hour` is hour -> waits.Reading; an hour with too few timed calls has no median.
+
+    Every hour with a wait is on the chart. The sentence names the slowest and gives the range of the rest,
+    then says how many hours are blank and why.
+    """
+    timed = {hour: minutes(reading.median) for hour, reading in by_hour.items() if reading.median is not None}
+    blank = len(by_hour) - len(timed)
+    line = next(iter(by_hour.values())).needed   # the timed calls an hour needs, as the readings were made
+    if not timed:
+        return [words.line("brief.hours.none", line=line)]
+    slowest = min(timed, key=lambda hour: (-by_hour[hour].median, hour))
+    others = [timed[hour] for hour in timed if hour != slowest]
+    said = {"slowest": words.hour(slowest), "minutes": timed[slowest], "count": words.count(len(timed))}
+    if not others:
+        key = "one"
+    elif len(others) == 1:
+        key, said = "two", {**said, "other": words.hour(next(hour for hour in timed if hour != slowest)), "low": others[0]}
+    else:
+        key = ("all" if not blank else "some") + ("_flat" if min(others) == max(others) else "")
+        said = {**said, "low": min(others), "high": max(others)}
+    lines = [words.line(f"brief.hours.{key}", **said)]
+    if blank:
+        lines.append(words.line("brief.hours.few." + ("one" if blank == 1 else "other"), count=words.count(blank), line=line))
+    return lines
+
+
+def ended(words: Words, listing) -> Line:
+    """Under "What people call about, and how it ends". `listing` is an outcomes.Listing."""
+    everything = listing.everything.percent("report")
+    if listing.most is None:
+        return words.line("brief.ended.all", all=everything)
+    return words.line("brief.ended.both", all=everything,
+                      most=words.call(listing.most.name)["said"], most_percent=listing.most.ending.percent("report"),
+                      least=words.call(listing.least.name)["said"], least_percent=listing.least.ending.percent("report"))
+
+
+def ended_notes(words: Words, listing) -> dict:
+    """What goes with the list: the button that opens it past the fold, if it is that long, and why it stops where it does."""
+    smaller = listing.smaller_kinds
+    return {"show": words.line("brief.ended.fold.show", count=words.count(listing.listed)) if listing.listed > FOLD else None,
+            "smaller": words.line("brief.ended.smaller." + ("none" if smaller == 0 else "one" if smaller == 1 else "other"), count=words.count(smaller))}
 
 
 def brief(words: Words, crime, calls, city_crime, city_calls, call_kinds, median_seconds, slowest_seconds, endings) -> list:

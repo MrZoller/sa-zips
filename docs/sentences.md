@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 103 of the 146 sentences have been needed so far. The rest are marked "not needed yet".
+- 109 of the 161 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -817,6 +817,100 @@ Not needed yet.
 
 Not needed yet.
 
+## Brief: the wait by hour of the call
+
+**Every hour of the day has 50 timed calls.** `brief.hours.all`
+
+> Calls placed around {slowest} waited the longest, a typical {minutes} minutes. Other hours ran {low} to {high}.
+
+78213, the 12 months to October 2026: Calls placed around 1 pm waited the longest, a typical 55 minutes. Other hours ran 11 to 39.
+
+**Every hour has 50 timed calls, and every hour but the slowest has the same typical wait.** `brief.hours.all_flat`
+
+> Calls placed around {slowest} waited the longest, a typical {minutes} minutes. Every other hour ran {low}.
+
+Not needed yet.
+
+**Three or more hours have 50 timed calls, and some have fewer.** `brief.hours.some`
+
+> Of the {count} hours with enough calls to judge, calls placed around {slowest} waited the longest, a typical {minutes} minutes. The others ran {low} to {high}.
+
+78239, the 12 months to October 2026: Of the 20 hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 14 to 40.
+
+**The same, and every hour but the slowest has the same typical wait.** `brief.hours.some_flat`
+
+> Of the {count} hours with enough calls to judge, calls placed around {slowest} waited the longest, a typical {minutes} minutes. The others all ran {low}.
+
+Not needed yet.
+
+**Two hours have 50 timed calls.** `brief.hours.two`
+
+> Two hours have enough calls to judge. Calls placed around {slowest} waited a typical {minutes} minutes, and around {other} {low}.
+
+Not needed yet.
+
+**One hour has 50 timed calls.** `brief.hours.one`
+
+> Only calls placed around {slowest} have enough timed calls to judge. They waited a typical {minutes} minutes.
+
+Not needed yet.
+
+**No hour has 50 timed calls.** `brief.hours.none`
+
+> No hour of the day has the {line} timed calls it takes to give a typical wait.
+
+Not needed yet.
+
+**After the sentence above, when one hour has under 50 timed calls.** `brief.hours.few.one`
+
+> The other hour has under {line} timed calls, too few to give a typical wait.
+
+Not needed yet.
+
+**After the sentence above, when two or more hours have under 50 timed calls.** `brief.hours.few.other`
+
+> The other {count} hours have under {line} timed calls each, too few to give a typical wait.
+
+78239, the 12 months to October 2026: The other four hours have under 50 timed calls each, too few to give a typical wait.
+
+## Brief: what people call about, and how it ends
+
+**Two or more kinds the public starts have 50 calls, and they do not all lead to a report equally often.** `brief.ended.both`
+
+> The kind most likely to lead to a written report was {most}, at {most_percent}%. The least likely was {least}, at {least_percent}%. Across all calls, {all}% did.
+
+78213, the 12 months to October 2026: The kind most likely to lead to a written report was shoplifting, at 88%. The least likely was burglar alarm, at 3%. Across all calls, 29% did.
+
+**There is no such contrast to draw.** `brief.ended.all`
+
+> Across all calls, {all}% led to a written report.
+
+Not needed yet.
+
+**On the button under the first eight rows, when the list has more.** `brief.ended.fold.show`
+
+> Show all {count} kinds
+
+78213, the 12 months to October 2026: Show all 61 kinds
+
+**Under the list, when every kind has 50 calls.** `brief.ended.smaller.none`
+
+> Every kind of call here has 50 calls or more, so each has its own row.
+
+Not needed yet.
+
+**Under the list, when one kind has fewer than 50 calls.** `brief.ended.smaller.one`
+
+> Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the one smaller kind is in the last row.
+
+Not needed yet.
+
+**Under the list, when two or more kinds have fewer than 50 calls.** `brief.ended.smaller.other`
+
+> Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the {count} smaller kinds are added together in the last row.
+
+78213, the 12 months to October 2026: Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the 60 smaller kinds are added together in the last row.
+
 ## Brief for a zip whose crime is too few to judge
 
 **No offenses this month.** `small.count.none`
@@ -1008,5 +1102,7 @@ Parts that the sentences above are filled with.
 
 - Fixed text: 62 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering.
+- Plain names for 80 of the city's kinds of call, so far: 911 hang-up for 911 Hang Up; Abandoned vehicle for Abandoned Vehicle; Major crash for Accident Major; Minor crash for Accident Minor; Crash on private property for Accident Private Property; Animal bite in progress for Animal Bite in Progress; Animal related for Animal Related; Assault for Assault; Assault in progress for Assault In Progress; Assist the public for Assist the Public; Automatic crash alert for Automatic Crash Alert; Burglary for Burglary; Burglary in progress for Burglary (In Progress); Burglar alarm for Burglary Alarm; Vehicle break-in for Burglary Vehicle; Vehicle break-in in progress for Burglary Vehicle In Progress; Criminal mischief for Criminal Mischief; Criminal mischief in progress for Criminal Mischief In Progres; DWI for DWI; Disturbance for Disturbance; Disturbance with a gun for Disturbance (Gun Involved); Disturbance with a knife for Disturbance (Knife Involved); Barking dog for Disturbance Barking Dog; Family disturbance for Disturbance Family; Fireworks for Disturbance Fireworks; Loud music for Disturbance Loud Music; Neighbor disturbance for Disturbance Neighbor; Drunk person for Drunk; Family violence for Family Violence; Fight for Fight; Fire for Fire; Forgery for Forgery; Holdup alarm in progress for Holdup Alarm In Progress; Homeless camp for Homeless Camp; Homeless related for Homeless Related; Homeless welfare check for Homeless Welfare Check; Identity theft for ID Theft; Information for Information; Injured or sick person for Injured/Sick Person; Lewd conduct for Lewd Conduct; Mental health disturbance for Mental Health Disturbance; Mental health, in progress for Mental Health In Progress; Mental health, routine for Mental Health Routine; Miscellaneous for Miscellaneous; Missing person, endangered for Missing Person - Endangered; Missing person or runaway for Missing Person/Runaway; On-site activity for On Site Activity; Ordinance violation for Ordinance Violation; Overdose in progress for Overdose In Progress; Parking inspection for PARKING INSPECTION; Panhandling for Panhandler; Patrol-by for Patrol By; Prisoner transport for Prisoner Transport; Found property for Property Found; Lost property for Property Lost; Prowler for Prowler; Recovered stolen property for Recovered Stolen Property; Shooting for Shooting; Shooting in progress for Shooting In Progress; Shoplifting for Shoplifting; Shoplifting in progress for Shoplifting In Progress; Shots fired or heard for Shot Fired/Heard; Shots fired, just occurred for Shots Fired Just Occurred; Suspicious person for Suspicious Person; Suspicious person with a gun for Suspicious Person with Gun; Suspicious person with a knife for Suspicious Person with Knife; Suspicious vehicle for Suspicious Vehicle; Theft for Theft; Theft in progress for Theft In Progress; Stolen vehicle for Theft of Vehicle; Vehicle theft in progress for Theft of Vehicle In Progress; Threats for Threats; Traffic related for Traffic Related; Traffic stop for Traffic Stop; Traffic violation for Traffic Violation; Protective order violation for Violation of Protective Order; Visitation violation for Visitation Violation; Wanted person for Wanted Person; Welfare check for Welfare Check; Wrong-way driver for Wrong Way Driver.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.
 - Months: January, February, March, April, May, June, July, August, September, October, November, December.
+- Hours: 12 am, 1 am, 2 am, 3 am, 4 am, 5 am, 6 am, 7 am, 8 am, 9 am, 10 am, 11 am, 12 pm, 1 pm, 2 pm, 3 pm, 4 pm, 5 pm, 6 pm, 7 pm, 8 pm, 9 pm, 10 pm, 11 pm.

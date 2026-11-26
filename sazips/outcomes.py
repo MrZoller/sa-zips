@@ -16,6 +16,13 @@ What the city's outcomes mean (docs/spec.md, Data quirks):
 
 A share is a share of every call counted, whatever its outcome. A kind of call
 has its outcomes shown from 50 calls (docs/spec.md, Rules and definitions).
+
+A brief lists every kind with its 50 calls, most calls first, and adds the
+smaller kinds together in one last row, so no call is left out of the list.
+Fifty is the only line, and its reason is the data: from fewer calls a share
+swings too much to mean anything. Kinds officers mostly start themselves
+(sazips/starts.py) are listed apart, because they are not what people call
+about, and the sentence under the list is drawn from the others.
 """
 
 from __future__ import annotations
@@ -65,6 +72,52 @@ class Ending:
     def counted(self) -> dict:
         """The form the sentences take: calls by outcome."""
         return {NO_REPORT: self.no_report, REPORT: self.report, CANCELLED: self.cancelled, OTHER: self.other}
+
+
+@dataclass(frozen=True)
+class Kind:
+    """One row of a brief's list."""
+
+    name: str      # the city's own name for the kind of call
+    ending: Ending
+
+
+@dataclass(frozen=True)
+class Listing:
+    """ "What people call about, and how it ends": every call in a zip over a run of months, by kind."""
+
+    people: list           # kinds the public starts with 50 calls or more, most calls first
+    officers: list         # kinds officers mostly start themselves, the same way
+    smaller: Ending        # every kind with under 50 calls, added together
+    smaller_kinds: int     # how many kinds that is
+    everything: Ending     # every call
+    most: Kind | None      # of `people`, the kind most likely to end in a report; None when there is no contrast to draw
+    least: Kind | None     # and the least likely
+
+    @property
+    def listed(self) -> int:
+        return len(self.people) + len(self.officers)
+
+
+def listing(table: "Outcomes", months, zips=None, by_officers=frozenset()) -> Listing:
+    """`by_officers` names the kinds officers mostly start themselves: starts.Starts.by_officers."""
+    months = list(months)
+    people, officers, smaller, smaller_kinds = [], [], Ending(), 0
+    for name, ending in table.by_kind(months, zips).items():
+        if not ending.enough:
+            smaller.take(ending)
+            smaller_kinds += 1
+        else:
+            (officers if name in by_officers else people).append(Kind(name, ending))
+    order = lambda kind: (-kind.ending.calls, kind.name)
+    people.sort(key=order)
+    officers.sort(key=order)
+    # The most and least likely to end in a report. Equal shares go to the kind with more calls.
+    most = min(people, key=lambda kind: (-kind.ending.share(REPORT), order(kind)), default=None)
+    least = min(people, key=lambda kind: (kind.ending.share(REPORT), order(kind)), default=None)
+    if most is None or most.ending.share(REPORT) == least.ending.share(REPORT):
+        most = least = None
+    return Listing(people, officers, smaller, smaller_kinds, table.ending(months, zips), most, least)
 
 
 class Outcomes:

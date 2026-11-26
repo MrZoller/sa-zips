@@ -19,6 +19,7 @@ The site is for residents who want to know what is going on where they live with
 - **Each zip is judged against its own past,** never against other zips.
 - **Human-scale wording.** "1 in 10 waited over an hour", not "90th percentile 67:52".
 - **Few callouts.** At most three per page, ordered by how surprising and how large they are.
+- **Every limit has a reason.** Where a page leaves something out, folds it away or adds it into a total, the spec says why: too few to judge, no room on a phone, or not what the section is about. A limit with no reason is removed. Room on a phone justifies a fold and never a cut: what is folded is one tap away, and is in the printed page and the text copy. Decided November 26, 2026. The limits are listed under Rules and definitions.
 - **Three controls only:** where, when and compare. No filters or settings.
 - **Every claim has a receipt:** its numbers, rule, source and date, one tap away.
 
@@ -73,6 +74,7 @@ Each quirk below changed a number or a claim during exploration, so each needs a
 | Response times under 4 seconds are officer-initiated. In the last 12 months every one of them is exactly 0 | Exclude them, as the city does |
 | Emergency calls are rare per zip: 107 timed calls in 78213 in 12 months | Show a median with its count, and no finer percentiles |
 | 139 of the 1.67 million calls in the last 12 months ended some other way than a report, no report or a cancellation. The file marks them "Other" | Count them in the total and in none of the three shares |
+| Close to 3 in 10 rows in the calls file are work an officer started: a traffic stop, a patrol past an address. Thirteen kinds of call are mostly that, and they hold a third of all calls | Mark a kind as started by officers when more than half of its calls citywide have a wait under 4 seconds. List those kinds apart. The kinds divide cleanly: of 92 with 600 calls in 12 months, 75 are under 1 in 10 and 6 are at least 9 in 10 |
 | The "NOR" disposition is not defined in the file's own notes | It means No Official Report: the officer wrote no report and closed the call with a short code. Shown as "no report". Sources are under Open questions |
 | 30 of the 51 zips have land outside San Antonio | Show a coverage note on those pages. See the Coverage section |
 | Hospitals and police substations draw many reports | Flag zips that contain them |
@@ -154,11 +156,44 @@ These are draft rules, version 0. They produced the mockup's figures, and severa
 - **Citywide check first:** test the city total with the same rule before the zips. When the city is outside its own usual range, the front page says so once, in the sentence under its headline, and says how many of the flagged zips moved the same way. No zip's flag changes. Decided November 25, 2026; the test is recorded below.
 - **Callouts:** at most three per page, ordered by size of departure.
 - **Dates:** every page gives the last day its records cover and the day SA Zips pulled them from the city. No month is called final or provisional, because the city can change any month at any time. Decided November 25, 2026, replacing a "provisional" label on the latest month.
-- **Waits:** for non-emergency calls, the median, the 75th and 90th percentiles, the share over an hour, and the median by hour of call. Emergency calls get a median and a count. A percentile is read the way a spreadsheet reads one: the waits are lined up shortest first, and where the mark falls between two of them it is the point that far between. It is worked out exactly and given to the nearest second. Over an hour means more than 3,600 seconds.
+- **Waits:** for non-emergency calls, the median, the 75th and 90th percentiles, the share over an hour, and the median by hour of call. Emergency calls get a median and a count. A percentile is read the way a spreadsheet reads one: the waits are lined up shortest first, and where the mark falls between two of them it is the point that far between. It is worked out exactly and given to the nearest second. Over an hour means more than 3,600 seconds. By hour, every hour with 50 timed calls is on the chart and the rest are marked as too few. The sentence names the slowest hour and gives the range of the others.
 - **Stored form:** waits are saved as counts of calls by zip, month, type, hour of the call and whole seconds waited, so any set of zips can be combined correctly. Medians cannot be averaged. The steps are one second, as in the city's file, so nothing is rounded on the way in and every figure matches what the city's own records give. Outcomes are saved as counts by zip, month, kind of call and outcome.
-- **Outcomes:** the share of calls ending in a written report, no report, or a cancellation, by call type. A share is a share of every call counted.
+- **Outcomes:** the share of calls ending in a written report, no report, or a cancellation, by call type. A share is a share of every call counted. A brief lists every kind with 50 calls in the 12 months, most calls first, and adds the smaller kinds together in a last row, so every call is in the list. Kinds officers mostly start themselves are listed apart. The sentence under the list names the kind most and least likely to lead to a report, from the kinds people start.
 - **Comparisons:** a zip against its own past first, and against the city as rates of change second. Per-resident rates are shown only for zips fully inside San Antonio.
 - **Category names:** plain words mapped from the city's codes, such as Theft for Larceny/Theft and Burglary for Breaking and Entering. The full mapping table is still to be written.
+
+### Every limit, and its reason
+
+Decided November 26, 2026: if the site limits what it presents, it must be able to say why. Each limit below was checked that day.
+
+| Limit | Reason | Where the rest is |
+| --- | --- | --- |
+| A measure, or a type within a zip, is judged from 30 a month | Too few to judge: one or two reports swing it. Tested over history | The count and usual range are shown with no label |
+| A wait is given from 100 timed calls, for a zip and for its emergency calls | Too few: a median of a few dozen waits jumps around. A starting value, not yet tested. It leaves out 11 of the 74 zips with calls | The number of timed calls is shown |
+| An hour of the day is given its wait from 50 timed calls | Too few. Tested: from 50 calls a typical wait lands within about 5 minutes of the truth 9 times in 10. From 30 it is off by over 5 minutes nearly 1 time in 5 | An hour with too few is blank on the chart, the key under it says why, and the sentence counts those hours |
+| A kind of call gets its own row in "how it ends" from 50 calls in 12 months | Too few: the share of a few dozen calls swings. A starting value | The smaller kinds are added together in the list's last row |
+| A long list on a phone shows its first eight rows | Room. This is a fold, not a cut | "Show all" opens the rest in place. The printed page and the text copy hold the whole list |
+| Kinds of call officers mostly start are listed apart and left out of the sentence under the list | They are not what people call about: a traffic stop or a patrol past an address is logged as a call | Under their own heading in the same list |
+| A sentence names at most three things | A sentence is not a list | The list under it holds every one |
+| Emergency calls get a median and a count, and no finer percentiles | Rare in one zip: 107 timed calls in 78213 in 12 months | The count is shown |
+| Waits cover only calls with a recorded arrival | Nothing else can be timed | Each brief gives the share that was timed |
+| A second patrol area is named from a fifth of a zip's records, and at most two are named | A sliver of a zip in another area would point a reader to the wrong substation | No zip has three areas with a fifth each today |
+| A receipt lists the types of offense with 30 a month | Too few to judge | The button that opens the two months' records at the city shows every type |
+| The front page's count of zips covers the 51 with enough reported crime to judge | Too few to judge | The list of all zips, and a brief for every one |
+| Three controls only, and fixed links only under "Look further" | A dashboard is a non-goal, and the figures cannot say why | Non-goals, and Look further |
+| Records start in January 2023 | The city's files start there | Nothing earlier is published |
+
+Three limits had no reason and were removed the same day:
+
+- "How it ends" showed eight kinds of call chosen by hand. In 78213 the eight most common kinds people start hold 41% of calls, and the eight on the mockup held less. It now lists every kind with 50 calls.
+- The chart of waits by hour was hidden whole when any hour had under 100 timed calls. It now shows every hour that has enough. The line itself was then tested and lowered to 50: 60 of the 63 zips with a wait get a chart, where 39 did.
+- That chart marked two hours in red. Red means unusually high and nothing else, so the slowest hour is now ink.
+
+Three limits have no reason on record, or a reason that does not hold, and are not yet fixed:
+
+- "Is this month unusual?" on a brief judges seven groups of kinds of call, put together by hand for the 78213 mockup. Nothing says why these seven. It is an open question below.
+- "By type, last 12 months" on a brief lists the seven offense groups that have a plain name. A name not yet written is not a reason. When that section is built it lists every group, behind the same fold.
+- The 78239 brief does not break reported crime down by type at all, because the zip's crime is too few to judge. A count over 12 months can be shown without judging it. To settle when the crime section is built.
 
 ### How the flag rule was tested
 
@@ -194,6 +229,14 @@ Citywide check, on offenses:
 - For calls the city was outside its range in one month of 22.
 
 The scripts are fetch_type_counts.py, category_minimum_test.py and citywide_check_test.py.
+
+### How the hourly minimum was tested
+
+A brief leaves an hour of the day blank when it has too few timed calls for a typical wait. The line was 100, carried over from the line for a zip's wait as a whole and never tested. On November 26, 2026 it was tested on the 12 months to October 2026 and lowered to 50. The full record is in docs/hour-minimum-test.md.
+
+- At 100, 300 of the 1,512 hour slots in the 63 zips with a wait were blank, and 8 of those zips had no chart at all. At 50 it is 172 and 3.
+- From 100 calls a typical wait lands within 3.7 minutes of the truth 9 times in 10. From 50 it is 5.4 minutes, and from 30 it is 7.1.
+- At 30, nearly 1 hour in 5 is off by more than 5 minutes, enough for the sentence under the chart to name the wrong slowest hour.
 
 ## Screens and controls
 
@@ -435,7 +478,9 @@ Built November 25, 2026, as the first step of the zip brief: the two tables a br
 - Both tables are pinned with the tests for 78213 and 78239, the two zips with a mocked-up brief, as pulled November 25, 2026. They match, call for call, the same tables built from those zips' records as fetched earlier, and month by month the counts the daily watch keeps.
 - The tests reproduce every wait and outcome figure on both brief mockups, and the worked example below. The whole city's table gives the city's 17:34 and 66:18. It is too large to pin, so that check is run by hand.
 - Two figures were wrong and are corrected. The 78213 mockup said calls placed around 9 pm waited a typical 40 minutes. It is 39 minutes 29 seconds, so 39: the figure had been rounded twice. This spec and the methods mockup said about 4 in 10 calls cannot be timed. That was 78213's share. Citywide it is about half, as the data quirks now say, and the methods mockup gives the two parts: about 1 in 4 with no arrival recorded and about 3 in 10 started by an officer.
-- The engine gives no wait from under 100 timed calls, for emergency calls and for each hour of the day as well, and marks a kind of call with under 50 calls as too few to show. Which kinds a brief lists, and what it does when only some hours have their 100, are open questions.
+- The engine gives no wait from under 100 timed calls, for a zip and for its emergency calls, and none for an hour of the day from under 50. It gives a kind of call its own row from 50 calls.
+- Added November 26, 2026, with the two decisions above. A third table, **starts** (`sazips/starts.py`), counts for the whole city how many calls of each kind an officer started. It is pinned whole: 153 kinds over 12 months. `outcomes.listing` builds a brief's list, and two new sentences say the hours and the list. 80 kinds of call have a plain name; the rest keep the city's own, among them the ones whose wording is unclear or should not be softened.
+- The two brief mockups show both decisions. The page itself is the next step.
 
 ### Built with
 
@@ -556,7 +601,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Six decisions are still open, and the fifteen ticked ones are settled. Of the open ones, the first five change what the site says; the last changes how it is built.
+Five decisions are still open, and the seventeen ticked ones are settled. Of the open ones, the first four change what the site says; the last changes how it is built.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -566,8 +611,9 @@ Six decisions are still open, and the fifteen ticked ones are settled. Of the op
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
 - [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
 - [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026.
-- [ ] Which kinds of call does "What people call about, and how it ends" list? The mockups show eight, chosen by hand. 61 kinds have the 50 calls in 78213, and 19 in 78239. Found by the call tables on November 25, 2026.
-- [ ] Does a brief show waits by hour when only some hours have 100 timed calls? 78213 has at least 260 in every hour. 78239 has under 100 in 11 of the 24, and its mockup shows none. Of the 63 zips with a wait to report, 39 have 100 in every hour. Found by the call tables on November 25, 2026.
+- [x] Which kinds of call does "What people call about, and how it ends" list? Settled November 26, 2026: every kind with 50 calls in the 12 months, most calls first, with the smaller kinds added together in a last row. A phone shows the first eight and opens the rest on a tap. Kinds officers mostly start are listed apart. The mockups had shown eight, chosen by hand.
+- [x] Does a brief show waits by hour when only some hours have 100 timed calls? Settled November 26, 2026: yes. Every hour with enough timed calls is on the chart and the others are marked as too few. Enough is 50, tested the same day. 78239 has 20 such hours, and its mockup now shows them.
+- [ ] Which kinds of call does "Is this month unusual?" judge? The 78213 mockup judges seven groups put together by hand, and nothing says why those. By the rule that every limit has a reason, it would judge every kind that averages 30 calls a month. Found by checking the limits on November 26, 2026.
 - [x] Does a month with flags also list the zips that are no longer unusual? Settled November 25, 2026: yes, every month. October 2026 has one, 78217, and its mockup now lists it under "No longer unusual". Found by the sentence templates.
 - [ ] Which zip lists define West Side, South Side and the other named sides?
 - [x] Are the summary sentences templated or model-written? Settled November 25, 2026: templated. No model writes a sentence when the site is built. The first draft of the templates is recorded under How it runs.
@@ -606,8 +652,9 @@ Zip 78213:
 - 171 offenses, 5.5 a day. The usual range is 6.4 to 8.6 a day, which is 197 to 265 for a 31-day month, and October is past the flag line of 5.6. September's 201 was inside its range, so the zip is not flagged. The brief calls it below its usual range.
 - 2,041 calls, down 16.8% from October 2025. The usual range for October is 1,993 to 2,453, so it is inside. September's 1,859 was below its range.
 - Non-emergency wait over the last 12 months: median 17:22, 90th percentile 67:52, from 14,714 timed calls.
-- The same waits in full: three in four within 34:49, and 1,797 of the 14,714 waited more than an hour, about 1 in 8. Of 25,111 non-emergency calls, 6,946 have no arrival recorded and 3,451 were started by an officer. Emergency calls: 107 timed of 141, median 4:18. By hour of the call, 1 pm is 55 minutes and 9 pm is 39, and the other hours run 11 to 25.
+- The same waits in full: three in four within 34:49, and 1,797 of the 14,714 waited more than an hour, about 1 in 8. Of 25,111 non-emergency calls, 6,946 have no arrival recorded and 3,451 were started by an officer. Emergency calls: 107 timed of 141, median 4:18. By hour of the call, 1 pm is the slowest at 55 minutes, and the other hours run 11 to 39. Every hour has at least 260 timed calls.
 - How calls ended over the same 12 months: 25,252 calls, 17,095 with no report, 7,344 with a report written, which is 29%, and 813 cancelled. Burglar alarms: 680 calls, 3% with a report.
+- The list of kinds: 56 that people start and 5 that officers start have 50 calls, and hold 24,203 calls. The other 60 kinds hold 1,049. The first eight rows are 911 hang-up, disturbance, welfare check, loud music, minor crash, shots fired or heard, suspicious person and family disturbance: 10,299 calls, 41% of the zip's. Most likely to lead to a report: shoplifting, 88%. Least likely: burglar alarm, 3%.
 - City non-emergency wait over the same 12 months: median 17:34, 90th percentile 66:18. The brief compares the two and does not rank zips.
 - By type, with the minimum of 30 a month: theft was 49 against a usual 57 to 100, below its usual range, and assault was 46, inside 43 to 66. Fight calls (19, usual 7 to 13) average 9.3 a month and major crashes (45, usual 17 to 41) average 29.1, so both are too few to judge and carry no label. The five larger kinds of call on the brief are all inside their usual range.
 - Patrol area: Central and North. 57% of the zip's records in the last 12 months are in Central and 39% in North.
@@ -615,7 +662,8 @@ Zip 78213:
 Zip 78239, where crime is too few to judge:
 
 - Non-emergency wait over the last 12 months: median 21:44, three in four within 43:12, 90th percentile 77:52, from 2,313 timed calls. 364 of them waited more than an hour, about 1 in 6. Emergency calls: 13 timed, too few for a wait.
-- How calls ended: 3,511 calls, 2,244 with no report, 1,144 with a report written, which is 33%, and 123 cancelled.
+- How calls ended: 3,511 calls, 2,244 with no report, 1,144 with a report written, which is 33%, and 123 cancelled. 16 kinds that people start and 3 that officers start have 50 calls. The other 83 kinds hold 1,060 calls. Most likely to lead to a report: major crash, 95%. Least likely: burglar alarm, 2%.
+- By hour: 20 hours have 50 timed calls. Of those, 1 pm is the slowest at 61 minutes and the others run 14 to 40. The other four, 3 am to 6 am, have 35 to 49 and are marked as too few.
 
 Zip 78216 receipt:
 

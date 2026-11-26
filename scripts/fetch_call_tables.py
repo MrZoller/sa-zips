@@ -1,15 +1,17 @@
-"""Fetch the two call tables from the city's query service.
+"""Fetch the three call tables from the city's query service.
 
     python scripts/fetch_call_tables.py 2025-11 2026-10 data/calls
     python scripts/fetch_call_tables.py 2025-11 2026-10 data/calls --zips 78213 78239
 
-Writes two files in the folder given, for the months from the first to the
-last, both included, and for every zip unless some are named:
+Writes three files in the folder given, for the months from the first to the
+last, both included. The first two hold every zip unless some are named. The
+third is always for the whole city:
 
     waits.csv     zip, month, type, hour, seconds, count   (sazips/waits.py)
     outcomes.csv  zip, month, type, outcome, count         (sazips/outcomes.py)
+    starts.csv    month, type, by_officer, calls           (sazips/starts.py)
 
-Both are counts the city's service adds up itself. No record is fetched, and
+All are counts the city's service adds up itself. No record is fetched, and
 the files stay in data/, which git ignores.
 
 The service returns at most 32,000 rows for one query. A month of waits for
@@ -28,7 +30,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sazips import months, outcomes, waits  # noqa: E402
+from sazips import months, outcomes, starts, waits  # noqa: E402
 
 API = "https://data.sanantonio.gov/api/3/action/datastore_search_sql"
 CALLS = "9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5"
@@ -36,6 +38,8 @@ ROW_LIMIT = 32000
 ZIP = re.compile(r"^\d{5}$")
 # The stamp reads "2026-10-14 13:05:22.000", so the hour is the first two of its last twelve characters.
 HOUR = 'LEFT(RIGHT("Response_Date", 12), 2)'
+# The file writes a wait as text, "0.0". Under 4 seconds an officer started the call (sazips/waits.py).
+BY_OFFICER = "CASE WHEN \"Seconds\" IN ('0.0', '1.0', '2.0', '3.0') THEN 1 ELSE 0 END"
 asked = 0
 
 
@@ -74,17 +78,17 @@ def group_by(select):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Fetch the wait and outcome tables from the city's query service.")
+    parser = argparse.ArgumentParser(description="Fetch the three call tables from the city's query service.")
     parser.add_argument("first", help="the first month, YYYY-MM")
     parser.add_argument("last", help="the last month, YYYY-MM")
-    parser.add_argument("out", help="the folder to write waits.csv and outcomes.csv in")
+    parser.add_argument("out", help="the folder to write waits.csv, outcomes.csv and starts.csv in")
     parser.add_argument("--zips", nargs="+", help="only these zips; without it, every zip and the calls with none")
     args = parser.parse_args()
     if args.zips and not all(ZIP.match(z) for z in args.zips):
         raise SystemExit("a zip is five digits")
     where = " AND \"Postal_Code\" IN (%s)" % ", ".join(f"'{z}'" for z in args.zips) if args.zips else ""
 
-    waited, ended, calls = waits.Waits(), outcomes.Outcomes(), 0
+    waited, ended, started, calls = waits.Waits(), outcomes.Outcomes(), starts.Starts(), 0
     for month in months.span(args.first, args.last):
         year, number = months.split(month)
         start, end = datetime.date(year, number, 1), datetime.date(*months.split(months.shift(month, 1)), 1)
@@ -98,6 +102,8 @@ def main():
         in_outcomes = sum(int(row["n"]) for row in rows)
         if in_waits != in_outcomes:
             raise SystemExit(f"{month}: the two tables count {in_waits} and {in_outcomes} calls; the file changed between queries, so start again")
+        for row in grouped(f'"Problem" AS p, {BY_OFFICER} AS o', start, end, ""):
+            started.add(month, row["p"] or "", int(row["n"]) if int(row["o"]) else 0, int(row["n"]))
         calls += in_waits
         print(month, in_waits, "calls", flush=True)
 
@@ -105,7 +111,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     waits.save(waited, out / "waits.csv")
     outcomes.save(ended, out / "outcomes.csv")
-    for name in ("waits.csv", "outcomes.csv"):
+    starts.save(started, out / "starts.csv")
+    for name in ("waits.csv", "outcomes.csv", "starts.csv"):
         with open(out / name, newline="") as handle:
             print(name, sum(1 for _ in csv.reader(handle)) - 1, "rows")
     print("calls counted:", calls, "in", asked, "queries")
