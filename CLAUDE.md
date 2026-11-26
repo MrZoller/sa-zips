@@ -1,15 +1,16 @@
 # SA Zips: working notes
 
-SA Zips will be a mobile-first static website that turns San Antonio's public police data into a plain-language monthly brief for every zip code. This repository is in the design phase: a spec, mockups and exploration scripts. The one thing that runs is the daily watch on the city's files. No site code exists yet.
+SA Zips will be a mobile-first static website that turns San Antonio's public police data into a plain-language monthly brief for every zip code. The design is done and building has started. The daily watch runs on a schedule, and the rules engine in `sazips/` is the first piece of the monthly job. No page is generated yet.
 
 ## Where things are
 
 - `docs/spec.md` is the product spec and the source of truth. If code and the spec disagree, say so; do not pick one quietly.
 - `docs/flag-rule-test.md` explains why "unusual" takes two months running.
 - `design/screens/` has an image of every screen. `design/mockups/` has their source. `design/design-system/README.md` is the brand book. `design/logo/` has the mark and its icon files.
+- `sazips/` is the rules engine: `python -m sazips <counts.csv> <YYYY-MM>`. The rule is `sazips/rules.py` and lives nowhere else. Its tests are in `tests/`: `python -m unittest discover -s tests -t .`
 - `watch/` is the daily watch, described in `watch/README.md`. It uses the standard library only and has tests: `python -m unittest discover -s watch`.
 - `scripts/` holds exploration scripts, described in `scripts/README.md`. Run them from the repository root.
-- `data/`, `work/`, `render/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there.
+- `data/`, `work/`, `render/` and `record/` are local only. The city's records are fetched, never committed. The daily watch keeps counts by zip and month on the `watch-data` branch, and nothing else belongs there. One dated copy of those counts is pinned under `tests/fixtures/` for the worked-example tests.
 
 ## How it is built
 
@@ -46,5 +47,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 ## Before changing a rule
 
 A rule change touches the spec, the methods page, the receipts and the corrections log. Test it over history first, the way `docs/flag-rule-test.md` does, and record the result.
+
+`tests/test_worked_example.py` holds the spec's worked examples as tests. If one fails, either the rule changed or a figure in the spec is wrong. Say which, and change the code or the spec in the same pull request. Do not quietly edit the number.
 
 The open questions at the end of the spec are not settled. Do not decide them in code.
