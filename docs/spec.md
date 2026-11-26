@@ -336,7 +336,7 @@ This relies on templated summary sentences, which were chosen on November 25, 20
 
 Every page has a data file and a plain-text copy beside it, so AI agents and other tools can read and quote the site correctly. Decided November 24, 2026.
 
-- Addresses are predictable, for example /78213/2026-10.json and /78213/2026-10.txt beside /78213/2026-10. Each page links to its two copies.
+- Addresses are predictable, for example /78213/2026-10.json and /78213/2026-10.txt beside /78213/2026-10. Each page links to its two copies. A receipt's text copy is the first one built: /78216/2026-10/offenses.txt.
 - Each copy carries the page's figures, usual ranges, flags and receipt links, in both languages.
 - Each copy also carries the caveats: this is not a ranking, how much of the zip San Antonio police cover, that the city can still change its records, and that offenses are reports, not convictions. An agent that quotes a number then has the context with it.
 - Each copy names its source, the last day its records cover, the day they were pulled and how to cite it.
@@ -406,7 +406,24 @@ Three things the page does that the mockups did not settle:
 
 Left out on purpose: the mockups' "See an example brief: 78213" button, which was there to move between mockups.
 
-Not built yet: briefs, receipts and the other pages the front page links to; the Spanish pages; the data file and text copy beside each page; and the dated postmark for months other than the two already drawn, which `scripts/mkmark.py` makes.
+Not built yet: briefs and the other pages the front page links to; the Spanish pages; the data file beside each page; and the dated postmark for months other than the two already drawn, which `scripts/mkmark.py` makes.
+
+### The receipt
+
+Built November 25, 2026: a receipt for each zip a month flags on reported offenses, with its copy as plain text. Given counts by type (`--types`) and police reports by month (`--reports`), the same command that writes the front page writes them.
+
+- The built receipt for 78216 and its mockup are the same, word for word and pixel for pixel, once the mockup's "What drove it" was brought in line with the rules below.
+- **Types listed.** Every type of offense that averages 30 or more a month in the zip, with its count and usual range. The type that makes up most of the drop, or rise, comes first. A line under the list says only those types are listed. For 78216 that adds drugs to the four the mockup had.
+- **"Most of the drop is theft."** Said when one type makes up more than half of the gap between this month and the zip's 12-month average. Otherwise the page says no one type accounts for most of it.
+- **Then, in order:** which types were outside their own usual range this month, which of those were outside it last month as well, and which went the other way. Each is a template, filled from the same rule that judges a zip.
+- **"The two lowest months since the city's records begin"** appears only when it is true.
+- **Place notes.** A line such as "78216 holds the airport and a large mall" is written by hand, one zip at a time, and kept in the strings file. Only 78216 has one so far.
+- **Plain names.** Seven offense groups have the site's plain name. Any other keeps the city's own name until the table is finished.
+- **The copy as text.** It is written beside the page, at /78216/2026-10/offenses.txt, and it is what the "Copy this receipt as text" button copies: the claim, the 12 months, the types, what was counted, the rule in one sentence, what to keep in mind, the source and the page's address.
+- **Share and print.** Share opens the phone's share sheet, or copies the link where there is none. Print opens the browser's print dialog, and a first print stylesheet drops the buttons and the navigation.
+- "Report a problem" leads to the About page until the project address is chosen.
+
+Not built yet for receipts: a note on how much of the zip San Antonio police cover, and receipts for calls.
 
 ### Built with
 

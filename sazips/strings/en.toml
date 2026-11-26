@@ -16,8 +16,15 @@ words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
 [months]
 names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
+[months.short]
+names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
 [dates]
 day = "{month} {day}, {year}"
+month = "{month} {year}"
+# A run of days: within one year, and across two.
+span_year = "{first_month} {first_day} to {last_month} {last_day}, {year}"
+span = "{first} to {last}"
 records = "Records through {last_day}, as pulled from the city's files on {pulled}."
 changes = "If the city later changes a number shown here, the corrections log says so."
 
@@ -215,6 +222,153 @@ high = "Police calls are frequent enough to judge, and {month}'s {count} were un
 low = "Police calls are frequent enough to judge, and {month}'s {count} were unusually low, below their usual range of {low} to {high} for a second month."
 few = "Police calls here are too few to judge as well."
 
+# -------------------------------------------------------------------- receipt
+# The page behind a flagged zip: the claim, its numbers, the rule and the source.
+
+[receipt.headline]
+flagged = "{zip} had {count} offenses reported in {month}. Its usual range is {low} to {high}."
+
+[receipt.last]
+low = "{last_month} was below its range too, with {count} against a usual {low} to {high}."
+high = "{last_month} was above its range too, with {count} against a usual {low} to {high}."
+
+[receipt.chart]
+alt = "Offenses reported a day in {zip}, each month from {first} to {last}. The first twelve months ranged from {low} to {high} a day. {last_month} was {last_rate} and {month} was {rate}."
+caption = "Offenses a day, by month. The dashed lines mark the usual range, {low} to {high} a day. The last two bars are {last_month} and {month}."
+table = "The 12 months before, {first} to {last}, in offenses a day"
+
+[receipt.count]
+one = "1 offense"
+other = "{count} offenses"
+
+[receipt.why]
+low = "{last_month} and {month} were each lower than every one of the 12 months before them, and each was well below those months' average of {average} a day. A flag needs all of that, two months running."
+high = "{last_month} and {month} were each higher than every one of the 12 months before them, and each was well above those months' average of {average} a day. A flag needs all of that, two months running."
+lowest = "They are also this zip's two lowest months since the city's records begin, in {first}."
+highest = "They are also this zip's two highest months since the city's records begin, in {first}."
+
+# "What drove it": the month by type of offense. Only types that average 30 or more a month in the zip are judged.
+[receipt.types]
+label = "{month}, by type of offense"
+usual = "usual {low} to {high}"
+none = "No type of offense averages 30 a month in this zip, so none is broken out."
+listed = "Only types that average 30 or more a month here are listed."
+
+# The type that accounts for more than half of the gap between this month and the 12-month average.
+[receipt.types.most]
+low = "Most of the drop is {type}."
+high = "Most of the rise is {type}."
+low_none = "No one type accounts for most of the drop."
+high_none = "No one type accounts for most of the rise."
+
+# The types that were outside their own usual range on the same side as the zip.
+[receipt.types.outside.low]
+one = "{Types} was below its usual range in {month}."
+other = "{Types} were below their usual range in {month}."
+
+[receipt.types.outside.high]
+one = "{Types} was above its usual range in {month}."
+other = "{Types} were above their usual range in {month}."
+
+# Which of those were outside their range last month as well.
+[receipt.types.before.low]
+it = "It was below its usual range in {last_month} as well."
+both = "Both were below their usual range in {last_month} as well."
+all = "All {count} were below their usual range in {last_month} as well."
+one = "{Types} was below its usual range in {last_month} as well."
+other = "{Types} were below their usual range in {last_month} as well."
+
+[receipt.types.before.high]
+it = "It was above its usual range in {last_month} as well."
+both = "Both were above their usual range in {last_month} as well."
+all = "All {count} were above their usual range in {last_month} as well."
+one = "{Types} was above its usual range in {last_month} as well."
+other = "{Types} were above their usual range in {last_month} as well."
+
+# Types that moved against the zip.
+[receipt.types.against.low]
+one = "{Types} went the other way in {month}, above its usual range."
+other = "{Types} went the other way in {month}, above their usual range."
+
+[receipt.types.against.high]
+one = "{Types} went the other way in {month}, below its usual range."
+other = "{Types} went the other way in {month}, below their usual range."
+
+[receipt.counted]
+what = "Offenses reported to San Antonio police, located in zip {zip}, dated {days}. Every offense type the city publishes."
+per_day = "Months are compared per day, because some are longer than others."
+reports = "{month}'s {count} offenses came from {reports} reports, since one report can list several."
+
+[receipt.source]
+credit = "SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. {records}"
+open = "Open these {count} records at the city"
+
+[receipt.mind]
+low = "Fewer reports can mean less crime or less reporting. These figures cannot tell which."
+high = "More reports can mean more crime or more reporting. These figures cannot tell which."
+changes = "If the city later changes these records, this receipt changes with them, and the corrections log says so."
+
+[receipt.foot]
+computed = "Computed {pulled}. Independent, not affiliated with the City of San Antonio."
+
+# The receipt as plain text: what the copy button copies, and the file beside the page.
+[receipt.text]
+title = "SA Zips receipt · zip {zip} · {month}"
+status = "Finding: {status}."
+rule = "The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day."
+months = "The 12 months before, in offenses a day: {items}."
+month = "{month} {rate}"
+types = "By type in {month}: {items}."
+type = "{name} {count} (usual {low} to {high})"
+mind = "Keep in mind: {lines}"
+ranking = "This is not a ranking. Each zip is compared only with its own past."
+address = "This receipt: {address}"
+
+# A hand-written note on what sits inside a zip, where it changes how the counts read.
+[places]
+"78216" = "78216 holds the airport and a large mall, so its counts reflect visitors as much as residents."
+
+# The site's plain names for the city's offense groups: as a label, and inside a sentence.
+# These are the first rows. A group with no row here keeps the city's own name.
+[names.offenses."Larceny/Theft Offenses"]
+label = "Theft"
+said = "theft"
+[names.offenses."Assault Offenses"]
+label = "Assault"
+said = "assault"
+[names.offenses."Destruction/Damage/Vandalism of Property"]
+label = "Vandalism"
+said = "vandalism"
+[names.offenses."Motor Vehicle Theft"]
+label = "Vehicle theft"
+said = "vehicle theft"
+[names.offenses."Fraud Offenses"]
+label = "Fraud"
+said = "fraud"
+[names.offenses."Drug/Narcotics Offenses"]
+label = "Drugs"
+said = "drug offenses"
+[names.offenses."Breaking & Entering"]
+label = "Burglary"
+said = "burglary"
+
+# ---------------------------------------------------------------- look further
+# The block that closes a brief or a receipt. Fixed links only: docs/spec.md, Look further.
+
+[look.lead]
+receipt = "These figures show what changed. They cannot say why. Here is where to take the question."
+brief = "These figures show what was counted. They cannot say why. Here is where to take a question."
+
+[look.who]
+one = "{zip}'s records fall mostly in the {a} patrol area. Its SAFFE officers are police assigned to particular streets and neighborhoods. The city's address lookup names your council member and neighborhood association."
+two = "{zip}'s records fall in the {a} and {b} patrol areas. Their SAFFE officers are police assigned to particular streets and neighborhoods. The city's address lookup names your council member and neighborhood association."
+none = "The city's address lookup names the police substation, the council member and the neighborhood association for an address."
+saffe = "SAFFE officers, {a} substation"
+
+[look.copy]
+receipt = "Copy this receipt as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind."
+brief = "Copy this brief as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind."
+
 # ------------------------------------------------------------ front page, more
 # What a screen reader says in place of the map and the small chart.
 
@@ -295,3 +449,31 @@ read_lines = [
 ]
 current = "How current this is"
 source = "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. Independent, not affiliated with the City of San Antonio."
+
+[ui.receipt]
+title = "{zip}, {month} {year}: how we know | SA Zips"
+strip = "SA Zips · How we know"
+close = "Close"
+high = "Unusually high"
+low = "Unusually low"
+share = "Share this receipt"
+print = "Print this receipt"
+numbers = "The numbers"
+why = "Why it was flagged"
+drove = "What drove it"
+counted = "What was counted"
+source = "Source"
+dataset = "About this dataset"
+mind = "Keep in mind"
+report = "Report a problem with this receipt"
+copy_button = "Copy this receipt as text"
+copied = "Copied"
+
+[ui.look]
+label = "Look further"
+who = "Who to ask"
+lookup = "Look up an address at the city"
+city = "The city's own view"
+city_text = "The city's Police Response Dashboard draws on the same two files, and on arrest reports."
+city_link = "Open the city's dashboard"
+ai = "For an AI assistant"

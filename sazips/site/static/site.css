@@ -116,3 +116,66 @@ input::placeholder { color: var(--ink-soft); opacity: 1; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-family: var(--label); font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .site-nav a { display: flex; align-items: center; min-height: 44px; }
 .credit { font-family: var(--label); font-size: 12px; line-height: 1.6; font-weight: 500; color: var(--ink-soft); }
+
+/* ---------------------------------------------------------------- receipt */
+.masthead.receipt { gap: 16px; }
+.strip .home { display: flex; align-items: center; gap: 7px; }
+.strip .home svg { display: block; flex: none; }
+.strip .links { display: flex; align-items: center; gap: 16px; }
+.status { display: flex; align-items: center; gap: 8px; }
+.status::before { content: ""; width: 11px; height: 11px; }
+.status.low { color: var(--navy); }
+.status.low::before { background: var(--navy); }
+.status.high { color: var(--red-text); }
+.status.high::before { border-radius: 50%; background: var(--red); }
+.headline.receipt { font-size: 31px; line-height: 1.1; }
+.actions { display: flex; flex-wrap: wrap; gap: 0 22px; margin: -8px 0; }
+.text-button { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: underline; color: var(--ink); }
+.text-link.start { align-self: flex-start; }
+.text-link.report { margin: -10px 0; }
+
+/* Monthly bars: the 12 months of the usual range, then last month and this one */
+.chart { position: relative; height: 120px; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid var(--ink); }
+.chart .bar { flex: 1; background: var(--bar); }
+.chart.low .now { background: var(--navy); }
+.chart.high .now { background: var(--red); }
+.chart .usual { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--ink); border-bottom: 1px dashed var(--ink); box-sizing: border-box; }
+.axis { display: flex; justify-content: space-between; }
+.year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; }
+.year div { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding: 7px 0; border-bottom: 1px solid var(--hairline); }
+.year .m { font-family: var(--label); font-size: 11px; font-weight: 600; color: var(--ink-soft); }
+.year .v { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1; }
+.month-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--hairline); }
+.month-row:last-child { border-bottom-color: var(--ink); }
+.month-row .what { display: flex; flex-direction: column; gap: 3px; }
+.month-row .rate { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1; }
+.low .month-row .kicker, .low .month-row .rate { color: var(--navy); }
+.high .month-row .kicker, .high .month-row .rate { color: var(--red-text); }
+
+/* The month by type of offense */
+.type-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline); font-size: 18px; }
+.type-row:last-child { border-bottom: 0; }
+.type-row .figures { display: flex; align-items: baseline; gap: 10px; }
+.type-row .count { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1; min-width: 44px; text-align: right; }
+
+/* Buttons. One solid button a screen; the outlined one is for copying. */
+.button { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; background: var(--ink); color: var(--paper); font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; text-align: center; }
+a.button:hover { color: var(--paper); }
+.button.outline { border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.box.mind { gap: 10px; }
+
+/* Look further */
+.look { display: flex; flex-direction: column; border-top: 1px solid var(--hairline); }
+.look .part { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.look .part:last-child { gap: 8px; padding: 12px 0 0; border-bottom: 0; }
+.look .text { font-size: 16px; line-height: 1.45; }
+
+.foot { border-top: 1px solid var(--ink); padding-top: 12px; font-family: var(--label); font-size: 12px; line-height: 1.6; font-weight: 500; color: var(--ink-soft); }
+
+/* On paper: no buttons and no navigation; the dates, the source and the page's address stay. */
+@media print {
+  .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report { display: none; }
+  .page { padding: 0; }
+  a { text-decoration: none; }
+  .foot::after, .footer::after { content: attr(data-address); display: block; }
+}

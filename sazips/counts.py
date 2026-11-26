@@ -56,3 +56,25 @@ def load(path) -> Counts:
         for row in csv.DictReader(handle):
             counts.add(row["zip"], row["month"], int(row["count"]))
     return counts
+
+
+def load_types(path, file: str | None = None) -> dict:
+    """Counts by zip, type and month: (zip, type) -> {month: count}.
+
+    The CSV has the columns zip, month, type and count. When it also has a
+    `file` column, only the rows for `file` ("offenses" or "calls") are read.
+    """
+    table = {}
+    with open(path, newline="") as handle:
+        for row in csv.DictReader(handle):
+            if file and row.get("file") not in (None, file):
+                continue
+            series = table.setdefault((row["zip"], row["type"]), {})
+            series[row["month"]] = series.get(row["month"], 0) + int(row["count"])
+    return table
+
+
+def load_reports(path) -> dict:
+    """Police reports behind a month's offenses: (zip, month) -> reports. One report can list several offenses."""
+    with open(path, newline="") as handle:
+        return {(row["zip"], row["month"]): int(row["reports"]) for row in csv.DictReader(handle)}

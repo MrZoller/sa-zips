@@ -20,10 +20,18 @@ from sazips.site import build, maps
 FIXTURES = Path(__file__).parent / "fixtures"
 OFFENSES_PATH = FIXTURES / "counts-2026-11-25" / "offenses.csv"
 AREAS_PATH = FIXTURES / "areas-2026-11-25" / "areas.csv"
+TYPES_PATH = FIXTURES / "types-2026-11-25" / "worked-examples.csv"
+REPORTS_PATH = FIXTURES / "reports-2026-11-25" / "reports.csv"
 OFFENSES = counts.load(OFFENSES_PATH)
 AREAS = areas.load(AREAS_PATH)
 WORDS = sentences.Words.load("en")
+TYPES = counts.load_types(TYPES_PATH, "offenses")
+REPORTS = counts.load_reports(REPORTS_PATH)
 PULLED = "2026-11-24"
+
+
+def receipt(zip_code, month="2026-10"):
+    return build.receipt_context(OFFENSES, AREAS, TYPES, REPORTS, zip_code, month, PULLED, WORDS)
 
 
 def page(month):
@@ -130,6 +138,102 @@ class January2026(unittest.TestCase):
         self.assertEqual(january["box"]["label"], "How we know · 78237")           # 297 offenses, the most of the five
 
 
+class Receipt78216(unittest.TestCase):
+    """The receipt of a zip that is unusually low: design/mockups/AlmanacReceipt.dc.html."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.page = receipt("78216")
+
+    def test_the_claim(self):
+        self.assertEqual(self.page["side"], rules.LOW)
+        self.assertEqual(self.page["headline"], "78216 had 411 offenses reported in October. Its usual range is 443 to 583.")
+        self.assertEqual(self.page["last"], "September was below its range too, with 387 against a usual 429 to 565.")
+        self.assertEqual(self.page["close"], "../../../2026-10/")
+
+    def test_the_chart(self):
+        chart = self.page["chart"]
+        self.assertEqual([b["height"] for b in chart["bars"]], [110, 93, 105, 96, 83, 103, 99, 96, 97, 90, 93, 91, 75, 77])
+        self.assertEqual((chart["band_bottom"], chart["band_height"]), (83, 27))       # the dashed lines: 14.3 to 18.8 a day
+        self.assertEqual((chart["first"], chart["last"]), ("Sep 2025", "Oct 2026"))
+        self.assertEqual(chart["alt"], "Offenses reported a day in 78216, each month from September 2025 to October 2026. The first twelve "
+                                       "months ranged from 14.3 to 18.8 a day. September 2026 was 12.9 and October 2026 was 13.3.")
+
+    def test_the_numbers(self):
+        self.assertEqual(self.page["table"]["label"], "The 12 months before, September 2025 to August 2026, in offenses a day")
+        self.assertEqual([(c["month"], c["rate"]) for c in self.page["table"]["cells"]], [
+            ("Sep", "18.8"), ("Oct", "16.0"), ("Nov", "18.0"), ("Dec", "16.4"), ("Jan", "14.3"), ("Feb", "17.7"),
+            ("Mar", "16.9"), ("Apr", "16.4"), ("May", "16.6"), ("Jun", "15.4"), ("Jul", "15.9"), ("Aug", "15.5")])
+        self.assertEqual(self.page["months"], [{"month": "September 2026", "rate": "12.9", "count": "387 offenses"},
+                                               {"month": "October 2026", "rate": "13.3", "count": "411 offenses"}])
+        self.assertEqual(self.page["why"], [
+            "September and October were each lower than every one of the 12 months before them, and each was well below those months' "
+            "average of 16.5 a day. A flag needs all of that, two months running.",
+            "They are also this zip's two lowest months since the city's records begin, in January 2023."])
+
+    def test_what_drove_it(self):
+        types = self.page["types"]
+        # Every type that averages 30 or more a month here, the largest part of the drop first.
+        self.assertEqual([(r["name"], r["usual"], r["count"]) for r in types["rows"]], [
+            ("Theft", "usual 179 to 240", "147"), ("Vandalism", "usual 49 to 71", "42"), ("Drugs", "usual 21 to 54", "23"),
+            ("Vehicle theft", "usual 23 to 55", "29"), ("Assault", "usual 70 to 88", "90")])
+        self.assertEqual(types["said"], "Most of the drop is theft. Theft and vandalism were below their usual range in October. "
+                                        "Both were below their usual range in September as well. Assault went the other way in October, above its usual range.")
+        self.assertEqual(types["listed"], "Only types that average 30 or more a month here are listed.")
+
+    def test_counted_source_and_what_to_keep_in_mind(self):
+        self.assertEqual(self.page["counted"], [
+            "Offenses reported to San Antonio police, located in zip 78216, dated September 1 to October 31, 2026. Every offense type the city publishes.",
+            "Months are compared per day, because some are longer than others. October's 411 offenses came from 379 reports, since one report can list several."])
+        source = self.page["source"]
+        self.assertEqual(source["open"], "Open these 798 records at the city")
+        self.assertTrue(source["records"].endswith("WHERE%20%22Zip_Code%22%3D%2778216%27%20AND%20%22Report_Date%22%3E%3D%272026-09-01%27%20AND%20%22Report_Date%22%3C%272026-11-01%27"))
+        self.assertEqual(self.page["mind"][:2], ["Fewer reports can mean less crime or less reporting. These figures cannot tell which.",
+                                                 "78216 holds the airport and a large mall, so its counts reflect visitors as much as residents."])
+        self.assertEqual(self.page["computed"], "Computed November 24, 2026. Independent, not affiliated with the City of San Antonio.")
+
+    def test_look_further(self):
+        look = self.page["look"]
+        self.assertTrue(look["who"].startswith("78216's records fall mostly in the North patrol area."))
+        self.assertEqual(look["saffe"], [{"href": "https://www.sa.gov/Directory/Departments/SAPD/About/Substations/North", "label": "SAFFE officers, North substation"}])
+
+    def test_the_copy_as_text(self):
+        text = self.page["text"]
+        self.assertTrue(text.startswith("SA Zips receipt · zip 78216 · October 2026\n\nFinding: Unusually low. 78216 had 411 offenses reported in October."))
+        self.assertIn("By type in October: Theft 147 (usual 179 to 240); Vandalism 42 (usual 49 to 71);", text)
+        self.assertIn("The 12 months before, in offenses a day: Sep 2025 18.8, Oct 2025 16.0,", text)
+        self.assertIn("This is not a ranking. Each zip is compared only with its own past.", text)
+        self.assertTrue(text.endswith("This receipt: https://sazips.com/78216/2026-10/offenses\n"))
+
+    def test_as_html(self):
+        text = build.render_receipt(self.page)
+        self.assertNotIn("{{", text)
+        self.assertNotIn("built-in method", text)        # a template that asks a table for .copy gets a method, not a string
+        self.assertEqual(text.count('class="type-row"'), 5)
+        self.assertEqual(text.count('class="bar'), 14)
+        self.assertIn('<pre id="page-text" hidden>SA Zips receipt', text)
+
+
+class OtherReceipts(unittest.TestCase):
+    def test_a_zip_that_is_unusually_high(self):
+        page = receipt("78235")
+        self.assertEqual(page["side"], rules.HIGH)
+        self.assertEqual(page["last"], "September was above its range too, with 62 against a usual 22 to 60.")
+        self.assertEqual(page["mind"][0], "More reports can mean more crime or more reporting. These figures cannot tell which.")
+        # No type of offense averages 30 a month in 78235, so none is listed.
+        self.assertEqual((page["types"]["rows"], page["types"]["listed"]), ([], None))
+        self.assertEqual(page["types"]["said"], "No type of offense averages 30 a month in this zip, so none is broken out.")
+        self.assertIn("</html>", build.render_receipt(page))
+
+    def test_no_type_makes_up_most_of_the_drop(self):
+        self.assertEqual(receipt("78240")["types"]["said"], "No one type accounts for most of the drop. Vehicle theft, assault and vandalism were "
+                                                            "below their usual range in October. Vandalism was below its usual range in September as well.")
+
+    def test_only_a_flagged_zip_has_a_receipt(self):
+        with self.assertRaises(ValueError):
+            receipt("78213")
+
+
 class TheFiles(unittest.TestCase):
     def test_october_as_html(self):
         text = build.render_front(page("2026-10"))
@@ -161,6 +265,18 @@ class TheFiles(unittest.TestCase):
             first = (Path(out) / "index.html").read_text()
             self.assertIn('href="assets/site.css"', first)                          # the first page sits at the top of the site
             self.assertIn('src="2026-10/map.svg"', first)
+            self.assertNotIn("78216/2026-10/offenses/index.html", names)            # no receipts without the counts by type
+
+    def test_receipts_are_written_for_the_flagged_zips(self):
+        with tempfile.TemporaryDirectory() as out:
+            written = build.build_front(OFFENSES_PATH, AREAS_PATH, "2026-10", PULLED, out, types_path=TYPES_PATH, reports_path=REPORTS_PATH)
+            names = {str(path.relative_to(out)) for path in written}
+            for zip_code in ("78216", "78235", "78240"):
+                self.assertIn(f"{zip_code}/2026-10/offenses/index.html", names)
+                self.assertIn(f"{zip_code}/2026-10/offenses.txt", names)
+            page = (Path(out) / "78216" / "2026-10" / "offenses" / "index.html").read_text()
+            self.assertIn('href="../../../assets/site.css"', page)
+            self.assertIn('href="../offenses.txt"', page)
 
 
 if __name__ == "__main__":
