@@ -45,6 +45,311 @@ calls,78213,Accident Major,2026-07,30
 calls,78213,Accident Major,2026-08,26
 calls,78213,Accident Major,2026-09,39
 calls,78213,Accident Major,2026-10,45
+calls,78213,Burglary,2023-01,35
+calls,78213,Burglary,2023-02,23
+calls,78213,Burglary,2023-03,44
+calls,78213,Burglary,2023-04,37
+calls,78213,Burglary,2023-05,34
+calls,78213,Burglary,2023-06,22
+calls,78213,Burglary,2023-07,26
+calls,78213,Burglary,2023-08,37
+calls,78213,Burglary,2023-09,36
+calls,78213,Burglary,2023-10,23
+calls,78213,Burglary,2023-11,30
+calls,78213,Burglary,2023-12,23
+calls,78213,Burglary,2024-01,22
+calls,78213,Burglary,2024-02,28
+calls,78213,Burglary,2024-03,21
+calls,78213,Burglary,2024-04,15
+calls,78213,Burglary,2024-05,27
+calls,78213,Burglary,2024-06,33
+calls,78213,Burglary,2024-07,23
+calls,78213,Burglary,2024-08,23
+calls,78213,Burglary,2024-09,26
+calls,78213,Burglary,2024-10,27
+calls,78213,Burglary,2024-11,28
+calls,78213,Burglary,2024-12,20
+calls,78213,Burglary,2025-01,20
+calls,78213,Burglary,2025-02,22
+calls,78213,Burglary,2025-03,17
+calls,78213,Burglary,2025-04,13
+calls,78213,Burglary,2025-05,15
+calls,78213,Burglary,2025-06,11
+calls,78213,Burglary,2025-07,20
+calls,78213,Burglary,2025-08,21
+calls,78213,Burglary,2025-09,22
+calls,78213,Burglary,2025-10,24
+calls,78213,Burglary,2025-11,25
+calls,78213,Burglary,2025-12,26
+calls,78213,Burglary,2026-01,17
+calls,78213,Burglary,2026-02,12
+calls,78213,Burglary,2026-03,9
+calls,78213,Burglary,2026-04,12
+calls,78213,Burglary,2026-05,16
+calls,78213,Burglary,2026-06,20
+calls,78213,Burglary,2026-07,11
+calls,78213,Burglary,2026-08,17
+calls,78213,Burglary,2026-09,15
+calls,78213,Burglary,2026-10,18
+calls,78213,Burglary (In Progress),2023-01,18
+calls,78213,Burglary (In Progress),2023-02,21
+calls,78213,Burglary (In Progress),2023-03,29
+calls,78213,Burglary (In Progress),2023-04,19
+calls,78213,Burglary (In Progress),2023-05,15
+calls,78213,Burglary (In Progress),2023-06,18
+calls,78213,Burglary (In Progress),2023-07,24
+calls,78213,Burglary (In Progress),2023-08,18
+calls,78213,Burglary (In Progress),2023-09,23
+calls,78213,Burglary (In Progress),2023-10,26
+calls,78213,Burglary (In Progress),2023-11,20
+calls,78213,Burglary (In Progress),2023-12,22
+calls,78213,Burglary (In Progress),2024-01,22
+calls,78213,Burglary (In Progress),2024-02,15
+calls,78213,Burglary (In Progress),2024-03,17
+calls,78213,Burglary (In Progress),2024-04,11
+calls,78213,Burglary (In Progress),2024-05,17
+calls,78213,Burglary (In Progress),2024-06,19
+calls,78213,Burglary (In Progress),2024-07,23
+calls,78213,Burglary (In Progress),2024-08,14
+calls,78213,Burglary (In Progress),2024-09,13
+calls,78213,Burglary (In Progress),2024-10,14
+calls,78213,Burglary (In Progress),2024-11,17
+calls,78213,Burglary (In Progress),2024-12,18
+calls,78213,Burglary (In Progress),2025-01,11
+calls,78213,Burglary (In Progress),2025-02,16
+calls,78213,Burglary (In Progress),2025-03,18
+calls,78213,Burglary (In Progress),2025-04,14
+calls,78213,Burglary (In Progress),2025-05,16
+calls,78213,Burglary (In Progress),2025-06,15
+calls,78213,Burglary (In Progress),2025-07,14
+calls,78213,Burglary (In Progress),2025-08,16
+calls,78213,Burglary (In Progress),2025-09,20
+calls,78213,Burglary (In Progress),2025-10,24
+calls,78213,Burglary (In Progress),2025-11,14
+calls,78213,Burglary (In Progress),2025-12,15
+calls,78213,Burglary (In Progress),2026-01,8
+calls,78213,Burglary (In Progress),2026-02,13
+calls,78213,Burglary (In Progress),2026-03,9
+calls,78213,Burglary (In Progress),2026-04,20
+calls,78213,Burglary (In Progress),2026-05,12
+calls,78213,Burglary (In Progress),2026-06,14
+calls,78213,Burglary (In Progress),2026-07,16
+calls,78213,Burglary (In Progress),2026-08,12
+calls,78213,Burglary (In Progress),2026-09,8
+calls,78213,Burglary (In Progress),2026-10,17
+calls,78213,Burglary Vehicle,2023-01,35
+calls,78213,Burglary Vehicle,2023-02,41
+calls,78213,Burglary Vehicle,2023-03,49
+calls,78213,Burglary Vehicle,2023-04,37
+calls,78213,Burglary Vehicle,2023-05,24
+calls,78213,Burglary Vehicle,2023-06,32
+calls,78213,Burglary Vehicle,2023-07,57
+calls,78213,Burglary Vehicle,2023-08,51
+calls,78213,Burglary Vehicle,2023-09,54
+calls,78213,Burglary Vehicle,2023-10,39
+calls,78213,Burglary Vehicle,2023-11,39
+calls,78213,Burglary Vehicle,2023-12,37
+calls,78213,Burglary Vehicle,2024-01,35
+calls,78213,Burglary Vehicle,2024-02,32
+calls,78213,Burglary Vehicle,2024-03,50
+calls,78213,Burglary Vehicle,2024-04,39
+calls,78213,Burglary Vehicle,2024-05,23
+calls,78213,Burglary Vehicle,2024-06,36
+calls,78213,Burglary Vehicle,2024-07,34
+calls,78213,Burglary Vehicle,2024-08,54
+calls,78213,Burglary Vehicle,2024-09,44
+calls,78213,Burglary Vehicle,2024-10,28
+calls,78213,Burglary Vehicle,2024-11,31
+calls,78213,Burglary Vehicle,2024-12,31
+calls,78213,Burglary Vehicle,2025-01,16
+calls,78213,Burglary Vehicle,2025-02,32
+calls,78213,Burglary Vehicle,2025-03,30
+calls,78213,Burglary Vehicle,2025-04,27
+calls,78213,Burglary Vehicle,2025-05,22
+calls,78213,Burglary Vehicle,2025-06,26
+calls,78213,Burglary Vehicle,2025-07,38
+calls,78213,Burglary Vehicle,2025-08,14
+calls,78213,Burglary Vehicle,2025-09,15
+calls,78213,Burglary Vehicle,2025-10,31
+calls,78213,Burglary Vehicle,2025-11,23
+calls,78213,Burglary Vehicle,2025-12,27
+calls,78213,Burglary Vehicle,2026-01,23
+calls,78213,Burglary Vehicle,2026-02,17
+calls,78213,Burglary Vehicle,2026-03,31
+calls,78213,Burglary Vehicle,2026-04,50
+calls,78213,Burglary Vehicle,2026-05,17
+calls,78213,Burglary Vehicle,2026-06,19
+calls,78213,Burglary Vehicle,2026-07,21
+calls,78213,Burglary Vehicle,2026-08,29
+calls,78213,Burglary Vehicle,2026-09,10
+calls,78213,Burglary Vehicle,2026-10,17
+calls,78213,Burglary Vehicle In Progress,2023-01,2
+calls,78213,Burglary Vehicle In Progress,2023-02,4
+calls,78213,Burglary Vehicle In Progress,2023-03,5
+calls,78213,Burglary Vehicle In Progress,2023-04,2
+calls,78213,Burglary Vehicle In Progress,2023-05,6
+calls,78213,Burglary Vehicle In Progress,2023-06,13
+calls,78213,Burglary Vehicle In Progress,2023-07,7
+calls,78213,Burglary Vehicle In Progress,2023-08,6
+calls,78213,Burglary Vehicle In Progress,2023-09,9
+calls,78213,Burglary Vehicle In Progress,2023-10,10
+calls,78213,Burglary Vehicle In Progress,2023-11,7
+calls,78213,Burglary Vehicle In Progress,2023-12,3
+calls,78213,Burglary Vehicle In Progress,2024-01,6
+calls,78213,Burglary Vehicle In Progress,2024-02,8
+calls,78213,Burglary Vehicle In Progress,2024-03,10
+calls,78213,Burglary Vehicle In Progress,2024-04,11
+calls,78213,Burglary Vehicle In Progress,2024-05,5
+calls,78213,Burglary Vehicle In Progress,2024-06,9
+calls,78213,Burglary Vehicle In Progress,2024-07,3
+calls,78213,Burglary Vehicle In Progress,2024-08,9
+calls,78213,Burglary Vehicle In Progress,2024-09,9
+calls,78213,Burglary Vehicle In Progress,2024-10,2
+calls,78213,Burglary Vehicle In Progress,2024-11,4
+calls,78213,Burglary Vehicle In Progress,2024-12,6
+calls,78213,Burglary Vehicle In Progress,2025-01,2
+calls,78213,Burglary Vehicle In Progress,2025-02,4
+calls,78213,Burglary Vehicle In Progress,2025-03,7
+calls,78213,Burglary Vehicle In Progress,2025-05,3
+calls,78213,Burglary Vehicle In Progress,2025-07,3
+calls,78213,Burglary Vehicle In Progress,2025-08,2
+calls,78213,Burglary Vehicle In Progress,2025-09,4
+calls,78213,Burglary Vehicle In Progress,2025-10,4
+calls,78213,Burglary Vehicle In Progress,2025-11,2
+calls,78213,Burglary Vehicle In Progress,2025-12,7
+calls,78213,Burglary Vehicle In Progress,2026-02,4
+calls,78213,Burglary Vehicle In Progress,2026-03,5
+calls,78213,Burglary Vehicle In Progress,2026-04,1
+calls,78213,Burglary Vehicle In Progress,2026-05,1
+calls,78213,Burglary Vehicle In Progress,2026-06,10
+calls,78213,Burglary Vehicle In Progress,2026-07,4
+calls,78213,Burglary Vehicle In Progress,2026-08,4
+calls,78213,Burglary Vehicle In Progress,2026-09,7
+calls,78213,Burglary Vehicle In Progress,2026-10,4
+calls,78213,Disturbance (Gun Involved),2023-01,6
+calls,78213,Disturbance (Gun Involved),2023-02,15
+calls,78213,Disturbance (Gun Involved),2023-03,8
+calls,78213,Disturbance (Gun Involved),2023-04,20
+calls,78213,Disturbance (Gun Involved),2023-05,10
+calls,78213,Disturbance (Gun Involved),2023-06,10
+calls,78213,Disturbance (Gun Involved),2023-07,7
+calls,78213,Disturbance (Gun Involved),2023-08,6
+calls,78213,Disturbance (Gun Involved),2023-09,12
+calls,78213,Disturbance (Gun Involved),2023-10,10
+calls,78213,Disturbance (Gun Involved),2023-11,5
+calls,78213,Disturbance (Gun Involved),2023-12,15
+calls,78213,Disturbance (Gun Involved),2024-01,7
+calls,78213,Disturbance (Gun Involved),2024-02,9
+calls,78213,Disturbance (Gun Involved),2024-03,6
+calls,78213,Disturbance (Gun Involved),2024-04,18
+calls,78213,Disturbance (Gun Involved),2024-05,10
+calls,78213,Disturbance (Gun Involved),2024-06,19
+calls,78213,Disturbance (Gun Involved),2024-07,11
+calls,78213,Disturbance (Gun Involved),2024-08,13
+calls,78213,Disturbance (Gun Involved),2024-09,10
+calls,78213,Disturbance (Gun Involved),2024-10,11
+calls,78213,Disturbance (Gun Involved),2024-11,9
+calls,78213,Disturbance (Gun Involved),2024-12,10
+calls,78213,Disturbance (Gun Involved),2025-01,20
+calls,78213,Disturbance (Gun Involved),2025-02,7
+calls,78213,Disturbance (Gun Involved),2025-03,4
+calls,78213,Disturbance (Gun Involved),2025-04,6
+calls,78213,Disturbance (Gun Involved),2025-05,7
+calls,78213,Disturbance (Gun Involved),2025-06,10
+calls,78213,Disturbance (Gun Involved),2025-07,4
+calls,78213,Disturbance (Gun Involved),2025-08,7
+calls,78213,Disturbance (Gun Involved),2025-09,8
+calls,78213,Disturbance (Gun Involved),2025-10,5
+calls,78213,Disturbance (Gun Involved),2025-11,9
+calls,78213,Disturbance (Gun Involved),2025-12,5
+calls,78213,Disturbance (Gun Involved),2026-01,5
+calls,78213,Disturbance (Gun Involved),2026-02,5
+calls,78213,Disturbance (Gun Involved),2026-03,3
+calls,78213,Disturbance (Gun Involved),2026-04,4
+calls,78213,Disturbance (Gun Involved),2026-05,11
+calls,78213,Disturbance (Gun Involved),2026-06,7
+calls,78213,Disturbance (Gun Involved),2026-07,7
+calls,78213,Disturbance (Gun Involved),2026-08,11
+calls,78213,Disturbance (Gun Involved),2026-09,4
+calls,78213,Disturbance (Gun Involved),2026-10,1
+calls,78213,Disturbance Fireworks,2023-01,28
+calls,78213,Disturbance Fireworks,2023-02,1
+calls,78213,Disturbance Fireworks,2023-04,1
+calls,78213,Disturbance Fireworks,2023-05,1
+calls,78213,Disturbance Fireworks,2023-06,1
+calls,78213,Disturbance Fireworks,2023-07,43
+calls,78213,Disturbance Fireworks,2023-10,3
+calls,78213,Disturbance Fireworks,2023-11,2
+calls,78213,Disturbance Fireworks,2023-12,34
+calls,78213,Disturbance Fireworks,2024-01,11
+calls,78213,Disturbance Fireworks,2024-02,1
+calls,78213,Disturbance Fireworks,2024-04,1
+calls,78213,Disturbance Fireworks,2024-05,1
+calls,78213,Disturbance Fireworks,2024-07,36
+calls,78213,Disturbance Fireworks,2024-10,1
+calls,78213,Disturbance Fireworks,2024-11,1
+calls,78213,Disturbance Fireworks,2024-12,66
+calls,78213,Disturbance Fireworks,2025-01,25
+calls,78213,Disturbance Fireworks,2025-03,1
+calls,78213,Disturbance Fireworks,2025-04,3
+calls,78213,Disturbance Fireworks,2025-06,4
+calls,78213,Disturbance Fireworks,2025-07,51
+calls,78213,Disturbance Fireworks,2025-08,3
+calls,78213,Disturbance Fireworks,2025-10,1
+calls,78213,Disturbance Fireworks,2025-11,2
+calls,78213,Disturbance Fireworks,2025-12,32
+calls,78213,Disturbance Fireworks,2026-01,21
+calls,78213,Disturbance Fireworks,2026-02,4
+calls,78213,Disturbance Fireworks,2026-05,1
+calls,78213,Disturbance Fireworks,2026-06,2
+calls,78213,Disturbance Fireworks,2026-07,40
+calls,78213,Disturbance Fireworks,2026-08,4
+calls,78213,Disturbance Loud Music,2023-01,106
+calls,78213,Disturbance Loud Music,2023-02,88
+calls,78213,Disturbance Loud Music,2023-03,133
+calls,78213,Disturbance Loud Music,2023-04,183
+calls,78213,Disturbance Loud Music,2023-05,113
+calls,78213,Disturbance Loud Music,2023-06,143
+calls,78213,Disturbance Loud Music,2023-07,110
+calls,78213,Disturbance Loud Music,2023-08,88
+calls,78213,Disturbance Loud Music,2023-09,118
+calls,78213,Disturbance Loud Music,2023-10,162
+calls,78213,Disturbance Loud Music,2023-11,157
+calls,78213,Disturbance Loud Music,2023-12,248
+calls,78213,Disturbance Loud Music,2024-01,192
+calls,78213,Disturbance Loud Music,2024-02,154
+calls,78213,Disturbance Loud Music,2024-03,201
+calls,78213,Disturbance Loud Music,2024-04,190
+calls,78213,Disturbance Loud Music,2024-05,196
+calls,78213,Disturbance Loud Music,2024-06,185
+calls,78213,Disturbance Loud Music,2024-07,126
+calls,78213,Disturbance Loud Music,2024-08,169
+calls,78213,Disturbance Loud Music,2024-09,228
+calls,78213,Disturbance Loud Music,2024-10,203
+calls,78213,Disturbance Loud Music,2024-11,209
+calls,78213,Disturbance Loud Music,2024-12,233
+calls,78213,Disturbance Loud Music,2025-01,124
+calls,78213,Disturbance Loud Music,2025-02,97
+calls,78213,Disturbance Loud Music,2025-03,119
+calls,78213,Disturbance Loud Music,2025-04,150
+calls,78213,Disturbance Loud Music,2025-05,154
+calls,78213,Disturbance Loud Music,2025-06,80
+calls,78213,Disturbance Loud Music,2025-07,87
+calls,78213,Disturbance Loud Music,2025-08,100
+calls,78213,Disturbance Loud Music,2025-09,85
+calls,78213,Disturbance Loud Music,2025-10,101
+calls,78213,Disturbance Loud Music,2025-11,96
+calls,78213,Disturbance Loud Music,2025-12,106
+calls,78213,Disturbance Loud Music,2026-01,60
+calls,78213,Disturbance Loud Music,2026-02,46
+calls,78213,Disturbance Loud Music,2026-03,67
+calls,78213,Disturbance Loud Music,2026-04,81
+calls,78213,Disturbance Loud Music,2026-05,66
+calls,78213,Disturbance Loud Music,2026-06,93
+calls,78213,Disturbance Loud Music,2026-07,62
+calls,78213,Disturbance Loud Music,2026-08,62
+calls,78213,Disturbance Loud Music,2026-09,50
+calls,78213,Disturbance Loud Music,2026-10,92
 calls,78213,Fight,2023-01,12
 calls,78213,Fight,2023-02,6
 calls,78213,Fight,2023-03,9
@@ -91,6 +396,409 @@ calls,78213,Fight,2026-07,12
 calls,78213,Fight,2026-08,7
 calls,78213,Fight,2026-09,10
 calls,78213,Fight,2026-10,19
+calls,78213,Shooting In Progress,2023-01,6
+calls,78213,Shooting In Progress,2023-02,10
+calls,78213,Shooting In Progress,2023-03,4
+calls,78213,Shooting In Progress,2023-05,12
+calls,78213,Shooting In Progress,2023-06,4
+calls,78213,Shooting In Progress,2023-07,10
+calls,78213,Shooting In Progress,2023-08,5
+calls,78213,Shooting In Progress,2023-09,4
+calls,78213,Shooting In Progress,2023-10,7
+calls,78213,Shooting In Progress,2023-11,4
+calls,78213,Shooting In Progress,2023-12,7
+calls,78213,Shooting In Progress,2024-01,7
+calls,78213,Shooting In Progress,2024-02,8
+calls,78213,Shooting In Progress,2024-03,4
+calls,78213,Shooting In Progress,2024-04,4
+calls,78213,Shooting In Progress,2024-05,5
+calls,78213,Shooting In Progress,2024-06,3
+calls,78213,Shooting In Progress,2024-07,6
+calls,78213,Shooting In Progress,2024-08,8
+calls,78213,Shooting In Progress,2024-09,8
+calls,78213,Shooting In Progress,2024-10,6
+calls,78213,Shooting In Progress,2024-11,4
+calls,78213,Shooting In Progress,2024-12,8
+calls,78213,Shooting In Progress,2025-01,1
+calls,78213,Shooting In Progress,2025-02,7
+calls,78213,Shooting In Progress,2025-03,16
+calls,78213,Shooting In Progress,2025-04,3
+calls,78213,Shooting In Progress,2025-05,9
+calls,78213,Shooting In Progress,2025-06,5
+calls,78213,Shooting In Progress,2025-07,1
+calls,78213,Shooting In Progress,2025-08,3
+calls,78213,Shooting In Progress,2025-09,7
+calls,78213,Shooting In Progress,2025-10,12
+calls,78213,Shooting In Progress,2025-11,10
+calls,78213,Shooting In Progress,2025-12,5
+calls,78213,Shooting In Progress,2026-01,5
+calls,78213,Shooting In Progress,2026-02,3
+calls,78213,Shooting In Progress,2026-03,5
+calls,78213,Shooting In Progress,2026-04,6
+calls,78213,Shooting In Progress,2026-05,8
+calls,78213,Shooting In Progress,2026-06,5
+calls,78213,Shooting In Progress,2026-07,1
+calls,78213,Shooting In Progress,2026-08,2
+calls,78213,Shooting In Progress,2026-09,6
+calls,78213,Shooting In Progress,2026-10,6
+calls,78213,Shoplifting,2023-01,46
+calls,78213,Shoplifting,2023-02,39
+calls,78213,Shoplifting,2023-03,28
+calls,78213,Shoplifting,2023-04,25
+calls,78213,Shoplifting,2023-05,30
+calls,78213,Shoplifting,2023-06,30
+calls,78213,Shoplifting,2023-07,39
+calls,78213,Shoplifting,2023-08,54
+calls,78213,Shoplifting,2023-09,14
+calls,78213,Shoplifting,2023-10,42
+calls,78213,Shoplifting,2023-11,49
+calls,78213,Shoplifting,2023-12,65
+calls,78213,Shoplifting,2024-01,55
+calls,78213,Shoplifting,2024-02,52
+calls,78213,Shoplifting,2024-03,47
+calls,78213,Shoplifting,2024-04,38
+calls,78213,Shoplifting,2024-05,43
+calls,78213,Shoplifting,2024-06,34
+calls,78213,Shoplifting,2024-07,45
+calls,78213,Shoplifting,2024-08,28
+calls,78213,Shoplifting,2024-09,25
+calls,78213,Shoplifting,2024-10,27
+calls,78213,Shoplifting,2024-11,35
+calls,78213,Shoplifting,2024-12,21
+calls,78213,Shoplifting,2025-01,11
+calls,78213,Shoplifting,2025-02,21
+calls,78213,Shoplifting,2025-03,21
+calls,78213,Shoplifting,2025-04,18
+calls,78213,Shoplifting,2025-05,15
+calls,78213,Shoplifting,2025-06,14
+calls,78213,Shoplifting,2025-07,21
+calls,78213,Shoplifting,2025-08,16
+calls,78213,Shoplifting,2025-09,21
+calls,78213,Shoplifting,2025-10,9
+calls,78213,Shoplifting,2025-11,20
+calls,78213,Shoplifting,2025-12,21
+calls,78213,Shoplifting,2026-01,13
+calls,78213,Shoplifting,2026-02,10
+calls,78213,Shoplifting,2026-03,12
+calls,78213,Shoplifting,2026-04,22
+calls,78213,Shoplifting,2026-05,22
+calls,78213,Shoplifting,2026-06,29
+calls,78213,Shoplifting,2026-07,22
+calls,78213,Shoplifting,2026-08,5
+calls,78213,Shoplifting,2026-09,12
+calls,78213,Shoplifting,2026-10,13
+calls,78213,Shoplifting In Progress,2023-01,12
+calls,78213,Shoplifting In Progress,2023-02,16
+calls,78213,Shoplifting In Progress,2023-03,9
+calls,78213,Shoplifting In Progress,2023-04,12
+calls,78213,Shoplifting In Progress,2023-05,9
+calls,78213,Shoplifting In Progress,2023-06,9
+calls,78213,Shoplifting In Progress,2023-07,6
+calls,78213,Shoplifting In Progress,2023-08,10
+calls,78213,Shoplifting In Progress,2023-09,3
+calls,78213,Shoplifting In Progress,2023-10,10
+calls,78213,Shoplifting In Progress,2023-11,6
+calls,78213,Shoplifting In Progress,2023-12,6
+calls,78213,Shoplifting In Progress,2024-01,5
+calls,78213,Shoplifting In Progress,2024-02,10
+calls,78213,Shoplifting In Progress,2024-03,9
+calls,78213,Shoplifting In Progress,2024-04,5
+calls,78213,Shoplifting In Progress,2024-05,5
+calls,78213,Shoplifting In Progress,2024-06,9
+calls,78213,Shoplifting In Progress,2024-07,8
+calls,78213,Shoplifting In Progress,2024-08,8
+calls,78213,Shoplifting In Progress,2024-09,7
+calls,78213,Shoplifting In Progress,2024-10,4
+calls,78213,Shoplifting In Progress,2024-11,5
+calls,78213,Shoplifting In Progress,2024-12,5
+calls,78213,Shoplifting In Progress,2025-01,3
+calls,78213,Shoplifting In Progress,2025-02,1
+calls,78213,Shoplifting In Progress,2025-03,8
+calls,78213,Shoplifting In Progress,2025-04,5
+calls,78213,Shoplifting In Progress,2025-05,5
+calls,78213,Shoplifting In Progress,2025-06,6
+calls,78213,Shoplifting In Progress,2025-07,4
+calls,78213,Shoplifting In Progress,2025-08,4
+calls,78213,Shoplifting In Progress,2025-09,1
+calls,78213,Shoplifting In Progress,2025-10,2
+calls,78213,Shoplifting In Progress,2025-11,5
+calls,78213,Shoplifting In Progress,2025-12,6
+calls,78213,Shoplifting In Progress,2026-01,2
+calls,78213,Shoplifting In Progress,2026-02,4
+calls,78213,Shoplifting In Progress,2026-03,2
+calls,78213,Shoplifting In Progress,2026-04,5
+calls,78213,Shoplifting In Progress,2026-05,4
+calls,78213,Shoplifting In Progress,2026-06,5
+calls,78213,Shoplifting In Progress,2026-07,7
+calls,78213,Shoplifting In Progress,2026-08,2
+calls,78213,Shoplifting In Progress,2026-09,4
+calls,78213,Shoplifting In Progress,2026-10,1
+calls,78213,Shot Fired/Heard,2023-01,89
+calls,78213,Shot Fired/Heard,2023-02,87
+calls,78213,Shot Fired/Heard,2023-03,88
+calls,78213,Shot Fired/Heard,2023-04,143
+calls,78213,Shot Fired/Heard,2023-05,92
+calls,78213,Shot Fired/Heard,2023-06,76
+calls,78213,Shot Fired/Heard,2023-07,121
+calls,78213,Shot Fired/Heard,2023-08,75
+calls,78213,Shot Fired/Heard,2023-09,63
+calls,78213,Shot Fired/Heard,2023-10,84
+calls,78213,Shot Fired/Heard,2023-11,100
+calls,78213,Shot Fired/Heard,2023-12,121
+calls,78213,Shot Fired/Heard,2024-01,125
+calls,78213,Shot Fired/Heard,2024-02,139
+calls,78213,Shot Fired/Heard,2024-03,101
+calls,78213,Shot Fired/Heard,2024-04,130
+calls,78213,Shot Fired/Heard,2024-05,55
+calls,78213,Shot Fired/Heard,2024-06,59
+calls,78213,Shot Fired/Heard,2024-07,107
+calls,78213,Shot Fired/Heard,2024-08,93
+calls,78213,Shot Fired/Heard,2024-09,115
+calls,78213,Shot Fired/Heard,2024-10,232
+calls,78213,Shot Fired/Heard,2024-11,130
+calls,78213,Shot Fired/Heard,2024-12,174
+calls,78213,Shot Fired/Heard,2025-01,58
+calls,78213,Shot Fired/Heard,2025-02,55
+calls,78213,Shot Fired/Heard,2025-03,60
+calls,78213,Shot Fired/Heard,2025-04,66
+calls,78213,Shot Fired/Heard,2025-05,43
+calls,78213,Shot Fired/Heard,2025-06,71
+calls,78213,Shot Fired/Heard,2025-07,53
+calls,78213,Shot Fired/Heard,2025-08,49
+calls,78213,Shot Fired/Heard,2025-09,49
+calls,78213,Shot Fired/Heard,2025-10,72
+calls,78213,Shot Fired/Heard,2025-11,79
+calls,78213,Shot Fired/Heard,2025-12,85
+calls,78213,Shot Fired/Heard,2026-01,83
+calls,78213,Shot Fired/Heard,2026-02,95
+calls,78213,Shot Fired/Heard,2026-03,77
+calls,78213,Shot Fired/Heard,2026-04,69
+calls,78213,Shot Fired/Heard,2026-05,67
+calls,78213,Shot Fired/Heard,2026-06,60
+calls,78213,Shot Fired/Heard,2026-07,53
+calls,78213,Shot Fired/Heard,2026-08,35
+calls,78213,Shot Fired/Heard,2026-09,32
+calls,78213,Shot Fired/Heard,2026-10,48
+calls,78213,Shots Fired Just Occurred,2023-01,6
+calls,78213,Shots Fired Just Occurred,2023-02,11
+calls,78213,Shots Fired Just Occurred,2023-03,11
+calls,78213,Shots Fired Just Occurred,2023-04,6
+calls,78213,Shots Fired Just Occurred,2023-05,5
+calls,78213,Shots Fired Just Occurred,2023-06,7
+calls,78213,Shots Fired Just Occurred,2023-07,5
+calls,78213,Shots Fired Just Occurred,2023-08,8
+calls,78213,Shots Fired Just Occurred,2023-09,4
+calls,78213,Shots Fired Just Occurred,2023-10,15
+calls,78213,Shots Fired Just Occurred,2023-11,16
+calls,78213,Shots Fired Just Occurred,2023-12,13
+calls,78213,Shots Fired Just Occurred,2024-01,5
+calls,78213,Shots Fired Just Occurred,2024-02,9
+calls,78213,Shots Fired Just Occurred,2024-03,4
+calls,78213,Shots Fired Just Occurred,2024-04,7
+calls,78213,Shots Fired Just Occurred,2024-05,4
+calls,78213,Shots Fired Just Occurred,2024-06,8
+calls,78213,Shots Fired Just Occurred,2024-07,7
+calls,78213,Shots Fired Just Occurred,2024-08,9
+calls,78213,Shots Fired Just Occurred,2024-09,16
+calls,78213,Shots Fired Just Occurred,2024-10,17
+calls,78213,Shots Fired Just Occurred,2024-11,10
+calls,78213,Shots Fired Just Occurred,2024-12,14
+calls,78213,Shots Fired Just Occurred,2025-01,4
+calls,78213,Shots Fired Just Occurred,2025-02,3
+calls,78213,Shots Fired Just Occurred,2025-03,7
+calls,78213,Shots Fired Just Occurred,2025-04,11
+calls,78213,Shots Fired Just Occurred,2025-05,2
+calls,78213,Shots Fired Just Occurred,2025-06,9
+calls,78213,Shots Fired Just Occurred,2025-07,8
+calls,78213,Shots Fired Just Occurred,2025-08,8
+calls,78213,Shots Fired Just Occurred,2025-09,3
+calls,78213,Shots Fired Just Occurred,2025-10,9
+calls,78213,Shots Fired Just Occurred,2025-11,6
+calls,78213,Shots Fired Just Occurred,2025-12,11
+calls,78213,Shots Fired Just Occurred,2026-01,5
+calls,78213,Shots Fired Just Occurred,2026-02,7
+calls,78213,Shots Fired Just Occurred,2026-03,6
+calls,78213,Shots Fired Just Occurred,2026-04,5
+calls,78213,Shots Fired Just Occurred,2026-05,4
+calls,78213,Shots Fired Just Occurred,2026-06,9
+calls,78213,Shots Fired Just Occurred,2026-07,3
+calls,78213,Shots Fired Just Occurred,2026-08,3
+calls,78213,Shots Fired Just Occurred,2026-10,6
+calls,78213,Theft,2023-01,69
+calls,78213,Theft,2023-02,59
+calls,78213,Theft,2023-03,65
+calls,78213,Theft,2023-04,67
+calls,78213,Theft,2023-05,68
+calls,78213,Theft,2023-06,62
+calls,78213,Theft,2023-07,66
+calls,78213,Theft,2023-08,63
+calls,78213,Theft,2023-09,40
+calls,78213,Theft,2023-10,54
+calls,78213,Theft,2023-11,47
+calls,78213,Theft,2023-12,64
+calls,78213,Theft,2024-01,44
+calls,78213,Theft,2024-02,63
+calls,78213,Theft,2024-03,57
+calls,78213,Theft,2024-04,62
+calls,78213,Theft,2024-05,68
+calls,78213,Theft,2024-06,51
+calls,78213,Theft,2024-07,60
+calls,78213,Theft,2024-08,64
+calls,78213,Theft,2024-09,53
+calls,78213,Theft,2024-10,49
+calls,78213,Theft,2024-11,59
+calls,78213,Theft,2024-12,48
+calls,78213,Theft,2025-01,49
+calls,78213,Theft,2025-02,46
+calls,78213,Theft,2025-03,40
+calls,78213,Theft,2025-04,39
+calls,78213,Theft,2025-05,63
+calls,78213,Theft,2025-06,58
+calls,78213,Theft,2025-07,53
+calls,78213,Theft,2025-08,49
+calls,78213,Theft,2025-09,45
+calls,78213,Theft,2025-10,41
+calls,78213,Theft,2025-11,57
+calls,78213,Theft,2025-12,43
+calls,78213,Theft,2026-01,43
+calls,78213,Theft,2026-02,38
+calls,78213,Theft,2026-03,45
+calls,78213,Theft,2026-04,52
+calls,78213,Theft,2026-05,59
+calls,78213,Theft,2026-06,40
+calls,78213,Theft,2026-07,51
+calls,78213,Theft,2026-08,43
+calls,78213,Theft,2026-09,41
+calls,78213,Theft,2026-10,54
+calls,78213,Theft In Progress,2023-01,8
+calls,78213,Theft In Progress,2023-02,5
+calls,78213,Theft In Progress,2023-03,11
+calls,78213,Theft In Progress,2023-04,11
+calls,78213,Theft In Progress,2023-05,18
+calls,78213,Theft In Progress,2023-06,9
+calls,78213,Theft In Progress,2023-07,9
+calls,78213,Theft In Progress,2023-08,13
+calls,78213,Theft In Progress,2023-09,11
+calls,78213,Theft In Progress,2023-10,7
+calls,78213,Theft In Progress,2023-11,12
+calls,78213,Theft In Progress,2023-12,8
+calls,78213,Theft In Progress,2024-01,15
+calls,78213,Theft In Progress,2024-02,12
+calls,78213,Theft In Progress,2024-03,17
+calls,78213,Theft In Progress,2024-04,6
+calls,78213,Theft In Progress,2024-05,6
+calls,78213,Theft In Progress,2024-06,8
+calls,78213,Theft In Progress,2024-07,7
+calls,78213,Theft In Progress,2024-08,3
+calls,78213,Theft In Progress,2024-09,5
+calls,78213,Theft In Progress,2024-10,5
+calls,78213,Theft In Progress,2024-11,5
+calls,78213,Theft In Progress,2024-12,7
+calls,78213,Theft In Progress,2025-01,2
+calls,78213,Theft In Progress,2025-02,3
+calls,78213,Theft In Progress,2025-03,7
+calls,78213,Theft In Progress,2025-04,3
+calls,78213,Theft In Progress,2025-05,9
+calls,78213,Theft In Progress,2025-06,4
+calls,78213,Theft In Progress,2025-07,8
+calls,78213,Theft In Progress,2025-08,6
+calls,78213,Theft In Progress,2025-09,4
+calls,78213,Theft In Progress,2025-10,7
+calls,78213,Theft In Progress,2025-11,10
+calls,78213,Theft In Progress,2025-12,7
+calls,78213,Theft In Progress,2026-01,5
+calls,78213,Theft In Progress,2026-02,3
+calls,78213,Theft In Progress,2026-03,6
+calls,78213,Theft In Progress,2026-04,12
+calls,78213,Theft In Progress,2026-05,11
+calls,78213,Theft In Progress,2026-06,7
+calls,78213,Theft In Progress,2026-07,3
+calls,78213,Theft In Progress,2026-08,9
+calls,78213,Theft In Progress,2026-09,4
+calls,78213,Theft In Progress,2026-10,9
+calls,78213,Theft of Vehicle,2023-01,39
+calls,78213,Theft of Vehicle,2023-02,34
+calls,78213,Theft of Vehicle,2023-03,54
+calls,78213,Theft of Vehicle,2023-04,60
+calls,78213,Theft of Vehicle,2023-05,50
+calls,78213,Theft of Vehicle,2023-06,47
+calls,78213,Theft of Vehicle,2023-07,65
+calls,78213,Theft of Vehicle,2023-08,52
+calls,78213,Theft of Vehicle,2023-09,46
+calls,78213,Theft of Vehicle,2023-10,55
+calls,78213,Theft of Vehicle,2023-11,49
+calls,78213,Theft of Vehicle,2023-12,55
+calls,78213,Theft of Vehicle,2024-01,40
+calls,78213,Theft of Vehicle,2024-02,37
+calls,78213,Theft of Vehicle,2024-03,62
+calls,78213,Theft of Vehicle,2024-04,40
+calls,78213,Theft of Vehicle,2024-05,32
+calls,78213,Theft of Vehicle,2024-06,34
+calls,78213,Theft of Vehicle,2024-07,33
+calls,78213,Theft of Vehicle,2024-08,45
+calls,78213,Theft of Vehicle,2024-09,32
+calls,78213,Theft of Vehicle,2024-10,29
+calls,78213,Theft of Vehicle,2024-11,32
+calls,78213,Theft of Vehicle,2024-12,35
+calls,78213,Theft of Vehicle,2025-01,23
+calls,78213,Theft of Vehicle,2025-02,20
+calls,78213,Theft of Vehicle,2025-03,33
+calls,78213,Theft of Vehicle,2025-04,27
+calls,78213,Theft of Vehicle,2025-05,41
+calls,78213,Theft of Vehicle,2025-06,22
+calls,78213,Theft of Vehicle,2025-07,24
+calls,78213,Theft of Vehicle,2025-08,22
+calls,78213,Theft of Vehicle,2025-09,23
+calls,78213,Theft of Vehicle,2025-10,36
+calls,78213,Theft of Vehicle,2025-11,38
+calls,78213,Theft of Vehicle,2025-12,23
+calls,78213,Theft of Vehicle,2026-01,18
+calls,78213,Theft of Vehicle,2026-02,24
+calls,78213,Theft of Vehicle,2026-03,18
+calls,78213,Theft of Vehicle,2026-04,16
+calls,78213,Theft of Vehicle,2026-05,12
+calls,78213,Theft of Vehicle,2026-06,34
+calls,78213,Theft of Vehicle,2026-07,21
+calls,78213,Theft of Vehicle,2026-08,18
+calls,78213,Theft of Vehicle,2026-09,10
+calls,78213,Theft of Vehicle,2026-10,23
+calls,78213,Theft of Vehicle In Progress,2023-01,8
+calls,78213,Theft of Vehicle In Progress,2023-02,3
+calls,78213,Theft of Vehicle In Progress,2023-03,3
+calls,78213,Theft of Vehicle In Progress,2023-04,3
+calls,78213,Theft of Vehicle In Progress,2023-05,5
+calls,78213,Theft of Vehicle In Progress,2023-06,7
+calls,78213,Theft of Vehicle In Progress,2023-08,3
+calls,78213,Theft of Vehicle In Progress,2023-09,9
+calls,78213,Theft of Vehicle In Progress,2023-11,6
+calls,78213,Theft of Vehicle In Progress,2023-12,3
+calls,78213,Theft of Vehicle In Progress,2024-01,4
+calls,78213,Theft of Vehicle In Progress,2024-02,4
+calls,78213,Theft of Vehicle In Progress,2024-03,1
+calls,78213,Theft of Vehicle In Progress,2024-04,2
+calls,78213,Theft of Vehicle In Progress,2024-05,4
+calls,78213,Theft of Vehicle In Progress,2024-06,3
+calls,78213,Theft of Vehicle In Progress,2024-07,7
+calls,78213,Theft of Vehicle In Progress,2024-08,3
+calls,78213,Theft of Vehicle In Progress,2024-09,2
+calls,78213,Theft of Vehicle In Progress,2024-10,2
+calls,78213,Theft of Vehicle In Progress,2024-12,4
+calls,78213,Theft of Vehicle In Progress,2025-01,3
+calls,78213,Theft of Vehicle In Progress,2025-02,1
+calls,78213,Theft of Vehicle In Progress,2025-03,2
+calls,78213,Theft of Vehicle In Progress,2025-05,4
+calls,78213,Theft of Vehicle In Progress,2025-06,1
+calls,78213,Theft of Vehicle In Progress,2025-07,2
+calls,78213,Theft of Vehicle In Progress,2025-09,4
+calls,78213,Theft of Vehicle In Progress,2025-10,2
+calls,78213,Theft of Vehicle In Progress,2025-11,2
+calls,78213,Theft of Vehicle In Progress,2025-12,1
+calls,78213,Theft of Vehicle In Progress,2026-01,6
+calls,78213,Theft of Vehicle In Progress,2026-02,1
+calls,78213,Theft of Vehicle In Progress,2026-04,1
+calls,78213,Theft of Vehicle In Progress,2026-06,1
+calls,78213,Theft of Vehicle In Progress,2026-08,2
+calls,78213,Theft of Vehicle In Progress,2026-09,4
 offenses,78213,Assault Offenses,2023-01,39
 offenses,78213,Assault Offenses,2023-02,59
 offenses,78213,Assault Offenses,2023-03,58

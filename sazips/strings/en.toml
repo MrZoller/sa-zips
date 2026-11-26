@@ -1,0 +1,213 @@
+# SA Zips: the sentences the site fills in from its figures, in English.
+#
+# A first draft, taken from the sentences in the mockups. The owner reviews the
+# wording; docs/sentences.md shows each one with a real example.
+#
+# Words in {braces} are filled in by sazips/sentences.py, which also decides
+# which sentence fits. Nothing here is computed: a sentence can only say what
+# its figures say. Numbers arrive already formatted. One file per language, and
+# the Spanish file will have the same keys.
+
+[numbers]
+# Counts of zips, kinds and months from zero to ten are written as words.
+# Counts of records are always digits.
+words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+
+[months]
+names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+[dates]
+day = "{month} {day}, {year}"
+records = "Records through {last_day}, as pulled from the city's files on {pulled}."
+changes = "If the city later changes a number shown here, the corrections log says so."
+
+# Against the same month a year earlier.
+[change]
+down = "down {percent}% from last {month}"
+up = "up {percent}% from last {month}"
+level = "level with last {month}"
+
+# What follows a zip's change, to set it beside the city's.
+[city_change]
+same = ", against {percent}% citywide"
+up = ", while the city was up {percent}%"
+down = ", while the city was down {percent}%"
+level = ", while the city was level"
+
+# A share in plain words. {things} is what is being counted.
+[fractions]
+"1/10" = "one in ten {things}"
+"1/8" = "one in eight {things}"
+"1/6" = "one in six {things}"
+"1/5" = "one in five {things}"
+"1/4" = "one in four {things}"
+"1/3" = "one in three {things}"
+"2/5" = "two in five {things}"
+"1/2" = "half of all {things}"
+"3/5" = "three in five {things}"
+"2/3" = "two of every three {things}"
+"3/4" = "three in four {things}"
+"4/5" = "four in five {things}"
+"9/10" = "nine in ten {things}"
+about = "about {fraction}"
+
+[things]
+calls = "calls"
+
+[lists]
+two = "{a}, and {b}"
+three = "{a}; {b}; and {c}"
+
+# ---------------------------------------------------------------- front page
+
+[front.headline]
+all = "All {judged} zip codes had a normal {month}."
+one = "{normal} of {judged} zip codes had a normal {month}. One didn't."
+some = "{normal} of {judged} zip codes had a normal {month}. {Flagged} didn't."
+
+[front.city]
+inside = "Citywide there were {count} offenses reported, inside the usual range and {change}."
+above = "Citywide there were {count} offenses reported, above the usual range of {low} to {high} and {change}."
+below = "Citywide there were {count} offenses reported, below the usual range of {low} to {high} and {change}."
+high = "Citywide there were {count} offenses reported, unusually high against a usual {low} to {high}."
+low = "Citywide there were {count} offenses reported, unusually low against a usual {low} to {high}."
+
+# Said once, after the city line, when the city is outside its usual range and
+# at least one zip is flagged. It changes no zip's flag.
+[front.with_city.low]
+one = "The one flagged zip was low along with the city."
+both = "Both flagged zips were low along with the city."
+all = "All {flagged} flagged zips were low along with the city."
+some = "{With} of the {flagged} flagged zips were low along with the city."
+none = "None of the flagged zips was low along with the city."
+
+[front.with_city.high]
+one = "The one flagged zip was high along with the city."
+both = "Both flagged zips were high along with the city."
+all = "All {flagged} flagged zips were high along with the city."
+some = "{With} of the {flagged} flagged zips were high along with the city."
+none = "None of the flagged zips was high along with the city."
+
+# Under a flagged zip's range bar.
+[front.row.flagged]
+high = "Usual range {low} to {high}. {last_month} was above its range too."
+low = "Usual range {low} to {high}. {last_month} was below its range too."
+
+# A zip that was flagged last month and is not flagged now.
+[front.row.no_longer.high]
+inside = "Usual range {low} to {high}. Unusually high in {last_month}, back inside in {month}."
+above = "Usual range {low} to {high}. Unusually high in {last_month}. Above its range in {month}, but no longer flagged."
+below = "Usual range {low} to {high}. Unusually high in {last_month}, below its range in {month}."
+few = "Unusually high in {last_month}. Its counts are now too few to judge."
+
+[front.row.no_longer.low]
+inside = "Usual range {low} to {high}. Unusually low in {last_month}, back inside in {month}."
+below = "Usual range {low} to {high}. Unusually low in {last_month}. Below its range in {month}, but no longer flagged."
+above = "Usual range {low} to {high}. Unusually low in {last_month}, above its range in {month}."
+few = "Unusually low in {last_month}. Its counts are now too few to judge."
+
+# A zip outside its usual range this month and not flagged. Listed in a month with no flags.
+[front.row.outside]
+above = "Above its usual range of {low} to {high}."
+below = "Below its usual range of {low} to {high}."
+above_again = "Above its usual range of {low} to {high}. Above it in {last_month} too."
+below_again = "Below its usual range of {low} to {high}. Below it in {last_month} too."
+
+[front.outside]
+# "About eight" is what chance alone gives among 51 zips: docs/flag-rule-test.md.
+note = "None of these is flagged. About eight zips land outside their usual range in any month by chance. A zip is flagged only when it is well outside two months running."
+
+# "Everything else", in a month with flags. The zips outside their range are counted, not listed.
+[front.rest.flags]
+none = "The other {normal} zip codes were inside their usual range."
+one = "The other {normal} zip codes were not unusual. One of them was outside its usual range in {month} without being flagged. About eight are in any month, by chance."
+some = "The other {normal} zip codes were not unusual. {Outside} of them were outside their usual range in {month} without being flagged. About eight are in any month, by chance."
+
+# "Everything else", in a month with no flags. The zips outside their range are listed above it.
+[front.rest.quiet]
+all = "All {judged} zip codes were inside their usual range."
+other = "The other {inside} zip codes were inside their usual range."
+
+# The line that leads into a flagged zip's receipt.
+[front.teaser]
+low = "{last_month} and {month} were each lower than any of the twelve months before them, and well below their average."
+high = "{last_month} and {month} were each higher than any of the twelve months before them, and well above their average."
+
+# --------------------------------------------------------------------- brief
+# "The month in five sentences": reported crime, calls, kinds of call, the wait, how calls end.
+
+[brief.crime]
+inside = "Reported crime was normal: {count} offenses, inside the usual range of {low} to {high} and {change}{city}."
+inside_plain = "Reported crime was normal: {count} offenses, inside the usual range of {low} to {high}."
+below = "Reported crime was low: {count} offenses, below the usual range of {low} to {high}. One low month does not count as unusual."
+above = "Reported crime was high: {count} offenses, above the usual range of {low} to {high}. One high month does not count as unusual."
+below_again = "Reported crime was low: {count} offenses, below the usual range of {low} to {high}. {last_month} was below it too. To count as unusual, both months must be well outside the range."
+above_again = "Reported crime was high: {count} offenses, above the usual range of {low} to {high}. {last_month} was above it too. To count as unusual, both months must be well outside the range."
+low = "Reported crime was unusually low: {count} offenses, below the usual range of {low} to {high} for a second month."
+high = "Reported crime was unusually high: {count} offenses, above the usual range of {low} to {high} for a second month."
+
+[brief.calls]
+inside = "Police calls were normal: {count}, inside the usual range of {low} to {high} and {change}{city}."
+inside_plain = "Police calls were normal: {count}, inside the usual range of {low} to {high}."
+below = "Police calls were low: {count}, below the usual range of {low} to {high}. One low month does not count as unusual."
+above = "Police calls were high: {count}, above the usual range of {low} to {high}. One high month does not count as unusual."
+below_again = "Police calls were low: {count}, below the usual range of {low} to {high}. {last_month} was below it too. To count as unusual, both months must be well outside the range."
+above_again = "Police calls were high: {count}, above the usual range of {low} to {high}. {last_month} was above it too. To count as unusual, both months must be well outside the range."
+low = "Police calls were unusually low: {count}, below the usual range of {low} to {high} for a second month."
+high = "Police calls were unusually high: {count}, above the usual range of {low} to {high} for a second month."
+few = "Police calls here are too few to judge: {count} in {month}."
+
+# Kinds of call. Only kinds that average 30 or more a month in the zip are judged.
+[brief.kinds]
+none = "No kind of call has enough calls here to judge."
+inside_one = "No kind of call stood out. The one kind with enough calls to judge was inside its usual range."
+inside_both = "No kind of call stood out. Both kinds with enough calls to judge were inside their usual range."
+inside_all = "No kind of call stood out. All {judged} kinds with enough calls to judge were inside their usual range."
+out_one = "One kind of call stood out: {items}."
+out_some = "{Outside} kinds of call stood out: {items}."
+out_many = "{Outside} kinds of call stood out. The three furthest out: {items}."
+
+[brief.kinds.item]
+above = "{count} {name}, above the usual {low} to {high}"
+below = "{count} {name}, below the usual {low} to {high}"
+high = "{count} {name}, unusually high against a usual {low} to {high}"
+low = "{count} {name}, unusually low against a usual {low} to {high}"
+
+[brief.wait]
+typical = "A typical non-emergency call waited {median} minutes. One in ten waited more than {slowest} minutes."
+few = "Too few calls here have a recorded wait to give a typical one."
+
+[brief.outcome]
+no_report = "{Fraction} ended with no report written."
+report = "{Fraction} ended with a report written."
+cancelled = "{Fraction} were cancelled."
+
+# ------------------------------------------- brief, crime too few to judge
+# The lead of a brief for a zip that averages under 30 offenses a month.
+
+[small.count]
+none = "San Antonio police recorded no offenses here in {month}."
+one = "San Antonio police recorded one offense here in {month}."
+other = "San Antonio police recorded {count} offenses here in {month}."
+
+[small.range]
+inside = "That is inside this zip's usual range of {low} to {high}, but counts this small swing too much to judge."
+above = "That is above this zip's usual range of {low} to {high}, but counts this small swing too much to judge."
+below = "That is below this zip's usual range of {low} to {high}, but counts this small swing too much to judge."
+
+# How far a handful of reports moves a small count, shown with last year's figure.
+[small.swing]
+more_one = "Last {month} had {year_ago}, and one more report would read as a {percent}% jump."
+more = "Last {month} had {year_ago}, and {difference} more reports would read as a {percent}% jump."
+fewer_one = "Last {month} had {year_ago}, and one fewer report would read as a {percent}% drop."
+fewer = "Last {month} had {year_ago}, and {difference} fewer reports would read as a {percent}% drop."
+same = "Last {month} had the same number."
+
+[small.calls]
+never = "So crime here is never flagged."
+inside = "Police calls are frequent enough to judge, and {month}'s {count} were inside their usual range."
+above = "Police calls are frequent enough to judge, and {month}'s {count} were above their usual range of {low} to {high}."
+below = "Police calls are frequent enough to judge, and {month}'s {count} were below their usual range of {low} to {high}."
+high = "Police calls are frequent enough to judge, and {month}'s {count} were unusually high, above their usual range of {low} to {high} for a second month."
+low = "Police calls are frequent enough to judge, and {month}'s {count} were unusually low, below their usual range of {low} to {high} for a second month."
+few = "Police calls here are too few to judge as well."

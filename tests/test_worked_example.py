@@ -93,7 +93,7 @@ class October2026(unittest.TestCase):
         self.assertTrue(september.wide)
         self.assertLess(september.count - september.flag_high, 1)
 
-    def test_nine_more_were_outside_their_range_in_october_alone(self):
+    def test_nine_more_were_outside_their_range_in_october_and_not_flagged(self):
         ed = self.offenses
         self.assertEqual({z: ed.zips[z].status for z in ed.outside}, {
             "78205": rules.ABOVE, "78213": rules.BELOW, "78221": rules.BELOW, "78222": rules.BELOW, "78223": rules.BELOW,
