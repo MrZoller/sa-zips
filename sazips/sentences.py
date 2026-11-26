@@ -450,15 +450,16 @@ def outcome(words: Words, endings: dict) -> Line:
 
 
 def hours(words: Words, by_hour: dict) -> list:
-    """Under "Typical wait by hour of the call". `by_hour` is hour -> waits.Reading; an hour with under 100 timed calls has no median.
+    """Under "Typical wait by hour of the call". `by_hour` is hour -> waits.Reading; an hour with too few timed calls has no median.
 
     Every hour with a wait is on the chart. The sentence names the slowest and gives the range of the rest,
     then says how many hours are blank and why.
     """
     timed = {hour: minutes(reading.median) for hour, reading in by_hour.items() if reading.median is not None}
     blank = len(by_hour) - len(timed)
+    line = next(iter(by_hour.values())).needed   # the timed calls an hour needs, as the readings were made
     if not timed:
-        return [words.line("brief.hours.none")]
+        return [words.line("brief.hours.none", line=line)]
     slowest = min(timed, key=lambda hour: (-by_hour[hour].median, hour))
     others = [timed[hour] for hour in timed if hour != slowest]
     said = {"slowest": words.hour(slowest), "minutes": timed[slowest], "count": words.count(len(timed))}
@@ -471,7 +472,7 @@ def hours(words: Words, by_hour: dict) -> list:
         said = {**said, "low": min(others), "high": max(others)}
     lines = [words.line(f"brief.hours.{key}", **said)]
     if blank:
-        lines.append(words.line("brief.hours.few." + ("one" if blank == 1 else "other"), count=words.count(blank)))
+        lines.append(words.line("brief.hours.few." + ("one" if blank == 1 else "other"), count=words.count(blank), line=line))
     return lines
 
 

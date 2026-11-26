@@ -819,23 +819,23 @@ Not needed yet.
 
 ## Brief: the wait by hour of the call
 
-**Every hour of the day has 100 timed calls.** `brief.hours.all`
+**Every hour of the day has 50 timed calls.** `brief.hours.all`
 
 > Calls placed around {slowest} waited the longest, a typical {minutes} minutes. Other hours ran {low} to {high}.
 
 78213, the 12 months to October 2026: Calls placed around 1 pm waited the longest, a typical 55 minutes. Other hours ran 11 to 39.
 
-**Every hour has 100 timed calls, and every hour but the slowest has the same typical wait.** `brief.hours.all_flat`
+**Every hour has 50 timed calls, and every hour but the slowest has the same typical wait.** `brief.hours.all_flat`
 
 > Calls placed around {slowest} waited the longest, a typical {minutes} minutes. Every other hour ran {low}.
 
 Not needed yet.
 
-**Three or more hours have 100 timed calls, and some have fewer.** `brief.hours.some`
+**Three or more hours have 50 timed calls, and some have fewer.** `brief.hours.some`
 
 > Of the {count} hours with enough calls to judge, calls placed around {slowest} waited the longest, a typical {minutes} minutes. The others ran {low} to {high}.
 
-78239, the 12 months to October 2026: Of the 13 hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 15 to 40.
+78239, the 12 months to October 2026: Of the 20 hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 14 to 40.
 
 **The same, and every hour but the slowest has the same typical wait.** `brief.hours.some_flat`
 
@@ -843,35 +843,35 @@ Not needed yet.
 
 Not needed yet.
 
-**Two hours have 100 timed calls.** `brief.hours.two`
+**Two hours have 50 timed calls.** `brief.hours.two`
 
 > Two hours have enough calls to judge. Calls placed around {slowest} waited a typical {minutes} minutes, and around {other} {low}.
 
 Not needed yet.
 
-**One hour has 100 timed calls.** `brief.hours.one`
+**One hour has 50 timed calls.** `brief.hours.one`
 
 > Only calls placed around {slowest} have enough timed calls to judge. They waited a typical {minutes} minutes.
 
 Not needed yet.
 
-**No hour has 100 timed calls.** `brief.hours.none`
+**No hour has 50 timed calls.** `brief.hours.none`
 
-> No hour of the day has the 100 timed calls it takes to give a typical wait.
-
-Not needed yet.
-
-**After the sentence above, when one hour has under 100 timed calls.** `brief.hours.few.one`
-
-> The other hour has under 100 timed calls, too few to give a typical wait.
+> No hour of the day has the {line} timed calls it takes to give a typical wait.
 
 Not needed yet.
 
-**After the sentence above, when two or more hours have under 100 timed calls.** `brief.hours.few.other`
+**After the sentence above, when one hour has under 50 timed calls.** `brief.hours.few.one`
 
-> The other {count} hours have under 100 timed calls each, too few to give a typical wait.
+> The other hour has under {line} timed calls, too few to give a typical wait.
 
-78239, the 12 months to October 2026: The other 11 hours have under 100 timed calls each, too few to give a typical wait.
+Not needed yet.
+
+**After the sentence above, when two or more hours have under 50 timed calls.** `brief.hours.few.other`
+
+> The other {count} hours have under {line} timed calls each, too few to give a typical wait.
+
+78239, the 12 months to October 2026: The other four hours have under 50 timed calls each, too few to give a typical wait.
 
 ## Brief: what people call about, and how it ends
 

@@ -81,6 +81,19 @@ class EnoughToSay(unittest.TestCase):
     def test_untimed_calls_do_not_count_toward_the_100(self):
         self.assertFalse(waits.read(tally(*([None] * 500), *range(100, 150))).enough)
 
+    def test_an_hour_of_the_day_is_given_its_wait_from_50(self):
+        few, enough = waits.read(tally(*range(100, 149)), waits.ENOUGH_IN_AN_HOUR), waits.read(tally(*range(100, 150)), waits.ENOUGH_IN_AN_HOUR)
+        self.assertEqual((few.timed, few.enough, few.median, few.needed), (49, False, None, 50))
+        self.assertEqual((enough.timed, enough.enough, enough.median), (50, True, 125))   # 124.5, to the nearest second
+
+    def test_a_table_reads_the_whole_day_at_100_and_each_hour_at_50(self):
+        table = waits.Waits()
+        for n in range(60):
+            table.add("78201", "2026-10", "Non-Emergency", 13, 600 + n)
+        got = table.waited(["2026-10"], ["78201"])
+        self.assertEqual((got.non_emergency.timed, got.non_emergency.median, got.non_emergency.needed), (60, None, 100))
+        self.assertEqual((got.by_hour[13].median, got.by_hour[13].needed, got.by_hour[14].median), (630, 50, None))
+
 
 class TheTable(unittest.TestCase):
     def setUp(self):

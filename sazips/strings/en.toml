@@ -200,7 +200,7 @@ cancelled = "{Fraction} were cancelled."
 # ------------------------------------------- brief, crime too few to judge
 # The lead of a brief for a zip that averages under 30 offenses a month.
 
-# Under "Typical wait by hour of the call". An hour is given a wait from 100 timed calls, like any other wait.
+# Under "Typical wait by hour of the call". An hour is given a wait from 50 timed calls: {line} below (sazips/waits.py).
 # Every hour that has them is on the chart; the sentence names the slowest and gives the range of the rest.
 [brief.hours]
 all = "Calls placed around {slowest} waited the longest, a typical {minutes} minutes. Other hours ran {low} to {high}."
@@ -209,12 +209,12 @@ some = "Of the {count} hours with enough calls to judge, calls placed around {sl
 some_flat = "Of the {count} hours with enough calls to judge, calls placed around {slowest} waited the longest, a typical {minutes} minutes. The others all ran {low}."
 two = "Two hours have enough calls to judge. Calls placed around {slowest} waited a typical {minutes} minutes, and around {other} {low}."
 one = "Only calls placed around {slowest} have enough timed calls to judge. They waited a typical {minutes} minutes."
-none = "No hour of the day has the 100 timed calls it takes to give a typical wait."
+none = "No hour of the day has the {line} timed calls it takes to give a typical wait."
 
 # What the chart leaves blank, and why.
 [brief.hours.few]
-one = "The other hour has under 100 timed calls, too few to give a typical wait."
-other = "The other {count} hours have under 100 timed calls each, too few to give a typical wait."
+one = "The other hour has under {line} timed calls, too few to give a typical wait."
+other = "The other {count} hours have under {line} timed calls each, too few to give a typical wait."
 
 # Under "What people call about, and how it ends". The list holds every kind with its 50 calls; this sentence
 # is drawn from the kinds the public starts. Kinds officers start are listed apart (sazips/starts.py).

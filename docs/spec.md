@@ -156,7 +156,7 @@ These are draft rules, version 0. They produced the mockup's figures, and severa
 - **Citywide check first:** test the city total with the same rule before the zips. When the city is outside its own usual range, the front page says so once, in the sentence under its headline, and says how many of the flagged zips moved the same way. No zip's flag changes. Decided November 25, 2026; the test is recorded below.
 - **Callouts:** at most three per page, ordered by size of departure.
 - **Dates:** every page gives the last day its records cover and the day SA Zips pulled them from the city. No month is called final or provisional, because the city can change any month at any time. Decided November 25, 2026, replacing a "provisional" label on the latest month.
-- **Waits:** for non-emergency calls, the median, the 75th and 90th percentiles, the share over an hour, and the median by hour of call. Emergency calls get a median and a count. A percentile is read the way a spreadsheet reads one: the waits are lined up shortest first, and where the mark falls between two of them it is the point that far between. It is worked out exactly and given to the nearest second. Over an hour means more than 3,600 seconds. By hour, every hour with 100 timed calls is on the chart and the rest are marked as too few. The sentence names the slowest hour and gives the range of the others.
+- **Waits:** for non-emergency calls, the median, the 75th and 90th percentiles, the share over an hour, and the median by hour of call. Emergency calls get a median and a count. A percentile is read the way a spreadsheet reads one: the waits are lined up shortest first, and where the mark falls between two of them it is the point that far between. It is worked out exactly and given to the nearest second. Over an hour means more than 3,600 seconds. By hour, every hour with 50 timed calls is on the chart and the rest are marked as too few. The sentence names the slowest hour and gives the range of the others.
 - **Stored form:** waits are saved as counts of calls by zip, month, type, hour of the call and whole seconds waited, so any set of zips can be combined correctly. Medians cannot be averaged. The steps are one second, as in the city's file, so nothing is rounded on the way in and every figure matches what the city's own records give. Outcomes are saved as counts by zip, month, kind of call and outcome.
 - **Outcomes:** the share of calls ending in a written report, no report, or a cancellation, by call type. A share is a share of every call counted. A brief lists every kind with 50 calls in the 12 months, most calls first, and adds the smaller kinds together in a last row, so every call is in the list. Kinds officers mostly start themselves are listed apart. The sentence under the list names the kind most and least likely to lead to a report, from the kinds people start.
 - **Comparisons:** a zip against its own past first, and against the city as rates of change second. Per-resident rates are shown only for zips fully inside San Antonio.
@@ -169,7 +169,8 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 | Limit | Reason | Where the rest is |
 | --- | --- | --- |
 | A measure, or a type within a zip, is judged from 30 a month | Too few to judge: one or two reports swing it. Tested over history | The count and usual range are shown with no label |
-| A wait is given from 100 timed calls: for a zip, for emergency calls and for each hour of the day | Too few: a median of a few dozen waits jumps around. A starting value | The number of timed calls is shown. An hour with too few is marked on the chart and counted in the sentence |
+| A wait is given from 100 timed calls, for a zip and for its emergency calls | Too few: a median of a few dozen waits jumps around. A starting value, not yet tested. It leaves out 11 of the 74 zips with calls | The number of timed calls is shown |
+| An hour of the day is given its wait from 50 timed calls | Too few. Tested: from 50 calls a typical wait lands within about 5 minutes of the truth 9 times in 10. From 30 it is off by over 5 minutes nearly 1 time in 5 | An hour with too few is blank on the chart, the key under it says why, and the sentence counts those hours |
 | A kind of call gets its own row in "how it ends" from 50 calls in 12 months | Too few: the share of a few dozen calls swings. A starting value | The smaller kinds are added together in the list's last row |
 | A long list on a phone shows its first eight rows | Room. This is a fold, not a cut | "Show all" opens the rest in place. The printed page and the text copy hold the whole list |
 | Kinds of call officers mostly start are listed apart and left out of the sentence under the list | They are not what people call about: a traffic stop or a patrol past an address is logged as a call | Under their own heading in the same list |
@@ -185,7 +186,7 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 Three limits had no reason and were removed the same day:
 
 - "How it ends" showed eight kinds of call chosen by hand. In 78213 the eight most common kinds people start hold 41% of calls, and the eight on the mockup held less. It now lists every kind with 50 calls.
-- The chart of waits by hour was hidden whole when any hour had under 100 timed calls. It now shows every hour that has them: 55 of the 63 zips with a wait get a chart, where 39 did.
+- The chart of waits by hour was hidden whole when any hour had under 100 timed calls. It now shows every hour that has enough. The line itself was then tested and lowered to 50: 60 of the 63 zips with a wait get a chart, where 39 did.
 - That chart marked two hours in red. Red means unusually high and nothing else, so the slowest hour is now ink.
 
 Three limits have no reason on record, or a reason that does not hold, and are not yet fixed:
@@ -228,6 +229,14 @@ Citywide check, on offenses:
 - For calls the city was outside its range in one month of 22.
 
 The scripts are fetch_type_counts.py, category_minimum_test.py and citywide_check_test.py.
+
+### How the hourly minimum was tested
+
+A brief leaves an hour of the day blank when it has too few timed calls for a typical wait. The line was 100, carried over from the line for a zip's wait as a whole and never tested. On November 26, 2026 it was tested on the 12 months to October 2026 and lowered to 50. The full record is in docs/hour-minimum-test.md.
+
+- At 100, 300 of the 1,512 hour slots in the 63 zips with a wait were blank, and 8 of those zips had no chart at all. At 50 it is 172 and 3.
+- From 100 calls a typical wait lands within 3.7 minutes of the truth 9 times in 10. From 50 it is 5.4 minutes, and from 30 it is 7.1.
+- At 30, nearly 1 hour in 5 is off by more than 5 minutes, enough for the sentence under the chart to name the wrong slowest hour.
 
 ## Screens and controls
 
@@ -469,7 +478,7 @@ Built November 25, 2026, as the first step of the zip brief: the two tables a br
 - Both tables are pinned with the tests for 78213 and 78239, the two zips with a mocked-up brief, as pulled November 25, 2026. They match, call for call, the same tables built from those zips' records as fetched earlier, and month by month the counts the daily watch keeps.
 - The tests reproduce every wait and outcome figure on both brief mockups, and the worked example below. The whole city's table gives the city's 17:34 and 66:18. It is too large to pin, so that check is run by hand.
 - Two figures were wrong and are corrected. The 78213 mockup said calls placed around 9 pm waited a typical 40 minutes. It is 39 minutes 29 seconds, so 39: the figure had been rounded twice. This spec and the methods mockup said about 4 in 10 calls cannot be timed. That was 78213's share. Citywide it is about half, as the data quirks now say, and the methods mockup gives the two parts: about 1 in 4 with no arrival recorded and about 3 in 10 started by an officer.
-- The engine gives no wait from under 100 timed calls, for emergency calls and for each hour of the day as well, and gives a kind of call its own row from 50 calls.
+- The engine gives no wait from under 100 timed calls, for a zip and for its emergency calls, and none for an hour of the day from under 50. It gives a kind of call its own row from 50 calls.
 - Added November 26, 2026, with the two decisions above. A third table, **starts** (`sazips/starts.py`), counts for the whole city how many calls of each kind an officer started. It is pinned whole: 153 kinds over 12 months. `outcomes.listing` builds a brief's list, and two new sentences say the hours and the list. 80 kinds of call have a plain name; the rest keep the city's own, among them the ones whose wording is unclear or should not be softened.
 - The two brief mockups show both decisions. The page itself is the next step.
 
@@ -603,7 +612,7 @@ Five decisions are still open, and the seventeen ticked ones are settled. Of the
 - [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
 - [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026.
 - [x] Which kinds of call does "What people call about, and how it ends" list? Settled November 26, 2026: every kind with 50 calls in the 12 months, most calls first, with the smaller kinds added together in a last row. A phone shows the first eight and opens the rest on a tap. Kinds officers mostly start are listed apart. The mockups had shown eight, chosen by hand.
-- [x] Does a brief show waits by hour when only some hours have 100 timed calls? Settled November 26, 2026: yes. Every hour that has them is on the chart and the others are marked as too few. 78239 has 13 such hours, and its mockup now shows them.
+- [x] Does a brief show waits by hour when only some hours have 100 timed calls? Settled November 26, 2026: yes. Every hour with enough timed calls is on the chart and the others are marked as too few. Enough is 50, tested the same day. 78239 has 20 such hours, and its mockup now shows them.
 - [ ] Which kinds of call does "Is this month unusual?" judge? The 78213 mockup judges seven groups put together by hand, and nothing says why those. By the rule that every limit has a reason, it would judge every kind that averages 30 calls a month. Found by checking the limits on November 26, 2026.
 - [x] Does a month with flags also list the zips that are no longer unusual? Settled November 25, 2026: yes, every month. October 2026 has one, 78217, and its mockup now lists it under "No longer unusual". Found by the sentence templates.
 - [ ] Which zip lists define West Side, South Side and the other named sides?
@@ -654,7 +663,7 @@ Zip 78239, where crime is too few to judge:
 
 - Non-emergency wait over the last 12 months: median 21:44, three in four within 43:12, 90th percentile 77:52, from 2,313 timed calls. 364 of them waited more than an hour, about 1 in 6. Emergency calls: 13 timed, too few for a wait.
 - How calls ended: 3,511 calls, 2,244 with no report, 1,144 with a report written, which is 33%, and 123 cancelled. 16 kinds that people start and 3 that officers start have 50 calls. The other 83 kinds hold 1,060 calls. Most likely to lead to a report: major crash, 95%. Least likely: burglar alarm, 2%.
-- By hour: 13 hours have 100 timed calls. Of those, 1 pm is the slowest at 61 minutes and the others run 15 to 40. The other 11 hours are marked as too few.
+- By hour: 20 hours have 50 timed calls. Of those, 1 pm is the slowest at 61 minutes and the others run 14 to 40. The other four, 3 am to 6 am, have 35 to 49 and are marked as too few.
 
 Zip 78216 receipt:
 

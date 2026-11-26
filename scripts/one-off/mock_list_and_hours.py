@@ -2,10 +2,13 @@
 
   * "How it ends" lists every kind of call with 50 calls, most calls first. The mockup shows the first eight
     rows a phone shows, the button that opens the rest, the sentence under the list and why the list stops.
-  * Waits by hour show every hour with 100 timed calls. The slowest hour is ink, never red.
+  * Waits by hour show every hour with 50 timed calls. The slowest hour is ink, never red.
 
 Every figure is read from the tables pinned under tests/fixtures/calls-2026-11-25, by the engine's own code.
 Run from the repository root:  python scripts/one-off/mock_list_and_hours.py
+
+It can be run again: it replaces what it wrote. It was, the same day, when the line for an hour went from 100
+timed calls to 50 (docs/hour-minimum-test.md).
 """
 import re
 import sys
@@ -63,7 +66,7 @@ def the_hours(zip_code: str) -> str:
            f'style="height: 100px; display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid #15130F">\n{bars}\n</div>',
            f'<div style="display: flex; justify-content: space-between; {SANS}"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>11 pm</span></div>']
     if len(timed) < 24:
-        out.append(f'<p style="margin: 0; {SANS}">No bar: under 100 timed calls</p>')
+        out.append(f'<p style="margin: 0; {SANS}">No bar: under {waits.ENOUGH_IN_AN_HOUR} timed calls</p>')
     out.append(SAID.format(said))
     out += [NOTE.format(line.text) for line in lines[1:]]
     return "\n".join(out)
@@ -86,7 +89,7 @@ def main():
     start = text.index('<div style="display: flex; flex-direction: column; gap: 14px">', text.index("What people call about, and how it ends"))
     end = text.index("</section>", start)
     text = text[:start] + the_list("78213", '<div class="seg" style="flex: {share} 0 0; background: {colour}"></div>') + "\n" + text[end:]
-    assert ".m.high" in text and 'class="m high"' not in text
+    assert 'class="m high"' not in text
     text = text.replace(".m.high{background:#C8321A}\n", "")   # no red bar is left on this screen
     path.write_text(text)
 
@@ -95,16 +98,19 @@ def main():
     text = path.read_text()
     anchor = '<p style="margin: 0; font-size: 18px; line-height: 1.45">About 1 in 6 non-emergency calls waited more than an hour.</p>\n'
     assert text.count(anchor) == 1
-    text = text.replace(anchor, anchor + "\n" + the_hours("78239") + "\n")
-    old = "Last 12 months, for call types with at least 50 calls. Share of calls that led to a written report."
-    assert text.count(old) == 1
-    text = text.replace(old, "Last 12 months. Share of calls that led to a written report.")
+    heading = '<h3 style="margin: 8px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.2">Typical wait by hour of the call</h3>'
+    if heading in text:   # run before: replace the chart it wrote
+        text = between(text, heading, "</section>", the_hours("78239") + "\n")
+    else:
+        text = text.replace(anchor, anchor + "\n" + the_hours("78239") + "\n")
+    text = text.replace("Last 12 months, for call types with at least 50 calls. Share of calls that led to a written report.",
+                        "Last 12 months. Share of calls that led to a written report.")
     start = text.index('<div style="display: flex; flex-direction: column; gap: 14px">', text.index("What people call about, and how it ends"))
     end = text.index("</section>", start)
     text = text[:start] + the_list("78239", '<div style="height: 10px; flex: {share} 0 0; background: {colour}"></div>') + "\n" + text[end:]
-    old = "Reported crime is not broken down by type, and waits are not shown hour by hour. There are too few of each to read fairly."
-    assert text.count(old) == 1
-    text = text.replace(old, "Reported crime is not broken down by type. There are too few of each type to read fairly.")
+    text = text.replace("Reported crime is not broken down by type, and waits are not shown hour by hour. There are too few of each to read fairly.",
+                        "Reported crime is not broken down by type. There are too few of each type to read fairly.")
+    assert text.count("Reported crime is not broken down by type. There are too few of each type to read fairly.") == 1
     path.write_text(text)
 
 

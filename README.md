@@ -21,6 +21,7 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | [`docs/flag-rule-test.md`](docs/flag-rule-test.md) | How the rule for "unusual" was tested, and why it takes two months running |
 | [`docs/sentences.md`](docs/sentences.md) | Every sentence the site can say, with when it is used and a real example |
 | [`docs/type-and-city-tests.md`](docs/type-and-city-tests.md) | Why a type of offense or call needs 30 a month to be judged, and why a citywide move changes no zip's flag |
+| [`docs/hour-minimum-test.md`](docs/hour-minimum-test.md) | Why an hour of the day needs 50 timed calls before its typical wait is shown |
 | [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files, and the mark with its icon files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
 | [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py`. It also fills the site's sentences from the templates in `strings/en.toml`, and reads wait times and call outcomes from three tables of counts (`waits.py`, `outcomes.py`, `starts.py`) |

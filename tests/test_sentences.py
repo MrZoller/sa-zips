@@ -189,13 +189,13 @@ class Figures(unittest.TestCase):
 
 def by_hour(timed: dict) -> dict:
     """Readings for 24 hours. `timed` is hour -> the typical wait in minutes; every other hour has too few timed calls."""
-    blank = waits.Reading(calls=40, timed=30, by_officer=0, no_arrival=10)
-    return {hour: waits.Reading(calls=200, timed=150, by_officer=0, no_arrival=50, median=timed[hour] * 60) if hour in timed else blank
+    blank = waits.Reading(calls=40, timed=30, by_officer=0, no_arrival=10, needed=50)
+    return {hour: waits.Reading(calls=200, timed=150, by_officer=0, no_arrival=50, median=timed[hour] * 60, needed=50) if hour in timed else blank
             for hour in range(24)}
 
 
 class WaitsByHour(unittest.TestCase):
-    """Every hour with 100 timed calls is on the chart. The sentence names the slowest and gives the range of the rest."""
+    """Every hour with 50 timed calls is on the chart. The sentence names the slowest and gives the range of the rest."""
 
     def say(self, timed):
         return [(line.key, line.text) for line in sentences.hours(WORDS, by_hour(timed))]
@@ -207,18 +207,18 @@ class WaitsByHour(unittest.TestCase):
     def test_some_hours_have_too_few_and_the_page_says_so(self):
         self.assertEqual(self.say({10: 20, 13: 61, 17: 15, 20: 40}), [
             ("brief.hours.some", "Of the four hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 15 to 40."),
-            ("brief.hours.few.other", "The other 20 hours have under 100 timed calls each, too few to give a typical wait.")])
+            ("brief.hours.few.other", "The other 20 hours have under 50 timed calls each, too few to give a typical wait.")])
 
     def test_one_hour_short(self):
         timed = {hour: 20 for hour in range(23)} | {0: 30}
         self.assertEqual(self.say(timed), [
             ("brief.hours.some_flat", "Of the 23 hours with enough calls to judge, calls placed around 12 am waited the longest, a typical 30 minutes. The others all ran 20."),
-            ("brief.hours.few.one", "The other hour has under 100 timed calls, too few to give a typical wait.")])
+            ("brief.hours.few.one", "The other hour has under 50 timed calls, too few to give a typical wait.")])
 
     def test_two_hours_one_hour_and_none(self):
         self.assertEqual(self.say({9: 20, 21: 44})[0], ("brief.hours.two", "Two hours have enough calls to judge. Calls placed around 9 pm waited a typical 44 minutes, and around 9 am 20."))
         self.assertEqual(self.say({12: 33})[0], ("brief.hours.one", "Only calls placed around 12 pm have enough timed calls to judge. They waited a typical 33 minutes."))
-        self.assertEqual(self.say({}), [("brief.hours.none", "No hour of the day has the 100 timed calls it takes to give a typical wait.")])
+        self.assertEqual(self.say({}), [("brief.hours.none", "No hour of the day has the 50 timed calls it takes to give a typical wait.")])
 
     def test_when_two_hours_are_level_the_earlier_is_named(self):
         self.assertIn("around 6 am waited the longest", self.say({hour: 20 for hour in range(24)} | {6: 50, 18: 50})[0][1])

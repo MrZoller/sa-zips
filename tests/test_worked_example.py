@@ -305,7 +305,7 @@ class Waits78213(unittest.TestCase):
         self.assertEqual((by_hour[13], by_hour[21]), (55, 39))
         others = [minute for hour, minute in by_hour.items() if hour not in (13, 21)]
         self.assertEqual((min(others), max(others)), (11, 25))
-        self.assertEqual(min(reading.timed for reading in self.waited.by_hour.values()), 260)   # every hour has its 100
+        self.assertEqual(min(reading.timed for reading in self.waited.by_hour.values()), 260)   # every hour has its 50 several times over
 
     def test_the_9_pm_hour_is_39_minutes_not_40(self):
         # 39 minutes 29 seconds. The mockup said 40 until November 25, 2026: it had rounded 39.48 to 39.5 first.
@@ -351,10 +351,14 @@ class TheSmallZip78239(unittest.TestCase):
         got = self.waited.emergency
         self.assertEqual((got.timed, got.enough, got.median), (13, False, None))
 
-    def test_half_the_hours_have_under_100_timed_calls(self):
+    def test_four_hours_have_under_50_timed_calls(self):
         short = [hour for hour, reading in self.waited.by_hour.items() if not reading.enough]
-        self.assertEqual(short, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12])
+        self.assertEqual(short, [3, 4, 5, 6])
+        self.assertEqual([self.waited.by_hour[hour].timed for hour in short], [35, 37, 44, 49])
         self.assertTrue(all(self.waited.by_hour[hour].median is None for hour in short))
+
+    def test_at_the_first_line_tried_100_eleven_hours_would_have_been_blank(self):
+        self.assertEqual(sum(1 for reading in self.waited.by_hour.values() if reading.timed < 100), 11)
 
     def test_how_calls_end(self):
         got = OUTCOMES.ending(YEAR, ["78239"])
@@ -469,10 +473,10 @@ class TheListOn78239(unittest.TestCase):
         self.assertEqual(sentences.ended(WORDS, self.listing).text,
                          "The kind most likely to lead to a written report was major crash, at 95%. The least likely was burglar alarm, at 2%. Across all calls, 33% did.")
 
-    def test_the_hours_that_have_their_100_are_shown_and_the_rest_are_named_as_too_few(self):
+    def test_the_hours_that_have_their_50_are_shown_and_the_rest_are_named_as_too_few(self):
         self.assertEqual([line.text for line in sentences.hours(WORDS, WAITS.waited(YEAR, ["78239"]).by_hour)], [
-            "Of the 13 hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 15 to 40.",
-            "The other 11 hours have under 100 timed calls each, too few to give a typical wait."])
+            "Of the 20 hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 14 to 40.",
+            "The other four hours have under 50 timed calls each, too few to give a typical wait."])
 
 
 class TwentyTwoMonths(unittest.TestCase):

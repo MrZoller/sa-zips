@@ -58,6 +58,7 @@ These are the tests written up in [`docs/type-and-city-tests.md`](../docs/type-a
 | `fetch_type_counts.py` | `fetch_type_counts.py <offenses or calls> <out.csv>` | Fetches counts by zip, month and type, one query a month |
 | `category_minimum_test.py` | `category_minimum_test.py <types.csv>` | Runs the rule on every zip-and-type series with no minimum, by size, against chance. Also counts the types a brief has left at each minimum |
 | `citywide_check_test.py` | `citywide_check_test.py <counts.csv>` | Month by month: the city's verdict, the zip flags on each side, and what judging a zip by its share of the city would change |
+| `hour_minimum_test.py` | `hour_minimum_test.py <waits.csv> <first month> <last month>` | For each line tried, how many hours of the day would be left blank, and how far a typical wait from that many calls lands from the truth. Needs the whole city's wait table from `fetch_call_tables.py`. Written up in `docs/hour-minimum-test.md` |
 
 ```
 python scripts/fetch_type_counts.py offenses data/types/offenses.csv
