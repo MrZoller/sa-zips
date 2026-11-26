@@ -1,4 +1,4 @@
-"""Every kind of call in a zip, judged for one month: what a brief lists under "Is this month unusual?".
+"""Every kind of call in a zip, judged for one month: what a brief lists under "Police calls".
 
 Every kind the city defines is judged by the one rule (sazips/rules.py). None are grouped by hand. A kind that
 averages 30 calls a month is judged as a zip is. A smaller kind must also clear the chance check, so it is called

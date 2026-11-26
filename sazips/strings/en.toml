@@ -189,7 +189,7 @@ below = "{count} {name} calls, below the usual {low} to {high}"
 high = "{count} {name} calls, unusually high against a usual {low} to {high}"
 low = "{count} {name} calls, unusually low against a usual {low} to {high}"
 
-# Under "Is this month unusual?": the button that opens a list past its first eight rows.
+# Under "Police calls": the button that opens a list of kinds past its first eight rows.
 [brief.kinds.fold]
 show = "Show all {count} kinds"
 
@@ -236,6 +236,88 @@ show = "Show all {count} kinds"
 none = "Every kind of call here has 50 calls or more, so each has its own row."
 one = "Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the one smaller kind is in the last row."
 other = "Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the {count} smaller kinds are added together in the last row."
+
+# ------------------------------------------------------------- brief, the page
+# What a brief's page says beyond its five sentences. Each one is filled from the same figures the page shows.
+
+# The chart of calls by month: what a screen reader says in its place.
+[brief.chart]
+alt_inside = "Police calls a day, by month, from {first} to {last}. {last} had {calls}, inside the usual range of {low} to {high}."
+alt_above = "Police calls a day, by month, from {first} to {last}. {last} had {calls}, above the usual range of {low} to {high}."
+alt_below = "Police calls a day, by month, from {first} to {last}. {last} had {calls}, below the usual range of {low} to {high}."
+
+[brief.chart.calls]
+one = "1 call"
+other = "{count} calls"
+
+# Under the chart, when either of its two black bars is outside the range: where last month sits, then this one.
+# With both inside, nothing is said.
+[brief.chart.pair]
+below_inside = "{last_month} dipped below the range, and {month} is back inside."
+above_inside = "{last_month} rose above the range, and {month} is back inside."
+inside_below = "{month} fell below the range. {last_month} was inside it."
+inside_above = "{month} rose above the range. {last_month} was inside it."
+below_below = "Both months are below the range."
+above_above = "Both months are above the range."
+below_above = "{last_month} was below the range, and {month} is above it."
+above_below = "{last_month} was above the range, and {month} is below it."
+
+# Under the three waits: the share of timed non-emergency calls that waited more than an hour, as 1 in so many.
+[brief.over]
+none = "No non-emergency call waited more than an hour."
+one_in = "About 1 in {n} non-emergency calls waited more than an hour."
+most = "Most non-emergency calls waited more than an hour."
+rare = "Fewer than 1 in 100 non-emergency calls waited more than an hour."
+
+# Under "Compared with the city": the zip's typical non-emergency wait beside the city's.
+# Under a minute apart they are "about the same", and the sentence still gives the seconds.
+[brief.city]
+equal = "The typical non-emergency wait here is the same as the city's."
+same_shorter = "The typical non-emergency wait here is about the same as the city's, {seconds} shorter."
+same_longer = "The typical non-emergency wait here is about the same as the city's, {seconds} longer."
+shorter = "The typical non-emergency wait here is about {minutes} shorter than the city's."
+longer = "The typical non-emergency wait here is about {minutes} longer than the city's."
+few = "Too few calls here have a recorded wait to set beside the city's."
+
+[brief.city.seconds]
+one = "1 second"
+other = "{count} seconds"
+
+[brief.city.minutes]
+one = "one minute"
+other = "{count} minutes"
+
+# "How to read this", at the foot of a brief: the lines that carry a figure or depend on one.
+[brief.read]
+waits = "Waits cover the {percent}% of calls with a recorded arrival. \"Typical\" means the median."
+
+# What "too few to judge" covers on this page, said after its meaning on a brief whose crime is too few.
+[brief.read.here]
+crime_kinds = "Here that covers reported crime and the kinds of call listed as too few, not calls as a whole."
+crime = "Here that covers reported crime, not calls."
+all_kinds = "Here that covers reported crime, calls as a whole and the kinds of call listed as too few."
+all = "Here that covers reported crime and calls."
+
+# The brief as plain text: what the copy button copies, and the file beside the page. The calls half so far.
+[brief.text]
+title = "SA Zips brief · zip {zip} · {month}"
+calls = "Police calls in {month}: {count}. Usual range {low} to {high}. {status}."
+kinds = "Kinds of call in {month}, each against its own usual range."
+part = "{heading}: {items}."
+kind = "{name} {count} (usual {low} to {high})"
+kind_out = "{name} {count} (usual {low} to {high}, {status})"
+waits = "Waits over the last 12 months, non-emergency: half within {half} minutes, 3 in 4 within {three}, 9 in 10 within {nine}, from {timed} timed calls."
+waits_few = "Waits over the last 12 months, non-emergency: {timed} timed calls, too few to give a typical wait."
+emergency = "Emergency: a typical {minutes} minutes, from {timed} timed calls."
+emergency_few = "Emergency: {timed} timed calls, too few to give a typical wait."
+ended = "How calls ended over the last 12 months, by kind, as calls and the share with a report written: {items}."
+ended_officers = "Started by officers: {items}."
+ended_item = "{name} {count}, {percent}%"
+ended_smaller = "{name}, together: {count} calls, {percent}%."
+city = "Compared with the city. Calls against last {month}: {here} here, {city} citywide. Calls over 12 months: {here_year} here, {city_year} citywide. Typical non-emergency wait: {wait} here, {city_wait} citywide."
+mind = "Keep in mind: {lines}"
+source = "SAPD Calls for Service and SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. {records}"
+address = "This brief: {address}"
 
 [small.count]
 none = "San Antonio police recorded no offenses here in {month}."
@@ -683,7 +765,95 @@ report = "Report a problem with this receipt"
 copy_button = "Copy this receipt as text"
 copied = "Copied"
 
-# The brief's list of kinds of call under "Is this month unusual?" (sazips/kinds.py).
+# A zip's brief: its top, and the words around its five sentences.
+[ui.brief]
+title = "{zip}, {month} {year}: zip code brief | SA Zips"
+kicker = "Zip code brief"
+lead = "San Antonio police calls and offense reports. Real figures from the city's open data, through {day}."
+five = "The month in five sentences"
+small = "Reported crime: too few to judge"
+share = "Share this brief"
+print = "Print this brief"
+copy_button = "Copy this brief as text"
+copied = "Copied"
+how_to_read = "How to read this"
+current = "How current this is"
+source = "Sources: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Independent, not affiliated with the City of San Antonio."
+
+# What the rule found, as the line under a heading and under a kind of call.
+[ui.brief.status]
+inside = "Inside its usual range"
+above = "Above its usual range"
+below = "Below its usual range"
+high = "Unusually high"
+low = "Unusually low"
+few = "Too few to judge"
+
+# The section on calls by month, headed like "Reported crime" before it: the month's totals over the chart,
+# then every kind of call. Decided November 26, 2026; one mockup had headed it "Is this month unusual?".
+[ui.brief.calls]
+heading = "Police calls"
+intro = "Calls to San Antonio police. A call is a request for police, not a confirmed crime. The dashed lines mark the usual range."
+count = "Calls in {month}"
+usual = "usual {low} to {high}"
+against = "Against last {month}"
+down = "Down {percent}%"
+up = "Up {percent}%"
+level = "Level"
+no_calls_then = "No calls then"
+city_down = "city down {percent}%"
+city_up = "city up {percent}%"
+city_level = "city level"
+
+[ui.brief.waits]
+heading = "How long is the wait?"
+intro = "Last 12 months, from 911 pickup to the first officer arriving."
+non_emergency = "Non-emergency, typical"
+emergency = "Emergency, typical"
+minutes = "{minutes} min"
+call = "1 call"
+calls = "{count} calls"
+few = "Too few"
+half = "Half within"
+three = "3 in 4 within"
+nine = "9 in 10 within"
+hours = "Typical wait by hour of the call"
+hours_alt = "Typical non-emergency wait by hour of the call."
+no_bar = "No bar: under {line} timed calls"
+
+[ui.brief.ended]
+heading = "What people call about, and how it ends"
+intro = "Last 12 months. Share of calls that led to a written report."
+report = "Report written"
+no_report = "No report"
+cancelled = "Cancelled"
+calls = "{count} calls"
+officers = "Started by officers"
+smaller_one = "The one smaller kind"
+smaller = "The {count} smaller kinds"
+
+[ui.brief.city]
+heading = "Compared with the city"
+city = "City"
+month = "Calls against last {month}"
+year = "Calls, 12 months"
+wait = "Typical wait"
+down = "down {percent}%"
+up = "up {percent}%"
+level = "level"
+few = "too few"
+no_record = "no record"
+
+# "How to read this": the lines that are the same on every brief. The section on calls says what a call is,
+# so the foot of the page does not; the copy as text carries that line with the figures.
+[ui.brief.read]
+call = "A call is a request for police, not a confirmed crime."
+few = "\"Too few to judge\" means the zip averages fewer than 30 a month of that measure, so luck alone swings its counts a long way. It is called out only when a change is more than luck could explain."
+usual = "\"Usual range\" is the lowest and highest of the 12 months before last month. Months are compared per day, and the range is shown for a month this long."
+unusual = "\"Unusual\" means outside that range two months running, by a wide margin both times. One month outside is called above or below its usual range, and is not flagged."
+no_report = "\"No report\" is the city's NOR outcome: no official report was written for the call."
+
+# The brief's list of kinds of call under "Police calls" (sazips/kinds.py).
 [ui.brief.kinds]
 outside = "Outside their usual range"
 inside = "Inside their usual range"

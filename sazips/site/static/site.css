@@ -172,9 +172,99 @@ a.button:hover { color: var(--paper); }
 
 .foot { border-top: 1px solid var(--ink); padding-top: 12px; font-family: var(--label); font-size: 12px; line-height: 1.6; font-weight: 500; color: var(--ink-soft); }
 
+/* ------------------------------------------------------------------ brief */
+.column.brief { gap: 26px; }
+.strip a.home { display: flex; align-items: center; gap: 7px; padding-right: 12px; }
+.strip a.home svg { display: block; flex: none; }
+.brief-kicker { text-align: center; padding-top: 6px; }
+.brief-zip { margin: 0; font-family: var(--display); font-weight: 700; font-size: 84px; line-height: 0.95; letter-spacing: -0.03em; text-align: center; }
+.brief-lead { margin: 0; font-style: italic; font-size: 17px; line-height: 1.4; text-align: center; }
+.brief-rule { margin-top: 4px; }
+.actions.plain { margin: 0; }
+
+/* The month in five sentences */
+.five { display: flex; flex-direction: column; gap: 4px; }
+.five ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.five li { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.five li:last-child { border-bottom: 0; }
+.five .n { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1; min-width: 16px; }
+.small-headline { margin: 0; font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.12; letter-spacing: -0.01em; }
+
+/* A section of a brief: a rule, a heading, then what it holds */
+.section { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--ink); padding-top: 14px; }
+.section h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; }
+.section h3 { margin: 8px 0 0; font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.2; }
+.section h3.ring { display: flex; align-items: center; gap: 9px; }
+.section h3.ring::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); box-sizing: border-box; }
+
+/* The status under a heading: a solid circle when not flagged, a ring when too few to judge */
+.status.inside::before, .status.above::before, .status.below::before { border-radius: 50%; background: var(--ink); }
+.status.few::before { border-radius: 50%; border: 2px solid var(--ink); box-sizing: border-box; }
+
+/* Two figures side by side, and three in a row */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pair > div { display: flex; flex-direction: column; gap: 6px; padding-right: 14px; }
+.pair > div + div { padding: 0 0 0 14px; border-left: 1px solid var(--hairline); }
+.pair .figure { font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1; }
+.within { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.within > div { display: flex; flex-direction: column; gap: 5px; padding: 10px 0; }
+.within > div + div { padding-left: 12px; border-left: 1px solid var(--hairline); }
+.within .figure { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1; }
+
+/* Two years of months, and the hours of the day. The two newest months, and the slowest hour, are ink. */
+.chart.long, .chart.hours { gap: 3px; }
+.chart.long .now, .chart.hours .now { background: var(--ink); }
+.chart.hours { height: 100px; }
+.key { margin: 0; }
+
+/* Kinds of call, each against its own usual range */
+.kinds { display: flex; flex-direction: column; border-top: 1px solid var(--hairline); }
+.kind { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.kind .name { font-size: 18px; }
+.kind .named { display: flex; flex-direction: column; gap: 3px; }
+.kind .mark { display: flex; align-items: center; gap: 7px; }
+.kind .mark::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.kind .mark.high::before { background: var(--red); }
+.kind .mark.low::before { border-radius: 0; background: var(--navy); }
+.kind .figures { display: flex; align-items: baseline; gap: 10px; }
+.kind .figures .label { white-space: nowrap; }
+.kind .n { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1; min-width: 30px; text-align: right; }
+
+/* A long list shows its first eight rows; the button opens the rest in place. On paper, and with no script, the list is whole. */
+.fold:not(.open) .more { display: none; }
+.show-all { display: flex; }
+.show-all[hidden] { display: none; }
+
+/* How calls ended, by kind */
+.swatch.report { background: var(--ink); }
+.swatch.cancelled { background: var(--bar); }
+.endings { display: flex; flex-direction: column; gap: 14px; }
+.ending { display: flex; flex-direction: column; gap: 6px; }
+.ending .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ending .name { font-size: 18px; }
+.ending .n { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1; }
+.split { display: flex; border: 1px solid var(--ink); }
+.split div { height: 10px; }
+.split .report { background: var(--ink); }
+.split .no_report { background: var(--fill); }
+.split .cancelled { background: var(--bar); }
+/* The last row adds the smaller kinds together. A rule sets it apart from the kinds above it, whoever starts them. */
+.ending.smaller { border-top: 1px solid var(--hairline); padding-top: 14px; }
+
+/* The zip beside the city */
+.beside { display: flex; flex-direction: column; font-size: 18px; line-height: 1.25; }
+.beside > div { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; }
+.beside .head { padding: 6px 0; font-family: var(--label); font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.beside .head .here { font-weight: 700; color: var(--ink); }
+.beside .head span, .beside .here, .beside .there { text-align: right; }
+.beside .line { padding: 10px 0; border-top: 1px solid var(--hairline); }
+.beside .line:last-child { border-bottom: 1px solid var(--hairline); }
+.beside .line .here { font-family: var(--display); font-weight: 600; }
+
 /* On paper: no buttons and no navigation; the dates, the source and the page's address stay. */
 @media print {
-  .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report { display: none; }
+  .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report, .show-all { display: none; }
+  .fold .more { display: flex !important; }
   .page { padding: 0; }
   a { text-decoration: none; }
   .foot::after, .footer::after { content: attr(data-address); display: block; }

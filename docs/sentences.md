@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 111 of the 164 sentences have been needed so far. The rest are marked "not needed yet".
+- 127 of the 190 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -835,6 +835,100 @@ Not needed yet.
 
 Not needed yet.
 
+## Brief: the chart of calls by month
+
+**Read aloud in place of the chart, when the month is inside the usual range.** `brief.chart.alt_inside`
+
+> Police calls a day, by month, from {first} to {last}. {last} had {calls}, inside the usual range of {low} to {high}.
+
+78681, October 2026: Police calls a day, by month, from October 2024 to October 2026. October 2026 had 0 calls, inside the usual range of 0 to 0.
+
+**Read aloud in place of the chart, when the month is above the usual range.** `brief.chart.alt_above`
+
+> Police calls a day, by month, from {first} to {last}. {last} had {calls}, above the usual range of {low} to {high}.
+
+78758, October 2026: Police calls a day, by month, from October 2024 to October 2026. October 2026 had 1 call, above the usual range of 0 to 0.
+
+**Read aloud in place of the chart, when the month is below the usual range.** `brief.chart.alt_below`
+
+> Police calls a day, by month, from {first} to {last}. {last} had {calls}, below the usual range of {low} to {high}.
+
+78264, October 2026: Police calls a day, by month, from October 2024 to October 2026. October 2026 had 137 calls, below the usual range of 156 to 220.
+
+**Under the chart: last month was below the range, and this month is inside it.** `brief.chart.pair.below_inside`
+
+> {last_month} dipped below the range, and {month} is back inside.
+
+78261, October 2026: September dipped below the range, and October is back inside.
+
+**Under the chart: last month was above the range, and this month is inside it.** `brief.chart.pair.above_inside`
+
+> {last_month} rose above the range, and {month} is back inside.
+
+78254, October 2026: September rose above the range, and October is back inside.
+
+**Under the chart: last month was inside the range, and this month is below it.** `brief.chart.pair.inside_below`
+
+> {month} fell below the range. {last_month} was inside it.
+
+78264, October 2026: October fell below the range. September was inside it.
+
+**Under the chart: last month was inside the range, and this month is above it.** `brief.chart.pair.inside_above`
+
+> {month} rose above the range. {last_month} was inside it.
+
+78758, October 2026: October rose above the range. September was inside it.
+
+**Under the chart: last month was below the range, and this month is below it.** `brief.chart.pair.below_below`
+
+> Both months are below the range.
+
+78240, October 2026: Both months are below the range.
+
+**Under the chart: last month was above the range, and this month is above it.** `brief.chart.pair.above_above`
+
+> Both months are above the range.
+
+78154, October 2026: Both months are above the range.
+
+**Under the chart: last month was below the range, and this month is above it.** `brief.chart.pair.below_above`
+
+> {last_month} was below the range, and {month} is above it.
+
+78219, February 2025: January was below the range, and February is above it.
+
+**Under the chart: last month was above the range, and this month is below it.** `brief.chart.pair.above_below`
+
+> {last_month} was above the range, and {month} is below it.
+
+78235, June 2026: May was above the range, and June is below it.
+
+## Brief: waits of more than an hour
+
+**No timed non-emergency call waited more than an hour.** `brief.over.none`
+
+> No non-emergency call waited more than an hour.
+
+Not needed yet.
+
+**Some did: the share is given as 1 in so many, to the nearest whole number.** `brief.over.one_in`
+
+> About 1 in {n} non-emergency calls waited more than an hour.
+
+78213, the 12 months to October 2026: About 1 in 8 non-emergency calls waited more than an hour.
+
+**More than two in three did.** `brief.over.most`
+
+> Most non-emergency calls waited more than an hour.
+
+Not needed yet.
+
+**Fewer than 1 in 100 did.** `brief.over.rare`
+
+> Fewer than 1 in 100 non-emergency calls waited more than an hour.
+
+Not needed yet.
+
 ## Brief: the wait by hour of the call
 
 **Every hour of the day has 50 timed calls.** `brief.hours.all`
@@ -928,6 +1022,76 @@ Not needed yet.
 > Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the {count} smaller kinds are added together in the last row.
 
 78213, the 12 months to October 2026: Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the 60 smaller kinds are added together in the last row.
+
+## Brief: the wait beside the city's
+
+**The zip's typical wait and the city's are the same to the second.** `brief.city.equal`
+
+> The typical non-emergency wait here is the same as the city's.
+
+Not needed yet.
+
+**The zip's typical wait is shorter than the city's by under a minute.** `brief.city.same_shorter`
+
+> The typical non-emergency wait here is about the same as the city's, {seconds} shorter.
+
+78213, the 12 months to October 2026: The typical non-emergency wait here is about the same as the city's, 12 seconds shorter.
+
+**The zip's typical wait is longer than the city's by under a minute.** `brief.city.same_longer`
+
+> The typical non-emergency wait here is about the same as the city's, {seconds} longer.
+
+Not needed yet.
+
+**The zip's typical wait is shorter by a minute or more. The gap is given to the nearest minute.** `brief.city.shorter`
+
+> The typical non-emergency wait here is about {minutes} shorter than the city's.
+
+Not needed yet.
+
+**The zip's typical wait is longer by a minute or more.** `brief.city.longer`
+
+> The typical non-emergency wait here is about {minutes} longer than the city's.
+
+78239, the 12 months to October 2026: The typical non-emergency wait here is about four minutes longer than the city's.
+
+**The zip has too few timed calls to give a typical wait.** `brief.city.few`
+
+> Too few calls here have a recorded wait to set beside the city's.
+
+Not needed yet.
+
+## Brief: how to read this
+
+**At the foot of a brief, when the zip had any calls in the 12 months.** `brief.read.waits`
+
+> Waits cover the {percent}% of calls with a recorded arrival. "Typical" means the median.
+
+78213, the 12 months to October 2026: Waits cover the 59% of calls with a recorded arrival. "Typical" means the median.
+
+**On a brief whose crime is too few to judge, after what that means. Calls can be judged, and some kinds of call cannot.** `brief.read.here.crime_kinds`
+
+> Here that covers reported crime and the kinds of call listed as too few, not calls as a whole.
+
+78239, the 12 months to October 2026: Here that covers reported crime and the kinds of call listed as too few, not calls as a whole.
+
+**The same, when no kind of call is listed as too few.** `brief.read.here.crime`
+
+> Here that covers reported crime, not calls.
+
+Not needed yet.
+
+**Crime and calls are both too few to judge, and so are some kinds of call.** `brief.read.here.all_kinds`
+
+> Here that covers reported crime, calls as a whole and the kinds of call listed as too few.
+
+Not needed yet.
+
+**Crime and calls are both too few to judge, and no kind of call is listed as too few.** `brief.read.here.all`
+
+> Here that covers reported crime and calls.
+
+Not needed yet.
 
 ## Brief for a zip whose crime is too few to judge
 
@@ -1093,6 +1257,30 @@ Parts that the sentences above are filled with.
 - `brief.kinds.item.below`: {count} {name} calls, below the usual {low} to {high}
 - `brief.kinds.item.high`: {count} {name} calls, unusually high against a usual {low} to {high}
 - `brief.kinds.item.low`: {count} {name} calls, unusually low against a usual {low} to {high}
+- `brief.chart.calls.one`: 1 call
+- `brief.chart.calls.other`: {count} calls
+- `brief.city.seconds.one`: 1 second
+- `brief.city.seconds.other`: {count} seconds
+- `brief.city.minutes.one`: one minute
+- `brief.city.minutes.other`: {count} minutes
+- `brief.text.title`: SA Zips brief · zip {zip} · {month}
+- `brief.text.calls`: Police calls in {month}: {count}. Usual range {low} to {high}. {status}.
+- `brief.text.kinds`: Kinds of call in {month}, each against its own usual range.
+- `brief.text.part`: {heading}: {items}.
+- `brief.text.kind`: {name} {count} (usual {low} to {high})
+- `brief.text.kind_out`: {name} {count} (usual {low} to {high}, {status})
+- `brief.text.waits`: Waits over the last 12 months, non-emergency: half within {half} minutes, 3 in 4 within {three}, 9 in 10 within {nine}, from {timed} timed calls.
+- `brief.text.waits_few`: Waits over the last 12 months, non-emergency: {timed} timed calls, too few to give a typical wait.
+- `brief.text.emergency`: Emergency: a typical {minutes} minutes, from {timed} timed calls.
+- `brief.text.emergency_few`: Emergency: {timed} timed calls, too few to give a typical wait.
+- `brief.text.ended`: How calls ended over the last 12 months, by kind, as calls and the share with a report written: {items}.
+- `brief.text.ended_officers`: Started by officers: {items}.
+- `brief.text.ended_item`: {name} {count}, {percent}%
+- `brief.text.ended_smaller`: {name}, together: {count} calls, {percent}%.
+- `brief.text.city`: Compared with the city. Calls against last {month}: {here} here, {city} citywide. Calls over 12 months: {here_year} here, {city_year} citywide. Typical non-emergency wait: {wait} here, {city_wait} citywide.
+- `brief.text.mind`: Keep in mind: {lines}
+- `brief.text.source`: SAPD Calls for Service and SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. {records}
+- `brief.text.address`: This brief: {address}
 - `receipt.count.one`: 1 offense
 - `receipt.count.other`: {count} offenses
 - `receipt.types.usual`: usual {low} to {high}
@@ -1118,7 +1306,7 @@ Parts that the sentences above are filled with.
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
 
-- Fixed text: 68 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Fixed text: 136 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering.
 - Plain names for 80 of the city's kinds of call, so far: 911 hang-up for 911 Hang Up; Abandoned vehicle for Abandoned Vehicle; Major crash for Accident Major; Minor crash for Accident Minor; Crash on private property for Accident Private Property; Animal bite in progress for Animal Bite in Progress; Animal related for Animal Related; Assault for Assault; Assault in progress for Assault In Progress; Assist the public for Assist the Public; Automatic crash alert for Automatic Crash Alert; Burglary for Burglary; Burglary in progress for Burglary (In Progress); Burglar alarm for Burglary Alarm; Vehicle break-in for Burglary Vehicle; Vehicle break-in in progress for Burglary Vehicle In Progress; Criminal mischief for Criminal Mischief; Criminal mischief in progress for Criminal Mischief In Progres; DWI for DWI; Disturbance for Disturbance; Disturbance with a gun for Disturbance (Gun Involved); Disturbance with a knife for Disturbance (Knife Involved); Barking dog for Disturbance Barking Dog; Family disturbance for Disturbance Family; Fireworks for Disturbance Fireworks; Loud music for Disturbance Loud Music; Neighbor disturbance for Disturbance Neighbor; Drunk person for Drunk; Family violence for Family Violence; Fight for Fight; Fire for Fire; Forgery for Forgery; Holdup alarm in progress for Holdup Alarm In Progress; Homeless camp for Homeless Camp; Homeless related for Homeless Related; Homeless welfare check for Homeless Welfare Check; Identity theft for ID Theft; Information for Information; Injured or sick person for Injured/Sick Person; Lewd conduct for Lewd Conduct; Mental health disturbance for Mental Health Disturbance; Mental health, in progress for Mental Health In Progress; Mental health, routine for Mental Health Routine; Miscellaneous for Miscellaneous; Missing person, endangered for Missing Person - Endangered; Missing person or runaway for Missing Person/Runaway; On-site activity for On Site Activity; Ordinance violation for Ordinance Violation; Overdose in progress for Overdose In Progress; Parking inspection for PARKING INSPECTION; Panhandling for Panhandler; Patrol-by for Patrol By; Prisoner transport for Prisoner Transport; Found property for Property Found; Lost property for Property Lost; Prowler for Prowler; Recovered stolen property for Recovered Stolen Property; Shooting for Shooting; Shooting in progress for Shooting In Progress; Shoplifting for Shoplifting; Shoplifting in progress for Shoplifting In Progress; Shots fired or heard for Shot Fired/Heard; Shots fired, just occurred for Shots Fired Just Occurred; Suspicious person for Suspicious Person; Suspicious person with a gun for Suspicious Person with Gun; Suspicious person with a knife for Suspicious Person with Knife; Suspicious vehicle for Suspicious Vehicle; Theft for Theft; Theft in progress for Theft In Progress; Stolen vehicle for Theft of Vehicle; Vehicle theft in progress for Theft of Vehicle In Progress; Threats for Threats; Traffic related for Traffic Related; Traffic stop for Traffic Stop; Traffic violation for Traffic Violation; Protective order violation for Violation of Protective Order; Visitation violation for Visitation Violation; Wanted person for Wanted Person; Welfare check for Welfare Check; Wrong-way driver for Wrong Way Driver.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.

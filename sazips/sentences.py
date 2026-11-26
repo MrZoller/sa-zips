@@ -450,20 +450,27 @@ def outcome(words: Words, endings: dict) -> Line:
     return words.line(f"brief.outcome.{most}", Fraction=capital(share))
 
 
-def hours(words: Words, by_hour: dict) -> list:
+def slowest_hour(by_hour: dict) -> int | None:
+    """The hour whose typical wait is longest, of the hours that have one. The earlier hour, if two are level."""
+    timed = [hour for hour, reading in by_hour.items() if reading.median is not None]
+    return min(timed, key=lambda hour: (-by_hour[hour].median, hour), default=None)
+
+
+def hours(words: Words, by_hour: dict, mark: tuple = ("", "")) -> list:
     """Under "Typical wait by hour of the call". `by_hour` is hour -> waits.Reading; an hour with too few timed calls has no median.
 
     Every hour with a wait is on the chart. The sentence names the slowest and gives the range of the rest,
-    then says how many hours are blank and why.
+    then says how many hours are blank and why. `mark` is put before and after the slowest hour's name, so a page
+    can set it in bold.
     """
     timed = {hour: minutes(reading.median) for hour, reading in by_hour.items() if reading.median is not None}
     blank = len(by_hour) - len(timed)
     line = next(iter(by_hour.values())).needed   # the timed calls an hour needs, as the readings were made
     if not timed:
         return [words.line("brief.hours.none", line=line)]
-    slowest = min(timed, key=lambda hour: (-by_hour[hour].median, hour))
+    slowest = slowest_hour(by_hour)
     others = [timed[hour] for hour in timed if hour != slowest]
-    said = {"slowest": words.hour(slowest), "minutes": timed[slowest], "count": words.count(len(timed))}
+    said = {"slowest": mark[0] + words.hour(slowest) + mark[1], "minutes": timed[slowest], "count": words.count(len(timed))}
     if not others:
         key = "one"
     elif len(others) == 1:
@@ -513,3 +520,163 @@ def small_brief(words: Words, crime: rules.Verdict, calls: rules.Verdict) -> lis
     lines.append(words.line("small.calls.only"))
     lines.append(words.line(f"small.calls.{calls.status}", month=month, **usual(words, calls.this)))
     return lines
+
+
+# ------------------------------------------------------------ the brief's page
+# What a brief says beyond its opening lines. `b` is a brief.Brief, which holds the figures.
+
+def clock(seconds: int) -> str:
+    """Seconds as minutes and seconds, for a table that sets two waits side by side: "17:22"."""
+    return f"{int(seconds) // 60}:{int(seconds) % 60:02d}"
+
+
+def moved(now: int, before: int) -> tuple | None:
+    """How a count moved against an earlier one, as a direction and a whole percent: ("down", 17). None with nothing to compare."""
+    if not before:
+        return None
+    by = percent(now, before)
+    return ("level", 0) if by == 0 else ("up" if now > before else "down", by)
+
+
+def chart_alt(words: Words, v: rules.Verdict, first: str) -> Line:
+    """What a screen reader says in place of the chart of calls by month. `first` is the chart's first month."""
+    calls = words.raw("brief.chart.calls." + ("one" if v.this.count == 1 else "other")).format(count=words.number(v.this.count))
+    return words.line(f"brief.chart.alt_{v.this.side}", first=words.month_year(first), last=words.month_year(v.this.month), calls=calls, **usual(words, v.this))
+
+
+def chart_pair(words: Words, v: rules.Verdict) -> Line | None:
+    """Under the chart of calls by month: where its two black bars sit against the range. None when both are inside."""
+    if (v.last.side, v.this.side) == (rules.INSIDE, rules.INSIDE):
+        return None
+    return words.line(f"brief.chart.pair.{v.last.side}_{v.this.side}", month=words.month(v.this.month), last_month=words.month(v.last.month))
+
+
+def over_an_hour(words: Words, reading) -> Line | None:
+    """The share of timed non-emergency calls that waited more than an hour, as 1 in so many. `reading` is a waits.Reading."""
+    if reading.over_an_hour is None:
+        return None
+    if reading.over_an_hour == 0:
+        return words.line("brief.over.none")
+    one_in = int(Fraction(reading.timed, reading.over_an_hour) + Fraction(1, 2))
+    if one_in <= 1:
+        return words.line("brief.over.most")
+    return words.line("brief.over.rare") if one_in > 100 else words.line("brief.over.one_in", n=one_in)
+
+
+def against_city(words: Words, here, city) -> Line:
+    """The zip's typical non-emergency wait beside the city's. Both are waits.Reading. Under a minute apart is "about the same"."""
+    if here.median is None or city.median is None:
+        return words.line("brief.city.few")
+    apart = abs(here.median - city.median)
+    way = "shorter" if here.median < city.median else "longer"
+    if apart == 0:
+        return words.line("brief.city.equal")
+    if apart < 60:
+        return words.line(f"brief.city.same_{way}", seconds=words.raw("brief.city.seconds." + ("one" if apart == 1 else "other")).format(count=apart))
+    whole = minutes(apart)
+    return words.line(f"brief.city.{way}", minutes=words.raw("brief.city.minutes." + ("one" if whole == 1 else "other")).format(count=words.count(whole)))
+
+
+def read_lines(words: Words, b) -> list:
+    """ "How to read this", at the foot of a brief: a list of lines, each a list of the sentences it joins.
+
+    The terms come in the order the page uses them. A brief whose crime is too few to judge starts with what that
+    means and what it covers here. What a call is has been said in the section on calls. Where the zip stops and
+    another police force begins is said with the map, which is not built yet.
+    """
+    fixed = lambda name: Line(f"ui.brief.read.{name}", words.raw(f"ui.brief.read.{name}"))
+    lines = []
+    if b.small:
+        here = ("crime" if b.calls.judged else "all") + ("_kinds" if b.kinds.few else "")
+        lines.append([fixed("few"), words.line(f"brief.read.here.{here}")])
+    lines += [[fixed("usual")], [fixed("unusual")]]
+    if b.timed is not None:
+        lines.append([words.line("brief.read.waits", percent=int(b.timed * 100 + Fraction(1, 2)))])
+    lines.append([fixed("no_report")])
+    return lines
+
+
+def brief_page(words: Words, b) -> dict:
+    """Every sentence on a brief's page that is filled from its figures."""
+    wait = b.waited.non_emergency
+    if b.small:
+        lead = small_brief(words, b.crime, b.calls)
+    else:
+        call_kinds = [(words.call(kind.name)["said"], kind.verdict) for kind in b.kinds.judged]
+        lead = brief(words, b.crime, b.calls, b.city_crime, b.city_calls, call_kinds, wait.median, wait.nine_in_ten, b.listing.everything.counted())
+    return {
+        "lead": lead,
+        "chart_alt": chart_alt(words, b.calls, months.shift(b.month, -24)),
+        "pair": chart_pair(words, b.calls),
+        "over": over_an_hour(words, wait),
+        "hours": hours(words, b.waited.by_hour),
+        "ended": ended(words, b.listing),
+        "ended_notes": ended_notes(words, b.listing),
+        "city": against_city(words, wait, b.city_wait),
+        "read": read_lines(words, b),
+    }
+
+
+def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled: str) -> str:
+    """The brief as plain text: what its copy button copies, and the file beside the page. Every list is whole here."""
+    t, ui = words.raw("brief.text"), words.raw("ui.brief")
+    month, v = words.month(b.month), b.calls
+    status = lambda verdict: ui["status"][verdict.status]
+    lower = lambda text: text[:1].lower() + text[1:]
+
+    def kind(listed) -> str:
+        r = listed.verdict.this
+        fields = dict(name=words.call(listed.name)["label"], count=words.number(r.count), low=words.number(r.usual_low), high=words.number(r.usual_high))
+        return t["kind_out" if listed.verdict.status in OUTSIDE else "kind"].format(**fields, status=lower(status(listed.verdict)))
+
+    lines = [t["title"].format(zip=b.zip_code, month=words.month_year(b.month)), "", " ".join(line.text for line in said["lead"]), ""]
+    lines.append(t["calls"].format(month=month, status=status(v), **usual(words, v.this)))
+    parts = [t["part"].format(heading=ui["kinds"][name], items="; ".join(kind(listed) for listed in part))
+             for name, part in (("outside", b.kinds.outside), ("inside", b.kinds.inside), ("officers", b.kinds.officers), ("few", b.kinds.few)) if part]
+    if parts:
+        lines.append(" ".join([t["kinds"].format(month=month)] + parts))
+
+    wait, emergency = b.waited.non_emergency, b.waited.emergency
+    waited = [t["waits_few"].format(timed=words.number(wait.timed)) if wait.median is None else
+              t["waits"].format(half=minutes(wait.median), three=minutes(wait.three_in_four), nine=minutes(wait.nine_in_ten), timed=words.number(wait.timed))]
+    if said["over"]:
+        waited.append(said["over"].text)
+    waited.append(t["emergency_few"].format(timed=words.number(emergency.timed)) if emergency.median is None else
+                  t["emergency"].format(minutes=minutes(emergency.median), timed=words.number(emergency.timed)))
+    lines.append(" ".join(waited + [line.text for line in said["hours"]]))
+
+    def ending(name: str, ending) -> str:
+        return t["ended_item"].format(name=name, count=words.number(ending.calls), percent=ending.percent("report"))
+
+    listing = b.listing
+    ended_lines = []
+    if listing.people:
+        ended_lines.append(t["ended"].format(items="; ".join(ending(words.call(row.name)["label"], row.ending) for row in listing.people)))
+    if listing.officers:
+        ended_lines.append(t["ended_officers"].format(items="; ".join(ending(words.call(row.name)["label"], row.ending) for row in listing.officers)))
+    if listing.smaller_kinds:
+        ended_lines.append(t["ended_smaller"].format(name=smaller_label(words, listing), count=words.number(listing.smaller.calls),
+                                                     percent=listing.smaller.percent("report")))
+    lines.append(" ".join(ended_lines + [said["ended"].text, said["ended_notes"]["smaller"].text]))
+
+    def change(pair) -> str:
+        how = moved(*pair) if pair[1] is not None else None
+        return ui["city"]["no_record"] if how is None else ui["city"][how[0]].format(percent=how[1])
+
+    lines.append(t["city"].format(
+        month=month, here=change((v.this.count, v.year_ago)), city=change((b.city_calls.this.count, b.city_calls.year_ago)),
+        here_year=change(b.calls_year), city_year=change(b.city_calls_year),
+        wait=ui["city"]["few"] if wait.median is None else clock(wait.median),
+        city_wait=ui["city"]["few"] if b.city_wait.median is None else clock(b.city_wait.median)) + " " + said["city"].text)
+    # What a call is goes with the figures wherever they are pasted, whether or not the page's foot says it.
+    read = [" ".join(line.text for line in group) for group in said["read"]]
+    mind = [ui["read"]["call"]] + [line for line in read if line != ui["read"]["call"]]
+    lines += ["", words.raw("receipt.text.rule"), t["mind"].format(lines=" ".join(mind)) + " " + words.raw("receipt.text.ranking"),
+              t["source"].format(records=" ".join(line.text for line in dates(words, last_day, pulled))), "", t["address"].format(address=address)]
+    return "\n".join(lines) + "\n"
+
+
+def smaller_label(words: Words, listing) -> str:
+    """The name of the last row of "how it ends": the kinds with under 50 calls, added together."""
+    ui = words.raw("ui.brief.ended")
+    return ui["smaller_one"] if listing.smaller_kinds == 1 else ui["smaller"].format(count=words.count(listing.smaller_kinds))
