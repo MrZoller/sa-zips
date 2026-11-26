@@ -1,4 +1,25 @@
 file,zip,type,month,count
+offenses,78213,Animal Cruelty,2023-05,2
+offenses,78213,Animal Cruelty,2023-07,1
+offenses,78213,Animal Cruelty,2023-10,2
+offenses,78213,Animal Cruelty,2023-11,1
+offenses,78213,Animal Cruelty,2024-06,1
+offenses,78213,Animal Cruelty,2024-07,1
+offenses,78213,Animal Cruelty,2025-11,2
+offenses,78213,Animal Cruelty,2026-06,1
+offenses,78213,Animal Cruelty,2026-07,1
+offenses,78213,Animal Cruelty,2026-10,1
+offenses,78213,Arson,2023-01,1
+offenses,78213,Arson,2023-04,1
+offenses,78213,Arson,2024-02,1
+offenses,78213,Arson,2024-05,1
+offenses,78213,Arson,2024-09,1
+offenses,78213,Arson,2024-12,1
+offenses,78213,Arson,2025-03,1
+offenses,78213,Arson,2025-04,1
+offenses,78213,Arson,2025-05,1
+offenses,78213,Arson,2025-11,1
+offenses,78213,Arson,2026-09,1
 offenses,78213,Assault Offenses,2023-01,39
 offenses,78213,Assault Offenses,2023-02,59
 offenses,78213,Assault Offenses,2023-03,58
@@ -45,6 +66,273 @@ offenses,78213,Assault Offenses,2026-07,43
 offenses,78213,Assault Offenses,2026-08,66
 offenses,78213,Assault Offenses,2026-09,62
 offenses,78213,Assault Offenses,2026-10,46
+offenses,78213,Breaking & Entering,2023-01,27
+offenses,78213,Breaking & Entering,2023-02,14
+offenses,78213,Breaking & Entering,2023-03,17
+offenses,78213,Breaking & Entering,2023-04,26
+offenses,78213,Breaking & Entering,2023-05,17
+offenses,78213,Breaking & Entering,2023-06,23
+offenses,78213,Breaking & Entering,2023-07,17
+offenses,78213,Breaking & Entering,2023-08,18
+offenses,78213,Breaking & Entering,2023-09,23
+offenses,78213,Breaking & Entering,2023-10,20
+offenses,78213,Breaking & Entering,2023-11,18
+offenses,78213,Breaking & Entering,2023-12,13
+offenses,78213,Breaking & Entering,2024-01,10
+offenses,78213,Breaking & Entering,2024-02,15
+offenses,78213,Breaking & Entering,2024-03,7
+offenses,78213,Breaking & Entering,2024-04,4
+offenses,78213,Breaking & Entering,2024-05,9
+offenses,78213,Breaking & Entering,2024-06,22
+offenses,78213,Breaking & Entering,2024-07,13
+offenses,78213,Breaking & Entering,2024-08,15
+offenses,78213,Breaking & Entering,2024-09,20
+offenses,78213,Breaking & Entering,2024-10,14
+offenses,78213,Breaking & Entering,2024-11,13
+offenses,78213,Breaking & Entering,2024-12,11
+offenses,78213,Breaking & Entering,2025-01,12
+offenses,78213,Breaking & Entering,2025-02,5
+offenses,78213,Breaking & Entering,2025-03,14
+offenses,78213,Breaking & Entering,2025-04,6
+offenses,78213,Breaking & Entering,2025-05,7
+offenses,78213,Breaking & Entering,2025-06,7
+offenses,78213,Breaking & Entering,2025-07,10
+offenses,78213,Breaking & Entering,2025-08,9
+offenses,78213,Breaking & Entering,2025-09,10
+offenses,78213,Breaking & Entering,2025-10,17
+offenses,78213,Breaking & Entering,2025-11,10
+offenses,78213,Breaking & Entering,2025-12,12
+offenses,78213,Breaking & Entering,2026-01,10
+offenses,78213,Breaking & Entering,2026-02,6
+offenses,78213,Breaking & Entering,2026-03,6
+offenses,78213,Breaking & Entering,2026-04,10
+offenses,78213,Breaking & Entering,2026-05,8
+offenses,78213,Breaking & Entering,2026-06,11
+offenses,78213,Breaking & Entering,2026-07,9
+offenses,78213,Breaking & Entering,2026-08,10
+offenses,78213,Breaking & Entering,2026-09,11
+offenses,78213,Breaking & Entering,2026-10,6
+offenses,78213,Counterfeiting/Forgery,2023-01,3
+offenses,78213,Counterfeiting/Forgery,2023-02,3
+offenses,78213,Counterfeiting/Forgery,2023-03,5
+offenses,78213,Counterfeiting/Forgery,2023-04,3
+offenses,78213,Counterfeiting/Forgery,2023-05,2
+offenses,78213,Counterfeiting/Forgery,2023-06,4
+offenses,78213,Counterfeiting/Forgery,2023-07,2
+offenses,78213,Counterfeiting/Forgery,2023-08,4
+offenses,78213,Counterfeiting/Forgery,2023-09,3
+offenses,78213,Counterfeiting/Forgery,2023-10,2
+offenses,78213,Counterfeiting/Forgery,2023-11,3
+offenses,78213,Counterfeiting/Forgery,2023-12,3
+offenses,78213,Counterfeiting/Forgery,2024-01,4
+offenses,78213,Counterfeiting/Forgery,2024-02,3
+offenses,78213,Counterfeiting/Forgery,2024-03,4
+offenses,78213,Counterfeiting/Forgery,2024-04,2
+offenses,78213,Counterfeiting/Forgery,2024-05,2
+offenses,78213,Counterfeiting/Forgery,2024-06,2
+offenses,78213,Counterfeiting/Forgery,2024-07,5
+offenses,78213,Counterfeiting/Forgery,2024-08,3
+offenses,78213,Counterfeiting/Forgery,2024-09,4
+offenses,78213,Counterfeiting/Forgery,2024-10,1
+offenses,78213,Counterfeiting/Forgery,2024-11,3
+offenses,78213,Counterfeiting/Forgery,2024-12,1
+offenses,78213,Counterfeiting/Forgery,2025-01,1
+offenses,78213,Counterfeiting/Forgery,2025-02,1
+offenses,78213,Counterfeiting/Forgery,2025-03,3
+offenses,78213,Counterfeiting/Forgery,2025-04,2
+offenses,78213,Counterfeiting/Forgery,2025-05,3
+offenses,78213,Counterfeiting/Forgery,2025-06,2
+offenses,78213,Counterfeiting/Forgery,2025-07,6
+offenses,78213,Counterfeiting/Forgery,2025-08,3
+offenses,78213,Counterfeiting/Forgery,2025-09,3
+offenses,78213,Counterfeiting/Forgery,2025-10,1
+offenses,78213,Counterfeiting/Forgery,2025-11,1
+offenses,78213,Counterfeiting/Forgery,2025-12,2
+offenses,78213,Counterfeiting/Forgery,2026-01,1
+offenses,78213,Counterfeiting/Forgery,2026-02,2
+offenses,78213,Counterfeiting/Forgery,2026-04,1
+offenses,78213,Counterfeiting/Forgery,2026-08,1
+offenses,78213,Counterfeiting/Forgery,2026-09,1
+offenses,78213,Counterfeiting/Forgery,2026-10,3
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-01,33
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-02,25
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-03,39
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-04,40
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-05,43
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-06,28
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-07,47
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-08,29
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-09,29
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-10,41
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-11,29
+offenses,78213,Destruction/Damage/Vandalism of Property,2023-12,41
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-01,28
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-02,36
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-03,57
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-04,35
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-05,44
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-06,55
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-07,57
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-08,56
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-09,30
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-10,28
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-11,21
+offenses,78213,Destruction/Damage/Vandalism of Property,2024-12,28
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-01,32
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-02,22
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-03,34
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-04,28
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-05,24
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-06,32
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-07,35
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-08,43
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-09,29
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-10,39
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-11,31
+offenses,78213,Destruction/Damage/Vandalism of Property,2025-12,29
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-01,25
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-02,20
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-03,18
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-04,29
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-05,20
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-06,20
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-07,27
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-08,30
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-09,22
+offenses,78213,Destruction/Damage/Vandalism of Property,2026-10,28
+offenses,78213,Drug/Narcotics Offenses,2023-01,28
+offenses,78213,Drug/Narcotics Offenses,2023-02,16
+offenses,78213,Drug/Narcotics Offenses,2023-03,18
+offenses,78213,Drug/Narcotics Offenses,2023-04,19
+offenses,78213,Drug/Narcotics Offenses,2023-05,28
+offenses,78213,Drug/Narcotics Offenses,2023-06,15
+offenses,78213,Drug/Narcotics Offenses,2023-07,17
+offenses,78213,Drug/Narcotics Offenses,2023-08,32
+offenses,78213,Drug/Narcotics Offenses,2023-09,12
+offenses,78213,Drug/Narcotics Offenses,2023-10,16
+offenses,78213,Drug/Narcotics Offenses,2023-11,9
+offenses,78213,Drug/Narcotics Offenses,2023-12,15
+offenses,78213,Drug/Narcotics Offenses,2024-01,16
+offenses,78213,Drug/Narcotics Offenses,2024-02,14
+offenses,78213,Drug/Narcotics Offenses,2024-03,18
+offenses,78213,Drug/Narcotics Offenses,2024-04,23
+offenses,78213,Drug/Narcotics Offenses,2024-05,17
+offenses,78213,Drug/Narcotics Offenses,2024-06,15
+offenses,78213,Drug/Narcotics Offenses,2024-07,10
+offenses,78213,Drug/Narcotics Offenses,2024-08,9
+offenses,78213,Drug/Narcotics Offenses,2024-09,14
+offenses,78213,Drug/Narcotics Offenses,2024-10,18
+offenses,78213,Drug/Narcotics Offenses,2024-11,11
+offenses,78213,Drug/Narcotics Offenses,2024-12,9
+offenses,78213,Drug/Narcotics Offenses,2025-01,13
+offenses,78213,Drug/Narcotics Offenses,2025-02,8
+offenses,78213,Drug/Narcotics Offenses,2025-03,13
+offenses,78213,Drug/Narcotics Offenses,2025-04,13
+offenses,78213,Drug/Narcotics Offenses,2025-05,7
+offenses,78213,Drug/Narcotics Offenses,2025-06,10
+offenses,78213,Drug/Narcotics Offenses,2025-07,9
+offenses,78213,Drug/Narcotics Offenses,2025-08,7
+offenses,78213,Drug/Narcotics Offenses,2025-09,8
+offenses,78213,Drug/Narcotics Offenses,2025-10,17
+offenses,78213,Drug/Narcotics Offenses,2025-11,13
+offenses,78213,Drug/Narcotics Offenses,2025-12,12
+offenses,78213,Drug/Narcotics Offenses,2026-01,9
+offenses,78213,Drug/Narcotics Offenses,2026-02,5
+offenses,78213,Drug/Narcotics Offenses,2026-03,13
+offenses,78213,Drug/Narcotics Offenses,2026-04,20
+offenses,78213,Drug/Narcotics Offenses,2026-05,8
+offenses,78213,Drug/Narcotics Offenses,2026-06,9
+offenses,78213,Drug/Narcotics Offenses,2026-07,13
+offenses,78213,Drug/Narcotics Offenses,2026-08,7
+offenses,78213,Drug/Narcotics Offenses,2026-09,12
+offenses,78213,Drug/Narcotics Offenses,2026-10,5
+offenses,78213,Embezzlement,2023-02,1
+offenses,78213,Embezzlement,2023-04,2
+offenses,78213,Embezzlement,2023-07,1
+offenses,78213,Embezzlement,2023-09,2
+offenses,78213,Embezzlement,2024-03,1
+offenses,78213,Embezzlement,2024-06,1
+offenses,78213,Embezzlement,2024-07,1
+offenses,78213,Embezzlement,2024-10,1
+offenses,78213,Embezzlement,2024-12,1
+offenses,78213,Embezzlement,2025-05,1
+offenses,78213,Embezzlement,2025-07,1
+offenses,78213,Embezzlement,2026-02,1
+offenses,78213,Embezzlement,2026-07,1
+offenses,78213,Embezzlement,2026-08,1
+offenses,78213,Extortion/Blackmail,2023-05,3
+offenses,78213,Extortion/Blackmail,2023-07,2
+offenses,78213,Extortion/Blackmail,2024-01,1
+offenses,78213,Extortion/Blackmail,2024-07,1
+offenses,78213,Extortion/Blackmail,2024-09,1
+offenses,78213,Extortion/Blackmail,2024-12,1
+offenses,78213,Extortion/Blackmail,2025-06,1
+offenses,78213,Extortion/Blackmail,2026-09,2
+offenses,78213,Fraud Offenses,2023-01,16
+offenses,78213,Fraud Offenses,2023-02,19
+offenses,78213,Fraud Offenses,2023-03,21
+offenses,78213,Fraud Offenses,2023-04,15
+offenses,78213,Fraud Offenses,2023-05,22
+offenses,78213,Fraud Offenses,2023-06,20
+offenses,78213,Fraud Offenses,2023-07,15
+offenses,78213,Fraud Offenses,2023-08,16
+offenses,78213,Fraud Offenses,2023-09,22
+offenses,78213,Fraud Offenses,2023-10,14
+offenses,78213,Fraud Offenses,2023-11,15
+offenses,78213,Fraud Offenses,2023-12,10
+offenses,78213,Fraud Offenses,2024-01,13
+offenses,78213,Fraud Offenses,2024-02,9
+offenses,78213,Fraud Offenses,2024-03,19
+offenses,78213,Fraud Offenses,2024-04,19
+offenses,78213,Fraud Offenses,2024-05,14
+offenses,78213,Fraud Offenses,2024-06,13
+offenses,78213,Fraud Offenses,2024-07,10
+offenses,78213,Fraud Offenses,2024-08,14
+offenses,78213,Fraud Offenses,2024-09,23
+offenses,78213,Fraud Offenses,2024-10,12
+offenses,78213,Fraud Offenses,2024-11,16
+offenses,78213,Fraud Offenses,2024-12,20
+offenses,78213,Fraud Offenses,2025-01,12
+offenses,78213,Fraud Offenses,2025-02,14
+offenses,78213,Fraud Offenses,2025-03,12
+offenses,78213,Fraud Offenses,2025-04,18
+offenses,78213,Fraud Offenses,2025-05,17
+offenses,78213,Fraud Offenses,2025-06,20
+offenses,78213,Fraud Offenses,2025-07,18
+offenses,78213,Fraud Offenses,2025-08,13
+offenses,78213,Fraud Offenses,2025-09,16
+offenses,78213,Fraud Offenses,2025-10,13
+offenses,78213,Fraud Offenses,2025-11,14
+offenses,78213,Fraud Offenses,2025-12,16
+offenses,78213,Fraud Offenses,2026-01,23
+offenses,78213,Fraud Offenses,2026-02,10
+offenses,78213,Fraud Offenses,2026-03,23
+offenses,78213,Fraud Offenses,2026-04,18
+offenses,78213,Fraud Offenses,2026-05,18
+offenses,78213,Fraud Offenses,2026-06,14
+offenses,78213,Fraud Offenses,2026-07,20
+offenses,78213,Fraud Offenses,2026-08,12
+offenses,78213,Fraud Offenses,2026-09,10
+offenses,78213,Fraud Offenses,2026-10,12
+offenses,78213,Homicide Offenses,2023-01,1
+offenses,78213,Homicide Offenses,2023-05,2
+offenses,78213,Homicide Offenses,2023-08,2
+offenses,78213,Homicide Offenses,2023-12,1
+offenses,78213,Homicide Offenses,2024-01,1
+offenses,78213,Homicide Offenses,2024-02,1
+offenses,78213,Homicide Offenses,2024-08,1
+offenses,78213,Homicide Offenses,2024-10,2
+offenses,78213,Homicide Offenses,2025-03,1
+offenses,78213,Homicide Offenses,2025-11,2
+offenses,78213,Homicide Offenses,2025-12,1
+offenses,78213,Homicide Offenses,2026-05,1
+offenses,78213,Homicide Offenses,2026-06,1
+offenses,78213,Kidnapping/Abduction,2023-04,1
+offenses,78213,Kidnapping/Abduction,2023-07,1
+offenses,78213,Kidnapping/Abduction,2024-06,1
+offenses,78213,Kidnapping/Abduction,2024-07,1
+offenses,78213,Kidnapping/Abduction,2025-04,1
+offenses,78213,Kidnapping/Abduction,2026-07,1
 offenses,78213,Larceny/Theft Offenses,2023-01,136
 offenses,78213,Larceny/Theft Offenses,2023-02,120
 offenses,78213,Larceny/Theft Offenses,2023-03,129
@@ -91,6 +379,240 @@ offenses,78213,Larceny/Theft Offenses,2026-07,68
 offenses,78213,Larceny/Theft Offenses,2026-08,57
 offenses,78213,Larceny/Theft Offenses,2026-09,59
 offenses,78213,Larceny/Theft Offenses,2026-10,49
+offenses,78213,Motor Vehicle Theft,2023-01,35
+offenses,78213,Motor Vehicle Theft,2023-02,29
+offenses,78213,Motor Vehicle Theft,2023-03,39
+offenses,78213,Motor Vehicle Theft,2023-04,50
+offenses,78213,Motor Vehicle Theft,2023-05,39
+offenses,78213,Motor Vehicle Theft,2023-06,39
+offenses,78213,Motor Vehicle Theft,2023-07,69
+offenses,78213,Motor Vehicle Theft,2023-08,57
+offenses,78213,Motor Vehicle Theft,2023-09,46
+offenses,78213,Motor Vehicle Theft,2023-10,59
+offenses,78213,Motor Vehicle Theft,2023-11,43
+offenses,78213,Motor Vehicle Theft,2023-12,46
+offenses,78213,Motor Vehicle Theft,2024-01,31
+offenses,78213,Motor Vehicle Theft,2024-02,33
+offenses,78213,Motor Vehicle Theft,2024-03,66
+offenses,78213,Motor Vehicle Theft,2024-04,37
+offenses,78213,Motor Vehicle Theft,2024-05,26
+offenses,78213,Motor Vehicle Theft,2024-06,47
+offenses,78213,Motor Vehicle Theft,2024-07,26
+offenses,78213,Motor Vehicle Theft,2024-08,41
+offenses,78213,Motor Vehicle Theft,2024-09,24
+offenses,78213,Motor Vehicle Theft,2024-10,30
+offenses,78213,Motor Vehicle Theft,2024-11,25
+offenses,78213,Motor Vehicle Theft,2024-12,29
+offenses,78213,Motor Vehicle Theft,2025-01,21
+offenses,78213,Motor Vehicle Theft,2025-02,16
+offenses,78213,Motor Vehicle Theft,2025-03,25
+offenses,78213,Motor Vehicle Theft,2025-04,21
+offenses,78213,Motor Vehicle Theft,2025-05,30
+offenses,78213,Motor Vehicle Theft,2025-06,28
+offenses,78213,Motor Vehicle Theft,2025-07,16
+offenses,78213,Motor Vehicle Theft,2025-08,16
+offenses,78213,Motor Vehicle Theft,2025-09,20
+offenses,78213,Motor Vehicle Theft,2025-10,31
+offenses,78213,Motor Vehicle Theft,2025-11,28
+offenses,78213,Motor Vehicle Theft,2025-12,13
+offenses,78213,Motor Vehicle Theft,2026-01,11
+offenses,78213,Motor Vehicle Theft,2026-02,17
+offenses,78213,Motor Vehicle Theft,2026-03,13
+offenses,78213,Motor Vehicle Theft,2026-04,15
+offenses,78213,Motor Vehicle Theft,2026-05,11
+offenses,78213,Motor Vehicle Theft,2026-06,15
+offenses,78213,Motor Vehicle Theft,2026-07,14
+offenses,78213,Motor Vehicle Theft,2026-08,14
+offenses,78213,Motor Vehicle Theft,2026-09,8
+offenses,78213,Motor Vehicle Theft,2026-10,13
+offenses,78213,Pornography/Obscene Material,2023-01,1
+offenses,78213,Pornography/Obscene Material,2023-04,2
+offenses,78213,Pornography/Obscene Material,2023-06,1
+offenses,78213,Pornography/Obscene Material,2023-07,1
+offenses,78213,Pornography/Obscene Material,2023-08,1
+offenses,78213,Pornography/Obscene Material,2023-09,2
+offenses,78213,Pornography/Obscene Material,2023-10,3
+offenses,78213,Pornography/Obscene Material,2023-12,2
+offenses,78213,Pornography/Obscene Material,2024-01,2
+offenses,78213,Pornography/Obscene Material,2024-02,1
+offenses,78213,Pornography/Obscene Material,2024-04,3
+offenses,78213,Pornography/Obscene Material,2024-06,2
+offenses,78213,Pornography/Obscene Material,2024-09,2
+offenses,78213,Pornography/Obscene Material,2024-10,4
+offenses,78213,Pornography/Obscene Material,2024-11,3
+offenses,78213,Pornography/Obscene Material,2024-12,3
+offenses,78213,Pornography/Obscene Material,2025-01,1
+offenses,78213,Pornography/Obscene Material,2025-02,3
+offenses,78213,Pornography/Obscene Material,2025-03,2
+offenses,78213,Pornography/Obscene Material,2025-04,2
+offenses,78213,Pornography/Obscene Material,2025-06,1
+offenses,78213,Pornography/Obscene Material,2025-08,3
+offenses,78213,Pornography/Obscene Material,2025-10,5
+offenses,78213,Pornography/Obscene Material,2025-11,1
+offenses,78213,Pornography/Obscene Material,2025-12,2
+offenses,78213,Pornography/Obscene Material,2026-01,2
+offenses,78213,Pornography/Obscene Material,2026-02,2
+offenses,78213,Pornography/Obscene Material,2026-03,1
+offenses,78213,Pornography/Obscene Material,2026-04,1
+offenses,78213,Pornography/Obscene Material,2026-05,1
+offenses,78213,Pornography/Obscene Material,2026-07,1
+offenses,78213,Pornography/Obscene Material,2026-08,1
+offenses,78213,Pornography/Obscene Material,2026-09,6
+offenses,78213,Pornography/Obscene Material,2026-10,1
+offenses,78213,Prostitution Offenses,2023-06,1
+offenses,78213,Prostitution Offenses,2023-07,1
+offenses,78213,Prostitution Offenses,2023-12,2
+offenses,78213,Prostitution Offenses,2024-07,2
+offenses,78213,Prostitution Offenses,2024-08,2
+offenses,78213,Prostitution Offenses,2024-10,1
+offenses,78213,Prostitution Offenses,2024-12,1
+offenses,78213,Prostitution Offenses,2025-02,2
+offenses,78213,Prostitution Offenses,2025-03,1
+offenses,78213,Prostitution Offenses,2025-04,1
+offenses,78213,Prostitution Offenses,2025-10,1
+offenses,78213,Prostitution Offenses,2026-05,1
+offenses,78213,Robbery,2023-01,3
+offenses,78213,Robbery,2023-02,1
+offenses,78213,Robbery,2023-03,1
+offenses,78213,Robbery,2023-04,3
+offenses,78213,Robbery,2023-05,3
+offenses,78213,Robbery,2023-06,10
+offenses,78213,Robbery,2023-07,7
+offenses,78213,Robbery,2023-08,3
+offenses,78213,Robbery,2023-09,2
+offenses,78213,Robbery,2023-10,3
+offenses,78213,Robbery,2023-11,4
+offenses,78213,Robbery,2023-12,3
+offenses,78213,Robbery,2024-01,4
+offenses,78213,Robbery,2024-02,1
+offenses,78213,Robbery,2024-03,1
+offenses,78213,Robbery,2024-04,4
+offenses,78213,Robbery,2024-05,1
+offenses,78213,Robbery,2024-06,4
+offenses,78213,Robbery,2024-07,3
+offenses,78213,Robbery,2024-08,3
+offenses,78213,Robbery,2024-09,4
+offenses,78213,Robbery,2024-10,1
+offenses,78213,Robbery,2024-12,2
+offenses,78213,Robbery,2025-01,3
+offenses,78213,Robbery,2025-03,6
+offenses,78213,Robbery,2025-05,1
+offenses,78213,Robbery,2025-06,3
+offenses,78213,Robbery,2025-07,2
+offenses,78213,Robbery,2025-08,1
+offenses,78213,Robbery,2025-09,2
+offenses,78213,Robbery,2025-10,2
+offenses,78213,Robbery,2025-11,4
+offenses,78213,Robbery,2025-12,1
+offenses,78213,Robbery,2026-01,3
+offenses,78213,Robbery,2026-02,4
+offenses,78213,Robbery,2026-03,2
+offenses,78213,Robbery,2026-05,4
+offenses,78213,Robbery,2026-06,3
+offenses,78213,Robbery,2026-07,3
+offenses,78213,Robbery,2026-08,2
+offenses,78213,Robbery,2026-09,1
+offenses,78213,Robbery,2026-10,1
+offenses,78213,"Sex Offenses, Forcible",2023-01,8
+offenses,78213,"Sex Offenses, Forcible",2023-02,4
+offenses,78213,"Sex Offenses, Forcible",2023-03,3
+offenses,78213,"Sex Offenses, Forcible",2023-04,7
+offenses,78213,"Sex Offenses, Forcible",2023-05,11
+offenses,78213,"Sex Offenses, Forcible",2023-06,7
+offenses,78213,"Sex Offenses, Forcible",2023-07,6
+offenses,78213,"Sex Offenses, Forcible",2023-08,6
+offenses,78213,"Sex Offenses, Forcible",2023-09,9
+offenses,78213,"Sex Offenses, Forcible",2023-10,4
+offenses,78213,"Sex Offenses, Forcible",2023-11,5
+offenses,78213,"Sex Offenses, Forcible",2023-12,1
+offenses,78213,"Sex Offenses, Forcible",2024-01,1
+offenses,78213,"Sex Offenses, Forcible",2024-03,1
+offenses,78213,"Sex Offenses, Forcible",2024-04,5
+offenses,78213,"Sex Offenses, Forcible",2024-05,3
+offenses,78213,"Sex Offenses, Forcible",2024-06,3
+offenses,78213,"Sex Offenses, Forcible",2024-07,5
+offenses,78213,"Sex Offenses, Forcible",2024-08,6
+offenses,78213,"Sex Offenses, Forcible",2024-09,6
+offenses,78213,"Sex Offenses, Forcible",2024-10,5
+offenses,78213,"Sex Offenses, Forcible",2024-11,2
+offenses,78213,"Sex Offenses, Forcible",2024-12,5
+offenses,78213,"Sex Offenses, Forcible",2025-01,2
+offenses,78213,"Sex Offenses, Forcible",2025-02,1
+offenses,78213,"Sex Offenses, Forcible",2025-03,7
+offenses,78213,"Sex Offenses, Forcible",2025-04,7
+offenses,78213,"Sex Offenses, Forcible",2025-05,2
+offenses,78213,"Sex Offenses, Forcible",2025-06,1
+offenses,78213,"Sex Offenses, Forcible",2025-07,3
+offenses,78213,"Sex Offenses, Forcible",2025-08,2
+offenses,78213,"Sex Offenses, Forcible",2025-09,4
+offenses,78213,"Sex Offenses, Forcible",2025-10,3
+offenses,78213,"Sex Offenses, Forcible",2025-11,3
+offenses,78213,"Sex Offenses, Forcible",2026-01,1
+offenses,78213,"Sex Offenses, Forcible",2026-02,4
+offenses,78213,"Sex Offenses, Forcible",2026-03,5
+offenses,78213,"Sex Offenses, Forcible",2026-04,5
+offenses,78213,"Sex Offenses, Forcible",2026-05,7
+offenses,78213,"Sex Offenses, Forcible",2026-06,7
+offenses,78213,"Sex Offenses, Forcible",2026-07,3
+offenses,78213,"Sex Offenses, Forcible",2026-08,3
+offenses,78213,"Sex Offenses, Forcible",2026-09,3
+offenses,78213,"Sex Offenses, Forcible",2026-10,6
+offenses,78213,Stolen Property Offenses,2023-01,1
+offenses,78213,Stolen Property Offenses,2023-03,1
+offenses,78213,Stolen Property Offenses,2023-06,3
+offenses,78213,Stolen Property Offenses,2023-07,1
+offenses,78213,Stolen Property Offenses,2023-08,1
+offenses,78213,Stolen Property Offenses,2023-11,1
+offenses,78213,Stolen Property Offenses,2023-12,2
+offenses,78213,Stolen Property Offenses,2024-01,2
+offenses,78213,Stolen Property Offenses,2024-03,2
+offenses,78213,Stolen Property Offenses,2024-05,2
+offenses,78213,Stolen Property Offenses,2024-06,3
+offenses,78213,Stolen Property Offenses,2024-07,1
+offenses,78213,Stolen Property Offenses,2025-03,1
+offenses,78213,Stolen Property Offenses,2025-07,2
+offenses,78213,Stolen Property Offenses,2025-08,2
+offenses,78213,Stolen Property Offenses,2025-09,2
+offenses,78213,Stolen Property Offenses,2025-12,2
+offenses,78213,Stolen Property Offenses,2026-03,1
+offenses,78213,Weapon Law Violations,2023-01,3
+offenses,78213,Weapon Law Violations,2023-02,4
+offenses,78213,Weapon Law Violations,2023-03,3
+offenses,78213,Weapon Law Violations,2023-04,5
+offenses,78213,Weapon Law Violations,2023-05,6
+offenses,78213,Weapon Law Violations,2023-06,8
+offenses,78213,Weapon Law Violations,2023-07,6
+offenses,78213,Weapon Law Violations,2023-08,1
+offenses,78213,Weapon Law Violations,2023-09,3
+offenses,78213,Weapon Law Violations,2023-10,1
+offenses,78213,Weapon Law Violations,2023-11,5
+offenses,78213,Weapon Law Violations,2023-12,1
+offenses,78213,Weapon Law Violations,2024-01,3
+offenses,78213,Weapon Law Violations,2024-02,3
+offenses,78213,Weapon Law Violations,2024-03,5
+offenses,78213,Weapon Law Violations,2024-04,1
+offenses,78213,Weapon Law Violations,2024-05,5
+offenses,78213,Weapon Law Violations,2024-06,3
+offenses,78213,Weapon Law Violations,2024-07,2
+offenses,78213,Weapon Law Violations,2024-09,7
+offenses,78213,Weapon Law Violations,2024-10,4
+offenses,78213,Weapon Law Violations,2024-11,3
+offenses,78213,Weapon Law Violations,2024-12,4
+offenses,78213,Weapon Law Violations,2025-01,3
+offenses,78213,Weapon Law Violations,2025-03,3
+offenses,78213,Weapon Law Violations,2025-04,6
+offenses,78213,Weapon Law Violations,2025-05,3
+offenses,78213,Weapon Law Violations,2025-06,5
+offenses,78213,Weapon Law Violations,2025-08,1
+offenses,78213,Weapon Law Violations,2025-09,2
+offenses,78213,Weapon Law Violations,2025-11,4
+offenses,78213,Weapon Law Violations,2025-12,2
+offenses,78213,Weapon Law Violations,2026-03,1
+offenses,78213,Weapon Law Violations,2026-04,2
+offenses,78213,Weapon Law Violations,2026-05,1
+offenses,78213,Weapon Law Violations,2026-06,2
+offenses,78213,Weapon Law Violations,2026-08,1
+offenses,78213,Weapon Law Violations,2026-09,3
 offenses,78216,Animal Cruelty,2023-01,1
 offenses,78216,Animal Cruelty,2023-06,3
 offenses,78216,Animal Cruelty,2023-07,2
@@ -1153,6 +1675,337 @@ offenses,78235,Weapon Law Violations,2026-03,1
 offenses,78235,Weapon Law Violations,2026-05,1
 offenses,78235,Weapon Law Violations,2026-09,1
 offenses,78235,Weapon Law Violations,2026-10,1
+offenses,78239,Arson,2023-11,1
+offenses,78239,Assault Offenses,2023-01,2
+offenses,78239,Assault Offenses,2023-02,3
+offenses,78239,Assault Offenses,2023-03,2
+offenses,78239,Assault Offenses,2023-04,7
+offenses,78239,Assault Offenses,2023-05,7
+offenses,78239,Assault Offenses,2023-06,5
+offenses,78239,Assault Offenses,2023-07,1
+offenses,78239,Assault Offenses,2023-08,14
+offenses,78239,Assault Offenses,2023-09,4
+offenses,78239,Assault Offenses,2023-10,6
+offenses,78239,Assault Offenses,2023-11,4
+offenses,78239,Assault Offenses,2023-12,5
+offenses,78239,Assault Offenses,2024-01,6
+offenses,78239,Assault Offenses,2024-02,4
+offenses,78239,Assault Offenses,2024-03,3
+offenses,78239,Assault Offenses,2024-04,4
+offenses,78239,Assault Offenses,2024-05,10
+offenses,78239,Assault Offenses,2024-06,4
+offenses,78239,Assault Offenses,2024-07,7
+offenses,78239,Assault Offenses,2024-08,7
+offenses,78239,Assault Offenses,2024-09,4
+offenses,78239,Assault Offenses,2024-10,5
+offenses,78239,Assault Offenses,2024-11,6
+offenses,78239,Assault Offenses,2024-12,12
+offenses,78239,Assault Offenses,2025-01,6
+offenses,78239,Assault Offenses,2025-02,7
+offenses,78239,Assault Offenses,2025-03,6
+offenses,78239,Assault Offenses,2025-04,3
+offenses,78239,Assault Offenses,2025-05,11
+offenses,78239,Assault Offenses,2025-06,8
+offenses,78239,Assault Offenses,2025-07,3
+offenses,78239,Assault Offenses,2025-08,5
+offenses,78239,Assault Offenses,2025-09,2
+offenses,78239,Assault Offenses,2025-10,6
+offenses,78239,Assault Offenses,2025-11,6
+offenses,78239,Assault Offenses,2025-12,5
+offenses,78239,Assault Offenses,2026-01,5
+offenses,78239,Assault Offenses,2026-02,3
+offenses,78239,Assault Offenses,2026-03,6
+offenses,78239,Assault Offenses,2026-04,12
+offenses,78239,Assault Offenses,2026-05,13
+offenses,78239,Assault Offenses,2026-06,9
+offenses,78239,Assault Offenses,2026-07,4
+offenses,78239,Assault Offenses,2026-08,7
+offenses,78239,Assault Offenses,2026-09,6
+offenses,78239,Assault Offenses,2026-10,9
+offenses,78239,Breaking & Entering,2023-03,1
+offenses,78239,Breaking & Entering,2023-05,2
+offenses,78239,Breaking & Entering,2023-06,2
+offenses,78239,Breaking & Entering,2023-07,2
+offenses,78239,Breaking & Entering,2023-10,2
+offenses,78239,Breaking & Entering,2023-11,1
+offenses,78239,Breaking & Entering,2023-12,1
+offenses,78239,Breaking & Entering,2024-02,5
+offenses,78239,Breaking & Entering,2024-03,1
+offenses,78239,Breaking & Entering,2024-06,2
+offenses,78239,Breaking & Entering,2024-08,2
+offenses,78239,Breaking & Entering,2024-09,1
+offenses,78239,Breaking & Entering,2024-12,2
+offenses,78239,Breaking & Entering,2025-03,2
+offenses,78239,Breaking & Entering,2025-05,1
+offenses,78239,Breaking & Entering,2025-07,1
+offenses,78239,Breaking & Entering,2025-08,1
+offenses,78239,Breaking & Entering,2025-09,1
+offenses,78239,Breaking & Entering,2025-10,2
+offenses,78239,Breaking & Entering,2025-11,2
+offenses,78239,Breaking & Entering,2025-12,2
+offenses,78239,Breaking & Entering,2026-01,1
+offenses,78239,Breaking & Entering,2026-02,1
+offenses,78239,Breaking & Entering,2026-03,1
+offenses,78239,Breaking & Entering,2026-05,1
+offenses,78239,Breaking & Entering,2026-09,1
+offenses,78239,Breaking & Entering,2026-10,2
+offenses,78239,Counterfeiting/Forgery,2023-03,1
+offenses,78239,Counterfeiting/Forgery,2023-04,1
+offenses,78239,Counterfeiting/Forgery,2023-06,1
+offenses,78239,Counterfeiting/Forgery,2023-07,1
+offenses,78239,Counterfeiting/Forgery,2023-10,1
+offenses,78239,Counterfeiting/Forgery,2023-12,1
+offenses,78239,Counterfeiting/Forgery,2024-02,1
+offenses,78239,Counterfeiting/Forgery,2024-05,1
+offenses,78239,Counterfeiting/Forgery,2024-09,1
+offenses,78239,Counterfeiting/Forgery,2024-10,2
+offenses,78239,Counterfeiting/Forgery,2024-11,4
+offenses,78239,Counterfeiting/Forgery,2025-05,1
+offenses,78239,Counterfeiting/Forgery,2025-07,1
+offenses,78239,Counterfeiting/Forgery,2025-09,2
+offenses,78239,Counterfeiting/Forgery,2025-12,1
+offenses,78239,Counterfeiting/Forgery,2026-02,1
+offenses,78239,Counterfeiting/Forgery,2026-04,1
+offenses,78239,Counterfeiting/Forgery,2026-07,1
+offenses,78239,Counterfeiting/Forgery,2026-09,1
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-01,3
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-02,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-03,3
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-04,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-05,6
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-06,1
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-07,5
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-08,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-09,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-10,6
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-11,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2023-12,3
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-01,5
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-02,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-03,4
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-04,4
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-05,4
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-06,4
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-07,6
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-08,10
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-09,5
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-10,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2024-12,4
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-01,3
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-02,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-03,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-04,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-05,1
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-06,6
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-07,3
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-08,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-09,1
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-10,3
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-11,3
+offenses,78239,Destruction/Damage/Vandalism of Property,2025-12,1
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-01,4
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-02,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-03,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-04,3
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-05,5
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-06,5
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-07,5
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-08,2
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-09,4
+offenses,78239,Destruction/Damage/Vandalism of Property,2026-10,3
+offenses,78239,Drug/Narcotics Offenses,2023-04,1
+offenses,78239,Drug/Narcotics Offenses,2023-06,2
+offenses,78239,Drug/Narcotics Offenses,2023-08,1
+offenses,78239,Drug/Narcotics Offenses,2023-09,1
+offenses,78239,Drug/Narcotics Offenses,2023-12,1
+offenses,78239,Drug/Narcotics Offenses,2024-01,1
+offenses,78239,Drug/Narcotics Offenses,2024-02,1
+offenses,78239,Drug/Narcotics Offenses,2024-03,2
+offenses,78239,Drug/Narcotics Offenses,2024-04,1
+offenses,78239,Drug/Narcotics Offenses,2024-05,1
+offenses,78239,Drug/Narcotics Offenses,2025-01,2
+offenses,78239,Drug/Narcotics Offenses,2025-02,1
+offenses,78239,Drug/Narcotics Offenses,2025-05,1
+offenses,78239,Drug/Narcotics Offenses,2025-07,1
+offenses,78239,Drug/Narcotics Offenses,2025-09,1
+offenses,78239,Drug/Narcotics Offenses,2025-11,1
+offenses,78239,Drug/Narcotics Offenses,2025-12,1
+offenses,78239,Drug/Narcotics Offenses,2026-03,1
+offenses,78239,Drug/Narcotics Offenses,2026-04,1
+offenses,78239,Drug/Narcotics Offenses,2026-05,3
+offenses,78239,Drug/Narcotics Offenses,2026-08,1
+offenses,78239,Drug/Narcotics Offenses,2026-09,2
+offenses,78239,Embezzlement,2026-08,1
+offenses,78239,Fraud Offenses,2023-01,1
+offenses,78239,Fraud Offenses,2023-02,1
+offenses,78239,Fraud Offenses,2023-03,4
+offenses,78239,Fraud Offenses,2023-04,3
+offenses,78239,Fraud Offenses,2023-05,2
+offenses,78239,Fraud Offenses,2023-06,2
+offenses,78239,Fraud Offenses,2023-07,4
+offenses,78239,Fraud Offenses,2023-08,1
+offenses,78239,Fraud Offenses,2023-09,5
+offenses,78239,Fraud Offenses,2023-10,3
+offenses,78239,Fraud Offenses,2023-11,2
+offenses,78239,Fraud Offenses,2023-12,1
+offenses,78239,Fraud Offenses,2024-01,4
+offenses,78239,Fraud Offenses,2024-02,2
+offenses,78239,Fraud Offenses,2024-03,1
+offenses,78239,Fraud Offenses,2024-04,2
+offenses,78239,Fraud Offenses,2024-05,5
+offenses,78239,Fraud Offenses,2024-06,2
+offenses,78239,Fraud Offenses,2024-07,3
+offenses,78239,Fraud Offenses,2024-08,2
+offenses,78239,Fraud Offenses,2024-09,6
+offenses,78239,Fraud Offenses,2024-10,1
+offenses,78239,Fraud Offenses,2024-11,7
+offenses,78239,Fraud Offenses,2024-12,2
+offenses,78239,Fraud Offenses,2025-01,5
+offenses,78239,Fraud Offenses,2025-02,2
+offenses,78239,Fraud Offenses,2025-03,2
+offenses,78239,Fraud Offenses,2025-05,5
+offenses,78239,Fraud Offenses,2025-06,4
+offenses,78239,Fraud Offenses,2025-07,5
+offenses,78239,Fraud Offenses,2025-08,4
+offenses,78239,Fraud Offenses,2025-09,3
+offenses,78239,Fraud Offenses,2025-11,3
+offenses,78239,Fraud Offenses,2025-12,3
+offenses,78239,Fraud Offenses,2026-01,3
+offenses,78239,Fraud Offenses,2026-02,1
+offenses,78239,Fraud Offenses,2026-03,4
+offenses,78239,Fraud Offenses,2026-04,7
+offenses,78239,Fraud Offenses,2026-05,7
+offenses,78239,Fraud Offenses,2026-06,4
+offenses,78239,Fraud Offenses,2026-07,2
+offenses,78239,Fraud Offenses,2026-08,3
+offenses,78239,Fraud Offenses,2026-09,2
+offenses,78239,Fraud Offenses,2026-10,2
+offenses,78239,Homicide Offenses,2025-04,1
+offenses,78239,Human Trafficking,2026-06,1
+offenses,78239,Kidnapping/Abduction,2024-05,1
+offenses,78239,Larceny/Theft Offenses,2023-01,7
+offenses,78239,Larceny/Theft Offenses,2023-02,3
+offenses,78239,Larceny/Theft Offenses,2023-03,9
+offenses,78239,Larceny/Theft Offenses,2023-04,9
+offenses,78239,Larceny/Theft Offenses,2023-05,17
+offenses,78239,Larceny/Theft Offenses,2023-06,8
+offenses,78239,Larceny/Theft Offenses,2023-07,10
+offenses,78239,Larceny/Theft Offenses,2023-08,7
+offenses,78239,Larceny/Theft Offenses,2023-09,7
+offenses,78239,Larceny/Theft Offenses,2023-10,4
+offenses,78239,Larceny/Theft Offenses,2023-11,8
+offenses,78239,Larceny/Theft Offenses,2023-12,14
+offenses,78239,Larceny/Theft Offenses,2024-01,14
+offenses,78239,Larceny/Theft Offenses,2024-02,8
+offenses,78239,Larceny/Theft Offenses,2024-03,5
+offenses,78239,Larceny/Theft Offenses,2024-04,7
+offenses,78239,Larceny/Theft Offenses,2024-05,8
+offenses,78239,Larceny/Theft Offenses,2024-06,6
+offenses,78239,Larceny/Theft Offenses,2024-07,7
+offenses,78239,Larceny/Theft Offenses,2024-08,9
+offenses,78239,Larceny/Theft Offenses,2024-09,4
+offenses,78239,Larceny/Theft Offenses,2024-10,8
+offenses,78239,Larceny/Theft Offenses,2024-11,4
+offenses,78239,Larceny/Theft Offenses,2024-12,7
+offenses,78239,Larceny/Theft Offenses,2025-01,5
+offenses,78239,Larceny/Theft Offenses,2025-02,6
+offenses,78239,Larceny/Theft Offenses,2025-03,5
+offenses,78239,Larceny/Theft Offenses,2025-04,3
+offenses,78239,Larceny/Theft Offenses,2025-05,4
+offenses,78239,Larceny/Theft Offenses,2025-06,11
+offenses,78239,Larceny/Theft Offenses,2025-07,6
+offenses,78239,Larceny/Theft Offenses,2025-08,6
+offenses,78239,Larceny/Theft Offenses,2025-09,3
+offenses,78239,Larceny/Theft Offenses,2025-10,5
+offenses,78239,Larceny/Theft Offenses,2025-11,6
+offenses,78239,Larceny/Theft Offenses,2025-12,7
+offenses,78239,Larceny/Theft Offenses,2026-01,3
+offenses,78239,Larceny/Theft Offenses,2026-02,3
+offenses,78239,Larceny/Theft Offenses,2026-03,3
+offenses,78239,Larceny/Theft Offenses,2026-04,7
+offenses,78239,Larceny/Theft Offenses,2026-05,6
+offenses,78239,Larceny/Theft Offenses,2026-06,7
+offenses,78239,Larceny/Theft Offenses,2026-07,3
+offenses,78239,Larceny/Theft Offenses,2026-08,6
+offenses,78239,Larceny/Theft Offenses,2026-09,7
+offenses,78239,Larceny/Theft Offenses,2026-10,8
+offenses,78239,Motor Vehicle Theft,2023-01,7
+offenses,78239,Motor Vehicle Theft,2023-02,3
+offenses,78239,Motor Vehicle Theft,2023-03,3
+offenses,78239,Motor Vehicle Theft,2023-04,4
+offenses,78239,Motor Vehicle Theft,2023-05,15
+offenses,78239,Motor Vehicle Theft,2023-06,6
+offenses,78239,Motor Vehicle Theft,2023-07,1
+offenses,78239,Motor Vehicle Theft,2023-08,4
+offenses,78239,Motor Vehicle Theft,2023-09,5
+offenses,78239,Motor Vehicle Theft,2023-10,5
+offenses,78239,Motor Vehicle Theft,2023-11,7
+offenses,78239,Motor Vehicle Theft,2023-12,3
+offenses,78239,Motor Vehicle Theft,2024-01,8
+offenses,78239,Motor Vehicle Theft,2024-02,4
+offenses,78239,Motor Vehicle Theft,2024-03,10
+offenses,78239,Motor Vehicle Theft,2024-04,4
+offenses,78239,Motor Vehicle Theft,2024-05,4
+offenses,78239,Motor Vehicle Theft,2024-06,4
+offenses,78239,Motor Vehicle Theft,2024-08,2
+offenses,78239,Motor Vehicle Theft,2024-10,4
+offenses,78239,Motor Vehicle Theft,2024-12,3
+offenses,78239,Motor Vehicle Theft,2025-01,4
+offenses,78239,Motor Vehicle Theft,2025-02,2
+offenses,78239,Motor Vehicle Theft,2025-03,3
+offenses,78239,Motor Vehicle Theft,2025-04,2
+offenses,78239,Motor Vehicle Theft,2025-05,1
+offenses,78239,Motor Vehicle Theft,2025-06,2
+offenses,78239,Motor Vehicle Theft,2025-07,1
+offenses,78239,Motor Vehicle Theft,2025-08,1
+offenses,78239,Motor Vehicle Theft,2025-09,6
+offenses,78239,Motor Vehicle Theft,2025-10,3
+offenses,78239,Motor Vehicle Theft,2025-11,2
+offenses,78239,Motor Vehicle Theft,2025-12,2
+offenses,78239,Motor Vehicle Theft,2026-01,3
+offenses,78239,Motor Vehicle Theft,2026-02,4
+offenses,78239,Motor Vehicle Theft,2026-03,9
+offenses,78239,Motor Vehicle Theft,2026-04,4
+offenses,78239,Motor Vehicle Theft,2026-05,2
+offenses,78239,Motor Vehicle Theft,2026-06,5
+offenses,78239,Motor Vehicle Theft,2026-07,2
+offenses,78239,Motor Vehicle Theft,2026-08,1
+offenses,78239,Motor Vehicle Theft,2026-09,2
+offenses,78239,Motor Vehicle Theft,2026-10,4
+offenses,78239,Pornography/Obscene Material,2023-05,1
+offenses,78239,Pornography/Obscene Material,2023-12,2
+offenses,78239,Pornography/Obscene Material,2024-12,1
+offenses,78239,Pornography/Obscene Material,2025-05,1
+offenses,78239,Pornography/Obscene Material,2025-06,1
+offenses,78239,Pornography/Obscene Material,2026-08,2
+offenses,78239,Robbery,2023-08,1
+offenses,78239,Robbery,2024-01,1
+offenses,78239,Robbery,2024-02,1
+offenses,78239,Robbery,2024-03,1
+offenses,78239,Robbery,2024-07,1
+offenses,78239,Robbery,2025-06,1
+offenses,78239,Robbery,2026-01,1
+offenses,78239,Robbery,2026-03,1
+offenses,78239,Robbery,2026-08,1
+offenses,78239,"Sex Offenses, Forcible",2023-02,1
+offenses,78239,"Sex Offenses, Forcible",2023-04,1
+offenses,78239,"Sex Offenses, Forcible",2023-07,1
+offenses,78239,"Sex Offenses, Forcible",2023-10,1
+offenses,78239,"Sex Offenses, Forcible",2023-11,1
+offenses,78239,"Sex Offenses, Forcible",2024-11,1
+offenses,78239,"Sex Offenses, Forcible",2025-08,1
+offenses,78239,"Sex Offenses, Forcible",2025-09,2
+offenses,78239,"Sex Offenses, Forcible",2026-01,2
+offenses,78239,"Sex Offenses, Forcible",2026-04,1
+offenses,78239,"Sex Offenses, Forcible",2026-08,1
+offenses,78239,Stolen Property Offenses,2023-04,1
+offenses,78239,Stolen Property Offenses,2024-05,1
+offenses,78239,Stolen Property Offenses,2026-09,1
+offenses,78239,Weapon Law Violations,2023-07,3
+offenses,78239,Weapon Law Violations,2023-10,1
+offenses,78239,Weapon Law Violations,2024-02,1
+offenses,78239,Weapon Law Violations,2025-01,1
+offenses,78239,Weapon Law Violations,2025-06,1
 offenses,78240,Animal Cruelty,2023-01,1
 offenses,78240,Animal Cruelty,2023-03,1
 offenses,78240,Animal Cruelty,2023-04,1

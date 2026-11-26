@@ -437,6 +437,74 @@ class TheCallTablesAgree(unittest.TestCase):
         self.assertEqual(WAITS.waited(YEAR).non_emergency, both)   # the pinned table holds these two zips and no others
 
 
+class ReportedCrimeOnABrief(unittest.TestCase):
+    """The section on reported crime: every type of offense over 12 months, how they split, and the year so far.
+
+    Offenses by type are pinned for 78213 and 78239, and for the city as a whole, as pulled November 25, 2026. The
+    city's class for each type (against a person, property or society) was fetched the next day, when the city's file
+    still held the same 559,843 records.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.types = counts.load_types(TYPES, "offenses")
+        cls.city = counts.load_city_types(TYPES.parent / "city-offenses.csv")
+        cls.groups = counts.load_groups(TYPES.parent.parent / "groups-2026-11-26" / "offense-groups.csv")
+        cls.before = months.span("2024-11", "2025-10")
+
+    def year(self, series, span=YEAR):
+        return sum(series.get(month, 0) for month in span)
+
+    def test_the_tables_by_type_count_the_same_offenses_as_the_counts_by_month(self):
+        for month in OFFENSES.city:
+            for zip_code in ("78213", "78239"):
+                by_type = sum(series.get(month, 0) for (z, _), series in self.types.items() if z == zip_code)
+                self.assertEqual(by_type, OFFENSES.by_zip[zip_code].get(month, 0), (zip_code, month))
+            self.assertEqual(sum(series.get(month, 0) for series in self.city.values()), OFFENSES.city[month], month)
+
+    def test_the_city_gives_each_of_its_24_types_one_class(self):
+        self.assertEqual((len(self.groups), sorted(set(self.groups.values()))), (24, ["PERSON", "PROPERTY", "SOCIETY"]))
+        self.assertEqual(set(self.city), set(self.groups))            # every type the city's file holds is classed
+        self.assertEqual((self.groups["Robbery"], self.groups["Assault Offenses"], self.groups["Drug/Narcotics Offenses"]), ("PROPERTY", "PERSON", "SOCIETY"))
+
+    def test_78213_has_twenty_types_and_the_mockups_seven_come_first(self):
+        mine = {name: series for (z, name), series in self.types.items() if z == "78213"}
+        rows = sorted(((self.year(series), self.year(series, self.before), WORDS.offense(name)["label"]) for name, series in mine.items()), reverse=True)
+        self.assertEqual(len([row for row in rows if row[0] or row[1]]), 20)
+        self.assertEqual(rows[:7], [(848, 898, "Theft"), (654, 629, "Assault"), (299, 367, "Vandalism"), (190, 189, "Fraud"),
+                                    (172, 278, "Vehicle theft"), (126, 125, "Drugs"), (109, 121, "Burglary")])
+        self.assertEqual([sentences.moved(now, then) for now, then, _ in rows[:7]],
+                         [("down", 6), ("up", 4), ("down", 19), ("up", 1), ("down", 38), ("up", 1), ("down", 10)])
+        self.assertEqual(sum(row[0] for row in rows), 2_542)
+        # Homicides: 5, against 1 the year before. The brief gives both counts and no percent.
+        self.assertEqual((self.year(mine["Homicide Offenses"]), self.year(mine["Homicide Offenses"], self.before)), (5, 1))
+
+    def test_how_reported_crime_splits(self):
+        def split(types):
+            classes = {"PROPERTY": 0, "PERSON": 0, "SOCIETY": 0}
+            for name, series in types.items():
+                classes[self.groups[name]] += self.year(series)
+            total = sum(classes.values())
+            return total, [round(100 * count / total) for count in classes.values()]
+        self.assertEqual(split({name: series for (z, name), series in self.types.items() if z == "78213"}), (2_542, [66, 28, 7]))
+        self.assertEqual(split({name: series for (z, name), series in self.types.items() if z == "78239"}), (309, [67, 29, 4]))
+        self.assertEqual(split(self.city), (131_115, [65, 24, 12]))
+
+    def test_january_through_october_by_year(self):
+        so_far = lambda series, year: sum(series.get(f"{year}-{month:02d}", 0) for month in range(1, 11))
+        for name, series, by_year, change in (("78213", OFFENSES.by_zip["78213"], [3_342, 3_013, 2_271, 2_077], ("down", 38)),
+                                              ("78239", OFFENSES.by_zip["78239"], [273, 273, 218, 264], ("down", 3)),
+                                              ("the city", OFFENSES.city, [133_445, 131_048, 115_302, 109_727], ("down", 18))):
+            self.assertEqual([so_far(series, year) for year in (2023, 2024, 2025, 2026)], by_year, name)
+            self.assertEqual(sentences.moved(by_year[-1], by_year[0]), change, name)
+
+    def test_october_had_the_fewest_offenses_in_78213_in_two_years(self):
+        series = OFFENSES.by_zip["78213"]
+        earlier = months.span("2024-10", "2026-09")
+        fewest = min(earlier, key=lambda month: series[month])
+        self.assertEqual((series["2026-10"], fewest, series[fewest]), (171, "2026-02", 181))    # the next fewest of the 24 months before
+
+
 class TheCityBesideAZip(unittest.TestCase):
     """ "Compared with the city" on a brief: how much each changed, and one typical wait.
 

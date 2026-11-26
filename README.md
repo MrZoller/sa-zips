@@ -26,7 +26,7 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files, and the mark with its icon files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
 | [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py`. It also fills the site's sentences from the templates in `strings/en.toml`, reads wait times and call outcomes from three tables of counts (`waits.py`, `outcomes.py`, `starts.py`), judges every kind of call in a zip (`kinds.py`) and gathers a brief's figures (`brief.py`) |
-| [`sazips/site/`](sazips/site/build.py) | The page builder: a template for each page, a stylesheet and the map, laid out from the engine's verdicts and the sentences. So far the front page, the receipt, and the calls half of a zip's brief |
+| [`sazips/site/`](sazips/site/build.py) | The page builder: a template for each page, a stylesheet and the map, laid out from the engine's verdicts and the sentences. So far the front page, the receipt, and a zip's brief, less its map |
 | `tests/` | Tests for the engine, the sentences and the pages, which reproduce the spec's worked examples and the mockups' words from pinned tables of counts |
 | [`watch/`](watch/README.md) | The daily watch: a job that records when the city posts a new month and when it changes an old one |
 | [`scripts/`](scripts/README.md) | Exploration scripts that fetch the city's data, apply the rules and draw the maps |
@@ -62,13 +62,14 @@ pip install -r requirements-site.txt
 F=tests/fixtures
 python -m sazips.site $F/counts-2026-11-25/offenses.csv $F/areas-2026-11-25/areas.csv 2026-10 --pulled 2026-11-24 --latest \
     --types $F/types-2026-11-25/worked-examples.csv --reports $F/reports-2026-11-25/reports.csv \
+    --groups $F/groups-2026-11-26/offense-groups.csv --city-types $F/types-2026-11-25/city-offenses.csv \
     --calls $F/counts-2026-11-25/calls.csv --kinds $F/types-2026-11-25/worked-examples.csv \
     --waits $F/calls-2026-11-25/waits.csv --outcomes $F/calls-2026-11-25/outcomes.csv \
     --starts $F/calls-2026-11-25/starts.csv --city-waits $F/calls-2026-11-25/city-waits.csv
 python -m unittest discover -s tests -t .
 ```
 
-The third line writes October's front page under `build/`, which git ignores: the page, its map, the stylesheet and the one small script. With the two tables after `--types` and `--reports`, it also writes a receipt for each of the three flagged zips, and each receipt's copy as plain text. With the call tables on the last three lines, it writes the calls half of a brief, and its copy as plain text, for the two zips those tables are pinned for: 78213 and 78239. Add `--fonts scripts/render/node_modules/@fontsource-variable` to copy in the three typefaces after `npm install` in `scripts/render`. The third line runs every test for the engine, the sentences and the page.
+The third line writes October's front page under `build/`, which git ignores: the page, its map, the stylesheet and the one small script. With the two tables after `--types` and `--reports`, it also writes a receipt for each of the three flagged zips, and each receipt's copy as plain text. With the tables on the last four lines, it writes a brief, and its copy as plain text, for the two zips those tables are pinned for: 78213 and 78239. A brief has everything but its map. Add `--fonts scripts/render/node_modules/@fontsource-variable` to copy in the three typefaces after `npm install` in `scripts/render`. The third line runs every test for the engine, the sentences and the page.
 
 `scripts/compare_page.py` sets a built page beside its mockup and marks every pixel that differs.
 

@@ -217,6 +217,24 @@ a.button:hover { color: var(--paper); }
 .chart.hours { height: 100px; }
 .key { margin: 0; }
 
+/* Types of offense over 12 months: the count, how it changed, and a bar against the largest type */
+.types { display: flex; flex-direction: column; gap: 12px; }
+.type { display: flex; flex-direction: column; gap: 6px; }
+.type .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.type .name { font-size: 18px; }
+.type .figures { display: flex; align-items: baseline; gap: 10px; }
+.type .figures .label { white-space: nowrap; }
+.type .n { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1; min-width: 44px; text-align: right; }
+.share { position: relative; height: 5px; }
+.share div:first-child { position: absolute; left: 0; right: 0; top: 2px; border-top: 1px solid var(--bar); }
+.share div + div { position: absolute; left: 0; top: 0; height: 5px; background: var(--ink); }
+
+/* The year so far, beside the same months of each year on record */
+.years { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.years > div { display: flex; flex-direction: column; gap: 5px; padding: 10px 0; }
+.years > div + div { padding-left: 10px; border-left: 1px solid var(--hairline); }
+.years .figure { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1; }
+
 /* Kinds of call, each against its own usual range */
 .kinds { display: flex; flex-direction: column; border-top: 1px solid var(--hairline); }
 .kind { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }

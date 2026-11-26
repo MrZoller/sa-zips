@@ -240,6 +240,76 @@ other = "Every kind with 50 calls has a row. From fewer, a share swings too much
 # ------------------------------------------------------------- brief, the page
 # What a brief's page says beyond its five sentences. Each one is filled from the same figures the page shows.
 
+# The section on reported crime. Its chart, in words and in its caption.
+[brief.reported]
+alt_inside = "Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, inside the usual range of {low} to {high}."
+alt_above = "Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, above the usual range of {low} to {high}."
+alt_below = "Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, below the usual range of {low} to {high}."
+caption = "Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two black bars are {last_month} and {month}."
+
+[brief.reported.offenses]
+one = "1 offense"
+other = "{count} offenses"
+
+# Under that chart, on a brief whose crime can be judged: this month against the range, then last month,
+# then what the rule makes of the two. "In two years" is said only when two full years are on record.
+[brief.reported.month]
+inside = "{month} was inside the usual range."
+below = "{month} fell below the usual range."
+below_most = "{month} had fewer reported offenses than any month in two years, and fell below the usual range."
+above = "{month} rose above the usual range."
+above_most = "{month} had more reported offenses than any month in two years, and rose above the usual range."
+
+[brief.reported.last]
+inside = "{last_month} was inside it."
+below = "{last_month} was below it."
+above = "{last_month} was above it."
+below_too = "{last_month} was below it too."
+above_too = "{last_month} was above it too."
+
+[brief.reported.rule]
+below = "One low month is not counted as unusually low; it takes two in a row."
+above = "One high month is not counted as unusually high; it takes two in a row."
+below_again = "Two low months count as unusually low only when both are well outside the range."
+above_again = "Two high months count as unusually high only when both are well outside the range."
+low = "Two months running, each well outside the range: that is unusually low."
+high = "Two months running, each well outside the range: that is unusually high."
+
+# "By type, last 12 months": every type of offense with a report in those 12 months or the 12 before.
+# A change is a percent only from {line} offenses the year before (sazips/brief.py); from fewer, that year's count is given.
+[brief.types]
+down = "down {percent}%"
+up = "up {percent}%"
+level = "level"
+before = "{count} the year before"
+none_before = "none the year before"
+show = "Show all {count} types"
+note = "A change is given as a percent from {line} offenses the year before. From fewer, a few reports would swing it, so that year's count is given."
+
+# How the last 12 months' offenses split by the city's three classes, then the city's own split.
+# Said only from {line} offenses: from fewer, the list above gives every count.
+[brief.split]
+shares = "{property}% were property crimes, {person}% were against people, and {society}% were drug, weapon and similar offenses."
+city = "Citywide the split is {property}, {person} and {society}."
+
+# "January through October, by year": the first year on record against this one, then the city over the same months.
+[brief.years]
+down = "Down {percent}% since {year}."
+up = "Up {percent}% since {year}."
+level = "Level with {year}."
+
+[brief.years.city]
+same_down = "Citywide the drop is {percent}%."
+same_up = "Citywide the rise is {percent}%."
+down = "Citywide the count fell {percent}%."
+up = "Citywide the count rose {percent}%."
+level = "Citywide the count is level."
+
+# The button that opens the month's offense records at the city: the receipt for the count this section gives.
+[brief.records]
+one = "Open this record at the city"
+other = "Open these {count} records at the city"
+
 # The chart of calls by month: what a screen reader says in its place.
 [brief.chart]
 alt_inside = "Police calls a day, by month, from {first} to {last}. {last} had {calls}, inside the usual range of {low} to {high}."
@@ -301,6 +371,13 @@ all = "Here that covers reported crime and calls."
 # The brief as plain text: what the copy button copies, and the file beside the page. The calls half so far.
 [brief.text]
 title = "SA Zips brief · zip {zip} · {month}"
+crime = "Reported crime in {month}: {offenses}. Usual range {low} to {high}. {status}."
+types = "Offenses by type over the last 12 months, with the 12 months before in brackets: {items}."
+type = "{name} {now} ({before})"
+type_alone = "{name} {now}"
+years = "January through {month}, by year: {items}."
+years_january = "January, by year: {items}."
+year = "{year} {count}"
 calls = "Police calls in {month}: {count}. Usual range {low} to {high}. {status}."
 kinds = "Kinds of call in {month}, each against its own usual range."
 part = "{heading}: {items}."
@@ -788,6 +865,19 @@ below = "Below its usual range"
 high = "Unusually high"
 low = "Unusually low"
 few = "Too few to judge"
+
+# The section on reported crime. Its two figures are labeled as the section on calls labels its own.
+[ui.brief.crime]
+heading = "Reported crime"
+intro = "Offenses reported to San Antonio police."
+count = "Offenses in {month}"
+typical = "A typical month"
+average = "12-month average"
+types = "By type, last 12 months"
+types_intro = "Count, and change from the 12 months before."
+years = "January through {month}, by year"
+years_january = "January, by year"
+caveat = "An offense report records a possible crime as first written up. It is not a conviction, and totals differ from official FBI counts."
 
 # The section on calls by month, headed like "Reported crime" before it: the month's totals over the chart,
 # then every kind of call. Decided November 26, 2026; one mockup had headed it "Is this month unusual?".

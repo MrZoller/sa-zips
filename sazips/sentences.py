@@ -18,6 +18,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from . import months, rules
+from .brief import PERCENT_FROM
 from .edition import Edition
 
 STRINGS = Path(__file__).parent / "strings"
@@ -538,6 +539,89 @@ def moved(now: int, before: int) -> tuple | None:
     return ("level", 0) if by == 0 else ("up" if now > before else "down", by)
 
 
+def reported_alt(words: Words, v: rules.Verdict, first: str) -> Line:
+    """What a screen reader says in place of the chart of offenses by month. `first` is the chart's first month."""
+    offenses = words.raw("brief.reported.offenses." + ("one" if v.this.count == 1 else "other")).format(count=words.number(v.this.count))
+    return words.line(f"brief.reported.alt_{v.this.side}", first=words.month_year(first), last=words.month_year(v.this.month),
+                      offenses=offenses, **usual(words, v.this))
+
+
+def reported_caption(words: Words, v: rules.Verdict) -> Line:
+    return words.line("brief.reported.caption", month=words.month(v.this.month), last_month=words.month(v.last.month))
+
+
+def reported_note(words: Words, v: rules.Verdict, extreme: str | None = None) -> list:
+    """Under the chart of offenses, where crime can be judged: this month against the range, last month, and what the rule makes of the two.
+
+    `extreme` is "fewest" or "most" when the month stands alone in two years (brief.extreme).
+    """
+    named = {"month": words.month(v.this.month), "last_month": words.month(v.last.month)}
+    this, last = v.this.side, v.last.side
+    most = (this, extreme) in ((rules.BELOW, "fewest"), (rules.ABOVE, "most"))
+    lines = [words.line(f"brief.reported.month.{this}" + ("_most" if most else ""), **named)]
+    if (last, this) != (rules.INSIDE, rules.INSIDE):
+        lines.append(words.line(f"brief.reported.last.{last}" + ("_too" if last == this and last != rules.INSIDE else ""), **named))
+    if v.status in (rules.HIGH, rules.LOW):
+        lines.append(words.line(f"brief.reported.rule.{v.status}"))
+    elif v.status in (rules.ABOVE, rules.BELOW):
+        lines.append(words.line(f"brief.reported.rule.{v.status}" + ("_again" if last == this else "")))
+    return lines
+
+
+def type_change(words: Words, kind) -> str | None:
+    """Beside a type of offense: how its last 12 months compare with the 12 before. `kind` is a brief.Type.
+
+    A percent from enough the year before; that year's count from fewer; nothing where the records do not reach back.
+    """
+    t = words.raw("brief.types")
+    if kind.before is None:
+        return None
+    if not kind.percent:
+        return t["none_before"] if kind.before == 0 else t["before"].format(count=words.number(kind.before))
+    way, by = moved(kind.now, kind.before)
+    return t[way].format(percent=by)
+
+
+def types_notes(words: Words, types: list, line: int) -> dict:
+    """What goes with the list of types: the button that opens it past the fold, and why some rows carry a count in place of a percent."""
+    return {"show": words.line("brief.types.show", count=words.count(len(types))) if len(types) > FOLD else None,
+            "note": words.line("brief.types.note", line=line) if any(t.before is not None and not t.percent for t in types) else None}
+
+
+def split(words: Words, here: dict, city: dict, line: int) -> list:
+    """How the last 12 months' offenses split by the city's three classes, then the city's split. Nothing from under `line` offenses."""
+    def shares(counts: dict) -> dict:
+        total = sum(counts.values())
+        return {name.lower(): int(Fraction(count * 100, total) + Fraction(1, 2)) for name, count in counts.items()}
+    if sum(here.values()) < line:
+        return []
+    lines = [words.line("brief.split.shares", **shares(here))]
+    if sum(city.values()) >= line:
+        lines.append(words.line("brief.split.city", **shares(city)))
+    return lines
+
+
+def years(words: Words, by_year: list, city_by_year: list, line: int) -> list:
+    """Under the counts by year: the first year on record against this one, then the city over the same months."""
+    if len(by_year) < 2 or by_year[0][1] < line:
+        return []
+    (first, then), (_, now) = by_year[0], by_year[-1]
+    way, by = moved(now, then)
+    lines = [words.line(f"brief.years.{way}", percent=by, year=first)]
+    city = moved(city_by_year[-1][1], city_by_year[0][1]) if city_by_year and city_by_year[0][1] else None
+    if city:
+        key = f"same_{city[0]}" if city[0] == way and way != "level" else city[0]
+        lines.append(words.line(f"brief.years.city.{key}", percent=city[1]))
+    return lines
+
+
+def records(words: Words, count: int) -> Line | None:
+    """On the button that opens the month's offense records at the city. None in a month with no offenses."""
+    if not count:
+        return None
+    return words.line("brief.records." + ("one" if count == 1 else "other"), count=words.number(count))
+
+
 def chart_alt(words: Words, v: rules.Verdict, first: str) -> Line:
     """What a screen reader says in place of the chart of calls by month. `first` is the chart's first month."""
     calls = words.raw("brief.chart.calls." + ("one" if v.this.count == 1 else "other")).format(count=words.number(v.this.count))
@@ -606,6 +690,13 @@ def brief_page(words: Words, b) -> dict:
         lead = brief(words, b.crime, b.calls, b.city_crime, b.city_calls, call_kinds, wait.median, wait.nine_in_ten, b.listing.everything.counted())
     return {
         "lead": lead,
+        "reported_alt": reported_alt(words, b.crime, months.shift(b.month, -24)),
+        "reported_caption": reported_caption(words, b.crime),
+        "reported_note": [] if b.small else reported_note(words, b.crime, b.crime_extreme),
+        "types": types_notes(words, b.types, PERCENT_FROM),
+        "split": split(words, b.split, b.city_split, PERCENT_FROM),
+        "years": years(words, b.by_year, b.city_by_year, PERCENT_FROM),
+        "records": records(words, b.crime.this.count),
         "chart_alt": chart_alt(words, b.calls, months.shift(b.month, -24)),
         "pair": chart_pair(words, b.calls),
         "over": over_an_hour(words, wait),
@@ -630,6 +721,21 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
         return t["kind_out" if listed.verdict.status in OUTSIDE else "kind"].format(**fields, status=lower(status(listed.verdict)))
 
     lines = [t["title"].format(zip=b.zip_code, month=words.month_year(b.month)), "", " ".join(line.text for line in said["lead"]), ""]
+
+    # Reported crime: the month, every type over 12 months with the 12 before, the split, and the year so far.
+    crime = b.crime
+    offenses = words.raw("brief.reported.offenses." + ("one" if crime.this.count == 1 else "other")).format(count=words.number(crime.this.count))
+    lines.append(" ".join([t["crime"].format(month=month, offenses=offenses, status=status(crime), low=words.number(crime.this.usual_low),
+                                             high=words.number(crime.this.usual_high))] + [line.text for line in said["reported_note"]]))
+    if b.types:
+        listed = "; ".join((t["type_alone"] if kind.before is None else t["type"]).format(
+            name=words.offense(kind.name)["label"], now=words.number(kind.now), before=words.number(kind.before or 0)) for kind in b.types)
+        lines.append(" ".join([t["types"].format(items=listed)] + [line.text for line in said["split"]]))
+    if b.by_year:
+        key = "years_january" if months.split(b.month)[1] == 1 else "years"
+        counted = ", ".join(t["year"].format(year=year, count=words.number(count)) for year, count in b.by_year)
+        lines.append(" ".join([t[key].format(month=month, items=counted)] + [line.text for line in said["years"]] + [ui["crime"]["caveat"]]))
+    lines.append("")
     lines.append(t["calls"].format(month=month, status=status(v), **usual(words, v.this)))
     parts = [t["part"].format(heading=ui["kinds"][name], items="; ".join(kind(listed) for listed in part))
              for name, part in (("outside", b.kinds.outside), ("inside", b.kinds.inside), ("officers", b.kinds.officers), ("few", b.kinds.few)) if part]

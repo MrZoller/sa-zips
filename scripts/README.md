@@ -25,6 +25,8 @@ All police data comes from the city's query service at `https://data.sanantonio.
 | `fetch_roads.py` | `fetch_roads.py <zcta.geojson> <out dir> <zip>` | Census primary and secondary roads around a zip |
 | `fetch_call_tables.py` | `fetch_call_tables.py <first month> <last month> <out dir> [--zips <zip> ...]` | The three call tables, added up by the city's service: `waits.csv` (calls by zip, month, type, hour and seconds waited), `outcomes.csv` (calls by zip, month, kind and outcome) and `starts.csv` (for the whole city, calls by month and kind, and how many an officer started). The first two hold every zip unless some are named |
 | `city_waits.py` | `city_waits.py <waits.csv> <first month> <last month> <out.csv>` | The whole city's wait table summed over a run of months: one row for each number of seconds a call waited. A brief reads the city's typical wait from it. Needs the wait table for every zip |
+| `fetch_offense_groups.py` | `fetch_offense_groups.py <out.csv>` | The city's class for each type of offense: against a person, against property or against society. A brief's split is read from it. It stops if any type has two classes |
+| `continue_board.py` | `continue_board.py <mockup board> "<heading>"` | Cuts a mockup taller than the design canvas can show into two boards, at the section with that heading. The mockup stays whole and is the file to edit; a test checks the two boards against it |
 
 Resource ids: SAPD Offenses is `f36bb931-8fb4-481c-83d9-a3589108bb20` and SAPD Calls for Service is `9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5`.
 
@@ -111,6 +113,7 @@ These ran once and will not run again as they stand.
 - `receipt_types.py` brought the receipt mockup's "What drove it" in line with the built page: every type that averages 30 a month, and a sentence from the templates.
 - `mock_small_numbers.py` reworded the mockups that said a measure under 30 a month is never called out, brought three lines of the methods mockup up to date, and took three sample rows of plain names off it to stay inside the canvas.
 - `mock_list_and_hours.py` rewrote two sections of both brief mockups from the pinned call tables: the list of kinds of call, folded after eight rows, and the chart of waits by hour, with the slowest hour in ink.
+- `mock_reported_crime.py` wrote the section on reported crime on both brief mockups from the page builder's figures: every type of offense behind the fold, the lists on 78239, and the button to the month's records. It can be run again.
 - `mock_police_calls.py` gave the 78213 brief mockup's section on calls the layout of 78239's: headed "Police calls", with the month's totals over the chart. It can be run again.
 - `mock_brief_page.py` brought the two brief mockups in line with each other where building one page for both showed they differed: the order of "How to read this", one line of it on 78239, and the height of 78239's charts of months. It can be run again.
 - `mock_kinds.py` wrote the list of every kind of call under "Is this month unusual?" on both brief mockups, from the engine and the pinned counts by kind, in place of the seven groups put together by hand. It can be run again.

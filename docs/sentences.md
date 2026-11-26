@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 127 of the 190 sentences have been needed so far. The rest are marked "not needed yet".
+- 159 of the 224 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -435,7 +435,7 @@ Not needed yet.
 
 > {Types} was below its usual range in {month}.
 
-78213, February 2025: Theft was below its usual range in February.
+Not needed yet.
 
 **Two or more types are below their own usual range this month.** `receipt.types.outside.low.other`
 
@@ -459,7 +459,7 @@ Not needed yet.
 
 > It was below its usual range in {last_month} as well.
 
-78213, February 2025: It was below its usual range in January as well.
+Not needed yet.
 
 **Both types named were below their range last month too.** `receipt.types.before.low.both`
 
@@ -834,6 +834,220 @@ Not needed yet.
 > {Fraction} were cancelled.
 
 Not needed yet.
+
+## Brief: reported crime by month
+
+**Read aloud in place of the chart, when the month is inside the usual range.** `brief.reported.alt_inside`
+
+> Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, inside the usual range of {low} to {high}.
+
+78288, October 2026: Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 3 offenses, inside the usual range of 1 to 9.
+
+**Read aloud in place of the chart, when the month is above the usual range.** `brief.reported.alt_above`
+
+> Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, above the usual range of {low} to {high}.
+
+78241, October 2026: Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 4 offenses, above the usual range of 0 to 3.
+
+**Read aloud in place of the chart, when the month is below the usual range.** `brief.reported.alt_below`
+
+> Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, below the usual range of {low} to {high}.
+
+78249, October 2026: Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 298 offenses, below the usual range of 303 to 383.
+
+**Under the chart, on every brief.** `brief.reported.caption`
+
+> Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two black bars are {last_month} and {month}.
+
+78288, October 2026: Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before September. The two black bars are September and October.
+
+**Under the caption, where crime can be judged: the month is inside its usual range.** `brief.reported.month.inside`
+
+> {month} was inside the usual range.
+
+78259, October 2026: October was inside the usual range.
+
+**The month is below its usual range.** `brief.reported.month.below`
+
+> {month} fell below the usual range.
+
+78249, October 2026: October fell below the usual range.
+
+**The same, and the month had fewer offenses than each of the 24 months before it.** `brief.reported.month.below_most`
+
+> {month} had fewer reported offenses than any month in two years, and fell below the usual range.
+
+78230, October 2026: October had fewer reported offenses than any month in two years, and fell below the usual range.
+
+**The month is above its usual range.** `brief.reported.month.above`
+
+> {month} rose above the usual range.
+
+78241, September 2026: September rose above the usual range.
+
+**The same, and the month had more offenses than each of the 24 months before it.** `brief.reported.month.above_most`
+
+> {month} had more reported offenses than any month in two years, and rose above the usual range.
+
+78235, October 2026: October had more reported offenses than any month in two years, and rose above the usual range.
+
+**Next, when this month is outside the range: last month was inside it.** `brief.reported.last.inside`
+
+> {last_month} was inside it.
+
+78249, October 2026: September was inside it.
+
+**Last month was below the range, and this month is not.** `brief.reported.last.below`
+
+> {last_month} was below it.
+
+78259, October 2026: September was below it.
+
+**Last month was above the range, and this month is not.** `brief.reported.last.above`
+
+> {last_month} was above it.
+
+78207, October 2026: September was above it.
+
+**Last month was below the range, as this month is.** `brief.reported.last.below_too`
+
+> {last_month} was below it too.
+
+78240, October 2026: September was below it too.
+
+**Last month was above the range, as this month is.** `brief.reported.last.above_too`
+
+> {last_month} was above it too.
+
+78235, October 2026: September was above it too.
+
+**Last, what the rule makes of it: below its range this month, and not last month.** `brief.reported.rule.below`
+
+> One low month is not counted as unusually low; it takes two in a row.
+
+78249, October 2026: One low month is not counted as unusually low; it takes two in a row.
+
+**Above its range this month, and not last month.** `brief.reported.rule.above`
+
+> One high month is not counted as unusually high; it takes two in a row.
+
+78235, September 2026: One high month is not counted as unusually high; it takes two in a row.
+
+**Below its range this month and last, without the margin a flag needs.** `brief.reported.rule.below_again`
+
+> Two low months count as unusually low only when both are well outside the range.
+
+78223, October 2026: Two low months count as unusually low only when both are well outside the range.
+
+**Above its range this month and last, without the margin a flag needs.** `brief.reported.rule.above_again`
+
+> Two high months count as unusually high only when both are well outside the range.
+
+78205, October 2026: Two high months count as unusually high only when both are well outside the range.
+
+**Unusually low.** `brief.reported.rule.low`
+
+> Two months running, each well outside the range: that is unusually low.
+
+78240, October 2026: Two months running, each well outside the range: that is unusually low.
+
+**Unusually high.** `brief.reported.rule.high`
+
+> Two months running, each well outside the range: that is unusually high.
+
+78235, October 2026: Two months running, each well outside the range: that is unusually high.
+
+## Brief: reported crime by type
+
+**On the button under the first eight types, when the list has more.** `brief.types.show`
+
+> Show all {count} types
+
+78213, the 12 months to October 2026: Show all 20 types
+
+**Under the list, when a type had under 30 offenses the year before and so carries that year's count in place of a percent.** `brief.types.note`
+
+> A change is given as a percent from {line} offenses the year before. From fewer, a few reports would swing it, so that year's count is given.
+
+78213, the 12 months to October 2026: A change is given as a percent from 30 offenses the year before. From fewer, a few reports would swing it, so that year's count is given.
+
+## Brief: how reported crime splits
+
+**Under the list of types, when the zip had 30 offenses in the 12 months.** `brief.split.shares`
+
+> {property}% were property crimes, {person}% were against people, and {society}% were drug, weapon and similar offenses.
+
+78213, the 12 months to October 2026: 66% were property crimes, 28% were against people, and 7% were drug, weapon and similar offenses.
+
+**After the sentence above.** `brief.split.city`
+
+> Citywide the split is {property}, {person} and {society}.
+
+78213, the 12 months to October 2026: Citywide the split is 65, 24 and 12.
+
+## Brief: reported crime, the year so far
+
+**Under the counts by year: fewer than in the first year on record, which had at least 30.** `brief.years.down`
+
+> Down {percent}% since {year}.
+
+78288, October 2026: Down 29% since 2023.
+
+**More than in the first year on record.** `brief.years.up`
+
+> Up {percent}% since {year}.
+
+78260, October 2026: Up 20% since 2023.
+
+**Within half a percent of the first year on record.** `brief.years.level`
+
+> Level with {year}.
+
+78259, September 2026: Level with 2023.
+
+**After the sentence above: the city is down too.** `brief.years.city.same_down`
+
+> Citywide the drop is {percent}%.
+
+78288, October 2026: Citywide the drop is 18%.
+
+**The city is up too.** `brief.years.city.same_up`
+
+> Citywide the rise is {percent}%.
+
+78260, June 2024: Citywide the rise is 1%.
+
+**The city is down, and the zip is not.** `brief.years.city.down`
+
+> Citywide the count fell {percent}%.
+
+78260, October 2026: Citywide the count fell 18%.
+
+**The city is up, and the zip is not.** `brief.years.city.up`
+
+> Citywide the count rose {percent}%.
+
+78266, June 2024: Citywide the count rose 1%.
+
+**The city is within half a percent.** `brief.years.city.level`
+
+> Citywide the count is level.
+
+78266, July 2024: Citywide the count is level.
+
+## Brief: the records behind the month's count
+
+**On the button that opens the month's records at the city, in a month with one offense.** `brief.records.one`
+
+> Open this record at the city
+
+78263, October 2026: Open this record at the city
+
+**The same, in a month with two or more.** `brief.records.other`
+
+> Open these {count} records at the city
+
+78288, October 2026: Open these 3 records at the city
 
 ## Brief: the chart of calls by month
 
@@ -1257,6 +1471,13 @@ Parts that the sentences above are filled with.
 - `brief.kinds.item.below`: {count} {name} calls, below the usual {low} to {high}
 - `brief.kinds.item.high`: {count} {name} calls, unusually high against a usual {low} to {high}
 - `brief.kinds.item.low`: {count} {name} calls, unusually low against a usual {low} to {high}
+- `brief.reported.offenses.one`: 1 offense
+- `brief.reported.offenses.other`: {count} offenses
+- `brief.types.down`: down {percent}%
+- `brief.types.up`: up {percent}%
+- `brief.types.level`: level
+- `brief.types.before`: {count} the year before
+- `brief.types.none_before`: none the year before
 - `brief.chart.calls.one`: 1 call
 - `brief.chart.calls.other`: {count} calls
 - `brief.city.seconds.one`: 1 second
@@ -1264,6 +1485,13 @@ Parts that the sentences above are filled with.
 - `brief.city.minutes.one`: one minute
 - `brief.city.minutes.other`: {count} minutes
 - `brief.text.title`: SA Zips brief · zip {zip} · {month}
+- `brief.text.crime`: Reported crime in {month}: {offenses}. Usual range {low} to {high}. {status}.
+- `brief.text.types`: Offenses by type over the last 12 months, with the 12 months before in brackets: {items}.
+- `brief.text.type`: {name} {now} ({before})
+- `brief.text.type_alone`: {name} {now}
+- `brief.text.years`: January through {month}, by year: {items}.
+- `brief.text.years_january`: January, by year: {items}.
+- `brief.text.year`: {year} {count}
 - `brief.text.calls`: Police calls in {month}: {count}. Usual range {low} to {high}. {status}.
 - `brief.text.kinds`: Kinds of call in {month}, each against its own usual range.
 - `brief.text.part`: {heading}: {items}.
@@ -1306,7 +1534,7 @@ Parts that the sentences above are filled with.
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
 
-- Fixed text: 136 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Fixed text: 146 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering.
 - Plain names for 80 of the city's kinds of call, so far: 911 hang-up for 911 Hang Up; Abandoned vehicle for Abandoned Vehicle; Major crash for Accident Major; Minor crash for Accident Minor; Crash on private property for Accident Private Property; Animal bite in progress for Animal Bite in Progress; Animal related for Animal Related; Assault for Assault; Assault in progress for Assault In Progress; Assist the public for Assist the Public; Automatic crash alert for Automatic Crash Alert; Burglary for Burglary; Burglary in progress for Burglary (In Progress); Burglar alarm for Burglary Alarm; Vehicle break-in for Burglary Vehicle; Vehicle break-in in progress for Burglary Vehicle In Progress; Criminal mischief for Criminal Mischief; Criminal mischief in progress for Criminal Mischief In Progres; DWI for DWI; Disturbance for Disturbance; Disturbance with a gun for Disturbance (Gun Involved); Disturbance with a knife for Disturbance (Knife Involved); Barking dog for Disturbance Barking Dog; Family disturbance for Disturbance Family; Fireworks for Disturbance Fireworks; Loud music for Disturbance Loud Music; Neighbor disturbance for Disturbance Neighbor; Drunk person for Drunk; Family violence for Family Violence; Fight for Fight; Fire for Fire; Forgery for Forgery; Holdup alarm in progress for Holdup Alarm In Progress; Homeless camp for Homeless Camp; Homeless related for Homeless Related; Homeless welfare check for Homeless Welfare Check; Identity theft for ID Theft; Information for Information; Injured or sick person for Injured/Sick Person; Lewd conduct for Lewd Conduct; Mental health disturbance for Mental Health Disturbance; Mental health, in progress for Mental Health In Progress; Mental health, routine for Mental Health Routine; Miscellaneous for Miscellaneous; Missing person, endangered for Missing Person - Endangered; Missing person or runaway for Missing Person/Runaway; On-site activity for On Site Activity; Ordinance violation for Ordinance Violation; Overdose in progress for Overdose In Progress; Parking inspection for PARKING INSPECTION; Panhandling for Panhandler; Patrol-by for Patrol By; Prisoner transport for Prisoner Transport; Found property for Property Found; Lost property for Property Lost; Prowler for Prowler; Recovered stolen property for Recovered Stolen Property; Shooting for Shooting; Shooting in progress for Shooting In Progress; Shoplifting for Shoplifting; Shoplifting in progress for Shoplifting In Progress; Shots fired or heard for Shot Fired/Heard; Shots fired, just occurred for Shots Fired Just Occurred; Suspicious person for Suspicious Person; Suspicious person with a gun for Suspicious Person with Gun; Suspicious person with a knife for Suspicious Person with Knife; Suspicious vehicle for Suspicious Vehicle; Theft for Theft; Theft in progress for Theft In Progress; Stolen vehicle for Theft of Vehicle; Vehicle theft in progress for Theft of Vehicle In Progress; Threats for Threats; Traffic related for Traffic Related; Traffic stop for Traffic Stop; Traffic violation for Traffic Violation; Protective order violation for Violation of Protective Order; Visitation violation for Visitation Violation; Wanted person for Wanted Person; Welfare check for Welfare Check; Wrong-way driver for Wrong Way Driver.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.

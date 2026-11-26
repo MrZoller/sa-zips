@@ -74,6 +74,32 @@ def load_types(path, file: str | None = None) -> dict:
     return table
 
 
+def load_city_types(path) -> dict:
+    """The whole city's counts by type and month: type -> {month: count}. The CSV has the columns month, type and count."""
+    table = {}
+    with open(path, newline="") as handle:
+        for row in csv.DictReader(handle):
+            series = table.setdefault(row["type"], {})
+            series[row["month"]] = series.get(row["month"], 0) + int(row["count"])
+    return table
+
+
+def city_types(types: dict) -> dict:
+    """The same, added up from a table of counts by (zip, type) that holds every zip."""
+    table = {}
+    for (_, name), series in types.items():
+        mine = table.setdefault(name, {})
+        for month, count in series.items():
+            mine[month] = mine.get(month, 0) + count
+    return table
+
+
+def load_groups(path) -> dict:
+    """How the city classes each type of offense: type -> "PERSON", "PROPERTY" or "SOCIETY" (scripts/fetch_offense_groups.py)."""
+    with open(path, newline="") as handle:
+        return {row["type"]: row["against"] for row in csv.DictReader(handle)}
+
+
 def load_reports(path) -> dict:
     """Police reports behind a month's offenses: (zip, month) -> reports. One report can list several offenses."""
     with open(path, newline="") as handle:
