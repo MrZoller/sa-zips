@@ -215,6 +215,7 @@ Controls:
 - **When:** any month from January 2023. Flags start in February 2024.
 - **Compare:** add up to two more zips or groups.
 - **Share:** one Share link on each brief and each receipt. It opens the phone's share sheet, or copies the link on a desktop. No social logos and no third-party scripts.
+- **Print:** one "Print this brief" or "Print this receipt" link beside Share. It opens the browser's print dialog, where a reader can also save a PDF. A print stylesheet drops the buttons and the navigation, and keeps the dates line, the source credit and the page's address, so a printout says how current it is and where it came from. The site makes no PDF files: that would add a file for every brief and receipt each month, and a saved file goes stale when the city changes a number. Decided November 25, 2026. The mockups do not show the link yet.
 
 Groupings, from most to least solid:
 
@@ -449,6 +450,15 @@ Contact:
 
 - One project address on sazips.com, forwarded to an inbox already in use. The exact address is still to be chosen.
 - No personal email address, phone number or street address anywhere on the site.
+
+Feedback and requests, decided November 25, 2026:
+
+- The site asks for them in two places only: one line on the About page, and one sentence in the last answer on the FAQ page. Both point to the project address. There is no form, no account and no third-party widget.
+- The same line says what will not be added, because those will be the common requests: rankings of zip codes, street addresses, and maps of single incidents.
+- A first draft of the line: "Ideas for making this more useful are welcome at the project address. Three things will not be added: rankings of zip codes, street addresses, and maps of single incidents."
+- Errors still go through "Report a problem" on a receipt, which carries the zip, month and claim.
+- Any promise about replies stays modest, as with corrections.
+- The About and FAQ mockups do not carry the line yet.
 
 Corrections:
 
