@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from . import areas as areas_module
-from . import counts, edition, months, rules, sentences
+from . import counts, edition, months, outcomes, rules, sentences, waits
 
 FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
@@ -28,6 +28,7 @@ BLOCKS = ("numbers.", "months.", "dates.day", "dates.month", "dates.span", "chan
           "brief.kinds.item.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.types.usual", "receipt.count.",
           "names.", "places.", "look.who.saffe")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
+CALL_TABLES = FIXTURES / "calls-2026-11-25"
 AREAS = FIXTURES / "areas-2026-11-25" / "areas.csv"
 FIXED = "ui."    # words that do not change with the figures: labels, headings and the footer
 
@@ -209,13 +210,15 @@ def type_series(file: str, zip_code: str, codes: list) -> dict:
 
 
 def brief_inputs() -> dict:
-    """What the 78213 brief's last three sentences need, from the pinned figures."""
+    """What the 78213 brief's last three sentences need: the kinds of call from the pinned list, the wait and the outcomes from the pinned tables."""
     pinned = json.loads(BRIEF.read_text())
     call_kinds = [(group["in_a_sentence"], rules.judge(type_series("calls", pinned["zip"], group["city_codes"]), pinned["month"], "2023-01"))
                   for group in pinned["kinds_of_call"]["groups"]]
-    endings = {key: pinned["endings"][key] for key in ("no_report", "report", "cancelled")}
+    year = months.span(months.shift(pinned["month"], -11), pinned["month"])
+    wait = waits.load(CALL_TABLES / "waits.csv").waited(year, [pinned["zip"]]).non_emergency
+    endings = outcomes.load(CALL_TABLES / "outcomes.csv").ending(year, [pinned["zip"]]).counted()
     return {"zip": pinned["zip"], "month": pinned["month"], "call_kinds": call_kinds, "endings": endings,
-            "median_seconds": pinned["wait"]["median_seconds"], "slowest_seconds": pinned["wait"]["slowest_tenth_seconds"]}
+            "median_seconds": wait.median, "slowest_seconds": wait.nine_in_ten}
 
 
 def examples(words: sentences.Words) -> dict:

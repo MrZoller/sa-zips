@@ -1,0 +1,3190 @@
+zip,month,type,outcome,count
+78213,2025-11,911 Hang Up,Cancelled Call,30
+78213,2025-11,911 Hang Up,Cleared,50
+78213,2025-11,911 Hang Up,NOR,165
+78213,2025-11,Abandoned Vehicle,Cleared,3
+78213,2025-11,Abandoned Vehicle,NOR,25
+78213,2025-11,Accident Major,Cleared,22
+78213,2025-11,Accident Major,NOR,3
+78213,2025-11,Accident Minor,Cleared,52
+78213,2025-11,Accident Minor,NOR,26
+78213,2025-11,Accident Minor Officer,NOR,1
+78213,2025-11,Accident Private Property,Cleared,1
+78213,2025-11,Accident Private Property,NOR,6
+78213,2025-11,Animal Bite,Cleared,1
+78213,2025-11,Animal Related,Cleared,2
+78213,2025-11,Animal Related,NOR,10
+78213,2025-11,Assault,Cleared,10
+78213,2025-11,Assault,NOR,6
+78213,2025-11,Assault In Progress,Cleared,29
+78213,2025-11,Assault In Progress,NOR,17
+78213,2025-11,Assist the Public,Cancelled Call,2
+78213,2025-11,Assist the Public,Cleared,8
+78213,2025-11,Assist the Public,NOR,46
+78213,2025-11,Burglary,Cancelled Call,1
+78213,2025-11,Burglary,Cleared,15
+78213,2025-11,Burglary,NOR,9
+78213,2025-11,Burglary (In Progress),Cleared,3
+78213,2025-11,Burglary (In Progress),NOR,11
+78213,2025-11,Burglary Alarm,Cancelled Call,6
+78213,2025-11,Burglary Alarm,Cleared,1
+78213,2025-11,Burglary Alarm,NOR,48
+78213,2025-11,Burglary Vehicle,Cleared,17
+78213,2025-11,Burglary Vehicle,NOR,6
+78213,2025-11,Burglary Vehicle In Progress,NOR,2
+78213,2025-11,CRT Follow Up,Cleared,3
+78213,2025-11,Child Locked in Vehicle,NOR,1
+78213,2025-11,Crime Plan - High Visibility,Cancelled Call,2
+78213,2025-11,Crime Plan - High Visibility,NOR,59
+78213,2025-11,Criminal Mischief,Cleared,12
+78213,2025-11,Criminal Mischief,NOR,9
+78213,2025-11,Criminal Mischief In Progres,Cleared,1
+78213,2025-11,Criminal Mischief In Progres,NOR,3
+78213,2025-11,Cutting In Progress,Cleared,1
+78213,2025-11,DOA,Cleared,7
+78213,2025-11,DOA,NOR,1
+78213,2025-11,DWI,Cleared,8
+78213,2025-11,DWI,NOR,2
+78213,2025-11,Disturbance,Cancelled Call,3
+78213,2025-11,Disturbance,Cleared,58
+78213,2025-11,Disturbance,NOR,150
+78213,2025-11,Disturbance (Gun Involved),Cleared,3
+78213,2025-11,Disturbance (Gun Involved),NOR,6
+78213,2025-11,Disturbance (Knife Involved),Cleared,1
+78213,2025-11,Disturbance (Knife Involved),NOR,1
+78213,2025-11,Disturbance Barking Dog,NOR,3
+78213,2025-11,Disturbance Child Protect Serv,NOR,3
+78213,2025-11,Disturbance Family,Cancelled Call,1
+78213,2025-11,Disturbance Family,Cleared,18
+78213,2025-11,Disturbance Family,NOR,50
+78213,2025-11,Disturbance Family Knife Inv,Cleared,1
+78213,2025-11,Disturbance Fireworks,Cancelled Call,1
+78213,2025-11,Disturbance Fireworks,NOR,1
+78213,2025-11,Disturbance Loud Music,Cancelled Call,3
+78213,2025-11,Disturbance Loud Music,Cleared,10
+78213,2025-11,Disturbance Loud Music,NOR,83
+78213,2025-11,Disturbance Neighbor,Cleared,3
+78213,2025-11,Disturbance Neighbor,NOR,15
+78213,2025-11,Disturbance Neighbor Gun Inv,Cleared,1
+78213,2025-11,Family Violence,Cleared,1
+78213,2025-11,Family Violence,NOR,2
+78213,2025-11,Fight,Cleared,3
+78213,2025-11,Fight,NOR,4
+78213,2025-11,Fight Gun Involved,NOR,1
+78213,2025-11,Fire,Cleared,3
+78213,2025-11,Fire,NOR,6
+78213,2025-11,Forgery,Cleared,5
+78213,2025-11,Forgery In Progress,Cleared,1
+78213,2025-11,Holdup Alarm In Progress,NOR,1
+78213,2025-11,Holdup Alarm Res In Progress,NOR,2
+78213,2025-11,Homeless Camp,NOR,4
+78213,2025-11,Homeless Related,Cancelled Call,1
+78213,2025-11,Homeless Related,NOR,21
+78213,2025-11,Homeless Welfare Check,NOR,1
+78213,2025-11,ID Theft,Cleared,3
+78213,2025-11,ID Theft,NOR,2
+78213,2025-11,Information,Cleared,7
+78213,2025-11,Information,NOR,18
+78213,2025-11,Injured/Sick Person,Cancelled Call,1
+78213,2025-11,Injured/Sick Person,Cleared,1
+78213,2025-11,Injured/Sick Person,NOR,3
+78213,2025-11,Lewd Conduct,Cleared,4
+78213,2025-11,Lewd Conduct,NOR,2
+78213,2025-11,Liquor Law Violation,NOR,1
+78213,2025-11,Mental Health Disturbance,Cleared,3
+78213,2025-11,Mental Health Disturbance,NOR,7
+78213,2025-11,Mental Health In Progress,Cleared,3
+78213,2025-11,Mental Health In Progress,NOR,3
+78213,2025-11,Mental Health Routine,NOR,11
+78213,2025-11,Miscellaneous,Cancelled Call,1
+78213,2025-11,Miscellaneous,Cleared,16
+78213,2025-11,Miscellaneous,NOR,37
+78213,2025-11,Missing Person - Endangered,Cleared,4
+78213,2025-11,Missing Person - Endangered,NOR,4
+78213,2025-11,Missing Person/Runaway,Cleared,6
+78213,2025-11,Missing Person/Runaway,NOR,13
+78213,2025-11,Narcotic Laws,NOR,3
+78213,2025-11,On Site Activity,Cancelled Call,1
+78213,2025-11,On Site Activity,Cleared,28
+78213,2025-11,On Site Activity,NOR,128
+78213,2025-11,Ordinance Violation,NOR,2
+78213,2025-11,Overdose In Progress,Cleared,1
+78213,2025-11,Panhandler,Cancelled Call,1
+78213,2025-11,Panhandler,NOR,2
+78213,2025-11,Patrol By,Cleared,1
+78213,2025-11,Patrol By,NOR,36
+78213,2025-11,Property Found,Cleared,1
+78213,2025-11,Property Found,NOR,2
+78213,2025-11,Property Lost,Cleared,7
+78213,2025-11,Property Lost,NOR,4
+78213,2025-11,Prowler,Cleared,1
+78213,2025-11,Prowler,NOR,2
+78213,2025-11,Recovered Stolen Property,Cleared,4
+78213,2025-11,Recovered Stolen Property,NOR,4
+78213,2025-11,Robbery In Progress,Cleared,2
+78213,2025-11,Robbery of Individual,Cleared,2
+78213,2025-11,Robbery of Individual,NOR,1
+78213,2025-11,Robbery of Individual Progres,Cleared,3
+78213,2025-11,SAPD Call - Emerg,Cleared,3
+78213,2025-11,SAPD Call - Emerg,NOR,3
+78213,2025-11,SAPD Call - NonEmerg,Cleared,2
+78213,2025-11,Sexual Offense-Child,Cancelled Call,1
+78213,2025-11,Sexual Offense-Child,Cleared,3
+78213,2025-11,Sexual Offense-Child,NOR,1
+78213,2025-11,Shooting,Cleared,2
+78213,2025-11,Shooting In Progress,Cleared,9
+78213,2025-11,Shooting In Progress,NOR,1
+78213,2025-11,Shoplifting,Cleared,20
+78213,2025-11,Shoplifting In Progress,Cleared,5
+78213,2025-11,Shot Fired/Heard,Cleared,53
+78213,2025-11,Shot Fired/Heard,NOR,26
+78213,2025-11,Shots Fired Just Occurred,Cleared,4
+78213,2025-11,Shots Fired Just Occurred,NOR,2
+78213,2025-11,Suicide,NOR,1
+78213,2025-11,Suicide In Progress,NOR,1
+78213,2025-11,Suspicious Person,Cleared,6
+78213,2025-11,Suspicious Person,NOR,47
+78213,2025-11,Suspicious Person with Gun,Cleared,3
+78213,2025-11,Suspicious Person with Gun,NOR,3
+78213,2025-11,Suspicious Person with Knife,NOR,4
+78213,2025-11,Suspicious Vehicle,Cancelled Call,1
+78213,2025-11,Suspicious Vehicle,Cleared,7
+78213,2025-11,Suspicious Vehicle,NOR,33
+78213,2025-11,Suspicious Vehicle with Gun,Cleared,1
+78213,2025-11,Suspicious Vehicle with Gun,NOR,1
+78213,2025-11,Theft,Cancelled Call,1
+78213,2025-11,Theft,Cleared,30
+78213,2025-11,Theft,NOR,26
+78213,2025-11,Theft In Progress,Cleared,8
+78213,2025-11,Theft In Progress,NOR,2
+78213,2025-11,Theft of Vehicle,Cancelled Call,2
+78213,2025-11,Theft of Vehicle,Cleared,26
+78213,2025-11,Theft of Vehicle,NOR,10
+78213,2025-11,Theft of Vehicle In Progress,Cleared,1
+78213,2025-11,Theft of Vehicle In Progress,NOR,1
+78213,2025-11,Threats,Cleared,15
+78213,2025-11,Threats,NOR,8
+78213,2025-11,Traffic Related,Cancelled Call,4
+78213,2025-11,Traffic Related,Cleared,14
+78213,2025-11,Traffic Related,NOR,116
+78213,2025-11,Traffic Stop,Cleared,1
+78213,2025-11,Traffic Stop,NOR,2
+78213,2025-11,Traffic Violation,Cancelled Call,1
+78213,2025-11,Traffic Violation,Cleared,2
+78213,2025-11,Traffic Violation,NOR,25
+78213,2025-11,Violation of Protective Order,Cleared,3
+78213,2025-11,Violation of Protective Order,NOR,3
+78213,2025-11,Visitation Violation,NOR,3
+78213,2025-11,Wanted Person,Cancelled Call,1
+78213,2025-11,Wanted Person,Cleared,2
+78213,2025-11,Wanted Person,NOR,3
+78213,2025-11,Weapons,Cleared,1
+78213,2025-11,Welfare Check,Cancelled Call,3
+78213,2025-11,Welfare Check,Cleared,12
+78213,2025-11,Welfare Check,NOR,98
+78213,2025-11,Wrong Way Driver,NOR,1
+78213,2025-12,911 Hang Up,Cancelled Call,21
+78213,2025-12,911 Hang Up,Cleared,28
+78213,2025-12,911 Hang Up,NOR,130
+78213,2025-12,Abandoned Vehicle,Cleared,1
+78213,2025-12,Abandoned Vehicle,NOR,19
+78213,2025-12,Accident Major,Cancelled Call,1
+78213,2025-12,Accident Major,Cleared,32
+78213,2025-12,Accident Major,NOR,3
+78213,2025-12,Accident Minor,Cancelled Call,1
+78213,2025-12,Accident Minor,Cleared,60
+78213,2025-12,Accident Minor,NOR,31
+78213,2025-12,Accident Minor Officer,Cleared,1
+78213,2025-12,Accident Private Property,Cleared,10
+78213,2025-12,Accident Private Property,NOR,5
+78213,2025-12,Animal Related,Cleared,1
+78213,2025-12,Animal Related,NOR,10
+78213,2025-12,Assault,Cleared,7
+78213,2025-12,Assault,NOR,7
+78213,2025-12,Assault In Progress,Cleared,27
+78213,2025-12,Assault In Progress,NOR,21
+78213,2025-12,Assist the Public,Cancelled Call,5
+78213,2025-12,Assist the Public,Cleared,9
+78213,2025-12,Assist the Public,NOR,29
+78213,2025-12,Burglary,Cancelled Call,2
+78213,2025-12,Burglary,Cleared,13
+78213,2025-12,Burglary,NOR,11
+78213,2025-12,Burglary (In Progress),Cleared,5
+78213,2025-12,Burglary (In Progress),NOR,10
+78213,2025-12,Burglary Alarm,Cancelled Call,6
+78213,2025-12,Burglary Alarm,Cleared,3
+78213,2025-12,Burglary Alarm,NOR,48
+78213,2025-12,Burglary Vehicle,Cleared,14
+78213,2025-12,Burglary Vehicle,NOR,13
+78213,2025-12,Burglary Vehicle In Progress,Cleared,5
+78213,2025-12,Burglary Vehicle In Progress,NOR,2
+78213,2025-12,CRT Follow Up,Cleared,2
+78213,2025-12,CRT Follow Up,NOR,1
+78213,2025-12,Crime Plan - High Visibility,NOR,51
+78213,2025-12,Criminal Mischief,Cleared,10
+78213,2025-12,Criminal Mischief,NOR,7
+78213,2025-12,Criminal Mischief In Progres,Cleared,5
+78213,2025-12,Criminal Mischief In Progres,NOR,3
+78213,2025-12,DOA,Cleared,6
+78213,2025-12,DWI,Cleared,8
+78213,2025-12,DWI,NOR,2
+78213,2025-12,Disturbance,Cancelled Call,3
+78213,2025-12,Disturbance,Cleared,46
+78213,2025-12,Disturbance,NOR,138
+78213,2025-12,Disturbance (Gun Involved),Cleared,2
+78213,2025-12,Disturbance (Gun Involved),NOR,3
+78213,2025-12,Disturbance (Knife Involved),Cleared,3
+78213,2025-12,Disturbance (Knife Involved),NOR,3
+78213,2025-12,Disturbance Barking Dog,NOR,1
+78213,2025-12,Disturbance Family,Cleared,19
+78213,2025-12,Disturbance Family,NOR,36
+78213,2025-12,Disturbance Family Gun Inv,Cleared,1
+78213,2025-12,Disturbance Fireworks,Cancelled Call,1
+78213,2025-12,Disturbance Fireworks,Cleared,2
+78213,2025-12,Disturbance Fireworks,NOR,29
+78213,2025-12,Disturbance Loud Music,Cancelled Call,1
+78213,2025-12,Disturbance Loud Music,Cleared,15
+78213,2025-12,Disturbance Loud Music,NOR,90
+78213,2025-12,Disturbance Neighbor,Cleared,8
+78213,2025-12,Disturbance Neighbor,NOR,7
+78213,2025-12,Drunk,Cleared,2
+78213,2025-12,Drunk,NOR,1
+78213,2025-12,Family Violence,Cleared,1
+78213,2025-12,Family Violence,NOR,1
+78213,2025-12,Fight,Cleared,5
+78213,2025-12,Fight,NOR,5
+78213,2025-12,Fight Gun Involved,Cleared,1
+78213,2025-12,Fire,Cleared,1
+78213,2025-12,Fire,NOR,7
+78213,2025-12,Forgery,NOR,1
+78213,2025-12,Forgery In Progress,Cleared,1
+78213,2025-12,Graffiti In Progress,NOR,1
+78213,2025-12,Holdup Alarm In Progress,NOR,1
+78213,2025-12,Holdup Alarm Res In Progress,NOR,3
+78213,2025-12,Homeless Camp,Cleared,1
+78213,2025-12,Homeless Camp,NOR,8
+78213,2025-12,Homeless Related,NOR,11
+78213,2025-12,ID Theft,Cleared,1
+78213,2025-12,ID Theft,NOR,2
+78213,2025-12,Information,Cleared,8
+78213,2025-12,Information,NOR,18
+78213,2025-12,Injured/Sick Person,Cleared,2
+78213,2025-12,Lewd Conduct,Cleared,1
+78213,2025-12,Lewd Conduct,NOR,4
+78213,2025-12,Liquor Law Violation,NOR,1
+78213,2025-12,Mental Health Disturbance,Cleared,7
+78213,2025-12,Mental Health Disturbance,NOR,9
+78213,2025-12,Mental Health In Progress,Cancelled Call,1
+78213,2025-12,Mental Health In Progress,Cleared,2
+78213,2025-12,Mental Health In Progress,NOR,5
+78213,2025-12,Mental Health Routine,Cleared,3
+78213,2025-12,Mental Health Routine,NOR,14
+78213,2025-12,Miscellaneous,Cancelled Call,2
+78213,2025-12,Miscellaneous,Cleared,7
+78213,2025-12,Miscellaneous,NOR,25
+78213,2025-12,Missing Person - Endangered,Cleared,1
+78213,2025-12,Missing Person - Endangered,NOR,1
+78213,2025-12,Missing Person/Runaway,Cancelled Call,2
+78213,2025-12,Missing Person/Runaway,Cleared,4
+78213,2025-12,Missing Person/Runaway,NOR,4
+78213,2025-12,Narcotic Laws,Cancelled Call,1
+78213,2025-12,Narcotic Laws,NOR,12
+78213,2025-12,Officer In Trouble In Progres,Cancelled Call,1
+78213,2025-12,Officer In Trouble In Progres,Cleared,3
+78213,2025-12,On Site Activity,Cancelled Call,1
+78213,2025-12,On Site Activity,Cleared,31
+78213,2025-12,On Site Activity,NOR,158
+78213,2025-12,Ordinance Violation,NOR,2
+78213,2025-12,Overdose In Progress,Cleared,1
+78213,2025-12,Overdose In Progress,NOR,2
+78213,2025-12,Panhandler,NOR,6
+78213,2025-12,Patrol By,NOR,33
+78213,2025-12,Property Found,Cancelled Call,1
+78213,2025-12,Property Found,Cleared,2
+78213,2025-12,Property Found,NOR,3
+78213,2025-12,Property Lost,Cleared,4
+78213,2025-12,Property Lost,NOR,4
+78213,2025-12,Prowler,NOR,4
+78213,2025-12,Rape,Cleared,1
+78213,2025-12,Recovered Stolen Property,Cleared,4
+78213,2025-12,Recovered Stolen Property,NOR,5
+78213,2025-12,Robbery of Individual Progres,Cleared,2
+78213,2025-12,SAPD Call - Emerg,Cleared,4
+78213,2025-12,SAPD Call - Emerg,NOR,1
+78213,2025-12,SAPD Call - NonEmerg,Cleared,1
+78213,2025-12,Sexual Offense-Child,Cancelled Call,1
+78213,2025-12,Sexual Offense-Child,Cleared,3
+78213,2025-12,Sexual Offense-Child,NOR,1
+78213,2025-12,Shooting,Cleared,2
+78213,2025-12,Shooting In Progress,Cleared,3
+78213,2025-12,Shooting In Progress,NOR,2
+78213,2025-12,Shoplifting,Cancelled Call,1
+78213,2025-12,Shoplifting,Cleared,18
+78213,2025-12,Shoplifting,NOR,2
+78213,2025-12,Shoplifting In Progress,Cleared,5
+78213,2025-12,Shoplifting In Progress,NOR,1
+78213,2025-12,Shot Fired/Heard,Cleared,42
+78213,2025-12,Shot Fired/Heard,NOR,43
+78213,2025-12,Shots Fired Just Occurred,Cleared,6
+78213,2025-12,Shots Fired Just Occurred,NOR,5
+78213,2025-12,Suicide In Progress,Cleared,3
+78213,2025-12,Suicide In Progress,NOR,3
+78213,2025-12,Suspicious Person,Cleared,9
+78213,2025-12,Suspicious Person,NOR,53
+78213,2025-12,Suspicious Person with Gun,Cleared,2
+78213,2025-12,Suspicious Person with Gun,NOR,3
+78213,2025-12,Suspicious Person with Knife,Cleared,1
+78213,2025-12,Suspicious Person with Knife,NOR,3
+78213,2025-12,Suspicious Vehicle,Cleared,9
+78213,2025-12,Suspicious Vehicle,NOR,35
+78213,2025-12,Theft,Cleared,25
+78213,2025-12,Theft,NOR,18
+78213,2025-12,Theft In Progress,Cleared,3
+78213,2025-12,Theft In Progress,NOR,4
+78213,2025-12,Theft of Vehicle,Cancelled Call,2
+78213,2025-12,Theft of Vehicle,Cleared,12
+78213,2025-12,Theft of Vehicle,NOR,9
+78213,2025-12,Theft of Vehicle In Progress,Cleared,1
+78213,2025-12,Threats,Cleared,6
+78213,2025-12,Threats,NOR,10
+78213,2025-12,Traffic Related,Cancelled Call,2
+78213,2025-12,Traffic Related,Cleared,14
+78213,2025-12,Traffic Related,NOR,183
+78213,2025-12,Traffic Stop,Cleared,6
+78213,2025-12,Traffic Stop,NOR,10
+78213,2025-12,Traffic Violation,NOR,19
+78213,2025-12,Violation of Protective Order,Cleared,4
+78213,2025-12,Violation of Protective Order,NOR,3
+78213,2025-12,Visitation Violation,NOR,4
+78213,2025-12,Wanted Person,Cleared,1
+78213,2025-12,Wanted Person,NOR,3
+78213,2025-12,Welfare Check,Cancelled Call,4
+78213,2025-12,Welfare Check,Cleared,9
+78213,2025-12,Welfare Check,NOR,68
+78213,2026-01,911 Hang Up,Cancelled Call,30
+78213,2026-01,911 Hang Up,Cleared,36
+78213,2026-01,911 Hang Up,NOR,133
+78213,2026-01,ARSON RESPONSE,Cancelled Call,1
+78213,2026-01,Abandoned Vehicle,Cleared,2
+78213,2026-01,Abandoned Vehicle,NOR,22
+78213,2026-01,Accident Major,Cleared,25
+78213,2026-01,Accident Major,NOR,3
+78213,2026-01,Accident Minor,Cancelled Call,1
+78213,2026-01,Accident Minor,Cleared,36
+78213,2026-01,Accident Minor,NOR,24
+78213,2026-01,Accident Private Property,Cleared,6
+78213,2026-01,Accident Private Property,NOR,3
+78213,2026-01,Animal Bite,Cleared,1
+78213,2026-01,Animal Related,NOR,17
+78213,2026-01,Assault,Cleared,12
+78213,2026-01,Assault,NOR,4
+78213,2026-01,Assault In Progress,Cleared,33
+78213,2026-01,Assault In Progress,NOR,16
+78213,2026-01,Assist the Public,Cleared,3
+78213,2026-01,Assist the Public,NOR,34
+78213,2026-01,Automatic Crash Alert,Cleared,1
+78213,2026-01,Burglary,Cancelled Call,1
+78213,2026-01,Burglary,Cleared,9
+78213,2026-01,Burglary,NOR,7
+78213,2026-01,Burglary (In Progress),Cleared,1
+78213,2026-01,Burglary (In Progress),NOR,7
+78213,2026-01,Burglary Alarm,Cancelled Call,10
+78213,2026-01,Burglary Alarm,NOR,66
+78213,2026-01,Burglary Vehicle,Cleared,19
+78213,2026-01,Burglary Vehicle,NOR,4
+78213,2026-01,CRT Follow Up,Cleared,1
+78213,2026-01,CRT Follow Up,NOR,1
+78213,2026-01,Crime Plan - High Visibility,Cleared,2
+78213,2026-01,Crime Plan - High Visibility,NOR,150
+78213,2026-01,Crime Plan - Proactive,Cleared,1
+78213,2026-01,Crime Plan - Proactive,NOR,1
+78213,2026-01,Criminal Mischief,Cleared,6
+78213,2026-01,Criminal Mischief,NOR,3
+78213,2026-01,Criminal Mischief In Progres,Cleared,1
+78213,2026-01,Criminal Mischief In Progres,NOR,3
+78213,2026-01,DOA,Cleared,2
+78213,2026-01,DWI,Cleared,5
+78213,2026-01,DWI,NOR,1
+78213,2026-01,Disturbance,Cancelled Call,3
+78213,2026-01,Disturbance,Cleared,42
+78213,2026-01,Disturbance,NOR,145
+78213,2026-01,Disturbance (Gun Involved),Cleared,3
+78213,2026-01,Disturbance (Gun Involved),NOR,2
+78213,2026-01,Disturbance (Knife Involved),Cleared,2
+78213,2026-01,Disturbance (Knife Involved),NOR,1
+78213,2026-01,Disturbance Barking Dog,Cancelled Call,2
+78213,2026-01,Disturbance Barking Dog,NOR,8
+78213,2026-01,Disturbance Family,Cleared,20
+78213,2026-01,Disturbance Family,NOR,51
+78213,2026-01,Disturbance Family Gun Inv,Cleared,2
+78213,2026-01,Disturbance Family Knife Inv,Cleared,1
+78213,2026-01,Disturbance Family Knife Inv,NOR,1
+78213,2026-01,Disturbance Fireworks,Cleared,5
+78213,2026-01,Disturbance Fireworks,NOR,16
+78213,2026-01,Disturbance Loud Music,Cancelled Call,1
+78213,2026-01,Disturbance Loud Music,Cleared,4
+78213,2026-01,Disturbance Loud Music,NOR,55
+78213,2026-01,Disturbance Neighbor,Cancelled Call,1
+78213,2026-01,Disturbance Neighbor,Cleared,1
+78213,2026-01,Disturbance Neighbor,NOR,14
+78213,2026-01,Disturbance Neighbor Knife In,Cleared,1
+78213,2026-01,Disturbance Neighbor Knife In,NOR,1
+78213,2026-01,Drunk,NOR,1
+78213,2026-01,Family Violence,Cleared,6
+78213,2026-01,Family Violence,NOR,2
+78213,2026-01,Fight,Cleared,2
+78213,2026-01,Fight,NOR,5
+78213,2026-01,Fight Gun Involved,Cleared,1
+78213,2026-01,Fire,Cleared,3
+78213,2026-01,Fire,NOR,3
+78213,2026-01,Forgery,Cleared,4
+78213,2026-01,Forgery,NOR,2
+78213,2026-01,Holdup Alarm In Progress,NOR,1
+78213,2026-01,Holdup Alarm Res In Progress,NOR,2
+78213,2026-01,Homeless Camp,NOR,9
+78213,2026-01,Homeless Related,Cleared,2
+78213,2026-01,Homeless Related,NOR,12
+78213,2026-01,ID Theft,Cleared,5
+78213,2026-01,ID Theft,NOR,1
+78213,2026-01,Information,Cleared,7
+78213,2026-01,Information,NOR,18
+78213,2026-01,Injured/Sick Person,Cleared,3
+78213,2026-01,Injured/Sick Person,NOR,6
+78213,2026-01,Lewd Conduct,NOR,2
+78213,2026-01,Mental Health Disturbance,Cleared,9
+78213,2026-01,Mental Health Disturbance,NOR,7
+78213,2026-01,Mental Health In Progress,Cleared,6
+78213,2026-01,Mental Health In Progress,NOR,8
+78213,2026-01,Mental Health Routine,Cleared,3
+78213,2026-01,Mental Health Routine,NOR,11
+78213,2026-01,Miscellaneous,Cancelled Call,4
+78213,2026-01,Miscellaneous,Cleared,7
+78213,2026-01,Miscellaneous,NOR,36
+78213,2026-01,Missing Person - Endangered,Cleared,3
+78213,2026-01,Missing Person/Runaway,Cancelled Call,1
+78213,2026-01,Missing Person/Runaway,Cleared,6
+78213,2026-01,Missing Person/Runaway,NOR,13
+78213,2026-01,Narcotic Laws,Cancelled Call,1
+78213,2026-01,Narcotic Laws,NOR,5
+78213,2026-01,Officer In Trouble In Progres,NOR,2
+78213,2026-01,On Site Activity,Cleared,31
+78213,2026-01,On Site Activity,NOR,129
+78213,2026-01,Ordinance Violation,NOR,3
+78213,2026-01,Panhandler,NOR,2
+78213,2026-01,Patrol By,NOR,57
+78213,2026-01,Property Found,Cleared,1
+78213,2026-01,Property Found,NOR,1
+78213,2026-01,Property Lost,Cleared,4
+78213,2026-01,Property Lost,NOR,1
+78213,2026-01,Prowler,Cleared,1
+78213,2026-01,Prowler,NOR,2
+78213,2026-01,Recovered Stolen Property,Cleared,6
+78213,2026-01,Recovered Stolen Property,NOR,2
+78213,2026-01,Robbery,NOR,1
+78213,2026-01,Robbery In Progress,Cleared,3
+78213,2026-01,Robbery of Individual Progres,Cleared,1
+78213,2026-01,SAPD Call - Emerg,Cleared,7
+78213,2026-01,SAPD Call - Emerg,NOR,1
+78213,2026-01,Sexual Offense-Child,Cleared,4
+78213,2026-01,Shooting,Cleared,2
+78213,2026-01,Shooting In Progress,Cleared,5
+78213,2026-01,Shoplifting,Cleared,13
+78213,2026-01,Shoplifting In Progress,Cleared,2
+78213,2026-01,Shot Fired/Heard,Cleared,36
+78213,2026-01,Shot Fired/Heard,NOR,47
+78213,2026-01,Shots Fired Just Occurred,Cleared,3
+78213,2026-01,Shots Fired Just Occurred,NOR,2
+78213,2026-01,Suicide In Progress,NOR,4
+78213,2026-01,Suspicious Person,Cancelled Call,1
+78213,2026-01,Suspicious Person,Cleared,5
+78213,2026-01,Suspicious Person,NOR,50
+78213,2026-01,Suspicious Person with Gun,Cleared,1
+78213,2026-01,Suspicious Vehicle,Cancelled Call,1
+78213,2026-01,Suspicious Vehicle,Cleared,4
+78213,2026-01,Suspicious Vehicle,NOR,40
+78213,2026-01,Theft,Cleared,35
+78213,2026-01,Theft,NOR,8
+78213,2026-01,Theft In Progress,Cleared,4
+78213,2026-01,Theft In Progress,NOR,1
+78213,2026-01,Theft of Vehicle,Cancelled Call,1
+78213,2026-01,Theft of Vehicle,Cleared,9
+78213,2026-01,Theft of Vehicle,NOR,8
+78213,2026-01,Theft of Vehicle In Progress,Cleared,5
+78213,2026-01,Theft of Vehicle In Progress,NOR,1
+78213,2026-01,Threats,Cleared,8
+78213,2026-01,Threats,NOR,7
+78213,2026-01,Traffic Related,Cancelled Call,3
+78213,2026-01,Traffic Related,Cleared,17
+78213,2026-01,Traffic Related,NOR,112
+78213,2026-01,Traffic Stop,NOR,9
+78213,2026-01,Traffic Violation,NOR,11
+78213,2026-01,Visitation Violation,Cleared,1
+78213,2026-01,Visitation Violation,NOR,3
+78213,2026-01,Wanted Person,Cleared,2
+78213,2026-01,Wanted Person,NOR,4
+78213,2026-01,Welfare Check,Cancelled Call,3
+78213,2026-01,Welfare Check,Cleared,17
+78213,2026-01,Welfare Check,NOR,87
+78213,2026-01,Wrong Way Driver,NOR,1
+78213,2026-02,911 Hang Up,Cancelled Call,25
+78213,2026-02,911 Hang Up,Cleared,60
+78213,2026-02,911 Hang Up,NOR,123
+78213,2026-02,Abandoned Vehicle,Cancelled Call,1
+78213,2026-02,Abandoned Vehicle,Cleared,1
+78213,2026-02,Abandoned Vehicle,NOR,18
+78213,2026-02,Accident Major,Cleared,20
+78213,2026-02,Accident Major,NOR,3
+78213,2026-02,Accident Minor,Cancelled Call,3
+78213,2026-02,Accident Minor,Cleared,47
+78213,2026-02,Accident Minor,NOR,11
+78213,2026-02,Accident Private Property,Cancelled Call,2
+78213,2026-02,Accident Private Property,Cleared,4
+78213,2026-02,Accident Private Property,NOR,4
+78213,2026-02,Animal Bite in Progress,Cleared,1
+78213,2026-02,Animal Bite in Progress,NOR,1
+78213,2026-02,Animal Related,Cleared,2
+78213,2026-02,Animal Related,NOR,11
+78213,2026-02,Assault,Cleared,10
+78213,2026-02,Assault,NOR,7
+78213,2026-02,Assault In Progress,Cleared,26
+78213,2026-02,Assault In Progress,NOR,21
+78213,2026-02,Assist the Public,Cancelled Call,3
+78213,2026-02,Assist the Public,Cleared,2
+78213,2026-02,Assist the Public,NOR,23
+78213,2026-02,Automatic Crash Alert,Cleared,1
+78213,2026-02,Automatic Crash Alert,NOR,3
+78213,2026-02,Burglary,Cleared,4
+78213,2026-02,Burglary,NOR,8
+78213,2026-02,Burglary (In Progress),Cleared,3
+78213,2026-02,Burglary (In Progress),NOR,10
+78213,2026-02,Burglary Alarm,Cancelled Call,4
+78213,2026-02,Burglary Alarm,Cleared,2
+78213,2026-02,Burglary Alarm,NOR,30
+78213,2026-02,Burglary Vehicle,Cleared,11
+78213,2026-02,Burglary Vehicle,NOR,6
+78213,2026-02,Burglary Vehicle In Progress,Cleared,1
+78213,2026-02,Burglary Vehicle In Progress,NOR,3
+78213,2026-02,CRT Follow Up,Cleared,3
+78213,2026-02,CRT Follow Up,NOR,1
+78213,2026-02,Child Locked in Vehicle,NOR,1
+78213,2026-02,Crime Plan - High Visibility,Cleared,1
+78213,2026-02,Crime Plan - High Visibility,NOR,143
+78213,2026-02,Crime Plan - Proactive,Cleared,1
+78213,2026-02,Crime Plan - Proactive,NOR,1
+78213,2026-02,Criminal Mischief,Cleared,8
+78213,2026-02,Criminal Mischief,NOR,1
+78213,2026-02,Criminal Mischief In Progres,Cleared,8
+78213,2026-02,Criminal Mischief In Progres,NOR,1
+78213,2026-02,Cutting In Progress,Cleared,1
+78213,2026-02,DOA,Cleared,5
+78213,2026-02,DOA,NOR,1
+78213,2026-02,DWI,Cleared,1
+78213,2026-02,DWI,NOR,1
+78213,2026-02,Disturbance,Cancelled Call,2
+78213,2026-02,Disturbance,Cleared,48
+78213,2026-02,Disturbance,NOR,146
+78213,2026-02,Disturbance (Gun Involved),Cleared,3
+78213,2026-02,Disturbance (Gun Involved),NOR,2
+78213,2026-02,Disturbance (Knife Involved),Cleared,2
+78213,2026-02,Disturbance (Knife Involved),NOR,2
+78213,2026-02,Disturbance Barking Dog,Cancelled Call,1
+78213,2026-02,Disturbance Barking Dog,NOR,3
+78213,2026-02,Disturbance Family,Cancelled Call,1
+78213,2026-02,Disturbance Family,Cleared,21
+78213,2026-02,Disturbance Family,NOR,35
+78213,2026-02,Disturbance Family Gun Inv,Cleared,1
+78213,2026-02,Disturbance Fireworks,Cleared,2
+78213,2026-02,Disturbance Fireworks,NOR,2
+78213,2026-02,Disturbance Loud Music,Cancelled Call,1
+78213,2026-02,Disturbance Loud Music,Cleared,3
+78213,2026-02,Disturbance Loud Music,NOR,42
+78213,2026-02,Disturbance Neighbor,Cleared,8
+78213,2026-02,Disturbance Neighbor,NOR,13
+78213,2026-02,Drunk,Cleared,1
+78213,2026-02,Family Violence,Cleared,3
+78213,2026-02,Family Violence,NOR,2
+78213,2026-02,Family Violence Gun Inv,NOR,1
+78213,2026-02,Fight,Cleared,2
+78213,2026-02,Fight,NOR,5
+78213,2026-02,Fire,Cleared,2
+78213,2026-02,Fire,NOR,2
+78213,2026-02,Forgery,Cleared,3
+78213,2026-02,Forgery,NOR,1
+78213,2026-02,Graffiti In Progress,NOR,1
+78213,2026-02,Holdup Alarm In Progress,Cancelled Call,2
+78213,2026-02,Holdup Alarm In Progress,NOR,1
+78213,2026-02,Holdup Alarm Res In Progress,Cancelled Call,1
+78213,2026-02,Holdup Alarm Res In Progress,NOR,4
+78213,2026-02,Homeless Camp,NOR,12
+78213,2026-02,Homeless Related,Cleared,6
+78213,2026-02,Homeless Related,NOR,17
+78213,2026-02,Homeless Welfare Check,NOR,2
+78213,2026-02,ID Theft,Cleared,3
+78213,2026-02,ID Theft,NOR,3
+78213,2026-02,Information,Cancelled Call,1
+78213,2026-02,Information,Cleared,6
+78213,2026-02,Information,NOR,17
+78213,2026-02,Injured/Sick Person,Cleared,5
+78213,2026-02,Injured/Sick Person,NOR,7
+78213,2026-02,Lewd Conduct,Cleared,7
+78213,2026-02,Lewd Conduct,NOR,7
+78213,2026-02,Mental Health Disturbance,Cleared,4
+78213,2026-02,Mental Health Disturbance,NOR,11
+78213,2026-02,Mental Health In Progress,Cleared,4
+78213,2026-02,Mental Health In Progress,NOR,6
+78213,2026-02,Mental Health Routine,Cleared,2
+78213,2026-02,Mental Health Routine,NOR,8
+78213,2026-02,Miscellaneous,Cancelled Call,1
+78213,2026-02,Miscellaneous,Cleared,16
+78213,2026-02,Miscellaneous,NOR,38
+78213,2026-02,Missing Person - Endangered,Cleared,3
+78213,2026-02,Missing Person - Endangered,NOR,1
+78213,2026-02,Missing Person/Runaway,Cancelled Call,1
+78213,2026-02,Missing Person/Runaway,Cleared,4
+78213,2026-02,Missing Person/Runaway,NOR,2
+78213,2026-02,Narcotic Laws,Cleared,2
+78213,2026-02,Narcotic Laws,NOR,10
+78213,2026-02,On Site Activity,Cleared,15
+78213,2026-02,On Site Activity,NOR,106
+78213,2026-02,Ordinance Violation,NOR,2
+78213,2026-02,Overdose In Progress,Cleared,5
+78213,2026-02,Overdose In Progress,NOR,1
+78213,2026-02,Panhandler,NOR,6
+78213,2026-02,Patrol By,Cleared,1
+78213,2026-02,Patrol By,NOR,52
+78213,2026-02,Property Found,Cleared,2
+78213,2026-02,Property Lost,Cleared,3
+78213,2026-02,Prowler,NOR,4
+78213,2026-02,Recovered Stolen Property,Cleared,3
+78213,2026-02,Recovered Stolen Property,NOR,2
+78213,2026-02,Robbery of Individual Progres,Cleared,2
+78213,2026-02,Robbery of Individual Progres,NOR,1
+78213,2026-02,SAPD Call - Emerg,Cleared,5
+78213,2026-02,SAPD Call - Emerg,NOR,1
+78213,2026-02,Sexual Offense-Child,Cleared,3
+78213,2026-02,Shooting In Progress,Cleared,3
+78213,2026-02,Shoplifting,Cleared,9
+78213,2026-02,Shoplifting,NOR,1
+78213,2026-02,Shoplifting In Progress,Cleared,4
+78213,2026-02,Shot Fired/Heard,Cleared,60
+78213,2026-02,Shot Fired/Heard,NOR,35
+78213,2026-02,Shots Fired Just Occurred,Cleared,3
+78213,2026-02,Shots Fired Just Occurred,NOR,4
+78213,2026-02,Suicide In Progress,Cleared,5
+78213,2026-02,Suicide In Progress,NOR,2
+78213,2026-02,Suspicious Person,Cancelled Call,3
+78213,2026-02,Suspicious Person,Cleared,7
+78213,2026-02,Suspicious Person,NOR,57
+78213,2026-02,Suspicious Person with Gun,NOR,1
+78213,2026-02,Suspicious Person with Knife,Cleared,1
+78213,2026-02,Suspicious Person with Knife,NOR,4
+78213,2026-02,Suspicious Vehicle,Cancelled Call,2
+78213,2026-02,Suspicious Vehicle,Cleared,10
+78213,2026-02,Suspicious Vehicle,NOR,29
+78213,2026-02,Theft,Cancelled Call,1
+78213,2026-02,Theft,Cleared,23
+78213,2026-02,Theft,NOR,14
+78213,2026-02,Theft In Progress,Cleared,2
+78213,2026-02,Theft In Progress,NOR,1
+78213,2026-02,Theft of Vehicle,Cancelled Call,2
+78213,2026-02,Theft of Vehicle,Cleared,16
+78213,2026-02,Theft of Vehicle,NOR,6
+78213,2026-02,Theft of Vehicle In Progress,Cleared,1
+78213,2026-02,Threats,Cancelled Call,1
+78213,2026-02,Threats,Cleared,17
+78213,2026-02,Threats,NOR,10
+78213,2026-02,Traffic Related,Cancelled Call,1
+78213,2026-02,Traffic Related,Cleared,15
+78213,2026-02,Traffic Related,NOR,145
+78213,2026-02,Traffic Stop,NOR,12
+78213,2026-02,Traffic Violation,NOR,15
+78213,2026-02,Vice,Cleared,2
+78213,2026-02,Violation of Protective Order,Cleared,1
+78213,2026-02,Violation of Protective Order,NOR,1
+78213,2026-02,Visitation Violation,NOR,5
+78213,2026-02,Wanted Person,Cleared,4
+78213,2026-02,Wanted Person,NOR,5
+78213,2026-02,Weapons,NOR,2
+78213,2026-02,Welfare Check,Cancelled Call,2
+78213,2026-02,Welfare Check,Cleared,12
+78213,2026-02,Welfare Check,NOR,63
+78213,2026-02,Wrong Way Driver,Cleared,1
+78213,2026-03,911 Hang Up,Cancelled Call,29
+78213,2026-03,911 Hang Up,Cleared,23
+78213,2026-03,911 Hang Up,NOR,148
+78213,2026-03,Abandoned Vehicle,Cleared,4
+78213,2026-03,Abandoned Vehicle,NOR,23
+78213,2026-03,Accident Major,Cleared,30
+78213,2026-03,Accident Major,NOR,4
+78213,2026-03,Accident Minor,Cancelled Call,2
+78213,2026-03,Accident Minor,Cleared,47
+78213,2026-03,Accident Minor,NOR,29
+78213,2026-03,Accident Private Property,Cancelled Call,1
+78213,2026-03,Accident Private Property,Cleared,4
+78213,2026-03,Accident Private Property,NOR,2
+78213,2026-03,Animal Bite,Cleared,1
+78213,2026-03,Animal Bite,NOR,1
+78213,2026-03,Animal Bite in Progress,NOR,2
+78213,2026-03,Animal Related,Cleared,6
+78213,2026-03,Animal Related,NOR,9
+78213,2026-03,Assault,Cleared,11
+78213,2026-03,Assault,NOR,6
+78213,2026-03,Assault In Progress,Cleared,33
+78213,2026-03,Assault In Progress,NOR,16
+78213,2026-03,Assist the Public,Cancelled Call,1
+78213,2026-03,Assist the Public,Cleared,8
+78213,2026-03,Assist the Public,NOR,29
+78213,2026-03,Automatic Crash Alert,Cleared,1
+78213,2026-03,Burglary,Cleared,5
+78213,2026-03,Burglary,NOR,4
+78213,2026-03,Burglary (In Progress),Cleared,6
+78213,2026-03,Burglary (In Progress),NOR,3
+78213,2026-03,Burglary Alarm,Cancelled Call,5
+78213,2026-03,Burglary Alarm,NOR,43
+78213,2026-03,Burglary Vehicle,Cleared,23
+78213,2026-03,Burglary Vehicle,NOR,8
+78213,2026-03,Burglary Vehicle In Progress,Cleared,3
+78213,2026-03,Burglary Vehicle In Progress,NOR,2
+78213,2026-03,CRT Follow Up,Cleared,2
+78213,2026-03,Child Locked in Vehicle,NOR,1
+78213,2026-03,Crime Plan - High Visibility,NOR,3
+78213,2026-03,Criminal Mischief,Cleared,6
+78213,2026-03,Criminal Mischief,NOR,9
+78213,2026-03,Criminal Mischief In Progres,Cleared,2
+78213,2026-03,Criminal Mischief In Progres,NOR,4
+78213,2026-03,Cutting In Progress,Cleared,2
+78213,2026-03,DOA,Cleared,1
+78213,2026-03,DWI,Cleared,11
+78213,2026-03,DWI,NOR,1
+78213,2026-03,Disturbance,Cancelled Call,3
+78213,2026-03,Disturbance,Cleared,47
+78213,2026-03,Disturbance,NOR,143
+78213,2026-03,Disturbance (Gun Involved),Cleared,2
+78213,2026-03,Disturbance (Gun Involved),NOR,1
+78213,2026-03,Disturbance (Knife Involved),Cleared,1
+78213,2026-03,Disturbance (Knife Involved),NOR,2
+78213,2026-03,Disturbance Barking Dog,NOR,3
+78213,2026-03,Disturbance Child Protect Serv,Cleared,1
+78213,2026-03,Disturbance Family,Cleared,12
+78213,2026-03,Disturbance Family,NOR,45
+78213,2026-03,Disturbance Loud Music,Cancelled Call,2
+78213,2026-03,Disturbance Loud Music,Cleared,11
+78213,2026-03,Disturbance Loud Music,NOR,54
+78213,2026-03,Disturbance Neighbor,Cleared,7
+78213,2026-03,Disturbance Neighbor,NOR,9
+78213,2026-03,Drunk,Cleared,1
+78213,2026-03,Drunk,NOR,2
+78213,2026-03,Family Violence,Cleared,1
+78213,2026-03,Fight,Cleared,2
+78213,2026-03,Fight,NOR,6
+78213,2026-03,Fire,Cleared,6
+78213,2026-03,Fire,NOR,2
+78213,2026-03,Forgery,Cleared,1
+78213,2026-03,Forgery,NOR,2
+78213,2026-03,Holdup Alarm Res In Progress,NOR,1
+78213,2026-03,Homeless Camp,NOR,7
+78213,2026-03,Homeless Related,NOR,22
+78213,2026-03,ID Theft,Cleared,4
+78213,2026-03,ID Theft,NOR,1
+78213,2026-03,Information,Cleared,9
+78213,2026-03,Information,NOR,19
+78213,2026-03,Injured/Sick Person,Cleared,4
+78213,2026-03,Injured/Sick Person,NOR,3
+78213,2026-03,Lewd Conduct,Cleared,1
+78213,2026-03,Lewd Conduct,NOR,9
+78213,2026-03,Mental Health Disturbance,Cleared,2
+78213,2026-03,Mental Health Disturbance,NOR,7
+78213,2026-03,Mental Health In Progress,Cleared,7
+78213,2026-03,Mental Health In Progress,NOR,1
+78213,2026-03,Mental Health Routine,Cleared,5
+78213,2026-03,Mental Health Routine,NOR,31
+78213,2026-03,Miscellaneous,Cleared,15
+78213,2026-03,Miscellaneous,NOR,38
+78213,2026-03,Missing Person - Endangered,Cleared,2
+78213,2026-03,Missing Person - Endangered,NOR,5
+78213,2026-03,Missing Person/Runaway,Cleared,2
+78213,2026-03,Missing Person/Runaway,NOR,4
+78213,2026-03,Narcotic Laws,Cancelled Call,1
+78213,2026-03,Narcotic Laws,NOR,5
+78213,2026-03,On Site Activity,Cancelled Call,1
+78213,2026-03,On Site Activity,Cleared,25
+78213,2026-03,On Site Activity,NOR,89
+78213,2026-03,Ordinance Violation,Cleared,2
+78213,2026-03,Ordinance Violation,NOR,5
+78213,2026-03,Overdose In Progress,Cleared,1
+78213,2026-03,Overdose In Progress,NOR,3
+78213,2026-03,Panhandler,NOR,5
+78213,2026-03,Patrol By,Cancelled Call,1
+78213,2026-03,Patrol By,NOR,52
+78213,2026-03,Property Found,Cleared,3
+78213,2026-03,Property Found,NOR,1
+78213,2026-03,Property Lost,Cleared,3
+78213,2026-03,Prowler,NOR,3
+78213,2026-03,Rape,Cleared,1
+78213,2026-03,Rape In Progress,Cleared,1
+78213,2026-03,Recovered Stolen Property,Cleared,5
+78213,2026-03,Recovered Stolen Property,NOR,2
+78213,2026-03,Robbery In Progress,Cleared,2
+78213,2026-03,Robbery of Individual Progres,Cleared,2
+78213,2026-03,SAPD Call - Emerg,Cleared,1
+78213,2026-03,SAPD Call - NonEmerg,Cleared,1
+78213,2026-03,SAPD Call - NonEmerg,NOR,1
+78213,2026-03,Sexual Offense-Child,Cleared,1
+78213,2026-03,Shooting,Cleared,2
+78213,2026-03,Shooting In Progress,Cleared,4
+78213,2026-03,Shooting In Progress,NOR,1
+78213,2026-03,Shoplifting,Cancelled Call,2
+78213,2026-03,Shoplifting,Cleared,9
+78213,2026-03,Shoplifting,NOR,1
+78213,2026-03,Shoplifting In Progress,Cancelled Call,1
+78213,2026-03,Shoplifting In Progress,Cleared,1
+78213,2026-03,Shot Fired/Heard,Cleared,41
+78213,2026-03,Shot Fired/Heard,NOR,36
+78213,2026-03,Shots Fired Just Occurred,Cleared,4
+78213,2026-03,Shots Fired Just Occurred,NOR,2
+78213,2026-03,Suicide In Progress,Cleared,5
+78213,2026-03,Suicide In Progress,NOR,3
+78213,2026-03,Suspicious Person,Cleared,10
+78213,2026-03,Suspicious Person,NOR,55
+78213,2026-03,Suspicious Person with Gun,Cleared,1
+78213,2026-03,Suspicious Person with Gun,NOR,2
+78213,2026-03,Suspicious Person with Knife,Cancelled Call,1
+78213,2026-03,Suspicious Vehicle,Cancelled Call,1
+78213,2026-03,Suspicious Vehicle,Cleared,5
+78213,2026-03,Suspicious Vehicle,NOR,22
+78213,2026-03,Suspicious Vehicle with Gun,NOR,2
+78213,2026-03,Theft,Cancelled Call,2
+78213,2026-03,Theft,Cleared,31
+78213,2026-03,Theft,NOR,12
+78213,2026-03,Theft In Progress,Cleared,2
+78213,2026-03,Theft In Progress,NOR,4
+78213,2026-03,Theft of Vehicle,Cancelled Call,2
+78213,2026-03,Theft of Vehicle,Cleared,9
+78213,2026-03,Theft of Vehicle,NOR,7
+78213,2026-03,Threats,Cancelled Call,1
+78213,2026-03,Threats,Cleared,10
+78213,2026-03,Threats,NOR,13
+78213,2026-03,Traffic Related,Cancelled Call,3
+78213,2026-03,Traffic Related,Cleared,19
+78213,2026-03,Traffic Related,NOR,206
+78213,2026-03,Traffic Stop,Cleared,2
+78213,2026-03,Traffic Stop,NOR,5
+78213,2026-03,Traffic Violation,Cleared,2
+78213,2026-03,Traffic Violation,NOR,18
+78213,2026-03,Violation of Protective Order,Cleared,3
+78213,2026-03,Violation of Protective Order,NOR,2
+78213,2026-03,Visitation Violation,NOR,3
+78213,2026-03,Wanted Person,Cancelled Call,1
+78213,2026-03,Wanted Person,Cleared,4
+78213,2026-03,Wanted Person,NOR,3
+78213,2026-03,Weapons,Cleared,1
+78213,2026-03,Welfare Check,Cancelled Call,2
+78213,2026-03,Welfare Check,Cleared,14
+78213,2026-03,Welfare Check,NOR,90
+78213,2026-04,911 Hang Up,Cancelled Call,30
+78213,2026-04,911 Hang Up,Cleared,30
+78213,2026-04,911 Hang Up,NOR,171
+78213,2026-04,Abandoned Vehicle,Cleared,1
+78213,2026-04,Abandoned Vehicle,NOR,21
+78213,2026-04,Accident Major,Cleared,15
+78213,2026-04,Accident Major,NOR,1
+78213,2026-04,Accident Minor,Cancelled Call,1
+78213,2026-04,Accident Minor,Cleared,27
+78213,2026-04,Accident Minor,NOR,22
+78213,2026-04,Accident Private Property,Cleared,7
+78213,2026-04,Accident Private Property,NOR,6
+78213,2026-04,Animal Bite in Progress,Cleared,3
+78213,2026-04,Animal Bite in Progress,NOR,2
+78213,2026-04,Animal Related,Cleared,3
+78213,2026-04,Animal Related,NOR,12
+78213,2026-04,Assault,Cleared,14
+78213,2026-04,Assault,NOR,5
+78213,2026-04,Assault In Progress,Cleared,34
+78213,2026-04,Assault In Progress,NOR,29
+78213,2026-04,Assist the Public,Cancelled Call,6
+78213,2026-04,Assist the Public,Cleared,4
+78213,2026-04,Assist the Public,NOR,22
+78213,2026-04,Automatic Crash Alert,Cleared,4
+78213,2026-04,Automatic Crash Alert,NOR,5
+78213,2026-04,Burglary,Cleared,9
+78213,2026-04,Burglary,NOR,3
+78213,2026-04,Burglary (In Progress),Cleared,7
+78213,2026-04,Burglary (In Progress),NOR,13
+78213,2026-04,Burglary Alarm,Cancelled Call,14
+78213,2026-04,Burglary Alarm,Cleared,1
+78213,2026-04,Burglary Alarm,NOR,56
+78213,2026-04,Burglary Vehicle,Cleared,38
+78213,2026-04,Burglary Vehicle,NOR,12
+78213,2026-04,Burglary Vehicle In Progress,Cleared,1
+78213,2026-04,CRT Follow Up,NOR,2
+78213,2026-04,Criminal Mischief,Cancelled Call,1
+78213,2026-04,Criminal Mischief,Cleared,5
+78213,2026-04,Criminal Mischief,NOR,2
+78213,2026-04,Criminal Mischief In Progres,Cleared,3
+78213,2026-04,Criminal Mischief In Progres,NOR,4
+78213,2026-04,Cutting In Progress,NOR,1
+78213,2026-04,DWI,Cleared,6
+78213,2026-04,DWI,NOR,2
+78213,2026-04,Disturbance,Cancelled Call,5
+78213,2026-04,Disturbance,Cleared,41
+78213,2026-04,Disturbance,NOR,167
+78213,2026-04,Disturbance (Gun Involved),Cleared,2
+78213,2026-04,Disturbance (Gun Involved),NOR,2
+78213,2026-04,Disturbance (Knife Involved),Cleared,4
+78213,2026-04,Disturbance (Knife Involved),NOR,2
+78213,2026-04,Disturbance Barking Dog,NOR,2
+78213,2026-04,Disturbance Family,Cancelled Call,1
+78213,2026-04,Disturbance Family,Cleared,26
+78213,2026-04,Disturbance Family,NOR,40
+78213,2026-04,Disturbance Family Gun Inv,Cleared,1
+78213,2026-04,Disturbance Loud Music,Cancelled Call,4
+78213,2026-04,Disturbance Loud Music,Cleared,7
+78213,2026-04,Disturbance Loud Music,NOR,70
+78213,2026-04,Disturbance Neighbor,Cleared,4
+78213,2026-04,Disturbance Neighbor,NOR,8
+78213,2026-04,Family Violence,Cleared,5
+78213,2026-04,Family Violence,NOR,2
+78213,2026-04,Family Violence Gun Inv,Cleared,1
+78213,2026-04,Fight,Cleared,6
+78213,2026-04,Fight,NOR,5
+78213,2026-04,Fight Gun Involved,NOR,1
+78213,2026-04,Fire,NOR,1
+78213,2026-04,Forgery,Cleared,2
+78213,2026-04,Forgery,NOR,2
+78213,2026-04,Forgery In Progress,Cleared,1
+78213,2026-04,High Water,NOR,1
+78213,2026-04,Holdup Alarm In Progress,NOR,1
+78213,2026-04,Holdup Alarm Res In Progress,NOR,3
+78213,2026-04,Homeless Camp,NOR,5
+78213,2026-04,Homeless Related,Cleared,2
+78213,2026-04,Homeless Related,NOR,21
+78213,2026-04,Homeless Welfare Check,NOR,2
+78213,2026-04,ID Theft,Cleared,3
+78213,2026-04,ID Theft,NOR,5
+78213,2026-04,Information,Cancelled Call,1
+78213,2026-04,Information,Cleared,9
+78213,2026-04,Information,NOR,21
+78213,2026-04,Injured/Sick Person,Cleared,4
+78213,2026-04,Injured/Sick Person,NOR,4
+78213,2026-04,Lewd Conduct,Cleared,3
+78213,2026-04,Lewd Conduct,NOR,1
+78213,2026-04,Liquor Law Violation,NOR,1
+78213,2026-04,Mental Health Disturbance,Cleared,4
+78213,2026-04,Mental Health Disturbance,NOR,13
+78213,2026-04,Mental Health In Progress,Cleared,2
+78213,2026-04,Mental Health In Progress,NOR,5
+78213,2026-04,Mental Health Routine,Cancelled Call,1
+78213,2026-04,Mental Health Routine,Cleared,1
+78213,2026-04,Mental Health Routine,NOR,22
+78213,2026-04,Miscellaneous,Cancelled Call,1
+78213,2026-04,Miscellaneous,Cleared,15
+78213,2026-04,Miscellaneous,NOR,40
+78213,2026-04,Missing Person - Endangered,Cleared,2
+78213,2026-04,Missing Person - Endangered,NOR,4
+78213,2026-04,Missing Person/Runaway,Cancelled Call,2
+78213,2026-04,Missing Person/Runaway,Cleared,6
+78213,2026-04,Missing Person/Runaway,NOR,6
+78213,2026-04,Narcotic Laws,Cleared,3
+78213,2026-04,Narcotic Laws,NOR,4
+78213,2026-04,Officer In Trouble In Progres,NOR,1
+78213,2026-04,On Site Activity,Cancelled Call,1
+78213,2026-04,On Site Activity,Cleared,22
+78213,2026-04,On Site Activity,NOR,72
+78213,2026-04,Ordinance Violation,NOR,1
+78213,2026-04,Overdose In Progress,Cleared,3
+78213,2026-04,Overdose In Progress,NOR,1
+78213,2026-04,Panhandler,NOR,6
+78213,2026-04,Patrol By,NOR,34
+78213,2026-04,Property Found,Cleared,6
+78213,2026-04,Property Found,NOR,1
+78213,2026-04,Property Lost,Cleared,1
+78213,2026-04,Property Lost,NOR,3
+78213,2026-04,Prowler,Cleared,1
+78213,2026-04,Prowler,NOR,1
+78213,2026-04,Rape,Cleared,1
+78213,2026-04,Recovered Stolen Property,Cancelled Call,1
+78213,2026-04,Recovered Stolen Property,Cleared,4
+78213,2026-04,Recovered Stolen Property,NOR,3
+78213,2026-04,Robbery of Individual,Cleared,1
+78213,2026-04,Robbery of Individual,NOR,1
+78213,2026-04,Robbery of Individual Progres,Cleared,2
+78213,2026-04,Robbery of Individual Progres,NOR,1
+78213,2026-04,SAPD Call - Emerg,Cancelled Call,1
+78213,2026-04,SAPD Call - Emerg,Cleared,3
+78213,2026-04,SAPD Call - Emerg,NOR,1
+78213,2026-04,SAPD Call - NonEmerg,NOR,4
+78213,2026-04,Sexual Offense-Child,Cleared,2
+78213,2026-04,Shooting,Cleared,2
+78213,2026-04,Shooting In Progress,Cleared,5
+78213,2026-04,Shooting In Progress,NOR,1
+78213,2026-04,Shoplifting,Cancelled Call,1
+78213,2026-04,Shoplifting,Cleared,18
+78213,2026-04,Shoplifting,NOR,3
+78213,2026-04,Shoplifting In Progress,Cleared,5
+78213,2026-04,Shot Fired/Heard,Cancelled Call,1
+78213,2026-04,Shot Fired/Heard,Cleared,34
+78213,2026-04,Shot Fired/Heard,NOR,34
+78213,2026-04,Shots Fired Just Occurred,Cleared,1
+78213,2026-04,Shots Fired Just Occurred,NOR,4
+78213,2026-04,Suicide In Progress,Cleared,2
+78213,2026-04,Suicide In Progress,NOR,1
+78213,2026-04,Suspicious Person,Cleared,10
+78213,2026-04,Suspicious Person,NOR,63
+78213,2026-04,Suspicious Person with Gun,NOR,1
+78213,2026-04,Suspicious Person with Knife,NOR,1
+78213,2026-04,Suspicious Vehicle,Cancelled Call,1
+78213,2026-04,Suspicious Vehicle,Cleared,1
+78213,2026-04,Suspicious Vehicle,NOR,33
+78213,2026-04,Theft,Cancelled Call,1
+78213,2026-04,Theft,Cleared,29
+78213,2026-04,Theft,NOR,22
+78213,2026-04,Theft In Progress,Cleared,7
+78213,2026-04,Theft In Progress,NOR,5
+78213,2026-04,Theft of Vehicle,Cleared,11
+78213,2026-04,Theft of Vehicle,NOR,5
+78213,2026-04,Theft of Vehicle In Progress,Cleared,1
+78213,2026-04,Threats,Cancelled Call,2
+78213,2026-04,Threats,Cleared,6
+78213,2026-04,Threats,NOR,11
+78213,2026-04,Threats Bomb,NOR,1
+78213,2026-04,Traffic Related,Cancelled Call,2
+78213,2026-04,Traffic Related,Cleared,14
+78213,2026-04,Traffic Related,NOR,129
+78213,2026-04,Traffic Stop,NOR,2
+78213,2026-04,Traffic Violation,Cleared,3
+78213,2026-04,Traffic Violation,NOR,20
+78213,2026-04,Violation of Protective Order,Cleared,2
+78213,2026-04,Visitation Violation,NOR,1
+78213,2026-04,Wanted Person,Cleared,3
+78213,2026-04,Wanted Person,NOR,4
+78213,2026-04,Welfare Check,Cancelled Call,2
+78213,2026-04,Welfare Check,Cleared,11
+78213,2026-04,Welfare Check,NOR,75
+78213,2026-04,Wrong Way Driver,Cleared,1
+78213,2026-05,911 Hang Up,Cancelled Call,24
+78213,2026-05,911 Hang Up,Cleared,46
+78213,2026-05,911 Hang Up,NOR,167
+78213,2026-05,Abandoned Vehicle,Cancelled Call,1
+78213,2026-05,Abandoned Vehicle,Cleared,1
+78213,2026-05,Abandoned Vehicle,NOR,20
+78213,2026-05,Accident Major,Cleared,35
+78213,2026-05,Accident Major,NOR,6
+78213,2026-05,Accident Minor,Cancelled Call,2
+78213,2026-05,Accident Minor,Cleared,54
+78213,2026-05,Accident Minor,NOR,30
+78213,2026-05,Accident Minor Officer,Cleared,1
+78213,2026-05,Accident Private Property,Cleared,6
+78213,2026-05,Accident Private Property,NOR,10
+78213,2026-05,Animal Bite in Progress,Cleared,4
+78213,2026-05,Animal Related,Cancelled Call,1
+78213,2026-05,Animal Related,Cleared,3
+78213,2026-05,Animal Related,NOR,16
+78213,2026-05,Assault,Cleared,10
+78213,2026-05,Assault,NOR,4
+78213,2026-05,Assault In Progress,Cleared,39
+78213,2026-05,Assault In Progress,NOR,22
+78213,2026-05,Assist the Public,Cancelled Call,3
+78213,2026-05,Assist the Public,Cleared,5
+78213,2026-05,Assist the Public,NOR,41
+78213,2026-05,Automatic Crash Alert,Cancelled Call,1
+78213,2026-05,Automatic Crash Alert,Cleared,3
+78213,2026-05,Automatic Crash Alert,NOR,2
+78213,2026-05,Burglary,Cleared,11
+78213,2026-05,Burglary,NOR,5
+78213,2026-05,Burglary (In Progress),Cleared,3
+78213,2026-05,Burglary (In Progress),NOR,9
+78213,2026-05,Burglary Alarm,Cancelled Call,8
+78213,2026-05,Burglary Alarm,Cleared,4
+78213,2026-05,Burglary Alarm,NOR,45
+78213,2026-05,Burglary Vehicle,Cancelled Call,2
+78213,2026-05,Burglary Vehicle,Cleared,9
+78213,2026-05,Burglary Vehicle,NOR,6
+78213,2026-05,Burglary Vehicle In Progress,Cleared,1
+78213,2026-05,CRT Follow Up,Cleared,1
+78213,2026-05,Child Locked in Vehicle,NOR,2
+78213,2026-05,Criminal Mischief,Cleared,7
+78213,2026-05,Criminal Mischief,NOR,6
+78213,2026-05,Criminal Mischief In Progres,Cleared,3
+78213,2026-05,Criminal Mischief In Progres,NOR,5
+78213,2026-05,Cutting In Progress,Cleared,5
+78213,2026-05,Cutting In Progress,NOR,2
+78213,2026-05,DOA,Cleared,1
+78213,2026-05,DWI,Cleared,7
+78213,2026-05,DWI,NOR,3
+78213,2026-05,Disturbance,Cancelled Call,3
+78213,2026-05,Disturbance,Cleared,58
+78213,2026-05,Disturbance,NOR,184
+78213,2026-05,Disturbance (Gun Involved),Cleared,9
+78213,2026-05,Disturbance (Gun Involved),NOR,2
+78213,2026-05,Disturbance (Knife Involved),Cleared,1
+78213,2026-05,Disturbance (Knife Involved),NOR,1
+78213,2026-05,Disturbance Barking Dog,NOR,2
+78213,2026-05,Disturbance Child Protect Serv,NOR,2
+78213,2026-05,Disturbance Family,Cleared,7
+78213,2026-05,Disturbance Family,NOR,38
+78213,2026-05,Disturbance Family Gun Inv,Cleared,1
+78213,2026-05,Disturbance Fireworks,NOR,1
+78213,2026-05,Disturbance Loud Music,Cancelled Call,3
+78213,2026-05,Disturbance Loud Music,Cleared,6
+78213,2026-05,Disturbance Loud Music,NOR,57
+78213,2026-05,Disturbance Neighbor,Cleared,3
+78213,2026-05,Disturbance Neighbor,NOR,21
+78213,2026-05,Drunk,NOR,2
+78213,2026-05,Family Violence,Cancelled Call,1
+78213,2026-05,Family Violence,Cleared,5
+78213,2026-05,Family Violence,NOR,1
+78213,2026-05,Fight,Cleared,6
+78213,2026-05,Fight,NOR,6
+78213,2026-05,Fire,Cleared,1
+78213,2026-05,Fire,NOR,3
+78213,2026-05,Forgery,Cleared,1
+78213,2026-05,Forgery,NOR,1
+78213,2026-05,Holdup Alarm In Progress,NOR,1
+78213,2026-05,Holdup Alarm Res In Progress,Cancelled Call,1
+78213,2026-05,Holdup Alarm Res In Progress,Cleared,1
+78213,2026-05,Holdup Alarm Res In Progress,NOR,3
+78213,2026-05,Homeless Camp,NOR,4
+78213,2026-05,Homeless Related,Cleared,2
+78213,2026-05,Homeless Related,NOR,21
+78213,2026-05,Homeless Welfare Check,NOR,1
+78213,2026-05,ID Theft,Cleared,2
+78213,2026-05,ID Theft,NOR,8
+78213,2026-05,Information,Cleared,10
+78213,2026-05,Information,NOR,34
+78213,2026-05,Injured/Sick Person,Cancelled Call,2
+78213,2026-05,Injured/Sick Person,Cleared,2
+78213,2026-05,Injured/Sick Person,NOR,5
+78213,2026-05,Lewd Conduct,Cleared,1
+78213,2026-05,Lewd Conduct,NOR,1
+78213,2026-05,Liquor Law Violation,Cleared,1
+78213,2026-05,Liquor Law Violation,NOR,1
+78213,2026-05,Mental Health Disturbance,Cleared,2
+78213,2026-05,Mental Health Disturbance,NOR,12
+78213,2026-05,Mental Health In Progress,Cleared,6
+78213,2026-05,Mental Health In Progress,NOR,3
+78213,2026-05,Mental Health Routine,Cancelled Call,2
+78213,2026-05,Mental Health Routine,Cleared,2
+78213,2026-05,Mental Health Routine,NOR,27
+78213,2026-05,Miscellaneous,Cancelled Call,3
+78213,2026-05,Miscellaneous,Cleared,22
+78213,2026-05,Miscellaneous,NOR,46
+78213,2026-05,Missing Person - Endangered,NOR,4
+78213,2026-05,Missing Person/Runaway,Cleared,8
+78213,2026-05,Missing Person/Runaway,NOR,11
+78213,2026-05,Narcotic Laws,Cleared,1
+78213,2026-05,On Site Activity,Cleared,27
+78213,2026-05,On Site Activity,NOR,77
+78213,2026-05,Ordinance Violation,Cleared,1
+78213,2026-05,Ordinance Violation,NOR,4
+78213,2026-05,Panhandler,Cleared,1
+78213,2026-05,Panhandler,NOR,1
+78213,2026-05,Patrol By,NOR,47
+78213,2026-05,Property Found,NOR,2
+78213,2026-05,Property Lost,Cleared,3
+78213,2026-05,Property Lost,NOR,2
+78213,2026-05,Prowler,NOR,3
+78213,2026-05,Rape,Cleared,1
+78213,2026-05,Rape In Progress,Cleared,1
+78213,2026-05,Recovered Stolen Property,Cleared,4
+78213,2026-05,Robbery In Progress,Cleared,2
+78213,2026-05,Robbery of Individual,Cleared,1
+78213,2026-05,Robbery of Individual Progres,Cleared,2
+78213,2026-05,SAPD Call - Emerg,Cleared,4
+78213,2026-05,SAPD Call - Emerg,NOR,2
+78213,2026-05,SAPD Call - NonEmerg,Cleared,1
+78213,2026-05,SAPD Call - NonEmerg,NOR,1
+78213,2026-05,Sexual Offense-Child,Cleared,1
+78213,2026-05,Sexual Offense-Child,NOR,1
+78213,2026-05,Shooting,Cleared,5
+78213,2026-05,Shooting,NOR,2
+78213,2026-05,Shooting In Progress,Cleared,8
+78213,2026-05,Shoplifting,Cancelled Call,1
+78213,2026-05,Shoplifting,Cleared,21
+78213,2026-05,Shoplifting In Progress,Cleared,4
+78213,2026-05,Shot Fired/Heard,Cleared,43
+78213,2026-05,Shot Fired/Heard,NOR,24
+78213,2026-05,Shots Fired Just Occurred,Cleared,3
+78213,2026-05,Shots Fired Just Occurred,NOR,1
+78213,2026-05,Suicide,NOR,1
+78213,2026-05,Suicide In Progress,Cleared,1
+78213,2026-05,Suicide In Progress,NOR,2
+78213,2026-05,Suspicious Person,Cancelled Call,2
+78213,2026-05,Suspicious Person,Cleared,17
+78213,2026-05,Suspicious Person,NOR,50
+78213,2026-05,Suspicious Person with Gun,Cleared,1
+78213,2026-05,Suspicious Person with Gun,NOR,1
+78213,2026-05,Suspicious Person with Knife,NOR,2
+78213,2026-05,Suspicious Vehicle,Cancelled Call,2
+78213,2026-05,Suspicious Vehicle,Cleared,3
+78213,2026-05,Suspicious Vehicle,NOR,35
+78213,2026-05,Suspicious Vehicle with Gun,Cleared,1
+78213,2026-05,Suspicious Vehicle with Gun,NOR,1
+78213,2026-05,Theft,Cancelled Call,3
+78213,2026-05,Theft,Cleared,35
+78213,2026-05,Theft,NOR,21
+78213,2026-05,Theft In Progress,Cleared,9
+78213,2026-05,Theft In Progress,NOR,2
+78213,2026-05,Theft of Vehicle,Cancelled Call,2
+78213,2026-05,Theft of Vehicle,Cleared,7
+78213,2026-05,Theft of Vehicle,NOR,3
+78213,2026-05,Threats,Cleared,10
+78213,2026-05,Threats,NOR,13
+78213,2026-05,Traffic Related,Cancelled Call,2
+78213,2026-05,Traffic Related,Cleared,12
+78213,2026-05,Traffic Related,NOR,172
+78213,2026-05,Traffic Stop,Cleared,5
+78213,2026-05,Traffic Stop,NOR,9
+78213,2026-05,Traffic Violation,Cancelled Call,2
+78213,2026-05,Traffic Violation,NOR,22
+78213,2026-05,Vice,Cleared,1
+78213,2026-05,Vice,NOR,1
+78213,2026-05,Violation of Protective Order,Cleared,7
+78213,2026-05,Wanted Person,Cleared,2
+78213,2026-05,Wanted Person,NOR,3
+78213,2026-05,Welfare Check,Cancelled Call,5
+78213,2026-05,Welfare Check,Cleared,8
+78213,2026-05,Welfare Check,NOR,89
+78213,2026-06,911 Hang Up,Cancelled Call,21
+78213,2026-06,911 Hang Up,Cleared,27
+78213,2026-06,911 Hang Up,NOR,150
+78213,2026-06,Abandoned Vehicle,Cleared,4
+78213,2026-06,Abandoned Vehicle,NOR,23
+78213,2026-06,Accident Major,Cleared,19
+78213,2026-06,Accident Major,NOR,7
+78213,2026-06,Accident Minor,Cancelled Call,3
+78213,2026-06,Accident Minor,Cleared,41
+78213,2026-06,Accident Minor,NOR,32
+78213,2026-06,Accident Private Property,Cancelled Call,1
+78213,2026-06,Accident Private Property,Cleared,9
+78213,2026-06,Accident Private Property,NOR,7
+78213,2026-06,Animal Bite,Cleared,1
+78213,2026-06,Animal Bite in Progress,Cleared,3
+78213,2026-06,Animal Related,Cancelled Call,2
+78213,2026-06,Animal Related,Cleared,1
+78213,2026-06,Animal Related,NOR,17
+78213,2026-06,Assault,Cancelled Call,1
+78213,2026-06,Assault,Cleared,11
+78213,2026-06,Assault,NOR,3
+78213,2026-06,Assault In Progress,Cleared,38
+78213,2026-06,Assault In Progress,NOR,18
+78213,2026-06,Assist the Public,Cancelled Call,2
+78213,2026-06,Assist the Public,Cleared,4
+78213,2026-06,Assist the Public,NOR,39
+78213,2026-06,Automatic Crash Alert,Cleared,2
+78213,2026-06,Automatic Crash Alert,NOR,1
+78213,2026-06,Burglary,Cleared,12
+78213,2026-06,Burglary,NOR,8
+78213,2026-06,Burglary (In Progress),Cleared,7
+78213,2026-06,Burglary (In Progress),NOR,7
+78213,2026-06,Burglary Alarm,Cancelled Call,8
+78213,2026-06,Burglary Alarm,Cleared,3
+78213,2026-06,Burglary Alarm,NOR,62
+78213,2026-06,Burglary Vehicle,Cleared,16
+78213,2026-06,Burglary Vehicle,NOR,3
+78213,2026-06,Burglary Vehicle In Progress,Cleared,7
+78213,2026-06,Burglary Vehicle In Progress,NOR,3
+78213,2026-06,CRT Follow Up,Cleared,3
+78213,2026-06,Child Locked in Vehicle,NOR,1
+78213,2026-06,Criminal Mischief,Cleared,5
+78213,2026-06,Criminal Mischief,NOR,10
+78213,2026-06,Criminal Mischief In Progres,Cleared,4
+78213,2026-06,Criminal Mischief In Progres,NOR,5
+78213,2026-06,Cutting,Cleared,1
+78213,2026-06,Cutting In Progress,Cleared,2
+78213,2026-06,Cutting In Progress,NOR,1
+78213,2026-06,DOA,Cleared,1
+78213,2026-06,DWI,Cleared,4
+78213,2026-06,DWI,NOR,1
+78213,2026-06,Disturbance,Cancelled Call,3
+78213,2026-06,Disturbance,Cleared,57
+78213,2026-06,Disturbance,NOR,177
+78213,2026-06,Disturbance (Gun Involved),Cleared,4
+78213,2026-06,Disturbance (Gun Involved),NOR,3
+78213,2026-06,Disturbance (Knife Involved),Cleared,6
+78213,2026-06,Disturbance (Knife Involved),NOR,2
+78213,2026-06,Disturbance Child Protect Serv,NOR,1
+78213,2026-06,Disturbance Family,Cancelled Call,1
+78213,2026-06,Disturbance Family,Cleared,17
+78213,2026-06,Disturbance Family,NOR,50
+78213,2026-06,Disturbance Fireworks,NOR,2
+78213,2026-06,Disturbance Loud Music,Cancelled Call,3
+78213,2026-06,Disturbance Loud Music,Cleared,5
+78213,2026-06,Disturbance Loud Music,NOR,85
+78213,2026-06,Disturbance Neighbor,Cleared,5
+78213,2026-06,Disturbance Neighbor,NOR,20
+78213,2026-06,Drunk,Cleared,1
+78213,2026-06,Drunk,NOR,4
+78213,2026-06,Family Violence,Cleared,4
+78213,2026-06,Family Violence,NOR,2
+78213,2026-06,Fight,Cleared,2
+78213,2026-06,Fight,NOR,6
+78213,2026-06,Fire,Cleared,1
+78213,2026-06,Fire,NOR,1
+78213,2026-06,High Water Rescue,Cleared,2
+78213,2026-06,Holdup Alarm Res In Progress,Cleared,1
+78213,2026-06,Holdup Alarm Res In Progress,NOR,1
+78213,2026-06,Homeless Camp,NOR,4
+78213,2026-06,Homeless Related,Cancelled Call,1
+78213,2026-06,Homeless Related,Cleared,3
+78213,2026-06,Homeless Related,NOR,17
+78213,2026-06,Homeless Welfare Check,NOR,1
+78213,2026-06,ID Theft,Cleared,3
+78213,2026-06,ID Theft,NOR,7
+78213,2026-06,Information,Cancelled Call,1
+78213,2026-06,Information,Cleared,9
+78213,2026-06,Information,NOR,22
+78213,2026-06,Injured/Sick Person,Cleared,4
+78213,2026-06,Injured/Sick Person,NOR,3
+78213,2026-06,Lewd Conduct,Cleared,4
+78213,2026-06,Lewd Conduct,NOR,3
+78213,2026-06,Mental Health Disturbance,Cleared,1
+78213,2026-06,Mental Health Disturbance,NOR,4
+78213,2026-06,Mental Health In Progress,Cleared,3
+78213,2026-06,Mental Health In Progress,NOR,4
+78213,2026-06,Mental Health Routine,Cancelled Call,2
+78213,2026-06,Mental Health Routine,Cleared,2
+78213,2026-06,Mental Health Routine,NOR,13
+78213,2026-06,Miscellaneous,Cleared,16
+78213,2026-06,Miscellaneous,NOR,45
+78213,2026-06,Missing Person - Endangered,Cleared,4
+78213,2026-06,Missing Person - Endangered,NOR,4
+78213,2026-06,Missing Person/Runaway,Cleared,8
+78213,2026-06,Missing Person/Runaway,NOR,7
+78213,2026-06,Narcotic Laws,NOR,4
+78213,2026-06,Officer In Trouble In Progres,Cleared,3
+78213,2026-06,On Site Activity,Cancelled Call,3
+78213,2026-06,On Site Activity,Cleared,27
+78213,2026-06,On Site Activity,NOR,94
+78213,2026-06,Ordinance Violation,Cleared,1
+78213,2026-06,Overdose In Progress,Cleared,2
+78213,2026-06,Panhandler,NOR,5
+78213,2026-06,Patrol By,Cleared,1
+78213,2026-06,Patrol By,NOR,50
+78213,2026-06,Property Found,Cleared,4
+78213,2026-06,Property Lost,Cancelled Call,1
+78213,2026-06,Property Lost,Cleared,1
+78213,2026-06,Property Lost,NOR,4
+78213,2026-06,Prowler,Cleared,1
+78213,2026-06,Prowler,NOR,1
+78213,2026-06,Rape,Cleared,2
+78213,2026-06,Rape,NOR,1
+78213,2026-06,Recovered Stolen Property,Cleared,3
+78213,2026-06,Recovered Stolen Property,NOR,5
+78213,2026-06,Robbery,Cleared,1
+78213,2026-06,Robbery of Individual Progres,Cleared,4
+78213,2026-06,Robbery of Individual Progres,NOR,1
+78213,2026-06,SAPD Call - Emerg,Cleared,2
+78213,2026-06,SAPD Call - Emerg,NOR,2
+78213,2026-06,SAPD Call - NonEmerg,Cleared,1
+78213,2026-06,Sexual Offense-Child,Cleared,3
+78213,2026-06,Shooting,Cleared,3
+78213,2026-06,Shooting,NOR,1
+78213,2026-06,Shooting In Progress,Cleared,4
+78213,2026-06,Shooting In Progress,NOR,1
+78213,2026-06,Shoplifting,Cancelled Call,1
+78213,2026-06,Shoplifting,Cleared,27
+78213,2026-06,Shoplifting,NOR,1
+78213,2026-06,Shoplifting In Progress,Cleared,5
+78213,2026-06,Shot Fired/Heard,Cleared,34
+78213,2026-06,Shot Fired/Heard,NOR,26
+78213,2026-06,Shots Fired Just Occurred,Cleared,5
+78213,2026-06,Shots Fired Just Occurred,NOR,4
+78213,2026-06,Suicide In Progress,Cleared,4
+78213,2026-06,Suspicious Person,Cleared,10
+78213,2026-06,Suspicious Person,NOR,62
+78213,2026-06,Suspicious Person with Gun,Cleared,1
+78213,2026-06,Suspicious Person with Gun,NOR,4
+78213,2026-06,Suspicious Vehicle,Cancelled Call,1
+78213,2026-06,Suspicious Vehicle,Cleared,2
+78213,2026-06,Suspicious Vehicle,NOR,28
+78213,2026-06,Theft,Cancelled Call,1
+78213,2026-06,Theft,Cleared,21
+78213,2026-06,Theft,NOR,18
+78213,2026-06,Theft In Progress,Cleared,6
+78213,2026-06,Theft In Progress,NOR,1
+78213,2026-06,Theft of Vehicle,Cancelled Call,4
+78213,2026-06,Theft of Vehicle,Cleared,19
+78213,2026-06,Theft of Vehicle,NOR,11
+78213,2026-06,Theft of Vehicle In Progress,Cleared,1
+78213,2026-06,Threats,Cleared,10
+78213,2026-06,Threats,NOR,13
+78213,2026-06,Traffic Related,Cancelled Call,1
+78213,2026-06,Traffic Related,Cleared,14
+78213,2026-06,Traffic Related,NOR,138
+78213,2026-06,Traffic Stop,Cleared,2
+78213,2026-06,Traffic Stop,NOR,2
+78213,2026-06,Traffic Violation,Cancelled Call,1
+78213,2026-06,Traffic Violation,Cleared,1
+78213,2026-06,Traffic Violation,NOR,23
+78213,2026-06,Visitation Violation,NOR,2
+78213,2026-06,Wanted Person,Cancelled Call,2
+78213,2026-06,Wanted Person,Cleared,4
+78213,2026-06,Wanted Person,NOR,5
+78213,2026-06,Welfare Check,Cancelled Call,3
+78213,2026-06,Welfare Check,Cleared,11
+78213,2026-06,Welfare Check,NOR,85
+78213,2026-07,911 Hang Up,Cancelled Call,28
+78213,2026-07,911 Hang Up,Cleared,51
+78213,2026-07,911 Hang Up,NOR,136
+78213,2026-07,ARSON RESPONSE,Cancelled Call,1
+78213,2026-07,Abandoned Vehicle,Cleared,2
+78213,2026-07,Abandoned Vehicle,NOR,33
+78213,2026-07,Accident Major,Cleared,29
+78213,2026-07,Accident Major,NOR,1
+78213,2026-07,Accident Minor,Cancelled Call,1
+78213,2026-07,Accident Minor,Cleared,29
+78213,2026-07,Accident Minor,NOR,13
+78213,2026-07,Accident Private Property,Cancelled Call,1
+78213,2026-07,Accident Private Property,Cleared,6
+78213,2026-07,Accident Private Property,NOR,4
+78213,2026-07,Animal Bite,NOR,1
+78213,2026-07,Animal Bite in Progress,Cleared,1
+78213,2026-07,Animal Bite in Progress,NOR,1
+78213,2026-07,Animal Related,Cleared,7
+78213,2026-07,Animal Related,NOR,20
+78213,2026-07,Assault,Cleared,3
+78213,2026-07,Assault,NOR,3
+78213,2026-07,Assault In Progress,Cleared,39
+78213,2026-07,Assault In Progress,NOR,13
+78213,2026-07,Assist the Public,Cancelled Call,7
+78213,2026-07,Assist the Public,Cleared,8
+78213,2026-07,Assist the Public,NOR,18
+78213,2026-07,Automatic Crash Alert,Cleared,2
+78213,2026-07,Automatic Crash Alert,NOR,1
+78213,2026-07,Burglary,Cleared,7
+78213,2026-07,Burglary,NOR,4
+78213,2026-07,Burglary (In Progress),Cleared,10
+78213,2026-07,Burglary (In Progress),NOR,6
+78213,2026-07,Burglary Alarm,Cancelled Call,10
+78213,2026-07,Burglary Alarm,Cleared,3
+78213,2026-07,Burglary Alarm,NOR,42
+78213,2026-07,Burglary Vehicle,Cleared,12
+78213,2026-07,Burglary Vehicle,NOR,9
+78213,2026-07,Burglary Vehicle In Progress,Cleared,3
+78213,2026-07,Burglary Vehicle In Progress,NOR,1
+78213,2026-07,Criminal Mischief,Cleared,15
+78213,2026-07,Criminal Mischief,NOR,6
+78213,2026-07,Criminal Mischief In Progres,Cleared,3
+78213,2026-07,Criminal Mischief In Progres,NOR,4
+78213,2026-07,Cutting In Progress,Cleared,1
+78213,2026-07,DOA,Cleared,5
+78213,2026-07,DWI,Cleared,4
+78213,2026-07,DWI,NOR,2
+78213,2026-07,Disturbance,Cancelled Call,2
+78213,2026-07,Disturbance,Cleared,54
+78213,2026-07,Disturbance,NOR,163
+78213,2026-07,Disturbance (Gun Involved),Cleared,3
+78213,2026-07,Disturbance (Gun Involved),NOR,4
+78213,2026-07,Disturbance (Knife Involved),Cleared,4
+78213,2026-07,Disturbance (Knife Involved),NOR,3
+78213,2026-07,Disturbance Barking Dog,Cleared,1
+78213,2026-07,Disturbance Barking Dog,NOR,4
+78213,2026-07,Disturbance Child Protect Serv,NOR,3
+78213,2026-07,Disturbance Family,Cleared,15
+78213,2026-07,Disturbance Family,NOR,42
+78213,2026-07,Disturbance Fireworks,Cancelled Call,1
+78213,2026-07,Disturbance Fireworks,Cleared,6
+78213,2026-07,Disturbance Fireworks,NOR,33
+78213,2026-07,Disturbance Loud Music,Cleared,4
+78213,2026-07,Disturbance Loud Music,NOR,58
+78213,2026-07,Disturbance Neighbor,Cleared,9
+78213,2026-07,Disturbance Neighbor,NOR,24
+78213,2026-07,Disturbance Neighbor Knife In,Cleared,3
+78213,2026-07,Drunk,NOR,1
+78213,2026-07,Family Violence,Cleared,2
+78213,2026-07,Family Violence,NOR,2
+78213,2026-07,Fight,Cleared,7
+78213,2026-07,Fight,NOR,5
+78213,2026-07,Fight Gun Involved,Cleared,1
+78213,2026-07,Fire,NOR,4
+78213,2026-07,Forgery,Cleared,2
+78213,2026-07,Forgery,NOR,2
+78213,2026-07,Holdup Alarm Res In Progress,NOR,3
+78213,2026-07,Homeless Camp,Cleared,1
+78213,2026-07,Homeless Camp,NOR,1
+78213,2026-07,Homeless Related,NOR,14
+78213,2026-07,ID Theft,Cleared,4
+78213,2026-07,ID Theft,NOR,3
+78213,2026-07,Information,Cleared,4
+78213,2026-07,Information,NOR,20
+78213,2026-07,Injured/Sick Person,Cleared,2
+78213,2026-07,Injured/Sick Person,NOR,6
+78213,2026-07,Lewd Conduct,Cleared,2
+78213,2026-07,Lewd Conduct,NOR,2
+78213,2026-07,Liquor Law Violation,NOR,2
+78213,2026-07,Mental Health Disturbance,Cancelled Call,1
+78213,2026-07,Mental Health Disturbance,Cleared,2
+78213,2026-07,Mental Health Disturbance,NOR,9
+78213,2026-07,Mental Health In Progress,Cleared,2
+78213,2026-07,Mental Health In Progress,NOR,2
+78213,2026-07,Mental Health Routine,Cancelled Call,1
+78213,2026-07,Mental Health Routine,Cleared,2
+78213,2026-07,Mental Health Routine,NOR,32
+78213,2026-07,Miscellaneous,Cancelled Call,2
+78213,2026-07,Miscellaneous,Cleared,12
+78213,2026-07,Miscellaneous,NOR,42
+78213,2026-07,Missing Person - Endangered,Cleared,3
+78213,2026-07,Missing Person - Endangered,NOR,4
+78213,2026-07,Missing Person/Runaway,Cleared,5
+78213,2026-07,Missing Person/Runaway,NOR,5
+78213,2026-07,Narcotic Laws,Cleared,1
+78213,2026-07,Narcotic Laws,NOR,7
+78213,2026-07,On Site Activity,Cleared,21
+78213,2026-07,On Site Activity,NOR,67
+78213,2026-07,Ordinance Violation,NOR,7
+78213,2026-07,Overdose In Progress,Cleared,2
+78213,2026-07,Overdose In Progress,NOR,1
+78213,2026-07,Panhandler,Cleared,2
+78213,2026-07,Panhandler,NOR,7
+78213,2026-07,Patrol By,NOR,27
+78213,2026-07,Property Found,Cleared,2
+78213,2026-07,Property Found,NOR,1
+78213,2026-07,Property Lost,Cleared,1
+78213,2026-07,Property Lost,NOR,1
+78213,2026-07,Prowler,Cleared,1
+78213,2026-07,Prowler,NOR,6
+78213,2026-07,Rape,NOR,1
+78213,2026-07,Rape In Progress,NOR,1
+78213,2026-07,Recovered Stolen Property,Cancelled Call,1
+78213,2026-07,Recovered Stolen Property,Cleared,2
+78213,2026-07,Recovered Stolen Property,NOR,3
+78213,2026-07,Robbery In Progress,Cleared,1
+78213,2026-07,Robbery In Progress,NOR,1
+78213,2026-07,Robbery of Individual,Cleared,1
+78213,2026-07,Robbery of Individual,NOR,1
+78213,2026-07,SAPD Call - Emerg,Cleared,9
+78213,2026-07,SAPD Call - Emerg,NOR,3
+78213,2026-07,SAPD Call - NonEmerg,Cleared,1
+78213,2026-07,SAPD Call - NonEmerg,NOR,2
+78213,2026-07,Sexual Offense-Child,Cleared,1
+78213,2026-07,Shooting,Cleared,1
+78213,2026-07,Shooting In Progress,Cleared,1
+78213,2026-07,Shoplifting,Cancelled Call,1
+78213,2026-07,Shoplifting,Cleared,18
+78213,2026-07,Shoplifting,NOR,3
+78213,2026-07,Shoplifting In Progress,Cleared,7
+78213,2026-07,Shot Fired/Heard,Cleared,22
+78213,2026-07,Shot Fired/Heard,NOR,31
+78213,2026-07,Shots Fired Just Occurred,NOR,3
+78213,2026-07,Suicide In Progress,Cleared,3
+78213,2026-07,Suicide In Progress,NOR,1
+78213,2026-07,Suspicious Person,Cancelled Call,1
+78213,2026-07,Suspicious Person,Cleared,4
+78213,2026-07,Suspicious Person,NOR,72
+78213,2026-07,Suspicious Person with Gun,Cleared,1
+78213,2026-07,Suspicious Person with Gun,NOR,4
+78213,2026-07,Suspicious Person with Knife,NOR,2
+78213,2026-07,Suspicious Vehicle,Cleared,4
+78213,2026-07,Suspicious Vehicle,NOR,34
+78213,2026-07,Theft,Cancelled Call,2
+78213,2026-07,Theft,Cleared,31
+78213,2026-07,Theft,NOR,18
+78213,2026-07,Theft In Progress,Cleared,2
+78213,2026-07,Theft In Progress,NOR,1
+78213,2026-07,Theft of Vehicle,Cancelled Call,3
+78213,2026-07,Theft of Vehicle,Cleared,9
+78213,2026-07,Theft of Vehicle,NOR,9
+78213,2026-07,Threats,Cleared,9
+78213,2026-07,Threats,NOR,8
+78213,2026-07,Traffic Related,Cleared,12
+78213,2026-07,Traffic Related,NOR,117
+78213,2026-07,Traffic Stop,Cleared,4
+78213,2026-07,Traffic Stop,NOR,5
+78213,2026-07,Traffic Violation,Cancelled Call,2
+78213,2026-07,Traffic Violation,Cleared,1
+78213,2026-07,Traffic Violation,NOR,19
+78213,2026-07,Vice,NOR,1
+78213,2026-07,Violation of Protective Order,Cleared,1
+78213,2026-07,Violation of Protective Order,NOR,1
+78213,2026-07,Visitation Violation,NOR,3
+78213,2026-07,Wanted Person,Cancelled Call,3
+78213,2026-07,Wanted Person,Cleared,4
+78213,2026-07,Wanted Person,NOR,4
+78213,2026-07,Welfare Check,Cancelled Call,3
+78213,2026-07,Welfare Check,Cleared,20
+78213,2026-07,Welfare Check,NOR,90
+78213,2026-08,911 Hang Up,Cancelled Call,22
+78213,2026-08,911 Hang Up,Cleared,64
+78213,2026-08,911 Hang Up,NOR,159
+78213,2026-08,ARSON RESPONSE,Cancelled Call,1
+78213,2026-08,Abandoned Vehicle,Cleared,1
+78213,2026-08,Abandoned Vehicle,NOR,17
+78213,2026-08,Accident Major,Cleared,21
+78213,2026-08,Accident Major,NOR,5
+78213,2026-08,Accident Minor,Cancelled Call,3
+78213,2026-08,Accident Minor,Cleared,48
+78213,2026-08,Accident Minor,NOR,23
+78213,2026-08,Accident Private Property,Cleared,5
+78213,2026-08,Accident Private Property,NOR,6
+78213,2026-08,Animal Bite in Progress,Cleared,1
+78213,2026-08,Animal Related,Cancelled Call,1
+78213,2026-08,Animal Related,Cleared,2
+78213,2026-08,Animal Related,NOR,11
+78213,2026-08,Assault,Cleared,11
+78213,2026-08,Assault,NOR,6
+78213,2026-08,Assault In Progress,Cancelled Call,1
+78213,2026-08,Assault In Progress,Cleared,32
+78213,2026-08,Assault In Progress,NOR,16
+78213,2026-08,Assist the Public,Cancelled Call,1
+78213,2026-08,Assist the Public,Cleared,9
+78213,2026-08,Assist the Public,NOR,26
+78213,2026-08,Automatic Crash Alert,Cleared,5
+78213,2026-08,Automatic Crash Alert,NOR,2
+78213,2026-08,Burglary,Cancelled Call,2
+78213,2026-08,Burglary,Cleared,10
+78213,2026-08,Burglary,NOR,5
+78213,2026-08,Burglary (In Progress),Cleared,4
+78213,2026-08,Burglary (In Progress),NOR,8
+78213,2026-08,Burglary Alarm,Cancelled Call,8
+78213,2026-08,Burglary Alarm,Cleared,2
+78213,2026-08,Burglary Alarm,NOR,49
+78213,2026-08,Burglary Vehicle,Cleared,22
+78213,2026-08,Burglary Vehicle,NOR,7
+78213,2026-08,Burglary Vehicle In Progress,Cleared,2
+78213,2026-08,Burglary Vehicle In Progress,NOR,2
+78213,2026-08,CRT Follow Up,Cleared,1
+78213,2026-08,CRT Follow Up,NOR,4
+78213,2026-08,Child Locked in Vehicle,NOR,1
+78213,2026-08,Criminal Mischief,Cleared,11
+78213,2026-08,Criminal Mischief,NOR,7
+78213,2026-08,Criminal Mischief In Progres,Cleared,4
+78213,2026-08,Criminal Mischief In Progres,NOR,4
+78213,2026-08,Cutting,NOR,1
+78213,2026-08,Cutting In Progress,Cleared,3
+78213,2026-08,Cutting In Progress,NOR,1
+78213,2026-08,DOA,Cleared,1
+78213,2026-08,DWI,Cleared,5
+78213,2026-08,DWI,NOR,4
+78213,2026-08,Disturbance,Cleared,55
+78213,2026-08,Disturbance,NOR,150
+78213,2026-08,Disturbance (Gun Involved),Cleared,7
+78213,2026-08,Disturbance (Gun Involved),NOR,4
+78213,2026-08,Disturbance (Knife Involved),Cleared,2
+78213,2026-08,Disturbance Barking Dog,NOR,2
+78213,2026-08,Disturbance Family,Cleared,21
+78213,2026-08,Disturbance Family,NOR,39
+78213,2026-08,Disturbance Family Knife Inv,Cleared,2
+78213,2026-08,Disturbance Fireworks,Cleared,2
+78213,2026-08,Disturbance Fireworks,NOR,2
+78213,2026-08,Disturbance Loud Music,Cancelled Call,3
+78213,2026-08,Disturbance Loud Music,Cleared,2
+78213,2026-08,Disturbance Loud Music,NOR,57
+78213,2026-08,Disturbance Neighbor,Cleared,1
+78213,2026-08,Disturbance Neighbor,NOR,13
+78213,2026-08,Drunk,NOR,1
+78213,2026-08,Family Violence,Cleared,4
+78213,2026-08,Fight,Cleared,3
+78213,2026-08,Fight,NOR,4
+78213,2026-08,Fight Knife Involved,Cleared,3
+78213,2026-08,Fire,Cancelled Call,1
+78213,2026-08,Fire,NOR,2
+78213,2026-08,Forgery,Cleared,1
+78213,2026-08,Forgery In Progress,Cleared,1
+78213,2026-08,Graffiti In Progress,NOR,1
+78213,2026-08,Holdup Alarm In Progress,NOR,5
+78213,2026-08,Homeless Camp,Cleared,1
+78213,2026-08,Homeless Camp,NOR,3
+78213,2026-08,Homeless Related,Cleared,2
+78213,2026-08,Homeless Related,NOR,19
+78213,2026-08,Homeless Welfare Check,NOR,1
+78213,2026-08,ID Theft,Cleared,1
+78213,2026-08,ID Theft,NOR,7
+78213,2026-08,Information,Cancelled Call,2
+78213,2026-08,Information,Cleared,10
+78213,2026-08,Information,NOR,31
+78213,2026-08,Injured/Sick Person,Cancelled Call,1
+78213,2026-08,Injured/Sick Person,Cleared,4
+78213,2026-08,Injured/Sick Person,NOR,3
+78213,2026-08,Lewd Conduct,NOR,5
+78213,2026-08,Mental Health Disturbance,Cleared,2
+78213,2026-08,Mental Health Disturbance,NOR,5
+78213,2026-08,Mental Health In Progress,Cleared,2
+78213,2026-08,Mental Health In Progress,NOR,5
+78213,2026-08,Mental Health Routine,NOR,16
+78213,2026-08,Miscellaneous,Cancelled Call,1
+78213,2026-08,Miscellaneous,Cleared,13
+78213,2026-08,Miscellaneous,NOR,45
+78213,2026-08,Missing Person - Endangered,Cleared,3
+78213,2026-08,Missing Person - Endangered,NOR,4
+78213,2026-08,Missing Person/Runaway,Cleared,7
+78213,2026-08,Missing Person/Runaway,NOR,7
+78213,2026-08,Narcotic Laws,Cleared,1
+78213,2026-08,Narcotic Laws,NOR,6
+78213,2026-08,Officer In Trouble In Progres,Cleared,1
+78213,2026-08,Officer In Trouble In Progres,NOR,1
+78213,2026-08,On Site Activity,Cleared,27
+78213,2026-08,On Site Activity,NOR,75
+78213,2026-08,Ordinance Violation,NOR,5
+78213,2026-08,Overdose,Cleared,1
+78213,2026-08,Overdose In Progress,Cleared,2
+78213,2026-08,Panhandler,Cleared,1
+78213,2026-08,Panhandler,NOR,8
+78213,2026-08,Patrol By,Cleared,1
+78213,2026-08,Patrol By,NOR,45
+78213,2026-08,Property Found,Cleared,4
+78213,2026-08,Property Found,NOR,1
+78213,2026-08,Property Lost,Cleared,2
+78213,2026-08,Property Lost,NOR,3
+78213,2026-08,Prowler,NOR,2
+78213,2026-08,Rape,NOR,2
+78213,2026-08,Recovered Stolen Property,Cleared,4
+78213,2026-08,Recovered Stolen Property,NOR,1
+78213,2026-08,SAPD Call - Emerg,Cleared,8
+78213,2026-08,SAPD Call - Emerg,NOR,2
+78213,2026-08,Sexual Offense-Child,Cleared,2
+78213,2026-08,Sexual Offense-Child,NOR,1
+78213,2026-08,Shooting,Cleared,2
+78213,2026-08,Shooting In Progress,Cleared,1
+78213,2026-08,Shooting In Progress,NOR,1
+78213,2026-08,Shoplifting,Cleared,5
+78213,2026-08,Shoplifting In Progress,Cleared,2
+78213,2026-08,Shot Fired/Heard,Cleared,15
+78213,2026-08,Shot Fired/Heard,NOR,20
+78213,2026-08,Shots Fired Just Occurred,Cleared,1
+78213,2026-08,Shots Fired Just Occurred,NOR,2
+78213,2026-08,Suicide In Progress,Cleared,7
+78213,2026-08,Suicide In Progress,NOR,5
+78213,2026-08,Suspicious Person,Cancelled Call,1
+78213,2026-08,Suspicious Person,Cleared,9
+78213,2026-08,Suspicious Person,NOR,40
+78213,2026-08,Suspicious Person with Gun,NOR,2
+78213,2026-08,Suspicious Person with Knife,NOR,3
+78213,2026-08,Suspicious Vehicle,Cancelled Call,2
+78213,2026-08,Suspicious Vehicle,Cleared,6
+78213,2026-08,Suspicious Vehicle,NOR,32
+78213,2026-08,Theft,Cancelled Call,1
+78213,2026-08,Theft,Cleared,21
+78213,2026-08,Theft,NOR,21
+78213,2026-08,Theft In Progress,Cleared,6
+78213,2026-08,Theft In Progress,NOR,3
+78213,2026-08,Theft of Vehicle,Cleared,11
+78213,2026-08,Theft of Vehicle,NOR,7
+78213,2026-08,Theft of Vehicle In Progress,Cleared,2
+78213,2026-08,Threats,Cleared,13
+78213,2026-08,Threats,NOR,6
+78213,2026-08,Traffic Related,Cancelled Call,1
+78213,2026-08,Traffic Related,Cleared,17
+78213,2026-08,Traffic Related,NOR,117
+78213,2026-08,Traffic Stop,Cleared,2
+78213,2026-08,Traffic Stop,NOR,5
+78213,2026-08,Traffic Violation,Cleared,1
+78213,2026-08,Traffic Violation,NOR,16
+78213,2026-08,Vice,NOR,2
+78213,2026-08,Violation of Protective Order,Cleared,2
+78213,2026-08,Violation of Protective Order,NOR,1
+78213,2026-08,Visitation Violation,Cleared,1
+78213,2026-08,Wanted Person,Cancelled Call,2
+78213,2026-08,Wanted Person,Cleared,2
+78213,2026-08,Wanted Person,NOR,3
+78213,2026-08,Welfare Check,Cancelled Call,2
+78213,2026-08,Welfare Check,Cleared,14
+78213,2026-08,Welfare Check,NOR,95
+78213,2026-08,Wrong Way Driver,Cleared,1
+78213,2026-08,Wrong Way Driver,NOR,1
+78213,2026-09,911 Hang Up,Cancelled Call,31
+78213,2026-09,911 Hang Up,Cleared,52
+78213,2026-09,911 Hang Up,NOR,130
+78213,2026-09,ARSON RESPONSE,Cancelled Call,1
+78213,2026-09,ARSON RESPONSE,Cleared,1
+78213,2026-09,Abandoned Vehicle,NOR,27
+78213,2026-09,Accident Major,Cleared,34
+78213,2026-09,Accident Major,NOR,5
+78213,2026-09,Accident Minor,Cancelled Call,3
+78213,2026-09,Accident Minor,Cleared,37
+78213,2026-09,Accident Minor,NOR,21
+78213,2026-09,Accident Private Property,Cleared,6
+78213,2026-09,Accident Private Property,NOR,1
+78213,2026-09,Animal Bite,NOR,2
+78213,2026-09,Animal Bite in Progress,Cleared,1
+78213,2026-09,Animal Related,Cancelled Call,2
+78213,2026-09,Animal Related,Cleared,1
+78213,2026-09,Animal Related,NOR,15
+78213,2026-09,Assault,Cancelled Call,2
+78213,2026-09,Assault,Cleared,12
+78213,2026-09,Assault,NOR,6
+78213,2026-09,Assault In Progress,Cancelled Call,1
+78213,2026-09,Assault In Progress,Cleared,30
+78213,2026-09,Assault In Progress,NOR,19
+78213,2026-09,Assist the Public,Cancelled Call,5
+78213,2026-09,Assist the Public,Cleared,8
+78213,2026-09,Assist the Public,NOR,25
+78213,2026-09,Automatic Crash Alert,Cleared,2
+78213,2026-09,Automatic Crash Alert,NOR,1
+78213,2026-09,Burglary,Cleared,11
+78213,2026-09,Burglary,NOR,4
+78213,2026-09,Burglary (In Progress),Cleared,3
+78213,2026-09,Burglary (In Progress),NOR,5
+78213,2026-09,Burglary Alarm,Cancelled Call,8
+78213,2026-09,Burglary Alarm,Cleared,1
+78213,2026-09,Burglary Alarm,NOR,36
+78213,2026-09,Burglary Vehicle,Cleared,8
+78213,2026-09,Burglary Vehicle,NOR,2
+78213,2026-09,Burglary Vehicle In Progress,Cleared,4
+78213,2026-09,Burglary Vehicle In Progress,NOR,3
+78213,2026-09,CRT Follow Up,Cleared,1
+78213,2026-09,CRT Follow Up,NOR,1
+78213,2026-09,Criminal Mischief,Cleared,6
+78213,2026-09,Criminal Mischief,NOR,6
+78213,2026-09,Criminal Mischief In Progres,Cleared,7
+78213,2026-09,Criminal Mischief In Progres,NOR,3
+78213,2026-09,Cutting In Progress,Cleared,2
+78213,2026-09,DOA,Cleared,1
+78213,2026-09,DWI,Cleared,4
+78213,2026-09,DWI,NOR,3
+78213,2026-09,Disturbance,Cancelled Call,1
+78213,2026-09,Disturbance,Cleared,47
+78213,2026-09,Disturbance,NOR,158
+78213,2026-09,Disturbance (Gun Involved),Cleared,2
+78213,2026-09,Disturbance (Gun Involved),NOR,2
+78213,2026-09,Disturbance (Knife Involved),Cleared,1
+78213,2026-09,Disturbance (Knife Involved),NOR,1
+78213,2026-09,Disturbance Family,Cleared,18
+78213,2026-09,Disturbance Family,NOR,32
+78213,2026-09,Disturbance Family Gun Inv,Cleared,2
+78213,2026-09,Disturbance Family Knife Inv,Cleared,1
+78213,2026-09,Disturbance Loud Music,Cleared,4
+78213,2026-09,Disturbance Loud Music,NOR,46
+78213,2026-09,Disturbance Neighbor,Cleared,4
+78213,2026-09,Disturbance Neighbor,NOR,5
+78213,2026-09,Disturbance Neighbor Gun Inv,NOR,1
+78213,2026-09,Drunk,Cleared,1
+78213,2026-09,Drunk,NOR,1
+78213,2026-09,Family Violence,Cleared,3
+78213,2026-09,Family Violence,NOR,2
+78213,2026-09,Fight,Cleared,3
+78213,2026-09,Fight,NOR,7
+78213,2026-09,Fight Knife Involved,Cleared,1
+78213,2026-09,Fight Knife Involved,NOR,1
+78213,2026-09,Fire,NOR,2
+78213,2026-09,Forgery,NOR,1
+78213,2026-09,Holdup Alarm In Progress,NOR,1
+78213,2026-09,Holdup Alarm Res In Progress,NOR,1
+78213,2026-09,Homeless Camp,NOR,2
+78213,2026-09,Homeless Related,Cleared,1
+78213,2026-09,Homeless Related,NOR,17
+78213,2026-09,Homeless Welfare Check,NOR,1
+78213,2026-09,ID Theft,Cleared,5
+78213,2026-09,ID Theft,NOR,3
+78213,2026-09,Information,Cleared,13
+78213,2026-09,Information,NOR,29
+78213,2026-09,Injured/Sick Person,Cleared,4
+78213,2026-09,Injured/Sick Person,NOR,1
+78213,2026-09,Lewd Conduct,Cancelled Call,1
+78213,2026-09,Lewd Conduct,Cleared,2
+78213,2026-09,Lewd Conduct,NOR,8
+78213,2026-09,Mental Health Disturbance,Cleared,2
+78213,2026-09,Mental Health Disturbance,NOR,9
+78213,2026-09,Mental Health In Progress,NOR,9
+78213,2026-09,Mental Health Routine,Cancelled Call,1
+78213,2026-09,Mental Health Routine,NOR,8
+78213,2026-09,Miscellaneous,Cleared,13
+78213,2026-09,Miscellaneous,NOR,35
+78213,2026-09,Missing Person - Endangered,Cleared,1
+78213,2026-09,Missing Person - Endangered,NOR,1
+78213,2026-09,Missing Person/Runaway,Cleared,5
+78213,2026-09,Missing Person/Runaway,NOR,5
+78213,2026-09,Narcotic Laws,Cleared,2
+78213,2026-09,Narcotic Laws,NOR,4
+78213,2026-09,On Site Activity,Cancelled Call,1
+78213,2026-09,On Site Activity,Cleared,23
+78213,2026-09,On Site Activity,NOR,77
+78213,2026-09,Ordinance Violation,NOR,6
+78213,2026-09,Overdose In Progress,Cleared,1
+78213,2026-09,Overdose In Progress,NOR,2
+78213,2026-09,Panhandler,NOR,2
+78213,2026-09,Patrol By,NOR,25
+78213,2026-09,Property Found,Cancelled Call,1
+78213,2026-09,Property Lost,Cleared,1
+78213,2026-09,Prowler,Cleared,1
+78213,2026-09,Prowler,NOR,3
+78213,2026-09,Recovered Stolen Property,Cleared,2
+78213,2026-09,Recovered Stolen Property,NOR,1
+78213,2026-09,Robbery In Progress,Cleared,2
+78213,2026-09,Robbery In Progress,NOR,1
+78213,2026-09,Robbery of Individual,Cleared,1
+78213,2026-09,Robbery of Individual Progres,Cleared,2
+78213,2026-09,SAPD Call - Emerg,Cleared,5
+78213,2026-09,SAPD Call - Emerg,NOR,7
+78213,2026-09,SAPD Call - NonEmerg,Cancelled Call,1
+78213,2026-09,Sexual Offense-Child,Cleared,3
+78213,2026-09,Shooting,Cleared,2
+78213,2026-09,Shooting In Progress,Cleared,6
+78213,2026-09,Shoplifting,Cancelled Call,1
+78213,2026-09,Shoplifting,Cleared,9
+78213,2026-09,Shoplifting,NOR,2
+78213,2026-09,Shoplifting In Progress,Cleared,3
+78213,2026-09,Shoplifting In Progress,NOR,1
+78213,2026-09,Shot Fired/Heard,Cleared,15
+78213,2026-09,Shot Fired/Heard,NOR,17
+78213,2026-09,Suicide In Progress,Cleared,4
+78213,2026-09,Suicide In Progress,NOR,6
+78213,2026-09,Suspicious Person,Cleared,11
+78213,2026-09,Suspicious Person,NOR,51
+78213,2026-09,Suspicious Person with Gun,NOR,3
+78213,2026-09,Suspicious Person with Knife,NOR,2
+78213,2026-09,Suspicious Vehicle,Cleared,1
+78213,2026-09,Suspicious Vehicle,NOR,30
+78213,2026-09,Suspicious Vehicle with Gun,NOR,1
+78213,2026-09,Theft,Cancelled Call,3
+78213,2026-09,Theft,Cleared,28
+78213,2026-09,Theft,NOR,10
+78213,2026-09,Theft In Progress,Cleared,4
+78213,2026-09,Theft of Vehicle,Cleared,4
+78213,2026-09,Theft of Vehicle,NOR,6
+78213,2026-09,Theft of Vehicle In Progress,Cleared,1
+78213,2026-09,Theft of Vehicle In Progress,NOR,3
+78213,2026-09,Threats,Cleared,17
+78213,2026-09,Threats,NOR,11
+78213,2026-09,Traffic Related,Cancelled Call,3
+78213,2026-09,Traffic Related,Cleared,17
+78213,2026-09,Traffic Related,NOR,114
+78213,2026-09,Traffic Stop,Cleared,2
+78213,2026-09,Traffic Stop,NOR,2
+78213,2026-09,Traffic Violation,Cancelled Call,1
+78213,2026-09,Traffic Violation,Cleared,1
+78213,2026-09,Traffic Violation,NOR,28
+78213,2026-09,Violation of Protective Order,Cleared,5
+78213,2026-09,Violation of Protective Order,NOR,3
+78213,2026-09,Visitation Violation,NOR,5
+78213,2026-09,Wanted Person,Cancelled Call,2
+78213,2026-09,Wanted Person,Cleared,4
+78213,2026-09,Wanted Person,NOR,1
+78213,2026-09,Welfare Check,Cancelled Call,7
+78213,2026-09,Welfare Check,Cleared,26
+78213,2026-09,Welfare Check,NOR,87
+78213,2026-10,911 Hang Up,Cancelled Call,24
+78213,2026-10,911 Hang Up,Cleared,54
+78213,2026-10,911 Hang Up,NOR,133
+78213,2026-10,Abandoned Vehicle,NOR,20
+78213,2026-10,Accident Major,Cancelled Call,2
+78213,2026-10,Accident Major,Cleared,39
+78213,2026-10,Accident Major,NOR,4
+78213,2026-10,Accident Minor,Cancelled Call,3
+78213,2026-10,Accident Minor,Cleared,44
+78213,2026-10,Accident Minor,NOR,27
+78213,2026-10,Accident Private Property,Cleared,2
+78213,2026-10,Accident Private Property,NOR,2
+78213,2026-10,Animal Bite in Progress,Cleared,1
+78213,2026-10,Animal Related,Cancelled Call,1
+78213,2026-10,Animal Related,Cleared,3
+78213,2026-10,Animal Related,NOR,14
+78213,2026-10,Assault,Cleared,5
+78213,2026-10,Assault,NOR,6
+78213,2026-10,Assault In Progress,Cleared,39
+78213,2026-10,Assault In Progress,NOR,16
+78213,2026-10,Assist the Public,Cancelled Call,1
+78213,2026-10,Assist the Public,Cleared,5
+78213,2026-10,Assist the Public,NOR,23
+78213,2026-10,Automatic Crash Alert,Cleared,4
+78213,2026-10,Automatic Crash Alert,NOR,2
+78213,2026-10,Burglary,Cleared,11
+78213,2026-10,Burglary,NOR,7
+78213,2026-10,Burglary (In Progress),Cleared,3
+78213,2026-10,Burglary (In Progress),NOR,14
+78213,2026-10,Burglary Alarm,Cancelled Call,9
+78213,2026-10,Burglary Alarm,NOR,39
+78213,2026-10,Burglary Vehicle,Cleared,13
+78213,2026-10,Burglary Vehicle,NOR,4
+78213,2026-10,Burglary Vehicle In Progress,Cleared,2
+78213,2026-10,Burglary Vehicle In Progress,NOR,2
+78213,2026-10,CRT Follow Up,NOR,2
+78213,2026-10,Criminal Mischief,Cleared,10
+78213,2026-10,Criminal Mischief,NOR,6
+78213,2026-10,Criminal Mischief In Progres,Cleared,5
+78213,2026-10,Criminal Mischief In Progres,NOR,4
+78213,2026-10,Cutting In Progress,Cleared,3
+78213,2026-10,DOA,Cleared,1
+78213,2026-10,DWI,Cleared,4
+78213,2026-10,Disturbance,Cancelled Call,1
+78213,2026-10,Disturbance,Cleared,55
+78213,2026-10,Disturbance,NOR,171
+78213,2026-10,Disturbance (Gun Involved),NOR,1
+78213,2026-10,Disturbance (Knife Involved),NOR,3
+78213,2026-10,Disturbance Barking Dog,NOR,3
+78213,2026-10,Disturbance Child Protect Serv,NOR,1
+78213,2026-10,Disturbance Family,Cleared,10
+78213,2026-10,Disturbance Family,NOR,37
+78213,2026-10,Disturbance Loud Music,Cancelled Call,5
+78213,2026-10,Disturbance Loud Music,Cleared,9
+78213,2026-10,Disturbance Loud Music,NOR,78
+78213,2026-10,Disturbance Neighbor,Cleared,9
+78213,2026-10,Disturbance Neighbor,NOR,13
+78213,2026-10,Drowning,Cleared,1
+78213,2026-10,Drunk,NOR,2
+78213,2026-10,Family Violence,Cleared,4
+78213,2026-10,Family Violence,NOR,1
+78213,2026-10,Fight,Cancelled Call,1
+78213,2026-10,Fight,Cleared,6
+78213,2026-10,Fight,NOR,12
+78213,2026-10,Fight Knife Involved,Cleared,1
+78213,2026-10,Fire,Cleared,3
+78213,2026-10,Fire,NOR,3
+78213,2026-10,Forgery,Cleared,5
+78213,2026-10,Forgery,NOR,4
+78213,2026-10,Holdup Alarm In Progress,NOR,1
+78213,2026-10,Homeless Camp,NOR,7
+78213,2026-10,Homeless Related,Cleared,1
+78213,2026-10,Homeless Related,NOR,15
+78213,2026-10,Homeless Welfare Check,NOR,2
+78213,2026-10,ID Theft,Cleared,3
+78213,2026-10,ID Theft,NOR,2
+78213,2026-10,Information,Cleared,6
+78213,2026-10,Information,NOR,31
+78213,2026-10,Injured/Sick Person,Cleared,3
+78213,2026-10,Injured/Sick Person,NOR,4
+78213,2026-10,Lewd Conduct,Cleared,3
+78213,2026-10,Lewd Conduct,NOR,3
+78213,2026-10,Liquor Law Violation,NOR,2
+78213,2026-10,Mental Health Disturbance,Cancelled Call,1
+78213,2026-10,Mental Health Disturbance,Cleared,5
+78213,2026-10,Mental Health Disturbance,NOR,12
+78213,2026-10,Mental Health In Progress,Cleared,3
+78213,2026-10,Mental Health In Progress,NOR,3
+78213,2026-10,Mental Health Routine,Cancelled Call,2
+78213,2026-10,Mental Health Routine,Cleared,6
+78213,2026-10,Mental Health Routine,NOR,23
+78213,2026-10,Miscellaneous,Cleared,16
+78213,2026-10,Miscellaneous,NOR,28
+78213,2026-10,Missing Person - Endangered,Cleared,2
+78213,2026-10,Missing Person - Endangered,NOR,1
+78213,2026-10,Missing Person/Runaway,Cancelled Call,1
+78213,2026-10,Missing Person/Runaway,Cleared,5
+78213,2026-10,Missing Person/Runaway,NOR,2
+78213,2026-10,Narcotic Laws,Cancelled Call,1
+78213,2026-10,Narcotic Laws,Cleared,1
+78213,2026-10,Narcotic Laws,NOR,6
+78213,2026-10,On Site Activity,Cancelled Call,3
+78213,2026-10,On Site Activity,Cleared,18
+78213,2026-10,On Site Activity,NOR,111
+78213,2026-10,Ordinance Violation,Cleared,1
+78213,2026-10,Ordinance Violation,NOR,2
+78213,2026-10,Overdose In Progress,Cleared,3
+78213,2026-10,Overdose In Progress,NOR,1
+78213,2026-10,Panhandler,NOR,1
+78213,2026-10,Patrol By,Cleared,1
+78213,2026-10,Patrol By,NOR,40
+78213,2026-10,Property Found,Cleared,2
+78213,2026-10,Property Found,NOR,4
+78213,2026-10,Property Lost,NOR,1
+78213,2026-10,Prowler,NOR,1
+78213,2026-10,Rape,Cleared,1
+78213,2026-10,Recovered Stolen Property,Cleared,1
+78213,2026-10,Recovered Stolen Property,NOR,1
+78213,2026-10,Robbery of Individual Progres,Cleared,1
+78213,2026-10,Robbery of Individual Progres,NOR,1
+78213,2026-10,SAPD Call - Emerg,Cleared,3
+78213,2026-10,SAPD Call - Emerg,NOR,4
+78213,2026-10,SAPD Call - NonEmerg,Cleared,2
+78213,2026-10,SAPD Call - NonEmerg,NOR,2
+78213,2026-10,Sexual Offense-Child,Cleared,3
+78213,2026-10,Sexual Offense-Child,NOR,1
+78213,2026-10,Shooting,Cleared,1
+78213,2026-10,Shooting,NOR,1
+78213,2026-10,Shooting In Progress,Cleared,4
+78213,2026-10,Shooting In Progress,NOR,2
+78213,2026-10,Shoplifting,Cleared,10
+78213,2026-10,Shoplifting,NOR,3
+78213,2026-10,Shoplifting In Progress,Cleared,1
+78213,2026-10,Shot Fired/Heard,Cleared,25
+78213,2026-10,Shot Fired/Heard,NOR,23
+78213,2026-10,Shots Fired Just Occurred,Cleared,3
+78213,2026-10,Shots Fired Just Occurred,NOR,3
+78213,2026-10,Suicide,NOR,1
+78213,2026-10,Suicide In Progress,Cleared,3
+78213,2026-10,Suicide In Progress,NOR,2
+78213,2026-10,Suspicious Person,Cancelled Call,1
+78213,2026-10,Suspicious Person,Cleared,10
+78213,2026-10,Suspicious Person,NOR,54
+78213,2026-10,Suspicious Person with Gun,Cleared,1
+78213,2026-10,Suspicious Person with Gun,NOR,3
+78213,2026-10,Suspicious Person with Knife,NOR,5
+78213,2026-10,Suspicious Vehicle,Cancelled Call,1
+78213,2026-10,Suspicious Vehicle,Cleared,2
+78213,2026-10,Suspicious Vehicle,NOR,37
+78213,2026-10,Suspicious Vehicle with Gun,NOR,1
+78213,2026-10,Theft,Cancelled Call,1
+78213,2026-10,Theft,Cleared,31
+78213,2026-10,Theft,NOR,22
+78213,2026-10,Theft In Progress,Cleared,4
+78213,2026-10,Theft In Progress,NOR,5
+78213,2026-10,Theft of Vehicle,Cancelled Call,3
+78213,2026-10,Theft of Vehicle,Cleared,13
+78213,2026-10,Theft of Vehicle,NOR,7
+78213,2026-10,Threats,Cancelled Call,1
+78213,2026-10,Threats,Cleared,12
+78213,2026-10,Threats,NOR,8
+78213,2026-10,Traffic Related,Cancelled Call,2
+78213,2026-10,Traffic Related,Cleared,13
+78213,2026-10,Traffic Related,NOR,129
+78213,2026-10,Traffic Stop,NOR,2
+78213,2026-10,Traffic Violation,NOR,15
+78213,2026-10,Violation of Protective Order,Cleared,1
+78213,2026-10,Visitation Violation,NOR,1
+78213,2026-10,Wanted Person,Cancelled Call,2
+78213,2026-10,Wanted Person,Cleared,5
+78213,2026-10,Wanted Person,NOR,3
+78213,2026-10,Welfare Check,Cancelled Call,5
+78213,2026-10,Welfare Check,Cleared,18
+78213,2026-10,Welfare Check,NOR,77
+78213,2026-10,Wrong Way Driver,NOR,2
+78239,2025-11,911 Hang Up,Cancelled Call,2
+78239,2025-11,911 Hang Up,Cleared,8
+78239,2025-11,911 Hang Up,NOR,11
+78239,2025-11,Abandoned Vehicle,Cleared,1
+78239,2025-11,Abandoned Vehicle,NOR,6
+78239,2025-11,Accident Major,Cleared,13
+78239,2025-11,Accident Major,NOR,1
+78239,2025-11,Accident Minor,Cancelled Call,3
+78239,2025-11,Accident Minor,Cleared,11
+78239,2025-11,Accident Minor,NOR,7
+78239,2025-11,Animal Related,NOR,1
+78239,2025-11,Assault In Progress,Cleared,6
+78239,2025-11,Assault In Progress,NOR,4
+78239,2025-11,Assist the Public,Cleared,2
+78239,2025-11,Assist the Public,NOR,2
+78239,2025-11,Burglary,Cleared,1
+78239,2025-11,Burglary (In Progress),Cleared,1
+78239,2025-11,Burglary Alarm,Cancelled Call,4
+78239,2025-11,Burglary Alarm,NOR,8
+78239,2025-11,Burglary Vehicle,Cleared,1
+78239,2025-11,Burglary Vehicle In Progress,Cleared,1
+78239,2025-11,Criminal Mischief,Cleared,2
+78239,2025-11,Criminal Mischief,NOR,1
+78239,2025-11,Disturbance,Cleared,1
+78239,2025-11,Disturbance,NOR,18
+78239,2025-11,Disturbance Barking Dog,NOR,1
+78239,2025-11,Disturbance Family,Cleared,2
+78239,2025-11,Disturbance Family,NOR,5
+78239,2025-11,Disturbance Loud Music,NOR,6
+78239,2025-11,Disturbance Neighbor,NOR,2
+78239,2025-11,Drunk,NOR,1
+78239,2025-11,Family Violence,Cleared,1
+78239,2025-11,Family Violence,NOR,1
+78239,2025-11,Fight,NOR,1
+78239,2025-11,Fire,Cleared,1
+78239,2025-11,Holdup Alarm In Progress,NOR,1
+78239,2025-11,Homeless Camp,NOR,1
+78239,2025-11,Homeless Related,NOR,2
+78239,2025-11,ID Theft,Cleared,3
+78239,2025-11,ID Theft,NOR,2
+78239,2025-11,Information,Cleared,2
+78239,2025-11,Information,NOR,7
+78239,2025-11,Injured/Sick Person,NOR,2
+78239,2025-11,Mental Health Disturbance,Cleared,4
+78239,2025-11,Mental Health Disturbance,NOR,2
+78239,2025-11,Mental Health In Progress,Cleared,1
+78239,2025-11,Mental Health In Progress,NOR,1
+78239,2025-11,Mental Health Routine,Cleared,1
+78239,2025-11,Mental Health Routine,NOR,9
+78239,2025-11,Miscellaneous,Cleared,2
+78239,2025-11,Miscellaneous,NOR,4
+78239,2025-11,Missing Person - Endangered,Cleared,1
+78239,2025-11,Missing Person - Endangered,NOR,1
+78239,2025-11,Missing Person/Runaway,Cleared,2
+78239,2025-11,Missing Person/Runaway,NOR,2
+78239,2025-11,Narcotic Laws,NOR,1
+78239,2025-11,On Site Activity,Cleared,1
+78239,2025-11,On Site Activity,NOR,1
+78239,2025-11,Panhandler,NOR,1
+78239,2025-11,Patrol By,NOR,8
+78239,2025-11,Property Found,NOR,1
+78239,2025-11,Rape,NOR,1
+78239,2025-11,Recovered Stolen Property,Cleared,1
+78239,2025-11,Recovered Stolen Property,NOR,1
+78239,2025-11,Robbery In Progress,Cleared,1
+78239,2025-11,Robbery of Individual,NOR,1
+78239,2025-11,SAPD Call - Emerg,NOR,2
+78239,2025-11,SAPD Call - NonEmerg,NOR,2
+78239,2025-11,Suspicious Person,NOR,6
+78239,2025-11,Suspicious Vehicle,Cleared,1
+78239,2025-11,Suspicious Vehicle,NOR,3
+78239,2025-11,Theft,Cleared,5
+78239,2025-11,Theft,NOR,2
+78239,2025-11,Theft of Vehicle,Cleared,3
+78239,2025-11,Threats,Cleared,2
+78239,2025-11,Traffic Related,Cancelled Call,1
+78239,2025-11,Traffic Related,Cleared,1
+78239,2025-11,Traffic Related,NOR,5
+78239,2025-11,Traffic Stop,Cleared,1
+78239,2025-11,Traffic Violation,Cancelled Call,1
+78239,2025-11,Traffic Violation,NOR,2
+78239,2025-11,Violation of Protective Order,Cleared,1
+78239,2025-11,Wanted Person,Cleared,1
+78239,2025-11,Welfare Check,NOR,7
+78239,2025-12,911 Hang Up,Cancelled Call,3
+78239,2025-12,911 Hang Up,Cleared,7
+78239,2025-12,911 Hang Up,NOR,17
+78239,2025-12,Abandoned Vehicle,NOR,1
+78239,2025-12,Accident Major,Cleared,11
+78239,2025-12,Accident Minor,Cancelled Call,1
+78239,2025-12,Accident Minor,Cleared,11
+78239,2025-12,Accident Minor,NOR,5
+78239,2025-12,Accident Minor Officer,Cleared,1
+78239,2025-12,Accident Private Property,Cleared,4
+78239,2025-12,Accident Private Property,NOR,1
+78239,2025-12,Assault,Cleared,2
+78239,2025-12,Assault In Progress,Cleared,6
+78239,2025-12,Assault In Progress,NOR,3
+78239,2025-12,Assist the Public,NOR,1
+78239,2025-12,Burglary (In Progress),Cleared,2
+78239,2025-12,Burglary (In Progress),NOR,2
+78239,2025-12,Burglary Alarm,NOR,11
+78239,2025-12,Burglary Vehicle,Cleared,1
+78239,2025-12,Criminal Mischief,Cleared,2
+78239,2025-12,Criminal Mischief,NOR,1
+78239,2025-12,Cutting In Progress,Cleared,1
+78239,2025-12,DOA,Cleared,2
+78239,2025-12,Disturbance,Cleared,12
+78239,2025-12,Disturbance,NOR,20
+78239,2025-12,Disturbance (Gun Involved),Cleared,1
+78239,2025-12,Disturbance Family,Cleared,6
+78239,2025-12,Disturbance Family,NOR,10
+78239,2025-12,Disturbance Fireworks,NOR,3
+78239,2025-12,Disturbance Loud Music,Cancelled Call,2
+78239,2025-12,Disturbance Loud Music,NOR,13
+78239,2025-12,Disturbance Neighbor,NOR,2
+78239,2025-12,Family Violence,NOR,1
+78239,2025-12,Fight,Cleared,2
+78239,2025-12,Homeless Camp,NOR,4
+78239,2025-12,Homeless Related,NOR,1
+78239,2025-12,ID Theft,Cleared,1
+78239,2025-12,Information,Cancelled Call,1
+78239,2025-12,Information,Cleared,3
+78239,2025-12,Information,NOR,1
+78239,2025-12,Lewd Conduct,NOR,2
+78239,2025-12,Mental Health Disturbance,Cleared,2
+78239,2025-12,Mental Health Disturbance,NOR,1
+78239,2025-12,Mental Health In Progress,Cleared,1
+78239,2025-12,Mental Health Routine,Cancelled Call,1
+78239,2025-12,Mental Health Routine,NOR,7
+78239,2025-12,Miscellaneous,Cleared,6
+78239,2025-12,Miscellaneous,NOR,6
+78239,2025-12,Narcotic Laws,Cleared,1
+78239,2025-12,On Site Activity,Cleared,1
+78239,2025-12,On Site Activity,NOR,4
+78239,2025-12,Ordinance Violation,NOR,2
+78239,2025-12,Panhandler,NOR,1
+78239,2025-12,Patrol By,NOR,10
+78239,2025-12,Property Lost,Cancelled Call,1
+78239,2025-12,Recovered Stolen Property,Cleared,1
+78239,2025-12,SAPD Call - Emerg,Cleared,1
+78239,2025-12,SAPD Call - Emerg,NOR,1
+78239,2025-12,SAPD Call - NonEmerg,NOR,1
+78239,2025-12,Shot Fired/Heard,Cleared,2
+78239,2025-12,Shot Fired/Heard,NOR,6
+78239,2025-12,Suicide In Progress,Cleared,1
+78239,2025-12,Suspicious Person,NOR,7
+78239,2025-12,Suspicious Vehicle,NOR,2
+78239,2025-12,Theft,Cleared,8
+78239,2025-12,Theft,NOR,3
+78239,2025-12,Theft of Vehicle,Cleared,2
+78239,2025-12,Theft of Vehicle,NOR,1
+78239,2025-12,Threats,NOR,2
+78239,2025-12,Traffic Related,Cancelled Call,1
+78239,2025-12,Traffic Related,NOR,7
+78239,2025-12,Traffic Stop,Cleared,2
+78239,2025-12,Traffic Violation,Cleared,1
+78239,2025-12,Traffic Violation,NOR,1
+78239,2025-12,Vice,NOR,1
+78239,2025-12,Violation of Protective Order,Cleared,1
+78239,2025-12,Wanted Person,Cleared,2
+78239,2025-12,Welfare Check,Cancelled Call,1
+78239,2025-12,Welfare Check,Cleared,2
+78239,2025-12,Welfare Check,NOR,17
+78239,2026-01,911 Hang Up,Cancelled Call,2
+78239,2026-01,911 Hang Up,Cleared,3
+78239,2026-01,911 Hang Up,NOR,20
+78239,2026-01,Abandoned Vehicle,Cleared,1
+78239,2026-01,Abandoned Vehicle,NOR,3
+78239,2026-01,Accident Major,Cleared,11
+78239,2026-01,Accident Major,NOR,1
+78239,2026-01,Accident Minor,Cleared,10
+78239,2026-01,Accident Minor,NOR,7
+78239,2026-01,Accident Private Property,Cleared,1
+78239,2026-01,Animal Related,Cleared,1
+78239,2026-01,Animal Related,NOR,1
+78239,2026-01,Assault,Cleared,3
+78239,2026-01,Assault,NOR,1
+78239,2026-01,Assault In Progress,Cleared,3
+78239,2026-01,Assault In Progress,NOR,4
+78239,2026-01,Assist the Public,NOR,3
+78239,2026-01,Automatic Crash Alert,Cleared,2
+78239,2026-01,Burglary,Cancelled Call,1
+78239,2026-01,Burglary,Cleared,2
+78239,2026-01,Burglary,NOR,1
+78239,2026-01,Burglary (In Progress),NOR,5
+78239,2026-01,Burglary Alarm,Cleared,1
+78239,2026-01,Burglary Alarm,NOR,9
+78239,2026-01,Burglary Vehicle,Cleared,5
+78239,2026-01,Burglary Vehicle,NOR,2
+78239,2026-01,CRT Follow Up,Cleared,1
+78239,2026-01,CRT Follow Up,NOR,2
+78239,2026-01,Criminal Mischief,Cleared,2
+78239,2026-01,Criminal Mischief,NOR,1
+78239,2026-01,Criminal Mischief In Progres,NOR,1
+78239,2026-01,Cutting In Progress,Cleared,1
+78239,2026-01,DOA,Cleared,1
+78239,2026-01,DWI,NOR,2
+78239,2026-01,Disturbance,Cleared,6
+78239,2026-01,Disturbance,NOR,28
+78239,2026-01,Disturbance (Gun Involved),Cleared,3
+78239,2026-01,Disturbance (Knife Involved),Cleared,1
+78239,2026-01,Disturbance Barking Dog,NOR,1
+78239,2026-01,Disturbance Family,Cleared,3
+78239,2026-01,Disturbance Family,NOR,4
+78239,2026-01,Disturbance Loud Music,NOR,3
+78239,2026-01,Fight,NOR,1
+78239,2026-01,Fire,Cleared,1
+78239,2026-01,Fire,NOR,1
+78239,2026-01,Forgery,NOR,1
+78239,2026-01,Holdup Alarm In Progress,NOR,1
+78239,2026-01,Homeless Camp,NOR,1
+78239,2026-01,ID Theft,Cleared,1
+78239,2026-01,Information,NOR,3
+78239,2026-01,Mental Health Disturbance,Cleared,1
+78239,2026-01,Mental Health Disturbance,NOR,1
+78239,2026-01,Mental Health In Progress,Cleared,2
+78239,2026-01,Mental Health Routine,Cleared,1
+78239,2026-01,Miscellaneous,Cleared,2
+78239,2026-01,Miscellaneous,NOR,5
+78239,2026-01,Missing Person - Endangered,Cleared,1
+78239,2026-01,Narcotic Laws,NOR,1
+78239,2026-01,On Site Activity,NOR,5
+78239,2026-01,Ordinance Violation,NOR,3
+78239,2026-01,Overdose In Progress,Cleared,1
+78239,2026-01,Patrol By,NOR,3
+78239,2026-01,Property Found,NOR,1
+78239,2026-01,Robbery of Individual Progres,Cleared,1
+78239,2026-01,SAPD Call - Emerg,Cleared,2
+78239,2026-01,SAPD Call - Emerg,NOR,1
+78239,2026-01,Shot Fired/Heard,NOR,1
+78239,2026-01,Suicide In Progress,Cleared,1
+78239,2026-01,Suspicious Person,NOR,5
+78239,2026-01,Suspicious Vehicle,NOR,5
+78239,2026-01,Theft,Cleared,3
+78239,2026-01,Theft,NOR,3
+78239,2026-01,Theft of Vehicle,Cleared,2
+78239,2026-01,Threats,Cleared,1
+78239,2026-01,Threats,NOR,2
+78239,2026-01,Traffic Related,Cleared,4
+78239,2026-01,Traffic Related,NOR,16
+78239,2026-01,Traffic Violation,Cancelled Call,1
+78239,2026-01,Traffic Violation,NOR,1
+78239,2026-01,Visitation Violation,NOR,2
+78239,2026-01,Wanted Person,Cleared,1
+78239,2026-01,Wanted Person,NOR,1
+78239,2026-01,Welfare Check,Cancelled Call,1
+78239,2026-01,Welfare Check,Cleared,1
+78239,2026-01,Welfare Check,NOR,19
+78239,2026-02,911 Hang Up,Cancelled Call,1
+78239,2026-02,911 Hang Up,Cleared,1
+78239,2026-02,911 Hang Up,NOR,9
+78239,2026-02,Abandoned Vehicle,Cleared,1
+78239,2026-02,Abandoned Vehicle,NOR,1
+78239,2026-02,Accident Major,Cleared,3
+78239,2026-02,Accident Major,NOR,1
+78239,2026-02,Accident Minor,Cleared,7
+78239,2026-02,Accident Minor,NOR,6
+78239,2026-02,Assault,Cleared,2
+78239,2026-02,Assault In Progress,Cleared,2
+78239,2026-02,Assault In Progress,NOR,5
+78239,2026-02,Assist the Public,Cleared,1
+78239,2026-02,Assist the Public,NOR,6
+78239,2026-02,Automatic Crash Alert,NOR,2
+78239,2026-02,Burglary,NOR,1
+78239,2026-02,Burglary (In Progress),Cleared,1
+78239,2026-02,Burglary (In Progress),NOR,1
+78239,2026-02,Burglary Alarm,NOR,4
+78239,2026-02,Burglary Vehicle,Cancelled Call,1
+78239,2026-02,Burglary Vehicle,Cleared,2
+78239,2026-02,Child Locked in Vehicle,NOR,1
+78239,2026-02,Criminal Mischief,Cleared,1
+78239,2026-02,Criminal Mischief,NOR,1
+78239,2026-02,Criminal Mischief In Progres,NOR,1
+78239,2026-02,DWI,NOR,1
+78239,2026-02,Disturbance,Cleared,7
+78239,2026-02,Disturbance,NOR,28
+78239,2026-02,Disturbance Family,Cleared,2
+78239,2026-02,Disturbance Family,NOR,7
+78239,2026-02,Disturbance Loud Music,NOR,4
+78239,2026-02,Disturbance Neighbor,Cleared,1
+78239,2026-02,Fight Gun Involved,Cleared,1
+78239,2026-02,Fire,Cleared,1
+78239,2026-02,Fire,NOR,1
+78239,2026-02,Forgery,Cleared,1
+78239,2026-02,Homeless Related,NOR,1
+78239,2026-02,ID Theft,Cleared,1
+78239,2026-02,ID Theft,NOR,1
+78239,2026-02,Information,Cancelled Call,1
+78239,2026-02,Information,Cleared,1
+78239,2026-02,Information,NOR,2
+78239,2026-02,Mental Health Disturbance,Cleared,2
+78239,2026-02,Mental Health Disturbance,NOR,2
+78239,2026-02,Mental Health In Progress,Cleared,5
+78239,2026-02,Mental Health Routine,NOR,3
+78239,2026-02,Miscellaneous,NOR,2
+78239,2026-02,Missing Person - Endangered,Cleared,2
+78239,2026-02,Missing Person - Endangered,NOR,1
+78239,2026-02,Missing Person/Runaway,Cancelled Call,1
+78239,2026-02,Missing Person/Runaway,Cleared,1
+78239,2026-02,Missing Person/Runaway,NOR,2
+78239,2026-02,Narcotic Laws,Cleared,1
+78239,2026-02,On Site Activity,Cleared,2
+78239,2026-02,On Site Activity,NOR,6
+78239,2026-02,Overdose In Progress,Cleared,2
+78239,2026-02,Patrol By,NOR,3
+78239,2026-02,Property Lost,Cleared,1
+78239,2026-02,Property Lost,NOR,2
+78239,2026-02,Rape,NOR,1
+78239,2026-02,Rape In Progress,NOR,1
+78239,2026-02,Recovered Stolen Property,Cleared,1
+78239,2026-02,SAPD Call - Emerg,Cleared,4
+78239,2026-02,SAPD Call - Emerg,NOR,1
+78239,2026-02,SAPD Call - NonEmerg,NOR,2
+78239,2026-02,Sexual Offense-Child,Cleared,2
+78239,2026-02,Shoplifting In Progress,NOR,1
+78239,2026-02,Shot Fired/Heard,NOR,2
+78239,2026-02,Shots Fired Just Occurred,NOR,1
+78239,2026-02,Suicide In Progress,Cleared,2
+78239,2026-02,Suicide In Progress,NOR,1
+78239,2026-02,Suspicious Person,Cancelled Call,1
+78239,2026-02,Suspicious Person,Cleared,3
+78239,2026-02,Suspicious Person,NOR,7
+78239,2026-02,Suspicious Vehicle,Cleared,1
+78239,2026-02,Suspicious Vehicle,NOR,1
+78239,2026-02,Theft,Cleared,4
+78239,2026-02,Theft,NOR,2
+78239,2026-02,Theft of Vehicle,Cleared,4
+78239,2026-02,Theft of Vehicle,NOR,1
+78239,2026-02,Traffic Related,Cleared,1
+78239,2026-02,Traffic Related,NOR,6
+78239,2026-02,Traffic Violation,NOR,1
+78239,2026-02,Wanted Person,Cancelled Call,1
+78239,2026-02,Wanted Person,Cleared,1
+78239,2026-02,Welfare Check,Cleared,3
+78239,2026-02,Welfare Check,NOR,16
+78239,2026-02,Wrong Way Driver,NOR,1
+78239,2026-03,911 Hang Up,Cancelled Call,6
+78239,2026-03,911 Hang Up,Cleared,3
+78239,2026-03,911 Hang Up,NOR,12
+78239,2026-03,Abandoned Vehicle,Cancelled Call,1
+78239,2026-03,Abandoned Vehicle,NOR,12
+78239,2026-03,Accident Major,Cleared,13
+78239,2026-03,Accident Minor,Cancelled Call,2
+78239,2026-03,Accident Minor,Cleared,13
+78239,2026-03,Accident Minor,NOR,11
+78239,2026-03,Accident Private Property,Cancelled Call,1
+78239,2026-03,Accident Private Property,Cleared,2
+78239,2026-03,Animal Related,NOR,3
+78239,2026-03,Assault,Cancelled Call,1
+78239,2026-03,Assault,Cleared,3
+78239,2026-03,Assault In Progress,Cleared,5
+78239,2026-03,Assault In Progress,NOR,3
+78239,2026-03,Assist the Public,Cleared,1
+78239,2026-03,Assist the Public,NOR,5
+78239,2026-03,Automatic Crash Alert,Cleared,1
+78239,2026-03,Burglary,Cleared,1
+78239,2026-03,Burglary,NOR,2
+78239,2026-03,Burglary Alarm,Cancelled Call,2
+78239,2026-03,Burglary Alarm,NOR,8
+78239,2026-03,Burglary Vehicle,Cleared,2
+78239,2026-03,Burglary Vehicle In Progress,Cleared,1
+78239,2026-03,Criminal Mischief,NOR,1
+78239,2026-03,Criminal Mischief In Progres,Cancelled Call,1
+78239,2026-03,Criminal Mischief In Progres,Cleared,1
+78239,2026-03,DOA,Cleared,1
+78239,2026-03,DWI,NOR,1
+78239,2026-03,Disturbance,Cancelled Call,1
+78239,2026-03,Disturbance,Cleared,9
+78239,2026-03,Disturbance,NOR,27
+78239,2026-03,Disturbance (Knife Involved),Cleared,1
+78239,2026-03,Disturbance Family,Cleared,2
+78239,2026-03,Disturbance Family,NOR,7
+78239,2026-03,Disturbance Loud Music,Cleared,1
+78239,2026-03,Disturbance Loud Music,NOR,5
+78239,2026-03,Disturbance Neighbor,Cleared,1
+78239,2026-03,Disturbance Neighbor,NOR,7
+78239,2026-03,Family Violence,NOR,1
+78239,2026-03,Fire,Cleared,2
+78239,2026-03,Homeless Camp,NOR,1
+78239,2026-03,Homeless Related,NOR,2
+78239,2026-03,Homeless Welfare Check,NOR,1
+78239,2026-03,ID Theft,Cleared,3
+78239,2026-03,Information,Cleared,1
+78239,2026-03,Information,NOR,4
+78239,2026-03,Injured/Sick Person,NOR,1
+78239,2026-03,Lewd Conduct,NOR,1
+78239,2026-03,Mental Health Disturbance,NOR,1
+78239,2026-03,Mental Health In Progress,Cleared,2
+78239,2026-03,Mental Health In Progress,NOR,2
+78239,2026-03,Mental Health Routine,Cleared,1
+78239,2026-03,Mental Health Routine,NOR,1
+78239,2026-03,Miscellaneous,Cancelled Call,1
+78239,2026-03,Miscellaneous,Cleared,1
+78239,2026-03,Miscellaneous,NOR,4
+78239,2026-03,Missing Person - Endangered,Cleared,2
+78239,2026-03,Missing Person/Runaway,Cleared,1
+78239,2026-03,Officer In Trouble In Progres,NOR,1
+78239,2026-03,On Site Activity,NOR,5
+78239,2026-03,Patrol By,NOR,3
+78239,2026-03,Property Found,Cleared,1
+78239,2026-03,Prowler,NOR,1
+78239,2026-03,Recovered Stolen Property,NOR,2
+78239,2026-03,Robbery of Individual Progres,NOR,1
+78239,2026-03,SAPD Call - Emerg,Cleared,4
+78239,2026-03,SAPD Call - Emerg,NOR,1
+78239,2026-03,SAPD Call - NonEmerg,NOR,1
+78239,2026-03,Shooting In Progress,Cleared,3
+78239,2026-03,Shot Fired/Heard,Cleared,1
+78239,2026-03,Shot Fired/Heard,NOR,1
+78239,2026-03,Shots Fired Just Occurred,NOR,1
+78239,2026-03,Suicide In Progress,Cleared,1
+78239,2026-03,Suspicious Person,NOR,5
+78239,2026-03,Suspicious Vehicle,Cancelled Call,1
+78239,2026-03,Suspicious Vehicle,Cleared,1
+78239,2026-03,Suspicious Vehicle,NOR,3
+78239,2026-03,Theft,Cleared,2
+78239,2026-03,Theft,NOR,3
+78239,2026-03,Theft In Progress,Cleared,1
+78239,2026-03,Theft of Vehicle,Cleared,8
+78239,2026-03,Theft of Vehicle,NOR,1
+78239,2026-03,Theft of Vehicle In Progress,Cleared,1
+78239,2026-03,Theft of Vehicle In Progress,NOR,1
+78239,2026-03,Threats,Cleared,2
+78239,2026-03,Threats,NOR,5
+78239,2026-03,Traffic Related,Cancelled Call,1
+78239,2026-03,Traffic Related,NOR,8
+78239,2026-03,Traffic Violation,NOR,7
+78239,2026-03,Visitation Violation,NOR,2
+78239,2026-03,Wanted Person,Cleared,3
+78239,2026-03,Wanted Person,NOR,2
+78239,2026-03,Welfare Check,Cancelled Call,1
+78239,2026-03,Welfare Check,Cleared,2
+78239,2026-03,Welfare Check,NOR,10
+78239,2026-04,911 Hang Up,Cancelled Call,3
+78239,2026-04,911 Hang Up,Cleared,4
+78239,2026-04,911 Hang Up,NOR,18
+78239,2026-04,Abandoned Vehicle,NOR,2
+78239,2026-04,Accident Major,Cleared,1
+78239,2026-04,Accident Minor,Cleared,14
+78239,2026-04,Accident Minor,NOR,9
+78239,2026-04,Accident Private Property,NOR,1
+78239,2026-04,Animal Related,NOR,4
+78239,2026-04,Assault,Cleared,4
+78239,2026-04,Assault In Progress,Cleared,5
+78239,2026-04,Assault In Progress,NOR,8
+78239,2026-04,Assist the Public,Cancelled Call,1
+78239,2026-04,Assist the Public,Cleared,4
+78239,2026-04,Assist the Public,NOR,5
+78239,2026-04,Burglary,Cleared,1
+78239,2026-04,Burglary,NOR,1
+78239,2026-04,Burglary (In Progress),Cleared,1
+78239,2026-04,Burglary (In Progress),NOR,3
+78239,2026-04,Burglary Alarm,Cancelled Call,1
+78239,2026-04,Burglary Alarm,NOR,8
+78239,2026-04,Burglary Vehicle,Cleared,3
+78239,2026-04,CRT Follow Up,Cleared,1
+78239,2026-04,Child Locked in Vehicle,NOR,1
+78239,2026-04,Criminal Mischief,Cancelled Call,1
+78239,2026-04,Criminal Mischief,Cleared,3
+78239,2026-04,Criminal Mischief,NOR,3
+78239,2026-04,Criminal Mischief In Progres,NOR,1
+78239,2026-04,DWI,Cleared,1
+78239,2026-04,Disturbance,Cleared,12
+78239,2026-04,Disturbance,NOR,28
+78239,2026-04,Disturbance (Gun Involved),NOR,2
+78239,2026-04,Disturbance Barking Dog,NOR,1
+78239,2026-04,Disturbance Family,Cleared,6
+78239,2026-04,Disturbance Family,NOR,11
+78239,2026-04,Disturbance Loud Music,NOR,6
+78239,2026-04,Disturbance Neighbor,NOR,1
+78239,2026-04,Disturbance Neighbor Knife In,Cleared,1
+78239,2026-04,Fight,Cleared,1
+78239,2026-04,Fight Gun Involved,Cancelled Call,1
+78239,2026-04,Holdup Alarm In Progress,Cancelled Call,1
+78239,2026-04,Holdup Alarm Res In Progress,NOR,1
+78239,2026-04,Homeless Camp,NOR,1
+78239,2026-04,Homeless Related,Cleared,1
+78239,2026-04,Homeless Related,NOR,1
+78239,2026-04,ID Theft,Cleared,3
+78239,2026-04,ID Theft,NOR,1
+78239,2026-04,Information,Cleared,4
+78239,2026-04,Information,NOR,6
+78239,2026-04,Injured/Sick Person,NOR,1
+78239,2026-04,Lewd Conduct,Cleared,1
+78239,2026-04,Mental Health Disturbance,Cleared,1
+78239,2026-04,Mental Health Disturbance,NOR,1
+78239,2026-04,Mental Health In Progress,NOR,1
+78239,2026-04,Mental Health Routine,Cleared,1
+78239,2026-04,Mental Health Routine,NOR,1
+78239,2026-04,Miscellaneous,Cleared,4
+78239,2026-04,Miscellaneous,NOR,4
+78239,2026-04,Missing Person - Endangered,Cleared,1
+78239,2026-04,Missing Person/Runaway,Cancelled Call,1
+78239,2026-04,Missing Person/Runaway,Cleared,3
+78239,2026-04,Narcotic Laws,NOR,1
+78239,2026-04,On Site Activity,Cleared,2
+78239,2026-04,On Site Activity,NOR,5
+78239,2026-04,Overdose In Progress,Cleared,1
+78239,2026-04,Patrol By,NOR,4
+78239,2026-04,Property Found,NOR,1
+78239,2026-04,Rape In Progress,Cleared,1
+78239,2026-04,SAPD Call - Emerg,Cleared,1
+78239,2026-04,SAPD Call - Emerg,NOR,2
+78239,2026-04,SAPD Call - NonEmerg,NOR,2
+78239,2026-04,Shots Fired Just Occurred,NOR,1
+78239,2026-04,Suicide In Progress,NOR,1
+78239,2026-04,Suspicious Person,Cancelled Call,1
+78239,2026-04,Suspicious Person,Cleared,1
+78239,2026-04,Suspicious Person,NOR,4
+78239,2026-04,Suspicious Vehicle,Cleared,3
+78239,2026-04,Suspicious Vehicle,NOR,5
+78239,2026-04,Theft,Cancelled Call,1
+78239,2026-04,Theft,Cleared,6
+78239,2026-04,Theft,NOR,5
+78239,2026-04,Theft of Vehicle,Cancelled Call,1
+78239,2026-04,Theft of Vehicle,Cleared,4
+78239,2026-04,Threats,Cleared,1
+78239,2026-04,Threats,NOR,1
+78239,2026-04,Traffic Related,Cleared,2
+78239,2026-04,Traffic Related,NOR,7
+78239,2026-04,Traffic Stop,NOR,1
+78239,2026-04,Traffic Violation,NOR,5
+78239,2026-04,Violation of Protective Order,NOR,1
+78239,2026-04,Visitation Violation,NOR,2
+78239,2026-04,Welfare Check,Cleared,4
+78239,2026-04,Welfare Check,NOR,21
+78239,2026-05,911 Hang Up,Cancelled Call,2
+78239,2026-05,911 Hang Up,Cleared,5
+78239,2026-05,911 Hang Up,NOR,15
+78239,2026-05,Abandoned Vehicle,NOR,1
+78239,2026-05,Accident Major,Cleared,6
+78239,2026-05,Accident Minor,Cancelled Call,3
+78239,2026-05,Accident Minor,Cleared,13
+78239,2026-05,Accident Minor,NOR,11
+78239,2026-05,Accident Private Property,Cancelled Call,1
+78239,2026-05,Accident Private Property,Cleared,1
+78239,2026-05,Accident Private Property,NOR,3
+78239,2026-05,Animal Related,NOR,2
+78239,2026-05,Assault,Cancelled Call,1
+78239,2026-05,Assault,Cleared,2
+78239,2026-05,Assault,NOR,1
+78239,2026-05,Assault In Progress,Cleared,10
+78239,2026-05,Assault In Progress,NOR,6
+78239,2026-05,Assist the Public,NOR,9
+78239,2026-05,Automatic Crash Alert,Cleared,1
+78239,2026-05,Burglary,Cleared,1
+78239,2026-05,Burglary,NOR,2
+78239,2026-05,Burglary (In Progress),Cleared,2
+78239,2026-05,Burglary (In Progress),NOR,5
+78239,2026-05,Burglary Alarm,Cancelled Call,1
+78239,2026-05,Burglary Alarm,NOR,3
+78239,2026-05,Burglary Vehicle,Cleared,2
+78239,2026-05,Burglary Vehicle In Progress,Cleared,1
+78239,2026-05,Criminal Mischief,NOR,1
+78239,2026-05,Criminal Mischief In Progres,Cleared,1
+78239,2026-05,DOA,Cleared,1
+78239,2026-05,Disturbance,Cleared,5
+78239,2026-05,Disturbance,NOR,28
+78239,2026-05,Disturbance (Gun Involved),Cleared,1
+78239,2026-05,Disturbance (Gun Involved),NOR,2
+78239,2026-05,Disturbance Family,Cleared,6
+78239,2026-05,Disturbance Family,NOR,18
+78239,2026-05,Disturbance Loud Music,NOR,9
+78239,2026-05,Disturbance Neighbor,Cleared,1
+78239,2026-05,Disturbance Neighbor,NOR,4
+78239,2026-05,Drunk,NOR,2
+78239,2026-05,Family Violence,Cleared,2
+78239,2026-05,Fight,Cleared,2
+78239,2026-05,Fire,NOR,2
+78239,2026-05,Forgery,Cleared,2
+78239,2026-05,Forgery,NOR,1
+78239,2026-05,Homeless Camp,NOR,3
+78239,2026-05,ID Theft,Cleared,1
+78239,2026-05,ID Theft,NOR,3
+78239,2026-05,Information,NOR,3
+78239,2026-05,Injured/Sick Person,NOR,1
+78239,2026-05,Lewd Conduct,NOR,1
+78239,2026-05,Mental Health In Progress,Cleared,1
+78239,2026-05,Mental Health In Progress,NOR,1
+78239,2026-05,Miscellaneous,Cleared,1
+78239,2026-05,Miscellaneous,NOR,5
+78239,2026-05,Missing Person - Endangered,Cleared,2
+78239,2026-05,Missing Person - Endangered,NOR,2
+78239,2026-05,Missing Person/Runaway,Cleared,2
+78239,2026-05,Missing Person/Runaway,NOR,3
+78239,2026-05,Narcotic Laws,Cleared,1
+78239,2026-05,On Site Activity,Cleared,2
+78239,2026-05,On Site Activity,NOR,5
+78239,2026-05,Ordinance Violation,NOR,1
+78239,2026-05,Panhandler,NOR,1
+78239,2026-05,Patrol By,NOR,5
+78239,2026-05,Recovered Stolen Property,Cleared,1
+78239,2026-05,Recovered Stolen Property,NOR,1
+78239,2026-05,Robbery,Cleared,1
+78239,2026-05,Robbery of Individual,Cleared,1
+78239,2026-05,SAPD Call - Emerg,NOR,4
+78239,2026-05,SAPD Call - NonEmerg,NOR,3
+78239,2026-05,Sexual Offense-Child,Cleared,2
+78239,2026-05,Shoplifting In Progress,NOR,1
+78239,2026-05,Shot Fired/Heard,NOR,1
+78239,2026-05,Suspicious Person,Cleared,2
+78239,2026-05,Suspicious Person,NOR,3
+78239,2026-05,Suspicious Vehicle,NOR,5
+78239,2026-05,Theft,Cleared,5
+78239,2026-05,Theft,NOR,4
+78239,2026-05,Theft of Vehicle,Cleared,3
+78239,2026-05,Threats,Cleared,1
+78239,2026-05,Threats,NOR,2
+78239,2026-05,Traffic Related,Cleared,1
+78239,2026-05,Traffic Related,NOR,10
+78239,2026-05,Traffic Stop,Cleared,1
+78239,2026-05,Traffic Violation,NOR,4
+78239,2026-05,Visitation Violation,NOR,2
+78239,2026-05,Wanted Person,Cleared,1
+78239,2026-05,Wanted Person,NOR,2
+78239,2026-05,Welfare Check,Cancelled Call,2
+78239,2026-05,Welfare Check,Cleared,4
+78239,2026-05,Welfare Check,NOR,27
+78239,2026-06,911 Hang Up,Cancelled Call,6
+78239,2026-06,911 Hang Up,Cleared,4
+78239,2026-06,911 Hang Up,NOR,15
+78239,2026-06,Abandoned Vehicle,NOR,7
+78239,2026-06,Accident Major,Cleared,18
+78239,2026-06,Accident Minor,Cancelled Call,1
+78239,2026-06,Accident Minor,Cleared,15
+78239,2026-06,Accident Minor,NOR,6
+78239,2026-06,Accident Private Property,Cancelled Call,1
+78239,2026-06,Assault In Progress,Cleared,6
+78239,2026-06,Assault In Progress,NOR,2
+78239,2026-06,Assist the Public,Cleared,1
+78239,2026-06,Assist the Public,NOR,5
+78239,2026-06,Automatic Crash Alert,Cleared,1
+78239,2026-06,Automatic Crash Alert,NOR,1
+78239,2026-06,Burglary,Cleared,1
+78239,2026-06,Burglary,NOR,1
+78239,2026-06,Burglary (In Progress),Cleared,2
+78239,2026-06,Burglary Alarm,NOR,8
+78239,2026-06,Burglary Vehicle,Cleared,4
+78239,2026-06,Burglary Vehicle,NOR,1
+78239,2026-06,Criminal Mischief,Cancelled Call,1
+78239,2026-06,Criminal Mischief,Cleared,2
+78239,2026-06,Criminal Mischief In Progres,Cleared,1
+78239,2026-06,DOA,Cleared,2
+78239,2026-06,DWI,NOR,1
+78239,2026-06,Disturbance,Cleared,1
+78239,2026-06,Disturbance,NOR,26
+78239,2026-06,Disturbance (Gun Involved),NOR,2
+78239,2026-06,Disturbance Barking Dog,NOR,1
+78239,2026-06,Disturbance Family,Cleared,4
+78239,2026-06,Disturbance Family,NOR,12
+78239,2026-06,Disturbance Family Knife Inv,NOR,1
+78239,2026-06,Disturbance Loud Music,NOR,7
+78239,2026-06,Disturbance Neighbor,Cancelled Call,1
+78239,2026-06,Disturbance Neighbor,Cleared,5
+78239,2026-06,Disturbance Neighbor,NOR,8
+78239,2026-06,Disturbance Neighbor Gun Inv,Cleared,1
+78239,2026-06,Family Violence,Cleared,3
+78239,2026-06,Fight,Cleared,1
+78239,2026-06,Fire,NOR,1
+78239,2026-06,Forgery,Cleared,2
+78239,2026-06,Forgery,NOR,1
+78239,2026-06,Holdup Alarm Res In Progress,NOR,1
+78239,2026-06,Information,Cleared,1
+78239,2026-06,Information,NOR,2
+78239,2026-06,Injured/Sick Person,NOR,3
+78239,2026-06,Internet Predator,Cleared,1
+78239,2026-06,Lewd Conduct,Cleared,1
+78239,2026-06,Lewd Conduct,NOR,1
+78239,2026-06,Mental Health Disturbance,Cleared,3
+78239,2026-06,Mental Health Disturbance,NOR,2
+78239,2026-06,Mental Health In Progress,Cleared,1
+78239,2026-06,Mental Health In Progress,NOR,1
+78239,2026-06,Mental Health Routine,NOR,6
+78239,2026-06,Miscellaneous,Cancelled Call,1
+78239,2026-06,Miscellaneous,NOR,5
+78239,2026-06,Missing Person - Endangered,Cleared,1
+78239,2026-06,Missing Person - Endangered,NOR,1
+78239,2026-06,Missing Person/Runaway,NOR,1
+78239,2026-06,On Site Activity,Cleared,3
+78239,2026-06,On Site Activity,NOR,7
+78239,2026-06,Patrol By,NOR,6
+78239,2026-06,Recovered Stolen Property,Cancelled Call,1
+78239,2026-06,Recovered Stolen Property,Cleared,1
+78239,2026-06,SAPD Call - Emerg,Cleared,4
+78239,2026-06,SAPD Call - Emerg,NOR,1
+78239,2026-06,SAPD Call - NonEmerg,Cancelled Call,1
+78239,2026-06,SAPD Call - NonEmerg,Cleared,1
+78239,2026-06,Shoplifting,Cleared,1
+78239,2026-06,Shoplifting,NOR,1
+78239,2026-06,Shoplifting In Progress,NOR,1
+78239,2026-06,Shot Fired/Heard,NOR,2
+78239,2026-06,Suicide In Progress,Cleared,1
+78239,2026-06,Suspicious Person,Cleared,1
+78239,2026-06,Suspicious Person,NOR,10
+78239,2026-06,Suspicious Vehicle,NOR,1
+78239,2026-06,Theft,Cleared,4
+78239,2026-06,Theft,NOR,6
+78239,2026-06,Theft of Vehicle,Cancelled Call,1
+78239,2026-06,Theft of Vehicle,Cleared,3
+78239,2026-06,Threats,Cleared,2
+78239,2026-06,Threats,NOR,4
+78239,2026-06,Traffic Related,Cleared,2
+78239,2026-06,Traffic Related,NOR,11
+78239,2026-06,Traffic Violation,NOR,3
+78239,2026-06,Vice,NOR,1
+78239,2026-06,Welfare Check,Cleared,6
+78239,2026-06,Welfare Check,NOR,15
+78239,2026-07,911 Hang Up,Cancelled Call,3
+78239,2026-07,911 Hang Up,Cleared,6
+78239,2026-07,911 Hang Up,NOR,21
+78239,2026-07,Abandoned Vehicle,NOR,3
+78239,2026-07,Accident Major,Cleared,9
+78239,2026-07,Accident Minor,Cleared,16
+78239,2026-07,Accident Minor,NOR,6
+78239,2026-07,Accident Private Property,Cleared,5
+78239,2026-07,Accident Private Property,NOR,1
+78239,2026-07,Animal Related,NOR,3
+78239,2026-07,Assault,Cleared,1
+78239,2026-07,Assault In Progress,Cleared,2
+78239,2026-07,Assault In Progress,NOR,6
+78239,2026-07,Assist the Public,Cleared,3
+78239,2026-07,Assist the Public,NOR,4
+78239,2026-07,Burglary,Cleared,1
+78239,2026-07,Burglary,NOR,1
+78239,2026-07,Burglary (In Progress),Cancelled Call,1
+78239,2026-07,Burglary (In Progress),NOR,2
+78239,2026-07,Burglary Alarm,Cancelled Call,2
+78239,2026-07,Burglary Alarm,NOR,6
+78239,2026-07,Burglary Vehicle,Cleared,2
+78239,2026-07,Burglary Vehicle,NOR,1
+78239,2026-07,Criminal Mischief,Cleared,2
+78239,2026-07,Criminal Mischief,NOR,6
+78239,2026-07,Criminal Mischief In Progres,Cleared,1
+78239,2026-07,DWI,Cleared,2
+78239,2026-07,Disturbance,Cleared,2
+78239,2026-07,Disturbance,NOR,33
+78239,2026-07,Disturbance (Gun Involved),Cleared,2
+78239,2026-07,Disturbance (Gun Involved),NOR,1
+78239,2026-07,Disturbance (Knife Involved),NOR,1
+78239,2026-07,Disturbance Family,Cleared,4
+78239,2026-07,Disturbance Family,NOR,4
+78239,2026-07,Disturbance Family Knife Inv,NOR,2
+78239,2026-07,Disturbance Fireworks,NOR,2
+78239,2026-07,Disturbance Loud Music,NOR,2
+78239,2026-07,Disturbance Neighbor,Cleared,2
+78239,2026-07,Disturbance Neighbor,NOR,4
+78239,2026-07,Family Violence Gun Inv,NOR,1
+78239,2026-07,Fight,Cleared,1
+78239,2026-07,Fight,NOR,1
+78239,2026-07,Fire,NOR,1
+78239,2026-07,Forgery,NOR,1
+78239,2026-07,Holdup Alarm In Progress,Cancelled Call,1
+78239,2026-07,Holdup Alarm In Progress,NOR,1
+78239,2026-07,ID Theft,NOR,1
+78239,2026-07,Information,NOR,4
+78239,2026-07,Injured/Sick Person,Cleared,1
+78239,2026-07,Injured/Sick Person,NOR,1
+78239,2026-07,Mental Health Disturbance,Cleared,2
+78239,2026-07,Mental Health Disturbance,NOR,8
+78239,2026-07,Mental Health In Progress,Cleared,1
+78239,2026-07,Mental Health In Progress,NOR,2
+78239,2026-07,Mental Health Routine,Cleared,2
+78239,2026-07,Mental Health Routine,NOR,5
+78239,2026-07,Miscellaneous,NOR,4
+78239,2026-07,Narcotic Laws,NOR,1
+78239,2026-07,On Site Activity,Cleared,1
+78239,2026-07,On Site Activity,NOR,3
+78239,2026-07,Ordinance Violation,NOR,2
+78239,2026-07,Patrol By,NOR,1
+78239,2026-07,Property Lost,Cleared,1
+78239,2026-07,Property Lost,NOR,1
+78239,2026-07,Recovered Stolen Property,Cleared,1
+78239,2026-07,SAPD Call - Emerg,Cleared,1
+78239,2026-07,SAPD Call - Emerg,NOR,4
+78239,2026-07,SAPD Call - NonEmerg,Cleared,1
+78239,2026-07,Shot Fired/Heard,Cleared,2
+78239,2026-07,Shot Fired/Heard,NOR,1
+78239,2026-07,Suicide In Progress,Cleared,2
+78239,2026-07,Suicide In Progress,NOR,1
+78239,2026-07,Suspicious Person,Cleared,1
+78239,2026-07,Suspicious Person,NOR,5
+78239,2026-07,Suspicious Vehicle,NOR,3
+78239,2026-07,Theft,Cleared,4
+78239,2026-07,Theft,NOR,2
+78239,2026-07,Theft of Vehicle,Cleared,3
+78239,2026-07,Theft of Vehicle,NOR,1
+78239,2026-07,Theft of Vehicle In Progress,Cleared,1
+78239,2026-07,Threats,Cleared,3
+78239,2026-07,Threats,NOR,1
+78239,2026-07,Traffic Related,Cleared,1
+78239,2026-07,Traffic Related,NOR,17
+78239,2026-07,Traffic Stop,Cleared,1
+78239,2026-07,Traffic Stop,NOR,1
+78239,2026-07,Traffic Violation,NOR,1
+78239,2026-07,Visitation Violation,NOR,2
+78239,2026-07,Wanted Person,Cleared,3
+78239,2026-07,Welfare Check,Cleared,6
+78239,2026-07,Welfare Check,NOR,23
+78239,2026-08,911 Hang Up,Cancelled Call,3
+78239,2026-08,911 Hang Up,Cleared,5
+78239,2026-08,911 Hang Up,NOR,22
+78239,2026-08,Abandoned Vehicle,NOR,3
+78239,2026-08,Accident Major,Cleared,4
+78239,2026-08,Accident Major,NOR,1
+78239,2026-08,Accident Minor,Cleared,5
+78239,2026-08,Accident Minor,NOR,12
+78239,2026-08,Accident Private Property,Cleared,2
+78239,2026-08,Accident Private Property,NOR,1
+78239,2026-08,Animal Related,Cleared,1
+78239,2026-08,Animal Related,NOR,2
+78239,2026-08,Assault In Progress,Cleared,8
+78239,2026-08,Assault In Progress,NOR,2
+78239,2026-08,Assist the Public,Cleared,2
+78239,2026-08,Assist the Public,NOR,7
+78239,2026-08,Burglary,Cleared,1
+78239,2026-08,Burglary (In Progress),Cleared,1
+78239,2026-08,Burglary Alarm,Cancelled Call,1
+78239,2026-08,Burglary Alarm,NOR,10
+78239,2026-08,Burglary Vehicle,Cleared,1
+78239,2026-08,Burglary Vehicle,NOR,1
+78239,2026-08,CRT Follow Up,NOR,1
+78239,2026-08,Child Locked in Vehicle,Cleared,1
+78239,2026-08,Criminal Mischief,Cleared,2
+78239,2026-08,Criminal Mischief In Progres,Cleared,1
+78239,2026-08,Disturbance,Cleared,8
+78239,2026-08,Disturbance,NOR,30
+78239,2026-08,Disturbance (Gun Involved),NOR,1
+78239,2026-08,Disturbance (Knife Involved),Cleared,1
+78239,2026-08,Disturbance Family,Cleared,2
+78239,2026-08,Disturbance Family,NOR,5
+78239,2026-08,Disturbance Family Gun Inv,Cleared,1
+78239,2026-08,Disturbance Loud Music,NOR,4
+78239,2026-08,Family Violence,Cleared,2
+78239,2026-08,Fire,NOR,1
+78239,2026-08,Forgery,NOR,1
+78239,2026-08,Homeless Camp,Cleared,1
+78239,2026-08,Homeless Camp,NOR,1
+78239,2026-08,Homeless Related,NOR,4
+78239,2026-08,ID Theft,Cleared,1
+78239,2026-08,ID Theft,NOR,1
+78239,2026-08,Information,NOR,1
+78239,2026-08,Injured/Sick Person,NOR,2
+78239,2026-08,Lewd Conduct,NOR,1
+78239,2026-08,Mental Health Disturbance,NOR,1
+78239,2026-08,Mental Health In Progress,Cleared,2
+78239,2026-08,Mental Health Routine,NOR,2
+78239,2026-08,Miscellaneous,Cleared,4
+78239,2026-08,Miscellaneous,NOR,2
+78239,2026-08,Missing Person - Endangered,Cleared,1
+78239,2026-08,Missing Person - Endangered,NOR,3
+78239,2026-08,Missing Person/Runaway,NOR,1
+78239,2026-08,Narcotic Laws,Cleared,1
+78239,2026-08,Narcotic Laws,NOR,2
+78239,2026-08,On Site Activity,NOR,3
+78239,2026-08,Overdose In Progress,Cleared,2
+78239,2026-08,Patrol By,NOR,8
+78239,2026-08,Property Lost,Cleared,1
+78239,2026-08,Rape,Cleared,1
+78239,2026-08,Recovered Stolen Property,NOR,1
+78239,2026-08,SAPD Call - Emerg,Cleared,1
+78239,2026-08,SAPD Call - Emerg,NOR,2
+78239,2026-08,Sexual Offense-Child,Cleared,1
+78239,2026-08,Shot Fired/Heard,Cleared,2
+78239,2026-08,Shot Fired/Heard,NOR,3
+78239,2026-08,Suicide In Progress,Cleared,1
+78239,2026-08,Suicide In Progress,NOR,1
+78239,2026-08,Suspicious Person,NOR,5
+78239,2026-08,Suspicious Vehicle,NOR,6
+78239,2026-08,Theft,Cleared,7
+78239,2026-08,Theft,NOR,7
+78239,2026-08,Theft In Progress,NOR,1
+78239,2026-08,Theft of Vehicle,Cleared,1
+78239,2026-08,Threats,Cleared,3
+78239,2026-08,Threats,NOR,1
+78239,2026-08,Traffic Related,Cleared,4
+78239,2026-08,Traffic Related,NOR,12
+78239,2026-08,Traffic Stop,Cleared,1
+78239,2026-08,Traffic Violation,NOR,5
+78239,2026-08,Wanted Person,Cleared,2
+78239,2026-08,Wanted Person,NOR,2
+78239,2026-08,Welfare Check,Cancelled Call,1
+78239,2026-08,Welfare Check,NOR,14
+78239,2026-09,911 Hang Up,Cleared,5
+78239,2026-09,911 Hang Up,NOR,13
+78239,2026-09,Abandoned Vehicle,NOR,5
+78239,2026-09,Accident Major,Cleared,6
+78239,2026-09,Accident Minor,Cancelled Call,1
+78239,2026-09,Accident Minor,Cleared,7
+78239,2026-09,Accident Minor,NOR,8
+78239,2026-09,Accident Private Property,Cleared,4
+78239,2026-09,Accident Private Property,NOR,2
+78239,2026-09,Animal Related,NOR,4
+78239,2026-09,Assault In Progress,Cleared,5
+78239,2026-09,Assault In Progress,NOR,2
+78239,2026-09,Assist the Public,Cancelled Call,2
+78239,2026-09,Assist the Public,NOR,4
+78239,2026-09,Automatic Crash Alert,Cleared,1
+78239,2026-09,Automatic Crash Alert,NOR,2
+78239,2026-09,Burglary (In Progress),NOR,1
+78239,2026-09,Burglary Alarm,Cancelled Call,3
+78239,2026-09,Burglary Alarm,Cleared,1
+78239,2026-09,Burglary Alarm,NOR,6
+78239,2026-09,Burglary Vehicle In Progress,NOR,1
+78239,2026-09,Criminal Mischief,Cleared,4
+78239,2026-09,Cutting In Progress,Cleared,1
+78239,2026-09,Disturbance,Cancelled Call,1
+78239,2026-09,Disturbance,Cleared,4
+78239,2026-09,Disturbance,NOR,34
+78239,2026-09,Disturbance (Knife Involved),Cleared,1
+78239,2026-09,Disturbance Family,Cleared,3
+78239,2026-09,Disturbance Family,NOR,4
+78239,2026-09,Disturbance Loud Music,Cancelled Call,2
+78239,2026-09,Disturbance Loud Music,Cleared,1
+78239,2026-09,Disturbance Loud Music,NOR,4
+78239,2026-09,Family Violence,NOR,1
+78239,2026-09,Fight,NOR,1
+78239,2026-09,Fire,Cleared,2
+78239,2026-09,Forgery,Cleared,2
+78239,2026-09,Holdup Alarm In Progress,Cleared,1
+78239,2026-09,Holdup Alarm Res In Progress,NOR,1
+78239,2026-09,Homeless Camp,Cleared,1
+78239,2026-09,Homeless Camp,NOR,2
+78239,2026-09,Homeless Related,Cleared,1
+78239,2026-09,Homeless Related,NOR,2
+78239,2026-09,Information,Cleared,1
+78239,2026-09,Injured/Sick Person,NOR,1
+78239,2026-09,Mental Health Disturbance,Cleared,2
+78239,2026-09,Mental Health Disturbance,NOR,4
+78239,2026-09,Mental Health In Progress,NOR,1
+78239,2026-09,Mental Health Routine,NOR,2
+78239,2026-09,Miscellaneous,Cleared,2
+78239,2026-09,Miscellaneous,NOR,6
+78239,2026-09,Missing Person/Runaway,Cleared,1
+78239,2026-09,Narcotic Laws,NOR,2
+78239,2026-09,On Site Activity,Cleared,3
+78239,2026-09,On Site Activity,NOR,11
+78239,2026-09,Ordinance Violation,NOR,2
+78239,2026-09,Patrol By,NOR,1
+78239,2026-09,Property Found,NOR,2
+78239,2026-09,Recovered Stolen Property,Cleared,1
+78239,2026-09,SAPD Call - Emerg,Cancelled Call,1
+78239,2026-09,SAPD Call - Emerg,NOR,2
+78239,2026-09,SAPD Call - NonEmerg,Cancelled Call,1
+78239,2026-09,Shooting,Cleared,1
+78239,2026-09,Shooting In Progress,NOR,1
+78239,2026-09,Shoplifting In Progress,Cleared,1
+78239,2026-09,Suicide In Progress,Cleared,2
+78239,2026-09,Suspicious Person,Cleared,2
+78239,2026-09,Suspicious Person,NOR,4
+78239,2026-09,Suspicious Vehicle,NOR,1
+78239,2026-09,Theft,Cleared,7
+78239,2026-09,Theft,NOR,4
+78239,2026-09,Theft In Progress,Cleared,1
+78239,2026-09,Theft In Progress,NOR,1
+78239,2026-09,Theft of Vehicle,Cancelled Call,2
+78239,2026-09,Theft of Vehicle,Cleared,3
+78239,2026-09,Theft of Vehicle,NOR,1
+78239,2026-09,Theft of Vehicle In Progress,Cancelled Call,1
+78239,2026-09,Threats,Cleared,1
+78239,2026-09,Threats,NOR,5
+78239,2026-09,Traffic Related,Cleared,1
+78239,2026-09,Traffic Related,NOR,13
+78239,2026-09,Traffic Stop,NOR,1
+78239,2026-09,Traffic Violation,Cleared,1
+78239,2026-09,Traffic Violation,NOR,4
+78239,2026-09,Wanted Person,Cleared,2
+78239,2026-09,Welfare Check,Cancelled Call,1
+78239,2026-09,Welfare Check,Cleared,1
+78239,2026-09,Welfare Check,NOR,16
+78239,2026-10,911 Hang Up,Cancelled Call,4
+78239,2026-10,911 Hang Up,Cleared,8
+78239,2026-10,911 Hang Up,NOR,17
+78239,2026-10,Abandoned Vehicle,Cleared,1
+78239,2026-10,Abandoned Vehicle,NOR,1
+78239,2026-10,Accident Major,Cleared,4
+78239,2026-10,Accident Major,NOR,1
+78239,2026-10,Accident Minor,Cleared,7
+78239,2026-10,Accident Minor,NOR,4
+78239,2026-10,Accident Private Property,Cancelled Call,1
+78239,2026-10,Accident Private Property,Cleared,2
+78239,2026-10,Animal Related,NOR,3
+78239,2026-10,Assault,Cleared,1
+78239,2026-10,Assault,NOR,1
+78239,2026-10,Assault In Progress,Cleared,7
+78239,2026-10,Assist the Public,NOR,2
+78239,2026-10,Automatic Crash Alert,NOR,1
+78239,2026-10,Burglary,Cleared,1
+78239,2026-10,Burglary,NOR,1
+78239,2026-10,Burglary (In Progress),Cleared,1
+78239,2026-10,Burglary (In Progress),NOR,2
+78239,2026-10,Burglary Alarm,NOR,10
+78239,2026-10,Burglary Vehicle,Cleared,6
+78239,2026-10,CRT Follow Up,Cleared,1
+78239,2026-10,Criminal Mischief,Cleared,2
+78239,2026-10,DWI,NOR,2
+78239,2026-10,Disturbance,Cleared,6
+78239,2026-10,Disturbance,NOR,19
+78239,2026-10,Disturbance (Gun Involved),NOR,2
+78239,2026-10,Disturbance Barking Dog,NOR,1
+78239,2026-10,Disturbance Family,Cancelled Call,1
+78239,2026-10,Disturbance Family,Cleared,1
+78239,2026-10,Disturbance Family,NOR,6
+78239,2026-10,Disturbance Loud Music,Cleared,4
+78239,2026-10,Disturbance Loud Music,NOR,11
+78239,2026-10,Disturbance Neighbor,NOR,2
+78239,2026-10,Drunk,NOR,2
+78239,2026-10,Family Violence,Cleared,1
+78239,2026-10,Fight,Cleared,4
+78239,2026-10,Fight,NOR,3
+78239,2026-10,Fire,NOR,1
+78239,2026-10,High Water Rescue,NOR,1
+78239,2026-10,Homeless Camp,NOR,2
+78239,2026-10,Homeless Related,NOR,4
+78239,2026-10,ID Theft,Cleared,1
+78239,2026-10,ID Theft,NOR,1
+78239,2026-10,Information,Cleared,1
+78239,2026-10,Information,NOR,2
+78239,2026-10,Injured/Sick Person,NOR,1
+78239,2026-10,Mental Health Disturbance,Cancelled Call,1
+78239,2026-10,Mental Health Disturbance,Cleared,1
+78239,2026-10,Mental Health In Progress,Cleared,3
+78239,2026-10,Mental Health In Progress,NOR,3
+78239,2026-10,Mental Health Routine,NOR,2
+78239,2026-10,Miscellaneous,Cleared,4
+78239,2026-10,Miscellaneous,NOR,6
+78239,2026-10,Missing Person - Endangered,Cleared,1
+78239,2026-10,Missing Person - Endangered,NOR,2
+78239,2026-10,Missing Person/Runaway,Cleared,1
+78239,2026-10,Missing Person/Runaway,NOR,2
+78239,2026-10,On Site Activity,Cleared,1
+78239,2026-10,On Site Activity,NOR,5
+78239,2026-10,Patrol By,NOR,3
+78239,2026-10,Rape,Cleared,1
+78239,2026-10,Recovered Stolen Property,Cleared,1
+78239,2026-10,Robbery of Individual Progres,Cleared,1
+78239,2026-10,SAPD Call - Emerg,Cleared,1
+78239,2026-10,SAPD Call - Emerg,NOR,1
+78239,2026-10,SAPD Call - NonEmerg,NOR,1
+78239,2026-10,Shooting In Progress,Cleared,1
+78239,2026-10,Shot Fired/Heard,Cleared,3
+78239,2026-10,Shot Fired/Heard,NOR,2
+78239,2026-10,Suicide In Progress,Cleared,2
+78239,2026-10,Suspicious Person,NOR,7
+78239,2026-10,Suspicious Vehicle,NOR,4
+78239,2026-10,Theft,Cleared,5
+78239,2026-10,Theft,NOR,4
+78239,2026-10,Theft of Vehicle,Cleared,5
+78239,2026-10,Theft of Vehicle,NOR,1
+78239,2026-10,Theft of Vehicle In Progress,Cleared,1
+78239,2026-10,Threats,Cleared,1
+78239,2026-10,Threats,NOR,2
+78239,2026-10,Traffic Related,Cleared,3
+78239,2026-10,Traffic Related,NOR,7
+78239,2026-10,Traffic Violation,NOR,3
+78239,2026-10,Vice,NOR,1
+78239,2026-10,Visitation Violation,NOR,3
+78239,2026-10,Wanted Person,NOR,2
+78239,2026-10,Welfare Check,Cancelled Call,1
+78239,2026-10,Welfare Check,Cleared,2
+78239,2026-10,Welfare Check,NOR,15

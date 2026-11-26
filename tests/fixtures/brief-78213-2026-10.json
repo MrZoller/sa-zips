@@ -1,5 +1,5 @@
 {
-  "about": "Inputs for the 78213 brief's five sentences that the rules engine does not produce yet. Counts and seconds only, no records.",
+  "about": "The kinds of call on the 78213 mockup, which the site's table of plain names does not hold yet. The wait and the outcomes come from the tables under calls-2026-11-25.",
   "zip": "78213",
   "month": "2026-10",
   "kinds_of_call": {
@@ -67,17 +67,5 @@
         ]
       }
     ]
-  },
-  "wait": {
-    "note": "Non-emergency calls with a recorded arrival, November 2025 to October 2026, as pulled November 24, 2026.",
-    "median_seconds": 1042,
-    "slowest_tenth_seconds": 4072,
-    "timed_calls": 14714
-  },
-  "endings": {
-    "note": "All calls, November 2025 to October 2026, as pulled November 25, 2026. The city's NOR, Cleared and Cancelled groups.",
-    "no_report": 17095,
-    "report": 7344,
-    "cancelled": 813
   }
 }

@@ -427,9 +427,12 @@ def wait(words: Words, median_seconds: int | None, slowest_seconds: int | None) 
 
 
 def outcome(words: Words, endings: dict) -> Line:
-    """Sentence 5: `endings` counts calls by how they ended: "no_report", "report" and "cancelled"."""
+    """Sentence 5: `endings` counts calls by how they ended: "no_report", "report" and "cancelled".
+
+    A count under any other name is one of the city's few other outcomes. It is in the total and is never the one named.
+    """
     total = sum(endings.values())
-    most = max(endings, key=endings.get)
+    most = max(("no_report", "report", "cancelled"), key=lambda how: endings.get(how, 0))
     share = words.fraction(Fraction(endings[most], total), words.raw("things.calls"))
     return words.line(f"brief.outcome.{most}", Fraction=capital(share))
 
