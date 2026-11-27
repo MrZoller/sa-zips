@@ -609,7 +609,7 @@ Settled on the way, and written onto both mockups by `scripts/one-off/mock_locat
 - **A share is a share of area**, and the words say so. The mockups said "about 70% of it".
 - **"Figures", not "calls".** The 78213 mockup's line at the foot said "San Antonio Police calls only". A brief covers reported offenses too.
 - **No compass words.** The mockups' descriptions for a screen reader said "in northeast San Antonio" and "between I-10 on the west and US 281 on the east". Those were written by hand, and which side of town a zip is on is close to the open question of named sides. The description now gives the highways named on the picture and the shares.
-- **Two names stay where the rule puts them.** The 78213 mockup had moved "I-10", "78230" and "78212" by hand. The rule's places read well, so they are kept, and 78212's name gets a chip where it meets Olmos Park's hatching.
+- **Three names stay where the rule puts them.** The 78213 mockup had moved "I-10", "78230" and "78212" by hand. The rule's places read well, so they are kept, and 78212's name gets a chip where it meets Olmos Park's hatching.
 
 Not done yet:
 
