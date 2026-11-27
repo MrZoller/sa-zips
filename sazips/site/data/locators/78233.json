@@ -1,0 +1,24 @@
+{
+ "zip": "78233",
+ "measured": "2026-11-26",
+ "inside": 65.98,
+ "cities": [["Live Oak", 32.79], ["Universal City", 1.18]],
+ "outside": 0.0,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78233", "x": 46.6, "y": 48.8, "chip": false},
+  {"kind": "zip", "text": "78109", "x": 71.5, "y": 85.0, "chip": true},
+  {"kind": "zip", "text": "78148", "x": 77.3, "y": 56.9, "chip": true},
+  {"kind": "zip", "text": "78154", "x": 86.2, "y": 34.4, "chip": true},
+  {"kind": "zip", "text": "78217", "x": 18.9, "y": 72.9, "chip": false},
+  {"kind": "zip", "text": "78218", "x": 25.1, "y": 93.4, "chip": false},
+  {"kind": "zip", "text": "78239", "x": 51.8, "y": 84.1, "chip": true},
+  {"kind": "zip", "text": "78247", "x": 25.3, "y": 27.6, "chip": false},
+  {"kind": "zip", "text": "78266", "x": 65.3, "y": 8.2, "chip": true},
+  {"kind": "city", "text": "Live Oak", "x": 62.2, "y": 58.0},
+  {"kind": "road", "text": "I-35", "x": 71.8, "y": 30.2},
+  {"kind": "road", "text": "Loop 1604", "x": 25.5, "y": 12.2},
+  {"kind": "road", "text": "Loop 410", "x": 13.1, "y": 85.8}
+ ]
+}

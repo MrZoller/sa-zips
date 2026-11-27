@@ -1,0 +1,24 @@
+{
+ "zip": "78238",
+ "measured": "2026-11-26",
+ "inside": 76.77,
+ "cities": [["Leon Valley", 23.08]],
+ "outside": 0.0,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78238", "x": 49.2, "y": 79.0, "chip": false},
+  {"kind": "zip", "text": "78227", "x": 44.7, "y": 93.1, "chip": false},
+  {"kind": "zip", "text": "78228", "x": 70.0, "y": 61.2, "chip": false},
+  {"kind": "zip", "text": "78229", "x": 70.9, "y": 21.5, "chip": false},
+  {"kind": "zip", "text": "78240", "x": 54.0, "y": 14.8, "chip": true},
+  {"kind": "zip", "text": "78245", "x": 26.4, "y": 87.1, "chip": false},
+  {"kind": "zip", "text": "78250", "x": 28.9, "y": 24.2, "chip": false},
+  {"kind": "zip", "text": "78251", "x": 27.1, "y": 56.9, "chip": false},
+  {"kind": "city", "text": "Leon Valley", "x": 49.5, "y": 33.3},
+  {"kind": "road", "text": "Highway 151", "x": 19.9, "y": 71.4},
+  {"kind": "road", "text": "I-10", "x": 84.4, "y": 40.1},
+  {"kind": "road", "text": "Loop 1604", "x": 14.6, "y": 16.8},
+  {"kind": "road", "text": "Loop 410", "x": 85.6, "y": 16.6}
+ ]
+}

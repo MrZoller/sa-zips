@@ -90,7 +90,7 @@ Each quirk below changed a number or a claim during exploration, so each needs a
 
 ## Coverage: where SAPD's data stops
 
-30 of the 51 zips have land outside San Antonio, so SAPD's files cover only part of them. Eight are less than half inside the city. Shares are by land area, not population, measured on November 24, 2026 from the city's boundary layers and Census zip-area shapes.
+30 of the 51 zips have land outside San Antonio, so SAPD's files cover only part of them. Eight are less than half inside the city. Shares are by land area, not population, measured on November 24, 2026 from the city's boundary layers and Census zip-area shapes, and again on November 26 when every zip's map was drawn. The shapes had not changed between the two. Two rows of the table below had been a point off, each rounded twice on the way to the page: 78231 is 41% inside and 59% Shavano Park, where the table said 42% and 58%, and 78226 is 81% inside and 19% outside any city, where it said 80% and 20%. A share is now kept to two places and rounded once.
 
 Who is not in the data:
 
@@ -105,7 +105,7 @@ Who is not in the data:
 | 78252 | 19% | None | 81% |
 | 78254 | 29% | Helotes 2% | 69% |
 | 78244 | 40% | None | 60% |
-| 78231 | 42% | Shavano Park 58% | 0% |
+| 78231 | 41% | Shavano Park 59% | 0% |
 | 78257 | 42% | None | 58% |
 | 78221 | 49% | None | 51% |
 | 78223 | 50% | Elmendorf 1% | 49% |
@@ -116,7 +116,7 @@ Who is not in the data:
 | 78227 | 71% | None | 29% |
 | 78238 | 77% | Leon Valley 23% | 0% |
 | 78222 | 78% | China Grove 1% | 21% |
-| 78226 | 80% | None | 20% |
+| 78226 | 81% | None | 19% |
 | 78219 | 87% | Kirby 13% | 0% |
 | 78256 | 88% | None | 12% |
 | 78220 | 90% | None | 10% |
@@ -192,7 +192,8 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 | A second patrol area is named from a fifth of a zip's records, and at most two are named | A sliver of a zip in another area would point a reader to the wrong substation | No zip has three areas with a fifth each today |
 | A part of a zip in another city, or outside any city, is listed from half a percent of the zip's area | Too small to measure: the Census's zip shapes and the city's boundary files do not meet to the foot. A starting value, not tested | The picture hatches whatever lies outside the city's limits, however thin |
 | On a brief's map, another city is named on the picture from a twentieth of the zip | Room: a smaller part cannot carry a name on a phone. Balcones Heights is 1.4% of 78213 | It is hatched on the picture, and named in the words under the map, in the words that stand in for it and in "How to read this" |
-| A brief's map names eight highways where they cross the picture: I-10, I-35, I-37, Loop 410, Loop 1604, US 90, US 281 and Highway 151 | Not what the map is about: it says where the zip is, and on a phone it has room for the roads people steer by | Every primary road is drawn. The script that draws a map prints the ones left without a name |
+| A brief's map names eight highways, where one crosses the picture and its name has room clear of the other names: I-10, I-35, I-37, Loop 410, Loop 1604, US 90, US 281 and Highway 151 | Not what the map is about: it says where the zip is, and on a phone it has room for the roads people steer by. A zip's name and a city's always come first. On the 52 maps drawn, 166 highway names are set and 37 are left off for room | Every primary road is drawn. The script that draws a map prints the ones left without a name |
+| On a brief's map, a zip is named as bordering when the two shapes come within 25 metres on the ground | Too close to call: the Census draws these shapes to about 20 metres. Of the pairs of zips near each other, 320 are within 20 metres and the next is 48 metres apart, so the line falls in a gap | A zip farther off is drawn on the picture without a name |
 | A receipt lists the types of offense with 30 a month, and a smaller type only when its change is more than luck could explain | Too few to judge | The button that opens the two months' records at the city shows every type |
 | The front page's count of zips covers those judged on reported crime: the 51 that average 30 a month, and any smaller zip called out that month | Too few to judge | The list of all zips, and a brief for every one |
 | Three controls only, and fixed links only under "Look further" | A dashboard is a non-goal, and the figures cannot say why | Non-goals, and Look further |
@@ -206,7 +207,7 @@ Eight limits had no reason and were removed the same day:
 - The section on calls on a brief, then headed "Is this month unusual?", judged seven groups of kinds of call, put together by hand for the 78213 mockup. Nothing said why these seven. It now judges and lists every kind the city defines. In 78213 in October 2026 that is 122 kinds, and one of them, assist the public, is below its usual range where the seven groups had shown nothing outside. The 78239 mockup had listed no kinds at all and now lists 104.
 - "By type, last 12 months" on a brief listed the seven types of offense that have a plain name. A name not yet written is not a reason. It now lists every type with a report in either year, behind the same fold: 20 in 78213. The rest keep the city's own name.
 - The 78239 brief did not break reported crime down by type or by year, because the zip's crime is too few to judge, and had a section saying what it left out. A count over 12 months can be shown without judging the month. It now has both lists, as every brief does, and that section is gone.
-- The map on the 78213 mockup named four of the six zips that border it. The rule that places names had found no room for 78201 and 78231, which each share about four miles of border with it. A rule that finds no room is not a reason. Both are now placed by hand, and the script that draws a map stops if a bordering zip has no place.
+- The map on the 78213 mockup named four of the six zips that border it. The rule that places names had found no room for 78201 and 78231, which each share about four miles of border with it. A rule that finds no room is not a reason. Both are now named, by a rule reworked when every zip's map was drawn, and the script that draws a map stops if a bordering zip has no place.
 - The words under that map said the part left out was "mostly Castle Hills", and the foot of the page named Castle Hills alone. Balcones Heights is 1.4% of the zip and has its own police too. Every other city in a zip is now named.
 
 No limit on the site is known to stand without a reason.
@@ -584,13 +585,13 @@ Built November 26, 2026, as the fourth and last step of the zip brief: the map u
 
 **Where this differs from what the spec said.** The spec had the monthly job draw each map. Three things argue against that. The boundaries move when the city annexes land or the Census redraws a zip, not month to month. Drawing needs a geometry library and the boundary files, which nothing else in the job needs. And a map's names have to be looked at before it is published: the rule set 78239's name and Windcrest's on top of each other, and no test would have seen it. So the picture is drawn by a script, looked at, and kept in the repository, as the front page's zip shapes already are. The monthly job only places it. Each record gives the day its shapes were fetched. Nothing yet watches for the boundaries changing.
 
-How a name is placed:
+How a name is placed, in this order, each clear of the names already down:
 
-- **The zip's own name** sits in paper on the largest black part, when the name fits there. Where no black part is large enough, as in 78239, it sits in ink on a paper chip at the middle of the zip.
-- **Every zip that borders it** is named: each one whose shape meets this zip's on the picture. A name that would sit across hatching gets a paper chip.
-- **Another city** is named on the picture from a twentieth of the zip. The words under the map name every city.
-- **A highway** is named where it crosses the picture, away from the zip and the inset.
-- **By hand, where the rule fails.** `scripts/locators.toml` holds four placements: 78201 and 78231 on the 78213 map, where the rule found no room, and 78239's own name and Windcrest's, which the rule set against each other. The script applies them, and stops if a bordering zip is left without a place.
+- **The zip's own name** sits in paper at the middle of the largest black part, when the whole name is on black there and clear of the roads. Failing that, it takes the best spot on black. Where no black part holds it, as in 78239, it sits in ink on a paper chip at the middle of the zip.
+- **Another city** is named on the picture from a twentieth of the zip, at the middle of its part. The words under the map name every city.
+- **Every zip that borders it** is named. A name goes at the middle of the open part of its zip, where it sits clear of this zip, the roads, the inset and the other names. Failing that, it takes the spot inside its zip where it lies most on its own zip and least across a road. A name that would sit across hatching gets a paper chip. So does the name of a zip this one surrounds, which has to sit partly over it.
+- **A highway** is named on its own line, away from the zip and the inset, where its name has room. One with no room is drawn without a name.
+- **By hand, where the rule fails.** `scripts/locators.toml` holds every hand setting. The script sets them down first and places everything else around them, and it stops if a bordering zip is left without a place.
 
 A bordering zip is a link only where the site has a brief for it. Whether 78109, beside 78239, gets a brief is one of the open questions, and nothing here decides it: with no brief, its name is plain text. The builder takes the zips with a brief from the wait table, or from `--has-brief` when the table does not hold every zip.
 
@@ -613,9 +614,31 @@ Settled on the way, and written onto both mockups by `scripts/one-off/mock_locat
 
 Not done yet:
 
-- **Maps for the other zips.** Only 78213 and 78239 are drawn. Each new map needs its shapes fetched and its names checked by eye, and a zip without one gets no brief: the builder stops and says which is missing.
+- **Maps for zips outside the 51.** Done for the 51 on the next step, below. A zip without a map gets no brief: the builder stops and says which is missing.
 - **What "outside any city" is.** It is taken to be county land and military bases, as under Coverage. It has not been checked zip by zip.
 - **A name's size is fixed and the picture's is not.** Names are placed for a phone. On a wider screen the picture grows and the names do not, so they sit a little smaller on it, in the same places.
+
+### The maps for every zip
+
+Drawn November 26, 2026: a map for each of the 51 zips judged on reported crime, and 78239. Each was looked at, twice, on a sheet that draws it as its brief does.
+
+- **One fetch for every map.** `scripts/fetch_locator_shapes.py` fetches the city's limits, the other cities, every Census zip shape around the city and the Census's primary roads in one go, and notes the day. `scripts/make_locator.py data/shapes <zip> ...` draws from that folder. The first two maps had each been drawn from shapes fetched around one zip.
+- **52 maps, 551 names.** 52 zips' own names, 320 bordering zips, 13 other cities and 166 highways. The rule places all but four. By hand: 78239's own name and Windcrest's, as before, and "I-10" on 78256 and 78257, which would otherwise name no road. Two maps are framed by hand: 78201 is drawn a little smaller and 78258 a little higher, to give the zips along their edges room.
+- **A sheet for looking them over.** `scripts/preview_locators.py` writes one page with every map on it, each drawn by the brief's own template at a phone's width, with whatever the script flagged under it. The map's figure is now a template of its own, `locator.html`, which the brief includes, so the sheet cannot drift from the page.
+- **The script says what to look at**: names on top of each other, off the picture, over the inset or across a road. After the changes below it lists 26 things on 18 maps, all of them a bordering zip's name across a road or on a chip over the zip, in places with no better spot.
+
+What the first full run showed, and what changed:
+
+- **The rule had no room for a bordering zip on 27 of the 52 maps.** It wanted an open circle in the middle of each neighbor. It now tries that first and then looks for the best spot for the name itself, so none is placed by hand for want of room.
+- **Bordering has to run both ways.** It was measured on the picture, so it depended on how large a map was drawn: 78258's map named 78231, and 78231's did not name 78258. It is now measured on the ground, at 25 metres, and a test checks every pair. The two are 48 metres apart and do not border.
+- **A zip's own name was set by the middle of a circle too**, which let a digit hang off the black on a narrow zip. It now goes where the whole name is on black.
+- **A highway's name gives way.** With every bordering zip named, a highway's name sometimes had nowhere clear to go. It is then left off, and the road is still drawn.
+- **The 78213 map gained a piece of road.** Its roads had been fetched around the zip alone, and the picture reaches farther: a stretch of Wurzbach Parkway at its right edge was missing. Both mockups' pictures are redrawn from the one fetch. On 78213 the names of 78201, 78212 and 78231 moved a little, by rule.
+- **Two rows of the coverage table were a point off**, as said under Coverage.
+
+24 of the bordering zips named on these maps have no map of their own: they are outside the 51. Their names are plain text. Nine of them are in the offenses file and would need a map before they could have a brief: 78234, 78236, 78243, 78255, 78260, 78261, 78263, 78264 and 78266.
+
+The pictures add 3.7 MB to the repository, 72 KB a map on average and about a third of that when a server compresses it. Most of the weight is hatching.
 
 ### Built with
 

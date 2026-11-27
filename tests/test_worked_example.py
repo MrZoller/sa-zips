@@ -11,6 +11,7 @@ wrong. Say which; do not quietly edit the number.
 """
 
 import csv
+import re
 import unittest
 from pathlib import Path
 
@@ -707,13 +708,33 @@ class KindsOfCallInOctober(unittest.TestCase):
 
 
 class WhereAZipsFiguresStop(unittest.TestCase):
-    """Coverage, in docs/spec.md: how much of each zip is inside San Antonio, as measured on November 24, 2026."""
+    """Coverage, in docs/spec.md: how much of each zip is inside San Antonio, as measured again on November 26, 2026."""
+
+    SPEC = (Path(__file__).parent.parent / "docs" / "spec.md").read_text()
+
+    def test_the_specs_table_row_for_row(self):
+        table = self.SPEC[self.SPEC.index("| Zip | In San Antonio | In other cities | Outside any city |"):self.SPEC.index("The other 21 zips are fully inside")]
+        measured, rows = coverage.load(), [line for line in table.splitlines()[2:] if line.startswith("| 78")]
+        self.assertEqual(len(rows), 30)
+        for row in rows:
+            c = measured[row.split("|")[1].strip()]
+            cities = ", ".join(f"{name} {int(share + 0.5)}%" for name, share in c.cities) or "None"
+            self.assertEqual(row, f"| {c.zip_code} | {int(c.inside + 0.5)}% | {cities} | {int(c.outside + 0.5)}% |")
+        # Two rows had been a point off: 78231 said 42% and 58%, and 78226 said 80% and 20%. Each had been rounded twice.
+        self.assertIn("| 78231 | 41% | Shavano Park 59% | 0% |", rows)
+        self.assertIn("| 78226 | 81% | None | 19% |", rows)
+
+    def test_the_21_zips_the_spec_calls_fully_inside(self):
+        said = self.SPEC[self.SPEC.index("The other 21 zips are fully inside San Antonio:"):self.SPEC.index("78239 is not one of the 51")]
+        whole = sorted(zip_code for zip_code, c in coverage.load().items() if c.whole)
+        self.assertEqual(sorted(set(re.findall(r"\b78\d{3}\b", said))), whole)
+        self.assertEqual(len(whole), 21)
 
     def test_78213_is_70_percent_inside_with_castle_hills_and_balcones_heights(self):
         c = coverage.load()["78213"]
         self.assertEqual((round(c.inside), [(name, round(share)) for name, share in c.cities], round(c.outside)),
                          (70, [("Castle Hills", 28), ("Balcones Heights", 1)], 0))
-        self.assertEqual(c.measured, "2026-11-24")
+        self.assertEqual(c.measured, "2026-11-26")
 
     def test_78239_is_19_percent_inside_with_windcrest_and_land_outside_any_city(self):
         c = coverage.load()["78239"]

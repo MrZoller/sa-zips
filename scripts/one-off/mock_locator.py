@@ -11,7 +11,8 @@ The map was built for the page, and four things about it were settled on the way
   * A share is a share of the zip's area, and the words now say so.
 
 Each map is rewritten whole, in the mockup's own inline styles, so the built page can be compared with it. The
-pictures themselves are unchanged. Run from the repository root:  python scripts/one-off/mock_locator.py
+pictures are the site's own: design/mockups/assets holds a copy of each, and a test keeps the copies the same.
+Run from the repository root:  python scripts/one-off/mock_locator.py
 It can be run again: a second run changes nothing.
 """
 import html

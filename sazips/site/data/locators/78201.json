@@ -1,0 +1,23 @@
+{
+ "zip": "78201",
+ "measured": "2026-11-26",
+ "inside": 92.4,
+ "cities": [["Balcones Heights", 7.59]],
+ "outside": 0.0,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78201", "x": 49.3, "y": 42.0, "chip": false},
+  {"kind": "zip", "text": "78207", "x": 50.8, "y": 87.1, "chip": false},
+  {"kind": "zip", "text": "78212", "x": 71.5, "y": 53.4, "chip": true},
+  {"kind": "zip", "text": "78213", "x": 55.8, "y": 18.3, "chip": false},
+  {"kind": "zip", "text": "78228", "x": 29.5, "y": 59.8, "chip": false},
+  {"kind": "zip", "text": "78229", "x": 31.3, "y": 16.7, "chip": false},
+  {"kind": "zip", "text": "78230", "x": 46.5, "y": 5.2, "chip": false},
+  {"kind": "city", "text": "Balcones Heights", "x": 41.4, "y": 33.2},
+  {"kind": "road", "text": "Highway 151", "x": 11.4, "y": 90.6},
+  {"kind": "road", "text": "I-10", "x": 67.1, "y": 89.1},
+  {"kind": "road", "text": "I-35", "x": 75.6, "y": 81.7},
+  {"kind": "road", "text": "Loop 410", "x": 17.7, "y": 36.9}
+ ]
+}

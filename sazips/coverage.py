@@ -6,6 +6,7 @@ nothing there is counted. scripts/make_locator.py measures each zip's shares,
 by area, from the city's boundary files and the Census Bureau's zip shapes,
 and writes them beside the zip's map. This module reads them.
 
+A share is kept to two places, so that a page rounds it to a whole percent once.
 A part under LEAST percent of a zip is not listed. The Census's shapes and the
 city's were drawn separately and do not meet to the foot, so a sliver that
 thin is as likely to be a difference between the two drawings as land.

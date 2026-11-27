@@ -286,22 +286,29 @@ MAP_ORDER = ("focus", "city", "road", "zip")   # the order a brief's map names t
 MAP_LOOK = {"focus": "here", "city": "town", "road": "highway", "zip": "neighbor"}   # the stylesheet's class for each kind of name
 
 
-def locator_context(locator: maps.Locator, b: brief_module.Brief, words: sentences.Words, root: str, briefed) -> dict:
+def locator_context(locator: maps.Locator, covered: coverage_module.Coverage, month: str, words: sentences.Words, root: str, briefed,
+                    src: str | None = None) -> dict:
     """A brief's map: the picture, the words that stand in for it, and each name with its place.
 
-    A bordering zip is a link when the site has a brief for it, and plain text when it does not.
+    A bordering zip is a link when the site has a brief for it, and plain text when it does not. `src` is where the
+    picture is, when it is not at the zip's own address on the site.
     """
-    label = words.raw("ui.brief.map.neighbor")
-    names = sorted(locator.names, key=lambda name: (MAP_ORDER.index(name.kind), name.text if name.kind == "zip" else ""))
-    alt = sentences.locator_alt(words, b.zip_code, b.coverage, sorted(name.text for name in locator.named("road")))
+    zip_code, label = locator.zip_code, words.raw("ui.brief.map.neighbor")
+    names = sorted(locator.names, key=lambda name: (MAP_ORDER.index(name.kind), name.text))
+    alt = sentences.locator_alt(words, zip_code, covered, sorted(name.text for name in locator.named("road")))
     return {
-        "src": root + locator_address(b.zip_code), "width": locator.width, "height": locator.height,
+        "src": src or root + locator_address(zip_code), "width": locator.width, "height": locator.height,
         "alt": " ".join(line.text for line in alt),
-        "caption": sentences.locator_caption(words, b.zip_code, b.coverage).text,
+        "caption": sentences.locator_caption(words, zip_code, covered).text,
         "names": [{"look": MAP_LOOK[name.kind], "text": name.text, "x": f"{name.x:g}", "y": f"{name.y:g}", "chip": name.chip,
-                   "href": root + brief_address(name.text, b.month) if name.kind == "zip" and name.text in briefed else None,
+                   "href": root + brief_address(name.text, month) if name.kind == "zip" and name.text in briefed else None,
                    "label": label.format(zip=name.text) if name.kind == "zip" else None} for name in names],
     }
+
+
+def render_locator(shown: dict) -> str:
+    """One map as the brief draws it: the figure alone, for a sheet of maps to look over."""
+    return environment().get_template("locator.html").render(map=shown)
 
 
 def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dict, pulled: str, words: sentences.Words,
@@ -449,7 +456,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "edition": ui["site"]["edition"].format(month=name, year=year),
         "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{brief_address(zip_code, month)}"},
         "lead": page["lead"].format(day=words.day(last_day)), "opening": opening,
-        "map": locator_context(locator, b, words, root, briefed),
+        "map": locator_context(locator, b.coverage, month, words, root, briefed),
         "crime": crime, "calls": calls, "waits": waited, "ended": ended, "city": city,
         "look": {"lead": look["lead"].text, "who": look["who"].text, "ai": look["copy"].text, "lookup": LOOKUP, "dashboard": DASHBOARD,
                  "saffe": [{"href": SUBSTATION + SUBSTATIONS[area], "label": label} for area, label in look["saffe"]]},
