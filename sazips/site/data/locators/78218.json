@@ -1,0 +1,22 @@
+{
+ "zip": "78218",
+ "measured": "2026-11-26",
+ "inside": 96.37,
+ "cities": [["Windcrest", 3.63]],
+ "outside": 0.0,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78218", "x": 39.4, "y": 40.0, "chip": false},
+  {"kind": "zip", "text": "78209", "x": 18.8, "y": 51.4, "chip": true},
+  {"kind": "zip", "text": "78217", "x": 27.8, "y": 13.6, "chip": false},
+  {"kind": "zip", "text": "78219", "x": 53.3, "y": 85.4, "chip": true},
+  {"kind": "zip", "text": "78233", "x": 72.6, "y": 5.2, "chip": true},
+  {"kind": "zip", "text": "78234", "x": 33.9, "y": 74.8, "chip": false},
+  {"kind": "zip", "text": "78239", "x": 71.5, "y": 28.8, "chip": true},
+  {"kind": "zip", "text": "78244", "x": 73.6, "y": 61.8, "chip": true},
+  {"kind": "road", "text": "I-10", "x": 75.8, "y": 91.1},
+  {"kind": "road", "text": "I-35", "x": 40.1, "y": 87.6},
+  {"kind": "road", "text": "Loop 410", "x": 17.4, "y": 24.3}
+ ]
+}

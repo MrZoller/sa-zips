@@ -2,7 +2,7 @@
 
 SA Zips turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal, and every claim has a receipt one tap behind it.
 
-**Status, November 26, 2026: designed, and building has started.** The spec and the mockups are done. A daily watch on the city's files is running. The rules engine reproduces the spec's worked example, the sentences come from templates, and the first pages, the citywide front page and the receipt behind each flag, are built from them and match their mockups. A zip's brief is built whole for the two zips with a mockup, map included, and matches both. Briefs for the other zips wait on their maps, and the other pages and the monthly job that publishes it all are not built yet.
+**Status, November 26, 2026: designed, and building has started.** The spec and the mockups are done. A daily watch on the city's files is running. The rules engine reproduces the spec's worked example, the sentences come from templates, and the first pages, the citywide front page and the receipt behind each flag, are built from them and match their mockups. A zip's brief is built whole for the two zips with a mockup, map included, and matches both. A map is drawn for each of the 51 zips judged on reported crime. Briefs for those zips wait on their call tables, and the other pages and the monthly job that publishes it all are not built yet.
 
 ![The front page, a zip brief and a receipt](design/screens/overview.png)
 

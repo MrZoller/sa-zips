@@ -2,8 +2,8 @@
 
 scripts/make_locator.py draws each zip's picture, places the names on it and measures how much of the zip lies
 inside San Antonio. It needs the city's boundary files, the Census Bureau's shapes and shapely, so it does not run
-here. These tests check what it wrote for the two zips with a mocked-up brief, and everything the sentences and the
-page make of it.
+here. These tests check what it wrote: closely for the two zips with a mocked-up brief, and for every zip that
+whatever is written holds together. They also check everything the sentences and the page make of it.
 """
 
 import dataclasses
@@ -21,7 +21,9 @@ from .test_brief import AREAS, AREAS_PATH, BRIEFS, MONTH, PAGES, PULLED, TABLES,
 
 REPOSITORY = Path(__file__).parent.parent
 MEASURED = coverage.load()
-ZIPS = ("78213", "78239")
+ZIPS = ("78213", "78239")                                            # the two with a mocked-up brief
+JUDGED = sorted(maps.load_shapes()["zips"])                          # the 51 zips on the front page's map
+LOCATORS = {zip_code: maps.load_locator(zip_code) for zip_code in MEASURED}
 
 
 def covered(inside, cities=(), outside=0.0, zip_code="78200"):
@@ -29,21 +31,32 @@ def covered(inside, cities=(), outside=0.0, zip_code="78200"):
 
 
 class TheShares(unittest.TestCase):
-    """How much of each zip is inside San Antonio, by area, as measured on November 24, 2026."""
+    """How much of each zip is inside San Antonio, by area, as measured on November 26, 2026."""
+
+    def test_every_zip_on_the_front_page_is_measured_and_so_is_78239(self):
+        self.assertEqual(sorted(MEASURED), sorted(JUDGED + ["78239"]))
+        self.assertEqual(len(MEASURED), 52)
+        self.assertEqual({c.measured for c in MEASURED.values()}, {"2026-11-26"})
 
     def test_78213_is_seven_tenths_inside_and_the_rest_is_two_cities(self):
         c = MEASURED["78213"]
-        self.assertEqual((c.inside, c.cities, c.outside), (70.2, (("Castle Hills", 28.4), ("Balcones Heights", 1.4)), 0.0))
+        self.assertEqual((c.inside, c.cities, c.outside), (70.2, (("Castle Hills", 28.41), ("Balcones Heights", 1.38)), 0.0))
         self.assertEqual(c.names, ("Castle Hills", "Balcones Heights"))
         self.assertFalse(c.whole)
 
     def test_78239_is_under_a_fifth_inside_and_most_of_it_is_outside_any_city(self):
         c = MEASURED["78239"]
-        self.assertEqual((c.inside, c.cities, c.outside), (18.6, (("Windcrest", 27.4),), 54.0))
+        self.assertEqual((c.inside, c.cities, c.outside), (18.6, (("Windcrest", 27.44),), 53.88))
+
+    def test_a_share_is_kept_to_two_places_so_a_page_rounds_it_once(self):
+        # 78245 is 16.46% inside. Kept as 16.5 it would be said as "about 17%"; the spec's table had two rows a point off that way.
+        self.assertEqual(MEASURED["78245"].inside, 16.46)
+        self.assertEqual(sentences.whole_percent(MEASURED["78245"].inside), 16)
+        self.assertEqual([sentences.whole_percent(MEASURED[zip_code].inside) for zip_code in ("78231", "78226")], [41, 81])
 
     def test_the_parts_add_up_to_the_zip(self):
         for zip_code, c in MEASURED.items():
-            self.assertAlmostEqual(c.inside + sum(share for _, share in c.cities) + c.outside, 100, delta=coverage.LEAST, msg=zip_code)
+            self.assertAlmostEqual(c.inside + sum(share for _, share in c.cities) + c.outside, 100, delta=2 * coverage.LEAST, msg=zip_code)     # short only by the slivers left out
 
     def test_no_part_listed_is_a_sliver(self):
         # Under half a percent, a part is as likely a difference between two drawings as land, and is not listed.
@@ -68,8 +81,7 @@ class ThePictures(unittest.TestCase):
     """The two files the generator writes for a zip: a picture, and the names set over it."""
 
     def test_each_is_a_plain_picture_with_no_words_in_it(self):
-        for zip_code in ZIPS:
-            locator = maps.load_locator(zip_code)
+        for zip_code, locator in LOCATORS.items():
             picture = locator.picture.read_text()
             self.assertTrue(picture.startswith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400">'), zip_code)
             self.assertEqual((locator.width, locator.height), (700, 400))
@@ -102,24 +114,52 @@ class ThePictures(unittest.TestCase):
         self.assertIn("Balcones Heights", PAGES["78213"]["read"][-1])
 
     def test_every_name_sits_inside_the_picture(self):
-        for zip_code in ZIPS:
-            for name in maps.load_locator(zip_code).names:
+        for zip_code, locator in LOCATORS.items():
+            for name in locator.names:
                 self.assertTrue(0 < name.x < 100 and 0 < name.y < 100, (zip_code, name))
                 self.assertIn(name.kind, build.MAP_LOOK)
+            self.assertEqual([name.text for name in locator.named("focus")], [zip_code])
+            texts = [name.text for name in locator.names]
+            self.assertEqual(len(texts), len(set(texts)), zip_code)                      # nothing is named twice
+
+    def test_a_zip_named_as_a_neighbor_names_that_zip_as_its_neighbor(self):
+        # Bordering runs both ways. Each map is drawn on its own, so this catches a neighbor one of them dropped.
+        beside = {zip_code: {name.text for name in locator.named("zip")} for zip_code, locator in LOCATORS.items()}
+        for zip_code, neighbors in beside.items():
+            self.assertTrue(neighbors, zip_code)
+            for neighbor in neighbors & set(beside):
+                self.assertIn(zip_code, beside[neighbor], f"{zip_code}'s map names {neighbor}, and {neighbor}'s does not name {zip_code}")
+
+    def test_every_city_a_fifth_of_a_percent_short_of_nothing_is_in_the_words_whether_or_not_it_is_on_the_picture(self):
+        for zip_code, c in MEASURED.items():
+            caption = sentences.locator_caption(WORDS, zip_code, c).text
+            for name, share in c.cities:
+                self.assertIn(name, caption, zip_code)
+            on_the_picture = {name.text for name in LOCATORS[zip_code].named("city")}
+            self.assertLessEqual(on_the_picture, set(c.names), zip_code)
+            self.assertLessEqual({name for name, share in c.cities if share > 20}, on_the_picture, zip_code)
+
+    def test_only_the_eight_highways_carry_a_name(self):
+        named = {name.text for locator in LOCATORS.values() for name in locator.named("road")}
+        self.assertLessEqual(named, {"I-10", "I-35", "I-37", "Loop 410", "Loop 1604", "US 90", "US 281", "Highway 151"})
+        self.assertFalse([zip_code for zip_code, locator in LOCATORS.items() if not locator.named("road")])   # and every map names at least one
 
     def test_the_record_and_the_sentences_read_the_same_shares(self):
-        for zip_code in ZIPS:
+        for zip_code in MEASURED:
             record = json.loads((coverage.MEASURED / f"{zip_code}.json").read_text())
             self.assertEqual(coverage.read(record), MEASURED[zip_code])
             self.assertEqual(record["zip"], zip_code)
 
     def test_a_name_placed_by_hand_is_where_the_file_of_hand_placements_puts_it(self):
         by_hand = tomllib.loads((REPOSITORY / "scripts" / "locators.toml").read_text())
-        self.assertEqual(sorted(by_hand), ["78213", "78239"])
-        for zip_code, entry in by_hand.items():
-            placed = {name.text: (name.x, name.y) for name in maps.load_locator(zip_code).names}
-            for text, spot in entry["move"].items():
+        moved = {zip_code: entry["move"] for zip_code, entry in by_hand.items() if "move" in entry}
+        self.assertEqual(sorted(moved), ["78239", "78256", "78257"])          # four names in all; the rule places the other 500
+        self.assertEqual(sum(len(names) for names in moved.values()), 4)
+        for zip_code, names in moved.items():
+            placed = {name.text: (name.x, name.y) for name in LOCATORS[zip_code].names}
+            for text, spot in names.items():
                 self.assertEqual(placed[text], tuple(spot), (zip_code, text))
+        self.assertEqual(sorted(zip_code for zip_code, entry in by_hand.items() if "frame" in entry), ["78201", "78258"])
 
     def test_the_mockups_show_the_same_pictures(self):
         for zip_code in ZIPS:
@@ -134,6 +174,8 @@ class TheWords(unittest.TestCase):
         self.assertEqual(sentences.locator_caption(WORDS, "78213", MEASURED["78213"]).text,
                          "Zip 78213 is black where it is inside San Antonio, about 70% of its area. The hatched part is Castle Hills and "
                          "Balcones Heights, which have their own police. What happens there is not counted here. The inset shows the whole city.")
+        self.assertEqual(sentences.locator_caption(WORDS, "78245", MEASURED["78245"]).text[:77],
+                         "Zip 78245 is black where it is inside San Antonio, about 16% of its area. The")
         self.assertEqual(sentences.locator_caption(WORDS, "78239", MEASURED["78239"]).text,
                          "Zip 78239 is black where it is inside San Antonio, about 19% of its area. The hatched part is Windcrest, which has "
                          "its own police, and land outside any city. What happens there is not counted here. The inset shows the whole city.")

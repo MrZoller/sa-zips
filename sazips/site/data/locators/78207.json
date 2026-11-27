@@ -1,0 +1,25 @@
+{
+ "zip": "78207",
+ "measured": "2026-11-26",
+ "inside": 100.0,
+ "cities": [],
+ "outside": 0.0,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78207", "x": 48.4, "y": 45.3, "chip": false},
+  {"kind": "zip", "text": "78201", "x": 47.2, "y": 8.2, "chip": false},
+  {"kind": "zip", "text": "78204", "x": 66.3, "y": 75.6, "chip": false},
+  {"kind": "zip", "text": "78205", "x": 76.0, "y": 51.0, "chip": false},
+  {"kind": "zip", "text": "78212", "x": 70.0, "y": 14.9, "chip": false},
+  {"kind": "zip", "text": "78225", "x": 46.6, "y": 93.5, "chip": false},
+  {"kind": "zip", "text": "78226", "x": 19.5, "y": 87.6, "chip": false},
+  {"kind": "zip", "text": "78228", "x": 29.3, "y": 14.6, "chip": false},
+  {"kind": "zip", "text": "78237", "x": 17.4, "y": 48.4, "chip": false},
+  {"kind": "road", "text": "I-10", "x": 67.3, "y": 88.0},
+  {"kind": "road", "text": "I-35", "x": 76.7, "y": 22.4},
+  {"kind": "road", "text": "I-37", "x": 81.4, "y": 36.9},
+  {"kind": "road", "text": "US 281", "x": 82.0, "y": 58.5},
+  {"kind": "road", "text": "US 90", "x": 12.6, "y": 73.1}
+ ]
+}

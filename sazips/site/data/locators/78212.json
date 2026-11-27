@@ -1,0 +1,22 @@
+{
+ "zip": "78212",
+ "measured": "2026-11-26",
+ "inside": 90.9,
+ "cities": [["Olmos Park", 9.03]],
+ "outside": 0.0,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78212", "x": 46.1, "y": 51.0, "chip": false},
+  {"kind": "zip", "text": "78201", "x": 26.0, "y": 50.6, "chip": false},
+  {"kind": "zip", "text": "78205", "x": 48.6, "y": 94.4, "chip": false},
+  {"kind": "zip", "text": "78207", "x": 25.1, "y": 83.3, "chip": false},
+  {"kind": "zip", "text": "78209", "x": 69.7, "y": 24.3, "chip": true},
+  {"kind": "zip", "text": "78213", "x": 21.9, "y": 13.0, "chip": false},
+  {"kind": "zip", "text": "78215", "x": 54.7, "y": 83.3, "chip": false},
+  {"kind": "zip", "text": "78216", "x": 44.9, "y": 8.2, "chip": false},
+  {"kind": "city", "text": "Olmos Park", "x": 50.6, "y": 31.1},
+  {"kind": "road", "text": "I-10", "x": 34.7, "y": 67.8},
+  {"kind": "road", "text": "I-35", "x": 75.8, "y": 76.8}
+ ]
+}

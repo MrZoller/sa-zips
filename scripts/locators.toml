@@ -1,11 +1,23 @@
-# Names on a locator map that are placed by hand, where the place the rule gives reads badly
-# or the rule finds no room. scripts/make_locator.py applies them.
-# Each is [percent across, percent down] of the picture.
+# What is set by hand on a brief's map, where the rule's result reads badly. scripts/make_locator.py applies it,
+# and sets every other name around the ones placed here.
+#
+#   [<zip>.move]    a name on that zip's map, placed by hand: [percent across, percent down] of the picture
+#   [<zip>.frame]   how that zip's map is framed: fh and fw are the most of the picture's height and width the
+#                   zip may take (0.74 and 0.40 unless said), ox and oy shift the map right and down, in
+#                   seven-hundredths of the picture's width
 
-[78213.move]
-"78201" = [47.8, 94.5]      # no room by rule: it borders 78213 on the south, where I-10 cuts across what the picture shows of it
-"78231" = [48.3, 7.0]       # no room by rule: it borders 78213 on the north, and the picture shows only its southern tip
+[78201.frame]
+fh = 0.62       # drawn a little smaller, so that 78230 above it and 78207 below it have room for their names
+
+[78258.frame]
+oy = -40        # drawn a tenth of the picture higher: 78248 and 78232 border it side by side along the bottom edge
 
 [78239.move]
-"78239" = [58.5, 57.5]      # clear of Windcrest's name
+"78239" = [58.5, 57.5]      # the rule sets it against Windcrest's name
 "Windcrest" = [40.5, 48.5]
+
+[78256.move]
+"I-10" = [48.3, 5.5]        # I-10 runs along the zip's edge, where the rule sets no highway's name: without it the map names no road
+
+[78257.move]
+"I-10" = [33.0, 24.0]       # the same

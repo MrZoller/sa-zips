@@ -1,0 +1,23 @@
+{
+ "zip": "78249",
+ "measured": "2026-11-26",
+ "inside": 96.92,
+ "cities": [["Shavano Park", 3.08]],
+ "outside": 0.0,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78249", "x": 49.0, "y": 53.0, "chip": false},
+  {"kind": "zip", "text": "78023", "x": 18.9, "y": 41.6, "chip": true},
+  {"kind": "zip", "text": "78230", "x": 71.8, "y": 62.0, "chip": false},
+  {"kind": "zip", "text": "78231", "x": 75.6, "y": 41.8, "chip": true},
+  {"kind": "zip", "text": "78240", "x": 50.2, "y": 82.5, "chip": false},
+  {"kind": "zip", "text": "78250", "x": 27.7, "y": 92.2, "chip": false},
+  {"kind": "zip", "text": "78254", "x": 11.9, "y": 82.3, "chip": true},
+  {"kind": "zip", "text": "78255", "x": 41.2, "y": 26.3, "chip": false},
+  {"kind": "zip", "text": "78256", "x": 46.5, "y": 12.2, "chip": false},
+  {"kind": "zip", "text": "78257", "x": 63.2, "y": 17.0, "chip": false},
+  {"kind": "road", "text": "I-10", "x": 72.1, "y": 82.9},
+  {"kind": "road", "text": "Loop 1604", "x": 76.4, "y": 25.7}
+ ]
+}

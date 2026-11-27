@@ -1,0 +1,20 @@
+{
+ "zip": "78217",
+ "measured": "2026-11-26",
+ "inside": 100.0,
+ "cities": [],
+ "outside": 0.0,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78217", "x": 45.7, "y": 67.6, "chip": false},
+  {"kind": "zip", "text": "78209", "x": 32.1, "y": 91.3, "chip": false},
+  {"kind": "zip", "text": "78216", "x": 13.5, "y": 36.9, "chip": false},
+  {"kind": "zip", "text": "78218", "x": 51.3, "y": 90.6, "chip": false},
+  {"kind": "zip", "text": "78233", "x": 82.8, "y": 30.2, "chip": true},
+  {"kind": "zip", "text": "78247", "x": 51.2, "y": 17.9, "chip": false},
+  {"kind": "road", "text": "I-35", "x": 77.2, "y": 53.7},
+  {"kind": "road", "text": "Loop 410", "x": 15.4, "y": 77.6},
+  {"kind": "road", "text": "US 281", "x": 25.4, "y": 21.4}
+ ]
+}

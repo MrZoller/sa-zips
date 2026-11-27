@@ -1,0 +1,28 @@
+{
+ "zip": "78219",
+ "measured": "2026-11-26",
+ "inside": 86.97,
+ "cities": [["Kirby", 12.89]],
+ "outside": 0.0,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78219", "x": 56.9, "y": 61.6, "chip": false},
+  {"kind": "zip", "text": "78109", "x": 74.2, "y": 17.7, "chip": true},
+  {"kind": "zip", "text": "78202", "x": 24.0, "y": 63.8, "chip": false},
+  {"kind": "zip", "text": "78203", "x": 24.0, "y": 71.6, "chip": false},
+  {"kind": "zip", "text": "78208", "x": 20.2, "y": 52.0, "chip": false},
+  {"kind": "zip", "text": "78218", "x": 49.6, "y": 21.0, "chip": false},
+  {"kind": "zip", "text": "78220", "x": 40.9, "y": 74.0, "chip": false},
+  {"kind": "zip", "text": "78222", "x": 40.1, "y": 92.9, "chip": false},
+  {"kind": "zip", "text": "78234", "x": 33.9, "y": 40.0, "chip": false},
+  {"kind": "zip", "text": "78244", "x": 61.1, "y": 28.9, "chip": true},
+  {"kind": "zip", "text": "78263", "x": 68.0, "y": 82.9, "chip": true},
+  {"kind": "city", "text": "Kirby", "x": 48.1, "y": 42.5},
+  {"kind": "road", "text": "I-10", "x": 84.4, "y": 35.3},
+  {"kind": "road", "text": "I-35", "x": 42.5, "y": 28.9},
+  {"kind": "road", "text": "I-37", "x": 20.2, "y": 88.7},
+  {"kind": "road", "text": "Loop 410", "x": 47.1, "y": 84.9},
+  {"kind": "road", "text": "US 281", "x": 18.0, "y": 78.9}
+ ]
+}

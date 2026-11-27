@@ -651,7 +651,7 @@ Not needed yet.
 
 > Map of zip {zip} and the zips around it, with {roads} marked.
 
-78213, as measured on November 24, 2026: Map of zip 78213 and the zips around it, with I-10, Loop 410 and US 281 marked.
+78213, as measured on November 26, 2026: Map of zip 78213 and the zips around it, with I-10, Loop 410 and US 281 marked.
 
 **The same, when no highway is named on it.** `brief.map.alt_no_roads`
 
@@ -669,7 +669,7 @@ Not needed yet.
 
 > About {percent}% of the zip's area is inside San Antonio. The rest is {rest}.
 
-78213, as measured on November 24, 2026: About 70% of the zip's area is inside San Antonio. The rest is Castle Hills and Balcones Heights.
+78213, as measured on November 26, 2026: About 70% of the zip's area is inside San Antonio. The rest is Castle Hills and Balcones Heights.
 
 **Under the map, when all of the zip is inside San Antonio.** `brief.map.caption.whole`
 
@@ -681,7 +681,7 @@ Not needed yet.
 
 > Zip {zip} is black where it is inside San Antonio, about {percent}% of its area. The hatched part is {rest}. What happens there is not counted here. The inset shows the whole city.
 
-78213, as measured on November 24, 2026: Zip 78213 is black where it is inside San Antonio, about 70% of its area. The hatched part is Castle Hills and Balcones Heights, which have their own police. What happens there is not counted here. The inset shows the whole city.
+78213, as measured on November 26, 2026: Zip 78213 is black where it is inside San Antonio, about 70% of its area. The hatched part is Castle Hills and Balcones Heights, which have their own police. What happens there is not counted here. The inset shows the whole city.
 
 ## Brief, sentence 1: reported crime
 
@@ -1361,7 +1361,7 @@ Not needed yet.
 
 > These are San Antonio Police figures only. Part of {zip} is {cities}, which have their own police departments, so nothing there is counted.
 
-78213, as measured on November 24, 2026: These are San Antonio Police figures only. Part of 78213 is Castle Hills and Balcones Heights, which have their own police departments, so nothing there is counted.
+78213, as measured on November 26, 2026: These are San Antonio Police figures only. Part of 78213 is Castle Hills and Balcones Heights, which have their own police departments, so nothing there is counted.
 
 **Part of the zip is outside any city, and none is in another city.** `brief.read.covers.outside`
 
@@ -1373,7 +1373,7 @@ Not needed yet.
 
 > These are San Antonio Police figures only. {cities} has its own police department, and San Antonio police do not cover land outside the city, so neither is counted.
 
-78239, as measured on November 24, 2026: These are San Antonio Police figures only. Windcrest has its own police department, and San Antonio police do not cover land outside the city, so neither is counted.
+78239, as measured on November 26, 2026: These are San Antonio Police figures only. Windcrest has its own police department, and San Antonio police do not cover land outside the city, so neither is counted.
 
 **Part of the zip is in two or more other cities, and part is outside any city.** `brief.read.covers.cities_outside`
 

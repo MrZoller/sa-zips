@@ -23,12 +23,21 @@ All police data comes from the city's query service at `https://data.sanantonio.
 | `fetch_bounds.py` | `fetch_bounds.py <out dir> <flags.json>` | City limits, the other cities, and finer zip shapes |
 | `fetch_small.py` | `fetch_small.py <out dir> <zip>` | Zip shapes around one zip, for a locator map |
 | `fetch_roads.py` | `fetch_roads.py <zcta.geojson> <out dir> <zip>` | Census primary and secondary roads around a zip |
+| `fetch_locator_shapes.py` | `fetch_locator_shapes.py <out dir>` | Everything a brief's map is drawn from, for the whole city at once: the city's limits, the other cities, every Census zip shape around the city and the Census's primary roads, with a note of the day. `make_locator.py` reads the folder. The three scripts above fetched the same things around one zip at a time, for the first two maps |
 | `fetch_call_tables.py` | `fetch_call_tables.py <first month> <last month> <out dir> [--zips <zip> ...]` | The three call tables, added up by the city's service: `waits.csv` (calls by zip, month, type, hour and seconds waited), `outcomes.csv` (calls by zip, month, kind and outcome) and `starts.csv` (for the whole city, calls by month and kind, and how many an officer started). The first two hold every zip unless some are named |
 | `city_waits.py` | `city_waits.py <waits.csv> <first month> <last month> <out.csv>` | The whole city's wait table summed over a run of months: one row for each number of seconds a call waited. A brief reads the city's typical wait from it. Needs the wait table for every zip |
 | `fetch_offense_groups.py` | `fetch_offense_groups.py <out.csv>` | The city's class for each type of offense: against a person, against property or against society. A brief's split is read from it. It stops if any type has two classes |
 | `continue_board.py` | `continue_board.py <mockup board> "<heading>"` | Cuts a mockup taller than the design canvas can show into two boards, at the section with that heading. The mockup stays whole and is the file to edit; a test checks the two boards against it |
 
 Resource ids: SAPD Offenses is `f36bb931-8fb4-481c-83d9-a3589108bb20` and SAPD Calls for Service is `9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5`.
+
+To draw every map again:
+
+```
+python scripts/fetch_locator_shapes.py data/shapes
+python scripts/make_locator.py data/shapes $(ls sazips/site/data/locators | grep json | cut -c1-5) > work/maps.txt
+python scripts/preview_locators.py --notes work/maps.txt
+```
 
 The files the later scripts expect:
 
@@ -87,7 +96,8 @@ python scripts/citywide_check_test.py tests/fixtures/counts-2026-11-25/offenses.
 | --- | --- | --- |
 | `mkmap_styles.py` | `mkmap_styles.py <zips.geojson> <flags.json> <out dir>` | The front-page map in three styles; `map-almanac.svg` is the one in use |
 | `mkmap_quiet.py` | `mkmap_quiet.py <zips.geojson> <flags.json> <out dir> <quiet.json>` | The same map with a dot on each zip listed under `dots` |
-| `make_locator.py` | `make_locator.py <shapes dir> <roads dir> <zip> --measured <YYYY-MM-DD> [--bounds <dir>]` | The map on a zip's brief, and how much of the zip lies inside San Antonio. Writes the picture and a record of the shares and of where each name sits to `sazips/site/data/locators/`, which is all the page builder reads. It stops if a zip that borders this one has no place for its name. `locators.toml` holds the names placed by hand. This one is not an exploration script: the site's maps come from it |
+| `make_locator.py` | `make_locator.py <shapes dir> <zip> [<zip> ...]` | The map on a zip's brief, and how much of the zip lies inside San Antonio. Writes the picture and a record of the shares and of where each name sits to `sazips/site/data/locators/`, which is all the page builder reads. It places every name by rule, stops if a zip that borders this one has no place for its name, and lists what to look at: names on top of each other, off the picture, over the inset or across a road. `locators.toml` holds what is set by hand. Needs shapely and numpy. This one is not an exploration script: the site's maps come from it |
+| `preview_locators.py` | `preview_locators.py [zip ...] [--from <dir>] [--notes <saved output>] [--grid]` | One page with every map on it, each drawn by the brief's own template at a phone's width, for looking them over. `--notes` puts what `make_locator.py` listed under each map, and `--grid` rules each map every tenth, for reading off a place to set by hand. Build the site first: the sheet uses its stylesheet and faces |
 | `mkmap.py` | `mkmap.py <zips.geojson> <flags.json> <out.svg>` | The first front-page map, since replaced |
 
 ## Other
@@ -128,5 +138,4 @@ These ran once and will not run again as they stand.
 - The month under study is written into `rules2.py` and `receipt2.py`.
 - `mkmark.py` writes the dated cut with English month abbreviations only. The Spanish pages will need their own.
 - Calls for 78213 and 78239 sit in two different folders, `data/sapd` and `data/small`, for no good reason.
-- The shapes a locator map is drawn from are fetched one zip at a time by three scripts, into folders of their own: `fetch_bounds.py` or `fetch_small.py` for the zip shapes, `fetch_bounds.py` for the city's limits and the other cities, and `fetch_roads.py` for the roads. The two maps drawn so far used `fetch_bounds.py` for 78213 and `fetch_small.py` for 78239, with `--bounds` pointing at the first folder.
 - There is no script yet that saves a dated snapshot of the city's files, which the monthly job will need in order to see revisions.
