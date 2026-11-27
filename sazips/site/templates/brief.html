@@ -25,6 +25,15 @@
 <div class="double-rule brief-rule"></div>
 </header>
 
+<figure class="locator">
+<div class="picture">
+<img src="{{ map.src }}" width="{{ map.width }}" height="{{ map.height }}" alt="{{ map.alt }}">
+{% for name in map.names %}{% if name.href %}<a class="on neighbor{% if name.chip %} chip{% endif %}" href="{{ name.href }}" aria-label="{{ name.label }}" style="left: {{ name.x }}%; top: {{ name.y }}%">{% if name.chip %}<span>{{ name.text }}</span>{% else %}{{ name.text }}{% endif %}</a>
+{% else %}<span class="on {{ name.look }}{% if name.chip %} chip{% endif %}" style="left: {{ name.x }}%; top: {{ name.y }}%">{% if name.chip and name.look == "neighbor" %}<span>{{ name.text }}</span>{% else %}{{ name.text }}{% endif %}</span>
+{% endif %}{% endfor %}</div>
+<figcaption class="caption">{{ map.caption }}</figcaption>
+</figure>
+
 {% if small %}<section class="stack">
 <div class="status kicker few">{{ ui.brief.small }}</div>
 <h2 class="small-headline">{{ opening.headline }}</h2>

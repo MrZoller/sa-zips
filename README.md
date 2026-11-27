@@ -2,7 +2,7 @@
 
 SA Zips turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal, and every claim has a receipt one tap behind it.
 
-**Status, November 26, 2026: designed, and building has started.** The spec and the mockups are done. A daily watch on the city's files is running. The rules engine reproduces the spec's worked example, the sentences come from templates, and the first pages, the citywide front page and the receipt behind each flag, are built from them and match their mockups. The two tables a zip brief's wait times and call outcomes come from are built and checked against the mockups' figures. The brief pages and the monthly job that publishes it all are not built yet.
+**Status, November 26, 2026: designed, and building has started.** The spec and the mockups are done. A daily watch on the city's files is running. The rules engine reproduces the spec's worked example, the sentences come from templates, and the first pages, the citywide front page and the receipt behind each flag, are built from them and match their mockups. A zip's brief is built whole for the two zips with a mockup, map included, and matches both. Briefs for the other zips wait on their maps, and the other pages and the monthly job that publishes it all are not built yet.
 
 ![The front page, a zip brief and a receipt](design/screens/overview.png)
 
@@ -25,8 +25,8 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | [`docs/hour-minimum-test.md`](docs/hour-minimum-test.md) | Why an hour of the day needs 50 timed calls before its typical wait is shown |
 | [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files, and the mark with its icon files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
-| [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py`. It also fills the site's sentences from the templates in `strings/en.toml`, reads wait times and call outcomes from three tables of counts (`waits.py`, `outcomes.py`, `starts.py`), judges every kind of call in a zip (`kinds.py`) and gathers a brief's figures (`brief.py`) |
-| [`sazips/site/`](sazips/site/build.py) | The page builder: a template for each page, a stylesheet and the map, laid out from the engine's verdicts and the sentences. So far the front page, the receipt, and a zip's brief, less its map |
+| [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py`. It also fills the site's sentences from the templates in `strings/en.toml`, reads wait times and call outcomes from three tables of counts (`waits.py`, `outcomes.py`, `starts.py`), judges every kind of call in a zip (`kinds.py`), reads how much of a zip lies inside San Antonio (`coverage.py`) and gathers a brief's figures (`brief.py`) |
+| [`sazips/site/`](sazips/site/build.py) | The page builder: a template for each page, a stylesheet and the map, laid out from the engine's verdicts and the sentences. So far the front page, the receipt, and a zip's brief with its map. `data/locators/` holds each zip's map and how much of the zip lies inside San Antonio |
 | `tests/` | Tests for the engine, the sentences and the pages, which reproduce the spec's worked examples and the mockups' words from pinned tables of counts |
 | [`watch/`](watch/README.md) | The daily watch: a job that records when the city posts a new month and when it changes an old one |
 | [`scripts/`](scripts/README.md) | Exploration scripts that fetch the city's data, apply the rules and draw the maps |

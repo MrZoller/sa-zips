@@ -1,0 +1,11 @@
+# Names on a locator map that are placed by hand, where the place the rule gives reads badly
+# or the rule finds no room. scripts/make_locator.py applies them.
+# Each is [percent across, percent down] of the picture.
+
+[78213.move]
+"78201" = [47.8, 94.5]      # no room by rule: it borders 78213 on the south, where I-10 cuts across what the picture shows of it
+"78231" = [48.3, 7.0]       # no room by rule: it borders 78213 on the north, and the picture shows only its southern tip
+
+[78239.move]
+"78239" = [58.5, 57.5]      # clear of Windcrest's name
+"Windcrest" = [40.5, 48.5]

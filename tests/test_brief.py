@@ -1,4 +1,4 @@
-"""A zip's brief, built from the pinned tables and checked against its two mockups. The map is not built yet.
+"""A zip's brief, built from the pinned tables and checked against its two mockups. Its map is in tests/test_locator.py.
 
 The figures below are the ones on design/mockups/AlmanacBrief.dc.html (78213) and AlmanacBriefSmall.dc.html
 (78239, where reported crime is too few to judge). scripts/compare_page.py goes further and compares each built
@@ -67,7 +67,8 @@ class TheFigures(unittest.TestCase):
 
     def test_without_a_sum_the_city_is_read_from_the_wait_table_itself(self):
         # The pinned table holds two zips, so "the city" here is those two together: the point is where it is read from.
-        tables = brief.Tables(TABLES.offenses, TABLES.calls, TABLES.types, TABLES.groups, TABLES.kinds, TABLES.waits, TABLES.outcomes, TABLES.starts)
+        tables = brief.Tables(TABLES.offenses, TABLES.calls, TABLES.types, TABLES.groups, TABLES.kinds, TABLES.waits, TABLES.outcomes, TABLES.starts,
+                              coverage=TABLES.coverage)
         both = TABLES.waits.tally(BRIEFS["78213"].year)
         alone = brief.build(tables, "78213", MONTH)
         self.assertEqual(alone.city_wait, waits.read(both))
@@ -232,7 +233,7 @@ class TheSentences(unittest.TestCase):
 
 
 class Brief78213(unittest.TestCase):
-    """design/mockups/AlmanacBrief.dc.html, without its map."""
+    """design/mockups/AlmanacBrief.dc.html. Its map is in tests/test_locator.py."""
 
     page = PAGES["78213"]
 
@@ -354,7 +355,7 @@ class Brief78213(unittest.TestCase):
         self.assertEqual(look["lead"], "These figures show what was counted. They cannot say why. Here is where to take a question.")
         self.assertEqual([link["label"] for link in look["saffe"]], ["SAFFE officers, Central substation", "SAFFE officers, North substation"])
         self.assertEqual([line.split(" ")[0] + " " + line.split(" ")[1] for line in self.page["read"]],
-                         ['"Usual range"', '"Unusual" means', "Waits cover", '"No report"'])
+                         ['"Usual range"', '"Unusual" means', "Waits cover", '"No report"', "These are"])
         self.assertNotIn("A call is a request for police, not a confirmed crime.", self.page["read"])   # the section on calls has said it
         self.assertIn('Waits cover the 59% of calls with a recorded arrival. "Typical" means the median.', self.page["read"])
         self.assertEqual(self.page["dates"][0], "Records through October 31, 2026, as pulled from the city's files on November 24, 2026.")
@@ -425,7 +426,9 @@ class Brief78239(unittest.TestCase):
         self.assertEqual(read[0], '"Too few to judge" means the zip averages fewer than 30 a month of that measure, so luck alone swings its counts a long way. '
                                   "It is called out only when a change is more than luck could explain. "
                                   "Here that covers reported crime and the kinds of call listed as too few, not calls as a whole.")
-        self.assertEqual(read[1:], PAGES["78213"]["read"][:2] + ['Waits cover the 66% of calls with a recorded arrival. "Typical" means the median.'] + PAGES["78213"]["read"][3:])
+        self.assertEqual(read[1:4], PAGES["78213"]["read"][:2] + ['Waits cover the 66% of calls with a recorded arrival. "Typical" means the median.'])
+        self.assertEqual(read[4], PAGES["78213"]["read"][3])
+        self.assertEqual(len(read), 6)      # and last, where this zip's figures stop: tests/test_locator.py
 
 
 class ThePages(unittest.TestCase):
@@ -474,7 +477,8 @@ class ThePages(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             written = build.build_briefs(TABLES, AREAS_PATH, MONTH, PULLED, folder)
             self.assertEqual(sorted(str(path.relative_to(folder)) for path in written),
-                             ["78213/2026-10.txt", "78213/2026-10/index.html", "78239/2026-10.txt", "78239/2026-10/index.html"])
+                             ["78213/2026-10.txt", "78213/2026-10/index.html", "78213/map.svg",
+                              "78239/2026-10.txt", "78239/2026-10/index.html", "78239/map.svg"])
             self.assertEqual((Path(folder) / "78239" / "2026-10.txt").read_text(), PAGES["78239"]["text"])
 
     def test_the_command_wants_every_call_table_or_none(self):

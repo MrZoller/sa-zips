@@ -87,7 +87,7 @@ python scripts/citywide_check_test.py tests/fixtures/counts-2026-11-25/offenses.
 | --- | --- | --- |
 | `mkmap_styles.py` | `mkmap_styles.py <zips.geojson> <flags.json> <out dir>` | The front-page map in three styles; `map-almanac.svg` is the one in use |
 | `mkmap_quiet.py` | `mkmap_quiet.py <zips.geojson> <flags.json> <out dir> <quiet.json>` | The same map with a dot on each zip listed under `dots` |
-| `mklocator.py` | `mklocator.py <zcta dir> <roads dir> <out dir> <zip> '<config json>'` | A locator map for one zip: the zip in black, land outside San Antonio hatched, highways, and a list of label positions |
+| `make_locator.py` | `make_locator.py <shapes dir> <roads dir> <zip> --measured <YYYY-MM-DD> [--bounds <dir>]` | The map on a zip's brief, and how much of the zip lies inside San Antonio. Writes the picture and a record of the shares and of where each name sits to `sazips/site/data/locators/`, which is all the page builder reads. It stops if a zip that borders this one has no place for its name. `locators.toml` holds the names placed by hand. This one is not an exploration script: the site's maps come from it |
 | `mkmap.py` | `mkmap.py <zips.geojson> <flags.json> <out.svg>` | The first front-page map, since replaced |
 
 ## Other
@@ -113,6 +113,7 @@ These ran once and will not run again as they stand.
 - `receipt_types.py` brought the receipt mockup's "What drove it" in line with the built page: every type that averages 30 a month, and a sentence from the templates.
 - `mock_small_numbers.py` reworded the mockups that said a measure under 30 a month is never called out, brought three lines of the methods mockup up to date, and took three sample rows of plain names off it to stay inside the canvas.
 - `mock_list_and_hours.py` rewrote two sections of both brief mockups from the pinned call tables: the list of kinds of call, folded after eight rows, and the chart of waits by hour, with the slowest hour in ink.
+- `mock_locator.py` wrote the map and the line on police coverage on both brief mockups from the page builder: every bordering zip named, every other city named in words, and one wording for both. It can be run again.
 - `mock_reported_crime.py` wrote the section on reported crime on both brief mockups from the page builder's figures: every type of offense behind the fold, the lists on 78239, and the button to the month's records. It can be run again.
 - `mock_police_calls.py` gave the 78213 brief mockup's section on calls the layout of 78239's: headed "Police calls", with the month's totals over the chart. It can be run again.
 - `mock_brief_page.py` brought the two brief mockups in line with each other where building one page for both showed they differed: the order of "How to read this", one line of it on 78239, and the height of 78239's charts of months. It can be run again.
@@ -127,4 +128,5 @@ These ran once and will not run again as they stand.
 - The month under study is written into `rules2.py` and `receipt2.py`.
 - `mkmark.py` writes the dated cut with English month abbreviations only. The Spanish pages will need their own.
 - Calls for 78213 and 78239 sit in two different folders, `data/sapd` and `data/small`, for no good reason.
+- The shapes a locator map is drawn from are fetched one zip at a time by three scripts, into folders of their own: `fetch_bounds.py` or `fetch_small.py` for the zip shapes, `fetch_bounds.py` for the city's limits and the other cities, and `fetch_roads.py` for the roads. The two maps drawn so far used `fetch_bounds.py` for 78213 and `fetch_small.py` for 78239, with `--bounds` pointing at the first folder.
 - There is no script yet that saves a dated snapshot of the city's files, which the monthly job will need in order to see revisions.

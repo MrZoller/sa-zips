@@ -1,4 +1,4 @@
-"""What a zip's brief says, worked out from the tables. The map is not built yet.
+"""What a zip's brief says, worked out from the tables.
 
 This module gathers the figures and does nothing else. The rule is sazips/rules.py, the list of kinds is
 sazips/kinds.py, a wait is read through sazips/waits.py and an outcome through sazips/outcomes.py. The words are
@@ -13,6 +13,9 @@ A brief looks at four stretches of time:
 
 The city is set beside the zip only as how much each changed, as how its reported crime splits, and as one typical
 wait. Zips are never set beside each other (docs/spec.md, Purpose and principles).
+
+A brief also says how much of the zip lies inside San Antonio, because the figures stop at the city's limits. That
+is read through sazips/coverage.py, and a zip that has not been measured gets no brief.
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from . import counts as counts_module
+from . import coverage as coverage_module
 from . import kinds as kinds_module
 from . import months, outcomes, rules, waits
 from .counts import Counts
@@ -50,6 +54,7 @@ class Tables:
     starts: Starts              # for the whole city, calls by whether an officer started them
     city_types: dict | None = None         # the whole city's offenses by type and month. Without it, `types` must hold every zip
     city_waits: waits.City | None = None   # the whole city's waits, summed. Without it, `waits` must hold every zip
+    coverage: dict | None = None           # how much of each zip lies inside San Antonio: coverage.load(folder)
 
 
 @dataclass(frozen=True)
@@ -87,6 +92,7 @@ class Brief:
     listing: outcomes.Listing   # how calls ended over `year`, by kind
     calls_year: tuple           # calls over `year`, and over the 12 months before it: None where the records do not reach back
     city_calls_year: tuple
+    coverage: coverage_module.Coverage   # how much of the zip lies inside San Antonio, and what the rest is
 
     @property
     def small(self) -> bool:
@@ -146,6 +152,9 @@ def build(tables: Tables, zip_code: str, month: str) -> Brief:
         if zip_code not in table.by_zip:
             # Which zips get a brief is an open question in the spec. Until it is settled, one needs both files.
             raise NoBrief(f"{zip_code} is not in the table of {name}: a brief needs both offenses and calls")
+    if not tables.coverage or zip_code not in tables.coverage:
+        # The figures stop at the city's limits, and a brief has to say where that leaves this zip.
+        raise NoBrief(f"nothing says how much of {zip_code} lies inside San Antonio: scripts/make_locator.py measures it and draws its map")
     year = months.span(months.shift(month, -11), month)
     before = months.span(months.shift(month, -23), months.shift(month, -12))
     if tables.city_waits is None:
@@ -177,4 +186,5 @@ def build(tables: Tables, zip_code: str, month: str) -> Brief:
         listing=outcomes.listing(tables.outcomes, year, [zip_code], tables.starts.by_officers(year)),
         calls_year=(total(calls.by_zip[zip_code], year), total(calls.by_zip[zip_code], before) if reaches(calls) else None),
         city_calls_year=(total(calls.city, year), total(calls.city, before) if reaches(calls) else None),
+        coverage=tables.coverage[zip_code],
     )

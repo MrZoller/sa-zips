@@ -368,9 +368,42 @@ crime = "Here that covers reported crime, not calls."
 all_kinds = "Here that covers reported crime, calls as a whole and the kinds of call listed as too few."
 all = "Here that covers reported crime and calls."
 
-# The brief as plain text: what the copy button copies, and the file beside the page. The calls half so far.
+# Where the zip's figures stop, as the last line of "How to read this". The figures are San Antonio's, and stop at
+# the city's limits. {cities} are the other cities with land in the zip.
+[brief.read.covers]
+whole = "These are San Antonio Police figures only."
+city = "These are San Antonio Police figures only. Part of {zip} is {cities}, which has its own police department, so nothing there is counted."
+cities = "These are San Antonio Police figures only. Part of {zip} is {cities}, which have their own police departments, so nothing there is counted."
+outside = "These are San Antonio Police figures only. Part of {zip} is land outside any city, which San Antonio police do not cover, so nothing there is counted."
+city_outside = "These are San Antonio Police figures only. {cities} has its own police department, and San Antonio police do not cover land outside the city, so neither is counted."
+cities_outside = "These are San Antonio Police figures only. {cities} have their own police departments, and San Antonio police do not cover land outside the city, so none of it is counted."
+
+# The map on a brief, said aloud in place of the picture. {roads} are the highways named on it.
+[brief.map]
+alt = "Map of zip {zip} and the zips around it, with {roads} marked."
+alt_no_roads = "Map of zip {zip} and the zips around it."
+
+# How much of the zip is inside San Antonio, by area: said after the map's description, and in the copy as text.
+[brief.map.inside]
+whole = "All of the zip is inside San Antonio."
+part = "About {percent}% of the zip's area is inside San Antonio. The rest is {rest}."
+
+# Under the map.
+[brief.map.caption]
+whole = "Zip {zip} is shown in black, and all of it is inside San Antonio. The inset shows the whole city."
+part = "Zip {zip} is black where it is inside San Antonio, about {percent}% of its area. The hatched part is {rest}. What happens there is not counted here. The inset shows the whole city."
+
+# What the rest of a zip is, inside those sentences. The first is listed after the cities' names where a plain list is wanted.
+[brief.map.rest]
+outside = "land outside any city"
+city = "{cities}, which has its own police"
+cities = "{cities}, which have their own police"
+and_outside = "{cities}, and land outside any city"
+
+# The brief as plain text: what the copy button copies, and the file beside the page.
 [brief.text]
 title = "SA Zips brief · zip {zip} · {month}"
+where = "Where the figures stop: {inside}"
 crime = "Reported crime in {month}: {offenses}. Usual range {low} to {high}. {status}."
 types = "Offenses by type over the last 12 months, with the 12 months before in brackets: {items}."
 type = "{name} {now} ({before})"
@@ -933,6 +966,10 @@ up = "up {percent}%"
 level = "level"
 few = "too few"
 no_record = "no record"
+
+# A bordering zip's name on the map, read aloud.
+[ui.brief.map]
+neighbor = "The brief for zip {zip}"
 
 # "How to read this": the lines that are the same on every brief. The section on calls says what a call is,
 # so the foot of the page does not; the copy as text carries that line with the figures.
