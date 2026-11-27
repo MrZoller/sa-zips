@@ -1,4 +1,4 @@
-"""A zip's brief, built from the pinned tables and checked against its two mockups. So far the calls half.
+"""A zip's brief, built from the pinned tables and checked against its two mockups. The map is not built yet.
 
 The figures below are the ones on design/mockups/AlmanacBrief.dc.html (78213) and AlmanacBriefSmall.dc.html
 (78239, where reported crime is too few to judge). scripts/compare_page.py goes further and compares each built
@@ -17,10 +17,11 @@ from sazips.site import build
 FIXTURES = Path(__file__).parent / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
 CALL_TABLES = FIXTURES / "calls-2026-11-25"
-KINDS = FIXTURES / "types-2026-11-25" / "worked-examples.csv"
+TYPES = FIXTURES / "types-2026-11-25" / "worked-examples.csv"     # offenses by type and calls by kind, for the zips the tests use
+GROUPS = FIXTURES / "groups-2026-11-26" / "offense-groups.csv"   # the city's class for each type of offense
 AREAS_PATH = FIXTURES / "areas-2026-11-25" / "areas.csv"
-TABLES = build.load_tables(COUNTS / "offenses.csv", COUNTS / "calls.csv", KINDS, CALL_TABLES / "waits.csv", CALL_TABLES / "outcomes.csv",
-                           CALL_TABLES / "starts.csv", CALL_TABLES / "city-waits.csv")
+TABLES = build.load_tables(COUNTS / "offenses.csv", COUNTS / "calls.csv", TYPES, GROUPS, TYPES, CALL_TABLES / "waits.csv", CALL_TABLES / "outcomes.csv",
+                           CALL_TABLES / "starts.csv", FIXTURES / "types-2026-11-25" / "city-offenses.csv", CALL_TABLES / "city-waits.csv")
 AREAS = areas.load(AREAS_PATH)
 WORDS = sentences.Words.load("en")
 MONTH, PULLED = "2026-10", "2026-11-24"
@@ -66,9 +67,51 @@ class TheFigures(unittest.TestCase):
 
     def test_without_a_sum_the_city_is_read_from_the_wait_table_itself(self):
         # The pinned table holds two zips, so "the city" here is those two together: the point is where it is read from.
-        tables = brief.Tables(TABLES.offenses, TABLES.calls, TABLES.kinds, TABLES.waits, TABLES.outcomes, TABLES.starts)
+        tables = brief.Tables(TABLES.offenses, TABLES.calls, TABLES.types, TABLES.groups, TABLES.kinds, TABLES.waits, TABLES.outcomes, TABLES.starts)
         both = TABLES.waits.tally(BRIEFS["78213"].year)
-        self.assertEqual(brief.build(tables, "78213", MONTH).city_wait, waits.read(both))
+        alone = brief.build(tables, "78213", MONTH)
+        self.assertEqual(alone.city_wait, waits.read(both))
+        # The same holds for offenses by type: with no table for the city, the city is every zip in the table added up.
+        self.assertEqual(sum(alone.city_split.values()), sum(sum(series.get(m, 0) for m in alone.year) for series in TABLES.types.values()))
+
+    def test_offenses_by_type_over_12_months_and_the_12_before(self):
+        types = BRIEFS["78213"].types
+        self.assertEqual(len(types), 20)                                  # every type with a report in either year
+        self.assertEqual([(t.name, t.now, t.before) for t in types[:3]],
+                         [("Larceny/Theft Offenses", 848, 898), ("Assault Offenses", 654, 629), ("Destruction/Damage/Vandalism of Property", 299, 367)])
+        self.assertEqual(sum(t.now for t in types), 2_542)                # the zip's offenses over the 12 months
+        # A type with none in the last 12 months is still listed if it had one the year before.
+        self.assertEqual([(t.name, t.now, t.before) for t in BRIEFS["78239"].types[-2:]], [("Weapon Law Violations", 0, 2), ("Homicide Offenses", 0, 1)])
+
+    def test_a_percent_is_taken_only_from_30_the_year_before(self):
+        by_name = {t.name: t for t in BRIEFS["78213"].types}
+        self.assertEqual(brief.PERCENT_FROM, 30)
+        self.assertTrue(by_name["Weapon Law Violations"].percent)         # 30 the year before
+        self.assertFalse(by_name["Counterfeiting/Forgery"].percent)       # 29
+        self.assertFalse(by_name["Homicide Offenses"].percent)            # 1 the year before and 5 since: not "up 400%"
+        self.assertFalse(brief.Type("Theft", 5, None).percent)            # the records do not reach back
+
+    def test_the_split_by_the_citys_three_classes(self):
+        self.assertEqual(BRIEFS["78213"].split, {"PROPERTY": 1_668, "PERSON": 707, "SOCIETY": 167})
+        self.assertEqual(BRIEFS["78213"].city_split, {"PROPERTY": 84_971, "PERSON": 30_960, "SOCIETY": 15_184})
+        with self.assertRaisesRegex(brief.NoBrief, "do not cover the type 'Assault Offenses'"):
+            brief.by_class({"Assault Offenses": {MONTH: 3}}, {}, [MONTH])
+
+    def test_the_year_so_far_beside_each_year_on_record(self):
+        self.assertEqual(BRIEFS["78213"].by_year, [(2023, 3_342), (2024, 3_013), (2025, 2_271), (2026, 2_077)])
+        self.assertEqual(BRIEFS["78213"].city_by_year, [(2023, 133_445), (2024, 131_048), (2025, 115_302), (2026, 109_727)])
+        # A year whose January is not on record is left out: its count would be of fewer months.
+        self.assertEqual(brief.so_far({"2023-03": 5, "2024-01": 2, "2024-02": 3}, "2024-02", "2023-03"), [(2024, 5)])
+
+    def test_fewer_than_any_month_in_two_years(self):
+        self.assertEqual(BRIEFS["78213"].crime_extreme, "fewest")
+        self.assertIsNone(BRIEFS["78239"].crime_extreme)
+        flat = {f"{year}-{month:02d}": 60 for year in (2024, 2025, 2026) for month in range(1, 13)}
+        self.assertEqual(brief.extreme({**flat, "2026-10": 90}, "2026-10", "2024-01"), "most")
+        self.assertIsNone(brief.extreme({**flat, "2026-10": 60}, "2026-10", "2024-01"))     # level with others: not the most
+        self.assertIsNone(brief.extreme({**flat, "2026-10": 90}, "2026-10", "2025-01"))     # two full years are not on record
+        # February's 58 is fewer than any other month's 60, and more a day than a 31-day month's: it does not stand alone.
+        self.assertIsNone(brief.extreme({**flat, "2026-02": 58}, "2026-02", "2024-01"))
 
 
 class TheCitysSum(unittest.TestCase):
@@ -151,6 +194,35 @@ class TheSentences(unittest.TestCase):
         self.assertEqual(sentences.chart_pair(WORDS, BRIEFS["78213"].calls).text, "September dipped below the range, and October is back inside.")
         self.assertIsNone(sentences.chart_pair(WORDS, BRIEFS["78239"].calls))     # both inside: the chart needs no line under it
 
+    def test_under_the_chart_of_offenses(self):
+        said = [line.text for line in sentences.reported_note(WORDS, BRIEFS["78213"].crime, "fewest")]
+        self.assertEqual(said, ["October had fewer reported offenses than any month in two years, and fell below the usual range.",
+                                "September was inside it.", "One low month is not counted as unusually low; it takes two in a row."])
+        plain = [line.key for line in sentences.reported_note(WORDS, BRIEFS["78213"].crime)]
+        self.assertEqual(plain, ["brief.reported.month.below", "brief.reported.last.inside", "brief.reported.rule.below"])
+        # "The most in two years" does not go with a month below its range.
+        self.assertEqual(sentences.reported_note(WORDS, BRIEFS["78213"].crime, "most")[0].key, "brief.reported.month.below")
+
+    def test_a_types_change_is_a_percent_or_last_years_count(self):
+        said = lambda now, before: sentences.type_change(WORDS, brief.Type("Theft", now, before))
+        self.assertEqual((said(848, 898), said(654, 629), said(100, 100)), ("down 6%", "up 4%", "level"))
+        self.assertEqual((said(5, 1), said(5, 0), said(12, 29)), ("1 the year before", "none the year before", "29 the year before"))
+        self.assertEqual(said(16, 30), "down 47%")
+        self.assertIsNone(said(5, None))
+
+    def test_the_split_and_the_years_need_30_to_be_said(self):
+        split = lambda here: [line.text for line in sentences.split(WORDS, here, BRIEFS["78213"].city_split, 30)]
+        self.assertEqual(split(BRIEFS["78213"].split), ["66% were property crimes, 28% were against people, and 7% were drug, weapon and similar offenses.",
+                                                         "Citywide the split is 65, 24 and 12."])
+        self.assertEqual(split({"PROPERTY": 20, "PERSON": 9, "SOCIETY": 0}), [])                # 29 offenses in the 12 months
+        years = lambda here, city=((2023, 1000), (2026, 820)): [line.text for line in sentences.years(WORDS, list(here), list(city), 30)]
+        self.assertEqual(years([(2023, 3_342), (2024, 3_013), (2026, 2_077)]), ["Down 38% since 2023.", "Citywide the drop is 18%."])
+        self.assertEqual(years([(2023, 100), (2026, 120)]), ["Up 20% since 2023.", "Citywide the count fell 18%."])
+        self.assertEqual(years([(2023, 100), (2026, 120)], [(2023, 1000), (2026, 1100)]), ["Up 20% since 2023.", "Citywide the rise is 10%."])
+        self.assertEqual(years([(2023, 100), (2026, 100)], [(2023, 1000), (2026, 1002)]), ["Level with 2023.", "Citywide the count is level."])
+        self.assertEqual(years([(2023, 29), (2026, 50)]), [])                                   # too few in the first year for a percent
+        self.assertEqual(years([(2026, 500)]), [])                                              # one year on record
+
     def test_the_slowest_hour_can_be_marked_for_bold(self):
         by_hour = BRIEFS["78213"].waited.by_hour
         self.assertEqual(sentences.slowest_hour(by_hour), 13)
@@ -160,7 +232,7 @@ class TheSentences(unittest.TestCase):
 
 
 class Brief78213(unittest.TestCase):
-    """design/mockups/AlmanacBrief.dc.html, without its map and its section on reported crime."""
+    """design/mockups/AlmanacBrief.dc.html, without its map."""
 
     page = PAGES["78213"]
 
@@ -177,6 +249,41 @@ class Brief78213(unittest.TestCase):
             "One kind of call stood out: 29 assist the public calls, below the usual 31 to 57.",
             "A typical non-emergency call waited 17 minutes. One in ten waited more than 68 minutes.",
             "Two of every three calls ended with no report written."])
+
+    def test_reported_crime(self):
+        crime = self.page["crime"]
+        self.assertEqual(crime["status"], {"side": "below", "label": "Below its usual range"})
+        self.assertEqual(crime["cells"], [{"label": "Offenses in October", "value": "171", "note": "usual 197 to 265"},
+                                          {"label": "Against last October", "value": "Down 30%", "note": "city down 9%"}])
+        chart = crime["chart"]
+        self.assertEqual((len(chart["bars"]), max(bar["height"] for bar in chart["bars"]), chart["band_bottom"], chart["band_height"]), (25, 119, 88, 31))
+        self.assertEqual(crime["caption"], "Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before September. "
+                                           "The two black bars are September and October.")
+        self.assertEqual(crime["note"], "October had fewer reported offenses than any month in two years, and fell below the usual range. September was inside it. "
+                                        "One low month is not counted as unusually low; it takes two in a row.")
+
+    def test_reported_crime_by_type(self):
+        crime = self.page["crime"]
+        rows = [(row["name"], row["count"], row["change"], row["width"]) for row in crime["types"]]
+        self.assertEqual(rows[:8], [("Theft", "848", "down 6%", 100), ("Assault", "654", "up 4%", 77), ("Vandalism", "299", "down 19%", 35), ("Fraud", "190", "up 1%", 22),
+                                    ("Vehicle theft", "172", "down 38%", 20), ("Drugs", "126", "up 1%", 15), ("Burglary", "109", "down 10%", 13),
+                                    ("Sex Offenses, Forcible", "47", "up 21%", 6)])
+        self.assertEqual(rows[8:11], [("Robbery", "28", "22 the year before", 3), ("Pornography/Obscene Material", "19", "23 the year before", 2),
+                                      ("Weapon Law Violations", "16", "down 47%", 2)])
+        self.assertIn(("Homicide Offenses", "5", "1 the year before", 1), rows)
+        self.assertEqual(([row["more"] for row in crime["types"]], crime["types_show"]), ([False] * 8 + [True] * 12, "Show all 20 types"))
+        self.assertEqual(crime["split"], "66% were property crimes, 28% were against people, and 7% were drug, weapon and similar offenses. Citywide the split is 65, 24 and 12.")
+        self.assertEqual(crime["types_note"], "A change is given as a percent from 30 offenses the year before. From fewer, a few reports would swing it, so that year's count is given.")
+
+    def test_reported_crime_by_year_and_its_records(self):
+        crime = self.page["crime"]
+        self.assertEqual(crime["years_heading"], "January through October, by year")
+        self.assertEqual(crime["years"], [{"year": 2023, "count": "3,342"}, {"year": 2024, "count": "3,013"}, {"year": 2025, "count": "2,271"}, {"year": 2026, "count": "2,077"}])
+        self.assertEqual(crime["years_said"], "Down 38% since 2023. Citywide the drop is 18%.")
+        self.assertEqual(crime["records"]["label"], "Open these 171 records at the city")
+        self.assertIn("%2778213%27", crime["records"]["href"])
+        self.assertIn("%272026-10-01%27", crime["records"]["href"])
+        self.assertIn("%272026-11-01%27", crime["records"]["href"])       # October's records and no others
 
     def test_calls_by_month(self):
         calls = self.page["calls"]
@@ -265,6 +372,24 @@ class Brief78239(unittest.TestCase):
             "That is inside this zip's usual range of 17 to 37, but counts this small swing too much to judge. Last October had 19, and nine more reports would read as a 47% jump.",
             "So crime here is called out only when a change is more than luck could explain. Police calls are frequent enough to judge, and October's 284 were inside their usual range."])
 
+    def test_reported_crime_gives_a_typical_month_in_place_of_a_percent(self):
+        crime = self.page["crime"]
+        self.assertEqual(crime["status"], {"side": "few", "label": "Too few to judge"})
+        self.assertEqual(crime["cells"], [{"label": "Offenses in October", "value": "28", "note": "usual 17 to 37"},
+                                          {"label": "A typical month", "value": "25", "note": "12-month average"}])
+        self.assertIsNone(crime["note"])           # nothing is said about a month that cannot be judged: the opening has said why
+
+    def test_reported_crime_is_listed_by_type_and_by_year_all_the_same(self):
+        crime = self.page["crime"]
+        rows = [(row["name"], row["count"], row["change"]) for row in crime["types"]]
+        self.assertEqual(rows[:5], [("Assault", "85", "up 13%"), ("Theft", "66", "up 2%"), ("Fraud", "41", "up 5%"),
+                                    ("Vehicle theft", "40", "28 the year before"), ("Vandalism", "39", "29 the year before")])
+        self.assertEqual((len(rows), crime["types_show"]), (16, "Show all 16 types"))
+        self.assertEqual(crime["split"], "67% were property crimes, 29% were against people, and 4% were drug, weapon and similar offenses. Citywide the split is 65, 24 and 12.")
+        self.assertEqual([cell["count"] for cell in crime["years"]], ["273", "273", "218", "264"])
+        self.assertEqual(crime["years_said"], "Down 3% since 2023. Citywide the drop is 18%.")
+        self.assertEqual(crime["records"]["label"], "Open these 28 records at the city")
+
     def test_calls_by_month_is_laid_out_the_same(self):
         calls = self.page["calls"]
         self.assertEqual((calls["heading"], calls["status"]["label"], calls["caption"]), ("Police calls", "Inside its usual range", None))
@@ -310,17 +435,28 @@ class ThePages(unittest.TestCase):
             self.assertNotRegex(page, r"\{\{|\}\}|\{%|None|Undefined", zip_code)
             self.assertEqual(page.count("<h1"), 1)
             self.assertIn('<link rel="alternate" type="text/plain" href="../2026-10.txt">', page)
-            self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!www\.sa\.gov|gis\.sanantonio\.gov|zoller\.ai)', zip_code)   # nothing is loaded from a third party
+            # Nothing is loaded from a third party: the only addresses off the site are links to the city and to the maker.
+            self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!www\.sa\.gov|gis\.sanantonio\.gov|data\.sanantonio\.gov|zoller\.ai)', zip_code)
+            self.assertNotRegex(page, r'src="(https?:)?//', zip_code)
         page = build.render_brief(PAGES["78213"])
         self.assertEqual(len(re.findall(r'<div class="kind( more)?">', page)), 122)
         self.assertEqual(len(re.findall(r'<div class="kind more">', page)), 6 + 95)          # past the first eight of 14, and of 103
-        self.assertEqual(page.count('data-do="show"'), 3)
+        self.assertEqual(page.count('data-do="show"'), 4)
+        self.assertEqual(len(re.findall(r'<div class="type( more)?">', page)), 20)
+        self.assertEqual(page.count('<a class="button" href="https://data.sanantonio.gov/'), 1)        # one solid button a screen
         self.assertIn("<noscript><style>.fold .more { display: flex !important; } .show-all { display: none; }</style></noscript>", page)
         self.assertIn("around <strong>1 pm</strong> waited the longest", page)
 
     def test_the_copy_as_text_holds_every_list_whole(self):
         text = PAGES["78213"]["text"]
         self.assertTrue(text.startswith("SA Zips brief · zip 78213 · October 2026\n\nReported crime was low: 171 offenses"))
+        self.assertIn("Reported crime in October: 171 offenses. Usual range 197 to 265. Below its usual range. October had fewer reported offenses", text)
+        types = next(line for line in text.split("\n") if line.startswith("Offenses by type over the last 12 months"))
+        self.assertIn("Theft 848 (898); Assault 654 (629);", types)
+        self.assertIn("Homicide Offenses 5 (1);", types)                    # the two counts, and no percent of them
+        self.assertEqual(types.count(" ("), 20)
+        self.assertIn("January through October, by year: 2023 3,342, 2024 3,013, 2025 2,271, 2026 2,077. Down 38% since 2023. Citywide the drop is 18%. "
+                      "An offense report records a possible crime as first written up.", text)
         self.assertIn("Outside their usual range: Assist the public 29 (usual 31 to 57, below its usual range).", text)
         kinds = next(line for line in text.split("\n") if line.startswith("Kinds of call in October"))
         self.assertEqual(kinds.count("(usual "), 122)
@@ -344,6 +480,10 @@ class ThePages(unittest.TestCase):
     def test_the_command_wants_every_call_table_or_none(self):
         with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
             build.main([str(COUNTS / "offenses.csv"), str(AREAS_PATH), MONTH, "--pulled", PULLED, "--calls", str(COUNTS / "calls.csv")])
+        with mock.patch("sys.stderr"), self.assertRaises(SystemExit):     # every call table, and no offenses by type
+            build.main([str(COUNTS / "offenses.csv"), str(AREAS_PATH), MONTH, "--pulled", PULLED, "--groups", str(GROUPS), "--calls", str(COUNTS / "calls.csv"),
+                        "--kinds", str(TYPES), "--waits", str(CALL_TABLES / "waits.csv"), "--outcomes", str(CALL_TABLES / "outcomes.csv"),
+                        "--starts", str(CALL_TABLES / "starts.csv")])
 
 
 if __name__ == "__main__":

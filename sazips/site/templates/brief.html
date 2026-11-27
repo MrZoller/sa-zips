@@ -40,6 +40,39 @@
 </section>
 {% endif %}
 <section class="section">
+<h2>{{ ui.brief.crime.heading }}</h2>
+<div class="status kicker {{ crime.status.side }}">{{ crime.status.label }}</div>
+<p class="caption">{{ ui.brief.crime.intro }}</p>
+<div class="pair">
+{% for cell in crime.cells %}<div><span class="label">{{ cell.label }}</span><span class="figure">{{ cell.value }}</span><span class="label">{{ cell.note }}</span></div>
+{% endfor %}</div>
+<div class="chart long" role="img" aria-label="{{ crime.chart.alt }}">
+{% for bar in crime.chart.bars %}<div class="bar{% if bar.now %} now{% endif %}" style="height: {{ bar.height }}px"></div>{% endfor %}
+<div class="usual" aria-hidden="true" style="bottom: {{ crime.chart.band_bottom }}px; height: {{ crime.chart.band_height }}px"></div>
+</div>
+<div class="axis label">{% for month in crime.chart.axis %}<span>{{ month }}</span>{% endfor %}</div>
+<p class="caption">{{ crime.caption }}</p>
+{% if crime.note %}<p class="body">{{ crime.note }}</p>
+{% endif %}
+{% if crime.types %}<h3>{{ ui.brief.crime.types }}</h3>
+<p class="caption">{{ ui.brief.crime.types_intro }}</p>
+<div class="types fold" id="types">
+{% for row in crime.types %}<div class="type{% if row.more %} more{% endif %}"><div class="top"><span class="name">{{ row.name }}</span><span class="figures"><span class="label">{{ row.change }}</span><span class="n">{{ row.count }}</span></span></div><div class="share" aria-hidden="true"><div></div><div style="width: {{ row.width }}%"></div></div></div>
+{% endfor %}</div>
+{% if crime.types_show %}<div class="show-all"><button type="button" class="text-button" data-do="show" aria-expanded="false" aria-controls="types">{{ crime.types_show }}</button></div>
+{% endif %}{% if crime.split %}<p class="body">{{ crime.split }}</p>
+{% endif %}{% if crime.types_note %}<p class="caption">{{ crime.types_note }}</p>
+{% endif %}
+{% endif %}<h3>{{ crime.years_heading }}</h3>
+<div class="years">
+{% for cell in crime.years %}<div><span class="label">{{ cell.year }}</span><span class="figure">{{ cell.count }}</span></div>
+{% endfor %}</div>
+{% if crime.years_said %}<p class="body">{{ crime.years_said }}</p>
+{% endif %}<p class="caption">{{ ui.brief.crime.caveat }}</p>
+{% if crime.records %}<a class="button" href="{{ crime.records.href }}">{{ crime.records.label }}</a>
+{% endif %}</section>
+
+<section class="section">
 <h2>{{ calls.heading }}</h2>
 <div class="status kicker {{ calls.status.side }}">{{ calls.status.label }}</div>
 <p class="caption">{{ calls.intro }}</p>

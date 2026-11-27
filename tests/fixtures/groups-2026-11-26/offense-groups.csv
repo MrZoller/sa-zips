@@ -1,0 +1,25 @@
+type,against
+Animal Cruelty,SOCIETY
+Arson,PROPERTY
+Assault Offenses,PERSON
+Breaking & Entering,PROPERTY
+Bribery,PROPERTY
+Counterfeiting/Forgery,PROPERTY
+Destruction/Damage/Vandalism of Property,PROPERTY
+Drug/Narcotics Offenses,SOCIETY
+Embezzlement,PROPERTY
+Extortion/Blackmail,PROPERTY
+Fraud Offenses,PROPERTY
+Gambling Offenses,SOCIETY
+Homicide Offenses,PERSON
+Human Trafficking,PERSON
+Kidnapping/Abduction,PERSON
+Larceny/Theft Offenses,PROPERTY
+Motor Vehicle Theft,PROPERTY
+Pornography/Obscene Material,SOCIETY
+Prostitution Offenses,SOCIETY
+Robbery,PROPERTY
+"Sex Offenses, Forcible",PERSON
+"Sex Offenses, Nonforcible",PERSON
+Stolen Property Offenses,PROPERTY
+Weapon Law Violations,SOCIETY

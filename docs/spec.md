@@ -154,6 +154,7 @@ These are draft rules, version 0. They produced the mockup's figures, and severa
 - **Small numbers:** each measure is judged on its own. A measure that averages under 30 a month is small, and luck alone moves a small count a long way. So a small measure must also clear a chance check: a month counts as outside its usual range only if luck alone would put a count that far out less than 1 time in 1,000. One where there were usually none comes by luck 1 time in 13 and is not called out. Twenty where there were none is. A small measure that clears the check is called out in the usual words: "above" or "below its usual range" for one month, "unusually high" or "unusually low" for two. One that does not is marked "too few to judge": its total and usual range, with no label. At 30 or more the check is not applied, because it would drop slow, steady changes that last. Decided November 26, 2026, replacing a flat minimum of 30; the test is recorded below. 51 zips average 30 or more offenses a month today. Wait times appear when a zip has at least 100 timed calls in the last 12 months, and call outcomes appear for call types with at least 50 calls. Both numbers are starting values. Emergency and non-emergency calls are counted apart: 78239 has a non-emergency wait, from 2,313 timed calls, and no emergency one, from 13. The front page counts only zips judged on reported crime. 16 zips fall below the offense line today. No zip is ever missing. All 16 get a brief, however short, including the 8 that average under one offense a month. A zip with no San Antonio police records at all still gets a short page that says so and explains why.
 - **Types and kinds:** every type of offense and every kind of call the city defines is judged in each zip, by the same rule and the same line of 30. None are grouped by hand. Under 30 a month a type must clear the chance check, as a zip must. Without the check, "3 forgeries against a usual 0 to 2" gets flagged; with it, that is well within luck and it is not. The line was set on November 25, 2026 and the check added on November 26; both tests are recorded below.
 - **Kinds of call on a brief:** under "Police calls", after the month's totals and the chart, a brief lists every kind with a call to show, in up to four parts. Outside their usual range: the kinds people start that are called out, the furthest out first, each with the rule's words under its name. Inside their usual range: the kinds people start that are judged and inside, most calls first. Started by officers: the kinds officers mostly start that can be judged, each saying so if it is outside its range. Too few to judge: every kind that is small and not called out, whoever starts it, with its count and usual range and no label. Under "Started by officers" a row with no label reads as inside its range, so a kind too few to judge is never listed there. Each part shows its first eight rows on a phone and opens the rest on a tap. The brief's sentence about kinds is drawn from the first two parts. A kind with no call this month, last month or in the 12 months of its usual range has no row. Decided November 26, 2026.
+- **Reported crime on a brief:** the month's count against its usual range and against the same month last year, the chart of two years, then two lists. By type, over the last 12 months: every type the city defines that had a report in those 12 months or the 12 before, most first, each with its count and how it changed. The change is a percent from 30 offenses the year before, and that year's count from fewer. Then how the 12 months split by the city's three classes, against property, against a person and against society, beside the city's split. By year: January through the month, for each year on record, with the change since the first. A zip whose crime is too few to judge gets the same lists, and in place of a percent against last year, its typical month. Every brief ends the section with a button that opens the month's records at the city. Decided November 26, 2026.
 - **Citywide check first:** test the city total with the same rule before the zips. When the city is outside its own usual range, the front page says so once, in the sentence under its headline, and says how many of the flagged zips moved the same way. No zip's flag changes. Decided November 25, 2026; the test is recorded below.
 - **Callouts:** at most three per page, ordered by size of departure.
 - **Dates:** every page gives the last day its records cover and the day SA Zips pulled them from the city. No month is called final or provisional, because the city can change any month at any time. Decided November 25, 2026, replacing a "provisional" label on the latest month.
@@ -176,6 +177,9 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 | A long list on a phone shows its first eight rows | Room. This is a fold, not a cut | "Show all" opens the rest in place. The printed page and the text copy hold the whole list |
 | Kinds of call officers mostly start are listed apart, in "how it ends" and in the list of kinds under "Police calls", and left out of the sentence about each list | They are not what people call about: a traffic stop or a patrol past an address is logged as a call | Under their own heading in the same list. One too few to judge is listed with the other kinds too few to judge, since nothing is said about it |
 | A kind of call with no call this month, last month or in the 12 months of its usual range has no row in the list of kinds under "Police calls" | Too few to judge, taken to none: its row would read "0, usual 0 to 0" | There is no call to show. In 78213 that is 6 of the 128 kinds on record there since 2023 |
+| On a brief, a type of offense's change from the year before is a percent only from 30 offenses that year | Too few: from fewer, one report moves the percent by more than 3 points, and five homicides against one would read "up 400%". A starting value, not tested: it is the site's line of 30. Even above it a change can be luck, and the list gives the change without judging it | That year's count is given beside this year's, and a line under the list says why |
+| How a zip's reported crime splits by class is said only from 30 offenses in the 12 months, and its change since the first year on record only from 30 in that year | Too few: a share or a percent of a handful | The list of types gives every count, and the counts by year are all shown |
+| A type of offense with no report in the last 12 months or the 12 before has no row | There is nothing to count: its row would read "0, none the year before" | Nothing more to show |
 | A sentence names at most three things | A sentence is not a list | The list under it holds every one |
 | A brief's chart of months shows two years | The chart is about this month: it shows the 12 months of the usual range, last month, and the same month one and two years back. Earlier months are not what it judges against | Every month from January 2023 has its own brief, with its own two years |
 | Emergency calls get a median and a count, and no finer percentiles | Rare in one zip: 107 timed calls in 78213 in 12 months | The count is shown |
@@ -186,17 +190,16 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 | Three controls only, and fixed links only under "Look further" | A dashboard is a non-goal, and the figures cannot say why | Non-goals, and Look further |
 | Records start in January 2023 | The city's files start there | Nothing earlier is published |
 
-Four limits had no reason and were removed the same day:
+Six limits had no reason and were removed the same day:
 
 - "How it ends" showed eight kinds of call chosen by hand. In 78213 the eight most common kinds people start hold 41% of calls, and the eight on the mockup held less. It now lists every kind with 50 calls.
 - The chart of waits by hour was hidden whole when any hour had under 100 timed calls. It now shows every hour that has enough. The line itself was then tested and lowered to 50: 60 of the 63 zips with a wait get a chart, where 39 did.
 - That chart marked two hours in red. Red means unusually high and nothing else, so the slowest hour is now ink.
 - The section on calls on a brief, then headed "Is this month unusual?", judged seven groups of kinds of call, put together by hand for the 78213 mockup. Nothing said why these seven. It now judges and lists every kind the city defines. In 78213 in October 2026 that is 122 kinds, and one of them, assist the public, is below its usual range where the seven groups had shown nothing outside. The 78239 mockup had listed no kinds at all and now lists 104.
+- "By type, last 12 months" on a brief listed the seven types of offense that have a plain name. A name not yet written is not a reason. It now lists every type with a report in either year, behind the same fold: 20 in 78213. The rest keep the city's own name.
+- The 78239 brief did not break reported crime down by type or by year, because the zip's crime is too few to judge, and had a section saying what it left out. A count over 12 months can be shown without judging the month. It now has both lists, as every brief does, and that section is gone.
 
-Two limits have no reason on record, or a reason that does not hold, and are not yet fixed:
-
-- "By type, last 12 months" on a brief lists the seven offense groups that have a plain name. A name not yet written is not a reason. When that section is built it lists every group, behind the same fold.
-- The 78239 brief does not break reported crime down by type at all, because the zip's crime is too few to judge. A count over 12 months can be shown without judging it. To settle when the crime section is built.
+No limit on the site is known to stand without a reason.
 
 ### How the flag rule was tested
 
@@ -259,7 +262,7 @@ Every screen of the first version is mocked up. Compare waits for version 1.1. E
 | Screen | What it holds | Status |
 | --- | --- | --- |
 | Front page | The month's verdict sentence, a line on the city, a map with flagged zips lit, a row per flagged zip with its patrol area, a row for each zip that was flagged last month and is no longer unusual, a zip search. In a month with nothing unusual, about 4 months in 10: the headline says all were normal, then come any zips that are no longer unusual, the zips outside their range that month with a note that they are not flagged, and a link to the full list of zips as the receipt | Mocked up for October 2026, with three flags, and for July 2026, with none |
-| Zip brief | Summary sentences, reported crime, calls, waits, how calls end, comparison with the city, where to look further, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge. The calls half is built for both |
+| Zip brief | Summary sentences, reported crime, calls, waits, how calls end, comparison with the city, where to look further, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge. Both are built, less the map |
 | Receipt | The claim, its numbers, the rule, what was counted, the source with a live link to the records, caveats, where to look further, the date | Mocked up for 78216, unusually low two months running |
 | Compare | Two or three zips or groups side by side | Not designed |
 | Methods | Every rule, mapping and known limit on one page | Mocked up; the full names table is still to come |
@@ -464,7 +467,7 @@ Three things the page does that the mockups did not settle:
 
 Left out on purpose: the mockups' "See an example brief: 78213" button, which was there to move between mockups.
 
-Not built yet: the map and the crime half of a brief, and the other pages the front page links to; the Spanish pages; the data file beside each page; and the dated postmark for months other than the two already drawn, which `scripts/mkmark.py` makes.
+Not built yet: the map on a brief, and the other pages the front page links to; the Spanish pages; the data file beside each page; and the dated postmark for months other than the two already drawn, which `scripts/mkmark.py` makes.
 
 ### The receipt
 
@@ -499,7 +502,7 @@ Built November 25, 2026, as the first step of the zip brief: the two tables a br
 
 ### The brief: its calls half
 
-Built November 26, 2026, as the second step of the zip brief: the page from its top through the calls, in `sazips/site`. The map and the section on reported crime are the third step.
+Built November 26, 2026, as the second step of the zip brief: the page from its top through the calls, in `sazips/site`. The section on reported crime was the third step, set out after this one, and the map is the fourth.
 
 - `sazips/brief.py` gathers the figures: the rule's verdicts on the zip's offenses and calls, every kind of call judged, waits and outcomes over the last 12 months, and the city's change and typical wait to set beside the zip's. It words nothing.
 - The page holds the opening, calls by month with every kind of call, waits, how calls end, the comparison with the city, Look further and how to read it. The opening is five sentences, or for a zip whose crime is too few to judge, a headline and two paragraphs.
@@ -531,6 +534,33 @@ A fourth difference was a design choice: how the section on calls by month is he
 - One sentence of its old caption stays under the chart: "September dipped below the range, and October is back inside." The totals do not say it. The line is there on any brief when one of the two black bars is outside the range, and 78239 has none because both are inside.
 - The section now says that a call is not a confirmed crime, so the line that said so under "How to read this" is gone. The copy as text still carries it.
 - The 78213 mockup is now 7,950 px tall, and the canvas shows at most 8,000 px of a board. The crime half will need room that is not there, so that mockup may have to be shown as two boards.
+
+### The brief: reported crime
+
+Built November 26, 2026, as the third step of the zip brief: the section on reported crime. Only the map is left.
+
+- `sazips/brief.py` now also gathers offenses by type over the last 12 months and the 12 before, how they split by the city's three classes, and the year so far beside each year on record.
+- The class of each type is the city's own: `scripts/fetch_offense_groups.py` asks the city's service for it and stops if any type has two. All 24 types have one. `python -m sazips.site` takes it as `--groups`, and the city's offenses by type as `--city-types` when `--types` does not hold every zip.
+- Offenses by type are pinned for 78213 and 78239, and for the city as a whole. They count the same offenses as the pinned counts by month, month for month. The classes were fetched the next day, when the city's file still held the same 559,843 records.
+- New sentences, all from templates: what the chart shows; where the month sits against its range, then last month, then what the rule makes of the two; how crime splits; and the change since the first year on record. "Fewer than any month in two years" is said only when the month is lower than each of the 24 before it, by its count and by its count a day, and two full years are on record.
+
+Checked against both mockups by `scripts/compare_page.py`, with only the map and the line on police coverage taken off:
+
+| Brief | Words | Pixels |
+| --- | --- | --- |
+| 78213, October 2026 | Every line the same | The same |
+| 78239, October 2026, crime too few to judge | Every line the same | The same |
+
+Settled on the way, and written onto both mockups by `scripts/one-off/mock_reported_crime.py`:
+
+- **Every type is listed**, behind the fold a long list has everywhere. The 78213 mockup had listed seven.
+- **A percent needs 30 the year before.** With every type listed, the small ones would read badly: homicides in 78213 were 5 against 1, which is "up 400%". From under 30 the year before, the row gives that year's count: "1 the year before". The line is the site's 30 and is a starting value, not tested.
+- **78239 has the same lists.** Its mockup gave no types and no years, and a section on what it left out. That section is gone. Its second figure stays "A typical month", since a percent against last October is what its opening warns about.
+- **The records button is on every brief.** "Open these 171 records at the city" ends the section: the receipt for the month's count. Only 78239's mockup had it.
+- **The split is said in percents**: "66% were property crimes", where the mockup said "Two thirds". The city's split beside it is in numbers, so the zip's is too.
+- **Two boards on the canvas.** With the section whole, the 78213 mockup is 8,168 px tall, and the canvas shows at most 8,000 px of a board. The mockup stays one file, and `scripts/continue_board.py` cuts two boards from it for the canvas, at "Police calls". A test keeps them in step.
+
+One example in the list of sentences changed for a reason worth knowing. A receipt for 78213 in February 2025 had been shown saying "Theft was below its usual range", from a table that held only two of the zip's types. With every type pinned the receipt names more than one, as it would on the site.
 
 ### Built with
 
@@ -687,6 +717,8 @@ Citywide:
 - 109,727 offenses from January through October 2026, matching the city's published total.
 - 138,193 calls in October 2026, against 145,521 in October 2025.
 - 1,668,505 calls in the 12 months to October 2026, against 1,718,411 in the 12 before: down 3%.
+- 131,115 offenses in the same 12 months: 84,971 against property, 30,960 against a person and 15,184 against society, which is 65%, 24% and 12%. Each of the city's 24 types of offense has one class.
+- January through October: 133,445 offenses in 2023, 131,048 in 2024, 115,302 in 2025 and 109,727 in 2026, down 18% since 2023.
 - Non-emergency wait over the last 12 months: median 17:34, 90th percentile 66:18, from 784,590 timed calls.
 - 48 of 51 zips normal and 3 flagged. Nine of the 48 were outside their usual range in October without being flagged. Two of the nine, 78205 and 78223, were outside it in September too, so the page no longer says "in October alone".
 - One zip is no longer unusual: 78217 was unusually low in September and is back inside its range of 233 to 303.
@@ -712,6 +744,10 @@ Zip 78213:
 - By type, with the minimum of 30 a month: theft was 49 against a usual 57 to 100, below its usual range, and assault was 46, inside 43 to 66. Fight calls (19, usual 7 to 13) average 9.3 a month and major crashes (45, usual 17 to 41) average 29.1. Both are small, and luck alone does each about 1 time in 140, so both are too few to judge and carry no label.
 - Kinds of call in October: 122 of the zip's 128 kinds have a row. One is outside its usual range: assist the public, 29 against a usual 31 to 57, below. Fourteen are inside. The first eight are disturbance (227, usual 187 to 253), 911 hang-up (211, 179 to 261), welfare check (100, 81 to 116), loud music (92, 51 to 106), minor crash (74, 43 to 92), suspicious person (65, 50 to 77), assault in progress (55, 48 to 65) and theft (54, 41 to 59). Four kinds officers start can be judged, and all are inside: traffic related (144, 129 to 228), on-site activity (132, 88 to 190), patrol-by (41, 27 to 58) and Crime Plan - High Visibility (0, 0 to 159). The other 103 are too few to judge, three of them kinds officers start. The brief's third sentence: "One kind of call stood out: 29 assist the public calls, below the usual 31 to 57."
 - Patrol area: Central and North. 57% of the zip's records in the last 12 months are in Central and 39% in North.
+- October's 171 offenses were fewer than in any of the 24 months before it. The next fewest was February 2026, with 181.
+- By type over the last 12 months, with the 12 before: theft 848 and 898, down 6%; assault 654 and 629, up 4%; vandalism 299 and 367, down 19%; fraud 190 and 189, up 1%; vehicle theft 172 and 278, down 38%; drugs 126 and 125, up 1%; burglary 109 and 121, down 10%. Twenty types had a report in either year, 2,542 offenses in the last 12 months. Weapon law violations were 16 against 30, the smallest base that takes a percent: down 47%. Homicides were 5 against 1, and the brief gives both counts.
+- The split: 1,668 against property, 707 against a person and 167 against society, which is 66%, 28% and 7%.
+- January through October: 3,342 in 2023, 3,013 in 2024, 2,271 in 2025 and 2,077 in 2026, down 38% since 2023.
 
 Small numbers, by the chance check:
 
@@ -721,6 +757,10 @@ Small numbers, by the chance check:
 
 Zip 78239, where crime is too few to judge:
 
+- 28 offenses in October, inside the usual 17 to 37. The 12 months of that range hold 295 offenses, 24.6 a month, which the brief rounds to 25 and gives as a typical month.
+- By type over the last 12 months, with the 12 before: assault 85 and 75, up 13%; theft 66 and 65, up 2%; fraud 41 and 39, up 5%. Vehicle theft was 40 against 28 and vandalism 39 against 29, each under 30 the year before, so the brief gives both counts. Sixteen types, 309 offenses.
+- The split: 207 against property, 90 against a person and 12 against society, which is 67%, 29% and 4%.
+- January through October: 273 in 2023, 273 in 2024, 218 in 2025 and 264 in 2026, down 3% since 2023.
 - Non-emergency wait over the last 12 months: median 21:44, three in four within 43:12, 90th percentile 77:52, from 2,313 timed calls. 364 of them waited more than an hour, about 1 in 6. Emergency calls: 13 timed, too few for a wait.
 - How calls ended: 3,511 calls, 2,244 with no report, 1,144 with a report written, which is 33%, and 123 cancelled. 16 kinds that people start and 3 that officers start have 50 calls. The other 83 kinds hold 1,060 calls. Most likely to lead to a report: major crash, 95%. Least likely: burglar alarm, 2%.
 - By hour: 20 hours have 50 timed calls. Of those, 1 pm is the slowest at 61 minutes and the others run 14 to 40. The other four, 3 am to 6 am, have 35 to 49 and are marked as too few.

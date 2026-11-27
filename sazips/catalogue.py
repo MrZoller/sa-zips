@@ -24,7 +24,8 @@ PULLED = "2026-11-25"
 # Strings that are parts of sentences, not sentences. They are listed at the end.
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
           "brief.kinds.item.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.types.usual", "receipt.count.",
-          "names.", "places.", "look.who.saffe", "brief.text.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.")
+          "names.", "places.", "look.who.saffe", "brief.text.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.", "brief.reported.offenses.",
+          "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
 CALL_TABLES = FIXTURES / "calls-2026-11-25"
 AREAS = FIXTURES / "areas-2026-11-25" / "areas.csv"
@@ -57,6 +58,11 @@ SECTIONS = [
     ("brief.kinds.", "Brief, sentence 3: kinds of call"),
     ("brief.wait.", "Brief, sentence 4: the wait"),
     ("brief.outcome.", "Brief, sentence 5: how calls end"),
+    ("brief.reported.", "Brief: reported crime by month"),
+    ("brief.types.", "Brief: reported crime by type"),
+    ("brief.split.", "Brief: how reported crime splits"),
+    ("brief.years.", "Brief: reported crime, the year so far"),
+    ("brief.records.", "Brief: the records behind the month's count"),
     ("brief.chart.", "Brief: the chart of calls by month"),
     ("brief.over.", "Brief: waits of more than an hour"),
     ("brief.hours.", "Brief: the wait by hour of the call"),
@@ -242,10 +248,50 @@ for last, last_said in (("inside", "inside the range"), ("above", "above the ran
             WHEN[f"brief.chart.pair.{last}_{this}"] = f"Under the chart: last month was {last_said}, and this month is {this_said}."
 
 
+WHEN.update({
+    "brief.reported.alt_inside": "Read aloud in place of the chart, when the month is inside the usual range.",
+    "brief.reported.alt_above": "Read aloud in place of the chart, when the month is above the usual range.",
+    "brief.reported.alt_below": "Read aloud in place of the chart, when the month is below the usual range.",
+    "brief.reported.caption": "Under the chart, on every brief.",
+    "brief.reported.month.inside": "Under the caption, where crime can be judged: the month is inside its usual range.",
+    "brief.reported.month.below": "The month is below its usual range.",
+    "brief.reported.month.below_most": "The same, and the month had fewer offenses than each of the 24 months before it.",
+    "brief.reported.month.above": "The month is above its usual range.",
+    "brief.reported.month.above_most": "The same, and the month had more offenses than each of the 24 months before it.",
+    "brief.reported.last.inside": "Next, when this month is outside the range: last month was inside it.",
+    "brief.reported.last.below": "Last month was below the range, and this month is not.",
+    "brief.reported.last.above": "Last month was above the range, and this month is not.",
+    "brief.reported.last.below_too": "Last month was below the range, as this month is.",
+    "brief.reported.last.above_too": "Last month was above the range, as this month is.",
+    "brief.reported.rule.below": "Last, what the rule makes of it: below its range this month, and not last month.",
+    "brief.reported.rule.above": "Above its range this month, and not last month.",
+    "brief.reported.rule.below_again": "Below its range this month and last, without the margin a flag needs.",
+    "brief.reported.rule.above_again": "Above its range this month and last, without the margin a flag needs.",
+    "brief.reported.rule.low": "Unusually low.",
+    "brief.reported.rule.high": "Unusually high.",
+    "brief.types.show": "On the button under the first eight types, when the list has more.",
+    "brief.types.note": "Under the list, when a type had under 30 offenses the year before and so carries that year's count in place of a percent.",
+    "brief.split.shares": "Under the list of types, when the zip had 30 offenses in the 12 months.",
+    "brief.split.city": "After the sentence above.",
+    "brief.years.down": "Under the counts by year: fewer than in the first year on record, which had at least 30.",
+    "brief.years.up": "More than in the first year on record.",
+    "brief.years.level": "Within half a percent of the first year on record.",
+    "brief.years.city.same_down": "After the sentence above: the city is down too.",
+    "brief.years.city.same_up": "The city is up too.",
+    "brief.years.city.down": "The city is down, and the zip is not.",
+    "brief.years.city.up": "The city is up, and the zip is not.",
+    "brief.years.city.level": "The city is within half a percent.",
+    "brief.records.one": "On the button that opens the month's records at the city, in a month with one offense.",
+    "brief.records.other": "The same, in a month with two or more.",
+})
+
+
 def brief_tables() -> brief.Tables:
     """The tables pinned for the two zips with a mocked-up brief."""
     return brief.Tables(
-        offenses=counts.load(COUNTS / "offenses.csv"), calls=counts.load(COUNTS / "calls.csv"), kinds=counts.load_types(TYPES, "calls"),
+        offenses=counts.load(COUNTS / "offenses.csv"), calls=counts.load(COUNTS / "calls.csv"),
+        types=counts.load_types(TYPES, "offenses"), groups=counts.load_groups(FIXTURES / "groups-2026-11-26" / "offense-groups.csv"),
+        city_types=counts.load_city_types(FIXTURES / "types-2026-11-25" / "city-offenses.csv"), kinds=counts.load_types(TYPES, "calls"),
         waits=waits.load(CALL_TABLES / "waits.csv"), outcomes=outcomes.load(CALL_TABLES / "outcomes.csv"),
         starts=starts.load(CALL_TABLES / "starts.csv"), city_waits=waits.load_city(CALL_TABLES / "city-waits.csv"))
 
@@ -343,11 +389,26 @@ def examples(words: sentences.Words) -> dict:
         for zip_code, verdict in sorted(edition.build(calls, month).zips.items()):
             keep(sentences.chart_alt(words, verdict, max(calls.first, months.shift(month, -24))), f"{zip_code}, {months.name(month)}")
             keep(sentences.chart_pair(words, verdict), f"{zip_code}, {months.name(month)}")
-    # The rest of a brief's page, for the two zips whose call tables are pinned.
+    # The chart of offenses by month, and the lines under it, for every zip and month on record. The city stands in
+    # for the comparison by year, since only the counts by zip and month are pinned for every zip.
+    for month in months.span(edition.first_judgeable(offenses), offenses.last):
+        crime = edition.build(offenses, month)
+        for zip_code, verdict in sorted(crime.zips.items()):
+            where = f"{zip_code}, {months.name(month)}"
+            keep(sentences.reported_alt(words, verdict, max(offenses.first, months.shift(month, -24))), where)
+            keep(sentences.reported_caption(words, verdict), where)
+            keep(sentences.records(words, verdict.this.count), where)
+            if verdict.judged:
+                for line in sentences.reported_note(words, verdict, brief.extreme(offenses.by_zip[zip_code], month, offenses.first)):
+                    keep(line, where)
+            for line in sentences.years(words, brief.so_far(offenses.by_zip[zip_code], month, offenses.first),
+                                        brief.so_far(offenses.city, month, offenses.first), brief.PERCENT_FROM):
+                keep(line, where)
+    # The rest of a brief's page, for the two zips whose tables are pinned.
     tables = brief_tables()
     for zip_code in ("78239", given["zip"]):
         said = sentences.brief_page(words, brief.build(tables, zip_code, given["month"]))
-        for line in [said["over"], said["city"]] + [line for group in said["read"] for line in group]:
+        for line in [said["over"], said["city"], said["types"]["show"], said["types"]["note"]] + said["split"] + [line for group in said["read"] for line in group]:
             if line is not None and not line.key.startswith(FIXED):
                 keep(line, f"{zip_code}, the 12 months to {months.name(given['month'])}")
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):

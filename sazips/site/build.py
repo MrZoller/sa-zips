@@ -1,10 +1,11 @@
 """Build the site's pages from the engine's verdicts. So far: a month's front page, a receipt for each zip it flags,
-and the calls half of a zip's brief.
+and a zip's brief, less its map.
 
     python -m sazips.site <offenses.csv> <areas.csv> <YYYY-MM> --pulled <YYYY-MM-DD> [--out build] [--latest]
                           [--types <types.csv> --reports <reports.csv>]
-                          [--calls <calls.csv> --kinds <kinds.csv> --waits <waits.csv> --outcomes <outcomes.csv>
-                           --starts <starts.csv> [--city-waits <city-waits.csv>] [--briefs ZIP ...]]
+                          [--groups <groups.csv> --calls <calls.csv> --kinds <kinds.csv> --waits <waits.csv>
+                           --outcomes <outcomes.csv> --starts <starts.csv> [--city-types <city-types.csv>]
+                           [--city-waits <city-waits.csv>] [--briefs ZIP ...]]
 
 Nothing here computes a figure or words a sentence. The rule is in
 sazips/rules.py, the sentences are picked and filled by sazips/sentences.py,
@@ -277,7 +278,7 @@ def receipt_context(counts, areas: dict, types: dict, reports: dict, zip_code: s
 
 def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dict, pulled: str, words: sentences.Words,
                   logo: Path = LOGO, root: str = "../../") -> dict:
-    """Everything the brief's template is given. So far the calls half: the crime half and the map are not built yet."""
+    """Everything the brief's template is given. The map is not built yet."""
     ui, zip_code, month = words.raw("ui"), b.zip_code, b.month
     page, name, year = ui["brief"], words.month(month), months.split(month)[0]
     said = sentences.brief_page(words, b)
@@ -297,12 +298,41 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     else:
         opening = {"sentences": lead}
 
+    # Reported crime: the month's totals, the chart, every type of offense over 12 months, and the year so far.
+    crime_chart = long_chart(tables.offenses.by_zip[zip_code], b.crime, tables.offenses.first)
+    count_cell = lambda label, verdict: {"label": label.format(month=name), "value": words.number(verdict.this.count),
+                                         "note": page["calls"]["usual"].format(low=words.number(verdict.this.usual_low), high=words.number(verdict.this.usual_high))}
+    if b.small:   # a percent of a count this small would mislead, as the opening says: a typical month is given in its place
+        second = {"label": page["crime"]["typical"], "value": words.number(int(b.crime.average_count + Fraction(1, 2))), "note": page["crime"]["average"]}
+    else:
+        second = {"label": page["calls"]["against"].format(month=name),
+                  "value": change(b.crime.this.count, b.crime.year_ago, page["calls"]) or page["calls"]["no_calls_then"],
+                  "note": change(b.city_crime.this.count, b.city_crime.year_ago, page["calls"], "city_") or ""}
+    most = max((kind.now for kind in b.types), default=0) or 1
+    year_key = "years_january" if months.split(month)[1] == 1 else "years"
+    crime = {
+        "status": {"side": b.crime.status, "label": page["status"][b.crime.status]},
+        "cells": [count_cell(page["crime"]["count"], b.crime), second],
+        "chart": {"alt": said["reported_alt"].text, "bars": crime_chart["bars"], "band_bottom": crime_chart["band_bottom"],
+                  "band_height": crime_chart["band_height"], "axis": [words.month_year(m, short=True) for m in crime_chart["months"]]},
+        "caption": said["reported_caption"].text,
+        "note": " ".join(line.text for line in said["reported_note"]) or None,
+        "types": [{"name": words.offense(kind.name)["label"], "count": words.number(kind.now), "change": sentences.type_change(words, kind) or "",
+                   "width": int(Fraction(kind.now * 100, most) + Fraction(1, 2)), "more": place >= sentences.FOLD} for place, kind in enumerate(b.types)],
+        "types_show": said["types"]["show"].text if said["types"]["show"] else None,
+        "types_note": said["types"]["note"].text if said["types"]["note"] else None,
+        "split": " ".join(line.text for line in said["split"]) or None,
+        "years_heading": page["crime"][year_key].format(month=name),
+        "years": [{"year": year, "count": words.number(count)} for year, count in b.by_year],
+        "years_said": " ".join(line.text for line in said["years"]) or None,
+        "records": {"label": said["records"].text, "href": records_address(zip_code, month, month)} if said["records"] else None,
+    }
+
     # Calls by month, laid out like "Reported crime": the month's totals, then the chart, then every kind of call.
     chart = long_chart(tables.calls.by_zip[zip_code], v, tables.calls.first)
     against = change(v.this.count, v.year_ago, page["calls"]) or page["calls"]["no_calls_then"]
     calls = {"heading": page["calls"]["heading"], "status": {"side": v.status, "label": page["status"][v.status]}, "intro": page["calls"]["intro"],
-             "cells": [{"label": page["calls"]["count"].format(month=name), "value": words.number(v.this.count),
-                        "note": page["calls"]["usual"].format(low=words.number(v.this.usual_low), high=words.number(v.this.usual_high))},
+             "cells": [count_cell(page["calls"]["count"], v),
                        {"label": page["calls"]["against"].format(month=name), "value": against,
                         "note": change(b.city_calls.this.count, b.city_calls.year_ago, page["calls"], "city_") or ""}],
              "chart": {"alt": said["chart_alt"].text, "bars": chart["bars"], "band_bottom": chart["band_bottom"], "band_height": chart["band_height"],
@@ -384,7 +414,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "edition": ui["site"]["edition"].format(month=name, year=year),
         "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{brief_address(zip_code, month)}"},
         "lead": page["lead"].format(day=words.day(last_day)), "opening": opening,
-        "calls": calls, "waits": waited, "ended": ended, "city": city,
+        "crime": crime, "calls": calls, "waits": waited, "ended": ended, "city": city,
         "look": {"lead": look["lead"].text, "who": look["who"].text, "ai": look["copy"].text, "lookup": LOOKUP, "dashboard": DASHBOARD,
                  "saffe": [{"href": SUBSTATION + SUBSTATIONS[area], "label": label} for area, label in look["saffe"]]},
         "read": [" ".join(line.text for line in group) for group in said["read"]], "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
@@ -396,12 +426,14 @@ def render_brief(context: dict) -> str:
     return environment().get_template("brief.html").render(**context)
 
 
-def load_tables(offenses, calls, kinds, waits_path, outcomes_path, starts_path, city_waits=None) -> brief_module.Tables:
+def load_tables(offenses, calls, types, groups, kinds, waits_path, outcomes_path, starts_path, city_types=None, city_waits=None) -> brief_module.Tables:
     """The tables a brief is read from, each from its file."""
     return brief_module.Tables(
-        offenses=offenses if isinstance(offenses, counts_module.Counts) else counts_module.load(offenses),
-        calls=counts_module.load(calls), kinds=counts_module.load_types(kinds, "calls"), waits=waits.load(waits_path),
+        offenses=counts_module.load(offenses), calls=counts_module.load(calls),
+        types=counts_module.load_types(types, "offenses"), groups=counts_module.load_groups(groups),
+        kinds=counts_module.load_types(kinds, "calls"), waits=waits.load(waits_path),
         outcomes=outcomes.load(outcomes_path), starts=starts.load(starts_path),
+        city_types=counts_module.load_city_types(city_types) if city_types else None,
         city_waits=waits.load_city(city_waits) if city_waits else None)
 
 
@@ -462,7 +494,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
 def build_briefs(tables: brief_module.Tables, areas_path, month: str, pulled: str, out, zips=None, language: str = "en", logo: Path = LOGO) -> list:
     """Write a brief, and its copy as plain text, for each zip named, or for every zip the wait table holds. Returns the files written.
 
-    So far a brief has its calls half: the map and the section on reported crime are not built yet.
+    The map is not built yet.
     """
     out, areas, words = Path(out), areas_module.load(areas_path), sentences.Words.load(language)
     written = []
@@ -475,7 +507,7 @@ def build_briefs(tables: brief_module.Tables, areas_path, month: str, pulled: st
     return written
 
 
-CALL_TABLES = ("calls", "kinds", "waits", "outcomes", "starts")
+BRIEF_TABLES = ("types", "groups", "calls", "kinds", "waits", "outcomes", "starts")
 
 
 def main(argv=None) -> int:
@@ -490,7 +522,10 @@ def main(argv=None) -> int:
     parser.add_argument("--latest", action="store_true", help="also write this month as the site's first page")
     parser.add_argument("--types", help="CSV of offenses by zip, month and type: with it, a receipt is written for each flagged zip")
     parser.add_argument("--reports", help="CSV of police reports by zip and month, for the receipts")
-    parser.add_argument("--calls", help="CSV of calls by zip and month. With this and the four tables below, briefs are written")
+    parser.add_argument("--groups", help="CSV of the city's class for each type of offense (scripts/fetch_offense_groups.py). "
+                                         "With --types, this and the five tables below, briefs are written")
+    parser.add_argument("--city-types", help="CSV of the whole city's offenses by type and month. Needed when --types does not hold every zip")
+    parser.add_argument("--calls", help="CSV of calls by zip and month")
     parser.add_argument("--kinds", help="CSV of calls by zip, month and kind")
     parser.add_argument("--waits", help="CSV of calls by the seconds they waited (scripts/fetch_call_tables.py)")
     parser.add_argument("--outcomes", help="CSV of calls by how they ended")
@@ -498,15 +533,16 @@ def main(argv=None) -> int:
     parser.add_argument("--city-waits", help="CSV of the whole city's waits, summed (scripts/city_waits.py). Needed when --waits does not hold every zip")
     parser.add_argument("--briefs", nargs="*", metavar="ZIP", help="the zips to write a brief for (default: every zip in --waits)")
     args = parser.parse_args(argv)
-    given = [name for name in CALL_TABLES if getattr(args, name)]
-    if given and len(given) != len(CALL_TABLES):
-        parser.error("a brief needs all of " + ", ".join("--" + name for name in CALL_TABLES))
+    given = [name for name in BRIEF_TABLES if name != "types" and getattr(args, name)]
+    if given and (len(given) != len(BRIEF_TABLES) - 1 or not args.types):
+        parser.error("a brief needs all of " + ", ".join("--" + name for name in BRIEF_TABLES))
     try:
         written = build_front(args.counts, args.areas, args.month, args.pulled, args.out, logo=Path(args.logo),
                               fonts=Path(args.fonts) if args.fonts else None, latest=args.latest,
                               types_path=args.types, reports_path=args.reports)
         if given:
-            tables = load_tables(args.counts, args.calls, args.kinds, args.waits, args.outcomes, args.starts, args.city_waits)
+            tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
+                                 args.city_types, args.city_waits)
             written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo))
     except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError) as error:
         print(error, file=sys.stderr)
