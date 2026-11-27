@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 159 of the 224 sentences have been needed so far. The rest are marked "not needed yet".
+- 164 of the 236 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -644,6 +644,44 @@ Not needed yet.
 > Copy this brief as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind.
 
 78758: Copy this brief as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind.
+
+## Brief: the map, in words and under it
+
+**Read aloud in place of the map, when a highway is named on it.** `brief.map.alt`
+
+> Map of zip {zip} and the zips around it, with {roads} marked.
+
+78213, as measured on November 24, 2026: Map of zip 78213 and the zips around it, with I-10, Loop 410 and US 281 marked.
+
+**The same, when no highway is named on it.** `brief.map.alt_no_roads`
+
+> Map of zip {zip} and the zips around it.
+
+Not needed yet.
+
+**After the map's description, and in the copy as text: no part of the zip is in another city or outside any city.** `brief.map.inside.whole`
+
+> All of the zip is inside San Antonio.
+
+Not needed yet.
+
+**The same, when part of the zip is. Every other city is named, largest first, then land outside any city.** `brief.map.inside.part`
+
+> About {percent}% of the zip's area is inside San Antonio. The rest is {rest}.
+
+78213, as measured on November 24, 2026: About 70% of the zip's area is inside San Antonio. The rest is Castle Hills and Balcones Heights.
+
+**Under the map, when all of the zip is inside San Antonio.** `brief.map.caption.whole`
+
+> Zip {zip} is shown in black, and all of it is inside San Antonio. The inset shows the whole city.
+
+Not needed yet.
+
+**Under the map, when part of the zip is in another city or outside any city.** `brief.map.caption.part`
+
+> Zip {zip} is black where it is inside San Antonio, about {percent}% of its area. The hatched part is {rest}. What happens there is not counted here. The inset shows the whole city.
+
+78213, as measured on November 24, 2026: Zip 78213 is black where it is inside San Antonio, about 70% of its area. The hatched part is Castle Hills and Balcones Heights, which have their own police. What happens there is not counted here. The inset shows the whole city.
 
 ## Brief, sentence 1: reported crime
 
@@ -1307,6 +1345,42 @@ Not needed yet.
 
 Not needed yet.
 
+**The last line at the foot of a brief, when all of the zip is inside San Antonio.** `brief.read.covers.whole`
+
+> These are San Antonio Police figures only.
+
+Not needed yet.
+
+**Part of the zip is in one other city, and none is outside any city.** `brief.read.covers.city`
+
+> These are San Antonio Police figures only. Part of {zip} is {cities}, which has its own police department, so nothing there is counted.
+
+Not needed yet.
+
+**Part of the zip is in two or more other cities, and none is outside any city.** `brief.read.covers.cities`
+
+> These are San Antonio Police figures only. Part of {zip} is {cities}, which have their own police departments, so nothing there is counted.
+
+78213, as measured on November 24, 2026: These are San Antonio Police figures only. Part of 78213 is Castle Hills and Balcones Heights, which have their own police departments, so nothing there is counted.
+
+**Part of the zip is outside any city, and none is in another city.** `brief.read.covers.outside`
+
+> These are San Antonio Police figures only. Part of {zip} is land outside any city, which San Antonio police do not cover, so nothing there is counted.
+
+Not needed yet.
+
+**Part of the zip is in one other city, and part is outside any city.** `brief.read.covers.city_outside`
+
+> These are San Antonio Police figures only. {cities} has its own police department, and San Antonio police do not cover land outside the city, so neither is counted.
+
+78239, as measured on November 24, 2026: These are San Antonio Police figures only. Windcrest has its own police department, and San Antonio police do not cover land outside the city, so neither is counted.
+
+**Part of the zip is in two or more other cities, and part is outside any city.** `brief.read.covers.cities_outside`
+
+> These are San Antonio Police figures only. {cities} have their own police departments, and San Antonio police do not cover land outside the city, so none of it is counted.
+
+Not needed yet.
+
 ## Brief for a zip whose crime is too few to judge
 
 **No offenses this month.** `small.count.none`
@@ -1484,7 +1558,12 @@ Parts that the sentences above are filled with.
 - `brief.city.seconds.other`: {count} seconds
 - `brief.city.minutes.one`: one minute
 - `brief.city.minutes.other`: {count} minutes
+- `brief.map.rest.outside`: land outside any city
+- `brief.map.rest.city`: {cities}, which has its own police
+- `brief.map.rest.cities`: {cities}, which have their own police
+- `brief.map.rest.and_outside`: {cities}, and land outside any city
 - `brief.text.title`: SA Zips brief · zip {zip} · {month}
+- `brief.text.where`: Where the figures stop: {inside}
 - `brief.text.crime`: Reported crime in {month}: {offenses}. Usual range {low} to {high}. {status}.
 - `brief.text.types`: Offenses by type over the last 12 months, with the 12 months before in brackets: {items}.
 - `brief.text.type`: {name} {now} ({before})
@@ -1534,7 +1613,7 @@ Parts that the sentences above are filled with.
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
 
-- Fixed text: 146 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Fixed text: 147 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering.
 - Plain names for 80 of the city's kinds of call, so far: 911 hang-up for 911 Hang Up; Abandoned vehicle for Abandoned Vehicle; Major crash for Accident Major; Minor crash for Accident Minor; Crash on private property for Accident Private Property; Animal bite in progress for Animal Bite in Progress; Animal related for Animal Related; Assault for Assault; Assault in progress for Assault In Progress; Assist the public for Assist the Public; Automatic crash alert for Automatic Crash Alert; Burglary for Burglary; Burglary in progress for Burglary (In Progress); Burglar alarm for Burglary Alarm; Vehicle break-in for Burglary Vehicle; Vehicle break-in in progress for Burglary Vehicle In Progress; Criminal mischief for Criminal Mischief; Criminal mischief in progress for Criminal Mischief In Progres; DWI for DWI; Disturbance for Disturbance; Disturbance with a gun for Disturbance (Gun Involved); Disturbance with a knife for Disturbance (Knife Involved); Barking dog for Disturbance Barking Dog; Family disturbance for Disturbance Family; Fireworks for Disturbance Fireworks; Loud music for Disturbance Loud Music; Neighbor disturbance for Disturbance Neighbor; Drunk person for Drunk; Family violence for Family Violence; Fight for Fight; Fire for Fire; Forgery for Forgery; Holdup alarm in progress for Holdup Alarm In Progress; Homeless camp for Homeless Camp; Homeless related for Homeless Related; Homeless welfare check for Homeless Welfare Check; Identity theft for ID Theft; Information for Information; Injured or sick person for Injured/Sick Person; Lewd conduct for Lewd Conduct; Mental health disturbance for Mental Health Disturbance; Mental health, in progress for Mental Health In Progress; Mental health, routine for Mental Health Routine; Miscellaneous for Miscellaneous; Missing person, endangered for Missing Person - Endangered; Missing person or runaway for Missing Person/Runaway; On-site activity for On Site Activity; Ordinance violation for Ordinance Violation; Overdose in progress for Overdose In Progress; Parking inspection for PARKING INSPECTION; Panhandling for Panhandler; Patrol-by for Patrol By; Prisoner transport for Prisoner Transport; Found property for Property Found; Lost property for Property Lost; Prowler for Prowler; Recovered stolen property for Recovered Stolen Property; Shooting for Shooting; Shooting in progress for Shooting In Progress; Shoplifting for Shoplifting; Shoplifting in progress for Shoplifting In Progress; Shots fired or heard for Shot Fired/Heard; Shots fired, just occurred for Shots Fired Just Occurred; Suspicious person for Suspicious Person; Suspicious person with a gun for Suspicious Person with Gun; Suspicious person with a knife for Suspicious Person with Knife; Suspicious vehicle for Suspicious Vehicle; Theft for Theft; Theft in progress for Theft In Progress; Stolen vehicle for Theft of Vehicle; Vehicle theft in progress for Theft of Vehicle In Progress; Threats for Threats; Traffic related for Traffic Related; Traffic stop for Traffic Stop; Traffic violation for Traffic Violation; Protective order violation for Violation of Protective Order; Visitation violation for Visitation Violation; Wanted person for Wanted Person; Welfare check for Welfare Check; Wrong-way driver for Wrong Way Driver.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.

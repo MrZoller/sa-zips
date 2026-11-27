@@ -661,12 +661,56 @@ def against_city(words: Words, here, city) -> Line:
     return words.line(f"brief.city.{way}", minutes=words.raw("brief.city.minutes." + ("one" if whole == 1 else "other")).format(count=words.count(whole)))
 
 
+def whole_percent(share: float) -> int:
+    """A share of a zip that is neither none of it nor all of it, as a whole percent: never 0 and never 100."""
+    return min(99, max(1, int(share + 0.5)))
+
+
+def rest_of(words: Words, c) -> str:
+    """What the part of a zip outside San Antonio is, as a plain list: "Windcrest and land outside any city"."""
+    return words.listed(list(c.names) + ([words.raw("brief.map.rest.outside")] if c.outside else []))
+
+
+def inside(words: Words, c) -> Line:
+    """How much of the zip is inside San Antonio, by area."""
+    if c.whole:
+        return words.line("brief.map.inside.whole")
+    return words.line("brief.map.inside.part", percent=whole_percent(c.inside), rest=rest_of(words, c))
+
+
+def locator_alt(words: Words, zip_code: str, c, roads: list) -> list:
+    """The brief's map, for someone who cannot see it: what it shows, then how much of the zip is inside the city."""
+    shows = words.line("brief.map.alt", zip=zip_code, roads=words.listed(roads)) if roads else words.line("brief.map.alt_no_roads", zip=zip_code)
+    return [shows, inside(words, c)]
+
+
+def locator_caption(words: Words, zip_code: str, c) -> Line:
+    """Under the brief's map: what black and hatched mean, and who polices the hatched part."""
+    if c.whole:
+        return words.line("brief.map.caption.whole", zip=zip_code)
+    if c.cities:
+        rest = words.raw("brief.map.rest.city" if len(c.cities) == 1 else "brief.map.rest.cities").format(cities=words.listed(c.names))
+        if c.outside:
+            rest = words.raw("brief.map.rest.and_outside").format(cities=rest)
+    else:
+        rest = words.raw("brief.map.rest.outside")
+    return words.line("brief.map.caption.part", zip=zip_code, percent=whole_percent(c.inside), rest=rest)
+
+
+def covers(words: Words, zip_code: str, c) -> Line:
+    """Where the zip's figures stop: the last line of "How to read this"."""
+    if c.whole:
+        return words.line("brief.read.covers.whole")
+    parts = (["city" if len(c.cities) == 1 else "cities"] if c.cities else []) + (["outside"] if c.outside else [])
+    return words.line("brief.read.covers." + "_".join(parts), zip=zip_code, cities=words.listed(c.names))
+
+
 def read_lines(words: Words, b) -> list:
     """ "How to read this", at the foot of a brief: a list of lines, each a list of the sentences it joins.
 
     The terms come in the order the page uses them. A brief whose crime is too few to judge starts with what that
-    means and what it covers here. What a call is has been said in the section on calls. Where the zip stops and
-    another police force begins is said with the map, which is not built yet.
+    means and what it covers here. What a call is has been said in the section on calls. The last line says where
+    the zip's figures stop: what part of it another police force covers, or none does.
     """
     fixed = lambda name: Line(f"ui.brief.read.{name}", words.raw(f"ui.brief.read.{name}"))
     lines = []
@@ -677,6 +721,7 @@ def read_lines(words: Words, b) -> list:
     if b.timed is not None:
         lines.append([words.line("brief.read.waits", percent=int(b.timed * 100 + Fraction(1, 2)))])
     lines.append([fixed("no_report")])
+    lines.append([covers(words, b.zip_code, b.coverage)])
     return lines
 
 
@@ -704,6 +749,7 @@ def brief_page(words: Words, b) -> dict:
         "ended": ended(words, b.listing),
         "ended_notes": ended_notes(words, b.listing),
         "city": against_city(words, wait, b.city_wait),
+        "inside": inside(words, b.coverage), "map_caption": locator_caption(words, b.zip_code, b.coverage),
         "read": read_lines(words, b),
     }
 
@@ -720,7 +766,8 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
         fields = dict(name=words.call(listed.name)["label"], count=words.number(r.count), low=words.number(r.usual_low), high=words.number(r.usual_high))
         return t["kind_out" if listed.verdict.status in OUTSIDE else "kind"].format(**fields, status=lower(status(listed.verdict)))
 
-    lines = [t["title"].format(zip=b.zip_code, month=words.month_year(b.month)), "", " ".join(line.text for line in said["lead"]), ""]
+    lines = [t["title"].format(zip=b.zip_code, month=words.month_year(b.month)), "", " ".join(line.text for line in said["lead"]),
+             t["where"].format(inside=said["inside"].text), ""]
 
     # Reported crime: the month, every type over 12 months with the 12 before, the split, and the year so far.
     crime = b.crime

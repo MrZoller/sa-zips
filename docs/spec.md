@@ -133,9 +133,13 @@ Who is not in the data:
 
 The other 21 zips are fully inside San Antonio: 78202, 78203, 78204, 78205, 78207, 78208, 78210, 78211, 78215, 78217, 78224, 78225, 78228, 78229, 78235, 78237, 78242, 78247, 78248, 78250 and 78251.
 
+78239 is not one of the 51, because its reported crime is too few to judge, and it has a brief all the same. Measured the same way, 19% of it is inside San Antonio, 27% is Windcrest and 54% is outside any city.
+
+A part under half a percent of a zip is not listed. The Census's shapes and the city's were drawn separately and do not meet to the foot, so a sliver that thin is as likely a difference between two drawings as land. A zip with no part that large is called fully inside.
+
 What the site does about it:
 
-- **A coverage note** near the top of every partly covered zip's page, naming the other cities and saying their calls and offenses are not counted.
+- **A coverage note** near the top of every partly covered zip's brief. The words under its map give the share inside San Antonio, name every other city in the zip and say that what happens there is not counted. The last line of "How to read this" says it again, and the copy as text carries both. Built November 26, 2026.
 - **Flags stay valid.** Each zip is compared with its own past, and its coverage is the same every month.
 - **No per-resident rates** for a partly covered zip. Its population includes people SAPD does not serve.
 - **The map** draws other cities and outside-city land as not covered.
@@ -155,6 +159,7 @@ These are draft rules, version 0. They produced the mockup's figures, and severa
 - **Types and kinds:** every type of offense and every kind of call the city defines is judged in each zip, by the same rule and the same line of 30. None are grouped by hand. Under 30 a month a type must clear the chance check, as a zip must. Without the check, "3 forgeries against a usual 0 to 2" gets flagged; with it, that is well within luck and it is not. The line was set on November 25, 2026 and the check added on November 26; both tests are recorded below.
 - **Kinds of call on a brief:** under "Police calls", after the month's totals and the chart, a brief lists every kind with a call to show, in up to four parts. Outside their usual range: the kinds people start that are called out, the furthest out first, each with the rule's words under its name. Inside their usual range: the kinds people start that are judged and inside, most calls first. Started by officers: the kinds officers mostly start that can be judged, each saying so if it is outside its range. Too few to judge: every kind that is small and not called out, whoever starts it, with its count and usual range and no label. Under "Started by officers" a row with no label reads as inside its range, so a kind too few to judge is never listed there. Each part shows its first eight rows on a phone and opens the rest on a tap. The brief's sentence about kinds is drawn from the first two parts. A kind with no call this month, last month or in the 12 months of its usual range has no row. Decided November 26, 2026.
 - **Reported crime on a brief:** the month's count against its usual range and against the same month last year, the chart of two years, then two lists. By type, over the last 12 months: every type the city defines that had a report in those 12 months or the 12 before, most first, each with its count and how it changed. The change is a percent from 30 offenses the year before, and that year's count from fewer. Then how the 12 months split by the city's three classes, against property, against a person and against society, beside the city's split. By year: January through the month, for each year on record, with the change since the first. A zip whose crime is too few to judge gets the same lists, and in place of a percent against last year, its typical month. Every brief ends the section with a button that opens the month's records at the city. Decided November 26, 2026.
+- **Where a zip's figures stop:** the city's files hold what happens inside San Antonio's limits. Each zip is measured by area: the share inside San Antonio, the share in each other city, and the share outside any city. A brief gives the share inside as a whole percent, with "about", names every other city, largest first, and says nothing there is counted. A part under half a percent of the zip is not listed, and a zip with no such part is said to be all inside San Antonio. The shares are measured when the zip's map is drawn, from the same shapes, so the picture and the words cannot disagree. A zip that has not been measured gets no brief. Built November 26, 2026.
 - **Citywide check first:** test the city total with the same rule before the zips. When the city is outside its own usual range, the front page says so once, in the sentence under its headline, and says how many of the flagged zips moved the same way. No zip's flag changes. Decided November 25, 2026; the test is recorded below.
 - **Callouts:** at most three per page, ordered by size of departure.
 - **Dates:** every page gives the last day its records cover and the day SA Zips pulled them from the city. No month is called final or provisional, because the city can change any month at any time. Decided November 25, 2026, replacing a "provisional" label on the latest month.
@@ -185,12 +190,15 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 | Emergency calls get a median and a count, and no finer percentiles | Rare in one zip: 107 timed calls in 78213 in 12 months | The count is shown |
 | Waits cover only calls with a recorded arrival | Nothing else can be timed | Each brief gives the share that was timed |
 | A second patrol area is named from a fifth of a zip's records, and at most two are named | A sliver of a zip in another area would point a reader to the wrong substation | No zip has three areas with a fifth each today |
+| A part of a zip in another city, or outside any city, is listed from half a percent of the zip's area | Too small to measure: the Census's zip shapes and the city's boundary files do not meet to the foot. A starting value, not tested | The picture hatches whatever lies outside the city's limits, however thin |
+| On a brief's map, another city is named on the picture from a twentieth of the zip | Room: a smaller part cannot carry a name on a phone. Balcones Heights is 1.4% of 78213 | It is hatched on the picture, and named in the words under the map, in the words that stand in for it and in "How to read this" |
+| A brief's map names eight highways where they cross the picture: I-10, I-35, I-37, Loop 410, Loop 1604, US 90, US 281 and Highway 151 | Not what the map is about: it says where the zip is, and on a phone it has room for the roads people steer by | Every primary road is drawn. The script that draws a map prints the ones left without a name |
 | A receipt lists the types of offense with 30 a month, and a smaller type only when its change is more than luck could explain | Too few to judge | The button that opens the two months' records at the city shows every type |
 | The front page's count of zips covers those judged on reported crime: the 51 that average 30 a month, and any smaller zip called out that month | Too few to judge | The list of all zips, and a brief for every one |
 | Three controls only, and fixed links only under "Look further" | A dashboard is a non-goal, and the figures cannot say why | Non-goals, and Look further |
 | Records start in January 2023 | The city's files start there | Nothing earlier is published |
 
-Six limits had no reason and were removed the same day:
+Eight limits had no reason and were removed the same day:
 
 - "How it ends" showed eight kinds of call chosen by hand. In 78213 the eight most common kinds people start hold 41% of calls, and the eight on the mockup held less. It now lists every kind with 50 calls.
 - The chart of waits by hour was hidden whole when any hour had under 100 timed calls. It now shows every hour that has enough. The line itself was then tested and lowered to 50: 60 of the 63 zips with a wait get a chart, where 39 did.
@@ -198,6 +206,8 @@ Six limits had no reason and were removed the same day:
 - The section on calls on a brief, then headed "Is this month unusual?", judged seven groups of kinds of call, put together by hand for the 78213 mockup. Nothing said why these seven. It now judges and lists every kind the city defines. In 78213 in October 2026 that is 122 kinds, and one of them, assist the public, is below its usual range where the seven groups had shown nothing outside. The 78239 mockup had listed no kinds at all and now lists 104.
 - "By type, last 12 months" on a brief listed the seven types of offense that have a plain name. A name not yet written is not a reason. It now lists every type with a report in either year, behind the same fold: 20 in 78213. The rest keep the city's own name.
 - The 78239 brief did not break reported crime down by type or by year, because the zip's crime is too few to judge, and had a section saying what it left out. A count over 12 months can be shown without judging the month. It now has both lists, as every brief does, and that section is gone.
+- The map on the 78213 mockup named four of the six zips that border it. The rule that places names had found no room for 78201 and 78231, which each share about four miles of border with it. A rule that finds no room is not a reason. Both are now placed by hand, and the script that draws a map stops if a bordering zip has no place.
+- The words under that map said the part left out was "mostly Castle Hills", and the foot of the page named Castle Hills alone. Balcones Heights is 1.4% of the zip and has its own police too. Every other city in a zip is now named.
 
 No limit on the site is known to stand without a reason.
 
@@ -262,7 +272,7 @@ Every screen of the first version is mocked up. Compare waits for version 1.1. E
 | Screen | What it holds | Status |
 | --- | --- | --- |
 | Front page | The month's verdict sentence, a line on the city, a map with flagged zips lit, a row per flagged zip with its patrol area, a row for each zip that was flagged last month and is no longer unusual, a zip search. In a month with nothing unusual, about 4 months in 10: the headline says all were normal, then come any zips that are no longer unusual, the zips outside their range that month with a note that they are not flagged, and a link to the full list of zips as the receipt | Mocked up for October 2026, with three flags, and for July 2026, with none |
-| Zip brief | Summary sentences, reported crime, calls, waits, how calls end, comparison with the city, where to look further, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge. Both are built, less the map |
+| Zip brief | The map, summary sentences, reported crime, calls, waits, how calls end, comparison with the city, where to look further, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge. Both are built whole |
 | Receipt | The claim, its numbers, the rule, what was counted, the source with a live link to the records, caveats, where to look further, the date | Mocked up for 78216, unusually low two months running |
 | Compare | Two or three zips or groups side by side | Not designed |
 | Methods | Every rule, mapping and known limit on one page | Mocked up; the full names table is still to come |
@@ -289,7 +299,7 @@ Patrol area on a zip's row: where a zip number appears in a list, the words afte
 
 Every zip, month and receipt has a permanent address, and a shared link previews the one-line finding with its count and usual range. The site is designed for phones first.
 
-Each zip brief carries a small locator map under its masthead. It shows the zip in solid black, any part outside San Antonio hatched and named, two or three highways, the adjacent zips as links, and an inset of the whole city. The monthly job draws it as a static image from Census zip shapes, the city's boundary files and Census primary roads. It has no pan or zoom.
+Each zip brief carries a small locator map under its masthead. It shows the zip in solid black where it is inside San Antonio, any part outside the city hatched, the highways that cross the picture, every zip that borders it, and an inset of the whole city. A bordering zip is a link where the site has its brief. The words under the map say how much of the zip is inside San Antonio, name every other city in it, and say that what happens there is not counted. The picture is a static image, drawn by a script from Census zip shapes, the city's boundary files and Census primary roads, and kept in the repository. It is drawn again when those change, not every month. It has no pan or zoom. Until November 26, 2026 this paragraph said the monthly job would draw the map; "The brief: its map" says why that changed.
 
 A shared link shows a preview card. Its title is the finding with the count and usual range, for example "78216: 411 offenses reported in October, below its usual 443 to 583 for a second month". Its description adds one fact and says each zip is compared only with its own past and this is not a ranking. Its picture is the page's share image once those exist; until then every link shows one plain site image.
 
@@ -537,7 +547,7 @@ A fourth difference was a design choice: how the section on calls by month is he
 
 ### The brief: reported crime
 
-Built November 26, 2026, as the third step of the zip brief: the section on reported crime. Only the map is left.
+Built November 26, 2026, as the third step of the zip brief: the section on reported crime. Only the map was left, and it is the next section.
 
 - `sazips/brief.py` now also gathers offenses by type over the last 12 months and the 12 before, how they split by the city's three classes, and the year so far beside each year on record.
 - The class of each type is the city's own: `scripts/fetch_offense_groups.py` asks the city's service for it and stops if any type has two. All 24 types have one. `python -m sazips.site` takes it as `--groups`, and the city's offenses by type as `--city-types` when `--types` does not hold every zip.
@@ -561,6 +571,51 @@ Settled on the way, and written onto both mockups by `scripts/one-off/mock_repor
 - **Two boards on the canvas.** With the section whole, the 78213 mockup is 8,168 px tall, and the canvas shows at most 8,000 px of a board. The mockup stays one file, and `scripts/continue_board.py` cuts two boards from it for the canvas, at "Police calls". A test keeps them in step.
 
 One example in the list of sentences changed for a reason worth knowing. A receipt for 78213 in February 2025 had been shown saying "Theft was below its usual range", from a table that held only two of the zip's types. With every type pinned the receipt names more than one, as it would on the site.
+
+### The brief: its map
+
+Built November 26, 2026, as the fourth and last step of the zip brief: the map under the masthead, and the line on where the zip's figures stop. Both mockups' briefs are now built whole.
+
+- `scripts/make_locator.py` draws a zip's picture, places the names on it and measures how much of the zip lies inside San Antonio. It writes two files to `sazips/site/data/locators/`: the picture, and a record of the shares and of where each name sits. It needs the Census's zip shapes and primary roads, the city's boundary files and a geometry library.
+- The page builder needs none of those. `sazips/coverage.py` reads the shares, `sazips/site/maps.py` reads the names, and the brief's template sets each name over the picture as text. There is still no map library.
+- The picture has no words in it. Every name is text on the page, so it can be read aloud, translated and tapped. The picture is written once for a zip, at `/<zip>/map.svg`, and every month's brief points at it.
+- Three sentences are filled from the shares, all from templates: the words under the map, the words that stand in for it, and the last line of "How to read this". The copy as text opens with "Where the figures stop".
+- The two pictures are the ones on the mockups, byte for byte. A test keeps them the same.
+
+**Where this differs from what the spec said.** The spec had the monthly job draw each map. Three things argue against that. The boundaries move when the city annexes land or the Census redraws a zip, not month to month. Drawing needs a geometry library and the boundary files, which nothing else in the job needs. And a map's names have to be looked at before it is published: the rule set 78239's name and Windcrest's on top of each other, and no test would have seen it. So the picture is drawn by a script, looked at, and kept in the repository, as the front page's zip shapes already are. The monthly job only places it. Each record gives the day its shapes were fetched. Nothing yet watches for the boundaries changing.
+
+How a name is placed:
+
+- **The zip's own name** sits in paper on the largest black part, when the name fits there. Where no black part is large enough, as in 78239, it sits in ink on a paper chip at the middle of the zip.
+- **Every zip that borders it** is named: each one whose shape meets this zip's on the picture. A name that would sit across hatching gets a paper chip.
+- **Another city** is named on the picture from a twentieth of the zip. The words under the map name every city.
+- **A highway** is named where it crosses the picture, away from the zip and the inset.
+- **By hand, where the rule fails.** `scripts/locators.toml` holds four placements: 78201 and 78231 on the 78213 map, where the rule found no room, and 78239's own name and Windcrest's, which the rule set against each other. The script applies them, and stops if a bordering zip is left without a place.
+
+A bordering zip is a link only where the site has a brief for it. Whether 78109, beside 78239, gets a brief is one of the open questions, and nothing here decides it: with no brief, its name is plain text. The builder takes the zips with a brief from the wait table, or from `--has-brief` when the table does not hold every zip.
+
+Checked against both mockups by `scripts/compare_page.py`, whole, with nothing taken off:
+
+| Brief | Words | Pixels |
+| --- | --- | --- |
+| 78213, October 2026 | Every line the same | The same |
+| 78239, October 2026, crime too few to judge | Every line the same | The same |
+
+Settled on the way, and written onto both mockups by `scripts/one-off/mock_locator.py`:
+
+- **Every bordering zip is named.** The 78213 mockup named four of six. 78201 and 78231 are added.
+- **Every other city is named in words.** The 78213 mockup said "mostly Castle Hills". The words now name Balcones Heights too.
+- **One wording for every zip.** The two mockups had worded the map and the line at the foot differently, by hand. Both now read from the same templates: "Zip 78213 is black where it is inside San Antonio, about 70% of its area."
+- **A share is a share of area**, and the words say so. The mockups said "about 70% of it".
+- **"Figures", not "calls".** The 78213 mockup's line at the foot said "San Antonio Police calls only". A brief covers reported offenses too.
+- **No compass words.** The mockups' descriptions for a screen reader said "in northeast San Antonio" and "between I-10 on the west and US 281 on the east". Those were written by hand, and which side of town a zip is on is close to the open question of named sides. The description now gives the highways named on the picture and the shares.
+- **Three names stay where the rule puts them.** The 78213 mockup had moved "I-10", "78230" and "78212" by hand. The rule's places read well, so they are kept, and 78212's name gets a chip where it meets Olmos Park's hatching.
+
+Not done yet:
+
+- **Maps for the other zips.** Only 78213 and 78239 are drawn. Each new map needs its shapes fetched and its names checked by eye, and a zip without one gets no brief: the builder stops and says which is missing.
+- **What "outside any city" is.** It is taken to be county land and military bases, as under Coverage. It has not been checked zip by zip.
+- **A name's size is fixed and the picture's is not.** Names are placed for a phone. On a wider screen the picture grows and the names do not, so they sit a little smaller on it, in the same places.
 
 ### Built with
 
@@ -681,7 +736,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Four decisions are still open, and the eighteen ticked ones are settled. Of the open ones, the first three change what the site says; the last changes how it is built.
+Four decisions are still open, and the nineteen ticked ones are settled. Of the open ones, the first three change what the site says; the last changes how it is built.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -690,7 +745,7 @@ Four decisions are still open, and the eighteen ticked ones are settled. Of the 
 - [x] One definition of usual range. The 78213 brief mockup uses a 10th-to-90th percentile band for calls, while receipts use lowest to highest. Pick one.
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
 - [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
-- [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026.
+- [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026. One of the four, 78109, borders 78239: its name on that brief's map is a link only if it gets a brief.
 - [x] Which kinds of call does "What people call about, and how it ends" list? Settled November 26, 2026: every kind with 50 calls in the 12 months, most calls first, with the smaller kinds added together in a last row. A phone shows the first eight and opens the rest on a tap. Kinds officers mostly start are listed apart. The mockups had shown eight, chosen by hand.
 - [x] Does a brief show waits by hour when only some hours have 100 timed calls? Settled November 26, 2026: yes. Every hour with enough timed calls is on the chart and the others are marked as too few. Enough is 50, tested the same day. 78239 has 20 such hours, and its mockup now shows them.
 - [x] Which kinds of call does "Is this month unusual?" judge? Settled November 26, 2026: every kind the city defines. A kind at 30 calls a month is judged by the rule as it stood. A smaller kind is judged by the same rule plus the chance check, so it is called out only when its change is more than luck could explain. No kinds are grouped by hand. The 78213 mockup had judged seven groups. Both brief mockups now list every kind, in the four parts set out under Rules and definitions. The section has since been headed "Police calls" on every brief.

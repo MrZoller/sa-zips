@@ -1,11 +1,11 @@
 """Build the site's pages from the engine's verdicts. So far: a month's front page, a receipt for each zip it flags,
-and a zip's brief, less its map.
+and a zip's brief with its map.
 
     python -m sazips.site <offenses.csv> <areas.csv> <YYYY-MM> --pulled <YYYY-MM-DD> [--out build] [--latest]
                           [--types <types.csv> --reports <reports.csv>]
                           [--groups <groups.csv> --calls <calls.csv> --kinds <kinds.csv> --waits <waits.csv>
                            --outcomes <outcomes.csv> --starts <starts.csv> [--city-types <city-types.csv>]
-                           [--city-waits <city-waits.csv>] [--briefs ZIP ...]]
+                           [--city-waits <city-waits.csv>] [--briefs ZIP ...] [--has-brief ZIP ...]]
 
 Nothing here computes a figure or words a sentence. The rule is in
 sazips/rules.py, the sentences are picked and filled by sazips/sentences.py,
@@ -28,6 +28,7 @@ from markupsafe import Markup, escape
 from .. import areas as areas_module
 from .. import brief as brief_module
 from .. import counts as counts_module
+from .. import coverage as coverage_module
 from .. import edition, months, outcomes, rules, sentences, starts, waits
 from . import maps
 
@@ -76,6 +77,11 @@ def receipt_address(zip_code: str, month: str) -> str:
 
 def all_zips_address(month: str) -> str:
     return f"{month}/zips"
+
+
+def locator_address(zip_code: str) -> str:
+    """A zip's map is the same picture every month, so it has one address."""
+    return f"{zip_code}/map.svg"
 
 
 # -------------------------------------------------------------- what is drawn
@@ -276,9 +282,38 @@ def receipt_context(counts, areas: dict, types: dict, reports: dict, zip_code: s
     }
 
 
+MAP_ORDER = ("focus", "city", "road", "zip")   # the order a brief's map names things in, for someone hearing the page
+MAP_LOOK = {"focus": "here", "city": "town", "road": "highway", "zip": "neighbor"}   # the stylesheet's class for each kind of name
+
+
+def locator_context(locator: maps.Locator, b: brief_module.Brief, words: sentences.Words, root: str, briefed) -> dict:
+    """A brief's map: the picture, the words that stand in for it, and each name with its place.
+
+    A bordering zip is a link when the site has a brief for it, and plain text when it does not.
+    """
+    label = words.raw("ui.brief.map.neighbor")
+    names = sorted(locator.names, key=lambda name: (MAP_ORDER.index(name.kind), name.text if name.kind == "zip" else ""))
+    alt = sentences.locator_alt(words, b.zip_code, b.coverage, sorted(name.text for name in locator.named("road")))
+    return {
+        "src": root + locator_address(b.zip_code), "width": locator.width, "height": locator.height,
+        "alt": " ".join(line.text for line in alt),
+        "caption": sentences.locator_caption(words, b.zip_code, b.coverage).text,
+        "names": [{"look": MAP_LOOK[name.kind], "text": name.text, "x": f"{name.x:g}", "y": f"{name.y:g}", "chip": name.chip,
+                   "href": root + brief_address(name.text, b.month) if name.kind == "zip" and name.text in briefed else None,
+                   "label": label.format(zip=name.text) if name.kind == "zip" else None} for name in names],
+    }
+
+
 def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dict, pulled: str, words: sentences.Words,
-                  logo: Path = LOGO, root: str = "../../") -> dict:
-    """Everything the brief's template is given. The map is not built yet."""
+                  logo: Path = LOGO, root: str = "../../", locator: maps.Locator | None = None, briefed=None) -> dict:
+    """Everything the brief's template is given.
+
+    `locator` is the zip's map, read from the site's own folder when none is given. `briefed` names the zips the
+    site has a brief for, which decides which of the map's bordering zips are links: every zip the wait table holds
+    when none are given.
+    """
+    locator = locator or maps.load_locator(b.zip_code)
+    briefed = {key[0] for key in tables.waits.cells} if briefed is None else set(briefed)
     ui, zip_code, month = words.raw("ui"), b.zip_code, b.month
     page, name, year = ui["brief"], words.month(month), months.split(month)[0]
     said = sentences.brief_page(words, b)
@@ -414,6 +449,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "edition": ui["site"]["edition"].format(month=name, year=year),
         "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{brief_address(zip_code, month)}"},
         "lead": page["lead"].format(day=words.day(last_day)), "opening": opening,
+        "map": locator_context(locator, b, words, root, briefed),
         "crime": crime, "calls": calls, "waits": waited, "ended": ended, "city": city,
         "look": {"lead": look["lead"].text, "who": look["who"].text, "ai": look["copy"].text, "lookup": LOOKUP, "dashboard": DASHBOARD,
                  "saffe": [{"href": SUBSTATION + SUBSTATIONS[area], "label": label} for area, label in look["saffe"]]},
@@ -426,15 +462,17 @@ def render_brief(context: dict) -> str:
     return environment().get_template("brief.html").render(**context)
 
 
-def load_tables(offenses, calls, types, groups, kinds, waits_path, outcomes_path, starts_path, city_types=None, city_waits=None) -> brief_module.Tables:
-    """The tables a brief is read from, each from its file."""
+def load_tables(offenses, calls, types, groups, kinds, waits_path, outcomes_path, starts_path, city_types=None, city_waits=None,
+                locators=coverage_module.MEASURED) -> brief_module.Tables:
+    """The tables a brief is read from, each from its file. How much of each zip San Antonio covers is read from beside its map."""
     return brief_module.Tables(
         offenses=counts_module.load(offenses), calls=counts_module.load(calls),
         types=counts_module.load_types(types, "offenses"), groups=counts_module.load_groups(groups),
         kinds=counts_module.load_types(kinds, "calls"), waits=waits.load(waits_path),
         outcomes=outcomes.load(outcomes_path), starts=starts.load(starts_path),
         city_types=counts_module.load_city_types(city_types) if city_types else None,
-        city_waits=waits.load_city(city_waits) if city_waits else None)
+        city_waits=waits.load_city(city_waits) if city_waits else None,
+        coverage=coverage_module.load(locators))
 
 
 def render_receipt(context: dict) -> str:
@@ -491,16 +529,21 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
     return written
 
 
-def build_briefs(tables: brief_module.Tables, areas_path, month: str, pulled: str, out, zips=None, language: str = "en", logo: Path = LOGO) -> list:
-    """Write a brief, and its copy as plain text, for each zip named, or for every zip the wait table holds. Returns the files written.
+def build_briefs(tables: brief_module.Tables, areas_path, month: str, pulled: str, out, zips=None, language: str = "en", logo: Path = LOGO,
+                 briefed=None, locators=coverage_module.MEASURED) -> list:
+    """Write a brief, its copy as plain text and its map, for each zip named, or for every zip the wait table holds. Returns the files written.
 
-    The map is not built yet.
+    `briefed` names every zip the site has a brief for, when the wait table does not hold them all: on a brief's map,
+    a bordering zip is a link only when it is one of them.
     """
     out, areas, words = Path(out), areas_module.load(areas_path), sentences.Words.load(language)
     written = []
     for zip_code in sorted(zips or {key[0] for key in tables.waits.cells}):
-        context = brief_context(brief_module.build(tables, zip_code, month), tables, areas, pulled, words, logo)
-        for path, text in ((out / zip_code / month / "index.html", render_brief(context)), (out / zip_code / f"{month}.txt", context["text"])):
+        b = brief_module.build(tables, zip_code, month)
+        locator = maps.load_locator(zip_code, locators)
+        context = brief_context(b, tables, areas, pulled, words, logo, locator=locator, briefed=briefed)
+        for path, text in ((out / zip_code / month / "index.html", render_brief(context)), (out / zip_code / f"{month}.txt", context["text"]),
+                           (out / locator_address(zip_code), locator.picture.read_text(encoding="utf-8"))):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
             written.append(path)
@@ -532,6 +575,8 @@ def main(argv=None) -> int:
     parser.add_argument("--starts", help="CSV, for the whole city, of calls by whether an officer started them")
     parser.add_argument("--city-waits", help="CSV of the whole city's waits, summed (scripts/city_waits.py). Needed when --waits does not hold every zip")
     parser.add_argument("--briefs", nargs="*", metavar="ZIP", help="the zips to write a brief for (default: every zip in --waits)")
+    parser.add_argument("--has-brief", nargs="*", metavar="ZIP", help="every zip the site has a brief for: on a brief's map, a bordering zip "
+                                                                      "is a link only when it has one. Needed when --waits does not hold every zip")
     args = parser.parse_args(argv)
     given = [name for name in BRIEF_TABLES if name != "types" and getattr(args, name)]
     if given and (len(given) != len(BRIEF_TABLES) - 1 or not args.types):
@@ -543,7 +588,8 @@ def main(argv=None) -> int:
         if given:
             tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
                                  args.city_types, args.city_waits)
-            written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo))
+            written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo),
+                                    briefed=args.has_brief)
     except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError) as error:
         print(error, file=sys.stderr)
         return 2

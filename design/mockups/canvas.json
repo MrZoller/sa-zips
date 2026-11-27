@@ -14,17 +14,17 @@
     },
     "AlmanacBriefRest.dc.html": {
       "expand": "fill",
-      "h": 5333,
+      "h": 5356,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78213, continued",
       "w": 390,
       "x": 470,
-      "y": 3003
+      "y": 3024
     },
     "AlmanacBriefSmall.dc.html": {
       "expand": "fill",
-      "h": 7406,
+      "h": 7427,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78239, crime too few to judge",
@@ -34,7 +34,7 @@
     },
     "AlmanacBriefTop.dc.html": {
       "expand": "fill",
-      "h": 2871,
+      "h": 2892,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78213",

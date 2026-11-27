@@ -14,7 +14,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from sazips import counts, edition, kinds, months, outcomes, rules, sentences, starts, waits
+from sazips import counts, coverage, edition, kinds, months, outcomes, rules, sentences, starts, waits
 from sazips.sentences import minutes
 
 FIXTURES = Path(__file__).parent / "fixtures" / "counts-2026-11-25"
@@ -704,6 +704,25 @@ class KindsOfCallInOctober(unittest.TestCase):
         crashes = next(kind.verdict for kind in got.few if kind.name == "Accident Minor")
         self.assertEqual((crashes.this.count, crashes.this.usual_low, crashes.this.usual_high, crashes.this.side), (11, 15, 27, rules.BELOW))
         self.assertEqual(round(1 / crashes.this.by_chance), 58)
+
+
+class WhereAZipsFiguresStop(unittest.TestCase):
+    """Coverage, in docs/spec.md: how much of each zip is inside San Antonio, as measured on November 24, 2026."""
+
+    def test_78213_is_70_percent_inside_with_castle_hills_and_balcones_heights(self):
+        c = coverage.load()["78213"]
+        self.assertEqual((round(c.inside), [(name, round(share)) for name, share in c.cities], round(c.outside)),
+                         (70, [("Castle Hills", 28), ("Balcones Heights", 1)], 0))
+        self.assertEqual(c.measured, "2026-11-24")
+
+    def test_78239_is_19_percent_inside_with_windcrest_and_land_outside_any_city(self):
+        c = coverage.load()["78239"]
+        self.assertEqual((round(c.inside), [(name, round(share)) for name, share in c.cities], round(c.outside)), (19, [("Windcrest", 27)], 54))
+
+    def test_what_each_brief_says_of_it(self):
+        said = lambda zip_code: sentences.inside(WORDS, coverage.load()[zip_code]).text
+        self.assertEqual(said("78213"), "About 70% of the zip's area is inside San Antonio. The rest is Castle Hills and Balcones Heights.")
+        self.assertEqual(said("78239"), "About 19% of the zip's area is inside San Antonio. The rest is Windcrest and land outside any city.")
 
 
 class TwentyTwoMonths(unittest.TestCase):

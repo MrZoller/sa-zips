@@ -14,7 +14,8 @@ import csv
 from pathlib import Path
 
 from . import areas as areas_module
-from . import brief, counts, edition, kinds, months, outcomes, rules, sentences, starts, waits
+from . import brief, counts, coverage, edition, kinds, months, outcomes, rules, sentences, starts, waits
+from .site import maps
 
 FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
@@ -25,7 +26,7 @@ PULLED = "2026-11-25"
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
           "brief.kinds.item.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.types.usual", "receipt.count.",
           "names.", "places.", "look.who.saffe", "brief.text.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.", "brief.reported.offenses.",
-          "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before")
+          "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before", "brief.map.rest.")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
 CALL_TABLES = FIXTURES / "calls-2026-11-25"
 AREAS = FIXTURES / "areas-2026-11-25" / "areas.csv"
@@ -53,6 +54,7 @@ SECTIONS = [
     ("receipt.mind.", "Receipt: keep in mind"),
     ("receipt.foot.", "Receipt: the foot of the page"),
     ("look.", "Look further, on a brief or a receipt"),
+    ("brief.map.", "Brief: the map, in words and under it"),
     ("brief.crime.", "Brief, sentence 1: reported crime"),
     ("brief.calls.", "Brief, sentence 2: police calls"),
     ("brief.kinds.", "Brief, sentence 3: kinds of call"),
@@ -284,6 +286,20 @@ WHEN.update({
     "brief.records.one": "On the button that opens the month's records at the city, in a month with one offense.",
     "brief.records.other": "The same, in a month with two or more.",
 })
+WHEN.update({
+    "brief.map.alt": "Read aloud in place of the map, when a highway is named on it.",
+    "brief.map.alt_no_roads": "The same, when no highway is named on it.",
+    "brief.map.inside.whole": "After the map's description, and in the copy as text: no part of the zip is in another city or outside any city.",
+    "brief.map.inside.part": "The same, when part of the zip is. Every other city is named, largest first, then land outside any city.",
+    "brief.map.caption.whole": "Under the map, when all of the zip is inside San Antonio.",
+    "brief.map.caption.part": "Under the map, when part of the zip is in another city or outside any city.",
+    "brief.read.covers.whole": "The last line at the foot of a brief, when all of the zip is inside San Antonio.",
+    "brief.read.covers.city": "Part of the zip is in one other city, and none is outside any city.",
+    "brief.read.covers.cities": "Part of the zip is in two or more other cities, and none is outside any city.",
+    "brief.read.covers.outside": "Part of the zip is outside any city, and none is in another city.",
+    "brief.read.covers.city_outside": "Part of the zip is in one other city, and part is outside any city.",
+    "brief.read.covers.cities_outside": "Part of the zip is in two or more other cities, and part is outside any city.",
+})
 
 
 def brief_tables() -> brief.Tables:
@@ -293,7 +309,8 @@ def brief_tables() -> brief.Tables:
         types=counts.load_types(TYPES, "offenses"), groups=counts.load_groups(FIXTURES / "groups-2026-11-26" / "offense-groups.csv"),
         city_types=counts.load_city_types(FIXTURES / "types-2026-11-25" / "city-offenses.csv"), kinds=counts.load_types(TYPES, "calls"),
         waits=waits.load(CALL_TABLES / "waits.csv"), outcomes=outcomes.load(CALL_TABLES / "outcomes.csv"),
-        starts=starts.load(CALL_TABLES / "starts.csv"), city_waits=waits.load_city(CALL_TABLES / "city-waits.csv"))
+        starts=starts.load(CALL_TABLES / "starts.csv"), city_waits=waits.load_city(CALL_TABLES / "city-waits.csv"),
+        coverage=coverage.load())
 
 
 def is_block(key: str) -> bool:
@@ -407,10 +424,15 @@ def examples(words: sentences.Words) -> dict:
     # The rest of a brief's page, for the two zips whose tables are pinned.
     tables = brief_tables()
     for zip_code in ("78239", given["zip"]):
-        said = sentences.brief_page(words, brief.build(tables, zip_code, given["month"]))
+        b = brief.build(tables, zip_code, given["month"])
+        said = sentences.brief_page(words, b)
+        measured = f"{zip_code}, as measured on {words.day(b.coverage.measured)}"
+        for line in sentences.locator_alt(words, zip_code, b.coverage, sorted(name.text for name in maps.load_locator(zip_code).named("road"))):
+            keep(line, measured)
+        keep(said["map_caption"], measured)
         for line in [said["over"], said["city"], said["types"]["show"], said["types"]["note"]] + said["split"] + [line for group in said["read"] for line in group]:
             if line is not None and not line.key.startswith(FIXED):
-                keep(line, f"{zip_code}, the 12 months to {months.name(given['month'])}")
+                keep(line, measured if line.key.startswith("brief.read.covers.") else f"{zip_code}, the 12 months to {months.name(given['month'])}")
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
     return found
