@@ -196,24 +196,60 @@ inside_all = "No kind of call stood out. All {judged} kinds with enough calls to
 out_one = "One kind of call stood out: {items}."
 out_some = "{Outside} kinds of call stood out: {items}."
 out_many = "{Outside} kinds of call stood out. The three furthest out: {items}."
+# More than three stood out, and some of them are unusually high or low. Those are named first, whatever else moved
+# further: the rule calls two months unusual and one month not. Then the furthest out of the rest, to three in all.
+out_flagged = "{Outside} kinds of call stood out. {flagged}"
+out_flagged_rest = "{Outside} kinds of call stood out. {flagged} {rest}"
 
+# The kinds that are unusually high or low, when more than three kinds stood out.
+[brief.kinds.flagged]
+one_high = "One was unusually high: {items}."
+one_low = "One was unusually low: {items}."
+many_high = "{Flagged} were unusually high: {items}."
+many_low = "{Flagged} were unusually low: {items}."
+many_mixed = "{Flagged} were unusually high or low: {items}."
+# More than three are, and a sentence names three.
+more_high = "{Flagged} were unusually high. The three furthest out of them: {items}."
+more_low = "{Flagged} were unusually low. The three furthest out of them: {items}."
+more_mixed = "{Flagged} were unusually high or low. The three furthest out of them: {items}."
+
+# And the kinds one month outside, after them.
+[brief.kinds.rest]
+one = "The furthest out of the rest: {items}."
+two = "The two furthest out of the rest: {items}."
+
+# A kind is unusually high or low on two months, and its item says so: this month's count alone can sit only just
+# outside the range. Last month's count is not given. The range is stated for this month's number of days, and a
+# count from a month of another length, set beside it, can read as inside a range it was outside.
 [brief.kinds.item]
 above = "{counted}, above the usual {low} to {high}"
 below = "{counted}, below the usual {low} to {high}"
-high = "{counted}, unusually high against a usual {low} to {high}"
-low = "{counted}, unusually low against a usual {low} to {high}"
+high = "{counted}, unusually high, a second month above the usual {low} to {high}"
+low = "{counted}, unusually low, a second month below the usual {low} to {high}"
 
 # The same when all 12 months had the same count: a range from a number to itself is said as the one number.
 [brief.kinds.item.flat]
 above = "{counted}, above the usual {low}"
 below = "{counted}, below the usual {low}"
-high = "{counted}, unusually high against a usual {low}"
-low = "{counted}, unusually low against a usual {low}"
+high = "{counted}, unusually high, a second month above the usual {low}"
+low = "{counted}, unusually low, a second month below the usual {low}"
 
 # And when none of the 12 months had any. A count cannot be below none.
 [brief.kinds.item.none]
 above = "{counted}, where there are usually none"
-high = "{counted}, unusually high where there are usually none"
+high = "{counted}, unusually high, a second month where there are usually none"
+
+# Under "One was unusually low:", which has said which it is.
+[brief.kinds.item.told]
+high = "{counted}, a second month above the usual {low} to {high}"
+low = "{counted}, a second month below the usual {low} to {high}"
+
+[brief.kinds.item.told.flat]
+high = "{counted}, a second month above the usual {low}"
+low = "{counted}, a second month below the usual {low}"
+
+[brief.kinds.item.told.none]
+high = "{counted}, a second month where there are usually none"
 
 # A count of one kind of call inside a sentence: "29 assist the public calls", "1 fight call". A name that starts
 # with a number gives its own under [names.calls], so that two numbers do not run together.

@@ -324,7 +324,8 @@ class AKindOfCallInASentence(unittest.TestCase):
         self.assertEqual(self.said(("Accident Major Officer", new)), "One kind of call stood out: 3 Accident Major Officer calls, where there are usually none.")
         twice = made_up([0] * 12, 61, 81)
         self.assertEqual(twice.status, rules.HIGH)
-        self.assertEqual(self.said(("Wrong Way Driver", twice)), "One kind of call stood out: 81 wrong-way driver calls, unusually high where there are usually none.")
+        self.assertEqual(self.said(("Wrong Way Driver", twice)),
+                         "One kind of call stood out: 81 wrong-way driver calls, unusually high, a second month where there are usually none.")
         self.assertEqual(sentences.usual_said(WORDS, new.this), "usually none")
 
     def test_a_range_from_a_number_to_itself_is_said_as_the_number(self):
@@ -339,6 +340,96 @@ class AKindOfCallInASentence(unittest.TestCase):
                                    ("911 Hang Up", made_up([450, 520, 573, 400, 390, 480, 500, 510, 470, 430, 560, 540], 380, 328))),
                          "Three kinds of call stood out: 3 Accident Major Officer calls, where there are usually none; "
                          "328 hang-up calls to 911, below the usual 390 to 592; and 1 protective order violation call, below the usual 6 to 23.")
+
+
+class WhichKindsTheOpeningNames(unittest.TestCase):
+    """Sentence 3 names three kinds at most. A kind that is unusually high or low is named before one that is a single month outside.
+
+    Decided November 27, 2026. Until then it named the three furthest from their average, and the openings of 78201
+    and 78212 for October 2026 each left out a kind that was unusually low. The counts here are made up after those
+    two briefs: the pinned tables hold neither zip.
+    """
+
+    def setUp(self):
+        self.welfare = made_up([160, 170, 180, 190, 200, 207, 150, 165, 175, 185, 195, 155], 120, 128)    # low on two months, and the least far out of all
+        self.hang_ups = made_up([450, 520, 573, 400, 390, 480, 500, 510, 470, 430, 560, 540], 272, 328)   # low on two months
+        self.alarms = made_up([40, 44, 50, 42, 38, 48, 46, 40, 44, 42, 50, 36], 70, 76)                   # high on two months
+        self.miscellaneous = made_up([70, 75, 80, 85, 91, 67, 72, 78, 82, 88, 74, 79], 85, 145)           # one month, and the furthest out
+        self.camps = made_up([40, 45, 50, 55, 60, 42, 47, 52, 57, 44, 49, 54], 45, 90)
+        self.information = made_up([35, 38, 40, 42, 44, 46, 48, 36, 39, 41, 43, 45], 41, 62)
+        self.thefts = made_up([61, 70, 75, 80, 85, 90, 96, 65, 72, 78, 84, 88], 90, 112)
+
+    def said(self, *kinds) -> sentences.Line:
+        return sentences.kinds(WORDS, list(kinds))
+
+    def test_the_made_up_kinds_are_what_they_are_meant_to_be(self):
+        self.assertEqual([v.status for v in (self.welfare, self.hang_ups, self.alarms)], [rules.LOW, rules.LOW, rules.HIGH])
+        one_month = (self.miscellaneous, self.camps, self.information, self.thefts)
+        self.assertEqual({v.status for v in one_month}, {rules.ABOVE})
+        self.assertEqual(sorted(one_month, key=lambda v: -v.departure), list(one_month))
+        self.assertGreater(self.thefts.departure, self.welfare.departure)      # each of the four moved further than the kind that is unusually low
+
+    def test_one_unusually_low_kind_is_named_first_and_then_the_two_furthest_out_of_the_rest(self):
+        line = self.said(("Miscellaneous", self.miscellaneous), ("Homeless Camp", self.camps), ("Information", self.information),
+                         ("Theft", self.thefts), ("Welfare Check", self.welfare))
+        self.assertEqual(line.key, "brief.kinds.out_flagged_rest")
+        self.assertEqual(line.text, "Five kinds of call stood out. One was unusually low: 128 welfare check calls, a second month below "
+                                    "the usual 150 to 229. The two furthest out of the rest: 145 miscellaneous calls, above the usual 72 to 91, "
+                                    "and 90 homeless camp calls, above the usual 42 to 60.")
+
+    def test_two_on_one_side_leave_room_for_one_more(self):
+        line = self.said(("Miscellaneous", self.miscellaneous), ("Homeless Camp", self.camps), ("Theft", self.thefts),
+                         ("Welfare Check", self.welfare), ("911 Hang Up", self.hang_ups))
+        self.assertEqual(line.text, "Five kinds of call stood out. Two were unusually low: 328 hang-up calls to 911, a second month below the usual "
+                                    "390 to 592, and 128 welfare check calls, a second month below the usual 150 to 229. "
+                                    "The furthest out of the rest: 145 miscellaneous calls, above the usual 72 to 91.")
+
+    def test_one_high_and_one_low_each_say_which(self):
+        line = self.said(("Miscellaneous", self.miscellaneous), ("Homeless Camp", self.camps), ("Burglary Alarm", self.alarms), ("Welfare Check", self.welfare))
+        self.assertEqual(line.text, "Four kinds of call stood out. Two were unusually high or low: 76 burglar alarm calls, unusually high, a second month "
+                                    "above the usual 36 to 53, and 128 welfare check calls, unusually low, a second month below the usual "
+                                    "150 to 229. The furthest out of the rest: 145 miscellaneous calls, above the usual 72 to 91.")
+
+    def test_three_unusual_kinds_take_all_three_places(self):
+        line = self.said(("Miscellaneous", self.miscellaneous), ("Burglary Alarm", self.alarms), ("Welfare Check", self.welfare), ("911 Hang Up", self.hang_ups))
+        self.assertEqual(line.key, "brief.kinds.out_flagged")
+        self.assertEqual(line.text, "Four kinds of call stood out. Three were unusually high or low: 76 burglar alarm calls, unusually high, a second month "
+                                    "above the usual 36 to 53; 328 hang-up calls to 911, unusually low, a second month below the usual 390 to 592; "
+                                    "and 128 welfare check calls, unusually low, a second month below the usual 150 to 229.")
+        self.assertNotIn("miscellaneous", line.text)        # one month outside, and no place left: the list under the sentence has it
+
+    def test_more_than_three_unusual_kinds_and_the_sentence_says_how_many(self):
+        # 4 of the 1,716 briefs from February 2024 to October 2026 had more than three.
+        more = made_up([300, 310, 320, 330, 340, 350, 305, 315, 325, 335, 345, 355], 250, 240)
+        again = made_up([100, 105, 110, 115, 120, 125, 102, 108, 112, 118, 122, 128], 80, 78)
+        self.assertEqual((more.status, again.status), (rules.LOW, rules.LOW))
+        line = self.said(("Disturbance", more), ("Fight", again), ("Welfare Check", self.welfare), ("911 Hang Up", self.hang_ups), ("Theft", self.thefts))
+        self.assertEqual(line.text, "Five kinds of call stood out. Four were unusually low. The three furthest out of them: 240 disturbance calls, "
+                                    "a second month below the usual 305 to 387; 78 fight calls, a second month below the usual 102 to 138; "
+                                    "and 328 hang-up calls to 911, a second month below the usual 390 to 592.")
+
+    def test_when_every_kind_is_named_the_unusual_ones_still_come_first(self):
+        line = self.said(("Miscellaneous", self.miscellaneous), ("Homeless Camp", self.camps), ("Welfare Check", self.welfare))
+        self.assertEqual(line.key, "brief.kinds.out_some")
+        self.assertEqual(line.text, "Three kinds of call stood out: 128 welfare check calls, unusually low, a second month below the usual 150 to 229; "
+                                    "145 miscellaneous calls, above the usual 72 to 91; and 90 homeless camp calls, above the usual 42 to 60.")
+        alone = self.said(("Welfare Check", self.welfare))
+        self.assertEqual(alone.text, "One kind of call stood out: 128 welfare check calls, unusually low, a second month below the usual 150 to 229.")
+
+    def test_last_months_count_is_not_set_beside_this_months_range(self):
+        # The range is stated for this month's number of days. 78207 in February 2025: 132 assault in progress calls after
+        # 145 in January, each below its own range, of 134 to 196 and of 148 to 217. "After 145 in January, against a
+        # usual 134 to 196" would read as a month inside the range. 20 of the 604 unusual kinds since February 2024 are so.
+        text = self.said(("Welfare Check", self.welfare)).text
+        self.assertNotIn(str(self.welfare.last.count), text)
+        self.assertNotIn("September", text)
+        self.assertIn("a second month below the usual", text)
+
+    def test_with_none_unusual_it_is_the_three_furthest_out_as_before(self):
+        line = self.said(("Theft", self.thefts), ("Information", self.information), ("Homeless Camp", self.camps), ("Miscellaneous", self.miscellaneous))
+        self.assertEqual(line.key, "brief.kinds.out_many")
+        self.assertEqual(line.text, "Four kinds of call stood out. The three furthest out: 145 miscellaneous calls, above the usual 72 to 91; "
+                                    "90 homeless camp calls, above the usual 42 to 60; and 62 information calls, above the usual 37 to 50.")
 
 
 class TheSameClosingLineIsSaidOnce(unittest.TestCase):

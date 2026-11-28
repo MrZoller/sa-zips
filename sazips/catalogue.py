@@ -24,7 +24,7 @@ PULLED = "2026-11-25"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
-          "brief.kinds.item.", "brief.kinds.counted.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.",
+          "brief.kinds.item.", "brief.kinds.counted.", "brief.kinds.flagged.", "brief.kinds.rest.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.",
           "names.", "places.", "look.who.saffe", "brief.text.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.", "brief.reported.offenses.",
           "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before", "brief.map.rest.")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
@@ -111,7 +111,9 @@ WHEN = {
     "brief.kinds.inside_all": "Three or more kinds can be judged, and all are inside their range.",
     "brief.kinds.out_one": "One kind is outside its range.",
     "brief.kinds.out_some": "Two or three kinds are outside their range.",
-    "brief.kinds.out_many": "More than three kinds are outside their range. The three furthest from average are named.",
+    "brief.kinds.out_many": "More than three kinds are outside their range, and none is unusually high or low. The three furthest from average are named.",
+    "brief.kinds.out_flagged": "More than three kinds are outside their range, and three or more of them are unusually high or low. Those are named, three at most.",
+    "brief.kinds.out_flagged_rest": "More than three kinds are outside their range, and one or two of them are unusually high or low. Those are named first, then the furthest out of the rest.",
     "brief.wait.typical": "The zip has enough timed calls to give a typical wait.",
     "brief.wait.few": "The zip has too few timed calls.",
     "brief.outcome.no_report": "Most calls ended with no report.",
@@ -392,6 +394,14 @@ def examples(words: sentences.Words) -> dict:
                 if isinstance(line, sentences.Line):
                     keep(line, zip_code)
     given = brief_inputs()
+    # Sentence 3 over every month on record, for the two zips whose kinds of call are pinned. The kinds officers
+    # start are those of the pinned 12 months for every month: no earlier window is pinned.
+    kinds_by_month = counts.load_types(TYPES, "calls")
+    by_officers = starts.load(CALL_TABLES / "starts.csv").by_officers(months.span(months.shift(given["month"], -11), given["month"]))
+    for month in months.span(edition.first_judgeable(offenses), given["month"]):
+        for zip_code in ("78213", "78239"):
+            listed = kinds.judge(kinds_by_month, zip_code, month, "2023-01", by_officers)
+            keep(sentences.kinds(words, [(kind.name, kind.verdict) for kind in listed.judged]), f"{zip_code}, {months.name(month)}")
     where = f"{given['zip']}, {months.name(given['month'])}"
     keep(sentences.kinds(words, given["call_kinds"]), where)
     keep(words.line("brief.kinds.fold.show", count=words.count(len(given["kinds"].inside))), where)
@@ -459,6 +469,8 @@ def render(language: str = "en") -> str:
         "- No model writes a sentence when the site is built, so the same counts always give the same words.",
         "- Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. "
         "The example shown is the most recent.",
+        "- A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 "
+        "it takes the kinds officers start from the 12 months to October 2026, the one window pinned.",
         f"- {used} of the {len(keys)} sentences have been needed so far. The rest are marked \"not needed yet\".",
         "- Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.",
         "- This file is written by `python -m sazips.catalogue`. Change the strings file, not this.",

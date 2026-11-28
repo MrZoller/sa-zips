@@ -36,9 +36,15 @@ class TheFourParts(unittest.TestCase):
     def names(self, part):
         return [(kind.name, kind.verdict.status) for kind in part]
 
-    def test_called_out_kinds_come_first_the_furthest_out_at_the_top(self):
+    def test_called_out_kinds_come_first_the_unusual_ahead_of_the_furthest_out(self):
+        # Fight is the furthest from its average, on one month. Burglary Alarm is unusually low, on two, and comes first:
+        # the rule calls two months unusual and one month not (decided November 27, 2026).
+        fight, alarm, welfare = (next(kind.verdict for kind in self.listed.outside if kind.name == name) for name in ("Fight", "Burglary Alarm", "Welfare Check"))
+        self.assertGreater(fight.departure, alarm.departure)
+        self.assertGreater(fight.departure, welfare.departure)
         self.assertEqual(self.names(self.listed.outside),
-                         [("Fight", rules.ABOVE), ("Burglary Alarm", rules.LOW), ("Welfare Check", rules.ABOVE)])
+                         [("Burglary Alarm", rules.LOW), ("Fight", rules.ABOVE), ("Welfare Check", rules.ABOVE)])
+        self.assertEqual(sorted([fight, alarm, welfare], key=kinds.called_out), [alarm, fight, welfare])
 
     def test_a_small_kind_is_called_out_only_past_what_luck_could_do(self):
         self.assertIn(("Fight", rules.ABOVE), self.names(self.listed.outside))
@@ -55,7 +61,7 @@ class TheFourParts(unittest.TestCase):
         self.assertEqual(self.names(self.listed.few), [("Shoplifting", rules.FEW), ("Crime Plan", rules.FEW), ("Prowler", rules.FEW)])   # most calls first
 
     def test_the_sentence_is_drawn_from_the_kinds_people_start(self):
-        self.assertEqual([kind.name for kind in self.listed.judged], ["Fight", "Burglary Alarm", "Welfare Check", "Disturbance"])
+        self.assertEqual([kind.name for kind in self.listed.judged], ["Burglary Alarm", "Fight", "Welfare Check", "Disturbance"])
 
     def test_a_kind_with_no_call_to_show_is_left_out(self):
         everything = self.listed.outside + self.listed.inside + self.listed.officers + self.listed.few
