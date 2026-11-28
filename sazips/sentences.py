@@ -448,7 +448,7 @@ def kinds(words: Words, verdicts: list) -> Line:
     """Sentence 3: `verdicts` is a list of (the city's name for a kind of call, Verdict), one per kind.
 
     It names three kinds at most. A kind that is unusually high or low is named before one that is a single month
-    outside its range, however far that one moved (kinds.called_out). When more than three stood out and some are
+    outside its range, however far that one moved (kinds.called_out). When more than three are outside and some are
     unusually high or low, those get a clause of their own, and the furthest out of the rest follow.
     """
     judged = [(name, v) for name, v in verdicts if v.judged]

@@ -128,7 +128,7 @@ class Brief78213(unittest.TestCase):
         self.assertEqual([line.text for line in self.five], [
             "Reported crime was low: 171 offenses, below the usual range of 197 to 265. One low month does not count as unusual.",
             "Police calls were normal: 2,041, inside the usual range of 1,993 to 2,453 and down 17% from last October, against 5% citywide.",
-            "One kind of call stood out: 29 assist the public calls, below the usual 31 to 57.",
+            "One kind of call was outside its usual range: 29 assist the public calls, below the usual 31 to 57.",
             "A typical non-emergency call waited 17 minutes. One in ten waited more than 68 minutes.",
             "Two of every three calls ended with no report written.",
         ])
@@ -147,7 +147,7 @@ class Brief78213(unittest.TestCase):
         loose = [(code, rules.judge(catalogue.type_series("calls", "78213", [code]), "2026-10", "2023-01", minimum=0))
                  for code in ("Fight", "Accident Major")]
         self.assertEqual(sentences.kinds(WORDS, loose).text,
-                         "Two kinds of call stood out: 19 fight calls, above the usual 7 to 13, and 45 major crash calls, above the usual 17 to 41.")
+                         "Two kinds of call were outside their usual range: 19 fight calls, above the usual 7 to 13, and 45 major crash calls, above the usual 17 to 41.")
 
     def test_every_kind_is_judged_and_none_are_grouped_by_hand(self):
         self.assertEqual(len(self.kinds), 15)   # the 14 kinds people start that are inside their range, and the one called out
@@ -294,14 +294,14 @@ class AKindOfCallInASentence(unittest.TestCase):
         # 78207's opening read "1 protective order violation calls".
         one = made_up(self.VARIED, 6, 1)
         self.assertEqual(self.said(("Violation of Protective Order", one)),
-                         "One kind of call stood out: 1 protective order violation call, below the usual 6 to 23.")
+                         "One kind of call was outside its usual range: 1 protective order violation call, below the usual 6 to 23.")
         self.assertEqual((sentences.counted(WORDS, "Fight", 1), sentences.counted(WORDS, "Fight", 2), sentences.counted(WORDS, "Fight", 1204)),
                          ("1 fight call", "2 fight calls", "1,204 fight calls"))
 
     def test_a_count_is_never_set_against_a_name_that_starts_with_a_number(self):
         # Twelve openings read like "328 911 hang-up calls".
         fewer = made_up([450, 520, 573, 400, 390, 480, 500, 510, 470, 430, 560, 540], 380, 328)
-        self.assertEqual(self.said(("911 Hang Up", fewer)), "One kind of call stood out: 328 hang-up calls to 911, below the usual 390 to 592.")
+        self.assertEqual(self.said(("911 Hang Up", fewer)), "One kind of call was outside its usual range: 328 hang-up calls to 911, below the usual 390 to 592.")
         self.assertEqual(sentences.counted(WORDS, "911 Hang Up", 1), "1 hang-up call to 911")
         for city_name in WORDS.raw("names.calls"):
             named = WORDS.call(city_name)
@@ -311,7 +311,7 @@ class AKindOfCallInASentence(unittest.TestCase):
         # Three openings read "15 mental health, routine calls", in the middle of a list.
         self.assertEqual(WORDS.call("Mental Health Routine"), {"label": "Mental health, routine", "said": "routine mental health"})
         self.assertEqual(self.said(("Mental Health Routine", made_up(self.VARIED, 6, 1))),
-                         "One kind of call stood out: 1 routine mental health call, below the usual 6 to 23.")
+                         "One kind of call was outside its usual range: 1 routine mental health call, below the usual 6 to 23.")
         for city_name in WORDS.raw("names.calls"):
             self.assertNotIn(",", WORDS.call(city_name)["said"], city_name)
         self.assertEqual([WORDS.call(name)["said"] for name in ("Mental Health In Progress", "Missing Person - Endangered", "Shots Fired Just Occurred")],
@@ -321,24 +321,24 @@ class AKindOfCallInASentence(unittest.TestCase):
         # 78232's opening read "3 Accident Major Officer calls, above the usual 0 to 0".
         new = made_up([0] * 12, 2, 3)
         self.assertEqual((new.status, new.this.usual_low, new.this.usual_high), (rules.ABOVE, 0, 0))
-        self.assertEqual(self.said(("Accident Major Officer", new)), "One kind of call stood out: 3 Accident Major Officer calls, where there are usually none.")
+        self.assertEqual(self.said(("Accident Major Officer", new)), "One kind of call was outside its usual range: 3 Accident Major Officer calls, where there are usually none.")
         twice = made_up([0] * 12, 61, 81)
         self.assertEqual(twice.status, rules.HIGH)
         self.assertEqual(self.said(("Wrong Way Driver", twice)),
-                         "One kind of call stood out: 81 wrong-way driver calls, unusually high, a second month where there are usually none.")
+                         "One kind of call was outside its usual range: 81 wrong-way driver calls, unusually high, a second month where there are usually none.")
         self.assertEqual(sentences.usual_said(WORDS, new.this), "usually none")
 
     def test_a_range_from_a_number_to_itself_is_said_as_the_number(self):
         level = made_up([2] * 12, 2, 12)
         self.assertEqual((level.status, level.this.usual_low, level.this.usual_high), (rules.ABOVE, 2, 2))
-        self.assertEqual(self.said(("Wrong Way Driver", level)), "One kind of call stood out: 12 wrong-way driver calls, above the usual 2.")
+        self.assertEqual(self.said(("Wrong Way Driver", level)), "One kind of call was outside its usual range: 12 wrong-way driver calls, above the usual 2.")
         self.assertEqual(sentences.usual_said(WORDS, level.this), "usually 2")
         self.assertEqual(sentences.usual_said(WORDS, made_up(self.VARIED, 6, 1).this), "usual 6 to 23")
 
     def test_the_three_read_together(self):
         self.assertEqual(self.said(("Violation of Protective Order", made_up(self.VARIED, 6, 1)), ("Accident Major Officer", made_up([0] * 12, 2, 3)),
                                    ("911 Hang Up", made_up([450, 520, 573, 400, 390, 480, 500, 510, 470, 430, 560, 540], 380, 328))),
-                         "Three kinds of call stood out: 3 Accident Major Officer calls, where there are usually none; "
+                         "Three kinds of call were outside their usual range: 3 Accident Major Officer calls, where there are usually none; "
                          "328 hang-up calls to 911, below the usual 390 to 592; and 1 protective order violation call, below the usual 6 to 23.")
 
 
@@ -373,27 +373,27 @@ class WhichKindsTheOpeningNames(unittest.TestCase):
         line = self.said(("Miscellaneous", self.miscellaneous), ("Homeless Camp", self.camps), ("Information", self.information),
                          ("Theft", self.thefts), ("Welfare Check", self.welfare))
         self.assertEqual(line.key, "brief.kinds.out_flagged_rest")
-        self.assertEqual(line.text, "Five kinds of call stood out. One was unusually low: 128 welfare check calls, a second month below "
+        self.assertEqual(line.text, "Five kinds of call were outside their usual range. One was unusually low: 128 welfare check calls, a second month below "
                                     "the usual 150 to 229. The two furthest out of the rest: 145 miscellaneous calls, above the usual 72 to 91, "
                                     "and 90 homeless camp calls, above the usual 42 to 60.")
 
     def test_two_on_one_side_leave_room_for_one_more(self):
         line = self.said(("Miscellaneous", self.miscellaneous), ("Homeless Camp", self.camps), ("Theft", self.thefts),
                          ("Welfare Check", self.welfare), ("911 Hang Up", self.hang_ups))
-        self.assertEqual(line.text, "Five kinds of call stood out. Two were unusually low: 328 hang-up calls to 911, a second month below the usual "
+        self.assertEqual(line.text, "Five kinds of call were outside their usual range. Two were unusually low: 328 hang-up calls to 911, a second month below the usual "
                                     "390 to 592, and 128 welfare check calls, a second month below the usual 150 to 229. "
                                     "The furthest out of the rest: 145 miscellaneous calls, above the usual 72 to 91.")
 
     def test_one_high_and_one_low_each_say_which(self):
         line = self.said(("Miscellaneous", self.miscellaneous), ("Homeless Camp", self.camps), ("Burglary Alarm", self.alarms), ("Welfare Check", self.welfare))
-        self.assertEqual(line.text, "Four kinds of call stood out. Two were unusually high or low: 76 burglar alarm calls, unusually high, a second month "
+        self.assertEqual(line.text, "Four kinds of call were outside their usual range. Two were unusually high or low: 76 burglar alarm calls, unusually high, a second month "
                                     "above the usual 36 to 53, and 128 welfare check calls, unusually low, a second month below the usual "
                                     "150 to 229. The furthest out of the rest: 145 miscellaneous calls, above the usual 72 to 91.")
 
     def test_three_unusual_kinds_take_all_three_places(self):
         line = self.said(("Miscellaneous", self.miscellaneous), ("Burglary Alarm", self.alarms), ("Welfare Check", self.welfare), ("911 Hang Up", self.hang_ups))
         self.assertEqual(line.key, "brief.kinds.out_flagged")
-        self.assertEqual(line.text, "Four kinds of call stood out. Three were unusually high or low: 76 burglar alarm calls, unusually high, a second month "
+        self.assertEqual(line.text, "Four kinds of call were outside their usual range. Three were unusually high or low: 76 burglar alarm calls, unusually high, a second month "
                                     "above the usual 36 to 53; 328 hang-up calls to 911, unusually low, a second month below the usual 390 to 592; "
                                     "and 128 welfare check calls, unusually low, a second month below the usual 150 to 229.")
         self.assertNotIn("miscellaneous", line.text)        # one month outside, and no place left: the list under the sentence has it
@@ -404,17 +404,17 @@ class WhichKindsTheOpeningNames(unittest.TestCase):
         again = made_up([100, 105, 110, 115, 120, 125, 102, 108, 112, 118, 122, 128], 80, 78)
         self.assertEqual((more.status, again.status), (rules.LOW, rules.LOW))
         line = self.said(("Disturbance", more), ("Fight", again), ("Welfare Check", self.welfare), ("911 Hang Up", self.hang_ups), ("Theft", self.thefts))
-        self.assertEqual(line.text, "Five kinds of call stood out. Four were unusually low. The three furthest out of them: 240 disturbance calls, "
+        self.assertEqual(line.text, "Five kinds of call were outside their usual range. Four were unusually low. The three furthest out of them: 240 disturbance calls, "
                                     "a second month below the usual 305 to 387; 78 fight calls, a second month below the usual 102 to 138; "
                                     "and 328 hang-up calls to 911, a second month below the usual 390 to 592.")
 
     def test_when_every_kind_is_named_the_unusual_ones_still_come_first(self):
         line = self.said(("Miscellaneous", self.miscellaneous), ("Homeless Camp", self.camps), ("Welfare Check", self.welfare))
         self.assertEqual(line.key, "brief.kinds.out_some")
-        self.assertEqual(line.text, "Three kinds of call stood out: 128 welfare check calls, unusually low, a second month below the usual 150 to 229; "
+        self.assertEqual(line.text, "Three kinds of call were outside their usual range: 128 welfare check calls, unusually low, a second month below the usual 150 to 229; "
                                     "145 miscellaneous calls, above the usual 72 to 91; and 90 homeless camp calls, above the usual 42 to 60.")
         alone = self.said(("Welfare Check", self.welfare))
-        self.assertEqual(alone.text, "One kind of call stood out: 128 welfare check calls, unusually low, a second month below the usual 150 to 229.")
+        self.assertEqual(alone.text, "One kind of call was outside its usual range: 128 welfare check calls, unusually low, a second month below the usual 150 to 229.")
 
     def test_last_months_count_is_not_set_beside_this_months_range(self):
         # The range is stated for this month's number of days. 78207 in February 2025: 132 assault in progress calls after
@@ -428,8 +428,39 @@ class WhichKindsTheOpeningNames(unittest.TestCase):
     def test_with_none_unusual_it_is_the_three_furthest_out_as_before(self):
         line = self.said(("Theft", self.thefts), ("Information", self.information), ("Homeless Camp", self.camps), ("Miscellaneous", self.miscellaneous))
         self.assertEqual(line.key, "brief.kinds.out_many")
-        self.assertEqual(line.text, "Four kinds of call stood out. The three furthest out: 145 miscellaneous calls, above the usual 72 to 91; "
+        self.assertEqual(line.text, "Four kinds of call were outside their usual range. The three furthest out: 145 miscellaneous calls, above the usual 72 to 91; "
                                     "90 homeless camp calls, above the usual 42 to 60; and 62 information calls, above the usual 37 to 50.")
+
+
+class OneMonthOutsideIsSaidToBeOutside(unittest.TestCase):
+    """A kind of call one month outside its usual range is said to be outside it, and no more.
+
+    Decided November 28, 2026. A brief had said such a kind "stood out", and 1,530 of the 1,716 briefs from February
+    2024 to October 2026 said it: a brief judges about 16 kinds, and one kind in five is outside its range in any month.
+    """
+
+    STEADY = [40, 44, 50, 42, 38, 48, 46, 40, 44, 42, 50, 36]
+
+    def strings(self, table) -> list:
+        return [text for value in table.values() for text in ([value] if isinstance(value, str) else self.strings(value))]
+
+    def test_no_sentence_on_kinds_of_call_says_one_stood_out(self):
+        for text in self.strings(WORDS.raw("brief.kinds")):
+            self.assertNotIn("stood out", text)
+            self.assertNotIn("stand out", text)
+
+    def test_a_kind_outside_is_said_in_the_sites_own_term(self):
+        below = made_up([5, 9, 12, 23, 8, 7, 11, 14, 6, 10, 9, 13], 6, 1)
+        self.assertEqual(sentences.kinds(WORDS, [("Fight", below)]).text, "One kind of call was outside its usual range: 1 fight call, below the usual 6 to 23.")
+        self.assertTrue(sentences.kinds(WORDS, [("Fight", below), ("Theft", below)]).text.startswith("Two kinds of call were outside their usual range: "))
+
+    def test_with_every_kind_inside_the_sentence_says_so_and_nothing_before_it(self):
+        inside = made_up(self.STEADY, 45, 46)
+        self.assertEqual(inside.status, rules.INSIDE)
+        self.assertEqual(sentences.kinds(WORDS, [("Fight", inside)]).text, "The one kind of call with enough calls to judge was inside its usual range.")
+        self.assertEqual(sentences.kinds(WORDS, [("Fight", inside), ("Theft", inside)]).text, "Both kinds of call with enough calls to judge were inside their usual range.")
+        self.assertEqual(sentences.kinds(WORDS, [(name, inside) for name in ("Fight", "Theft", "Disturbance", "Welfare Check")]).text,
+                         "All four kinds of call with enough calls to judge were inside their usual range.")
 
 
 class TheSameClosingLineIsSaidOnce(unittest.TestCase):

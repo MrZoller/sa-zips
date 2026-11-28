@@ -20,7 +20,7 @@
       "title": "Brief for 78213, continued",
       "w": 390,
       "x": 470,
-      "y": 3024
+      "y": 3050
     },
     "AlmanacBriefSmall.dc.html": {
       "expand": "fill",
@@ -34,7 +34,7 @@
     },
     "AlmanacBriefTop.dc.html": {
       "expand": "fill",
-      "h": 2892,
+      "h": 2918,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78213",

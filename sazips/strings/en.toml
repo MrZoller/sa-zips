@@ -188,20 +188,22 @@ above_again_same = "Police calls were high: {count}, above the usual range of {l
 
 # Kinds of call. Every kind the city defines is judged. One that averages under 30 a month in the zip is
 # called out only when its change is more than chance could explain (sazips/rules.py).
+# A kind one month outside its range is said to be that, in the site's own term, and no more: a brief judges about 16
+# kinds, one kind in five is outside its range in any month, and seven in ten of those are back inside the next.
 [brief.kinds]
 none = "No kind of call has enough calls here to judge."
-inside_one = "No kind of call stood out. The one kind with enough calls to judge was inside its usual range."
-inside_both = "No kind of call stood out. Both kinds with enough calls to judge were inside their usual range."
-inside_all = "No kind of call stood out. All {judged} kinds with enough calls to judge were inside their usual range."
-out_one = "One kind of call stood out: {items}."
-out_some = "{Outside} kinds of call stood out: {items}."
-out_many = "{Outside} kinds of call stood out. The three furthest out: {items}."
-# More than three stood out, and some of them are unusually high or low. Those are named first, whatever else moved
+inside_one = "The one kind of call with enough calls to judge was inside its usual range."
+inside_both = "Both kinds of call with enough calls to judge were inside their usual range."
+inside_all = "All {judged} kinds of call with enough calls to judge were inside their usual range."
+out_one = "One kind of call was outside its usual range: {items}."
+out_some = "{Outside} kinds of call were outside their usual range: {items}."
+out_many = "{Outside} kinds of call were outside their usual range. The three furthest out: {items}."
+# More than three are outside, and some of them are unusually high or low. Those are named first, whatever else moved
 # further: the rule calls two months unusual and one month not. Then the furthest out of the rest, to three in all.
-out_flagged = "{Outside} kinds of call stood out. {flagged}"
-out_flagged_rest = "{Outside} kinds of call stood out. {flagged} {rest}"
+out_flagged = "{Outside} kinds of call were outside their usual range. {flagged}"
+out_flagged_rest = "{Outside} kinds of call were outside their usual range. {flagged} {rest}"
 
-# The kinds that are unusually high or low, when more than three kinds stood out.
+# The kinds that are unusually high or low, when more than three kinds are outside their range.
 [brief.kinds.flagged]
 one_high = "One was unusually high: {items}."
 one_low = "One was unusually low: {items}."

@@ -47,7 +47,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 
 - Plain words a neighbor would use: "1 in 10 waited over an hour", not "90th percentile 67:52".
 - Every screen opens with a sentence, and the chart is the evidence.
-- Fixed terms: usual range, unusually high, unusually low, above its usual range, below its usual range, too few to judge, offenses reported.
+- Fixed terms: usual range, unusually high, unusually low, above its usual range, below its usual range, too few to judge, offenses reported. One month outside a usual range is said as that and no more: never "stood out". In any month about one kind of call in five is outside its range, and seven in ten of those are back inside the next.
 - Where a zip sits is given as its patrol area, spelled out: "Northwest patrol area", never a bare "Prue" or "North". The city's files call these service areas and call Northwest "Prue".
 - Red marks unusually high and nothing else. Navy marks unusually low and nothing else. Follow the design system for everything else.
 - The mark is a postmark, ink on paper. Nothing is added to it: no star, no seal, no "official". It must never suggest the city or the police. The front page's masthead carries it with the month of the edition in the middle, and every other page carries the plain cut beside the name in its top strip.

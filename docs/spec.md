@@ -682,7 +682,7 @@ No rule changed, and no figure. A test holds each fix, and docs/sentences.md has
 
 Left as found, for the owner:
 
-- **Three questions about what a brief says** are added to the open questions: which kinds an opening names when more than three stood out, whether "stood out" is the word for one month outside, and whether a zip's change from last year is a percent when that month had under 30. The first was settled the same day, in the next section.
+- **Three questions about what a brief says** are added to the open questions: which kinds an opening names when more than three stood out, whether "stood out" is the word for one month outside, and whether a zip's change from last year is a percent when that month had under 30. The first was settled the same day and the second the day after, in the next two sections.
 - **The city's own wording reaches the opening** of five briefs: "11 Rape calls", "20 Suicide In Progress calls", "29 Narcotic Laws calls", "7 Cutting In Progress calls" and "3 Accident Major Officer calls". 74 of the 154 kinds of call the 52 briefs list and 17 of the 24 types of offense have no plain name yet. The strings file kept the city's name wherever its meaning was unclear or should not be softened. Those names are the owner's to write.
 - **The chart's two newest months are black on a flagged brief**, with the status above them in red or navy. A receipt colors those bars. Neither mockup shows a flagged brief.
 
@@ -704,7 +704,7 @@ Tested over every month the rule can judge, February 2024 to October 2026, for t
 | With more than three kinds unusually high or low | 0 | 4 |
 
 - **It was not rare.** An opening left out an unusual kind in 31 of the 33 months, in up to 9 briefs a month: 73 of the 481 briefs that had one, and 98 of their 604 unusual kinds.
-- **Three ways were weighed.** Keep the three furthest out. Name the unusual first, then the furthest out of the rest. Or name those same three with the furthest out first. The second follows the rule's own order of what matters, and a single month, however far out, is the likeliest to be gone the next.
+- **Three ways were weighed.** Keep the three furthest out. Name the unusual first, then the furthest out of the rest. Or name those same three with the furthest out first. The second follows the rule's own order of what matters. This line first said that a single month, however far out, is the likeliest to be gone the next. That had not been measured. It was the next day, and the table under "Stood out" has it: a kind that is unusually high or low is still outside the same range a month later 54% of the time, and a kind a single month outside 29%. A single month further out lasts a little more often, not less, and still less often than an unusual kind.
 - **What it costs.** The kind named first is often not the one that moved furthest: in 215 of the 481 briefs the furthest-out kind was a single month outside. And an unusual kind can sit only just outside its range this month: 63 of the 604 were within 3 calls of it. 78212's 144 welfare check calls, against a usual 145 to 207, are now named ahead of 145 miscellaneous calls against a usual 67 to 91.
 - **So the sentence says what makes the kind unusual:** "a second month below the usual 145 to 207". This month's count alone does not show it.
 - **Last month's count is not given.** The range is stated for this month's number of days. Set beside it, a count from a month of another length can read as inside a range it was outside: 78207 had 132 assault in progress calls in February 2025 after 145 in January, each below its own range, of 134 to 196 and of 148 to 217. "After 145 in January, against a usual 134 to 196" would read as a month inside. 20 of the 604 unusual kinds are so.
@@ -717,10 +717,52 @@ The sentence now has three shapes:
 | More than three, and none is unusual: as before | 78214: "Four kinds of call stood out. The three furthest out: 39 assault in progress calls, below the usual 42 to 75; 18 traffic violation calls, below the usual 19 to 42; and 275 disturbance calls, below the usual 285 to 366." |
 | More than three, and some are unusual: those first, then the furthest out of the rest | 78212: "Six kinds of call stood out. One was unusually low: 144 welfare check calls, a second month below the usual 145 to 207. The two furthest out of the rest: 145 miscellaneous calls, above the usual 67 to 91, and 34 homeless camp calls, above the usual 8 to 20." |
 
+- The sentences above are as they read that day. The next day "stood out" became "were outside their usual range" in each: the next section.
 - When more than three kinds are unusual the sentence says how many and names the three furthest out of them. No brief for October has that, and 4 of the 1,716 did.
 - In October, 15 openings name an unusual kind and now say "a second month". In 8 of them the order changed as well, and two name a kind they had left out: animal related in 78201 and welfare check in 78212.
 - The list under "Police calls" follows the same order, so the sentence and the list agree.
 - No rule changed. Which kinds are judged, and how, is as it was. This is which of them the sentence names, and in what order.
+
+### "Stood out"
+
+Decided November 28, 2026, by the owner: a kind of call one month outside its usual range is said to be outside it, in the site's own term, and a brief no longer says it "stood out".
+
+Tested over the same 33 months and 52 zips as the section above, with the same kinds taken as started by officers.
+
+| | October 2026 | All 33 months |
+| --- | --- | --- |
+| Briefs | 52 | 1,716 |
+| Whose opening said a kind of call stood out | 46 | 1,530 |
+| Kinds of call judged | 762 | 26,818 |
+| Of those, outside their usual range | 144 | 5,841 |
+
+- **Nearly every brief said it:** 89% of them. A brief judges about 16 kinds of call, and in any month about one judged kind in five is outside its range, 22%. Some of that is arithmetic. A usual range is the lowest and highest of 12 months, so a kind whose level never changed would still land outside it 2 months in 13.
+- **Most do not last.** Of the kinds a single month outside, 71% were back inside the same range the next month. 44% were less than two standard deviations from their own average, and 34% within 3 calls of their range.
+
+Whether a kind outside its range is still outside that same range a month later, per day, from the counts alone:
+
+| The kind is | Kinds | Still outside a month later |
+| --- | --- | --- |
+| Unusually high or low | 588 | 54% |
+| A single month outside | 5,109 | 29% |
+| ... and under 2 standard deviations from its average | 2,230 | 30% |
+| ... 2 to 3 | 1,628 | 25% |
+| ... 3 to 4 | 533 | 27% |
+| ... 4 or more | 718 | 39% |
+
+- **A bar was tested and not adopted.** An opening could name a single-month kind only from some distance out. From 4 standard deviations, 23 of the 52 October openings would name a kind, and 875 of the 1,716. But no line in the table separates the kinds that last from the ones that do not, so a bar would be a cutoff without a reason.
+- **Three ways were weighed.** Keep "stood out". Say what it is. Or say it with the normal part first: "16 of 22 kinds of call were inside their usual range. Of the other six, ...". The owner chose the second.
+
+| A brief said | It says now |
+| --- | --- |
+| "One kind of call stood out: 29 assist the public calls, below the usual 31 to 57." (78213) | "One kind of call was outside its usual range: 29 assist the public calls, below the usual 31 to 57." |
+| "Six kinds of call stood out. One was unusually low: ..." (78212) | "Six kinds of call were outside their usual range. One was unusually low: ..." |
+| "Four kinds of call stood out. The three furthest out: ..." (78214) | "Four kinds of call were outside their usual range. The three furthest out: ..." |
+| "No kind of call stood out. All 14 kinds with enough calls to judge were inside their usual range." (78213, June 2026) | "All 14 kinds of call with enough calls to judge were inside their usual range." |
+
+- Eight sentences changed, and nothing else: which kinds are named, their order and their figures are as they were.
+- The 78213 mockup's third sentence changed with it. It takes one more line, so that board is 26 px taller.
+- No rule changed.
 
 ### Built with
 
@@ -841,7 +883,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Six decisions are still open, and the twenty ticked ones are settled. Of the four older ones, the first three change what the site says; the last changes how it is built. The two left from November 27, 2026 are about what a brief's opening and its figures say.
+Five decisions are still open, and the twenty-one ticked ones are settled. Of the four older ones, the first three change what the site says; the last changes how it is built. The one left from November 27, 2026 is about a brief's figures.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -857,7 +899,7 @@ Six decisions are still open, and the twenty ticked ones are settled. Of the fou
 - [x] Does a month with flags also list the zips that are no longer unusual? Settled November 25, 2026: yes, every month. October 2026 has one, 78217, and its mockup now lists it under "No longer unusual". Found by the sentence templates.
 - [ ] Which zip lists define West Side, South Side and the other named sides?
 - [x] Which kinds of call does a brief's opening name when more than three stood out? Settled November 27, 2026: a kind that is unusually high or low first, then the furthest out of the rest, three in all. It had named the three furthest from their usual range, and in October 2026 that left a kind that was unusually low out of two openings, each of which named three kinds that were only one month outside: animal related in 78201 (15 calls) and welfare check in 78212 (144). Found by building all 52 briefs that day; the test over 33 months is under "Which kinds an opening names".
-- [ ] Is "stood out" the word for a kind of call one month outside its usual range? 46 of the 52 openings for October 2026 say a kind stood out, and 42 of the 144 kinds they count are within 3 calls of their range: 78209's 231 disturbance calls against a usual 234 to 296. Found the same day.
+- [x] Is "stood out" the word for a kind of call one month outside its usual range? Settled November 28, 2026: no. A brief says the kind was outside its usual range, the site's own term, and no more. 46 of the 52 openings for October 2026 said a kind stood out, and 42 of the 144 kinds they counted were within 3 calls of their range: 78209's 231 disturbance calls against a usual 234 to 296. Found November 27; the test is under "Stood out".
 - [ ] Is a zip's change from the same month last year a percent when that month had under 30? A type of offense gives the earlier count instead, and a zip too few to judge gives a typical month. A zip that is judged gives the percent whatever the earlier month held: 78235's brief shows "Up 242%", 82 offenses against 24, and 78252's opening says "up 20%", 30 against 25. Found the same day.
 - [x] Should every brief lay out its section on calls by month the same way? Settled November 26, 2026: yes. Every brief heads it "Police calls", like "Reported crime" before it, and gives the month's count, its usual range and the change from last year over the chart, as the 78239 mockup did. The 78213 mockup had headed it "Is this month unusual?" and left the totals to the five sentences above; it was changed to match. Found when one page was built for both.
 - [x] Are the summary sentences templated or model-written? Settled November 25, 2026: templated. No model writes a sentence when the site is built. The first draft of the templates is recorded under How it runs.
@@ -905,7 +947,7 @@ Zip 78213:
 - City non-emergency wait over the same 12 months: median 17:34, 90th percentile 66:18. The brief compares the two and does not rank zips.
 - Compared with the city: calls were down 17% from last October, against 5% citywide. Over 12 months they were 25,252 against 28,730 in the 12 before, down 12%, against 3% citywide. The typical wait is 12 seconds under the city's, which the brief calls about the same. Waits rest on 14,821 of the zip's 25,252 calls, 59%.
 - By type, with the minimum of 30 a month: theft was 49 against a usual 57 to 100, below its usual range, and assault was 46, inside 43 to 66. Fight calls (19, usual 7 to 13) average 9.3 a month and major crashes (45, usual 17 to 41) average 29.1. Both are small, and luck alone does each about 1 time in 140, so both are too few to judge and carry no label.
-- Kinds of call in October: 122 of the zip's 128 kinds have a row. One is outside its usual range: assist the public, 29 against a usual 31 to 57, below. Fourteen are inside. The first eight are disturbance (227, usual 187 to 253), 911 hang-up (211, 179 to 261), welfare check (100, 81 to 116), loud music (92, 51 to 106), minor crash (74, 43 to 92), suspicious person (65, 50 to 77), assault in progress (55, 48 to 65) and theft (54, 41 to 59). Four kinds officers start can be judged, and all are inside: traffic related (144, 129 to 228), on-site activity (132, 88 to 190), patrol-by (41, 27 to 58) and Crime Plan - High Visibility (0, 0 to 159). The other 103 are too few to judge, three of them kinds officers start. The brief's third sentence: "One kind of call stood out: 29 assist the public calls, below the usual 31 to 57."
+- Kinds of call in October: 122 of the zip's 128 kinds have a row. One is outside its usual range: assist the public, 29 against a usual 31 to 57, below. Fourteen are inside. The first eight are disturbance (227, usual 187 to 253), 911 hang-up (211, 179 to 261), welfare check (100, 81 to 116), loud music (92, 51 to 106), minor crash (74, 43 to 92), suspicious person (65, 50 to 77), assault in progress (55, 48 to 65) and theft (54, 41 to 59). Four kinds officers start can be judged, and all are inside: traffic related (144, 129 to 228), on-site activity (132, 88 to 190), patrol-by (41, 27 to 58) and Crime Plan - High Visibility (0, 0 to 159). The other 103 are too few to judge, three of them kinds officers start. The brief's third sentence: "One kind of call was outside its usual range: 29 assist the public calls, below the usual 31 to 57."
 - Patrol area: Central and North. 57% of the zip's records in the last 12 months are in Central and 39% in North.
 - October's 171 offenses were fewer than in any of the 24 months before it. The next fewest was February 2026, with 181.
 - By type over the last 12 months, with the 12 before: theft 848 and 898, down 6%; assault 654 and 629, up 4%; vandalism 299 and 367, down 19%; fraud 190 and 189, up 1%; vehicle theft 172 and 278, down 38%; drugs 126 and 125, up 1%; burglary 109 and 121, down 10%. Twenty types had a report in either year, 2,542 offenses in the last 12 months. Weapon law violations were 16 against 30, the smallest base that takes a percent: down 47%. Homicides were 5 against 1, and the brief gives both counts.

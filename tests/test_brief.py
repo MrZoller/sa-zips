@@ -247,7 +247,7 @@ class Brief78213(unittest.TestCase):
         self.assertEqual(self.page["opening"]["sentences"], [
             "Reported crime was low: 171 offenses, below the usual range of 197 to 265. One low month does not count as unusual.",
             "Police calls were normal: 2,041, inside the usual range of 1,993 to 2,453 and down 17% from last October, against 5% citywide.",
-            "One kind of call stood out: 29 assist the public calls, below the usual 31 to 57.",
+            "One kind of call was outside its usual range: 29 assist the public calls, below the usual 31 to 57.",
             "A typical non-emergency call waited 17 minutes. One in ten waited more than 68 minutes.",
             "Two of every three calls ended with no report written."])
 
