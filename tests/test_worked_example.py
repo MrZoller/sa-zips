@@ -599,7 +599,7 @@ class TheListOn78213(unittest.TestCase):
 
     def test_the_kinds_officers_start(self):
         self.assertEqual([(WORDS.call(kind.name)["label"], kind.ending.calls) for kind in self.listing.officers],
-                         [("Traffic related", 1_880), ("On-site activity", 1_489), ("Patrol-by", 504), ("Crime Plan - High Visibility", 411), ("Traffic stop", 89)])
+                         [("Traffic related", 1_880), ("On-site activity", 1_489), ("Patrol-by", 504), ("Crime plan, high visibility", 411), ("Traffic stop", 89)])
 
     def test_the_sentence_under_it(self):
         self.assertEqual(sentences.ended(WORDS, self.listing).text,
@@ -663,7 +663,7 @@ class KindsOfCallInOctober(unittest.TestCase):
     def test_78213_kinds_officers_start_are_listed_apart(self):
         got = self.listed["78213"].officers
         self.assertEqual(self.rows(got), [("Traffic related", 144, 129, 228), ("On-site activity", 132, 88, 190), ("Patrol-by", 41, 27, 58),
-                                          ("Crime Plan - High Visibility", 0, 0, 159)])
+                                          ("Crime plan, high visibility", 0, 0, 159)])
         self.assertEqual({kind.verdict.status for kind in got}, {rules.INSIDE})
 
     def test_78213_has_103_too_few_to_judge(self):

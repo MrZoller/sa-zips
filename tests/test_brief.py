@@ -287,10 +287,10 @@ class Brief78213(unittest.TestCase):
         rows = [(row["name"], row["count"], row["change"], row["width"]) for row in crime["types"]]
         self.assertEqual(rows[:8], [("Theft", "848", "down 6%", 100), ("Assault", "654", "up 4%", 77), ("Vandalism", "299", "down 19%", 35), ("Fraud", "190", "up 1%", 22),
                                     ("Vehicle theft", "172", "down 38%", 20), ("Drugs", "126", "up 1%", 15), ("Burglary", "109", "down 10%", 13),
-                                    ("Sex Offenses, Forcible", "47", "up 21%", 6)])
-        self.assertEqual(rows[8:11], [("Robbery", "28", "22 the year before", 3), ("Pornography/Obscene Material", "19", "23 the year before", 2),
-                                      ("Weapon Law Violations", "16", "down 47%", 2)])
-        self.assertIn(("Homicide Offenses", "5", "1 the year before", 1), rows)
+                                    ("Forcible sex offenses", "47", "up 21%", 6)])
+        self.assertEqual(rows[8:11], [("Robbery", "28", "22 the year before", 3), ("Pornography or obscene material", "19", "23 the year before", 2),
+                                      ("Weapons violations", "16", "down 47%", 2)])
+        self.assertIn(("Homicide", "5", "1 the year before", 1), rows)
         self.assertEqual(([row["more"] for row in crime["types"]], crime["types_show"]), ([False] * 8 + [True] * 12, "Show all 20 types"))
         self.assertEqual(crime["split"], "66% were property crimes, 28% were against people, and 7% were drug, weapon and similar offenses. Citywide the split is 65, 24 and 12.")
         self.assertEqual(crime["types_note"], "A change is given as a percent from 30 offenses the year before. From fewer, a few reports would swing it, so that year's count is given.")
@@ -475,7 +475,7 @@ class ThePages(unittest.TestCase):
         self.assertIn("Reported crime in October: 171 offenses. Usual range 197 to 265. Below its usual range. October had fewer reported offenses", text)
         types = next(line for line in text.split("\n") if line.startswith("Offenses by type over the last 12 months"))
         self.assertIn("Theft 848 (898); Assault 654 (629);", types)
-        self.assertIn("Homicide Offenses 5 (1);", types)                    # the two counts, and no percent of them
+        self.assertIn("Homicide 5 (1);", types)                    # the two counts, and no percent of them
         self.assertEqual(types.count(" ("), 20)
         self.assertIn("January through October, by year: 2023 3,342, 2024 3,013, 2025 2,271, 2026 2,077. Down 38% since 2023. Citywide the drop is 18%. "
                       "An offense report records a possible crime as first written up.", text)

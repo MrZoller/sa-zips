@@ -207,7 +207,7 @@ Eight limits had no reason and were removed the same day:
 - The chart of waits by hour was hidden whole when any hour had under 100 timed calls. It now shows every hour that has enough. The line itself was then tested and lowered to 50: 60 of the 63 zips with a wait get a chart, where 39 did.
 - That chart marked two hours in red. Red means unusually high and nothing else, so the slowest hour is now ink.
 - The section on calls on a brief, then headed "Is this month unusual?", judged seven groups of kinds of call, put together by hand for the 78213 mockup. Nothing said why these seven. It now judges and lists every kind the city defines. In 78213 in October 2026 that is 122 kinds, and one of them, assist the public, is below its usual range where the seven groups had shown nothing outside. The 78239 mockup had listed no kinds at all and now lists 104.
-- "By type, last 12 months" on a brief listed the seven types of offense that have a plain name. A name not yet written is not a reason. It now lists every type with a report in either year, behind the same fold: 20 in 78213. The rest keep the city's own name.
+- "By type, last 12 months" on a brief listed the seven types of offense that have a plain name. A name not yet written is not a reason. It now lists every type with a report in either year, behind the same fold: 20 in 78213. The rest kept the city's own name until every type was named on November 28, 2026.
 - The 78239 brief did not break reported crime down by type or by year, because the zip's crime is too few to judge, and had a section saying what it left out. A count over 12 months can be shown without judging the month. It now has both lists, as every brief does, and that section is gone.
 - The map on the 78213 mockup named four of the six zips that border it. The rule that places names had found no room for 78201 and 78231, which each share about four miles of border with it. A rule that finds no room is not a reason. Both are now named, by a rule reworked when every zip's map was drawn, and the script that draws a map stops if a bordering zip has no place.
 - The words under that map said the part left out was "mostly Castle Hills", and the foot of the page named Castle Hills alone. Balcones Heights is 1.4% of the zip and has its own police too. Every other city in a zip is now named.
@@ -492,7 +492,7 @@ Built November 25, 2026: a receipt for each zip a month flags on reported offens
 - **Then, in order:** which types were outside their own usual range this month, which of those were outside it last month as well, and which went the other way. Each is a template, filled from the same rule that judges a zip.
 - **"The two lowest months since the city's records begin"** appears only when it is true.
 - **Place notes.** A line such as "78216 holds the airport and a large mall" is written by hand, one zip at a time, and kept in the strings file. Only 78216 has one so far.
-- **Plain names.** Seven offense groups have the site's plain name. Any other keeps the city's own name until the table is finished.
+- **Plain names.** Seven offense groups had the site's plain name when this was built, and any other kept the city's own. The table was finished on November 28, 2026: "Plain names", below.
 - **The copy as text.** It is written beside the page, at /78216/2026-10/offenses.txt, and it is what the "Copy this receipt as text" button copies: the claim, the 12 months, the types, what was counted, the rule in one sentence, what to keep in mind, the source and the page's address.
 - **Share and print.** Share opens the phone's share sheet, or copies the link where there is none. Print opens the browser's print dialog, and a first print stylesheet drops the buttons and the navigation.
 - "Report a problem" leads to the About page until the project address is chosen.
@@ -509,7 +509,7 @@ Built November 25, 2026, as the first step of the zip brief: the two tables a br
 - The tests reproduce every wait and outcome figure on both brief mockups, and the worked example below. The whole city's table gives the city's 17:34 and 66:18. It is too large to pin. Its sum over the 12 months is pinned in its place, since November 26, 2026, and gives the same figures as a test.
 - Two figures were wrong and are corrected. The 78213 mockup said calls placed around 9 pm waited a typical 40 minutes. It is 39 minutes 29 seconds, so 39: the figure had been rounded twice. This spec and the methods mockup said about 4 in 10 calls cannot be timed. That was 78213's share. Citywide it is about half, as the data quirks now say, and the methods mockup gives the two parts: about 1 in 4 with no arrival recorded and about 3 in 10 started by an officer.
 - The engine gives no wait from under 100 timed calls, for a zip and for its emergency calls, and none for an hour of the day from under 50. It gives a kind of call its own row from 50 calls.
-- Added November 26, 2026, with the two decisions above. A third table, **starts** (`sazips/starts.py`), counts for the whole city how many calls of each kind an officer started. It is pinned whole: 153 kinds over 12 months. `outcomes.listing` builds a brief's list, and two new sentences say the hours and the list. 80 kinds of call have a plain name; the rest keep the city's own, among them the ones whose wording is unclear or should not be softened.
+- Added November 26, 2026, with the two decisions above. A third table, **starts** (`sazips/starts.py`), counts for the whole city how many calls of each kind an officer started. It is pinned whole: 153 kinds over 12 months. `outcomes.listing` builds a brief's list, and two new sentences say the hours and the list. 80 kinds of call had a plain name; the rest kept the city's own, among them the ones whose wording is unclear or should not be softened. Since November 28, 2026, 149 have one: "Plain names", below.
 - The two brief mockups show both decisions. The page itself is the next step.
 - Added November 26, 2026: `sazips/kinds.py` judges every kind of call in a zip and sorts it into the four parts of the list under "Police calls". Counts by kind and month are pinned for it for 78213 and 78239: 128 kinds and 118. The brief's sentence about kinds is now filled from that list. It had been filled from a file holding the mockup's seven groups, which is gone.
 
@@ -684,7 +684,7 @@ No rule changed, and no figure. A test holds each fix, and docs/sentences.md has
 Left as found, for the owner:
 
 - **Three questions about what a brief says** are added to the open questions: which kinds an opening names when more than three stood out, whether "stood out" is the word for one month outside, and whether a zip's change from last year is a percent when that month had under 30. The first was settled the same day and the other two the day after, in the next three sections.
-- **The city's own wording reaches the opening** of five briefs: "11 Rape calls", "20 Suicide In Progress calls", "29 Narcotic Laws calls", "7 Cutting In Progress calls" and "3 Accident Major Officer calls". 74 of the 154 kinds of call the 52 briefs list and 17 of the 24 types of offense have no plain name yet. The strings file kept the city's name wherever its meaning was unclear or should not be softened. Those names are the owner's to write.
+- **The city's own wording reaches the opening** of five briefs: "11 Rape calls", "20 Suicide In Progress calls", "29 Narcotic Laws calls", "7 Cutting In Progress calls" and "3 Accident Major Officer calls". 74 of the 154 kinds of call the 52 briefs list and 17 of the 24 types of offense have no plain name yet. The strings file kept the city's name wherever its meaning was unclear or should not be softened. Those names are the owner's to write. Written November 28, 2026: "Plain names", below. The count of five was short: the sentence on how calls end carried the city's wording in 20 more briefs.
 - **The chart's two newest months are black on a flagged brief**, with the status above them in red or navy. A receipt colors those bars. Neither mockup shows a flagged brief.
 
 ### Which kinds an opening names
@@ -799,6 +799,60 @@ Tested over the same 33 months and 52 zips as the two sections above.
 - A month set against none the year before still says nothing of last year in its opening. Its figure had read "No calls then", under "Reported crime" as well. It now gives the count, 0. No brief on record has one.
 - Calls follow the same line: the sentence, the figure, and the table beside the city, which says "too few" for the zip. No brief on record reaches it.
 - What counts as unusual did not change.
+
+### Plain names
+
+Decided November 28, 2026, by the owner, name by name: 69 kinds of call and 17 types of offense get the site's plain name. With the 80 and 7 written before, 149 of the 154 kinds of call on October's 52 briefs have one, and all 24 types of offense. The names live in `sazips/strings/en.toml` and nowhere else.
+
+A draft put each name in one of four groups, with how a count of it would read, made by the site's own templates. The owner approved the plain ones together and went through the other 35.
+
+| | Kinds of call | Types of offense |
+| --- | --- | --- |
+| Plain: the city's words respelled | 43 | 13 |
+| A short form read out | 14 | 1 |
+| Kept in the city's words | 7 | 3 |
+| Unclear: tidied only, or left as it is | 10 | 0 |
+
+- **The city's wording was in 25 sentences of 22 briefs, not five.** Five openings named a kind in the city's words. The sentence on how calls end did too, and the reading of November 27 had not counted it: "DOA" was the kind most likely to lead to a written report in 19 briefs, "Sexual Offense-Child" in one, and "Holdup Alarm Res In Progress" the least likely in one.
+- **Small letters and the patterns already there.** "Bomb threat", "Grass fire". A weapon follows "Disturbance with a gun": "Family disturbance with a gun", "Fight with a knife".
+- **A sensitive word is not softened.** "Rape", "Suicide", "Suicide in progress" and "Sexual offense against a child" keep the city's words. A count reads "11 calls reporting a rape" and "20 calls about a suicide in progress", because a call is not a confirmed crime.
+- **A long name says its count the same way:** "3 calls about a major crash involving an officer".
+- **A short form is read out where a source or its standard meaning supports it.** DOA is "dead on arrival", said as "Death": it does not say how the person died. CRT is SAPD's [Crisis Response Team](https://www.ksat.com/news/local/2019/11/25/changes-to-sapd-crisis-response-team-address-domestic-violence-epidemic), which follows up on family violence cases. "Crime Plan - High Visibility" is the [hot-spot policing](https://sanantonioreport.org/city-rolls-out-violent-crime-reduction-plan/) of the city's Violent Crime Reduction Plan. "Cutting" is said as "Stabbing or cutting". [SAPD's calls page](https://webapp3.sanantonio.gov/policecalls/FAQ.aspx) spells several short forms out, and those spellings are used.
+- **A type of offense keeps the FBI's group.** "Homicide", not "murder": the group also holds negligent manslaughter and justifiable homicide. "Forcible sex offenses" and "Pornography or obscene material" are not softened.
+- **Five kinds are left as the city writes them**, because nothing found says what they mean: "ALARMS DOTL", "ALARMS FORCED", "Austin-Pot Threat Life/Prop", "Austin-Threat to Life" and "SAFD CALLTAKER ACA". Each is listed in one or two briefs and had no call in October 2026. A guess does not go on the site.
+
+Seventeen names wait on an answer from SAPD. A reading still unconfirmed at launch goes back to the city's wording.
+
+| The city's name | The site's name | Not confirmed |
+| --- | --- | --- |
+| Accident Major Officer, Accident Minor Officer | Major crash involving an officer, Minor crash involving an officer | That "Officer" means an officer was in the crash |
+| Holdup Alarm Res In Progress | Home holdup alarm in progress | "Res" as residential |
+| Officer EMS In Trouble in Pro | Officer or EMS in trouble in progress | Who "EMS" is: read as an ambulance crew |
+| Disturbance Child Protect Serv | Disturbance, Child Protective Services | What kind of disturbance |
+| AOA INSPECTION | Air operations area inspection | AOA as the airfield side of an airport |
+| INSPECTION PRIM GATE | Primary gate inspection | "Prim" as primary |
+| SAPD Call - Emerg, SAPD Call - NonEmerg | SAPD emergency call, SAPD non-emergency call | What they cover. In all 52 briefs, with 514 and 147 calls in October |
+| Crime Plan - Proactive | Crime plan, proactive | What "proactive" covers |
+| Move to Another Location | Move to another location | What it records |
+| C-Ordinance Viol | C-ordinance violation | What the "C" stands for |
+| The five left as the city writes them | The same | What they mean |
+
+- **"C-Ordinance Viol" was checked twice.** The owner brought an answer that read the "C" as a clearance code or a Class C misdemeanor. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf) has codes C01 to C22, but they record how a call was cleared, which is another field, and it names no kind of call with a C and "ordinance". A 2021 [UTSA study](https://www.sanantonio.gov/Portals/47/Files/UTSA-Report-20201-04.pdf?ver=2021-05-06-121643-027) for the city spells the kind "C-Ordinance Violation". The city's file holds 60 such calls since January 2023, against 3,000 to 4,300 a year of "Ordinance Violation". So "Viol" is spelled out and the "C" stays unexplained.
+- **A receipt's sentence took one singular name.** "Drug offenses" alone would have read "Drug offenses was below its usual range". A plural name now takes "were" and "their", and "They were ..." in the line about last month. Five names are marked plural: drug offenses, forcible sex offenses, nonforcible sex offenses, weapons violations and stolen property offenses.
+
+| A brief said | It says now |
+| --- | --- |
+| "The kind most likely to lead to a written report was DOA, at 98%." (78205) | "The kind most likely to lead to a written report was death, at 98%." |
+| "11 Rape calls, above the usual 0 to 6" (78217) | "11 calls reporting a rape, above the usual 0 to 6" |
+| "20 Suicide In Progress calls, above the usual 2 to 10" (78245) | "20 calls about a suicide in progress, above the usual 2 to 10" |
+| "29 Narcotic Laws calls" (78229) | "29 drug calls" |
+| "7 Cutting In Progress calls" (78233) | "7 calls about a stabbing or cutting in progress" |
+| "3 Accident Major Officer calls, where there are usually none" (78232) | "3 calls about a major crash involving an officer, where there are usually none" |
+
+- All 52 briefs were rebuilt. Every line that changed keeps its figures, and the order of every list is as it was: only names changed. No receipt changed.
+- Nothing overflows at 320, 360, 375 or 390 px. A long name wraps inside its row.
+- Three names show on the mockups: "Forcible sex offenses" and "Crime plan, high visibility" on 78213's, and "Forgery and counterfeiting" on 78239's. That last one is too long for one line beside its figures, so the figures drop to a line of their own, as the site's rows have done since November 27. The mockups' rows now do the same, and 78239's board is 16 px taller.
+- No rule changed.
 
 ### Built with
 
@@ -919,7 +973,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Four decisions are still open, and the twenty-two ticked ones are settled. The first three change what the site says; the last changes how it is built.
+Six questions are still open, and the twenty-two ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. The two newest came with the plain names on November 28, 2026.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -947,6 +1001,8 @@ Four decisions are still open, and the twenty-two ticked ones are settled. The f
 - [x] Who reviews the Spanish wording before it goes live? Settled November 25, 2026: no fluent reviewer is available. An AI model writes the strings, Google Translate turns them back into English as an independent check, and the Spanish pages are labeled as a translation that invites corrections.
 - [x] Does the postmark sit in the masthead, with the month of the edition in its middle? Settled November 25, 2026: yes on the front page, and the plain cut sits beside the name in every other page's top strip.
 - [x] Should "too few to judge" be decided per measure? 78239 averages 25 offenses a month but 295 calls, with 2,326 timed calls in the last 12 months. The page-level rule hides its waits and call outcomes.
+- [ ] What do the 17 names that wait on SAPD mean? Seven are readings of a short form and ten have no reading at all: the table is under "Plain names". Ask SAPD before launch. A reading still unconfirmed then goes back to the city's wording.
+- [ ] Does a brief that names suicide calls carry the 988 line? 78245's opening for October 2026 says "20 calls about a suicide in progress". Raised with the plain names and left for the owner.
 
 ## Worked example: October 2026
 
@@ -983,7 +1039,7 @@ Zip 78213:
 - City non-emergency wait over the same 12 months: median 17:34, 90th percentile 66:18. The brief compares the two and does not rank zips.
 - Compared with the city: calls were down 17% from last October, against 5% citywide. Over 12 months they were 25,252 against 28,730 in the 12 before, down 12%, against 3% citywide. The typical wait is 12 seconds under the city's, which the brief calls about the same. Waits rest on 14,821 of the zip's 25,252 calls, 59%.
 - By type, with the minimum of 30 a month: theft was 49 against a usual 57 to 100, below its usual range, and assault was 46, inside 43 to 66. Fight calls (19, usual 7 to 13) average 9.3 a month and major crashes (45, usual 17 to 41) average 29.1. Both are small, and luck alone does each about 1 time in 140, so both are too few to judge and carry no label.
-- Kinds of call in October: 122 of the zip's 128 kinds have a row. One is outside its usual range: assist the public, 29 against a usual 31 to 57, below. Fourteen are inside. The first eight are disturbance (227, usual 187 to 253), 911 hang-up (211, 179 to 261), welfare check (100, 81 to 116), loud music (92, 51 to 106), minor crash (74, 43 to 92), suspicious person (65, 50 to 77), assault in progress (55, 48 to 65) and theft (54, 41 to 59). Four kinds officers start can be judged, and all are inside: traffic related (144, 129 to 228), on-site activity (132, 88 to 190), patrol-by (41, 27 to 58) and Crime Plan - High Visibility (0, 0 to 159). The other 103 are too few to judge, three of them kinds officers start. The brief's third sentence: "One kind of call was outside its usual range: 29 assist the public calls, below the usual 31 to 57."
+- Kinds of call in October: 122 of the zip's 128 kinds have a row. One is outside its usual range: assist the public, 29 against a usual 31 to 57, below. Fourteen are inside. The first eight are disturbance (227, usual 187 to 253), 911 hang-up (211, 179 to 261), welfare check (100, 81 to 116), loud music (92, 51 to 106), minor crash (74, 43 to 92), suspicious person (65, 50 to 77), assault in progress (55, 48 to 65) and theft (54, 41 to 59). Four kinds officers start can be judged, and all are inside: traffic related (144, 129 to 228), on-site activity (132, 88 to 190), patrol-by (41, 27 to 58) and crime plan, high visibility (0, 0 to 159). The other 103 are too few to judge, three of them kinds officers start. The brief's third sentence: "One kind of call was outside its usual range: 29 assist the public calls, below the usual 31 to 57."
 - Patrol area: Central and North. 57% of the zip's records in the last 12 months are in Central and 39% in North.
 - October's 171 offenses were fewer than in any of the 24 months before it. The next fewest was February 2026, with 181.
 - By type over the last 12 months, with the 12 before: theft 848 and 898, down 6%; assault 654 and 629, up 4%; vandalism 299 and 367, down 19%; fraud 190 and 189, up 1%; vehicle theft 172 and 278, down 38%; drugs 126 and 125, up 1%; burglary 109 and 121, down 10%. Twenty types had a report in either year, 2,542 offenses in the last 12 months. Weapon law violations were 16 against 30, the smallest base that takes a percent: down 47%. Homicides were 5 against 1, and the brief gives both counts.

@@ -246,8 +246,16 @@ class HowKindsOfCallEnd(unittest.TestCase):
         self.assertIn("The least likely was disturbance, at 24%.", sentences.ended(WORDS, self.listing(kinds, {"Patrol By"})).text)
 
     def test_a_kind_with_no_plain_name_keeps_the_citys_own(self):
-        line = sentences.ended(WORDS, self.listing({"SAPD Call - Emerg": (60, 40), "DWI": (30, 70)}))
-        self.assertIn("was SAPD Call - Emerg, at 60%. The least likely was DWI, at 30%.", line.text)
+        # Five kinds have none: nothing found says what they mean (docs/spec.md, "Plain names").
+        line = sentences.ended(WORDS, self.listing({"SAFD CALLTAKER ACA": (60, 40), "DWI": (30, 70)}))
+        self.assertIn("was SAFD CALLTAKER ACA, at 60%. The least likely was DWI, at 30%.", line.text)
+
+    def test_a_kind_named_with_care_reads_whole_in_the_sentence(self):
+        # 19 of October 2026's 52 briefs said "was DOA, at ...". 78220's said "was Sexual Offense-Child".
+        line = sentences.ended(WORDS, self.listing({"DOA": (98, 2), "Sexual Offense-Child": (91, 9), "Holdup Alarm Res In Progress": (2, 98)}))
+        self.assertIn("was death, at 98%. The least likely was home holdup alarm in progress, at 2%.", line.text)
+        line = sentences.ended(WORDS, self.listing({"Sexual Offense-Child": (91, 9), "Burglary Alarm": (3, 97)}))
+        self.assertIn("was sexual offense against a child, at 91%.", line.text)
 
     def test_with_one_kind_only_the_whole_is_given(self):
         line = sentences.ended(WORDS, self.listing({"Disturbance": (24, 76), "Fight": (5, 5)}))
@@ -269,7 +277,14 @@ class HowKindsOfCallEnd(unittest.TestCase):
         self.assertEqual(WORDS.call("911 Hang Up"), {"label": "911 hang-up", "said": "911 hang-up",
                                                      "counted": {"one": "{count} hang-up call to 911", "many": "{count} hang-up calls to 911"}})
         self.assertEqual(WORDS.call("DWI"), {"label": "DWI", "said": "DWI"})
-        self.assertEqual(WORDS.call("CRT Follow Up"), {"label": "CRT Follow Up", "said": "CRT Follow Up"})
+        self.assertEqual(WORDS.call("CRT Follow Up"), {"label": "Crisis Response Team follow-up", "said": "Crisis Response Team follow-up"})
+        self.assertEqual(WORDS.call("ALARMS DOTL"), {"label": "ALARMS DOTL", "said": "ALARMS DOTL"})      # no row: the city's own name
+        self.assertEqual(WORDS.call("Rape"), {"label": "Rape", "said": "rape", "counted": {"one": "{count} call reporting a rape", "many": "{count} calls reporting a rape"}})
+        named = WORDS.raw("names.calls")
+        self.assertEqual(len(named), 149)
+        for left_alone in ("ALARMS DOTL", "ALARMS FORCED", "Austin-Pot Threat Life/Prop", "Austin-Threat to Life", "SAFD CALLTAKER ACA"):
+            self.assertNotIn(left_alone, named)
+        self.assertEqual(len({name["label"] for name in named.values()}), len(named))      # no two kinds share a label
         self.assertEqual((WORDS.hour(0), WORDS.hour(12), WORDS.hour(23)), ("12 am", "12 pm", "11 pm"))
 
 
@@ -321,7 +336,8 @@ class AKindOfCallInASentence(unittest.TestCase):
         # 78232's opening read "3 Accident Major Officer calls, above the usual 0 to 0".
         new = made_up([0] * 12, 2, 3)
         self.assertEqual((new.status, new.this.usual_low, new.this.usual_high), (rules.ABOVE, 0, 0))
-        self.assertEqual(self.said(("Accident Major Officer", new)), "One kind of call was outside its usual range: 3 Accident Major Officer calls, where there are usually none.")
+        self.assertEqual(self.said(("Accident Major Officer", new)),
+                         "One kind of call was outside its usual range: 3 calls about a major crash involving an officer, where there are usually none.")
         twice = made_up([0] * 12, 61, 81)
         self.assertEqual(twice.status, rules.HIGH)
         self.assertEqual(self.said(("Wrong Way Driver", twice)),
@@ -338,7 +354,7 @@ class AKindOfCallInASentence(unittest.TestCase):
     def test_the_three_read_together(self):
         self.assertEqual(self.said(("Violation of Protective Order", made_up(self.VARIED, 6, 1)), ("Accident Major Officer", made_up([0] * 12, 2, 3)),
                                    ("911 Hang Up", made_up([450, 520, 573, 400, 390, 480, 500, 510, 470, 430, 560, 540], 380, 328))),
-                         "Three kinds of call were outside their usual range: 3 Accident Major Officer calls, where there are usually none; "
+                         "Three kinds of call were outside their usual range: 3 calls about a major crash involving an officer, where there are usually none; "
                          "328 hang-up calls to 911, below the usual 390 to 592; and 1 protective order violation call, below the usual 6 to 23.")
 
 
@@ -558,6 +574,43 @@ class APercentNeedsThirtyLastYear(unittest.TestCase):
         table = WORDS.raw("ui.brief.city")
         self.assertEqual([sentences.beside_city(table, now, before) for now, before in ((36, 30), (36, 29), (36, 0), (36, None), (30, 30))],
                          ["up 20%", "too few", "too few", "no record", "level"])
+
+
+class APluralNameTakesAPluralVerb(unittest.TestCase):
+    """A receipt names the types of offense that moved. One type "was below its usual range"; a type whose name is a
+    plural "were below their usual range". The sentence had been written for one singular name, so "Drug offenses"
+    alone would have read "Drug offenses was below its usual range". Fixed with the plain names, November 28, 2026.
+    """
+
+    ZIP = [200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310]
+    TYPE = [40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62]
+
+    def said(self, zip_counts: tuple, *types) -> str:
+        return " ".join(line.text for line in sentences.drove(WORDS, made_up(self.ZIP, *zip_counts), [(name, made_up(self.TYPE, *counts)) for name, counts in types]))
+
+    def test_one_plural_name(self):
+        self.assertEqual(self.said((150, 140), ("Drug/Narcotics Offenses", (20, 18))),
+                         "No one type accounts for most of the drop. Drug offenses were below their usual range in October. "
+                         "They were below their usual range in September as well.")
+
+    def test_one_singular_name_reads_as_before(self):
+        self.assertEqual(self.said((150, 140), ("Larceny/Theft Offenses", (20, 18))),
+                         "No one type accounts for most of the drop. Theft was below its usual range in October. It was below its usual range in September as well.")
+
+    def test_a_plural_name_that_went_the_other_way(self):
+        self.assertEqual(self.said((360, 370), ("Sex Offenses, Forcible", (80, 85)), ("Stolen Property Offenses", (20, 18))),
+                         "No one type accounts for most of the rise. Forcible sex offenses were above their usual range in October. "
+                         "They were above their usual range in September as well. Stolen property offenses went the other way in October, below their usual range.")
+
+    def test_one_plural_name_of_two_was_outside_last_month_too(self):
+        self.assertTrue(self.said((150, 140), ("Larceny/Theft Offenses", (50, 30)), ("Drug/Narcotics Offenses", (20, 18)))
+                        .endswith("Drug offenses were below their usual range in September as well."))
+
+    def test_which_names_are_plural(self):
+        offenses = WORDS.raw("names.offenses")
+        self.assertEqual(sorted(offense["said"] for offense in offenses.values() if offense.get("plural")),
+                         ["drug offenses", "forcible sex offenses", "nonforcible sex offenses", "stolen property offenses", "weapons violations"])
+        self.assertEqual(len(offenses), 24)                # every group the city defines
 
 
 class TheStringsFile(unittest.TestCase):

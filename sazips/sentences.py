@@ -338,17 +338,19 @@ def drove(words: Words, v: rules.Verdict, types: list) -> list:
     most = 2 * gap(top, side) > gap(v, side) > 0
     lines = [words.line(f"receipt.types.most.{side}", type=words.offense(top_name)["said"]) if most
              else words.line(f"receipt.types.most.{side}_none")]
+    # One type takes "was" and "its". Two or more take "were" and "their", and so does one whose name is a plural.
+    single = lambda names: len(names) == 1 and not words.offense(names[0]).get("plural")
     outside = [name for name, t in judged if t.status in toward]
     if outside:
-        lines.append(words.line(f"receipt.types.outside.{side}.{'one' if len(outside) == 1 else 'other'}", Types=said(outside), month=month))
+        lines.append(words.line(f"receipt.types.outside.{side}.{'one' if single(outside) else 'other'}", Types=said(outside), month=month))
         before = [name for name, t in judged if t.status in toward and t.last.side == toward[0]]
         if before:
-            key = ("it" if len(outside) == 1 else "both" if len(outside) == 2 else "all") if len(before) == len(outside) else \
-                  ("one" if len(before) == 1 else "other")
+            key = (("it" if single(outside) else "they") if len(outside) == 1 else "both" if len(outside) == 2 else "all") if len(before) == len(outside) else \
+                  ("one" if single(before) else "other")
             lines.append(words.line(f"receipt.types.before.{side}.{key}", Types=said(before), count=words.count(len(before)), last_month=last_month))
     against = [name for name, t in judged if t.status in away]
     if against:
-        lines.append(words.line(f"receipt.types.against.{side}.{'one' if len(against) == 1 else 'other'}", Types=said(against), month=month))
+        lines.append(words.line(f"receipt.types.against.{side}.{'one' if single(against) else 'other'}", Types=said(against), month=month))
     return lines
 
 
