@@ -577,6 +577,7 @@ low_none = "No one type accounts for most of the drop."
 high_none = "No one type accounts for most of the rise."
 
 # The types that were outside their own usual range on the same side as the zip.
+# `one` is one type whose name takes a singular verb. A plural name alone ("Drug offenses") takes `other`.
 [receipt.types.outside.low]
 one = "{Types} was below its usual range in {month}."
 other = "{Types} were below their usual range in {month}."
@@ -588,6 +589,7 @@ other = "{Types} were above their usual range in {month}."
 # Which of those were outside their range last month as well.
 [receipt.types.before.low]
 it = "It was below its usual range in {last_month} as well."
+they = "They were below their usual range in {last_month} as well."
 both = "Both were below their usual range in {last_month} as well."
 all = "All {count} were below their usual range in {last_month} as well."
 one = "{Types} was below its usual range in {last_month} as well."
@@ -595,6 +597,7 @@ other = "{Types} were below their usual range in {last_month} as well."
 
 [receipt.types.before.high]
 it = "It was above its usual range in {last_month} as well."
+they = "They were above their usual range in {last_month} as well."
 both = "Both were above their usual range in {last_month} as well."
 all = "All {count} were above their usual range in {last_month} as well."
 one = "{Types} was above its usual range in {last_month} as well."
@@ -643,8 +646,9 @@ address = "This receipt: {address}"
 [places]
 "78216" = "78216 holds the airport and a large mall, so its counts reflect visitors as much as residents."
 
-# The site's plain names for the city's offense groups: as a label, and inside a sentence.
-# These are the first rows. A group with no row here keeps the city's own name.
+# The site's plain names for the city's offense groups: as a label, and inside a sentence. Every group the city
+# defines has a row, approved by the owner on November 28, 2026. `plural` marks a name that takes a plural verb:
+# "Drug offenses were below their usual range", not "was below its".
 [names.offenses."Larceny/Theft Offenses"]
 label = "Theft"
 said = "theft"
@@ -663,27 +667,112 @@ said = "fraud"
 [names.offenses."Drug/Narcotics Offenses"]
 label = "Drugs"
 said = "drug offenses"
+plural = true
 [names.offenses."Breaking & Entering"]
 label = "Burglary"
 said = "burglary"
+[names.offenses."Sex Offenses, Forcible"]
+label = "Forcible sex offenses"
+said = "forcible sex offenses"
+plural = true
+[names.offenses."Weapon Law Violations"]
+label = "Weapons violations"
+said = "weapons violations"
+plural = true
+[names.offenses."Robbery"]
+label = "Robbery"
+said = "robbery"
+[names.offenses."Counterfeiting/Forgery"]
+label = "Forgery and counterfeiting"
+said = "forgery and counterfeiting"
+[names.offenses."Pornography/Obscene Material"]
+label = "Pornography or obscene material"
+said = "pornography or obscene material"
+[names.offenses."Stolen Property Offenses"]
+label = "Stolen property"
+said = "stolen property offenses"
+plural = true
+[names.offenses."Embezzlement"]
+label = "Embezzlement"
+said = "embezzlement"
+[names.offenses."Extortion/Blackmail"]
+label = "Extortion or blackmail"
+said = "extortion or blackmail"
+[names.offenses."Animal Cruelty"]
+label = "Animal cruelty"
+said = "animal cruelty"
+[names.offenses."Homicide Offenses"]
+label = "Homicide"
+said = "homicide"
+[names.offenses."Kidnapping/Abduction"]
+label = "Kidnapping or abduction"
+said = "kidnapping or abduction"
+[names.offenses."Arson"]
+label = "Arson"
+said = "arson"
+[names.offenses."Prostitution Offenses"]
+label = "Prostitution"
+said = "prostitution"
+[names.offenses."Human Trafficking"]
+label = "Human trafficking"
+said = "human trafficking"
+[names.offenses."Bribery"]
+label = "Bribery"
+said = "bribery"
+[names.offenses."Gambling Offenses"]
+label = "Gambling"
+said = "gambling"
+[names.offenses."Sex Offenses, Nonforcible"]
+label = "Nonforcible sex offenses"
+said = "nonforcible sex offenses"
+plural = true
 
 # The site's plain names for the city's kinds of call ("Problem" in the calls file): a label for a row, and how
-# a sentence says it. With no `said`, a sentence uses the label with a small first letter. A kind with no row here
-# keeps the city's own name. That is so where the city's wording is unclear to us or should not be softened:
-# "Crime Plan - High Visibility", "CRT Follow Up", "SAPD Call - Emerg", "DOA", "Suicide In Progress" and others.
-# A sentence sets a name inside a list, so `said` has no comma. A name that starts with a number says how a count
-# of it reads, since "328 911 hang-up calls" reads as one figure.
+# a sentence says it. With no `said`, a sentence uses the label with a small first letter. A sentence sets a name
+# inside a list, so `said` has no comma. `counted` says how a count of it reads where "N <name> calls" would not do:
+# a name that starts with a number ("328 911 hang-up calls" reads as one figure), a long name ("3 calls about a
+# major crash involving an officer"), and a kind that is a crime only if confirmed ("11 calls reporting a rape").
+# Every name here was approved by the owner on November 28, 2026: docs/spec.md, "Plain names". A new one is the
+# owner's to approve. Five kinds have no row and keep the city's own name, because nothing found says what they mean:
+# "ALARMS DOTL", "ALARMS FORCED", "Austin-Pot Threat Life/Prop", "Austin-Threat to Life" and "SAFD CALLTAKER ACA".
+# Seventeen names wait on an answer from SAPD, listed in the spec; a reading still unconfirmed at launch goes back
+# to the city's wording.
 [names.calls."911 Hang Up"]
 label = "911 hang-up"
 counted = { one = "{count} hang-up call to 911", many = "{count} hang-up calls to 911" }
+[names.calls."ALARMS"]
+label = "Alarm"
+[names.calls."ALARMS CHECKPOINT"]
+label = "Checkpoint alarm"
+[names.calls."ALARMS FIRE"]
+label = "Fire alarm"
+[names.calls."AOA INSPECTION"]
+label = "Air operations area inspection"
+[names.calls."ARSON RESPONSE"]
+label = "Arson response"
+[names.calls."ASSIST EMS"]
+label = "Assist EMS"
+said = "assist EMS"
+[names.calls."ASSIST LEO"]
+label = "Assist law enforcement"
+[names.calls."ASSIST OUTSIDE AGENCY"]
+label = "Assist an outside agency"
 [names.calls."Abandoned Vehicle"]
 label = "Abandoned vehicle"
 [names.calls."Accident Major"]
 label = "Major crash"
+[names.calls."Accident Major Officer"]
+label = "Major crash involving an officer"
+counted = { one = "{count} call about a major crash involving an officer", many = "{count} calls about a major crash involving an officer" }
 [names.calls."Accident Minor"]
 label = "Minor crash"
+[names.calls."Accident Minor Officer"]
+label = "Minor crash involving an officer"
+counted = { one = "{count} call about a minor crash involving an officer", many = "{count} calls about a minor crash involving an officer" }
 [names.calls."Accident Private Property"]
 label = "Crash on private property"
+[names.calls."Animal Bite"]
+label = "Animal bite"
 [names.calls."Animal Bite in Progress"]
 label = "Animal bite in progress"
 [names.calls."Animal Related"]
@@ -706,10 +795,34 @@ label = "Burglar alarm"
 label = "Vehicle break-in"
 [names.calls."Burglary Vehicle In Progress"]
 label = "Vehicle break-in in progress"
+[names.calls."C-Ordinance Viol"]
+label = "C-ordinance violation"
+said = "C-ordinance violation"
+[names.calls."CRT Follow Up"]
+label = "Crisis Response Team follow-up"
+said = "Crisis Response Team follow-up"
+[names.calls."Child Locked in Vehicle"]
+label = "Child locked in a vehicle"
+counted = { one = "{count} call about a child locked in a vehicle", many = "{count} calls about a child locked in a vehicle" }
+[names.calls."Crime Plan - High Visibility"]
+label = "Crime plan, high visibility"
+said = "high-visibility crime plan"
+[names.calls."Crime Plan - Proactive"]
+label = "Crime plan, proactive"
+said = "proactive crime plan"
 [names.calls."Criminal Mischief"]
 label = "Criminal mischief"
 [names.calls."Criminal Mischief In Progres"]
 label = "Criminal mischief in progress"
+[names.calls."Cutting"]
+label = "Stabbing or cutting"
+counted = { one = "{count} call about a stabbing or cutting", many = "{count} calls about a stabbing or cutting" }
+[names.calls."Cutting In Progress"]
+label = "Stabbing or cutting in progress"
+counted = { one = "{count} call about a stabbing or cutting in progress", many = "{count} calls about a stabbing or cutting in progress" }
+[names.calls."DOA"]
+label = "Death"
+counted = { one = "{count} call about a death", many = "{count} calls about a death" }
 [names.calls."DWI"]
 label = "DWI"
 said = "DWI"
@@ -721,26 +834,59 @@ label = "Disturbance with a gun"
 label = "Disturbance with a knife"
 [names.calls."Disturbance Barking Dog"]
 label = "Barking dog"
+[names.calls."Disturbance Child Protect Serv"]
+label = "Disturbance, Child Protective Services"
+said = "Child Protective Services disturbance"
 [names.calls."Disturbance Family"]
 label = "Family disturbance"
+[names.calls."Disturbance Family Gun Inv"]
+label = "Family disturbance with a gun"
+[names.calls."Disturbance Family Knife Inv"]
+label = "Family disturbance with a knife"
 [names.calls."Disturbance Fireworks"]
 label = "Fireworks"
 [names.calls."Disturbance Loud Music"]
 label = "Loud music"
 [names.calls."Disturbance Neighbor"]
 label = "Neighbor disturbance"
+[names.calls."Disturbance Neighbor Gun Inv"]
+label = "Neighbor disturbance with a gun"
+[names.calls."Disturbance Neighbor Knife In"]
+label = "Neighbor disturbance with a knife"
+[names.calls."Drowning"]
+label = "Drowning"
 [names.calls."Drunk"]
 label = "Drunk person"
 [names.calls."Family Violence"]
 label = "Family violence"
+[names.calls."Family Violence Gun Inv"]
+label = "Family violence with a gun"
+[names.calls."Family Violence Knife Inv"]
+label = "Family violence with a knife"
 [names.calls."Fight"]
 label = "Fight"
+[names.calls."Fight Gun Involved"]
+label = "Fight with a gun"
+[names.calls."Fight Knife Involved"]
+label = "Fight with a knife"
 [names.calls."Fire"]
 label = "Fire"
+[names.calls."Fire Only-Grass"]
+label = "Grass fire"
 [names.calls."Forgery"]
 label = "Forgery"
+[names.calls."Forgery In Progress"]
+label = "Forgery in progress"
+[names.calls."Graffiti In Progress"]
+label = "Graffiti in progress"
+[names.calls."High Water"]
+label = "High water"
+[names.calls."High Water Rescue"]
+label = "High-water rescue"
 [names.calls."Holdup Alarm In Progress"]
 label = "Holdup alarm in progress"
+[names.calls."Holdup Alarm Res In Progress"]
+label = "Home holdup alarm in progress"
 [names.calls."Homeless Camp"]
 label = "Homeless camp"
 [names.calls."Homeless Related"]
@@ -749,12 +895,26 @@ label = "Homeless related"
 label = "Homeless welfare check"
 [names.calls."ID Theft"]
 label = "Identity theft"
+[names.calls."INSPECTION PERIMETER"]
+label = "Perimeter inspection"
+[names.calls."INSPECTION PRIM GATE"]
+label = "Primary gate inspection"
+[names.calls."INSPECTION RANDOM ID"]
+label = "Random ID inspection"
+said = "random ID inspection"
 [names.calls."Information"]
 label = "Information"
 [names.calls."Injured/Sick Person"]
 label = "Injured or sick person"
+[names.calls."Internet Predator"]
+label = "Internet predator"
+[names.calls."K9 SWEEP"]
+label = "K-9 sweep"
+said = "K-9 sweep"
 [names.calls."Lewd Conduct"]
 label = "Lewd conduct"
+[names.calls."Liquor Law Violation"]
+label = "Liquor law violation"
 [names.calls."Mental Health Disturbance"]
 label = "Mental health disturbance"
 [names.calls."Mental Health In Progress"]
@@ -770,10 +930,22 @@ label = "Missing person, endangered"
 said = "endangered missing person"
 [names.calls."Missing Person/Runaway"]
 label = "Missing person or runaway"
+[names.calls."Move to Another Location"]
+label = "Move to another location"
+[names.calls."Narcotic Laws"]
+label = "Drugs"
+said = "drug"
+[names.calls."Officer EMS In Trouble in Pro"]
+label = "Officer or EMS in trouble in progress"
+said = "officer or EMS in trouble in progress"
+[names.calls."Officer In Trouble In Progres"]
+label = "Officer in trouble in progress"
 [names.calls."On Site Activity"]
 label = "On-site activity"
 [names.calls."Ordinance Violation"]
 label = "Ordinance violation"
+[names.calls."Overdose"]
+label = "Overdose"
 [names.calls."Overdose In Progress"]
 label = "Overdose in progress"
 [names.calls."PARKING INSPECTION"]
@@ -790,8 +962,42 @@ label = "Found property"
 label = "Lost property"
 [names.calls."Prowler"]
 label = "Prowler"
+[names.calls."Rape"]
+label = "Rape"
+counted = { one = "{count} call reporting a rape", many = "{count} calls reporting a rape" }
+[names.calls."Rape In Progress"]
+label = "Rape in progress"
+counted = { one = "{count} call reporting a rape in progress", many = "{count} calls reporting a rape in progress" }
 [names.calls."Recovered Stolen Property"]
 label = "Recovered stolen property"
+[names.calls."Robbery"]
+label = "Robbery"
+[names.calls."Robbery In Progress"]
+label = "Robbery in progress"
+[names.calls."Robbery of Individual"]
+label = "Robbery of a person"
+counted = { one = "{count} call about a robbery of a person", many = "{count} calls about a robbery of a person" }
+[names.calls."Robbery of Individual Progres"]
+label = "Robbery of a person in progress"
+counted = { one = "{count} call about a robbery of a person in progress", many = "{count} calls about a robbery of a person in progress" }
+[names.calls."SAPD Call - Emerg"]
+label = "SAPD emergency call"
+said = "SAPD emergency call"
+counted = { one = "{count} SAPD emergency call", many = "{count} SAPD emergency calls" }
+[names.calls."SAPD Call - NonEmerg"]
+label = "SAPD non-emergency call"
+said = "SAPD non-emergency call"
+counted = { one = "{count} SAPD non-emergency call", many = "{count} SAPD non-emergency calls" }
+[names.calls."SECURITY BREACH"]
+label = "Security breach"
+[names.calls."SECURITY VIOLATION"]
+label = "Security violation"
+[names.calls."SWAT"]
+label = "SWAT"
+said = "SWAT"
+[names.calls."Sexual Offense-Child"]
+label = "Sexual offense against a child"
+counted = { one = "{count} call reporting a sexual offense against a child", many = "{count} calls reporting a sexual offense against a child" }
 [names.calls."Shooting"]
 label = "Shooting"
 [names.calls."Shooting In Progress"]
@@ -805,6 +1011,12 @@ label = "Shots fired or heard"
 [names.calls."Shots Fired Just Occurred"]
 label = "Shots fired, just occurred"
 said = "shots just fired"
+[names.calls."Suicide"]
+label = "Suicide"
+counted = { one = "{count} call about a suicide", many = "{count} calls about a suicide" }
+[names.calls."Suicide In Progress"]
+label = "Suicide in progress"
+counted = { one = "{count} call about a suicide in progress", many = "{count} calls about a suicide in progress" }
 [names.calls."Suspicious Person"]
 label = "Suspicious person"
 [names.calls."Suspicious Person with Gun"]
@@ -813,6 +1025,10 @@ label = "Suspicious person with a gun"
 label = "Suspicious person with a knife"
 [names.calls."Suspicious Vehicle"]
 label = "Suspicious vehicle"
+[names.calls."Suspicious Vehicle with Gun"]
+label = "Suspicious vehicle with a gun"
+[names.calls."TERMINAL INSPECTION"]
+label = "Terminal inspection"
 [names.calls."Theft"]
 label = "Theft"
 [names.calls."Theft In Progress"]
@@ -821,20 +1037,34 @@ label = "Theft in progress"
 label = "Stolen vehicle"
 [names.calls."Theft of Vehicle In Progress"]
 label = "Vehicle theft in progress"
+[names.calls."Threat - Bomb with Device"]
+label = "Bomb threat with a device"
 [names.calls."Threats"]
 label = "Threats"
+[names.calls."Threats Bomb"]
+label = "Bomb threat"
+[names.calls."Threats Bomb In Progress"]
+label = "Bomb threat in progress"
 [names.calls."Traffic Related"]
 label = "Traffic related"
 [names.calls."Traffic Stop"]
 label = "Traffic stop"
 [names.calls."Traffic Violation"]
 label = "Traffic violation"
+[names.calls."Vice"]
+label = "Vice"
+[names.calls."Violation Sex Off Reg"]
+label = "Sex offender registration violation"
 [names.calls."Violation of Protective Order"]
 label = "Protective order violation"
 [names.calls."Visitation Violation"]
 label = "Visitation violation"
+[names.calls."WEATHER RELATED"]
+label = "Weather related"
 [names.calls."Wanted Person"]
 label = "Wanted person"
+[names.calls."Weapons"]
+label = "Weapons"
 [names.calls."Welfare Check"]
 label = "Welfare check"
 [names.calls."Wrong Way Driver"]
