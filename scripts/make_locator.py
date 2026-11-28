@@ -14,7 +14,7 @@ It writes two files for each zip to sazips/site/data/locators/, and the page bui
                  is not, the zips around it, the primary roads, and an inset of the whole city
     <zip>.json   what the page says and sets over the picture: the share of the zip inside
                  San Antonio, the other cities in it, the land outside any city, and where each
-                 name sits, as a percent of the picture's width and height
+                 name sits and the room it takes, as a percent of the picture's width and height
 
 A name is placed by rule. Where the rule's place reads badly, scripts/locators.toml moves it by
 hand, and this script applies the move. Every zip that borders this one must be named: if the
@@ -22,11 +22,16 @@ rule finds no room for one, the script stops and asks for a place by hand. It al
 of names that sit on top of each other, and every name that runs off the picture or over the inset,
 so that a map is looked at where it needs it.
 
-Needs shapely.
+A name's room is measured from the faces the site serves, so that what is checked here is what the
+page draws. --fonts names the folder of @fontsource-variable packages they are in, the one the page
+builder copies them from (default: scripts/render/node_modules/@fontsource-variable).
+
+Needs shapely and numpy, and fonttools, brotli and uharfbuzz to measure the names.
 """
 import argparse
 import functools
 import json
+from io import BytesIO
 import math
 import sys
 import tomllib
@@ -51,10 +56,15 @@ PLACED_BY_HAND = HERE / "locators.toml"
 W, H = 700, 400
 PAPER, INK, SOFT, FILL, BAR = "#F3F0E8", "#15130F", "#4A463D", "#E7E1D3", "#857F71"
 PHONE = 350      # the picture's width on a phone, in px: a name's size in the picture is worked out from it
-ZIP_NAME = (52, 18)     # this zip's name on a phone, in px: five digits in the display face at 18px
-NEIGHBOR_NAME = (36, 15)    # a neighbor's name: five digits in the label face at 12px
-CITY_NAME = (4.6, 8, 15)    # another city's name: px a letter, px of chip around it, px tall
-ROAD_NAME = (6.3, 6, 13)    # a highway's name, in spaced capitals
+# How the page sets each kind of name (.locator in sazips/site/static/site.css): its face and weight, its size in px on a
+# phone, the space the page adds after each letter in em, the px of chip to its left and right together, and how tall
+# its line is in px. A name's width is measured from the face itself: letters differ, and reckoning by their number
+# put "Alamo Heights" 11px short. A highway's name is set in capitals.
+SET_IN = {"focus": ("display", 600, 18, 0, 0, 18), "zip": ("label", 700, 12, 0, 0, 15),
+          "city": ("label", 700, 10, 0, 8, 15), "road": ("label", 700, 10, 0.08, 6, 13)}
+FACES = {"display": "fraunces/files/fraunces-latin-opsz-normal.woff2", "label": "libre-franklin/files/libre-franklin-latin-wght-normal.woff2"}
+FONTS = HERE / "render" / "node_modules" / "@fontsource-variable"    # where the faces are, unless --fonts says otherwise
+ZIP_CHIP, NEIGHBOR_CHIP = (10, 4), (6, 0)    # what a chip adds to this zip's name and to a neighbor's, in px: wide, tall
 ON_BLACK = 0.97      # this zip's name is set in paper on the black part when this share of it lies there: all but a pixel and a half
 ON_HATCHING = 0.10   # a neighbor's name gets a paper chip when this share of it lies across hatching
 NAMED_FROM = 5   # a city is named on the map from this percent of the zip. Below it, its part is too small to carry a name
@@ -115,6 +125,40 @@ def pole(g, minr):
     return best[1] if best and best[0] >= minr else None
 
 
+@functools.lru_cache(maxsize=None)
+def face(folder, name, weight, size):
+    """One of the site's faces at one weight, ready to measure with. At a size, as the browser picks the cut for it."""
+    try:
+        import uharfbuzz
+        from fontTools.ttLib import TTFont
+        from fontTools.varLib.instancer import instantiateVariableFont
+    except ImportError:
+        raise SystemExit("measuring a name needs fonttools, brotli and uharfbuzz: pip install -r requirements.txt")
+    path = Path(folder) / FACES[name]
+    if not path.exists():
+        raise SystemExit(f"{path} is not there: the names are measured from the faces the site serves. Say where they are with --fonts")
+    font = TTFont(path)
+    axes = {axis.axisTag for axis in font["fvar"].axes}
+    cut = instantiateVariableFont(font, {"wght": weight, **({"opsz": size} if "opsz" in axes else {})})
+    cut.flavor = None
+    data = BytesIO()
+    cut.save(data)
+    return uharfbuzz, uharfbuzz.Font(uharfbuzz.Face(data.getvalue())), cut["head"].unitsPerEm
+
+
+@functools.lru_cache(maxsize=None)
+def size_of(kind, text):
+    """How wide and tall the page sets a name, in px on a phone, with the chip a city's or a highway's name always has."""
+    name, weight, size, spacing, chip, tall = SET_IN[kind]
+    hb, font, upm = face(str(FONTS), name, weight, size)
+    buf = hb.Buffer()
+    buf.add_str(text.upper() if kind == "road" else text)
+    buf.guess_segment_properties()
+    hb.shape(font, buf, {"kern": True})
+    wide = sum(pos.x_advance for pos in buf.glyph_positions) * size / upm + spacing * size * len(text)
+    return (wide + chip, tall)
+
+
 def name_box(spot, size):
     """The room a name takes in the picture, centered on its spot."""
     wide, tall = size[0] * W / PHONE, size[1] * W / PHONE
@@ -124,12 +168,12 @@ def name_box(spot, size):
 def room_of(label):
     """What a placed name covers in the picture: its chip where it has one, and its letters where it has none."""
     spot = (label["x"] * W / 100, label["y"] * H / 100)
+    wide, tall = size_of(label["kind"], label["text"])
     if label["kind"] == "focus":
-        return name_box(spot, (ZIP_NAME[0] + 10, ZIP_NAME[1] + 4) if label["chip"] else (ZIP_NAME[0], 13))
+        return name_box(spot, (wide + ZIP_CHIP[0], tall + ZIP_CHIP[1]) if label["chip"] else (wide, 13))    # 13: the digits alone
     if label["kind"] == "zip":
-        return name_box(spot, (NEIGHBOR_NAME[0] + 6, NEIGHBOR_NAME[1]) if label["chip"] else (NEIGHBOR_NAME[0], 11))   # 11: the digits and their underline
-    letter, chip, tall = CITY_NAME if label["kind"] == "city" else ROAD_NAME
-    return name_box(spot, (letter * len(label["text"]) + chip, tall))
+        return name_box(spot, (wide + NEIGHBOR_CHIP[0], tall + NEIGHBOR_CHIP[1]) if label["chip"] else (wide, 11))   # 11: the digits and their underline
+    return name_box(spot, (wide, tall))
 
 
 def lies_on(room, ground, least):
@@ -288,18 +332,25 @@ def draw(target, shapes_dir, roads_dir, bounds_dir, cfg, moves):
         label = {"kind": kind, "text": text, "x": round(spot[0] / W * 100, 1), "y": round(spot[1] / H * 100, 1)}
         if kind == "focus":
             # In paper on the black part when the name fits there. In ink on a paper chip when it does not.
-            label["chip"] = not lies_on(name_box(spot, ZIP_NAME), covered, ON_BLACK)
+            label["chip"] = not lies_on(name_box(spot, size_of("focus", text)), covered, ON_BLACK)
         elif kind == "zip":
-            # On a paper chip where the name would sit across hatching, or has to sit over this zip itself.
-            room = name_box(spot, NEIGHBOR_NAME)
-            label["chip"] = lies_on(room, hatch_area, ON_HATCHING) or room.intersects(Zp)
+            label["chip"] = chipped(text, spot)
         labels.append(label)
         taken.append(room_of(label).buffer(3))
+
+    def chipped(text, spot):
+        """Whether a neighbor's name gets a paper chip here: where it would sit across hatching, or has to sit over this zip itself."""
+        room = name_box(spot, size_of("zip", text))
+        return lies_on(room, hatch_area, ON_HATCHING) or room.intersects(Zp)
+
+    def neighbor_room(text, spot):
+        """The room a neighbor's name would take here, with its chip where it would get one."""
+        return room_of({"kind": "zip", "text": text, "x": spot[0] / W * 100, "y": spot[1] / H * 100, "chip": chipped(text, spot)})
 
     def by_hand(text):
         return (moves[text][0] * W / 100, moves[text][1] * H / 100)
 
-    keep_clear = unary_union([Zp.buffer(2), inset, roads.buffer(1.5), frame.exterior.buffer(2)])
+    keep_clear = unary_union([Zp.buffer(2), inset.buffer(1), roads.buffer(1.5), frame.exterior.buffer(2)])
 
     def in_the_way(room):
         """Whether a name set here would touch this zip, the inset, the frame, a road or a name already down."""
@@ -337,9 +388,9 @@ def draw(target, shapes_dir, roads_dir, bounds_dir, cfg, moves):
         place("focus", target, by_hand(target))
     else:
         spot = pole(covered.difference(roads.buffer(8)), 10)
-        room = name_box(spot, ZIP_NAME) if spot else None
+        room = name_box(spot, size_of("focus", target)) if spot else None
         if spot is None or not lies_on(room, covered, 0.995) or room.intersects(roads.buffer(1.5)):
-            spot = (squeeze(covered, ZIP_NAME, unary_union([inset.buffer(2), frame.exterior.buffer(4)]), road_room, least=ON_BLACK)
+            spot = (squeeze(covered, size_of("focus", target), unary_union([inset.buffer(2), frame.exterior.buffer(4)]), road_room, least=ON_BLACK)
                     or pole(Zp, 0) or (W / 2, H / 2))
         place("focus", target, spot)
     # 2. Every name placed by hand, so that the rule sets the rest around them.
@@ -349,7 +400,7 @@ def draw(target, shapes_dir, roads_dir, bounds_dir, cfg, moves):
     # 3. Each other city, at the middle of its part of the zip, clear of the names already down.
     for n, gp in towns.items():
         if n not in moves:
-            size = (CITY_NAME[0] * len(n) + CITY_NAME[1], CITY_NAME[2])
+            size = size_of("city", n)
             spot = pole(gp.difference(roads.buffer(8)), 8)
             if spot and any(name_box(spot, size).intersects(other) for other in taken):
                 # Its middle is under a name already down: the best spot left on its part of the zip.
@@ -359,20 +410,26 @@ def draw(target, shapes_dir, roads_dir, bounds_dir, cfg, moves):
             else:
                 print(f"  no room on the picture for {n}: the words under the map still name it")
     # 4. Each bordering zip: at the middle of the open part of its shape, where it has one and the name sits clear
-    #    there. The ones that sit clear go down first, and the rest take the best spot left.
+    #    there. The ones that sit clear go down first, and the rest take the best spot left, the smallest shape first.
     waiting = []
     for z in beside:
         if z not in moves:
             spot = pole(P[z].intersection(inner).difference(obst), 20)
-            if spot and not in_the_way(name_box(spot, NEIGHBOR_NAME)):
+            if spot and not in_the_way(neighbor_room(z, spot)):
                 place("zip", z, spot)
             else:
                 waiting.append((z, spot))
-    for z, spot in waiting:
-        better = squeeze(P[z], NEIGHBOR_NAME, unary_union([Zp.buffer(3), inset.buffer(2), frame.exterior.buffer(4)] + taken), road_room)
+    for z, spot in sorted(waiting, key=lambda pair: P[pair[0]].area):    # the smallest shape first: it has the fewest places to go
+        plain = size_of("zip", z)
+        on_chip = (plain[0] + NEIGHBOR_CHIP[0], plain[1] + NEIGHBOR_CHIP[1])
+        keep_off = unary_union([Zp.buffer(3), inset.buffer(2), frame.exterior.buffer(4)] + taken)
+        better = squeeze(P[z], plain, keep_off, road_room)
+        if better and neighbor_room(z, better).intersects(keep_off):
+            # It would get a chip there, and with the chip it is in the way: the best spot that has room for the chip.
+            better = squeeze(P[z], on_chip, keep_off, road_room)
         if not better and not spot:
             # A zip this one surrounds, or all but: its name has to sit partly over this zip, on a chip.
-            better = squeeze(P[z], NEIGHBOR_NAME, unary_union([inset.buffer(2), frame.exterior.buffer(4)] + taken), road_room)
+            better = squeeze(P[z], on_chip, unary_union([inset.buffer(2), frame.exterior.buffer(4)] + taken), road_room)
         if better or spot:
             place("zip", z, better or spot)
         else:
@@ -394,7 +451,7 @@ def draw(target, shapes_dir, roads_dir, bounds_dir, cfg, moves):
                 d = min([pt.distance(o_) for o_ in placed] + [pt.distance(others) * 1.5, pt.distance(rinner.exterior) * 2])
                 if best is None or d > best[0]:
                     room = room_of({"kind": "road", "text": disp, "x": pt.x / W * 100, "y": pt.y / H * 100})
-                    if frame.buffer(-2).contains(room) and not room.intersects(inset) and not any(room.intersects(other) for other in taken):
+                    if frame.buffer(-2).contains(room) and not room.intersects(inset.buffer(1)) and not any(room.intersects(other) for other in taken):
                         best = (d, pt)
         if best:
             place("road", disp, (best[1].x, best[1].y))
@@ -446,6 +503,9 @@ def make(zip_code: str, shapes: str, roads: str, bounds: str, measured: str, out
               "Every bordering zip is named: give each a place under move in scripts/locators.toml.", file=sys.stderr)
         return None
 
+    for label in labels:    # the room each name takes, for the page to keep one name's tap clear of the next
+        x0, y0, x1, y1 = room_of(label).bounds
+        label["w"], label["h"] = round((x1 - x0) / W * 100, 2), round((y1 - y0) / H * 100, 2)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{zip_code}.svg").write_text(svg)
     record = {"zip": zip_code, "measured": measured, "inside": inside, "cities": [list(row) for row in cities], "outside": outside,
@@ -473,7 +533,11 @@ def main(argv=None) -> int:
     parser.add_argument("--bounds", help="folder with cosa.geojson and other_cities.geojson (default: the shapes folder)")
     parser.add_argument("--measured", help="the day the shapes were fetched, YYYY-MM-DD (default: the day in the folder's fetched.json)")
     parser.add_argument("--out", default=str(OUT), help="where to write the two files")
+    parser.add_argument("--fonts", help="folder of @fontsource-variable packages the names are measured from (default: scripts/render/node_modules/@fontsource-variable)")
     args = parser.parse_args(argv)
+    if args.fonts:
+        global FONTS
+        FONTS = Path(args.fonts)
     measured = args.measured or json.loads((Path(args.shapes) / "fetched.json").read_text())["fetched"]
     by_hand = tomllib.loads(PLACED_BY_HAND.read_text())
     failed, look = [], {}

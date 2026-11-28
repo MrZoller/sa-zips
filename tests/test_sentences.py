@@ -9,7 +9,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-from sazips import catalogue, counts, edition, outcomes, rules, sentences, waits
+from sazips import catalogue, counts, edition, months, outcomes, rules, sentences, waits
 
 FIXTURES = Path(__file__).parent / "fixtures" / "counts-2026-11-25"
 OFFENSES = counts.load(FIXTURES / "offenses.csv")
@@ -144,14 +144,14 @@ class Brief78213(unittest.TestCase):
     def test_a_kind_that_stands_out_is_named(self):
         # Not what the site says: luck could explain both, so fights and major crashes are too few to judge. With no
         # minimum, and so no chance check, both would read "above", and the sentence would name them.
-        loose = [(WORDS.call(code)["said"], rules.judge(catalogue.type_series("calls", "78213", [code]), "2026-10", "2023-01", minimum=0))
+        loose = [(code, rules.judge(catalogue.type_series("calls", "78213", [code]), "2026-10", "2023-01", minimum=0))
                  for code in ("Fight", "Accident Major")]
         self.assertEqual(sentences.kinds(WORDS, loose).text,
                          "Two kinds of call stood out: 19 fight calls, above the usual 7 to 13, and 45 major crash calls, above the usual 17 to 41.")
 
     def test_every_kind_is_judged_and_none_are_grouped_by_hand(self):
         self.assertEqual(len(self.kinds), 15)   # the 14 kinds people start that are inside their range, and the one called out
-        self.assertEqual([name for name, v in self.kinds if v.status != rules.INSIDE], ["assist the public"])
+        self.assertEqual([name for name, v in self.kinds if v.status != rules.INSIDE], ["Assist the Public"])     # by the city's name for it
 
 
 class Brief78239(unittest.TestCase):
@@ -266,10 +266,120 @@ class HowKindsOfCallEnd(unittest.TestCase):
 
     def test_plain_names_for_kinds_of_call(self):
         self.assertEqual(WORDS.call("Burglary Vehicle"), {"label": "Vehicle break-in", "said": "vehicle break-in"})
-        self.assertEqual(WORDS.call("911 Hang Up"), {"label": "911 hang-up", "said": "911 hang-up"})
+        self.assertEqual(WORDS.call("911 Hang Up"), {"label": "911 hang-up", "said": "911 hang-up",
+                                                     "counted": {"one": "{count} hang-up call to 911", "many": "{count} hang-up calls to 911"}})
         self.assertEqual(WORDS.call("DWI"), {"label": "DWI", "said": "DWI"})
         self.assertEqual(WORDS.call("CRT Follow Up"), {"label": "CRT Follow Up", "said": "CRT Follow Up"})
         self.assertEqual((WORDS.hour(0), WORDS.hour(12), WORDS.hour(23)), ("12 am", "12 pm", "11 pm"))
+
+
+def made_up(before: list, last: int, this: int, **how) -> rules.Verdict:
+    """A verdict on October 2026 from made-up counts: the 12 months of the usual range, then September, then October."""
+    series = dict(zip(months.span("2025-09", "2026-08"), before))
+    return rules.judge({**series, "2026-09": last, "2026-10": this}, "2026-10", "2023-01", **how)
+
+
+class AKindOfCallInASentence(unittest.TestCase):
+    """What building all 52 briefs for October 2026 turned up in the sentence that names kinds of call.
+
+    The counts here are made up to give each case. The pinned tables hold two zips, and neither has one.
+    """
+
+    VARIED = [5, 9, 12, 23, 8, 7, 11, 14, 6, 10, 9, 13]
+
+    def said(self, *kinds) -> str:
+        return sentences.kinds(WORDS, list(kinds)).text
+
+    def test_one_call_is_a_call(self):
+        # 78207's opening read "1 protective order violation calls".
+        one = made_up(self.VARIED, 6, 1)
+        self.assertEqual(self.said(("Violation of Protective Order", one)),
+                         "One kind of call stood out: 1 protective order violation call, below the usual 6 to 23.")
+        self.assertEqual((sentences.counted(WORDS, "Fight", 1), sentences.counted(WORDS, "Fight", 2), sentences.counted(WORDS, "Fight", 1204)),
+                         ("1 fight call", "2 fight calls", "1,204 fight calls"))
+
+    def test_a_count_is_never_set_against_a_name_that_starts_with_a_number(self):
+        # Twelve openings read like "328 911 hang-up calls".
+        fewer = made_up([450, 520, 573, 400, 390, 480, 500, 510, 470, 430, 560, 540], 380, 328)
+        self.assertEqual(self.said(("911 Hang Up", fewer)), "One kind of call stood out: 328 hang-up calls to 911, below the usual 390 to 592.")
+        self.assertEqual(sentences.counted(WORDS, "911 Hang Up", 1), "1 hang-up call to 911")
+        for city_name in WORDS.raw("names.calls"):
+            named = WORDS.call(city_name)
+            self.assertTrue("counted" in named or not named["said"][0].isdigit(), city_name)
+
+    def test_a_name_has_no_comma_inside_a_sentence(self):
+        # Three openings read "15 mental health, routine calls", in the middle of a list.
+        self.assertEqual(WORDS.call("Mental Health Routine"), {"label": "Mental health, routine", "said": "routine mental health"})
+        self.assertEqual(self.said(("Mental Health Routine", made_up(self.VARIED, 6, 1))),
+                         "One kind of call stood out: 1 routine mental health call, below the usual 6 to 23.")
+        for city_name in WORDS.raw("names.calls"):
+            self.assertNotIn(",", WORDS.call(city_name)["said"], city_name)
+        self.assertEqual([WORDS.call(name)["said"] for name in ("Mental Health In Progress", "Missing Person - Endangered", "Shots Fired Just Occurred")],
+                         ["mental health in progress", "endangered missing person", "shots just fired"])
+
+    def test_a_range_from_none_to_none_is_said_as_none(self):
+        # 78232's opening read "3 Accident Major Officer calls, above the usual 0 to 0".
+        new = made_up([0] * 12, 2, 3)
+        self.assertEqual((new.status, new.this.usual_low, new.this.usual_high), (rules.ABOVE, 0, 0))
+        self.assertEqual(self.said(("Accident Major Officer", new)), "One kind of call stood out: 3 Accident Major Officer calls, where there are usually none.")
+        twice = made_up([0] * 12, 61, 81)
+        self.assertEqual(twice.status, rules.HIGH)
+        self.assertEqual(self.said(("Wrong Way Driver", twice)), "One kind of call stood out: 81 wrong-way driver calls, unusually high where there are usually none.")
+        self.assertEqual(sentences.usual_said(WORDS, new.this), "usually none")
+
+    def test_a_range_from_a_number_to_itself_is_said_as_the_number(self):
+        level = made_up([2] * 12, 2, 12)
+        self.assertEqual((level.status, level.this.usual_low, level.this.usual_high), (rules.ABOVE, 2, 2))
+        self.assertEqual(self.said(("Wrong Way Driver", level)), "One kind of call stood out: 12 wrong-way driver calls, above the usual 2.")
+        self.assertEqual(sentences.usual_said(WORDS, level.this), "usually 2")
+        self.assertEqual(sentences.usual_said(WORDS, made_up(self.VARIED, 6, 1).this), "usual 6 to 23")
+
+    def test_the_three_read_together(self):
+        self.assertEqual(self.said(("Violation of Protective Order", made_up(self.VARIED, 6, 1)), ("Accident Major Officer", made_up([0] * 12, 2, 3)),
+                                   ("911 Hang Up", made_up([450, 520, 573, 400, 390, 480, 500, 510, 470, 430, 560, 540], 380, 328))),
+                         "Three kinds of call stood out: 3 Accident Major Officer calls, where there are usually none; "
+                         "328 hang-up calls to 911, below the usual 390 to 592; and 1 protective order violation call, below the usual 6 to 23.")
+
+
+class TheSameClosingLineIsSaidOnce(unittest.TestCase):
+    """Sentences 1 and 2 of a brief each end on a line about what counts as unusual. When both would end on the same line, the second does not say it over."""
+
+    def five(self, zip_code: str, month: str) -> list:
+        crime, calls = edition.build(OFFENSES, month), edition.build(CALLS, month)
+        first = sentences.measure(WORDS, "crime", crime.zips[zip_code], crime.city)
+        return [first, sentences.measure(WORDS, "calls", calls.zips[zip_code], calls.city, after=first)]
+
+    def test_78222_in_october_2026_was_low_on_both(self):
+        # Its opening said "One low month does not count as unusual." twice running.
+        first, second = self.five("78222", "2026-10")
+        self.assertEqual((first.key, second.key), ("brief.crime.below", "brief.calls.below_too"))
+        self.assertTrue(first.text.endswith("One low month does not count as unusual."))
+        self.assertEqual(second.text, "Police calls were low as well: 1,555, below the usual range of 1,563 to 1,882. That does not count as unusual either.")
+
+    def test_two_months_running_on_both(self):
+        first, second = self.five("78252", "2025-01")
+        self.assertEqual((first.key, second.key), ("brief.crime.below_again", "brief.calls.below_again_too"))
+        self.assertTrue(first.text.endswith("To count as unusual, both months must be well outside the range."))
+        self.assertEqual(second.text, "Police calls were low as well: 264, below the usual range of 291 to 427. December was below it too, and the same test applies.")
+
+    def test_a_different_closing_line_is_said_in_full(self):
+        # 78213 in October 2026: reported crime below its range, calls inside theirs.
+        first, second = self.five("78213", "2026-10")
+        self.assertEqual((first.key, second.key), ("brief.crime.below", "brief.calls.inside"))
+        low = made_up([200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310], 250, 150)
+        high = made_up([200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310], 250, 340)
+        one_low = sentences.measure(WORDS, "crime", low)
+        self.assertEqual(sentences.measure(WORDS, "calls", high, after=one_low).key, "brief.calls.above")    # one low, one high: two lines
+        self.assertEqual(sentences.measure(WORDS, "calls", low).key, "brief.calls.below")                    # nothing before it
+        self.assertEqual(sentences.measure(WORDS, "calls", low, after=one_low).key, "brief.calls.below_too")
+
+    def test_two_months_on_opposite_sides_share_the_test_and_not_the_words_as_well(self):
+        below_twice = made_up([200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310], 190, 195)
+        above_twice = made_up([200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310], 325, 322)
+        first = sentences.measure(WORDS, "crime", below_twice)
+        second = sentences.measure(WORDS, "calls", above_twice, after=first)
+        self.assertEqual((first.key, second.key), ("brief.crime.below_again", "brief.calls.above_again_same"))
+        self.assertEqual(second.text, "Police calls were high: 322, above the usual range of 207 to 310. September was above it too, and the same test applies.")
 
 
 class TheStringsFile(unittest.TestCase):

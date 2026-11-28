@@ -183,18 +183,25 @@ a.button:hover { color: var(--paper); }
 .actions.plain { margin: 0; }
 
 /* The month in five sentences */
-/* The map under a brief's masthead: a picture, with every name set over it as text */
+/* The map under a brief's masthead: a picture, with every name set over it as text. Every size on the picture is a
+   share of its width: --u is 1px when the picture is 350px wide, on a phone 390 wide, and grows and shrinks with it.
+   So the map is one picture at every width, and names that sit clear of each other at one width do at all of them.
+   A browser without container units keeps --u at 1px. */
 .locator { margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.locator .picture { position: relative; }
+.locator .picture { position: relative; --u: 1px; }
+@supports (width: 1cqw) { .locator .picture { container-type: inline-size; --u: calc(100cqw / 350); } }
 .locator img { width: 100%; height: auto; display: block; }
 .locator .on { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--label); font-weight: 700; }
-.locator .here { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1; color: var(--paper); }
-.locator .here.chip { padding: 0 5px; background: var(--paper); line-height: 1.2; color: var(--ink); }
-.locator .town { padding: 1px 4px; background: var(--paper); font-size: 10px; line-height: 1.3; color: var(--ink); }
-.locator .highway { padding: 0 3px; background: var(--fill); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.3; color: var(--ink-soft); }
-.locator .neighbor { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 12px; }
+.locator .here { font-family: var(--display); font-weight: 600; font-size: calc(18 * var(--u)); line-height: 1; color: var(--paper); }
+.locator .here.chip { padding: 0 calc(5 * var(--u)); background: var(--paper); line-height: 1.2; color: var(--ink); }
+.locator .town { padding: var(--u) calc(4 * var(--u)); background: var(--paper); font-size: calc(10 * var(--u)); line-height: 1.3; color: var(--ink); }
+.locator .highway { padding: 0 calc(3 * var(--u)); background: var(--fill); font-size: calc(10 * var(--u)); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.3; color: var(--ink-soft); }
+.locator .neighbor { display: flex; align-items: center; justify-content: center; font-size: calc(12 * var(--u)); line-height: calc(11 / 12); }    /* a line as tall as the digits and their underline, so a link is no taller than its name where it has no room to be */
 .locator a.neighbor { text-decoration: underline; }
-.locator .neighbor.chip span { padding: 0 3px; background: var(--paper); }
+.locator .neighbor.chip span { padding: 0 calc(3 * var(--u)); background: var(--paper); }
+/* A linked name is tapped across 44px, or as far as the page builder found it can reach before the name next to it:
+   two names closer than 44px would otherwise each take taps meant for the other. */
+@supports (width: 1cqw) { .locator a.neighbor { min-width: min(44px, var(--tap-across, 44px)); min-height: min(44px, var(--tap-down, 44px)); } }
 
 .five { display: flex; flex-direction: column; gap: 4px; }
 .five ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
@@ -233,9 +240,9 @@ a.button:hover { color: var(--paper); }
 /* Types of offense over 12 months: the count, how it changed, and a bar against the largest type */
 .types { display: flex; flex-direction: column; gap: 12px; }
 .type { display: flex; flex-direction: column; gap: 6px; }
-.type .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.type .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
 .type .name { font-size: 18px; }
-.type .figures { display: flex; align-items: baseline; gap: 10px; }
+.type .figures { display: flex; align-items: baseline; gap: 10px; margin-left: auto; }    /* on a line of their own, at the right, where a narrow phone has no room beside a long name */
 .type .figures .label { white-space: nowrap; }
 .type .n { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1; min-width: 44px; text-align: right; }
 .share { position: relative; height: 5px; }

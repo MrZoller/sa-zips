@@ -24,7 +24,7 @@ PULLED = "2026-11-25"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
-          "brief.kinds.item.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.types.usual", "receipt.count.",
+          "brief.kinds.item.", "brief.kinds.counted.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.",
           "names.", "places.", "look.who.saffe", "brief.text.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.", "brief.reported.offenses.",
           "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before", "brief.map.rest.")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
@@ -219,6 +219,12 @@ for measure, noun in (("crime", "Reported crime"), ("calls", "Police calls")):
         f"brief.{measure}.high": f"{noun} unusually high.",
     })
 WHEN["brief.calls.few"] = "Calls average under 30 a month."
+for side in ("below", "above"):
+    WHEN.update({
+        f"brief.calls.{side}_too": f"Police calls {side} their range this month and inside it last month, when sentence 1 has just said the same of reported crime.",
+        f"brief.calls.{side}_again_too": f"Police calls {side} their range this month and last, without the margin a flag needs, when sentence 1 has just said the same of reported crime.",
+        f"brief.calls.{side}_again_same": f"Police calls {side} their range this month and last, without the margin, when reported crime was outside its range both months on the other side.",
+    })
 for status, said in (("inside", "inside their usual range"), ("above", "above their usual range"), ("below", "below their usual range"),
                      ("high", "unusually high"), ("low", "unusually low")):
     WHEN[f"small.calls.{status}"] = f"Calls can be judged, and are {said}."
@@ -334,7 +340,7 @@ def brief_inputs(zip_code: str = "78213", month: str = "2026-10") -> dict:
     year = months.span(months.shift(pinned["month"], -11), pinned["month"])
     by_officers = starts.load(CALL_TABLES / "starts.csv").by_officers(year)
     listed = kinds.judge(counts.load_types(TYPES, "calls"), pinned["zip"], pinned["month"], "2023-01", by_officers)
-    call_kinds = [(words.call(kind.name)["said"], kind.verdict) for kind in listed.judged]
+    call_kinds = [(kind.name, kind.verdict) for kind in listed.judged]
     wait = waits.load(CALL_TABLES / "waits.csv").waited(year, [pinned["zip"]]).non_emergency
     endings = outcomes.load(CALL_TABLES / "outcomes.csv").ending(year, [pinned["zip"]]).counted()
     return {"zip": pinned["zip"], "month": pinned["month"], "call_kinds": call_kinds, "kinds": listed, "endings": endings,
@@ -358,10 +364,11 @@ def examples(words: sentences.Words) -> dict:
                     keep(line, f"{zip_code}, {label}")
             else:
                 keep(value, label)
-        for zip_code in crime.judged:
-            keep(sentences.measure(words, "crime", crime.zips[zip_code], crime.city), f"{zip_code}, {label}")
+        first = {zip_code: sentences.measure(words, "crime", crime.zips[zip_code], crime.city) for zip_code in crime.judged}
+        for zip_code, line in first.items():
+            keep(line, f"{zip_code}, {label}")
         for zip_code, verdict in sorted(called.zips.items()):
-            keep(sentences.measure(words, "calls", verdict, called.city), f"{zip_code}, {label}")
+            keep(sentences.measure(words, "calls", verdict, called.city, after=first.get(zip_code)), f"{zip_code}, {label}")
         for zip_code in crime.too_few:
             if zip_code in called.zips:
                 for line in sentences.small_brief(words, crime.zips[zip_code], called.zips[zip_code]):

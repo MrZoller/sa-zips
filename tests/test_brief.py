@@ -462,7 +462,9 @@ class ThePages(unittest.TestCase):
                       "An offense report records a possible crime as first written up.", text)
         self.assertIn("Outside their usual range: Assist the public 29 (usual 31 to 57, below its usual range).", text)
         kinds = next(line for line in text.split("\n") if line.startswith("Kinds of call in October"))
-        self.assertEqual(kinds.count("(usual "), 122)
+        self.assertEqual(kinds.count("(usual ") + kinds.count("(usually "), 122)
+        self.assertIn("Drowning 1 (usually none)", kinds)                    # none in any of the 12 months: not "usual 0 to 0"
+        self.assertNotIn(" 0 to 0", text)
         ended = next(line for line in text.split("\n") if line.startswith("How calls ended"))
         self.assertEqual(ended.count("%;") + ended.count("%. Started by officers") + ended.count("%. The 60 smaller kinds"), 61)
         self.assertIn("The 60 smaller kinds, together: 1,049 calls, 51%.", ended)

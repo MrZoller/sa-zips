@@ -120,7 +120,10 @@ class Words:
         named = self.raw("names.calls").get(city_name)
         if named is None:
             return {"label": city_name, "said": city_name}
-        return {"label": named["label"], "said": named.get("said", named["label"][0].lower() + named["label"][1:])}
+        plain = {"label": named["label"], "said": named.get("said", named["label"][0].lower() + named["label"][1:])}
+        if "counted" in named:      # how a count of it reads, for a name that cannot take a number in front of it
+            plain["counted"] = named["counted"]
+        return plain
 
     def hour(self, hour: int) -> str:
         """An hour of the day, 0 to 23, as the language writes it: "1 pm"."""
@@ -153,6 +156,25 @@ class Words:
 
 def usual(words: Words, reading: rules.Reading) -> dict:
     return {"count": words.number(reading.count), "low": words.number(reading.usual_low), "high": words.number(reading.usual_high)}
+
+
+def flat(reading: rules.Reading) -> str | None:
+    """How a usual range is said when all 12 months had the same count: "none" for no count at all, "flat" for one number."""
+    if reading.usual_low != reading.usual_high:
+        return None
+    return "none" if reading.usual_high == 0 else "flat"
+
+
+def usual_said(words: Words, reading: rules.Reading) -> str:
+    """A usual range beside a count in a list: "usual 31 to 57", and "usually 4" or "usually none" for a range with one number in it."""
+    return words.raw(f"usual.{flat(reading) or 'range'}").format(**usual(words, reading))
+
+
+def counted(words: Words, city_name: str, count: int) -> str:
+    """A count of one kind of call as a sentence says it: "29 assist the public calls", "1 fight call", "328 hang-up calls to 911"."""
+    named = words.call(city_name)
+    forms = named.get("counted") or words.raw("brief.kinds.counted")
+    return forms["one" if count == 1 else "many"].format(count=words.number(count), name=named["said"])
 
 
 def direction(v: rules.Verdict) -> str | None:
@@ -349,7 +371,7 @@ def receipt(words: Words, zip_code: str, v: rules.Verdict, series: dict, first: 
                    if extreme(v, series, first) else None,
         "small": words.line(f"receipt.why.small.{side}") if v.small else None,
         "types_label": words.line("receipt.types.label", month=month),
-        "types": [{"name": words.offense(name)["label"], "usual": words.raw("receipt.types.usual").format(**usual(words, t.this)),
+        "types": [{"name": words.offense(name)["label"], "usual": usual_said(words, t.this),
                    "count": words.number(t.this.count)} for name, t in judged],
         "listed": words.line("receipt.types.listed") if judged else None,
         "drove": drove(words, v, types),
@@ -385,7 +407,7 @@ def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, addr
              " ".join(line.text for line in (said["why"], said["extreme"], said["small"]) if line), months_line]
     if said["types"]:
         lines.append(t["types"].format(month=words.month(v.this.month), items="; ".join(
-            t["type"].format(name=row["name"], count=row["count"], low=row["usual"].split(" ")[1], high=row["usual"].split(" ")[-1]) for row in said["types"])))
+            t["type"].format(name=row["name"], count=row["count"], usual=row["usual"]) for row in said["types"])))
     lines.append(" ".join(line.text for line in said["drove"]))
     lines += ["", " ".join(line.text for line in said["counted"]), t["rule"],
               t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
@@ -395,8 +417,13 @@ def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, addr
 
 # ----------------------------------------------------------------------- brief
 
-def measure(words: Words, name: str, v: rules.Verdict, city: rules.Verdict | None = None) -> Line:
-    """Sentence 1 or 2 of a brief: `name` is "crime" or "calls"."""
+def measure(words: Words, name: str, v: rules.Verdict, city: rules.Verdict | None = None, after: Line | None = None) -> Line:
+    """Sentence 1 or 2 of a brief: `name` is "crime" or "calls".
+
+    `after` is the sentence this one follows. One month outside the range, or two without the margin, ends on a line
+    about what counts as unusual. Where the sentence before has just ended on the same line, this one says "as
+    well" and does not say it over.
+    """
     fields = dict(usual(words, v.this), last_month=words.month(v.last.month), month=words.month(v.this.month))
     key = v.status
     if key == rules.INSIDE:
@@ -407,6 +434,12 @@ def measure(words: Words, name: str, v: rules.Verdict, city: rules.Verdict | Non
             fields.update(change=moved, city=city_change(words, v, city))
     elif key in (rules.ABOVE, rules.BELOW) and v.last.side == v.this.side:
         key += "_again"
+    if after is not None and key.split("_")[0] in (rules.ABOVE, rules.BELOW):
+        before = after.key.rsplit(".", 1)[1]
+        if before == key:
+            key += "_too"       # the same finding, and so the same closing line
+        elif key.endswith("_again") and before.endswith("_again"):
+            key += "_same"      # the other side of the range, and the same closing line
     return words.line(f"brief.{name}.{key}", **fields)
 
 
@@ -416,7 +449,7 @@ def departure(v: rules.Verdict) -> float:
 
 
 def kinds(words: Words, verdicts: list) -> Line:
-    """Sentence 3: `verdicts` is a list of (name as it reads in a sentence, Verdict), one per kind of call."""
+    """Sentence 3: `verdicts` is a list of (the city's name for a kind of call, Verdict), one per kind."""
     judged = [(name, v) for name, v in verdicts if v.judged]
     out = sorted(((name, v) for name, v in judged if v.status in OUTSIDE), key=lambda pair: -departure(pair[1]))
     if not judged:
@@ -424,7 +457,8 @@ def kinds(words: Words, verdicts: list) -> Line:
     if not out:
         key = "inside_one" if len(judged) == 1 else "inside_both" if len(judged) == 2 else "inside_all"
         return words.line(f"brief.kinds.{key}", judged=words.count(len(judged)))
-    items = [words.raw(f"brief.kinds.item.{v.status}").format(name=name, **usual(words, v.this)) for name, v in out[:CALLOUTS]]
+    items = [words.raw(".".join(part for part in ("brief.kinds.item", flat(v.this), v.status) if part))
+             .format(counted=counted(words, name, v.this.count), **usual(words, v.this)) for name, v in out[:CALLOUTS]]
     if len(items) == 2:
         items = [words.raw("lists.two").format(a=items[0], b=items[1])]
     elif len(items) == 3:
@@ -504,7 +538,8 @@ def ended_notes(words: Words, listing) -> dict:
 
 def brief(words: Words, crime, calls, city_crime, city_calls, call_kinds, median_seconds, slowest_seconds, endings) -> list:
     """ "The month in five sentences" for a zip whose reported crime can be judged."""
-    return [measure(words, "crime", crime, city_crime), measure(words, "calls", calls, city_calls),
+    first = measure(words, "crime", crime, city_crime)
+    return [first, measure(words, "calls", calls, city_calls, after=first),
             kinds(words, call_kinds), wait(words, median_seconds, slowest_seconds), outcome(words, endings)]
 
 
@@ -731,7 +766,7 @@ def brief_page(words: Words, b) -> dict:
     if b.small:
         lead = small_brief(words, b.crime, b.calls)
     else:
-        call_kinds = [(words.call(kind.name)["said"], kind.verdict) for kind in b.kinds.judged]
+        call_kinds = [(kind.name, kind.verdict) for kind in b.kinds.judged]
         lead = brief(words, b.crime, b.calls, b.city_crime, b.city_calls, call_kinds, wait.median, wait.nine_in_ten, b.listing.everything.counted())
     return {
         "lead": lead,
@@ -763,7 +798,7 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
 
     def kind(listed) -> str:
         r = listed.verdict.this
-        fields = dict(name=words.call(listed.name)["label"], count=words.number(r.count), low=words.number(r.usual_low), high=words.number(r.usual_high))
+        fields = dict(name=words.call(listed.name)["label"], count=words.number(r.count), usual=usual_said(words, r))
         return t["kind_out" if listed.verdict.status in OUTSIDE else "kind"].format(**fields, status=lower(status(listed.verdict)))
 
     lines = [t["title"].format(zip=b.zip_code, month=words.month_year(b.month)), "", " ".join(line.text for line in said["lead"]),

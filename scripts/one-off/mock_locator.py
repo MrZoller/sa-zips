@@ -12,6 +12,10 @@ The map was built for the page, and four things about it were settled on the way
 
 Each map is rewritten whole, in the mockup's own inline styles, so the built page can be compared with it. The
 pictures are the site's own: design/mockups/assets holds a copy of each, and a test keeps the copies the same.
+
+November 27, 2026: a bordering zip's name is tapped across 44px only where it has the room (docs/spec.md, What all
+52 briefs showed). A mockup is one width, a phone 390 wide, so each link's tap area is written here in px, as the
+page's stylesheet works it out at that width.
 Run from the repository root:  python scripts/one-off/mock_locator.py
 It can be run again: a second run changes nothing.
 """
@@ -34,9 +38,10 @@ LOOKS = {
     "town": AT + "padding: 1px 4px; background: #F3F0E8; " + SANS + "font-size: 10px; font-weight: 700; line-height: 1.3; white-space: nowrap; color: #15130F",
     "highway": AT + "padding: 0 3px; background: #E7E1D3; " + SANS + "font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; "
                     "line-height: 1.3; white-space: nowrap; color: #4A463D",
-    "neighbor": AT + "display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; " + SANS
-                + "font-size: 12px; font-weight: 700; text-decoration: underline",
+    "neighbor": AT + "display: flex; align-items: center; justify-content: center; min-width: {across}px; min-height: {down}px; " + SANS
+                + "font-size: 12px; font-weight: 700; line-height: calc(11 / 12); text-decoration: underline",
 }
+PICTURE = 350   # px: the picture's width on the mockup's phone
 CHIP = '<span style="padding: 0 3px; background: #F3F0E8">{}</span>'
 CAPTION = '<figcaption style="font-style: italic; font-size: 15px; line-height: 1.4; color: #4A463D">{}</figcaption>'
 said = html.escape
@@ -51,7 +56,9 @@ def figure(old: str, shown: dict) -> str:
         if name["look"] == "neighbor":
             assert name["href"], f"{name['text']} is not a link: every neighbor on a mockup is"
             inner = CHIP.format(name["text"]) if name["chip"] else name["text"]
-            lines.append(f'<a href="#{name["text"]}" style="{LOOKS["neighbor"].format(**name)}">{inner}</a>')
+            # How far a tap reaches: 44px, or less where the builder found another name within that (in percent of the picture's width).
+            across, down = (f"{min(44, float(side) * PICTURE / 100):g}" if side else "44" for side in name["tap"])
+            lines.append(f'<a href="#{name["text"]}" style="{LOOKS["neighbor"].format(**name, across=across, down=down)}">{inner}</a>')
         else:
             look = name["look"] + (" chip" if name["chip"] else "")
             lines.append(f'<span style="{LOOKS[look].format(**name)}">{said(name["text"])}</span>')

@@ -3,7 +3,8 @@
     python -m sazips.site ...                                  # build the site first: the sheet uses its stylesheet and faces
     python scripts/preview_locators.py [zip ...] [--from <folder>] [--out build/maps/index.html]
 
-Each map is 350px wide, as on a phone, since a name's size is fixed and its place was worked out for that width.
+Each map is 350px wide, as on a phone 390 wide. The page sizes every name as a share of the picture's width, so a
+map looks the same at any width; this is the width the sizes are given for.
 Under each is what scripts/make_locator.py listed to look at, when --notes names the file its output was saved to.
 Every bordering zip that has a map of its own is drawn as a link, as it would be once every zip has a brief.
 --grid rules each map every tenth of its width and height, for reading off where to place a name by hand.

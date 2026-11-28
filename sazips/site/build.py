@@ -295,13 +295,16 @@ def locator_context(locator: maps.Locator, covered: coverage_module.Coverage, mo
     """
     zip_code, label = locator.zip_code, words.raw("ui.brief.map.neighbor")
     names = sorted(locator.names, key=lambda name: (MAP_ORDER.index(name.kind), name.text))
+    linked = {name.text for name in names if name.kind == "zip" and name.text in briefed}
+    taps = locator.taps(linked)
     alt = sentences.locator_alt(words, zip_code, covered, sorted(name.text for name in locator.named("road")))
     return {
         "src": src or root + locator_address(zip_code), "width": locator.width, "height": locator.height,
         "alt": " ".join(line.text for line in alt),
         "caption": sentences.locator_caption(words, zip_code, covered).text,
         "names": [{"look": MAP_LOOK[name.kind], "text": name.text, "x": f"{name.x:g}", "y": f"{name.y:g}", "chip": name.chip,
-                   "href": root + brief_address(name.text, month) if name.kind == "zip" and name.text in briefed else None,
+                   "href": root + brief_address(name.text, month) if name.text in linked else None,
+                   "tap": [f"{side:g}" if side is not None else None for side in taps[name.text]] if name.text in linked else None,
                    "label": label.format(zip=name.text) if name.kind == "zip" else None} for name in names],
     }
 
@@ -343,7 +346,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     # Reported crime: the month's totals, the chart, every type of offense over 12 months, and the year so far.
     crime_chart = long_chart(tables.offenses.by_zip[zip_code], b.crime, tables.offenses.first)
     count_cell = lambda label, verdict: {"label": label.format(month=name), "value": words.number(verdict.this.count),
-                                         "note": page["calls"]["usual"].format(low=words.number(verdict.this.usual_low), high=words.number(verdict.this.usual_high))}
+                                         "note": sentences.usual_said(words, verdict.this)}
     if b.small:   # a percent of a count this small would mislead, as the opening says: a typical month is given in its place
         second = {"label": page["crime"]["typical"], "value": words.number(int(b.crime.average_count + Fraction(1, 2))), "note": page["crime"]["average"]}
     else:
@@ -385,7 +388,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     def kind_row(listed, place: int) -> dict:
         r, out = listed.verdict.this, listed.verdict.status in sentences.OUTSIDE
         return {"name": words.call(listed.name)["label"], "count": words.number(r.count),
-                "usual": page["calls"]["usual"].format(low=words.number(r.usual_low), high=words.number(r.usual_high)),
+                "usual": sentences.usual_said(words, r),
                 "status": page["status"][listed.verdict.status] if out else None, "side": listed.verdict.status if out else None,
                 "more": place >= sentences.FOLD}
 

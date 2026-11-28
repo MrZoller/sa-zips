@@ -30,6 +30,28 @@ def covered(inside, cities=(), outside=0.0, zip_code="78200"):
     return coverage.Coverage(zip_code, inside, tuple(cities), outside, "2026-11-24")
 
 
+def room(locator, name) -> tuple:
+    """The room a name takes on the picture, in the picture's own units: left, top, right, bottom."""
+    x, y = name.x * locator.width / 100, name.y * locator.height / 100
+    wide, tall = name.w * locator.width / 100, name.h * locator.height / 100
+    return (x - wide / 2, y - tall / 2, x + wide / 2, y + tall / 2)
+
+
+def overlap(a, b, by=1e-6) -> bool:
+    """Whether two boxes share any ground, by more than a float's worth."""
+    return min(a[2], b[2]) - max(a[0], b[0]) > by and min(a[3], b[3]) - max(a[1], b[1]) > by
+
+
+def tap_area(locator, name, reach, wide) -> tuple:
+    """A link's tap area on a picture `wide` px across, in px: as the stylesheet sizes it from what the builder gives."""
+    px = wide / 100     # one percent of the picture's width
+    left, top, right, bottom = (side * wide / locator.width for side in room(locator, name))
+    across = max(right - left, min(maps.TAP, reach[0] * px if reach[0] is not None else maps.TAP))
+    down = max(bottom - top, min(maps.TAP, reach[1] * px if reach[1] is not None else maps.TAP))
+    x, y = (left + right) / 2, (top + bottom) / 2
+    return (x - across / 2, y - down / 2, x + across / 2, y + down / 2)
+
+
 class TheShares(unittest.TestCase):
     """How much of each zip is inside San Antonio, by area, as measured on November 26, 2026."""
 
@@ -122,6 +144,23 @@ class ThePictures(unittest.TestCase):
             texts = [name.text for name in locator.names]
             self.assertEqual(len(texts), len(set(texts)), zip_code)                      # nothing is named twice
 
+    def test_every_name_has_its_room_on_the_picture_and_shares_it_with_no_other(self):
+        # The generator measures each name from the faces the site serves and writes down the room it takes. Reckoned
+        # by the number of letters, "Alamo Heights" came out 11px short, and 78243 and 78226 touched on 78242's map.
+        for zip_code, locator in LOCATORS.items():
+            rooms = [(name.text, room(locator, name)) for name in locator.names]
+            for i, (a, (left, top, right, bottom)) in enumerate(rooms):
+                self.assertTrue(0 <= left < right <= locator.width and 0 <= top < bottom <= locator.height, (zip_code, a))
+                for b, other in rooms[i + 1:]:
+                    self.assertFalse(overlap((left, top, right, bottom), other), (zip_code, a, b))
+
+    def test_a_name_is_as_wide_as_its_letters_make_it(self):
+        names = {name.text: name for name in maps.load_locator("78209").names}
+        # Thirteen letters each, and a ninth of the picture apart in width.
+        self.assertGreater(names["Alamo Heights"].w - names["Terrell Hills"].w, 4)
+        widths = {name.w for locator in LOCATORS.values() for name in locator.named("zip") if not name.chip}
+        self.assertGreater(max(widths) - min(widths), 1)        # five digits are not one width: a 1 is narrow
+
     def test_a_zip_named_as_a_neighbor_names_that_zip_as_its_neighbor(self):
         # Bordering runs both ways. Each map is drawn on its own, so this catches a neighbor one of them dropped.
         beside = {zip_code: {name.text for name in locator.named("zip")} for zip_code, locator in LOCATORS.items()}
@@ -165,6 +204,67 @@ class ThePictures(unittest.TestCase):
         for zip_code in ZIPS:
             self.assertEqual((REPOSITORY / "design" / "mockups" / "assets" / f"locator-{zip_code}.svg").read_bytes(),
                              (coverage.MEASURED / f"{zip_code}.svg").read_bytes(), zip_code)
+
+
+class TheTaps(unittest.TestCase):
+    """A bordering zip's name is a link, tapped across 44px where it has the room and never where a tap belongs to the name next to it."""
+
+    def linked(self, locator) -> set:
+        return {name.text for name in locator.named("zip") if name.text in MEASURED}      # as when every zip has its brief
+
+    def test_no_tap_lands_on_a_name_it_was_not_aimed_at_on_any_phone(self):
+        # With a tap area 44px square around every link, a tap on 78231 opened 78248's brief on 78216's map, and
+        # the same on five more maps. From a phone 320 wide to the widest page, no tap area now reaches another's,
+        # or lies over any other name.
+        for wide in (maps.NARROWEST, 320, maps.PHONE, 440):
+            for zip_code, locator in LOCATORS.items():
+                linked = self.linked(locator)
+                reach = locator.taps(linked)
+                areas = {name.text: tap_area(locator, name, reach[name.text], wide) for name in locator.names if name.text in linked}
+                rooms = {name.text: tuple(side * wide / locator.width for side in room(locator, name)) for name in locator.names}
+                for a, area in areas.items():
+                    for b in rooms:
+                        if b != a:
+                            self.assertFalse(overlap(area, areas.get(b, rooms[b])), (zip_code, wide, a, b))
+
+    def test_a_link_keeps_its_own_name_whatever_is_near(self):
+        for zip_code, locator in LOCATORS.items():
+            reach = locator.taps(self.linked(locator))
+            for name in locator.names:
+                if name.text in reach:
+                    across, down = reach[name.text]
+                    self.assertTrue(across is None or across >= name.w - 0.011, (zip_code, name))
+                    self.assertTrue(down is None or down >= name.h * locator.height / locator.width - 0.011, (zip_code, name))
+
+    def test_a_link_with_room_around_it_is_tapped_across_44_px(self):
+        locator = maps.load_locator("78213")
+        reach = locator.taps(self.linked(locator))
+        self.assertEqual(reach["78216"], (None, None))      # nothing within reach of it: 44px each way, on any phone
+        self.assertEqual(sorted(reach), ["78201", "78212", "78216", "78229", "78230", "78231"])     # links only
+        counted = [reach for locator in LOCATORS.values() for reach in locator.taps(self.linked(locator)).values()]
+        full = [reach for reach in counted if all(side is None or side * maps.PHONE / 100 >= maps.TAP for side in reach)]
+        self.assertGreater(len(full) / len(counted), 0.6)    # on a phone 390 wide, three links in five have the full 44px
+
+    def test_two_links_closer_than_that_split_the_gap_between_them(self):
+        # On 78219's map 78220 sits over 78222, 20px apart on a phone. Each is tapped down to halfway between them.
+        locator = maps.load_locator("78219")
+        names = {name.text: name for name in locator.names}
+        reach = locator.taps(self.linked(locator))
+        apart = (names["78222"].y - names["78220"].y) * locator.height / locator.width      # in percent of the width
+        self.assertAlmostEqual(reach["78220"][1] / 2 + reach["78222"][1] / 2, apart, delta=0.02)
+        self.assertEqual(reach["78220"][1], reach["78222"][1])      # two names the same height: half the gap each
+        self.assertLess(reach["78220"][1] * maps.PHONE / 100, 20.1)
+
+    def test_a_plain_name_is_not_tapped_and_keeps_taps_off_itself(self):
+        # 78243 has no map, so on 78242's it is plain text: 78226 beside it is tapped up to its edge and no further.
+        locator = maps.load_locator("78242")
+        self.assertNotIn("78243", MEASURED)
+        reach = locator.taps(self.linked(locator))
+        self.assertNotIn("78243", reach)
+        names = {name.text: name for name in locator.names}
+        gap = abs(names["78226"].x - names["78243"].x) - (names["78226"].w + names["78243"].w) / 2
+        self.assertAlmostEqual(reach["78226"][0], names["78226"].w + 2 * gap, delta=0.011)
+        self.assertEqual(locator.taps(set()), {})
 
 
 class TheWords(unittest.TestCase):
@@ -252,6 +352,25 @@ class OnThePage(unittest.TestCase):
                          [("../../78201/2026-10", "The brief for zip 78201"), ("../../78216/2026-10", "The brief for zip 78216"),
                           ("../../78230/2026-10", "The brief for zip 78230")])
         self.assertEqual(page.count('<span class="on neighbor'), 3)
+
+    def test_a_link_says_how_far_a_tap_on_it_reaches_where_44_px_would_not_fit(self):
+        context = build.brief_context(BRIEFS["78213"], TABLES, AREAS, PULLED, WORDS, briefed=["78201", "78212", "78216", "78229", "78230", "78231"])
+        page = build.render_brief(context)
+        self.assertIn('<a class="on neighbor" href="../../78216/2026-10" aria-label="The brief for zip 78216" style="left: 78%; top: 38%">78216</a>', page)
+        self.assertIn('style="left: 34.7%; top: 19.9%; --tap-down: 6.68cqw">78230</a>', page)
+        self.assertNotIn("--tap", build.render_brief(PAGES["78213"]))        # no links, no tap areas
+        style = (REPOSITORY / "sazips" / "site" / "static" / "site.css").read_text()
+        self.assertIn(".locator a.neighbor { min-width: min(44px, var(--tap-across, 44px)); min-height: min(44px, var(--tap-down, 44px)); }", style)
+
+    def test_every_size_on_the_picture_is_a_share_of_its_width(self):
+        # A name's place is a percent of the picture. Its size was px, so on a phone narrower than 390 the names
+        # crowded and "Highway 151" ran off the edge. Now the picture is one picture at any width.
+        style = (REPOSITORY / "sazips" / "site" / "static" / "site.css").read_text()
+        rules = [line for line in style.splitlines() if line.startswith(".locator ")]
+        self.assertIn("@supports (width: 1cqw) { .locator .picture { container-type: inline-size; --u: calc(100cqw / 350); } }", style)
+        for line in rules:
+            for size in re.findall(r"(?:font-size|padding): ([^;]+);", line):
+                self.assertNotRegex(size.replace("var(--u)", ""), r"\dpx", line)
 
     def test_a_name_on_a_chip_says_so_to_the_stylesheet(self):
         page = build.render_brief(PAGES["78239"])
