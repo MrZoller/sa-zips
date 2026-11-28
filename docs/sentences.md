@@ -836,51 +836,51 @@ Not needed yet.
 
 **One kind can be judged, and it is inside its range.** `brief.kinds.inside_one`
 
-> No kind of call stood out. The one kind with enough calls to judge was inside its usual range.
+> The one kind of call with enough calls to judge was inside its usual range.
 
-78239, September 2026: No kind of call stood out. The one kind with enough calls to judge was inside its usual range.
+78239, September 2026: The one kind of call with enough calls to judge was inside its usual range.
 
 **Two kinds can be judged, and both are inside their range.** `brief.kinds.inside_both`
 
-> No kind of call stood out. Both kinds with enough calls to judge were inside their usual range.
+> Both kinds of call with enough calls to judge were inside their usual range.
 
 Not needed yet.
 
 **Three or more kinds can be judged, and all are inside their range.** `brief.kinds.inside_all`
 
-> No kind of call stood out. All {judged} kinds with enough calls to judge were inside their usual range.
+> All {judged} kinds of call with enough calls to judge were inside their usual range.
 
-78213, June 2026: No kind of call stood out. All 14 kinds with enough calls to judge were inside their usual range.
+78213, June 2026: All 14 kinds of call with enough calls to judge were inside their usual range.
 
 **One kind is outside its range.** `brief.kinds.out_one`
 
-> One kind of call stood out: {items}.
+> One kind of call was outside its usual range: {items}.
 
-78213, October 2026: One kind of call stood out: 29 assist the public calls, below the usual 31 to 57.
+78213, October 2026: One kind of call was outside its usual range: 29 assist the public calls, below the usual 31 to 57.
 
 **Two or three kinds are outside their range.** `brief.kinds.out_some`
 
-> {Outside} kinds of call stood out: {items}.
+> {Outside} kinds of call were outside their usual range: {items}.
 
-78213, September 2026: Two kinds of call stood out: 32 shots fired or heard calls, unusually low, a second month below the usual 48 to 101, and 120 welfare check calls, above the usual 79 to 113.
+78213, September 2026: Two kinds of call were outside their usual range: 32 shots fired or heard calls, unusually low, a second month below the usual 48 to 101, and 120 welfare check calls, above the usual 79 to 113.
 
 **More than three kinds are outside their range, and none is unusually high or low. The three furthest from average are named.** `brief.kinds.out_many`
 
-> {Outside} kinds of call stood out. The three furthest out: {items}.
+> {Outside} kinds of call were outside their usual range. The three furthest out: {items}.
 
-78213, December 2025: Five kinds of call stood out. The three furthest out: 179 hang-up calls to 911, below the usual 225 to 333; 187 disturbance calls, below the usual 217 to 286; and 34 miscellaneous calls, below the usual 40 to 73.
+78213, December 2025: Five kinds of call were outside their usual range. The three furthest out: 179 hang-up calls to 911, below the usual 225 to 333; 187 disturbance calls, below the usual 217 to 286; and 34 miscellaneous calls, below the usual 40 to 73.
 
 **More than three kinds are outside their range, and three or more of them are unusually high or low. Those are named, three at most.** `brief.kinds.out_flagged`
 
-> {Outside} kinds of call stood out. {flagged}
+> {Outside} kinds of call were outside their usual range. {flagged}
 
-78213, February 2025: Five kinds of call stood out. Three were unusually low: 97 loud music calls, a second month below the usual 114 to 212; 34 suspicious vehicle calls, a second month below the usual 39 to 77; and 213 disturbance calls, a second month below the usual 223 to 278.
+78213, February 2025: Five kinds of call were outside their usual range. Three were unusually low: 97 loud music calls, a second month below the usual 114 to 212; 34 suspicious vehicle calls, a second month below the usual 39 to 77; and 213 disturbance calls, a second month below the usual 223 to 278.
 
 **More than three kinds are outside their range, and one or two of them are unusually high or low. Those are named first, then the furthest out of the rest.** `brief.kinds.out_flagged_rest`
 
-> {Outside} kinds of call stood out. {flagged} {rest}
+> {Outside} kinds of call were outside their usual range. {flagged} {rest}
 
-78213, May 2026: Four kinds of call stood out. One was unusually high: 6 automatic crash alert calls, a second month above the usual 0 to 4. The two furthest out of the rest: 45 family disturbance calls, below the usual 55 to 75, and 41 major crash calls, above the usual 26 to 36.
+78213, May 2026: Four kinds of call were outside their usual range. One was unusually high: 6 automatic crash alert calls, a second month above the usual 0 to 4. The two furthest out of the rest: 45 family disturbance calls, below the usual 55 to 75, and 41 major crash calls, above the usual 26 to 36.
 
 **On the button under the first eight rows of a list of kinds, when the list has more.** `brief.kinds.fold.show`
 

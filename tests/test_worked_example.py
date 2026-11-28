@@ -651,7 +651,7 @@ class KindsOfCallInOctober(unittest.TestCase):
         got = self.listed["78213"]
         self.assertEqual(self.rows(got.outside), [("Assist the public", 29, 31, 57)])
         self.assertEqual((got.outside[0].verdict.status, got.outside[0].verdict.small), (rules.BELOW, False))
-        self.assertEqual(self.said("78213"), "One kind of call stood out: 29 assist the public calls, below the usual 31 to 57.")
+        self.assertEqual(self.said("78213"), "One kind of call was outside its usual range: 29 assist the public calls, below the usual 31 to 57.")
 
     def test_78213_has_fourteen_inside_and_a_phone_shows_the_first_eight(self):
         got = self.listed["78213"]
@@ -691,7 +691,7 @@ class KindsOfCallInOctober(unittest.TestCase):
         self.assertEqual(self.rows(got.outside), [("Fight", 7, 0, 2)])
         fights = got.outside[0].verdict
         self.assertEqual((fights.status, fights.small, round(1 / fights.this.by_chance)), (rules.ABOVE, True, 2_566))   # 7 where the year held 12
-        self.assertEqual(self.said("78239"), "One kind of call stood out: 7 fight calls, above the usual 0 to 2.")
+        self.assertEqual(self.said("78239"), "One kind of call was outside its usual range: 7 fight calls, above the usual 0 to 2.")
 
     def test_78239_has_one_kind_at_30_a_month_and_the_rest_are_too_few(self):
         got = self.listed["78239"]
