@@ -50,5 +50,23 @@ class TheBriefInTwoBoards(unittest.TestCase):
                 self.assertIn(target, boards, f"{name} links to {target}")
 
 
+class TheMethodsPageInTwoBoards(unittest.TestCase):
+    """The methods mockup lists eight names of each kind since November 28, 2026, and is taller than the canvas shows."""
+
+    def test_the_two_boards_are_the_mockup_cut_at_wait_times(self):
+        top, rest = continue_board.halves((MOCKS / "AlmanacMethods.dc.html").read_text(), "Wait times")
+        self.assertEqual((MOCKS / "AlmanacMethodsTop.dc.html").read_text(), top, "run: python scripts/continue_board.py AlmanacMethods \"Wait times\"")
+        self.assertEqual((MOCKS / "AlmanacMethodsRest.dc.html").read_text(), rest)
+        self.assertIn(">How a month is judged</h2>", top)
+        self.assertIn(">Plain names</h2>", rest)
+
+    def test_the_canvas_shows_the_two_boards_and_not_the_whole(self):
+        boards = json.loads((MOCKS / "canvas.json").read_text())["boards"]
+        self.assertNotIn("AlmanacMethods.dc.html", boards)
+        top, rest = boards["AlmanacMethodsTop.dc.html"], boards["AlmanacMethodsRest.dc.html"]
+        self.assertEqual((top["title"], rest["title"]), ("Methods", "Methods, continued"))
+        self.assertEqual((rest["x"], rest["y"] > top["y"] + top["h"]), (top["x"], True))
+
+
 if __name__ == "__main__":
     unittest.main()

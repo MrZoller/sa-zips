@@ -18,6 +18,8 @@ from fractions import Fraction
 from pathlib import Path
 
 from . import months, rules
+from . import outcomes as outcomes_module
+from . import waits as waits_module
 from .brief import PERCENT_FROM, in_percent
 from .kinds import called_out
 from .edition import Edition
@@ -92,6 +94,11 @@ class Words:
     def count(self, n: int) -> str:
         """A count of zips, kinds or months: a word up to ten, digits beyond."""
         words = self.raw("numbers.words")
+        return words[n] if 0 <= n < len(words) else self.number(n)
+
+    def spelled(self, n: int) -> str:
+        """A count that opens a sentence, as a word up to twenty: "sixteen". Digits beyond."""
+        words = self.raw("numbers.words") + self.raw("numbers.teens")
         return words[n] if 0 <= n < len(words) else self.number(n)
 
     def month(self, month: str) -> str:
@@ -424,6 +431,54 @@ def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, addr
               t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
               said["source"].text, "", t["address"].format(address=address)]
     return "\n".join(lines) + "\n"
+
+
+# --------------------------------------------------------------------- methods
+
+def methods_example(words: Words, example) -> dict:
+    """One worked example on the methods page: the labels on its bar and the paragraph under it. `example` is a methods.Example.
+
+    The paragraph is written for the two cases the page has had so far: a zip that is unusually low, and one a
+    single month below its range. Any other case has no wording yet, and wording is the owner's to write.
+    """
+    v = example.verdict
+    short = words.raw("months.short.names")
+    name = lambda month: short[months.split(month)[1] - 1]
+    this, last = rate(example.per_day(v.this)), rate(example.per_day(v.last))
+    fields = {"low": rate(v.low_per_day), "high": rate(v.high_per_day), "average": rate(v.average_per_day), "line": f"{example.line_per_day:.1f}",
+              "this": this, "last": last, "month": words.month(v.this.month), "last_month": words.month(v.last.month)}
+    if v.status == rules.LOW:
+        key = "low"
+    elif v.status == rules.BELOW and v.last.side == rules.INSIDE and abs(example.per_day(v.this) - v.average_per_day) >= rules.MARGIN * v.spread_per_day:
+        key = "below"       # below its range and past the flag line this month, and inside the range last month
+    else:
+        raise ValueError(f"the methods page has no wording for an example that is {v.status} after a month {v.last.side} its range")
+    return {"line": words.line("methods.example.line", line=fields["line"]), "usual": words.line("methods.example.usual", low=fields["low"], high=fields["high"]),
+            "both": words.line("methods.example.both", last_month=name(v.last.month), last=last, month=name(v.this.month), this=this),
+            "this": words.line("methods.example.one", month=name(v.this.month), rate=this), "last": words.line("methods.example.one", month=name(v.last.month), rate=last),
+            "said": words.line(f"methods.example.{key}", **fields)}
+
+
+def methods(words: Words, f) -> dict:
+    """The methods page's lines that carry a figure. `f` is a methods.Facts: every figure here comes from the tables."""
+    first = words.month_year(f.first)
+    whole = lambda value: int(value + Fraction(1, 2))
+    return {
+        "offenses": words.line("methods.data.offenses", offenses=words.number(f.offenses), first=first),
+        "calls": words.line("methods.data.calls", calls=f"{f.calls / 1_000_000:.2f}", first=first),
+        "zip": words.line("methods.counted.zip", no_zip=whole(f.no_zip * 100)),
+        "outside": words.line("methods.judged.outside", by_chance=f.by_chance, judged=f.judged),
+        "few": words.line("methods.judged.few", minimum=rules.MINIMUM, chance=words.number(rules.CHANCE.denominator)),
+        "examples": words.line("methods.judged.examples", month=words.month(f.month)),
+        "front": words.line("methods.judged.front", judged=f.judged, callouts=words.count(CALLOUTS)),
+        "dates": words.line("methods.judged.dates", first=first, first_judged=words.month_year(f.first_judged)),
+        "left": words.line("methods.waits.left", no_arrival=whole(1 / f.no_arrival), by_officer=whole(f.by_officer * 10),
+                           needed=waits_module.ENOUGH, hourly=waits_module.ENOUGH_IN_AN_HOUR),
+        "rows": words.line("methods.outcomes.rows", least=outcomes_module.ENOUGH),
+        "cities": words.line("methods.notcovered.cities", Count=capital(words.spelled(len(f.cities)))),
+        "names": words.line("methods.notcovered.names", names=words.listed(f.cities)),
+        "zips": words.line("methods.notcovered.zips", judged=f.judged, partly=f.partly),
+    }
 
 
 # ----------------------------------------------------------------------- brief

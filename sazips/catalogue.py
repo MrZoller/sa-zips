@@ -14,7 +14,7 @@ import csv
 from pathlib import Path
 
 from . import areas as areas_module
-from . import brief, counts, coverage, edition, kinds, months, outcomes, rules, sentences, starts, waits
+from . import brief, counts, coverage, edition, kinds, methods, months, outcomes, rules, sentences, starts, waits
 from .site import maps
 
 FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
@@ -72,6 +72,7 @@ SECTIONS = [
     ("brief.city.", "Brief: the wait beside the city's"),
     ("brief.read.", "Brief: how to read this"),
     ("small.", "Brief for a zip whose crime is too few to judge"),
+    ("methods.", "Methods page: the lines with a figure in them"),
     ("dates.", "Every page: the dates line"),
 ]
 
@@ -312,6 +313,28 @@ WHEN.update({
     "brief.read.covers.cities_outside": "Part of the zip is in two or more other cities, and part is outside any city.",
 })
 
+WHEN.update({
+    "methods.data.offenses": "Where the numbers come from: the offenses file and how many offenses it holds.",
+    "methods.data.calls": "The same for the calls file, in millions.",
+    "methods.counted.zip": "What is counted: zip codes only, with the share of calls that list no zip.",
+    "methods.judged.outside": "How a month is judged: one month outside the range, and how many zips land there by chance. That is 2 months in 13 of the zips judged.",
+    "methods.judged.few": "Too few to judge, with the site's line of 30 and the chance check's 1 in 1,000.",
+    "methods.judged.examples": "The heading over the two worked examples, with the month of the newest edition.",
+    "methods.judged.front": "The fine print: how many zips the front page counts, and how many things a page calls out.",
+    "methods.judged.dates": "The fine print: the first month on file, and the first month that can be judged.",
+    "methods.example.line": "On an example's bar: the flag line, two standard deviations from the average on the side the month fell.",
+    "methods.example.usual": "On an example's bar: the usual range, per day.",
+    "methods.example.both": "Under an example's bar, when its two months sit close together: both in one label.",
+    "methods.example.one": "Under an example's bar, when its two months sit apart: one label under each.",
+    "methods.example.low": "Under the example of a zip that is unusually low.",
+    "methods.example.below": "Under the example of a zip one month below its range and past the flag line, after a month inside it.",
+    "methods.waits.left": "Wait times: the calls that cannot be timed, as shares of the city's non-emergency calls over 12 months, and the two minimums.",
+    "methods.outcomes.rows": "How calls end: the minimum for a kind to have a row of its own.",
+    "methods.notcovered.cities": "What is not covered: how many other cities hold part of a zip judged on reported crime.",
+    "methods.notcovered.names": "Those cities, by name.",
+    "methods.notcovered.zips": "How many of the zips judged on reported crime include land outside San Antonio.",
+})
+
 
 def brief_tables() -> brief.Tables:
     """The tables pinned for the two zips with a mocked-up brief."""
@@ -453,6 +476,13 @@ def examples(words: sentences.Words) -> dict:
         for line in [said["over"], said["city"], said["types"]["show"], said["types"]["note"]] + said["split"] + [line for group in said["read"] for line in group]:
             if line is not None and not line.key.startswith(FIXED):
                 keep(line, measured if line.key.startswith("brief.read.covers.") else f"{zip_code}, the 12 months to {months.name(given['month'])}")
+    # The methods page states its figures from the same tables, with 78213 as its example of one month outside the range.
+    facts = methods.facts(brief_tables(), offenses.last, "78213")
+    for line in list(sentences.methods(words, facts).values()):
+        keep(line, months.name(offenses.last))
+    for example in (facts.flagged, facts.one_month):
+        for line in sentences.methods_example(words, example).values():
+            keep(line, f"{example.zip_code}, {months.name(offenses.last)}")
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
     return found

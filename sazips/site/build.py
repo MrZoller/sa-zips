@@ -30,6 +30,7 @@ from .. import brief as brief_module
 from .. import counts as counts_module
 from .. import coverage as coverage_module
 from .. import edition, months, outcomes, rules, sentences, starts, waits
+from .. import methods as methods_module
 from . import maps
 
 HERE = Path(__file__).parent
@@ -53,6 +54,9 @@ MARK = ("\x02", "\x03")   # set around a word in a sentence that the page puts i
 OFFENSES_RESOURCE = "f36bb931-8fb4-481c-83d9-a3589108bb20"
 QUERY = "https://data.sanantonio.gov/api/3/action/datastore_search_sql?sql="
 DATASET = "https://data.sanantonio.gov/dataset/sapd-offenses"
+CALLS_DATASET = "https://data.sanantonio.gov/dataset/sapd-calls-for-service"
+CODE = None        # where the code can be read. The repository is private, so the methods page has no link to it yet
+TOGETHER = 25      # on a methods example, two marks closer than this share of the bar are labelled together
 SUBSTATION = "https://www.sa.gov/Directory/Departments/SAPD/About/Substations/"
 # The files' Downtown area has no confirmed page on the city's site, so it has no link here.
 SUBSTATIONS = {"CENTRAL": "Central", "EAST": "East", "NORTH": "North", "PRUE": "Northwest-Prue", "SOUTH": "South", "WEST": "West"}
@@ -499,6 +503,86 @@ def render_receipt(context: dict) -> str:
     return environment().get_template("receipt.html").render(**context)
 
 
+# ------------------------------------------------------------------- methods
+
+def example_bar(example) -> dict:
+    """Where an example's parts sit along its bar, in percent of its width. `example` is a methods.Example."""
+    v = example.verdict
+    low, high = methods_module.axis(example)
+    at = lambda value: round((float(value) - low) / (high - low) * 100, 1)
+    left, right = at(v.low_per_day), at(v.high_per_day)
+    last, this = at(example.per_day(v.last)), at(example.per_day(v.this))
+    return {"band_left": f"{left:.1f}", "band_width": f"{round(right - left, 1):.1f}", "usual_at": f"{round((left + right) / 2, 1):.1f}",
+            "line_at": f"{at(example.line_per_day):.1f}", "last_at": f"{last:.1f}", "this_at": f"{this:.1f}",
+            # Two marks close together share one label, set at the nearer end of the bar. Apart, each has its own under it.
+            "together": abs(this - last) < TOGETHER, "end": "left" if (this + last) / 2 < 50 else "right"}
+
+
+def methods_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, one_month: str, logo: Path = LOGO, root: str = "../") -> dict:
+    """What the methods page shows. Its figures come from the tables for `month`, the newest edition; `one_month` names the zip
+    used as the example of one month outside its range."""
+    ui = words.raw("ui")
+    page = ui["methods"]
+    f = methods_module.facts(tables, month, one_month)
+    said = sentences.methods(words, f)
+    text = lambda key: said[key].text
+
+    def example(shown, link: dict) -> dict:
+        v = shown.verdict
+        return {"zip": shown.zip_code, "status": {"side": v.status if v.flagged else "", "label": ui["brief"]["status"][v.status]},
+                "mark": v.status if v.flagged else "", "bar": example_bar(shown), "link": link,
+                **{key: line.text for key, line in sentences.methods_example(words, shown).items()}}
+
+    def entry(table: dict, **more) -> dict:
+        return {"term": table["term"], "text": table["text"], **more}
+
+    # Each table of names is in the order of the site's own words, so a reader can look one up. It folds after eight rows.
+    names = lambda table: [{"says": table[city]["label"], "city": city, "more": place >= sentences.FOLD}
+                           for place, city in enumerate(sorted(table, key=lambda city: (table[city]["label"].lower(), city)))]
+    offense_names, call_names = words.raw("names.offenses"), words.raw("names.calls")
+    judged = page["judged"]
+    return {
+        "lang": "en", "title": page["title"], "root": root, "home": root, "ui": ui, "page": page, "postmark": plain_postmark(logo),
+        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/methods"},
+        "contents": [{"href": f"#{key}", "label": label} for key, label in page["contents"].items()],
+        "data": {"entries": [{"term": page["data"]["offenses"], "text": text("offenses")}, {"term": page["data"]["calls"], "text": text("calls")}],
+                 "links": [{"href": DATASET, "label": page["data"]["offenses_link"]}, {"href": CALLS_DATASET, "label": page["data"]["calls_link"]}]},
+        "counted": [entry(page["counted"]["month"]), entry(page["counted"]["offenses"]), entry(page["counted"]["calls"]),
+                    {"term": page["counted"]["zip"], "text": text("zip")}, entry(page["counted"]["areas"])],
+        "judged": {"range": entry(judged["range"]), "inside": entry(judged["inside"]), "outside": text("outside"), "few": text("few"),
+                   "examples_heading": text("examples"),
+                   "examples": [example(f.flagged, {"href": f"{root}{receipt_address(f.flagged.zip_code, month)}", "label": judged["receipt"]}),
+                                example(f.one_month, {"href": f"{root}{brief_address(f.one_month.zip_code, month)}", "label": judged["brief"]})],
+                   "fine": [entry(judged["why"]), entry(judged["deviation"]), entry(judged["city"]),
+                            {"term": judged["front"]["term"], "text": text("front")}, {"term": judged["dates"]["term"], "text": text("dates")}]},
+        "waits": [entry(page["waits"]["typical"]), entry(page["waits"]["emergency"]), {"term": page["waits"]["left"], "text": text("left")}],
+        "outcomes": {"rows": [{"says": page["outcomes"]["endings"][key], "city": page["outcomes"]["city"][key]} for key in ("report", "none", "cancelled")],
+                     "said": text("rows")},
+        "notcovered": {"entries": [{"term": page["notcovered"]["cities"], "text": text("cities"), "listed": text("names")},
+                                   entry(page["notcovered"]["outside"]), entry(page["notcovered"]["other"])], "zips": text("zips")},
+        "limits": [entry(page["limits"][key]) for key in ("reported", "fbi", "change", "places")],
+        "names": {"offenses": names(offense_names), "offenses_show": words.line("brief.types.show", count=words.count(len(offense_names))).text,
+                  "calls": names(call_names),
+                  "calls_show": words.line("brief.kinds.fold.show", count=words.count(len(call_names))).text},
+        "check": [{"href": f"{root}{receipt_address(f.flagged.zip_code, month)}", "label": page["check"]["receipt"]},
+                  *([{"href": CODE, "label": page["check"]["code"]}] if CODE else []), {"href": f"{root}corrections", "label": page["check"]["corrections"]}],
+        "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
+        "credit": Markup(escape(ui["site"]["credit"])).format(maker=Markup('<a href="{}">{}</a>').format(MAKER, ui["site"]["maker"])),
+    }
+
+
+def render_methods(context: dict) -> str:
+    return environment().get_template("methods.html").render(**context)
+
+
+def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, one_month: str, language: str = "en", logo: Path = LOGO) -> list:
+    """Write the methods page under `out`, from the tables for the newest edition. Returns the files written."""
+    path = Path(out) / "methods" / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_methods(methods_context(tables, month, pulled, sentences.Words.load(language), one_month, logo)), encoding="utf-8")
+    return [path]
+
+
 def environment() -> Environment:
     return Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]),
                        undefined=StrictUndefined, keep_trailing_newline=True)
@@ -597,6 +681,8 @@ def main(argv=None) -> int:
     parser.add_argument("--briefs", nargs="*", metavar="ZIP", help="the zips to write a brief for (default: every zip in --waits)")
     parser.add_argument("--has-brief", nargs="*", metavar="ZIP", help="every zip the site has a brief for: on a brief's map, a bordering zip "
                                                                       "is a link only when it has one. Needed when --waits does not hold every zip")
+    parser.add_argument("--methods-example", metavar="ZIP", help="write the methods page, with this zip as its example of one month outside "
+                                                                 "the usual range. It is chosen by hand. Needs the tables a brief needs")
     args = parser.parse_args(argv)
     given = [name for name in BRIEF_TABLES if name != "types" and getattr(args, name)]
     if given and (len(given) != len(BRIEF_TABLES) - 1 or not args.types):
@@ -610,7 +696,9 @@ def main(argv=None) -> int:
                                  args.city_types, args.city_waits)
             written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo),
                                     briefed=args.has_brief)
-    except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError) as error:
+            if args.methods_example:
+                written += build_methods(tables, args.month, args.pulled, args.out, args.methods_example, logo=Path(args.logo))
+    except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2
     print(f"{len(written)} files written under {args.out}")
