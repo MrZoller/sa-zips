@@ -7,18 +7,18 @@
  "width": 700,
  "height": 400,
  "labels": [
-  {"kind": "focus", "text": "78233", "x": 46.6, "y": 48.8, "chip": false},
-  {"kind": "zip", "text": "78109", "x": 71.5, "y": 85.0, "chip": true},
-  {"kind": "zip", "text": "78148", "x": 77.3, "y": 56.9, "chip": true},
-  {"kind": "zip", "text": "78154", "x": 86.2, "y": 34.4, "chip": true},
-  {"kind": "zip", "text": "78217", "x": 18.9, "y": 72.9, "chip": false},
-  {"kind": "zip", "text": "78218", "x": 25.1, "y": 93.4, "chip": false},
-  {"kind": "zip", "text": "78239", "x": 51.8, "y": 84.1, "chip": true},
-  {"kind": "zip", "text": "78247", "x": 25.3, "y": 27.6, "chip": false},
-  {"kind": "zip", "text": "78266", "x": 65.3, "y": 8.2, "chip": true},
-  {"kind": "city", "text": "Live Oak", "x": 62.2, "y": 58.0},
-  {"kind": "road", "text": "I-35", "x": 71.8, "y": 30.2},
-  {"kind": "road", "text": "Loop 1604", "x": 25.5, "y": 12.2},
-  {"kind": "road", "text": "Loop 410", "x": 13.1, "y": 85.8}
+  {"kind": "focus", "text": "78233", "x": 46.6, "y": 48.8, "chip": false, "w": 14.78, "h": 6.5},
+  {"kind": "zip", "text": "78109", "x": 71.5, "y": 85.0, "chip": true, "w": 12.7, "h": 7.5},
+  {"kind": "zip", "text": "78148", "x": 77.3, "y": 56.9, "chip": true, "w": 12.63, "h": 7.5},
+  {"kind": "zip", "text": "78154", "x": 86.2, "y": 34.4, "chip": true, "w": 12.6, "h": 7.5},
+  {"kind": "zip", "text": "78217", "x": 18.9, "y": 72.9, "chip": false, "w": 10.54, "h": 5.5},
+  {"kind": "zip", "text": "78218", "x": 25.7, "y": 93.4, "chip": false, "w": 10.76, "h": 5.5},
+  {"kind": "zip", "text": "78239", "x": 51.8, "y": 84.1, "chip": true, "w": 13.02, "h": 7.5},
+  {"kind": "zip", "text": "78247", "x": 25.3, "y": 27.6, "chip": false, "w": 11.16, "h": 5.5},
+  {"kind": "zip", "text": "78266", "x": 65.8, "y": 8.2, "chip": true, "w": 13.08, "h": 7.5},
+  {"kind": "city", "text": "Live Oak", "x": 62.2, "y": 58.0, "w": 14.18, "h": 7.5},
+  {"kind": "road", "text": "I-35", "x": 71.8, "y": 30.2, "w": 8.45, "h": 6.5},
+  {"kind": "road", "text": "Loop 1604", "x": 25.5, "y": 12.2, "w": 19.84, "h": 6.5},
+  {"kind": "road", "text": "Loop 410", "x": 13.1, "y": 85.8, "w": 17.65, "h": 6.5}
  ]
 }

@@ -73,6 +73,13 @@ three = "{a}; {b}; and {c}"
 comma = ", "
 last = " and "
 
+# A usual range beside a count, in a list. When all 12 months had the same count there is one number to give, and
+# "usual 0 to 0" says less than "usually none".
+[usual]
+range = "usual {low} to {high}"
+flat = "usually {low}"
+none = "usually none"
+
 # ---------------------------------------------------------------- front page
 
 [front.headline]
@@ -171,6 +178,13 @@ above_again = "Police calls were high: {count}, above the usual range of {low} t
 low = "Police calls were unusually low: {count}, below the usual range of {low} to {high} for a second month."
 high = "Police calls were unusually high: {count}, above the usual range of {low} to {high} for a second month."
 few = "Police calls here are too few to judge: {count} in {month}."
+# When sentence 1 has just ended on the same words, sentence 2 does not say them over.
+below_too = "Police calls were low as well: {count}, below the usual range of {low} to {high}. That does not count as unusual either."
+above_too = "Police calls were high as well: {count}, above the usual range of {low} to {high}. That does not count as unusual either."
+below_again_too = "Police calls were low as well: {count}, below the usual range of {low} to {high}. {last_month} was below it too, and the same test applies."
+above_again_too = "Police calls were high as well: {count}, above the usual range of {low} to {high}. {last_month} was above it too, and the same test applies."
+below_again_same = "Police calls were low: {count}, below the usual range of {low} to {high}. {last_month} was below it too, and the same test applies."
+above_again_same = "Police calls were high: {count}, above the usual range of {low} to {high}. {last_month} was above it too, and the same test applies."
 
 # Kinds of call. Every kind the city defines is judged. One that averages under 30 a month in the zip is
 # called out only when its change is more than chance could explain (sazips/rules.py).
@@ -184,10 +198,28 @@ out_some = "{Outside} kinds of call stood out: {items}."
 out_many = "{Outside} kinds of call stood out. The three furthest out: {items}."
 
 [brief.kinds.item]
-above = "{count} {name} calls, above the usual {low} to {high}"
-below = "{count} {name} calls, below the usual {low} to {high}"
-high = "{count} {name} calls, unusually high against a usual {low} to {high}"
-low = "{count} {name} calls, unusually low against a usual {low} to {high}"
+above = "{counted}, above the usual {low} to {high}"
+below = "{counted}, below the usual {low} to {high}"
+high = "{counted}, unusually high against a usual {low} to {high}"
+low = "{counted}, unusually low against a usual {low} to {high}"
+
+# The same when all 12 months had the same count: a range from a number to itself is said as the one number.
+[brief.kinds.item.flat]
+above = "{counted}, above the usual {low}"
+below = "{counted}, below the usual {low}"
+high = "{counted}, unusually high against a usual {low}"
+low = "{counted}, unusually low against a usual {low}"
+
+# And when none of the 12 months had any. A count cannot be below none.
+[brief.kinds.item.none]
+above = "{counted}, where there are usually none"
+high = "{counted}, unusually high where there are usually none"
+
+# A count of one kind of call inside a sentence: "29 assist the public calls", "1 fight call". A name that starts
+# with a number gives its own under [names.calls], so that two numbers do not run together.
+[brief.kinds.counted]
+one = "{count} {name} call"
+many = "{count} {name} calls"
 
 # Under "Police calls": the button that opens a list of kinds past its first eight rows.
 [brief.kinds.fold]
@@ -414,8 +446,8 @@ year = "{year} {count}"
 calls = "Police calls in {month}: {count}. Usual range {low} to {high}. {status}."
 kinds = "Kinds of call in {month}, each against its own usual range."
 part = "{heading}: {items}."
-kind = "{name} {count} (usual {low} to {high})"
-kind_out = "{name} {count} (usual {low} to {high}, {status})"
+kind = "{name} {count} ({usual})"
+kind_out = "{name} {count} ({usual}, {status})"
 waits = "Waits over the last 12 months, non-emergency: half within {half} minutes, 3 in 4 within {three}, 9 in 10 within {nine}, from {timed} timed calls."
 waits_few = "Waits over the last 12 months, non-emergency: {timed} timed calls, too few to give a typical wait."
 emergency = "Emergency: a typical {minutes} minutes, from {timed} timed calls."
@@ -490,7 +522,6 @@ high = "This zip averages under 30 offenses a month, where luck alone moves the 
 # A smaller type is listed only when its change is more than chance could explain.
 [receipt.types]
 label = "{month}, by type of offense"
-usual = "usual {low} to {high}"
 none = "No type of offense averages 30 a month in this zip, and none changed by more than luck could explain, so none is broken out."
 listed = "Types that average 30 or more a month here are listed. A smaller type is listed only when its change is more than luck could explain."
 
@@ -559,7 +590,7 @@ rule = "The rule: a zip is unusually high or unusually low when this month and l
 months = "The 12 months before, in offenses a day: {items}."
 month = "{month} {rate}"
 types = "By type in {month}: {items}."
-type = "{name} {count} (usual {low} to {high})"
+type = "{name} {count} ({usual})"
 mind = "Keep in mind: {lines}"
 ranking = "This is not a ranking. Each zip is compared only with its own past."
 address = "This receipt: {address}"
@@ -596,8 +627,11 @@ said = "burglary"
 # a sentence says it. With no `said`, a sentence uses the label with a small first letter. A kind with no row here
 # keeps the city's own name. That is so where the city's wording is unclear to us or should not be softened:
 # "Crime Plan - High Visibility", "CRT Follow Up", "SAPD Call - Emerg", "DOA", "Suicide In Progress" and others.
+# A sentence sets a name inside a list, so `said` has no comma. A name that starts with a number says how a count
+# of it reads, since "328 911 hang-up calls" reads as one figure.
 [names.calls."911 Hang Up"]
 label = "911 hang-up"
+counted = { one = "{count} hang-up call to 911", many = "{count} hang-up calls to 911" }
 [names.calls."Abandoned Vehicle"]
 label = "Abandoned vehicle"
 [names.calls."Accident Major"]
@@ -681,12 +715,15 @@ label = "Lewd conduct"
 label = "Mental health disturbance"
 [names.calls."Mental Health In Progress"]
 label = "Mental health, in progress"
+said = "mental health in progress"
 [names.calls."Mental Health Routine"]
 label = "Mental health, routine"
+said = "routine mental health"
 [names.calls."Miscellaneous"]
 label = "Miscellaneous"
 [names.calls."Missing Person - Endangered"]
 label = "Missing person, endangered"
+said = "endangered missing person"
 [names.calls."Missing Person/Runaway"]
 label = "Missing person or runaway"
 [names.calls."On Site Activity"]
@@ -723,6 +760,7 @@ label = "Shoplifting in progress"
 label = "Shots fired or heard"
 [names.calls."Shots Fired Just Occurred"]
 label = "Shots fired, just occurred"
+said = "shots just fired"
 [names.calls."Suspicious Person"]
 label = "Suspicious person"
 [names.calls."Suspicious Person with Gun"]
@@ -918,7 +956,6 @@ caveat = "An offense report records a possible crime as first written up. It is 
 heading = "Police calls"
 intro = "Calls to San Antonio police. A call is a request for police, not a confirmed crime. The dashed lines mark the usual range."
 count = "Calls in {month}"
-usual = "usual {low} to {high}"
 against = "Against last {month}"
 down = "Down {percent}%"
 up = "Up {percent}%"

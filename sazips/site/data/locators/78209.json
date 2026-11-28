@@ -7,17 +7,17 @@
  "width": 700,
  "height": 400,
  "labels": [
-  {"kind": "focus", "text": "78209", "x": 53.5, "y": 31.0, "chip": false},
-  {"kind": "zip", "text": "78212", "x": 29.0, "y": 68.7, "chip": true},
-  {"kind": "zip", "text": "78215", "x": 39.6, "y": 92.2, "chip": false},
-  {"kind": "zip", "text": "78216", "x": 28.8, "y": 26.4, "chip": false},
-  {"kind": "zip", "text": "78217", "x": 55.8, "y": 8.2, "chip": false},
-  {"kind": "zip", "text": "78218", "x": 87.6, "y": 46.1, "chip": false},
-  {"kind": "zip", "text": "78234", "x": 65.8, "y": 70.4, "chip": false},
-  {"kind": "city", "text": "Alamo Heights", "x": 46.0, "y": 47.3},
-  {"kind": "city", "text": "Terrell Hills", "x": 53.8, "y": 59.2},
-  {"kind": "road", "text": "I-10", "x": 15.5, "y": 59.4},
-  {"kind": "road", "text": "I-35", "x": 80.1, "y": 30.0},
-  {"kind": "road", "text": "Loop 410", "x": 70.5, "y": 17.1}
+  {"kind": "focus", "text": "78209", "x": 52.9, "y": 30.0, "chip": false, "w": 15.64, "h": 6.5},
+  {"kind": "zip", "text": "78212", "x": 29.0, "y": 68.7, "chip": true, "w": 12.34, "h": 7.5},
+  {"kind": "zip", "text": "78215", "x": 39.0, "y": 92.2, "chip": false, "w": 10.73, "h": 5.5},
+  {"kind": "zip", "text": "78216", "x": 28.8, "y": 26.4, "chip": false, "w": 10.77, "h": 5.5},
+  {"kind": "zip", "text": "78217", "x": 55.8, "y": 8.2, "chip": false, "w": 10.54, "h": 5.5},
+  {"kind": "zip", "text": "78218", "x": 87.6, "y": 46.1, "chip": false, "w": 10.76, "h": 5.5},
+  {"kind": "zip", "text": "78234", "x": 65.8, "y": 70.4, "chip": false, "w": 11.32, "h": 5.5},
+  {"kind": "city", "text": "Alamo Heights", "x": 47.7, "y": 47.3, "w": 22.57, "h": 7.5},
+  {"kind": "city", "text": "Terrell Hills", "x": 53.8, "y": 59.2, "w": 17.69, "h": 7.5},
+  {"kind": "road", "text": "I-10", "x": 15.5, "y": 59.4, "w": 8.09, "h": 6.5},
+  {"kind": "road", "text": "I-35", "x": 80.1, "y": 30.0, "w": 8.45, "h": 6.5},
+  {"kind": "road", "text": "Loop 410", "x": 70.5, "y": 17.1, "w": 17.65, "h": 6.5}
  ]
 }

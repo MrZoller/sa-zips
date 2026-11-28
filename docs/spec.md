@@ -181,7 +181,7 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 | A kind of call gets its own row in "how it ends" from 50 calls in 12 months | Too few: the share of a few dozen calls swings. A starting value | The smaller kinds are added together in the list's last row |
 | A long list on a phone shows its first eight rows | Room. This is a fold, not a cut | "Show all" opens the rest in place. The printed page and the text copy hold the whole list |
 | Kinds of call officers mostly start are listed apart, in "how it ends" and in the list of kinds under "Police calls", and left out of the sentence about each list | They are not what people call about: a traffic stop or a patrol past an address is logged as a call | Under their own heading in the same list. One too few to judge is listed with the other kinds too few to judge, since nothing is said about it |
-| A kind of call with no call this month, last month or in the 12 months of its usual range has no row in the list of kinds under "Police calls" | Too few to judge, taken to none: its row would read "0, usual 0 to 0" | There is no call to show. In 78213 that is 6 of the 128 kinds on record there since 2023 |
+| A kind of call with no call this month, last month or in the 12 months of its usual range has no row in the list of kinds under "Police calls" | Too few to judge, taken to none: its row would read "0, usually none" | There is no call to show. In 78213 that is 6 of the 128 kinds on record there since 2023 |
 | On a brief, a type of offense's change from the year before is a percent only from 30 offenses that year | Too few: from fewer, one report moves the percent by more than 3 points, and five homicides against one would read "up 400%". A starting value, not tested: it is the site's line of 30. Even above it a change can be luck, and the list gives the change without judging it | That year's count is given beside this year's, and a line under the list says why |
 | How a zip's reported crime splits by class is said only from 30 offenses in the 12 months, and its change since the first year on record only from 30 in that year | Too few: a share or a percent of a handful | The list of types gives every count, and the counts by year are all shown |
 | A type of offense with no report in the last 12 months or the 12 before has no row | There is nothing to count: its row would read "0, none the year before" | Nothing more to show |
@@ -194,6 +194,7 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 | On a brief's map, another city is named on the picture from a twentieth of the zip | Room: a smaller part cannot carry a name on a phone. Balcones Heights is 1.4% of 78213 | It is hatched on the picture, and named in the words under the map, in the words that stand in for it and in "How to read this" |
 | A brief's map names eight highways, where one crosses the picture and its name has room clear of the other names: I-10, I-35, I-37, Loop 410, Loop 1604, US 90, US 281 and Highway 151 | Not what the map is about: it says where the zip is, and on a phone it has room for the roads people steer by. A zip's name and a city's always come first. On the 52 maps drawn, 166 highway names are set and 37 are left off for room | Every primary road is drawn. The script that draws a map prints the ones left without a name |
 | On a brief's map, a zip is named as bordering when the two shapes come within 25 metres on the ground | Too close to call: the Census draws these shapes to about 20 metres. Of the pairs of zips near each other, 320 are within 20 metres and the next is 48 metres apart, so the line falls in a gap | A zip farther off is drawn on the picture without a name |
+| On a brief's map, a bordering zip's name is tapped across less than 44 px where another name is nearer than that | No room on a phone: two names closer than 44 px would each take taps meant for the other. On six maps a tap on one zip's name opened another's brief | The name itself is always the link's to tap, and two links split the gap between them. On a phone 390 wide, 167 of the 268 links keep the full 44 px |
 | A receipt lists the types of offense with 30 a month, and a smaller type only when its change is more than luck could explain | Too few to judge | The button that opens the two months' records at the city shows every type |
 | The front page's count of zips covers those judged on reported crime: the 51 that average 30 a month, and any smaller zip called out that month | Too few to judge | The list of all zips, and a brief for every one |
 | Three controls only, and fixed links only under "Look further" | A dashboard is a non-goal, and the figures cannot say why | Non-goals, and Look further |
@@ -348,7 +349,7 @@ Principles:
 - Ink on paper. Red marks only "unusually high". This month and last month are ink unless the zip is flagged. Navy marks only "unusually low".
 - Shape as well as color. High is a circle and low is a square, so a flag never depends on color alone.
 - Rules and space, not cards. No shadows, gradients, rounded cards, pill badges, emoji or decorative icons.
-- Phone first. One column, 480 px at most, touch targets at least 44 px.
+- Phone first. One column, 480 px at most, touch targets at least 44 px. One exception, with its reason under "Every limit": a bordering zip's name on a brief's map, where another name sits nearer than that.
 
 Colors, on a paper background of #F3F0E8:
 
@@ -616,16 +617,16 @@ Not done yet:
 
 - **Maps for zips outside the 51.** Done for the 51 on the next step, below. A zip without a map gets no brief: the builder stops and says which is missing.
 - **What "outside any city" is.** It is taken to be county land and military bases, as under Coverage. It has not been checked zip by zip.
-- **A name's size is fixed and the picture's is not.** Names are placed for a phone. On a wider screen the picture grows and the names do not, so they sit a little smaller on it, in the same places.
+- **A name's size is fixed and the picture's is not.** Done November 27, 2026, below: every size on the picture is now a share of its width, so the map is one picture on every phone. Names had been placed for a phone 390 wide and kept their size on any other. On a narrower phone they crowded.
 
 ### The maps for every zip
 
 Drawn November 26, 2026: a map for each of the 51 zips judged on reported crime, and 78239. Each was looked at, twice, on a sheet that draws it as its brief does.
 
 - **One fetch for every map.** `scripts/fetch_locator_shapes.py` fetches the city's limits, the other cities, every Census zip shape around the city and the Census's primary roads in one go, and notes the day. `scripts/make_locator.py data/shapes <zip> ...` draws from that folder. The first two maps had each been drawn from shapes fetched around one zip.
-- **52 maps, 551 names.** 52 zips' own names, 320 bordering zips, 13 other cities and 166 highways. The rule places all but four. By hand: 78239's own name and Windcrest's, as before, and "I-10" on 78256 and 78257, which would otherwise name no road. Two maps are framed by hand: 78201 is drawn a little smaller and 78258 a little higher, to give the zips along their edges room.
+- **52 maps, 551 names.** 52 zips' own names, 320 bordering zips, 13 other cities and 166 highways. (550 since the maps were drawn again on November 27, with 165 highways: below.) The rule places all but four. By hand: 78239's own name and Windcrest's, as before, and "I-10" on 78256 and 78257, which would otherwise name no road. Two maps are framed by hand: 78201 is drawn a little smaller and 78258 a little higher, to give the zips along their edges room.
 - **A sheet for looking them over.** `scripts/preview_locators.py` writes one page with every map on it, each drawn by the brief's own template at a phone's width, with whatever the script flagged under it. The map's figure is now a template of its own, `locator.html`, which the brief includes, so the sheet cannot drift from the page.
-- **The script says what to look at**: names on top of each other, off the picture, over the inset or across a road. After the changes below it lists 26 things on 18 maps, all of them a bordering zip's name across a road or on a chip over the zip, in places with no better spot.
+- **The script says what to look at**: names on top of each other, off the picture, over the inset or across a road. After the changes below it lists 26 things on 18 maps, all of them a bordering zip's name across a road or on a chip over the zip, in places with no better spot. (22 on 14 maps since November 27.)
 
 What the first full run showed, and what changed:
 
@@ -639,6 +640,51 @@ What the first full run showed, and what changed:
 24 of the bordering zips named on these maps have no map of their own: they are outside the 51. Their names are plain text. Nine of them are in the offenses file and would need a map before they could have a brief: 78234, 78236, 78243, 78255, 78260, 78261, 78263, 78264 and 78266.
 
 The pictures add 3.7 MB to the repository, 72 KB a map on average and about a third of that when a server compresses it. Most of the weight is hatching.
+
+### What all 52 briefs showed
+
+Built and read November 27, 2026: every brief for October 2026, the 51 zips judged on reported crime and 78239, from the whole-city call tables of the November 25 pull. Those tables stay on the machine that fetched them, as the city's records always do. Only two zips' tables are pinned for tests, so this was the first time the builder met the other 50.
+
+Each page was opened in a browser at four widths, from a phone 320 px wide to one 390 wide, with its lists folded and unfolded, and checked for anything past the edge, clipped or overlapping. The text copies were searched for the slips a template can make: a count of one, two numbers in a row, a range with nothing in it, a value left unfilled. Then the openings were read, all 52, and the whole text of five zips the mockups never showed: the one flagged high, one flagged low, one above its range for a second month, and the two smallest that are still judged.
+
+What held:
+
+- All 52 build, and no figure is left unfilled.
+- At 390 and 375 px wide nothing off the map ran past the edge, clipped or overlapped, folded or unfolded.
+- The brief of a flagged zip reads right. 78235 is the one zip unusually high in October: its opening, its chart and the lines under it say so in the rule's words, and its types and years follow.
+- The briefs use 87 of the sentences. 43 of them had never been needed by either mockup, and they read as meant apart from the five slips below.
+
+Faults in the page, fixed the same day:
+
+- **A tap on one zip's name could open another's brief.** Each bordering zip's name on the map had a tap area 44 px square. Where two names sit closer than that the squares overlapped, and the one later on the page took the tap: on 78216's map a tap on 78231 opened 78248. Six maps had a name whose own digits were under another's square. A link is now tapped across 44 px only where it has the room. Where another name is nearer, its tap area stops at that name's edge, or halfway across the gap when the other name is a link too. The page builder works that out from the room each name takes. A plain name, of a zip with no brief, takes no taps at all.
+- **On a phone narrower than 390 px the map's names crowded.** A name's place was a percent of the picture and its size was fixed, so as the picture shrank the names closed in: at 360 px wide, 17 maps had names touching or a tap landing on the wrong name, and "Highway 151" ran off the edge of two. Every size on the picture is now a share of its width. The map is one picture at any width, and what is checked at one width holds at all of them. A browser too old for that keeps the fixed sizes.
+- **And a long row of the offense list pushed the page sideways** on the same phones, by 2 px at 360 wide and on every brief at 320. The figures of such a row now drop to a line of their own.
+
+Finding the first fault showed another, under it:
+
+- **A name's size had been reckoned from its number of letters.** The script that draws a map took a neighbor's name as 36 px wide, a city's as 4.6 px a letter and a highway's as 6.3. Letters differ: "Alamo Heights" came out 11 px short and "Highway 151" 8 px short, and five digits run from 35.6 to 40.8 px. So its check for names on top of each other was looser than the page. Measured with the real sizes, the maps as drawn on November 26 had three pairs of names touching, two names off the picture and five over the inset. On 78242's map, 78243 and 78226 read as one number.
+- The script now measures each name from the faces the site serves, with the browser's own shaping, and agrees with the browser to a fiftieth of a pixel on all 550 names. It writes the room each name takes into the zip's record, which is what the page builder reads to keep taps apart.
+- A neighbor's name is now checked with its paper chip where it would get one, a name is kept a hair clear of the inset, and of the names that find no open spot the one with the smallest shape is placed first, since it has the fewest places to go. 78235, which 78223 surrounds, had lost its only spot to a larger neighbor's name.
+- All 52 maps were drawn again and looked at. 94 names moved on 35 maps, two in three of them by under 5 px. No picture changed, and neither mockup's names moved. One highway's name gave way, US 90 on 78223: 550 names now. The script lists 22 things to look at on 14 maps, down from 26 on 18: a bordering zip's name across a road, or on a chip over the zip, where there is no better spot. Nothing touches, runs off the picture or sits over the inset.
+- Checked in a browser on all 52 briefs at 320, 360, 375, 390 and 480 px wide: no two names touch, none leaves the picture, and a tap at the middle or a corner of a name, or at a corner of its tap area, lands on that name. A test holds the same from the records alone.
+
+Five slips in the wording, fixed in the strings file:
+
+| What a brief said | What it says now | Why |
+| --- | --- | --- |
+| "1 protective order violation calls" (78207) | "1 protective order violation call" | One call is a call |
+| "328 911 hang-up calls" (12 openings) | "328 hang-up calls to 911" | A count set against a name that starts with a number reads as one figure. Such a name now says how a count of it reads |
+| "3 Accident Major Officer calls, above the usual 0 to 0" (78232), and "usual 0 to 0" on 74 rows | "3 Accident Major Officer calls, where there are usually none", and "usually none" | A range from none to none says less than "none". A range from a number to itself is said as the number, "usually 2", though no brief for October has one |
+| "15 mental health, routine calls" (3 openings) | "15 routine mental health calls" | A name's comma, set inside a list, reads as the list's. A row in a list still says "Mental health, routine" |
+| "One low month does not count as unusual." twice in one opening (78222) | The second sentence: "Police calls were low as well: 1,555, below the usual range of 1,563 to 1,882. That does not count as unusual either." | Sentences 1 and 2 each end on a line about what counts as unusual. When both would end on the same line, the second does not say it over |
+
+No rule changed, and no figure. A test holds each fix, and docs/sentences.md has the new sentences with a real example where the pinned counts give one.
+
+Left as found, for the owner:
+
+- **Three questions about what a brief says** are added to the open questions: which kinds an opening names when more than three stood out, whether "stood out" is the word for one month outside, and whether a zip's change from last year is a percent when that month had under 30.
+- **The city's own wording reaches the opening** of five briefs: "11 Rape calls", "20 Suicide In Progress calls", "29 Narcotic Laws calls", "7 Cutting In Progress calls" and "3 Accident Major Officer calls". 74 of the 154 kinds of call the 52 briefs list and 17 of the 24 types of offense have no plain name yet. The strings file kept the city's name wherever its meaning was unclear or should not be softened. Those names are the owner's to write.
+- **The chart's two newest months are black on a flagged brief**, with the status above them in red or navy. A receipt colors those bars. Neither mockup shows a flagged brief.
 
 ### Built with
 
@@ -759,7 +805,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Four decisions are still open, and the nineteen ticked ones are settled. Of the open ones, the first three change what the site says; the last changes how it is built.
+Seven decisions are still open, and the nineteen ticked ones are settled. Of the four older ones, the first three change what the site says; the last changes how it is built. The three found on November 27, 2026 are about what a brief's opening and its figures say.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -774,6 +820,9 @@ Four decisions are still open, and the nineteen ticked ones are settled. Of the 
 - [x] Which kinds of call does "Is this month unusual?" judge? Settled November 26, 2026: every kind the city defines. A kind at 30 calls a month is judged by the rule as it stood. A smaller kind is judged by the same rule plus the chance check, so it is called out only when its change is more than luck could explain. No kinds are grouped by hand. The 78213 mockup had judged seven groups. Both brief mockups now list every kind, in the four parts set out under Rules and definitions. The section has since been headed "Police calls" on every brief.
 - [x] Does a month with flags also list the zips that are no longer unusual? Settled November 25, 2026: yes, every month. October 2026 has one, 78217, and its mockup now lists it under "No longer unusual". Found by the sentence templates.
 - [ ] Which zip lists define West Side, South Side and the other named sides?
+- [ ] Which kinds of call does a brief's opening name when more than three stood out? It names the three furthest from their usual range. In October 2026 that left a kind that was unusually low out of two openings, each of which named three kinds that were only one month outside: animal related in 78201 (15 calls) and welfare check in 78212 (144). The list under "Police calls" has every one. Found by building all 52 briefs on November 27, 2026.
+- [ ] Is "stood out" the word for a kind of call one month outside its usual range? 46 of the 52 openings for October 2026 say a kind stood out, and 42 of the 144 kinds they count are within 3 calls of their range: 78209's 231 disturbance calls against a usual 234 to 296. Found the same day.
+- [ ] Is a zip's change from the same month last year a percent when that month had under 30? A type of offense gives the earlier count instead, and a zip too few to judge gives a typical month. A zip that is judged gives the percent whatever the earlier month held: 78235's brief shows "Up 242%", 82 offenses against 24, and 78252's opening says "up 20%", 30 against 25. Found the same day.
 - [x] Should every brief lay out its section on calls by month the same way? Settled November 26, 2026: yes. Every brief heads it "Police calls", like "Reported crime" before it, and gives the month's count, its usual range and the change from last year over the chart, as the 78239 mockup did. The 78213 mockup had headed it "Is this month unusual?" and left the totals to the five sentences above; it was changed to match. Found when one page was built for both.
 - [x] Are the summary sentences templated or model-written? Settled November 25, 2026: templated. No model writes a sentence when the site is built. The first draft of the templates is recorded under How it runs.
 - [x] Name and domain: SA Zips and sazips.com. Settled November 25, 2026: the owner has registered sazips.com.

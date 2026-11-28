@@ -7,16 +7,16 @@
  "width": 700,
  "height": 400,
  "labels": [
-  {"kind": "focus", "text": "78212", "x": 46.1, "y": 51.0, "chip": false},
-  {"kind": "zip", "text": "78201", "x": 26.0, "y": 50.6, "chip": false},
-  {"kind": "zip", "text": "78205", "x": 48.6, "y": 94.4, "chip": false},
-  {"kind": "zip", "text": "78207", "x": 25.1, "y": 83.3, "chip": false},
-  {"kind": "zip", "text": "78209", "x": 69.7, "y": 24.3, "chip": true},
-  {"kind": "zip", "text": "78213", "x": 21.9, "y": 13.0, "chip": false},
-  {"kind": "zip", "text": "78215", "x": 54.7, "y": 83.3, "chip": false},
-  {"kind": "zip", "text": "78216", "x": 44.9, "y": 8.2, "chip": false},
-  {"kind": "city", "text": "Olmos Park", "x": 50.6, "y": 31.1},
-  {"kind": "road", "text": "I-10", "x": 34.7, "y": 67.8},
-  {"kind": "road", "text": "I-35", "x": 75.8, "y": 76.8}
+  {"kind": "focus", "text": "78212", "x": 46.1, "y": 53.0, "chip": false, "w": 14.55, "h": 6.5},
+  {"kind": "zip", "text": "78201", "x": 26.0, "y": 50.6, "chip": false, "w": 10.84, "h": 5.5},
+  {"kind": "zip", "text": "78205", "x": 51.5, "y": 94.4, "chip": false, "w": 11.42, "h": 5.5},
+  {"kind": "zip", "text": "78207", "x": 25.1, "y": 83.3, "chip": false, "w": 11.22, "h": 5.5},
+  {"kind": "zip", "text": "78209", "x": 69.7, "y": 24.3, "chip": true, "w": 13.16, "h": 7.5},
+  {"kind": "zip", "text": "78213", "x": 21.9, "y": 13.0, "chip": false, "w": 10.7, "h": 5.5},
+  {"kind": "zip", "text": "78215", "x": 54.1, "y": 84.3, "chip": false, "w": 10.73, "h": 5.5},
+  {"kind": "zip", "text": "78216", "x": 44.9, "y": 8.2, "chip": false, "w": 10.77, "h": 5.5},
+  {"kind": "city", "text": "Olmos Park", "x": 50.6, "y": 31.1, "w": 18.23, "h": 7.5},
+  {"kind": "road", "text": "I-10", "x": 34.7, "y": 67.8, "w": 8.09, "h": 6.5},
+  {"kind": "road", "text": "I-35", "x": 75.8, "y": 76.8, "w": 8.45, "h": 6.5}
  ]
 }

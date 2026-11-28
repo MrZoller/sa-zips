@@ -1,9 +1,10 @@
 {#- The map on a brief: a picture, with every name set over it as text. brief.html includes it, and so does the sheet
-    scripts/preview_locators.py writes for looking the maps over. -#}
+    scripts/preview_locators.py writes for looking the maps over. A linked name carries how far a tap on it may reach
+    where 44px would run into the name next to it (maps.Locator.taps). -#}
 <figure class="locator">
 <div class="picture">
 <img src="{{ map.src }}" width="{{ map.width }}" height="{{ map.height }}" alt="{{ map.alt }}">
-{% for name in map.names %}{% if name.href %}<a class="on neighbor{% if name.chip %} chip{% endif %}" href="{{ name.href }}" aria-label="{{ name.label }}" style="left: {{ name.x }}%; top: {{ name.y }}%">{% if name.chip %}<span>{{ name.text }}</span>{% else %}{{ name.text }}{% endif %}</a>
+{% for name in map.names %}{% if name.href %}<a class="on neighbor{% if name.chip %} chip{% endif %}" href="{{ name.href }}" aria-label="{{ name.label }}" style="left: {{ name.x }}%; top: {{ name.y }}%{% if name.tap[0] %}; --tap-across: {{ name.tap[0] }}cqw{% endif %}{% if name.tap[1] %}; --tap-down: {{ name.tap[1] }}cqw{% endif %}">{% if name.chip %}<span>{{ name.text }}</span>{% else %}{{ name.text }}{% endif %}</a>
 {% else %}<span class="on {{ name.look }}{% if name.chip %} chip{% endif %}" style="left: {{ name.x }}%; top: {{ name.y }}%">{% if name.chip and name.look == "neighbor" %}<span>{{ name.text }}</span>{% else %}{{ name.text }}{% endif %}</span>
 {% endif %}{% endfor %}</div>
 <figcaption class="caption">{{ map.caption }}</figcaption>

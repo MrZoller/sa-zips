@@ -7,16 +7,16 @@
  "width": 700,
  "height": 400,
  "labels": [
-  {"kind": "focus", "text": "78231", "x": 41.9, "y": 25.1, "chip": true},
-  {"kind": "zip", "text": "78213", "x": 65.4, "y": 86.7, "chip": false},
-  {"kind": "zip", "text": "78216", "x": 73.7, "y": 57.8, "chip": false},
-  {"kind": "zip", "text": "78230", "x": 39.4, "y": 71.5, "chip": false},
-  {"kind": "zip", "text": "78248", "x": 59.8, "y": 25.6, "chip": false},
-  {"kind": "zip", "text": "78249", "x": 26.8, "y": 39.9, "chip": false},
-  {"kind": "zip", "text": "78257", "x": 21.4, "y": 13.9, "chip": false},
-  {"kind": "city", "text": "Shavano Park", "x": 43.4, "y": 37.3},
-  {"kind": "road", "text": "I-10", "x": 22.3, "y": 69.5},
-  {"kind": "road", "text": "Loop 1604", "x": 57.9, "y": 8.6},
-  {"kind": "road", "text": "US 281", "x": 86.6, "y": 58.6}
+  {"kind": "focus", "text": "78231", "x": 41.9, "y": 25.1, "chip": true, "w": 17.14, "h": 11.0},
+  {"kind": "zip", "text": "78213", "x": 65.9, "y": 89.4, "chip": false, "w": 10.7, "h": 5.5},
+  {"kind": "zip", "text": "78216", "x": 73.7, "y": 57.8, "chip": false, "w": 10.77, "h": 5.5},
+  {"kind": "zip", "text": "78230", "x": 39.4, "y": 71.5, "chip": false, "w": 11.39, "h": 5.5},
+  {"kind": "zip", "text": "78248", "x": 59.8, "y": 25.6, "chip": false, "w": 11.38, "h": 5.5},
+  {"kind": "zip", "text": "78249", "x": 9.4, "y": 51.4, "chip": false, "w": 11.38, "h": 5.5},
+  {"kind": "zip", "text": "78257", "x": 21.4, "y": 13.9, "chip": false, "w": 11.11, "h": 5.5},
+  {"kind": "city", "text": "Shavano Park", "x": 42.2, "y": 37.3, "w": 21.22, "h": 7.5},
+  {"kind": "road", "text": "I-10", "x": 22.5, "y": 69.5, "w": 8.09, "h": 6.5},
+  {"kind": "road", "text": "Loop 1604", "x": 57.9, "y": 8.6, "w": 19.84, "h": 6.5},
+  {"kind": "road", "text": "US 281", "x": 86.6, "y": 58.6, "w": 12.91, "h": 6.5}
  ]
 }

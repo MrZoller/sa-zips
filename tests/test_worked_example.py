@@ -645,7 +645,7 @@ class KindsOfCallInOctober(unittest.TestCase):
         return [(WORDS.call(kind.name)["label"], kind.verdict.this.count, kind.verdict.this.usual_low, kind.verdict.this.usual_high) for kind in part]
 
     def said(self, zip_code):
-        return sentences.kinds(WORDS, [(WORDS.call(kind.name)["said"], kind.verdict) for kind in self.listed[zip_code].judged]).text
+        return sentences.kinds(WORDS, [(kind.name, kind.verdict) for kind in self.listed[zip_code].judged]).text
 
     def test_78213_has_one_kind_outside_its_range(self):
         got = self.listed["78213"]

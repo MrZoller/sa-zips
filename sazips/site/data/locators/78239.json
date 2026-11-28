@@ -7,13 +7,13 @@
  "width": 700,
  "height": 400,
  "labels": [
-  {"kind": "focus", "text": "78239", "x": 58.5, "y": 57.5, "chip": true},
-  {"kind": "zip", "text": "78109", "x": 83.2, "y": 52.1, "chip": true},
-  {"kind": "zip", "text": "78218", "x": 38.8, "y": 77.8, "chip": false},
-  {"kind": "zip", "text": "78233", "x": 57.2, "y": 20.7, "chip": true},
-  {"kind": "zip", "text": "78244", "x": 61.2, "y": 83.5, "chip": true},
-  {"kind": "city", "text": "Windcrest", "x": 40.5, "y": 48.5},
-  {"kind": "road", "text": "I-35", "x": 29.0, "y": 66.9},
-  {"kind": "road", "text": "Loop 410", "x": 16.6, "y": 50.2}
+  {"kind": "focus", "text": "78239", "x": 58.5, "y": 57.5, "chip": true, "w": 17.93, "h": 11.0},
+  {"kind": "zip", "text": "78109", "x": 83.2, "y": 52.1, "chip": true, "w": 12.7, "h": 7.5},
+  {"kind": "zip", "text": "78218", "x": 38.8, "y": 77.8, "chip": false, "w": 10.76, "h": 5.5},
+  {"kind": "zip", "text": "78233", "x": 57.2, "y": 20.7, "chip": true, "w": 12.96, "h": 7.5},
+  {"kind": "zip", "text": "78244", "x": 61.2, "y": 83.5, "chip": true, "w": 13.11, "h": 7.5},
+  {"kind": "city", "text": "Windcrest", "x": 40.5, "y": 48.5, "w": 16.7, "h": 7.5},
+  {"kind": "road", "text": "I-35", "x": 29.0, "y": 66.9, "w": 8.45, "h": 6.5},
+  {"kind": "road", "text": "Loop 410", "x": 16.6, "y": 50.2, "w": 17.65, "h": 6.5}
  ]
 }

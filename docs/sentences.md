@@ -5,7 +5,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 164 of the 236 sentences have been needed so far. The rest are marked "not needed yet".
+- 167 of the 242 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -789,6 +789,42 @@ Not needed yet.
 
 78758, October 2026: Police calls here are too few to judge: 1 in October.
 
+**Police calls below their range this month and inside it last month, when sentence 1 has just said the same of reported crime.** `brief.calls.below_too`
+
+> Police calls were low as well: {count}, below the usual range of {low} to {high}. That does not count as unusual either.
+
+78222, October 2026: Police calls were low as well: 1,555, below the usual range of 1,563 to 1,882. That does not count as unusual either.
+
+**Police calls above their range this month and inside it last month, when sentence 1 has just said the same of reported crime.** `brief.calls.above_too`
+
+> Police calls were high as well: {count}, above the usual range of {low} to {high}. That does not count as unusual either.
+
+78235, September 2026: Police calls were high as well: 375, above the usual range of 261 to 363. That does not count as unusual either.
+
+**Police calls below their range this month and last, without the margin a flag needs, when sentence 1 has just said the same of reported crime.** `brief.calls.below_again_too`
+
+> Police calls were low as well: {count}, below the usual range of {low} to {high}. {last_month} was below it too, and the same test applies.
+
+78252, January 2025: Police calls were low as well: 264, below the usual range of 291 to 427. December was below it too, and the same test applies.
+
+**Police calls above their range this month and last, without the margin a flag needs, when sentence 1 has just said the same of reported crime.** `brief.calls.above_again_too`
+
+> Police calls were high as well: {count}, above the usual range of {low} to {high}. {last_month} was above it too, and the same test applies.
+
+Not needed yet.
+
+**Police calls below their range this month and last, without the margin, when reported crime was outside its range both months on the other side.** `brief.calls.below_again_same`
+
+> Police calls were low: {count}, below the usual range of {low} to {high}. {last_month} was below it too, and the same test applies.
+
+Not needed yet.
+
+**Police calls above their range this month and last, without the margin, when reported crime was outside its range both months on the other side.** `brief.calls.above_again_same`
+
+> Police calls were high: {count}, above the usual range of {low} to {high}. {last_month} was above it too, and the same test applies.
+
+Not needed yet.
+
 ## Brief, sentence 3: kinds of call
 
 **No kind of call averages 30 a month in this zip.** `brief.kinds.none`
@@ -1539,12 +1575,23 @@ Parts that the sentences above are filled with.
 - `lists.three`: {a}; {b}; and {c}
 - `lists.comma`: , 
 - `lists.last`:  and 
+- `usual.range`: usual {low} to {high}
+- `usual.flat`: usually {low}
+- `usual.none`: usually none
 - `front.map.alt_high`: Unusually high: {zips}.
 - `front.map.alt_low`: Unusually low: {zips}.
-- `brief.kinds.item.above`: {count} {name} calls, above the usual {low} to {high}
-- `brief.kinds.item.below`: {count} {name} calls, below the usual {low} to {high}
-- `brief.kinds.item.high`: {count} {name} calls, unusually high against a usual {low} to {high}
-- `brief.kinds.item.low`: {count} {name} calls, unusually low against a usual {low} to {high}
+- `brief.kinds.item.above`: {counted}, above the usual {low} to {high}
+- `brief.kinds.item.below`: {counted}, below the usual {low} to {high}
+- `brief.kinds.item.high`: {counted}, unusually high against a usual {low} to {high}
+- `brief.kinds.item.low`: {counted}, unusually low against a usual {low} to {high}
+- `brief.kinds.item.flat.above`: {counted}, above the usual {low}
+- `brief.kinds.item.flat.below`: {counted}, below the usual {low}
+- `brief.kinds.item.flat.high`: {counted}, unusually high against a usual {low}
+- `brief.kinds.item.flat.low`: {counted}, unusually low against a usual {low}
+- `brief.kinds.item.none.above`: {counted}, where there are usually none
+- `brief.kinds.item.none.high`: {counted}, unusually high where there are usually none
+- `brief.kinds.counted.one`: {count} {name} call
+- `brief.kinds.counted.many`: {count} {name} calls
 - `brief.reported.offenses.one`: 1 offense
 - `brief.reported.offenses.other`: {count} offenses
 - `brief.types.down`: down {percent}%
@@ -1574,8 +1621,8 @@ Parts that the sentences above are filled with.
 - `brief.text.calls`: Police calls in {month}: {count}. Usual range {low} to {high}. {status}.
 - `brief.text.kinds`: Kinds of call in {month}, each against its own usual range.
 - `brief.text.part`: {heading}: {items}.
-- `brief.text.kind`: {name} {count} (usual {low} to {high})
-- `brief.text.kind_out`: {name} {count} (usual {low} to {high}, {status})
+- `brief.text.kind`: {name} {count} ({usual})
+- `brief.text.kind_out`: {name} {count} ({usual}, {status})
 - `brief.text.waits`: Waits over the last 12 months, non-emergency: half within {half} minutes, 3 in 4 within {three}, 9 in 10 within {nine}, from {timed} timed calls.
 - `brief.text.waits_few`: Waits over the last 12 months, non-emergency: {timed} timed calls, too few to give a typical wait.
 - `brief.text.emergency`: Emergency: a typical {minutes} minutes, from {timed} timed calls.
@@ -1590,14 +1637,13 @@ Parts that the sentences above are filled with.
 - `brief.text.address`: This brief: {address}
 - `receipt.count.one`: 1 offense
 - `receipt.count.other`: {count} offenses
-- `receipt.types.usual`: usual {low} to {high}
 - `receipt.text.title`: SA Zips receipt · zip {zip} · {month}
 - `receipt.text.status`: Finding: {status}.
 - `receipt.text.rule`: The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A zip, or a type within it, that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000.
 - `receipt.text.months`: The 12 months before, in offenses a day: {items}.
 - `receipt.text.month`: {month} {rate}
 - `receipt.text.types`: By type in {month}: {items}.
-- `receipt.text.type`: {name} {count} (usual {low} to {high})
+- `receipt.text.type`: {name} {count} ({usual})
 - `receipt.text.mind`: Keep in mind: {lines}
 - `receipt.text.ranking`: This is not a ranking. Each zip is compared only with its own past.
 - `receipt.text.address`: This receipt: {address}
@@ -1613,7 +1659,7 @@ Parts that the sentences above are filled with.
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
 
-- Fixed text: 147 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Fixed text: 146 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering.
 - Plain names for 80 of the city's kinds of call, so far: 911 hang-up for 911 Hang Up; Abandoned vehicle for Abandoned Vehicle; Major crash for Accident Major; Minor crash for Accident Minor; Crash on private property for Accident Private Property; Animal bite in progress for Animal Bite in Progress; Animal related for Animal Related; Assault for Assault; Assault in progress for Assault In Progress; Assist the public for Assist the Public; Automatic crash alert for Automatic Crash Alert; Burglary for Burglary; Burglary in progress for Burglary (In Progress); Burglar alarm for Burglary Alarm; Vehicle break-in for Burglary Vehicle; Vehicle break-in in progress for Burglary Vehicle In Progress; Criminal mischief for Criminal Mischief; Criminal mischief in progress for Criminal Mischief In Progres; DWI for DWI; Disturbance for Disturbance; Disturbance with a gun for Disturbance (Gun Involved); Disturbance with a knife for Disturbance (Knife Involved); Barking dog for Disturbance Barking Dog; Family disturbance for Disturbance Family; Fireworks for Disturbance Fireworks; Loud music for Disturbance Loud Music; Neighbor disturbance for Disturbance Neighbor; Drunk person for Drunk; Family violence for Family Violence; Fight for Fight; Fire for Fire; Forgery for Forgery; Holdup alarm in progress for Holdup Alarm In Progress; Homeless camp for Homeless Camp; Homeless related for Homeless Related; Homeless welfare check for Homeless Welfare Check; Identity theft for ID Theft; Information for Information; Injured or sick person for Injured/Sick Person; Lewd conduct for Lewd Conduct; Mental health disturbance for Mental Health Disturbance; Mental health, in progress for Mental Health In Progress; Mental health, routine for Mental Health Routine; Miscellaneous for Miscellaneous; Missing person, endangered for Missing Person - Endangered; Missing person or runaway for Missing Person/Runaway; On-site activity for On Site Activity; Ordinance violation for Ordinance Violation; Overdose in progress for Overdose In Progress; Parking inspection for PARKING INSPECTION; Panhandling for Panhandler; Patrol-by for Patrol By; Prisoner transport for Prisoner Transport; Found property for Property Found; Lost property for Property Lost; Prowler for Prowler; Recovered stolen property for Recovered Stolen Property; Shooting for Shooting; Shooting in progress for Shooting In Progress; Shoplifting for Shoplifting; Shoplifting in progress for Shoplifting In Progress; Shots fired or heard for Shot Fired/Heard; Shots fired, just occurred for Shots Fired Just Occurred; Suspicious person for Suspicious Person; Suspicious person with a gun for Suspicious Person with Gun; Suspicious person with a knife for Suspicious Person with Knife; Suspicious vehicle for Suspicious Vehicle; Theft for Theft; Theft in progress for Theft In Progress; Stolen vehicle for Theft of Vehicle; Vehicle theft in progress for Theft of Vehicle In Progress; Threats for Threats; Traffic related for Traffic Related; Traffic stop for Traffic Stop; Traffic violation for Traffic Violation; Protective order violation for Violation of Protective Order; Visitation violation for Visitation Violation; Wanted person for Wanted Person; Welfare check for Welfare Check; Wrong-way driver for Wrong Way Driver.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.

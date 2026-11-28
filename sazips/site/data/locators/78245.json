@@ -7,16 +7,16 @@
  "width": 700,
  "height": 400,
  "labels": [
-  {"kind": "focus", "text": "78245", "x": 45.9, "y": 44.0, "chip": true},
-  {"kind": "zip", "text": "78009", "x": 17.8, "y": 55.7, "chip": true},
-  {"kind": "zip", "text": "78039", "x": 25.7, "y": 85.1, "chip": true},
-  {"kind": "zip", "text": "78227", "x": 63.8, "y": 64.1, "chip": true},
-  {"kind": "zip", "text": "78238", "x": 76.9, "y": 23.2, "chip": false},
-  {"kind": "zip", "text": "78251", "x": 63.7, "y": 12.8, "chip": false},
-  {"kind": "zip", "text": "78252", "x": 50.3, "y": 68.1, "chip": true},
-  {"kind": "zip", "text": "78253", "x": 37.2, "y": 19.1, "chip": true},
-  {"kind": "road", "text": "Highway 151", "x": 80.5, "y": 33.1},
-  {"kind": "road", "text": "I-35", "x": 75.0, "y": 88.9},
-  {"kind": "road", "text": "Loop 410", "x": 73.0, "y": 72.0}
+  {"kind": "focus", "text": "78245", "x": 45.9, "y": 44.0, "chip": true, "w": 18.08, "h": 11.0},
+  {"kind": "zip", "text": "78009", "x": 17.8, "y": 55.7, "chip": true, "w": 13.38, "h": 7.5},
+  {"kind": "zip", "text": "78039", "x": 25.7, "y": 85.1, "chip": true, "w": 13.24, "h": 7.5},
+  {"kind": "zip", "text": "78227", "x": 63.8, "y": 64.1, "chip": true, "w": 12.72, "h": 7.5},
+  {"kind": "zip", "text": "78238", "x": 77.5, "y": 23.2, "chip": false, "w": 11.3, "h": 5.5},
+  {"kind": "zip", "text": "78251", "x": 63.7, "y": 12.8, "chip": false, "w": 10.73, "h": 5.5},
+  {"kind": "zip", "text": "78252", "x": 50.3, "y": 68.1, "chip": true, "w": 12.91, "h": 7.5},
+  {"kind": "zip", "text": "78253", "x": 37.2, "y": 19.1, "chip": true, "w": 12.99, "h": 7.5},
+  {"kind": "road", "text": "Highway 151", "x": 80.5, "y": 33.1, "w": 23.74, "h": 6.5},
+  {"kind": "road", "text": "I-35", "x": 75.0, "y": 88.9, "w": 8.45, "h": 6.5},
+  {"kind": "road", "text": "Loop 410", "x": 69.5, "y": 54.9, "w": 17.65, "h": 6.5}
  ]
 }

@@ -7,15 +7,15 @@
  "width": 700,
  "height": 400,
  "labels": [
-  {"kind": "focus", "text": "78232", "x": 60.3, "y": 48.5, "chip": false},
-  {"kind": "zip", "text": "78216", "x": 37.5, "y": 74.0, "chip": false},
-  {"kind": "zip", "text": "78247", "x": 77.5, "y": 51.4, "chip": false},
-  {"kind": "zip", "text": "78248", "x": 26.9, "y": 39.0, "chip": false},
-  {"kind": "zip", "text": "78258", "x": 19.0, "y": 20.0, "chip": false},
-  {"kind": "zip", "text": "78259", "x": 75.8, "y": 18.8, "chip": false},
-  {"kind": "city", "text": "Hill Country Village", "x": 37.8, "y": 51.5},
-  {"kind": "city", "text": "Hollywood Park", "x": 47.8, "y": 36.6},
-  {"kind": "road", "text": "Loop 1604", "x": 83.6, "y": 34.1},
-  {"kind": "road", "text": "US 281", "x": 44.8, "y": 83.2}
+  {"kind": "focus", "text": "78232", "x": 60.3, "y": 48.5, "chip": false, "w": 15.05, "h": 6.5},
+  {"kind": "zip", "text": "78216", "x": 37.5, "y": 74.0, "chip": false, "w": 10.77, "h": 5.5},
+  {"kind": "zip", "text": "78247", "x": 77.5, "y": 51.4, "chip": false, "w": 11.16, "h": 5.5},
+  {"kind": "zip", "text": "78248", "x": 26.3, "y": 39.0, "chip": false, "w": 11.38, "h": 5.5},
+  {"kind": "zip", "text": "78258", "x": 19.0, "y": 20.0, "chip": false, "w": 11.33, "h": 5.5},
+  {"kind": "zip", "text": "78259", "x": 75.8, "y": 18.8, "chip": false, "w": 11.33, "h": 5.5},
+  {"kind": "city", "text": "Hill Country Village", "x": 37.8, "y": 51.5, "w": 28.46, "h": 7.5},
+  {"kind": "city", "text": "Hollywood Park", "x": 47.8, "y": 36.6, "w": 23.79, "h": 7.5},
+  {"kind": "road", "text": "Loop 1604", "x": 83.6, "y": 34.1, "w": 19.84, "h": 6.5},
+  {"kind": "road", "text": "US 281", "x": 44.8, "y": 83.2, "w": 12.91, "h": 6.5}
  ]
 }
