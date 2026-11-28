@@ -322,6 +322,9 @@ alt_inside = "Reported offenses a day, by month, from {first} to {last}. {last} 
 alt_above = "Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, above the usual range of {low} to {high}."
 alt_below = "Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, below the usual range of {low} to {high}."
 caption = "Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two black bars are {last_month} and {month}."
+# The two bars take the status's color when reported crime is unusually high or low, as on a receipt.
+caption_high = "Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two red bars are {last_month} and {month}."
+caption_low = "Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two navy bars are {last_month} and {month}."
 
 [brief.reported.offenses]
 one = "1 offense"
@@ -396,7 +399,7 @@ alt_below = "Police calls a day, by month, from {first} to {last}. {last} had {c
 one = "1 call"
 other = "{count} calls"
 
-# Under the chart, when either of its two black bars is outside the range: where last month sits, then this one.
+# Under the chart, when either of its two newest bars is outside the range: where last month sits, then this one.
 # With both inside, nothing is said.
 [brief.chart.pair]
 below_inside = "{last_month} dipped below the range, and {month} is back inside."

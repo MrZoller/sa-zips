@@ -6,7 +6,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
-- 174 of the 246 sentences have been needed so far. The rest are marked "not needed yet".
+- 176 of the 248 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -954,11 +954,23 @@ Not needed yet.
 
 78249, October 2026: Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 298 offenses, below the usual range of 303 to 383.
 
-**Under the chart, on every brief.** `brief.reported.caption`
+**Under the chart, on every brief whose reported crime is not unusually high or low.** `brief.reported.caption`
 
 > Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two black bars are {last_month} and {month}.
 
 78288, October 2026: Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before September. The two black bars are September and October.
+
+**Under the chart, when reported crime is unusually high: its two newest bars are red.** `brief.reported.caption_high`
+
+> Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two red bars are {last_month} and {month}.
+
+78235, October 2026: Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before September. The two red bars are September and October.
+
+**Under the chart, when reported crime is unusually low: its two newest bars are navy.** `brief.reported.caption_low`
+
+> Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two navy bars are {last_month} and {month}.
+
+78240, October 2026: Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before September. The two navy bars are September and October.
 
 **Under the caption, where crime can be judged: the month is inside its usual range.** `brief.reported.month.inside`
 

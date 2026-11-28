@@ -120,7 +120,9 @@ def long_chart(series: dict, v: rules.Verdict, first: str, tall: int = BRIEF_CHA
     middle = months.shift(v.this.month, -12)
     return {"bars": [{"height": at(rate), "now": m in (v.last.month, v.this.month)} for m, rate in zip(span, rates)],
             "band_bottom": at(v.low_per_day), "band_height": at(v.high_per_day) - at(v.low_per_day),
-            "months": [span[0]] + ([middle] if span[0] < middle else []) + [v.this.month]}
+            "months": [span[0]] + ([middle] if span[0] < middle else []) + [v.this.month],
+            # The two newest bars are red or navy only when what the chart counts is unusually high or low: each chart by its own count.
+            "side": v.status if v.flagged else None}
 
 
 def hour_bars(by_hour: dict, tall: int = HOUR_CHART) -> list:
@@ -369,7 +371,8 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "status": {"side": b.crime.status, "label": page["status"][b.crime.status]},
         "cells": [count_cell(page["crime"]["count"], b.crime), second],
         "chart": {"alt": said["reported_alt"].text, "bars": crime_chart["bars"], "band_bottom": crime_chart["band_bottom"],
-                  "band_height": crime_chart["band_height"], "axis": [words.month_year(m, short=True) for m in crime_chart["months"]]},
+                  "band_height": crime_chart["band_height"], "axis": [words.month_year(m, short=True) for m in crime_chart["months"]],
+                  "side": crime_chart["side"]},
         "caption": said["reported_caption"].text,
         "note": " ".join(line.text for line in said["reported_note"]) or None,
         "types": [{"name": words.offense(kind.name)["label"], "count": words.number(kind.now), "change": sentences.type_change(words, kind) or "",
@@ -388,7 +391,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     calls = {"heading": page["calls"]["heading"], "status": {"side": v.status, "label": page["status"][v.status]}, "intro": page["calls"]["intro"],
              "cells": [count_cell(page["calls"]["count"], v), against(v, b.city_calls)],
              "chart": {"alt": said["chart_alt"].text, "bars": chart["bars"], "band_bottom": chart["band_bottom"], "band_height": chart["band_height"],
-                       "axis": [words.month_year(m, short=True) for m in chart["months"]]},
+                       "axis": [words.month_year(m, short=True) for m in chart["months"]], "side": chart["side"]},
              "caption": said["pair"].text if said["pair"] else None}
 
     # Every kind of call, in up to four parts. A part shows its first eight rows and opens the rest in place.

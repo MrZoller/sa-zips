@@ -5,6 +5,7 @@ The figures below are the ones on design/mockups/AlmanacBrief.dc.html (78213) an
 page with its mockup pixel by pixel; that needs a browser, so it is not part of these tests.
 """
 
+import copy
 import re
 import tempfile
 import unittest
@@ -51,6 +52,49 @@ class TheSecondFigure(unittest.TestCase):
 
     def test_78252_had_25(self):
         self.assertEqual(self.figure("78252"), {"label": "Last October", "value": "25", "note": "too few for a percent"})
+
+
+class TheTwoNewestBars(unittest.TestCase):
+    """On a brief's chart of months, the two newest bars are black. They are red or navy when what the chart counts is
+    unusually high or low, as on a receipt and as the brand book says. Decided November 28, 2026: the brief had
+    painted them black whatever the status.
+    """
+
+    def side(self, table, zip_code: str):
+        verdict = edition.build(table, MONTH).zips[zip_code]
+        return build.long_chart(table.by_zip[zip_code], verdict, table.first)["side"]
+
+    def test_each_chart_goes_by_its_own_count(self):
+        self.assertEqual([self.side(TABLES.offenses, zip_code) for zip_code in ("78235", "78216", "78240")], ["high", "low", "low"])
+        self.assertEqual([self.side(TABLES.calls, zip_code) for zip_code in ("78216", "78221", "78240")], ["low", "low", "low"])
+        # 78221's calls are unusually low and its reported crime is not, so only its chart of calls takes the color.
+        self.assertIsNone(self.side(TABLES.offenses, "78221"))
+
+    def test_one_month_outside_its_range_stays_black(self):
+        self.assertEqual(BRIEFS["78213"].crime.status, rules.BELOW)
+        self.assertIsNone(PAGES["78213"]["crime"]["chart"]["side"])
+        self.assertIsNone(PAGES["78213"]["calls"]["chart"]["side"])
+        page = build.render_brief(PAGES["78213"])
+        self.assertEqual(page.count('<div class="chart long" role="img"'), 2)
+
+    def test_the_page_carries_the_color_as_a_class(self):
+        context = copy.deepcopy(PAGES["78213"])
+        context["crime"]["chart"]["side"], context["calls"]["chart"]["side"] = "high", "low"
+        page = build.render_brief(context)
+        self.assertEqual((page.count('<div class="chart long high" role="img"'), page.count('<div class="chart long low" role="img"')), (1, 1))
+        css = (Path(build.__file__).parent / "static" / "site.css").read_text()
+        self.assertIn(".chart.long.high .now { background: var(--red); }", css)
+        self.assertIn(".chart.long.low .now { background: var(--navy); }", css)
+        self.assertNotIn(".chart.hours.high", css)             # an hour of the day is never red
+
+    def test_the_caption_names_the_color_it_shows(self):
+        offenses = edition.build(TABLES.offenses, MONTH)
+        said = lambda zip_code: sentences.reported_caption(WORDS, offenses.zips[zip_code])
+        self.assertEqual((said("78235").key, said("78216").key, said("78213").key),
+                         ("brief.reported.caption_high", "brief.reported.caption_low", "brief.reported.caption"))
+        self.assertTrue(said("78235").text.endswith("The two red bars are September and October."))
+        self.assertTrue(said("78216").text.endswith("The two navy bars are September and October."))
+        self.assertTrue(said("78213").text.endswith("The two black bars are September and October."))
 
 
 class TheFigures(unittest.TestCase):

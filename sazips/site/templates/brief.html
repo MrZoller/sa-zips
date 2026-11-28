@@ -48,7 +48,7 @@
 <div class="pair">
 {% for cell in crime.cells %}<div><span class="label">{{ cell.label }}</span><span class="figure">{{ cell.value }}</span><span class="label">{{ cell.note }}</span></div>
 {% endfor %}</div>
-<div class="chart long" role="img" aria-label="{{ crime.chart.alt }}">
+<div class="chart long{% if crime.chart.side %} {{ crime.chart.side }}{% endif %}" role="img" aria-label="{{ crime.chart.alt }}">
 {% for bar in crime.chart.bars %}<div class="bar{% if bar.now %} now{% endif %}" style="height: {{ bar.height }}px"></div>{% endfor %}
 <div class="usual" aria-hidden="true" style="bottom: {{ crime.chart.band_bottom }}px; height: {{ crime.chart.band_height }}px"></div>
 </div>
@@ -81,7 +81,7 @@
 <div class="pair">
 {% for cell in calls.cells %}<div><span class="label">{{ cell.label }}</span><span class="figure">{{ cell.value }}</span><span class="label">{{ cell.note }}</span></div>
 {% endfor %}</div>
-<div class="chart long" role="img" aria-label="{{ calls.chart.alt }}">
+<div class="chart long{% if calls.chart.side %} {{ calls.chart.side }}{% endif %}" role="img" aria-label="{{ calls.chart.alt }}">
 {% for bar in calls.chart.bars %}<div class="bar{% if bar.now %} now{% endif %}" style="height: {{ bar.height }}px"></div>{% endfor %}
 <div class="usual" aria-hidden="true" style="bottom: {{ calls.chart.band_bottom }}px; height: {{ calls.chart.band_height }}px"></div>
 </div>
