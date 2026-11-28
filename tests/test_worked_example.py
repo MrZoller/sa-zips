@@ -746,6 +746,46 @@ class WhereAZipsFiguresStop(unittest.TestCase):
         self.assertEqual(said("78239"), "About 19% of the zip's area is inside San Antonio. The rest is Windcrest and land outside any city.")
 
 
+class APercentFromUnderThirty(unittest.TestCase):
+    """The spec's test of November 28, 2026: how often a judged zip's month is set against under 30 the year before.
+
+    February 2024 to October 2026, for the 52 zips with a brief. The zips are the ones with a map on file.
+    """
+
+    ZIPS = sorted(path.stem for path in (Path(__file__).parent.parent / "sazips" / "site" / "data" / "locators").glob("*.json"))
+    MONTHS = months.span("2024-02", "2026-10")
+
+    def under_thirty(self, table) -> tuple:
+        briefs, judged, found = 0, 0, []
+        for month in self.MONTHS:
+            ed = edition.build(table, month)
+            for zip_code in self.ZIPS:
+                v = ed.zips[zip_code]
+                briefs, judged = briefs + 1, judged + v.judged
+                if v.judged and v.year_ago < rules.MINIMUM:
+                    found.append((month, zip_code, v.this.count, v.year_ago, v.status))
+        return briefs, judged, found
+
+    def test_twelve_briefs_in_five_zips(self):
+        briefs, judged, found = self.under_thirty(OFFENSES)
+        self.assertEqual((len(self.ZIPS), len(self.MONTHS), briefs, judged, len(found)), (52, 33, 1_716, 1_686, 12))
+        by_zip = {zip_code: sum(1 for row in found if row[1] == zip_code) for zip_code in {row[1] for row in found}}
+        self.assertEqual(by_zip, {"78235": 4, "78248": 4, "78239": 2, "78231": 1, "78252": 1})
+
+    def test_nine_openings_gave_the_percent_and_four_were_50_or_more(self):
+        found = self.under_thirty(OFFENSES)[2]
+        self.assertEqual(sum(1 for row in found if row[4] == rules.INSIDE), 9)     # only a month inside its range says the change in its opening
+        self.assertEqual(sorted((month, zip_code, sentences.percent(now, ago)) for month, zip_code, now, ago, _ in found if sentences.percent(now, ago) >= 50),
+                         [("2026-07", "78248", 52), ("2026-08", "78235", 167), ("2026-09", "78235", 121), ("2026-10", "78235", 242)])
+
+    def test_october_2026_has_two(self):
+        found = self.under_thirty(OFFENSES)[2]
+        self.assertEqual([row for row in found if row[0] == "2026-10"], [("2026-10", "78235", 82, 24, rules.HIGH), ("2026-10", "78252", 30, 25, rules.INSIDE)])
+
+    def test_calls_are_never_that_few(self):
+        self.assertEqual(self.under_thirty(CALLS)[2], [])
+
+
 class TwentyTwoMonths(unittest.TestCase):
     """The totals in docs/flag-rule-test.md for the adopted rule, January 2025 to October 2026."""
 

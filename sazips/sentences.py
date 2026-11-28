@@ -18,7 +18,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from . import months, rules
-from .brief import PERCENT_FROM
+from .brief import PERCENT_FROM, in_percent
 from .kinds import called_out
 from .edition import Edition
 
@@ -188,16 +188,24 @@ def direction(v: rules.Verdict) -> str | None:
 
 
 def change(words: Words, v: rules.Verdict) -> str | None:
-    """ "down 9% from last October", or None when there is no year-ago count."""
+    """ "down 9% from last October", or None when that month had none.
+
+    From under 30 that month the count is given in place of a percent: "up from 25 last October".
+    """
     way = direction(v)
     if way is None:
         return None
+    if way != "level" and not in_percent(v.year_ago):
+        return words.raw(f"change.from.{way}").format(count=words.number(v.year_ago), month=words.month(v.this.month))
     return words.raw(f"change.{way}").format(percent=percent(v.this.count, v.year_ago), month=words.month(v.this.month))
 
 
 def city_change(words: Words, v: rules.Verdict, city: rules.Verdict | None) -> str:
-    """What follows a zip's change to set it beside the city's: ", against 5% citywide"."""
-    if city is None or direction(city) is None:
+    """What follows a zip's change to set it beside the city's: ", against 5% citywide".
+
+    Nothing where the zip's change is not a percent: the two are compared only by how much each changed.
+    """
+    if city is None or direction(city) is None or not in_percent(v.year_ago):
         return ""
     way = direction(city)
     key = "same" if way == direction(v) and way != "level" else way
@@ -596,6 +604,16 @@ def moved(now: int, before: int) -> tuple | None:
     return ("level", 0) if by == 0 else ("up" if now > before else "down", by)
 
 
+def beside_city(table: dict, now: int, before: int | None) -> str:
+    """A change in the table that sets a zip beside the city: "up 18%", "too few" from under 30 before, "no record" with none kept."""
+    if before is None:
+        return table["no_record"]
+    if not in_percent(before):
+        return table["few"]
+    way, by = moved(now, before)
+    return table[way].format(percent=by)
+
+
 def reported_alt(words: Words, v: rules.Verdict, first: str) -> Line:
     """What a screen reader says in place of the chart of offenses by month. `first` is the chart's first month."""
     offenses = words.raw("brief.reported.offenses." + ("one" if v.this.count == 1 else "other")).format(count=words.number(v.this.count))
@@ -869,13 +887,10 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
                                                      percent=listing.smaller.percent("report")))
     lines.append(" ".join(ended_lines + [said["ended"].text, said["ended_notes"]["smaller"].text]))
 
-    def change(pair) -> str:
-        how = moved(*pair) if pair[1] is not None else None
-        return ui["city"]["no_record"] if how is None else ui["city"][how[0]].format(percent=how[1])
-
+    beside = lambda now, before: beside_city(ui["city"], now, before)
     lines.append(t["city"].format(
-        month=month, here=change((v.this.count, v.year_ago)), city=change((b.city_calls.this.count, b.city_calls.year_ago)),
-        here_year=change(b.calls_year), city_year=change(b.city_calls_year),
+        month=month, here=beside(v.this.count, v.year_ago), city=beside(b.city_calls.this.count, b.city_calls.year_ago),
+        here_year=beside(*b.calls_year), city_year=beside(*b.city_calls_year),
         wait=ui["city"]["few"] if wait.median is None else clock(wait.median),
         city_wait=ui["city"]["few"] if b.city_wait.median is None else clock(b.city_wait.median)) + " " + said["city"].text)
     # What a call is goes with the figures wherever they are pasted, whether or not the page's foot says it.

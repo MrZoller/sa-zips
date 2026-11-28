@@ -39,6 +39,12 @@ down = "down {percent}% from last {month}"
 up = "up {percent}% from last {month}"
 level = "level with last {month}"
 
+# From under 30 in that month a percent would mislead: one report moves it by more than 3 points. The month's count is
+# given in its place (sazips/brief.py), and the city's change is not set beside it.
+[change.from]
+down = "down from {count} last {month}"
+up = "up from {count} last {month}"
+
 # What follows a zip's change, to set it beside the city's.
 [city_change]
 same = ", against {percent}% citywide"
@@ -998,7 +1004,9 @@ against = "Against last {month}"
 down = "Down {percent}%"
 up = "Up {percent}%"
 level = "Level"
-no_calls_then = "No calls then"
+# From under 30 in that month, the second figure is the month's count and why there is no percent.
+last = "Last {month}"
+few_then = "too few for a percent"
 city_down = "city down {percent}%"
 city_up = "city up {percent}%"
 city_level = "city level"
