@@ -278,8 +278,8 @@ Every screen of the first version is mocked up. Compare waits for version 1.1. E
 | Zip brief | The map, summary sentences, reported crime, calls, waits, how calls end, comparison with the city, where to look further, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge. Both are built whole |
 | Receipt | The claim, its numbers, the rule, what was counted, the source with a live link to the records, caveats, where to look further, the date | Mocked up for 78216, unusually low two months running |
 | Compare | Two or three zips or groups side by side | Not designed |
-| Methods | Every rule, mapping and known limit on one page | Mocked up; the full names table is still to come |
-| FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up |
+| Methods | Every rule, mapping and known limit on one page | Mocked up and built, with every plain name |
+| FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up and built |
 | About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up; contact address and code link still to come |
 | Corrections log | Corrections, city revisions and rule changes, newest first, each with what was published and what stands now | Mocked up with sample entries |
 
@@ -891,6 +891,44 @@ Left for the owner. Each is a question the page raised, and none is decided:
 | What the page leaves unsaid | Nothing added | Decisions made since the mockup: a change is a percent only from 30; an unusual kind is named first; "calls reporting"; the five kinds left in the city's words; a chart's bars take the status's color |
 | Copies of the page | None | The page has no text copy, no data file and no Spanish yet |
 
+### The questions page
+
+Built November 28, 2026, from its mockup, while the owner was away, on top of the methods page. Nothing on it was decided for him.
+
+- **One page, at `questions/`, rebuilt with each edition**, whenever briefs are built. It has no script.
+- **Every word is the mockup's.** The questions, answers and link words were read out of the mockup by script, and a test holds each against the mockup. The page matches it exactly, words and pixels, and nothing overflows at 320, 360, 375 or 390 px.
+- **The build fills in four things**, through `sazips/questions.py`, and each is a test:
+
+| In the answer | Where it comes from | October 2026 |
+| --- | --- | --- |
+| "about eight zips land there every month by chance" (4) | The zips judged on reported crime times 2 in 13, as on the methods page, spelled out | 51 judged, so eight |
+| "fewer than 30 offenses a month" (5) | The rule's own minimum | 30 |
+| "See an example: 78239" (5) | The zip with a brief whose reported crime is too few to judge. With several, the one with the most offenses in the 12 months | 78239, with 309. It would be picked from all 16 such zips: the next has 171 |
+| "See a receipt: 78216" (7) | The flagged zip with the most offenses that month, as on the methods page | 78216, with 411 |
+
+- **Answer 5 names two cities, Castle Hills and Alamo Heights.** They were chosen by hand on the mockup and stay. The build stops if either no longer holds part of a zip the site judges.
+- **The page is dated**, like the methods page: its mockup had no dates line, and answer 3 says "Every page gives the day its records were pulled." The mockup now has the block the front page's footer has.
+- **The questions are asked in the order of one list in the code**, so adding one is a new entry there and its words in the strings file.
+
+What the answers say that the built site does not do yet. None is a decision. Each must be true before launch, or its answer changes:
+
+| Answer | It says | Today |
+| --- | --- | --- |
+| 1 and 8 | A link to "About this site", and "the address on the About page" | About is not built, and the address is not chosen |
+| 3 | "the corrections log records it", with a link | The corrections log is not built |
+| 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 52 of the 67 zips with offenses on file have one. The other 15 have no map yet, and a zip with no map gets no brief |
+| 7 | "Every claim has a 'How we know' link" | Only the front page has the link, on each flagged zip. A brief links no receipt, and calls have none |
+| 8 | "use the 'Report a problem' link on any receipt" | A receipt's link reads "Report a problem with this receipt" and opens About |
+
+Left for the owner. Each is a question the page raised, and none is decided:
+
+| | What the page does now | The question |
+| --- | --- | --- |
+| The dates line | Carries it at its foot, as the methods page does | The mockup had none, and the rule was followed. Say if this page should go without |
+| A month with no flagged zip | The link under answer 7 is left out | Such a month has no receipt for a zip. Its front page offers the list of every zip as its receipt: should the answer link that? |
+| How long an answer runs | Answers 4, 5 and 8 have four, five and six sentences, as drafted | "FAQ" asks for two or three |
+| Copies of the page | None | "FAQ" says the answers are in the plain-text copy too. A text copy needs a title line and an address line that are not written. No Spanish yet either |
+
 ### Built with
 
 Decided November 25, 2026.
@@ -984,6 +1022,8 @@ The site has one FAQ page, linked from the footer of every page. Decided Novembe
 - Each answer is two or three sentences and links to the methods page, the About page or a receipt for depth, so nothing is explained twice.
 - The answers live in the strings file, so they exist in both languages and in the plain-text copy.
 - Counts and dates inside an answer are filled in by the build, never typed by hand.
+- Built November 28, 2026, at `questions/`: "The questions page", under How it runs, says what the build fills in and what the answers say that the site does not do yet.
+
 1. **Is this an official city or police site?** No. SA Zips is independent and is not affiliated with the City of San Antonio or the San Antonio Police Department. It is a non-commercial project by Chris Zoller, built on data the city publishes.
 2. **Where does the data come from?** From two files the San Antonio Police Department publishes on Open Data SA, the city's open data site: Calls for Service and Offenses. The city licenses them for reuse with credit. Map shapes come from the U.S. Census Bureau and the city.
 3. **How often is it updated, and can numbers change?** Once a month, after the city adds the month that just ended. Every page gives the day its records were pulled. The city can change any month at any time, and when a figure the site has published changes, the corrections log records it.
@@ -1010,7 +1050,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Seven questions are still open, and the twenty-two ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. Two came with the plain names on November 28, 2026, and the last with the methods page the same day.
+Eight questions are still open, and the twenty-two ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. Two came with the plain names on November 28, 2026, and the last two with the methods page and the questions page the same day.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -1041,6 +1081,7 @@ Seven questions are still open, and the twenty-two ticked ones are settled. Of t
 - [ ] What do the 17 names that wait on SAPD mean? Seven are readings of a short form and ten have no reading at all: the table is under "Plain names". Ask SAPD before launch. A reading still unconfirmed then goes back to the city's wording.
 - [ ] Does a brief that names suicide calls carry the 988 line? 78245's opening for October 2026 says "20 calls about a suicide in progress". Raised with the plain names and left for the owner.
 - [ ] The methods page: eight things it raised are the owner's to settle, from its dates line to its second example. They are in the table under "The methods page".
+- [ ] The questions page: four things it raised are the owner's to settle, from its dates line to its link in a month with no flagged zip. They are in the second table under "The questions page", and the first lists what its answers say that the site does not do yet.
 
 ## Worked example: October 2026
 
