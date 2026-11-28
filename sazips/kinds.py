@@ -44,6 +44,16 @@ class Kinds:
         return self.outside + self.inside
 
 
+def called_out(verdict: rules.Verdict) -> tuple:
+    """Where a kind outside its usual range comes, in the list and in the brief's sentence, as a key to sort by.
+
+    One that is unusually high or low comes before one that is a single month outside, however far that one moved:
+    the rule calls two months unusual and one month not. Within each, the furthest from its own average comes first,
+    in standard deviations.
+    """
+    return (not verdict.flagged, -verdict.departure)
+
+
 def judge(types: dict, zip_code: str, month: str, first: str, by_officers=frozenset()) -> Kinds:
     """`types` maps (zip, kind) to a series of monthly counts: counts.load_types(path, "calls")."""
     outside, inside, officers, few = [], [], [], []
@@ -63,8 +73,8 @@ def judge(types: dict, zip_code: str, month: str, first: str, by_officers=frozen
         else:
             outside.append(kind)
     most_calls = lambda kind: (-kind.verdict.this.count, kind.name)
-    # The furthest out first, in standard deviations from the kind's own average, as the brief's sentence orders them.
-    outside.sort(key=lambda kind: (-kind.verdict.departure, -kind.verdict.this.count, kind.name))
+    # As the brief's sentence orders them: the unusually high and low first, then the furthest out.
+    outside.sort(key=lambda kind: (*called_out(kind.verdict), -kind.verdict.this.count, kind.name))
     for part in (inside, officers, few):
         part.sort(key=most_calls)
     return Kinds(outside, inside, officers, few)

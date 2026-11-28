@@ -5,7 +5,8 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - The words are in `sazips/strings/en.toml`. `sazips/sentences.py` picks which sentence fits and fills in the figures.
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
-- 167 of the 242 sentences have been needed so far. The rest are marked "not needed yet".
+- A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
+- 174 of the 244 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -831,13 +832,13 @@ Not needed yet.
 
 > No kind of call has enough calls here to judge.
 
-Not needed yet.
+78239, April 2026: No kind of call has enough calls here to judge.
 
 **One kind can be judged, and it is inside its range.** `brief.kinds.inside_one`
 
 > No kind of call stood out. The one kind with enough calls to judge was inside its usual range.
 
-Not needed yet.
+78239, September 2026: No kind of call stood out. The one kind with enough calls to judge was inside its usual range.
 
 **Two kinds can be judged, and both are inside their range.** `brief.kinds.inside_both`
 
@@ -849,7 +850,7 @@ Not needed yet.
 
 > No kind of call stood out. All {judged} kinds with enough calls to judge were inside their usual range.
 
-Not needed yet.
+78213, June 2026: No kind of call stood out. All 14 kinds with enough calls to judge were inside their usual range.
 
 **One kind is outside its range.** `brief.kinds.out_one`
 
@@ -861,13 +862,25 @@ Not needed yet.
 
 > {Outside} kinds of call stood out: {items}.
 
-Not needed yet.
+78213, September 2026: Two kinds of call stood out: 32 shots fired or heard calls, unusually low, a second month below the usual 48 to 101, and 120 welfare check calls, above the usual 79 to 113.
 
-**More than three kinds are outside their range. The three furthest from average are named.** `brief.kinds.out_many`
+**More than three kinds are outside their range, and none is unusually high or low. The three furthest from average are named.** `brief.kinds.out_many`
 
 > {Outside} kinds of call stood out. The three furthest out: {items}.
 
-Not needed yet.
+78213, December 2025: Five kinds of call stood out. The three furthest out: 179 hang-up calls to 911, below the usual 225 to 333; 187 disturbance calls, below the usual 217 to 286; and 34 miscellaneous calls, below the usual 40 to 73.
+
+**More than three kinds are outside their range, and three or more of them are unusually high or low. Those are named, three at most.** `brief.kinds.out_flagged`
+
+> {Outside} kinds of call stood out. {flagged}
+
+78213, February 2025: Five kinds of call stood out. Three were unusually low: 97 loud music calls, a second month below the usual 114 to 212; 34 suspicious vehicle calls, a second month below the usual 39 to 77; and 213 disturbance calls, a second month below the usual 223 to 278.
+
+**More than three kinds are outside their range, and one or two of them are unusually high or low. Those are named first, then the furthest out of the rest.** `brief.kinds.out_flagged_rest`
+
+> {Outside} kinds of call stood out. {flagged} {rest}
+
+78213, May 2026: Four kinds of call stood out. One was unusually high: 6 automatic crash alert calls, a second month above the usual 0 to 4. The two furthest out of the rest: 45 family disturbance calls, below the usual 55 to 75, and 41 major crash calls, above the usual 26 to 36.
 
 **On the button under the first eight rows of a list of kinds, when the list has more.** `brief.kinds.fold.show`
 
@@ -1580,16 +1593,31 @@ Parts that the sentences above are filled with.
 - `usual.none`: usually none
 - `front.map.alt_high`: Unusually high: {zips}.
 - `front.map.alt_low`: Unusually low: {zips}.
+- `brief.kinds.flagged.one_high`: One was unusually high: {items}.
+- `brief.kinds.flagged.one_low`: One was unusually low: {items}.
+- `brief.kinds.flagged.many_high`: {Flagged} were unusually high: {items}.
+- `brief.kinds.flagged.many_low`: {Flagged} were unusually low: {items}.
+- `brief.kinds.flagged.many_mixed`: {Flagged} were unusually high or low: {items}.
+- `brief.kinds.flagged.more_high`: {Flagged} were unusually high. The three furthest out of them: {items}.
+- `brief.kinds.flagged.more_low`: {Flagged} were unusually low. The three furthest out of them: {items}.
+- `brief.kinds.flagged.more_mixed`: {Flagged} were unusually high or low. The three furthest out of them: {items}.
+- `brief.kinds.rest.one`: The furthest out of the rest: {items}.
+- `brief.kinds.rest.two`: The two furthest out of the rest: {items}.
 - `brief.kinds.item.above`: {counted}, above the usual {low} to {high}
 - `brief.kinds.item.below`: {counted}, below the usual {low} to {high}
-- `brief.kinds.item.high`: {counted}, unusually high against a usual {low} to {high}
-- `brief.kinds.item.low`: {counted}, unusually low against a usual {low} to {high}
+- `brief.kinds.item.high`: {counted}, unusually high, a second month above the usual {low} to {high}
+- `brief.kinds.item.low`: {counted}, unusually low, a second month below the usual {low} to {high}
 - `brief.kinds.item.flat.above`: {counted}, above the usual {low}
 - `brief.kinds.item.flat.below`: {counted}, below the usual {low}
-- `brief.kinds.item.flat.high`: {counted}, unusually high against a usual {low}
-- `brief.kinds.item.flat.low`: {counted}, unusually low against a usual {low}
+- `brief.kinds.item.flat.high`: {counted}, unusually high, a second month above the usual {low}
+- `brief.kinds.item.flat.low`: {counted}, unusually low, a second month below the usual {low}
 - `brief.kinds.item.none.above`: {counted}, where there are usually none
-- `brief.kinds.item.none.high`: {counted}, unusually high where there are usually none
+- `brief.kinds.item.none.high`: {counted}, unusually high, a second month where there are usually none
+- `brief.kinds.item.told.high`: {counted}, a second month above the usual {low} to {high}
+- `brief.kinds.item.told.low`: {counted}, a second month below the usual {low} to {high}
+- `brief.kinds.item.told.flat.high`: {counted}, a second month above the usual {low}
+- `brief.kinds.item.told.flat.low`: {counted}, a second month below the usual {low}
+- `brief.kinds.item.told.none.high`: {counted}, a second month where there are usually none
 - `brief.kinds.counted.one`: {count} {name} call
 - `brief.kinds.counted.many`: {count} {name} calls
 - `brief.reported.offenses.one`: 1 offense

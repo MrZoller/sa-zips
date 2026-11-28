@@ -19,6 +19,7 @@ from pathlib import Path
 
 from . import months, rules
 from .brief import PERCENT_FROM
+from .kinds import called_out
 from .edition import Edition
 
 STRINGS = Path(__file__).parent / "strings"
@@ -443,28 +444,49 @@ def measure(words: Words, name: str, v: rules.Verdict, city: rules.Verdict | Non
     return words.line(f"brief.{name}.{key}", **fields)
 
 
-def departure(v: rules.Verdict) -> float:
-    """How far this month sits from the 12-month average, in standard deviations."""
-    return v.departure
-
-
 def kinds(words: Words, verdicts: list) -> Line:
-    """Sentence 3: `verdicts` is a list of (the city's name for a kind of call, Verdict), one per kind."""
+    """Sentence 3: `verdicts` is a list of (the city's name for a kind of call, Verdict), one per kind.
+
+    It names three kinds at most. A kind that is unusually high or low is named before one that is a single month
+    outside its range, however far that one moved (kinds.called_out). When more than three stood out and some are
+    unusually high or low, those get a clause of their own, and the furthest out of the rest follow.
+    """
     judged = [(name, v) for name, v in verdicts if v.judged]
-    out = sorted(((name, v) for name, v in judged if v.status in OUTSIDE), key=lambda pair: -departure(pair[1]))
+    out = sorted(((name, v) for name, v in judged if v.status in OUTSIDE), key=lambda pair: called_out(pair[1]))
     if not judged:
         return words.line("brief.kinds.none")
     if not out:
         key = "inside_one" if len(judged) == 1 else "inside_both" if len(judged) == 2 else "inside_all"
         return words.line(f"brief.kinds.{key}", judged=words.count(len(judged)))
-    items = [words.raw(".".join(part for part in ("brief.kinds.item", flat(v.this), v.status) if part))
-             .format(counted=counted(words, name, v.this.count), **usual(words, v.this)) for name, v in out[:CALLOUTS]]
-    if len(items) == 2:
-        items = [words.raw("lists.two").format(a=items[0], b=items[1])]
-    elif len(items) == 3:
-        items = [words.raw("lists.three").format(a=items[0], b=items[1], c=items[2])]
-    key = "out_one" if len(out) == 1 else "out_some" if len(out) <= CALLOUTS else "out_many"
-    return words.line(f"brief.kinds.{key}", Outside=capital(words.count(len(out))), items=items[0])
+
+    def item(name: str, v: rules.Verdict, told: bool = False) -> str:
+        """One kind in the sentence. `told` when the words before it have said it is unusually high or low."""
+        key = ".".join(part for part in ("told" if told else None, flat(v.this), v.status) if part)
+        return words.raw(f"brief.kinds.item.{key}").format(counted=counted(words, name, v.this.count), **usual(words, v.this))
+
+    def listed(items: list) -> str:
+        if len(items) == 2:
+            return words.raw("lists.two").format(a=items[0], b=items[1])
+        if len(items) == 3:
+            return words.raw("lists.three").format(a=items[0], b=items[1], c=items[2])
+        return items[0]
+
+    said = {"Outside": capital(words.count(len(out)))}
+    flagged = [(name, v) for name, v in out if v.flagged]
+    if len(out) <= CALLOUTS or not flagged:
+        # Every one is named, or none is unusually high or low: one list, in order.
+        key = "out_one" if len(out) == 1 else "out_some" if len(out) <= CALLOUTS else "out_many"
+        return words.line(f"brief.kinds.{key}", items=listed([item(name, v) for name, v in out[:CALLOUTS]]), **said)
+    sides = {v.status for _, v in flagged}
+    side = "mixed" if len(sides) == 2 else "high" if sides == {rules.HIGH} else "low"
+    size = "more" if len(flagged) > CALLOUTS else "one" if len(flagged) == 1 else "many"
+    first = words.raw(f"brief.kinds.flagged.{size}_{side}").format(
+        Flagged=capital(words.count(len(flagged))), items=listed([item(name, v, told=side != "mixed") for name, v in flagged[:CALLOUTS]]))
+    rest = [(name, v) for name, v in out if not v.flagged][:CALLOUTS - len(flagged[:CALLOUTS])]
+    if not rest:
+        return words.line("brief.kinds.out_flagged", flagged=first, **said)
+    then = words.raw(f"brief.kinds.rest.{'one' if len(rest) == 1 else 'two'}").format(items=listed([item(name, v) for name, v in rest]))
+    return words.line("brief.kinds.out_flagged_rest", flagged=first, rest=then, **said)
 
 
 def wait(words: Words, median_seconds: int | None, slowest_seconds: int | None) -> Line:
