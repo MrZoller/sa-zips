@@ -347,7 +347,7 @@ The site looks like a small printed almanac: serif type on warm paper, black rul
 Principles:
 
 - Words lead. Every screen opens with a sentence headline, and charts back it up.
-- Ink on paper. Red marks only "unusually high". This month and last month are ink unless the zip is flagged. Navy marks only "unusually low".
+- Ink on paper. Red marks only "unusually high". This month and last month are ink, or red or navy when what their chart counts is unusually high or low: the zip's reported crime on a receipt, and each chart's own count on a brief. Navy marks only "unusually low".
 - Shape as well as color. High is a circle and low is a square, so a flag never depends on color alone.
 - Rules and space, not cards. No shadows, gradients, rounded cards, pill badges, emoji or decorative icons.
 - Phone first. One column, 480 px at most, touch targets at least 44 px. One exception, with its reason under "Every limit": a bordering zip's name on a brief's map, where another name sits nearer than that.
@@ -524,7 +524,7 @@ Built November 26, 2026, as the second step of the zip brief: the page from its 
 - **The list of how calls end, opened.** After the kinds people start come the kinds officers start, under their own heading, and last the smaller kinds added together, set off by a rule. The mockups show the list folded, so this is new.
 - **The city's wait.** It is read from the city's wait table summed over every zip: one row for each number of seconds a call waited, 15,588 rows for the 12 months where the table itself has about 812,000. `scripts/city_waits.py` writes it, and it gives the same waits to the second. It is pinned with the tests, so the city's 17:34 and 66:18 are tests now, not a check run by hand.
 - **The copy as text.** The opening, the month's calls, every kind of call with its count and usual range, the waits, how calls ended by kind, the comparison with the city, the rule in one sentence, what to keep in mind and the source. It says that a call is not a confirmed crime on every brief.
-- **New sentences**, all from templates. A line under the chart says where its two black bars sit against the range, when either is outside it. The share of timed calls that waited over an hour is said as "1 in 8", to the nearest whole number. The zip's wait beside the city's is "about the same" when the two are under a minute apart, with the seconds given, and otherwise a gap in whole minutes.
+- **New sentences**, all from templates. A line under the chart says where its two newest bars sit against the range, when either is outside it. The share of timed calls that waited over an hour is said as "1 in 8", to the nearest whole number. The zip's wait beside the city's is "about the same" when the two are under a minute apart, with the seconds given, and otherwise a gap in whole minutes.
 
 Checked against both mockups, drawn in the same browser at the same width, by `scripts/compare_page.py`. It can now take the parts not yet built off the mockup first:
 
@@ -544,7 +544,7 @@ Building one page for both mockups showed three places where they disagreed with
 A fourth difference was a design choice: how the section on calls by month is headed and what it holds. The owner settled it the same day, and every brief now follows the 78239 mockup. `scripts/one-off/mock_police_calls.py` changed the 78213 mockup to match:
 
 - The section is headed "Police calls" and gives the month's count, its usual range and the change from last year over the chart. It had been headed "Is this month unusual?", with the totals left to the five sentences.
-- One sentence of its old caption stays under the chart: "September dipped below the range, and October is back inside." The totals do not say it. The line is there on any brief when one of the two black bars is outside the range, and 78239 has none because both are inside.
+- One sentence of its old caption stays under the chart: "September dipped below the range, and October is back inside." The totals do not say it. The line is there on any brief when one of the two newest bars is outside the range, and 78239 has none because both are inside.
 - The section now says that a call is not a confirmed crime, so the line that said so under "How to read this" is gone. The copy as text still carries it.
 - The 78213 mockup is now 7,950 px tall, and the canvas shows at most 8,000 px of a board. The crime half will need room that is not there, so that mockup may have to be shown as two boards.
 
@@ -685,7 +685,7 @@ Left as found, for the owner:
 
 - **Three questions about what a brief says** are added to the open questions: which kinds an opening names when more than three stood out, whether "stood out" is the word for one month outside, and whether a zip's change from last year is a percent when that month had under 30. The first was settled the same day and the other two the day after, in the next three sections.
 - **The city's own wording reaches the opening** of five briefs: "11 Rape calls", "20 Suicide In Progress calls", "29 Narcotic Laws calls", "7 Cutting In Progress calls" and "3 Accident Major Officer calls". 74 of the 154 kinds of call the 52 briefs list and 17 of the 24 types of offense have no plain name yet. The strings file kept the city's name wherever its meaning was unclear or should not be softened. Those names are the owner's to write. Written November 28, 2026: "Plain names", below. The count of five was short: the sentence on how calls end carried the city's wording in 20 more briefs.
-- **The chart's two newest months are black on a flagged brief**, with the status above them in red or navy. A receipt colors those bars. Neither mockup shows a flagged brief.
+- **The chart's two newest months are black on a flagged brief**, with the status above them in red or navy. A receipt colors those bars. Neither mockup shows a flagged brief. Settled November 28, 2026: the brief colors them too, "The two newest bars on a brief", below.
 
 ### Which kinds an opening names
 
@@ -852,6 +852,18 @@ Seventeen names wait on an answer from SAPD. A reading still unconfirmed at laun
 - All 52 briefs were rebuilt. Every line that changed keeps its figures, and the order of every list is as it was: only names changed. No receipt changed.
 - Nothing overflows at 320, 360, 375 or 390 px. A long name wraps inside its row.
 - Three names show on the mockups: "Forcible sex offenses" and "Crime plan, high visibility" on 78213's, and "Forgery and counterfeiting" on 78239's. That last one is too long for one line beside its figures, so the figures drop to a line of their own, as the site's rows have done since November 27. The mockups' rows now do the same, and 78239's board is 16 px taller.
+- No rule changed.
+
+### The two newest bars on a brief
+
+Decided November 28, 2026, by the owner: on a brief's chart of months, the two newest bars are red when what the chart counts is unusually high and navy when it is unusually low, as on a receipt. Otherwise they are black.
+
+- **The built brief had departed from the design.** The brand book and "Design direction" both say this month and last month are ink unless flagged. The brief painted them black whatever the status, and its caption said "The two black bars". Neither mockup shows a flagged brief, so the comparison with the mockups never caught it. Found November 27 by reading all 52 briefs.
+- **Each chart goes by its own count.** A brief has two charts of months, reported crime and police calls. 78221's calls are unusually low while its reported crime is not, so its chart of calls has navy bars and its chart of reported crime has black ones. The front page flags a zip by reported crime, so it does not list 78221. The status over each chart already said so in the same color.
+- **One month outside its range stays black.** Red and navy mark unusually high and unusually low and nothing else.
+- **The caption names the color it shows:** "The two red bars are September and October", "The two navy bars", or "The two black bars". The chart of calls has no such sentence and needed none.
+- **In October 2026 six charts change, on four briefs:** reported crime on 78216, 78235 and 78240, and police calls on 78216, 78221 and 78240. No other page changed, and both mockups still match their built pages.
+- Navy on a short bar is close to black. The status marker and the caption carry the same thing in words.
 - No rule changed.
 
 ### Built with

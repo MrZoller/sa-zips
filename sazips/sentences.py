@@ -624,7 +624,9 @@ def reported_alt(words: Words, v: rules.Verdict, first: str) -> Line:
 
 
 def reported_caption(words: Words, v: rules.Verdict) -> Line:
-    return words.line("brief.reported.caption", month=words.month(v.this.month), last_month=words.month(v.last.month))
+    """Under the chart of offenses. It names the two newest bars by their color: black, or red or navy when reported crime is unusually high or low."""
+    key = f"brief.reported.caption_{v.status}" if v.flagged else "brief.reported.caption"
+    return words.line(key, month=words.month(v.this.month), last_month=words.month(v.last.month))
 
 
 def reported_note(words: Words, v: rules.Verdict, extreme: str | None = None) -> list:

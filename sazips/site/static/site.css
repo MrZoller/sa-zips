@@ -231,9 +231,12 @@ a.button:hover { color: var(--paper); }
 .within > div + div { padding-left: 12px; border-left: 1px solid var(--hairline); }
 .within .figure { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1; }
 
-/* Two years of months, and the hours of the day. The two newest months, and the slowest hour, are ink. */
+/* Two years of months, and the hours of the day. The two newest months, and the slowest hour, are ink. The two months
+   are red or navy when what their chart counts is unusually high or low, as on a receipt. An hour is never red. */
 .chart.long, .chart.hours { gap: 3px; }
 .chart.long .now, .chart.hours .now { background: var(--ink); }
+.chart.long.low .now { background: var(--navy); }
+.chart.long.high .now { background: var(--red); }
 .chart.hours { height: 100px; }
 .key { margin: 0; }
 
