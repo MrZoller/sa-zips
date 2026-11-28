@@ -876,7 +876,7 @@ Built November 28, 2026, from its mockup, while the owner was away. Nothing on i
 - **Its fixed words are the mockup's, line for line.** They were read out of the mockup by script, not retyped. The lines with a figure are sentences like any other, in the catalogue with real examples.
 - **The two examples are drawn from the engine.** Each bar runs to the nearest half an offense a day on each side, a quarter clear of what it shows. Four of the mockup's positions had been rounded by hand and were a tenth of a percent off; the mockup now has the tables' positions, and its one bare mark has the ring the others have.
 - **The page matches its mockup exactly**, words and pixels, but for the link to the code. Nothing overflows at 320, 360, 375 or 390 px.
-- **The mockup is now two boards on the canvas.** With eight names of each kind and its dates line it is 8,722 px tall, past the 8,000 the canvas shows, so it is cut at "Wait times" as the 78213 brief is cut at "Police calls". The whole mockup is still the file to edit and the one the built page is compared with.
+- **The mockup is now two boards on the canvas.** With eight names of each kind and its dates line it is 8,723 px tall, past the 8,000 the canvas shows, so it is cut at "Wait times" as the 78213 brief is cut at "Police calls". The whole mockup is still the file to edit and the one the built page is compared with.
 
 Left for the owner. Each is a question the page raised, and none is decided:
 
