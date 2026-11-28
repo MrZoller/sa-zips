@@ -1517,4 +1517,6 @@ code = "The code"
 corrections = "Corrections log"
 
 [ui.methods.foot]
+# Every page is dated. The methods page states figures as of a pull, so it says which, in the words every page uses.
+current = "How current this is"
 source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. Independent, not affiliated with the City of San Antonio."

@@ -122,6 +122,13 @@ class ThePage(unittest.TestCase):
         self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!data\.sanantonio\.gov|zoller\.ai)')
         self.assertNotRegex(page, r'src="(https?:)?//')
 
+    def test_the_page_is_dated_like_every_other(self):
+        self.assertEqual(PAGE["dates"], ["Records through October 31, 2026, as pulled from the city's files on November 24, 2026.",
+                                         "If the city later changes a number shown here, the corrections log says so."])
+        page = build.render_methods(PAGE)
+        self.assertLess(page.index("How current this is"), page.index("Records through October 31, 2026"))
+        self.assertLess(page.index("Records through October 31, 2026"), page.index(PAGE["page"]["foot"]["source"]))
+
     def test_the_code_is_not_linked_while_the_repository_is_private(self):
         self.assertIsNone(build.CODE)
         self.assertEqual([link["label"] for link in PAGE["check"]], ["See a receipt", "Corrections log"])

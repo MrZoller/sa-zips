@@ -526,6 +526,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
     f = methods_module.facts(tables, month, one_month)
     said = sentences.methods(words, f)
     text = lambda key: said[key].text
+    last_day = f"{month}-{months.days_in(month):02d}"
 
     def example(shown, link: dict) -> dict:
         v = shown.verdict
@@ -566,6 +567,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
                   "calls_show": words.line("brief.kinds.fold.show", count=words.count(len(call_names))).text},
         "check": [{"href": f"{root}{receipt_address(f.flagged.zip_code, month)}", "label": page["check"]["receipt"]},
                   *([{"href": CODE, "label": page["check"]["code"]}] if CODE else []), {"href": f"{root}corrections", "label": page["check"]["corrections"]}],
+        "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
         "credit": Markup(escape(ui["site"]["credit"])).format(maker=Markup('<a href="{}">{}</a>').format(MAKER, ui["site"]["maker"])),
     }

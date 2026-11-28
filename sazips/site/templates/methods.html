@@ -124,7 +124,9 @@
 </section>
 
 <footer class="footer">
-<div>{{ page.foot.source }}</div>
+<div class="kicker">{{ page.foot.current }}</div>
+{% for line in dates %}<div>{{ line }}</div>
+{% endfor %}<div>{{ page.foot.source }}</div>
 <nav class="site-nav" aria-label="{{ ui.site.name }}">{% for link in nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</nav>
 <div class="credit">{{ credit | safe }}</div>
 </footer>
