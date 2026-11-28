@@ -1017,13 +1017,11 @@ Corrections:
 
 ## FAQ
 
-The site has one FAQ page, linked from the footer of every page. Decided November 24, 2026. Its headline is "What people ask about SA Zips." and gives no count, so the list can grow; it starts with the eight questions below. The answers are a first draft.
+The site has one FAQ page, linked from the footer of every page. Decided November 24, 2026. Its headline is "What people ask about SA Zips." and gives no count, so the list can grow; it starts with the eight questions below. The answers are a first draft. The page was built on November 28, 2026: "The questions page", under How it runs, says what the build fills in and what the answers say that the site does not do yet.
 
 - Each answer is two or three sentences and links to the methods page, the About page or a receipt for depth, so nothing is explained twice.
 - The answers live in the strings file, so they exist in both languages and in the plain-text copy.
 - Counts and dates inside an answer are filled in by the build, never typed by hand.
-- Built November 28, 2026, at `questions/`: "The questions page", under How it runs, says what the build fills in and what the answers say that the site does not do yet.
-
 1. **Is this an official city or police site?** No. SA Zips is independent and is not affiliated with the City of San Antonio or the San Antonio Police Department. It is a non-commercial project by Chris Zoller, built on data the city publishes.
 2. **Where does the data come from?** From two files the San Antonio Police Department publishes on Open Data SA, the city's open data site: Calls for Service and Offenses. The city licenses them for reuse with credit. Map shapes come from the U.S. Census Bureau and the city.
 3. **How often is it updated, and can numbers change?** Once a month, after the city adds the month that just ended. Every page gives the day its records were pulled. The city can change any month at any time, and when a figure the site has published changes, the corrections log records it.
