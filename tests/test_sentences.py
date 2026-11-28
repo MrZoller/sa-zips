@@ -504,6 +504,62 @@ class TheSameClosingLineIsSaidOnce(unittest.TestCase):
         self.assertEqual(second.text, "Police calls were high: 322, above the usual range of 207 to 310. September was above it too, and the same test applies.")
 
 
+class APercentNeedsThirtyLastYear(unittest.TestCase):
+    """A zip's change from the same month last year is a percent only from 30 that month. From fewer, the month's count is given.
+
+    Decided November 28, 2026. A type of offense already gave the earlier count from under 30 (brief.PERCENT_FROM);
+    a zip's own month gave a percent whatever it was taken from.
+    """
+
+    STEADY = [40, 30, 45, 50, 38, 42, 47, 36, 44, 41, 39, 43]    # the second is last October
+
+    def first(self, zip_code: str, month: str) -> sentences.Line:
+        crime = edition.build(OFFENSES, month)
+        return sentences.measure(WORDS, "crime", crime.zips[zip_code], crime.city)
+
+    def with_last_october(self, count: int, this: int) -> rules.Verdict:
+        return made_up([self.STEADY[0], count] + self.STEADY[2:], 40, this)
+
+    def test_78252_in_october_2026(self):
+        # 30 offenses against 25. Its opening read "up 20% from last October, while the city was down 9%".
+        line = self.first("78252", "2026-10")
+        self.assertEqual((line.key, line.text), ("brief.crime.inside",
+                         "Reported crime was normal: 30 offenses, inside the usual range of 25 to 43 and up from 25 last October."))
+
+    def test_78235_in_august_2026(self):
+        # 40 against 15, which read "up 167%".
+        self.assertEqual(self.first("78235", "2026-08").text,
+                         "Reported crime was normal: 40 offenses, inside the usual range of 15 to 62 and up from 15 last August.")
+
+    def test_down_is_said_the_same_way(self):
+        self.assertEqual(self.first("78239", "2024-06").text,
+                         "Reported crime was normal: 22 offenses, inside the usual range of 22 to 48 and down from 27 last June.")
+
+    def test_the_line_is_30(self):
+        city = edition.build(OFFENSES, "2026-10").city
+        said = lambda name, count, this: sentences.measure(WORDS, name, self.with_last_october(count, this), city).text
+        self.assertEqual(said("crime", 30, 36), "Reported crime was normal: 36 offenses, inside the usual range of 30 to 50 and up 20% from last October, "
+                                                "while the city was down 9%.")
+        self.assertEqual(said("crime", 29, 36), "Reported crime was normal: 36 offenses, inside the usual range of 29 to 50 and up from 29 last October.")
+        self.assertEqual(said("calls", 29, 36), "Police calls were normal: 36, inside the usual range of 29 to 50 and up from 29 last October.")
+
+    def test_the_city_is_not_set_beside_a_count(self):
+        # The same count as last October is level with it, whatever the count. Under 30 the city's change still stays out.
+        city = edition.build(OFFENSES, "2026-10").city
+        said = lambda count: sentences.measure(WORDS, "crime", self.with_last_october(count, count), city).text
+        self.assertTrue(said(30).endswith("and level with last October, while the city was down 9%."))
+        self.assertTrue(said(29).endswith("and level with last October."))
+
+    def test_none_last_year_is_still_left_unsaid(self):
+        line = sentences.measure(WORDS, "crime", self.with_last_october(0, 36))
+        self.assertEqual((line.key, line.text), ("brief.crime.inside_plain", "Reported crime was normal: 36 offenses, inside the usual range of 0 to 50."))
+
+    def test_the_table_beside_the_city(self):
+        table = WORDS.raw("ui.brief.city")
+        self.assertEqual([sentences.beside_city(table, now, before) for now, before in ((36, 30), (36, 29), (36, 0), (36, None), (30, 30))],
+                         ["up 20%", "too few", "too few", "no record", "level"])
+
+
 class TheStringsFile(unittest.TestCase):
     def test_every_sentence_says_when_it_is_used(self):
         for key in WORDS.keys():

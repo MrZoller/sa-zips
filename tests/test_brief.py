@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sazips import areas, brief, rules, sentences, waits
+from sazips import areas, brief, edition, rules, sentences, waits
 from sazips.site import build
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -32,6 +32,25 @@ PAGES = {zip_code: build.brief_context(b, TABLES, AREAS, PULLED, WORDS) for zip_
 def reading(timed=0, median=None, over=None, calls=None):
     return waits.Reading(calls=timed if calls is None else calls, timed=timed, by_officer=0, no_arrival=0, median=median,
                          three_in_four=median, nine_in_ten=median, over_an_hour=over)
+
+
+class TheSecondFigure(unittest.TestCase):
+    """Beside a month's count on a brief: its change from the same month last year, or from under 30 that month, the month's count."""
+
+    def figure(self, zip_code: str, table=None) -> dict:
+        ed = edition.build(table or TABLES.offenses, MONTH)
+        return build.against_last_year(WORDS, ed.zips[zip_code], ed.city)
+
+    def test_a_percent_over_the_citys(self):
+        self.assertEqual(self.figure("78213"), {"label": "Against last October", "value": "Down 30%", "note": "city down 9%"})
+        self.assertEqual(self.figure("78213", TABLES.calls), {"label": "Against last October", "value": "Down 17%", "note": "city down 5%"})
+
+    def test_78235_had_24_last_october(self):
+        # 82 offenses against 24: the figure read "Up 242%".
+        self.assertEqual(self.figure("78235"), {"label": "Last October", "value": "24", "note": "too few for a percent"})
+
+    def test_78252_had_25(self):
+        self.assertEqual(self.figure("78252"), {"label": "Last October", "value": "25", "note": "too few for a percent"})
 
 
 class TheFigures(unittest.TestCase):

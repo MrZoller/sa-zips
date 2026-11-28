@@ -33,6 +33,12 @@ from .starts import Starts
 # A change is said as a percent only from this many in the earlier period: the site's line for a count large enough
 # to judge. From fewer, one report moves the percent by more than 3 points, so the earlier count is given in its place.
 PERCENT_FROM = rules.MINIMUM
+
+
+def in_percent(before: int | None) -> bool:
+    """Whether a change from `before` is said as a percent. It holds for every change a brief gives: a type of offense
+    against the year before, a zip's month against the same month last year, its calls over 12 months."""
+    return before is not None and before >= PERCENT_FROM
 AGAINST = ("PROPERTY", "PERSON", "SOCIETY")   # the city's three classes of offense, in the order a brief says them
 
 
@@ -68,7 +74,7 @@ class Type:
     @property
     def percent(self) -> bool:
         """Whether the change can be said as a percent: the earlier year had enough to take one from."""
-        return self.before is not None and self.before >= PERCENT_FROM
+        return in_percent(self.before)
 
 
 @dataclass(frozen=True)

@@ -314,6 +314,20 @@ def render_locator(shown: dict) -> str:
     return environment().get_template("locator.html").render(map=shown)
 
 
+def against_last_year(words: sentences.Words, here: rules.Verdict, city: rules.Verdict) -> dict:
+    """A section's second figure on a brief: how the month moved against the same month last year, over the city's move.
+
+    From under 30 that month a percent would mislead, so the figure is that month's count, and says why there is no
+    percent. The city's move is left out with it: a zip is set beside the city only by how much each changed.
+    """
+    figures, name = words.raw("ui.brief.calls"), words.month(here.this.month)
+    if not brief_module.in_percent(here.year_ago):
+        return {"label": figures["last"].format(month=name), "value": words.number(here.year_ago), "note": figures["few_then"]}
+    how, beside = sentences.moved(here.this.count, here.year_ago), sentences.moved(city.this.count, city.year_ago)
+    return {"label": figures["against"].format(month=name), "value": figures[how[0]].format(percent=how[1]),
+            "note": figures["city_" + beside[0]].format(percent=beside[1]) if beside else ""}
+
+
 def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dict, pulled: str, words: sentences.Words,
                   logo: Path = LOGO, root: str = "../../", locator: maps.Locator | None = None, briefed=None) -> dict:
     """Everything the brief's template is given.
@@ -331,9 +345,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     last_day = f"{month}-{months.days_in(month):02d}"
     v, wait, emergency = b.calls, b.waited.non_emergency, b.waited.emergency
 
-    def change(now, before, table, prefix="") -> str | None:
-        how = sentences.moved(now, before) if before is not None else None
-        return None if how is None else table[prefix + how[0]].format(percent=how[1])
+    against = lambda here, city: against_last_year(words, here, city)
 
     # The opening: five sentences, or for a zip whose crime is too few to judge, a headline and two paragraphs.
     lead = [line.text for line in said["lead"]]
@@ -350,9 +362,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     if b.small:   # a percent of a count this small would mislead, as the opening says: a typical month is given in its place
         second = {"label": page["crime"]["typical"], "value": words.number(int(b.crime.average_count + Fraction(1, 2))), "note": page["crime"]["average"]}
     else:
-        second = {"label": page["calls"]["against"].format(month=name),
-                  "value": change(b.crime.this.count, b.crime.year_ago, page["calls"]) or page["calls"]["no_calls_then"],
-                  "note": change(b.city_crime.this.count, b.city_crime.year_ago, page["calls"], "city_") or ""}
+        second = against(b.crime, b.city_crime)
     most = max((kind.now for kind in b.types), default=0) or 1
     year_key = "years_january" if months.split(month)[1] == 1 else "years"
     crime = {
@@ -375,11 +385,8 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
 
     # Calls by month, laid out like "Reported crime": the month's totals, then the chart, then every kind of call.
     chart = long_chart(tables.calls.by_zip[zip_code], v, tables.calls.first)
-    against = change(v.this.count, v.year_ago, page["calls"]) or page["calls"]["no_calls_then"]
     calls = {"heading": page["calls"]["heading"], "status": {"side": v.status, "label": page["status"][v.status]}, "intro": page["calls"]["intro"],
-             "cells": [count_cell(page["calls"]["count"], v),
-                       {"label": page["calls"]["against"].format(month=name), "value": against,
-                        "note": change(b.city_calls.this.count, b.city_calls.year_ago, page["calls"], "city_") or ""}],
+             "cells": [count_cell(page["calls"]["count"], v), against(v, b.city_calls)],
              "chart": {"alt": said["chart_alt"].text, "bars": chart["bars"], "band_bottom": chart["band_bottom"], "band_height": chart["band_height"],
                        "axis": [words.month_year(m, short=True) for m in chart["months"]]},
              "caption": said["pair"].text if said["pair"] else None}
@@ -442,10 +449,10 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
 
     # Beside the city: how much each changed, and one typical wait.
     here = page["city"]
+    beside = lambda now, before: sentences.beside_city(here, now, before)
     city = {"rows": [
-        {"label": here["month"].format(month=name), "here": change(v.this.count, v.year_ago, here) or here["no_record"],
-         "city": change(b.city_calls.this.count, b.city_calls.year_ago, here) or here["no_record"]},
-        {"label": here["year"], "here": change(*b.calls_year, here) or here["no_record"], "city": change(*b.city_calls_year, here) or here["no_record"]},
+        {"label": here["month"].format(month=name), "here": beside(v.this.count, v.year_ago), "city": beside(b.city_calls.this.count, b.city_calls.year_ago)},
+        {"label": here["year"], "here": beside(*b.calls_year), "city": beside(*b.city_calls_year)},
         {"label": here["wait"], "here": here["few"] if wait.median is None else sentences.clock(wait.median),
          "city": here["few"] if b.city_wait.median is None else sentences.clock(b.city_wait.median)}],
         "said": said["city"].text}
