@@ -59,8 +59,11 @@ CALLS_DATASET = "https://data.sanantonio.gov/dataset/sapd-calls-for-service"
 OPEN_DATA = "https://data.sanantonio.gov/"
 CODE = None        # where the code can be read. The repository is private, so the methods page has no link to it yet
 TOGETHER = 25      # on a methods example, two marks closer than this share of the bar are labelled together
-UNDER_ROOM = 10         # percent of the bar: half the width of a month's label, "Sep 12.9", on the narrowest bar
-USUAL_ROOM = (56, 75)   # percent of the bar: where the usual range's label may be centred when the flag line's label is at the start
+# Room for an example's labels, in percent of the narrowest bar: half the width of a month's label ("Sep 12.9"), and where
+# the usual range's label may be centred when the flag line's label is at the start. An example said to two decimals has
+# wider labels. No month on file needs three decimals; scripts/check_examples.py would say if one did and this fell short.
+UNDER_ROOM = {1: 10, 2: 12}
+USUAL_ROOM = {1: (56, 75), 2: (62, 73)}
 SUBSTATION = "https://www.sa.gov/Directory/Departments/SAPD/About/Substations/"
 # The files' Downtown area has no confirmed page on the city's site, so it has no link here.
 SUBSTATIONS = {"CENTRAL": "Central", "EAST": "East", "NORTH": "North", "PRUE": "Northwest-Prue", "SOUTH": "South", "WEST": "West"}
@@ -533,9 +536,12 @@ def example_bar(example) -> dict:
     line_end = "start" if line < (left + right) / 2 else "end"
     # The usual range's label is centred over its band, but no nearer the flag line's label than its own width allows,
     # and no further than keeps it on the bar.
-    usual = within(round((left + right) / 2, 1), *(USUAL_ROOM if line_end == "start" else (100 - USUAL_ROOM[1], 100 - USUAL_ROOM[0])))
+    places = min(example.places, 2)
+    nearest, furthest = USUAL_ROOM[places]
+    usual = within(round((left + right) / 2, 1), *((nearest, furthest) if line_end == "start" else (100 - furthest, 100 - nearest)))
     # A month's label is centred under its mark, but no nearer an end of the bar than half its own width.
-    last_under, this_under = within(last, UNDER_ROOM, 100 - UNDER_ROOM), within(this, UNDER_ROOM, 100 - UNDER_ROOM)
+    room = UNDER_ROOM[places]
+    last_under, this_under = within(last, room, 100 - room), within(this, room, 100 - room)
     return {"band_left": f"{left:.1f}", "band_width": f"{round(right - left, 1):.1f}", "usual_at": f"{usual:.1f}", "line_at": f"{line:.1f}", "line_end": line_end,
             "last_at": f"{last:.1f}", "this_at": f"{this:.1f}", "last_under": f"{last_under:.1f}", "this_under": f"{this_under:.1f}",
             # Two months whose labels would sit close together share one label, set at the nearer end of the bar.
