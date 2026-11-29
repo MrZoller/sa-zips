@@ -518,12 +518,15 @@ def example_bar(example) -> dict:
             "together": abs(this - last) < TOGETHER, "end": "left" if (this + last) / 2 < 50 else "right"}
 
 
-def methods_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, one_month: str, logo: Path = LOGO, root: str = "../") -> dict:
-    """What the methods page shows. Its figures come from the tables for `month`, the newest edition; `one_month` names the zip
-    used as the example of one month outside its range."""
+def methods_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../") -> dict:
+    """What the methods page shows. Its figures and its two examples come from the tables for `month`, the newest edition.
+    The page has no wording for a month without both examples, so the build stops there: the words are the owner's."""
     ui = words.raw("ui")
     page = ui["methods"]
-    f = methods_module.facts(tables, month, one_month)
+    f = methods_module.facts(tables, month)
+    if f.flagged is None or f.one_month is None:
+        missing = "flagged zip" if f.flagged is None else "zip one month outside its range and past its flag line"
+        raise ValueError(f"the methods page has no wording for a month with no {missing}: {month} has none")
     said = sentences.methods(words, f)
     text = lambda key: said[key].text
     last_day = f"{month}-{months.days_in(month):02d}"
@@ -577,11 +580,11 @@ def render_methods(context: dict) -> str:
     return environment().get_template("methods.html").render(**context)
 
 
-def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, one_month: str, language: str = "en", logo: Path = LOGO) -> list:
+def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO) -> list:
     """Write the methods page under `out`, from the tables for the newest edition. Returns the files written."""
     path = Path(out) / "methods" / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_methods(methods_context(tables, month, pulled, sentences.Words.load(language), one_month, logo)), encoding="utf-8")
+    path.write_text(render_methods(methods_context(tables, month, pulled, sentences.Words.load(language), logo)), encoding="utf-8")
     return [path]
 
 
@@ -683,8 +686,6 @@ def main(argv=None) -> int:
     parser.add_argument("--briefs", nargs="*", metavar="ZIP", help="the zips to write a brief for (default: every zip in --waits)")
     parser.add_argument("--has-brief", nargs="*", metavar="ZIP", help="every zip the site has a brief for: on a brief's map, a bordering zip "
                                                                       "is a link only when it has one. Needed when --waits does not hold every zip")
-    parser.add_argument("--methods-example", metavar="ZIP", help="write the methods page, with this zip as its example of one month outside "
-                                                                 "the usual range. It is chosen by hand. Needs the tables a brief needs")
     args = parser.parse_args(argv)
     given = [name for name in BRIEF_TABLES if name != "types" and getattr(args, name)]
     if given and (len(given) != len(BRIEF_TABLES) - 1 or not args.types):
@@ -698,8 +699,7 @@ def main(argv=None) -> int:
                                  args.city_types, args.city_waits)
             written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo),
                                     briefed=args.has_brief)
-            if args.methods_example:
-                written += build_methods(tables, args.month, args.pulled, args.out, args.methods_example, logo=Path(args.logo))
+            written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo))
     except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2

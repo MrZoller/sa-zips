@@ -449,7 +449,7 @@ def methods_example(words: Words, example) -> dict:
               "this": this, "last": last, "month": words.month(v.this.month), "last_month": words.month(v.last.month)}
     if v.status == rules.LOW:
         key = "low"
-    elif v.status == rules.BELOW and v.last.side == rules.INSIDE and abs(example.per_day(v.this) - v.average_per_day) >= rules.MARGIN * v.spread_per_day:
+    elif v.status == rules.BELOW and example.one_month_out:
         key = "below"       # below its range and past the flag line this month, and inside the range last month
     else:
         raise ValueError(f"the methods page has no wording for an example that is {v.status} after a month {v.last.side} its range")

@@ -477,7 +477,7 @@ def examples(words: sentences.Words) -> dict:
             if line is not None and not line.key.startswith(FIXED):
                 keep(line, measured if line.key.startswith("brief.read.covers.") else f"{zip_code}, the 12 months to {months.name(given['month'])}")
     # The methods page states its figures from the same tables, with 78213 as its example of one month outside the range.
-    facts = methods.facts(brief_tables(), offenses.last, "78213")
+    facts = methods.facts(brief_tables(), offenses.last)
     for line in list(sentences.methods(words, facts).values()):
         keep(line, months.name(offenses.last))
     for example in (facts.flagged, facts.one_month):

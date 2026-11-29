@@ -21,9 +21,9 @@ TABLES = build.load_tables(COUNTS / "offenses.csv", COUNTS / "calls.csv", TYPES,
                            FIXTURES / "types-2026-11-25" / "city-offenses.csv", CALL_TABLES / "city-waits.csv")
 WORDS = sentences.Words.load("en")
 MONTH, PULLED = "2026-10", "2026-11-24"
-FACTS = methods.facts(TABLES, MONTH, "78213")
+FACTS = methods.facts(TABLES, MONTH)
 SAID = {key: line.text for key, line in sentences.methods(WORDS, FACTS).items()}
-PAGE = build.methods_context(TABLES, MONTH, PULLED, WORDS, "78213")
+PAGE = build.methods_context(TABLES, MONTH, PULLED, WORDS)
 
 
 class TheFigures(unittest.TestCase):
@@ -47,10 +47,28 @@ class TheFigures(unittest.TestCase):
         self.assertEqual(FACTS.partly, 30)
 
     def test_the_two_examples(self):
-        # The flagged one is the flagged zip with the most offenses, as in the front page's box. The other is named by hand.
+        # Each is picked by the same rule: of the zips that fit, the one with the most offenses that month. The first is
+        # a flagged zip, as in the front page's box. The second is one month outside its range and past its flag line.
         low, below = FACTS.flagged, FACTS.one_month
         self.assertEqual((low.zip_code, low.verdict.status, round(low.line_per_day, 1), methods.axis(low)), ("78216", rules.LOW, 14.0, (12.5, 19.5)))
-        self.assertEqual((below.zip_code, below.verdict.status, round(below.line_per_day, 1), methods.axis(below)), ("78213", rules.BELOW, 5.6, (5.0, 9.0)))
+        self.assertEqual((below.zip_code, below.verdict.status, round(below.line_per_day, 1), methods.axis(below)), ("78227", rules.BELOW, 10.6, (9.5, 14.0)))
+
+    def test_the_second_example_is_the_largest_zip_that_fits(self):
+        ed = edition.build(TABLES.offenses, MONTH)
+        fits = {zip_code: ed.zips[zip_code].this.count for zip_code in ed.judged if methods.Example(zip_code, ed.zips[zip_code]).one_month_out}
+        self.assertEqual(fits, {"78213": 171, "78221": 228, "78227": 311, "78230": 254})
+        # 78205 and 78223 are outside their range both months without being flagged, and 78222 is outside for one month
+        # without passing its flag line. None of them is what the example shows.
+        for zip_code in ("78205", "78223", "78222", "78216"):
+            self.assertFalse(methods.Example(zip_code, ed.zips[zip_code]).one_month_out, zip_code)
+
+    def test_a_month_without_both_examples_stops_the_build(self):
+        import dataclasses
+        from unittest import mock
+        for missing, reason in (({"one_month": None}, "no zip one month outside its range and past its flag line"), ({"flagged": None}, "no flagged zip")):
+            with mock.patch.object(build.methods_module, "facts", return_value=dataclasses.replace(FACTS, **missing)):
+                with self.assertRaisesRegex(ValueError, reason):
+                    build.methods_context(TABLES, MONTH, PULLED, WORDS)
 
 
 class TheSentences(unittest.TestCase):
@@ -80,8 +98,8 @@ class TheSentences(unittest.TestCase):
 
     def test_the_example_of_one_month_outside(self):
         said = {key: line.text for key, line in sentences.methods_example(WORDS, FACTS.one_month).items()}
-        self.assertEqual((said["line"], said["usual"], said["this"], said["last"]), ("Flag line, 5.6", "Usual range, 6.4 to 8.6", "Oct 5.5", "Sep 6.7"))
-        self.assertEqual(said["said"], "October's 5.5 offenses a day is below the usual range of 6.4 to 8.6, and past the flag line of 5.6. September, at 6.7, "
+        self.assertEqual((said["line"], said["usual"], said["this"], said["last"]), ("Flag line, 10.6", "Usual range, 10.5 to 13.6", "Oct 10.0", "Sep 11.2"))
+        self.assertEqual(said["said"], "October's 10.0 offenses a day is below the usual range of 10.5 to 13.6, and past the flag line of 10.6. September, at 11.2, "
                                        "was inside the range. That makes one month, not two, so it is not flagged.")
 
     def test_a_case_with_no_wording_yet_is_refused_and_not_written_by_the_build(self):
@@ -100,9 +118,9 @@ class ThePage(unittest.TestCase):
         flagged, one_month = PAGE["judged"]["examples"]
         self.assertEqual(flagged["bar"], {"band_left": "25.6", "band_width": "64.9", "usual_at": "58.0", "line_at": "21.5", "last_at": "5.7", "this_at": "10.8",
                                           "together": True, "end": "left"})
-        self.assertEqual((one_month["bar"]["this_at"], one_month["bar"]["last_at"], one_month["bar"]["together"]), ("12.9", "42.5", False))
+        self.assertEqual((one_month["bar"]["this_at"], one_month["bar"]["last_at"], one_month["bar"]["together"]), ("11.8", "37.8", False))
         self.assertEqual((flagged["mark"], flagged["status"]["label"], one_month["mark"], one_month["status"]["label"]), ("low", "Unusually low", "", "Below its usual range"))
-        self.assertEqual((flagged["link"]["href"], one_month["link"]["href"]), ("../78216/2026-10/offenses", "../78213/2026-10"))
+        self.assertEqual((flagged["link"]["href"], one_month["link"]["href"]), ("../78216/2026-10/offenses", "../78227/2026-10"))
 
     def test_every_name_is_listed_in_the_sites_own_order_and_folds_after_eight(self):
         offenses, calls = PAGE["names"]["offenses"], PAGE["names"]["calls"]

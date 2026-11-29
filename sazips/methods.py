@@ -34,6 +34,14 @@ class Example:
     def per_day(self, reading: rules.Reading) -> Fraction:
         return Fraction(reading.count, months.days_in(reading.month))
 
+    @property
+    def one_month_out(self) -> bool:
+        """Outside its usual range this month and past its flag line, after a month inside the range: one month of the
+        two a flag takes. This is what the page's second example shows."""
+        v = self.verdict
+        return (v.status in (rules.ABOVE, rules.BELOW) and v.last.side == rules.INSIDE
+                and abs(self.per_day(v.this) - v.average_per_day) >= rules.MARGIN * v.spread_per_day)
+
 
 @dataclass(frozen=True)
 class Facts:
@@ -57,8 +65,10 @@ class Facts:
         return int(self.judged * OUTSIDE_BY_CHANCE + Fraction(1, 2))
 
 
-def facts(tables, month: str, one_month: str | None = None) -> Facts:
-    """`tables` is a brief.Tables. `one_month` names the zip used as the example of one month outside its range."""
+def facts(tables, month: str) -> Facts:
+    """`tables` is a brief.Tables. Each example is picked by one rule, the same for both: of the zips that fit, the one
+    with the most offenses that month. The first is a flagged zip. The second is a zip judged on reported crime that is
+    one month outside its range and past its flag line (`Example.one_month_out`). A month with no zip that fits has none."""
     offenses, calls = tables.offenses, tables.calls
     ed = edition_module.build(offenses, month)
     year = months.span(months.shift(month, -11), month)
@@ -66,7 +76,9 @@ def facts(tables, month: str, one_month: str | None = None) -> Facts:
     wait = city.reading()       # the city's non-emergency calls over the 12 months
     total = sum(calls.city.values())
     judged = [zip_code for zip_code in ed.judged if zip_code in tables.coverage]
-    flagged = max(ed.flagged, key=lambda zip_code: (ed.zips[zip_code].this.count, zip_code), default=None)
+    largest = lambda zips: max(zips, key=lambda zip_code: (ed.zips[zip_code].this.count, zip_code), default=None)
+    flagged = largest(ed.flagged)
+    one_month = largest([zip_code for zip_code in ed.judged if Example(zip_code, ed.zips[zip_code]).one_month_out])
     return Facts(
         month=month, first=offenses.first, first_judged=months.shift(offenses.first, 13),
         offenses=sum(offenses.city.values()), calls=total,

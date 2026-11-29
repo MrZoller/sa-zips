@@ -874,17 +874,17 @@ Built November 28, 2026, from its mockup, while the owner was away. Nothing on i
 - **Every figure comes from the tables**, through `sazips/methods.py`, and each is a test: 559,843 offenses and 6.58 million calls on file; about 3 calls in 100 with no zip; of the city's non-emergency calls in the 12 months, about 1 in 4 with no recorded arrival and about 3 in 10 started by an officer; 16 other cities, by name; 30 of the 51 judged zips with land outside San Antonio; February 2024 as the first month that can be judged. All of them matched the mockup.
 - **"About 8 of 51 zips land here every month by chance"** is the 51 judged zips times 2 in 13: a usual range is the lowest and highest of 12 months, so a level count lands outside it 2 months in 13.
 - **Its fixed words are the mockup's, line for line.** They were read out of the mockup by script, not retyped. The lines with a figure are sentences like any other, in the catalogue with real examples.
+- **Both examples are picked by one rule.** Decided November 28, 2026, by the owner: of the zips that fit, the one with the most offenses that month. The first is a flagged zip, as in the front page's box. The second is a zip judged on reported crime that is one month outside its usual range, after a month inside it, and past its flag line. In October four zips fit the second, 78213, 78221, 78227 and 78230, and the rule picks 78227, with 311 offenses. The mockup had 78213, named by hand; `scripts/one-off/mock_example.py` drew 78227 on it from the tables. A flag line can sit inside the usual range, as 78227's does, at 10.6 against a range of 10.5 to 13.6: both tests must be met.
 - **The two examples are drawn from the engine.** Each bar runs to the nearest half an offense a day on each side, a quarter clear of what it shows. Four of the mockup's positions had been rounded by hand and were a tenth of a percent off; the mockup now has the tables' positions, and its one bare mark has the ring the others have.
 - **The page is dated.** Its mockup had no dates line. The owner chose on November 28, 2026: every page carries one. It sits at the foot, in the words the front page and a brief use, and the mockup has the same block.
 - **The page matches its mockup exactly**, words and pixels, but for the link to the code. Nothing overflows at 320, 360, 375 or 390 px.
-- **The mockup is now two boards on the canvas.** With eight names of each kind and its dates line it is 8,723 px tall, past the 8,000 the canvas shows, so it is cut at "Wait times" as the 78213 brief is cut at "Police calls". The whole mockup is still the file to edit and the one the built page is compared with.
+- **The mockup is now two boards on the canvas.** With eight names of each kind and its dates line it is 8,749 px tall, past the 8,000 the canvas shows, so it is cut at "Wait times" as the 78213 brief is cut at "Police calls". The whole mockup is still the file to edit and the one the built page is compared with.
 
 Left for the owner. Each is a question the page raised, or a reviewer did, and none is decided:
 
 | | What the page does now | The question |
 | --- | --- | --- |
-| The second example | 78213, named by hand with `--methods-example`, as on the mockup | No plain rule picks it. In October the largest zip one month outside its range and past its flag line was 78227 |
-| An example that is not low | The build stops and says there is no wording | The page has wording for a zip that is unusually low and for one a month below its range. A month whose flagged zip is unusually high, or with no flagged zip, needs sentences that are the owner's to write |
+| A month the examples have no words for | The build stops and says there is no wording | The page has wording for a flagged zip that is unusually low and for a second example a month below its range. A month whose flagged zip is unusually high, whose second example is above its range, or with no zip that fits one of them, needs sentences that are the owner's to write |
 | "about one zip every three months" | Kept as on the mockup | Nothing in the repository gives this figure. Every other figure on the page was reproduced |
 | Plain names | Every name, in the order of the site's own words, eight showing and the rest behind "Show all". The mockup's "the rest are still to come" is gone | The mockup showed three of each, chosen by hand |
 | The code | No link | The mockup says "[link to come]". The repository is private |
@@ -1041,7 +1041,7 @@ Seven questions are still open, and the twenty-two ticked ones are settled. Of t
 - [x] Should "too few to judge" be decided per measure? 78239 averages 25 offenses a month but 295 calls, with 2,326 timed calls in the last 12 months. The page-level rule hides its waits and call outcomes.
 - [ ] What do the 17 names that wait on SAPD mean? Seven are readings of a short form and ten have no reading at all: the table is under "Plain names". Ask SAPD before launch. A reading still unconfirmed then goes back to the city's wording.
 - [ ] Does a brief that names suicide calls carry the 988 line? 78245's opening for October 2026 says "20 calls about a suicide in progress". Raised with the plain names and left for the owner.
-- [ ] The methods page: eight things are the owner's to settle, from its second example to a definition a reviewer found too narrow. They are in the table under "The methods page".
+- [ ] The methods page: seven things are the owner's to settle, from a month its examples have no words for to a definition a reviewer found too narrow. They are in the table under "The methods page".
 
 ## Worked example: October 2026
 
