@@ -146,7 +146,9 @@ class ARevision(Pulls):
         on = lambda found: sorted({(m.measure, m.zip_code) for m in found.moved})
         self.assertIn((compare.CALLS, "78201"), on(with_brief))
         self.assertIn((compare.KIND, "78201"), on(with_brief))
-        self.assertEqual(on(none), [(compare.CALLS, ""), (compare.CRIME, ""), (compare.CRIME, "78201"), (compare.TYPE, "78201")])
+        # The city's calls are judged on no page: a brief sets a zip's change in calls beside the city's, and that is a figure.
+        self.assertEqual(on(none), [(compare.CRIME, ""), (compare.CRIME, "78201"), (compare.TYPE, "78201")])
+        self.assertNotIn((compare.CALLS, ""), on(with_brief))
         self.assertEqual([m.month for m in none.moved if m.measure == compare.TYPE], ["2026-10"])
 
 
@@ -163,16 +165,29 @@ class OtherChanges(Pulls):
         self.assertEqual(found.moved, ())
 
     def test_records_with_no_zip_count_toward_the_city_and_toward_no_zip(self):
-        # 40 calls a month come with no zip, all of one kind. The city takes September's away. The city's calls are judged
-        # again, because every call counts toward them. The kind is not: no page judges the kinds of calls with no zip.
-        nowhere = [record for month in months.span("2025-08", "2026-10") for record in calls(None, month, 40, "Fight")]
-        first = snapshot(self.folder.name, BASE_OFFENSES, BASE_CALLS + nowhere, "2026-11-30")
-        revised = [record for record in nowhere if not record["Response_Date"].startswith("2026-09")]
-        found = compare.compare(first, self.second(BASE_OFFENSES, BASE_CALLS + revised), briefed=["78201", "78202"])
-        kinds = next(table for table in found.tables if table.name == "call-kinds.csv")
-        self.assertEqual([(cell.key, cell.before, cell.after) for cell in kinds.changed], [(("", "2026-09", "Fight"), ("40",), None)])
+        # 40 offenses a month come with no zip, all of one type. The city takes September's away. The city's reported
+        # crime is judged again, because every offense counts toward it. The type is not: no page judges the types of
+        # offenses with no zip.
+        nowhere = [record for month in months.span("2025-08", "2026-10") for record in offenses(None, month, 40, "Arson", "PROPERTY", "n")]
+        first = snapshot(self.folder.name, BASE_OFFENSES + nowhere, BASE_CALLS, "2026-11-30")
+        revised = [record for record in nowhere if not record["Report_Date"].startswith("2026-09")]
+        found = compare.compare(first, self.second(BASE_OFFENSES + revised), briefed=["78201", "78202"])
+        types = next(table for table in found.tables if table.name == "offense-types.csv")
+        self.assertEqual([(cell.key, cell.before, cell.after) for cell in types.changed], [(("", "2026-09", "Arson"), ("40",), None)])
         self.assertEqual([(m.measure, m.zip_code, m.month, m.before.status, m.after.status) for m in found.moved],
-                         [(compare.CALLS, "", "2026-09", rules.INSIDE, rules.BELOW)])
+                         [(compare.CRIME, "", "2026-10", rules.HIGH, rules.ABOVE), (compare.CRIME, "", "2026-09", rules.ABOVE, rules.INSIDE)])
+
+    def test_a_type_that_first_appears_in_a_new_month_is_new_with_it(self):
+        # The city's class for each type has no month. November brings the first robbery on file: its class is new with
+        # November, not a change to a month already pulled. A robbery that turns up in March is one.
+        november = offenses("78201", "2026-11", 3, "Robbery")
+        found = compare.compare(self.first, self.second(BASE_OFFENSES + november, BASE_CALLS + calls("78201", "2026-11", 30)), briefed=["78201"])
+        groups = next(table for table in found.tables if table.name == "offense-groups.csv")
+        self.assertEqual((found.changed, groups.new, found.new_months), ([], 1, ["2026-11"]))
+        self.assertIn("no count is different", compare.report(found))
+        both = compare.compare(self.first, self.second(BASE_OFFENSES + november + offenses("78201", "2026-03", 1, "Robbery", tag="r"),
+                                                       BASE_CALLS + calls("78201", "2026-11", 30), pulled="2026-12-09"), briefed=["78201"])
+        self.assertEqual([cell.key for cell in both.changed if cell.table == "offense-groups.csv"], [("Robbery",)])
 
     def test_a_brief_is_one_editions_and_so_is_what_is_checked_on_it(self):
         # Zip 78203 has a map and offenses every month, and calls in August 2025 alone: 400 of them. September 2026's

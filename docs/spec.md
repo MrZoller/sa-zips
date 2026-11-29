@@ -501,13 +501,13 @@ And one thing for the month picker, in step 3 of the road to Version 1: an older
 
 `python -m sazips.compare <earlier snapshot> <later snapshot>` is step 4, built November 29, 2026 (`sazips/compare.py`). It says what the city changed between two pulls, and whether anything the site has published moved.
 
-**Counts.** Every table of the two snapshots is set side by side, and each count that differs is listed: the table, the row, and the number before and after. Only the months the earlier pull held whole are revisions. A month it did not hold whole is new, or was still filling in, and is only named. A month's call tables whose checksum is the same in both manifests are counted and not read, so a quiet month takes seconds.
+**Counts.** Every table of the two snapshots is set side by side, and each count that differs is listed: the table, the row, and the number before and after. Only the months the earlier pull held whole are revisions. A month it did not hold whole is new, or was still filling in, and is only named. A type of offense that first appears in such a month is new with it, and so is the city's class for it. A month's call tables whose checksum is the same in both manifests are counted and not read, so a quiet month takes seconds.
 
 **Verdicts.** For every edition the earlier pull could build, each verdict a changed count can reach is worked out again from the later pull and set beside the earlier one. A count for one month reaches the edition of that month and the 13 after it, because an edition reads its own month, the month before and the 12 before that. A verdict is what the rule says of one measure in one month:
 
 | Measure | Where the site shows it | Checked for |
 | --- | --- | --- |
-| The city's reported crime and calls | The front page says once when the city's reported crime is outside its range, and a brief sets a zip's change beside the city's | The city |
+| The city's reported crime | The front page says once when it is outside its usual range | The city. Its calls are judged on no page: a brief sets a zip's change in calls beside the city's, which is a figure and not a verdict |
 | A zip's reported crime | The front page, the brief and a flagged zip's receipt | Every zip |
 | A zip's calls, and each kind of call in it | The brief | A zip with a brief, in the editions where it had one: it has a map, and calls in the 12 months that end with the edition |
 | Each type of offense in a zip | A flagged zip's receipt | Every zip, in an edition where the earlier pull flagged it: a flagged zip has a receipt with or without a brief |

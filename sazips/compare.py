@@ -10,9 +10,9 @@ new (docs/spec.md, "How it runs", step 4). This says two things:
   months the site has already published or leaned on. A month the earlier pull did not hold whole is new, and is
   only named.
 - **Which verdicts are not what they were**, in every edition the earlier pull could build. A verdict is what the
-  rule says of one measure in one month: the city's reported crime and calls, each zip's, and within a zip each kind
-  of call and each type of offense. Each is checked where the site shows it. A zip's reported crime is on the front
-  page, so it is checked for every zip. Its calls and its kinds of call are on its brief, so they are checked in
+  rule says of one measure in one month: the city's reported crime, each zip's reported crime and calls, and within
+  a zip each kind of call and each type of offense. Each is checked where the site shows it. The city's reported
+  crime and every zip's are on the front page, so they are checked for the city and for every zip. Its calls and its kinds of call are on its brief, so they are checked in
   the editions where it had one: it has a map, and the earlier pull holds calls for it in the 12 months that end
   with the edition, as the job asks before it builds a brief. Its types of offense are judged on its receipt, which
   a zip has in an edition that flags it, brief or no brief: they are checked wherever the earlier pull flagged it.
@@ -187,6 +187,15 @@ def tables(older: Snapshot, newer: Snapshot) -> list:
                 entry["new"] += 1
             else:
                 entry["changed"].append(cell)
+    # The city's class for a type has no month of its own. A type that first appears in a month the earlier pull did
+    # not hold whole is new with that month: its class is not a change to anything already pulled.
+    groups = found["offense-groups.csv"]
+    if any(cell.before is None for cell in groups["changed"]):
+        _, held = load(newer.folder / "offense-types.csv")
+        already = {key[2] for key in held if key[1] <= whole}       # the types with a record in a month already pulled
+        fresh = [cell for cell in groups["changed"] if cell.before is None and cell.key[0] not in already]
+        groups["changed"] = [cell for cell in groups["changed"] if cell not in fresh]
+        groups["new"] += len(fresh)
     return [Table(name, tuple(entry["columns"]), entry["rows"], tuple(entry["changed"]), entry["new"]) for name, entry in found.items()]
 
 
@@ -220,8 +229,8 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
             continue
         zip_code, name = cell.key[0], cell.key[2] if measure in (TYPE, KIND) else ""
         keys = [(measure, zip_code, name)] if counts.ZIP.match(zip_code) else []
-        if measure in (CRIME, CALLS):
-            keys.append((measure, "", ""))      # the city: every record of the file, with a zip or without
+        if measure == CRIME:
+            keys.append((CRIME, "", ""))        # the city's reported crime: every offense on file, with a zip or without
         last = months.shift(cell.month, REACH)
         for key in keys:
             reached.setdefault(key, set()).update(month for month in editions if cell.month <= month <= last)
@@ -244,8 +253,8 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
         return briefs[zip_code, month]
 
     def on_a_page(measure: str, zip_code: str, month: str) -> bool:
-        if not zip_code or measure == CRIME:
-            return True                                 # the front page judges the city and every zip
+        if measure == CRIME:
+            return True                                 # the front page judges the city's reported crime and every zip's
         if measure == TYPE:
             return had_receipt(zip_code, month)         # a receipt judges the types, and a flagged zip has one with or without a brief
         return had_brief(zip_code, month)               # calls and kinds of call are on a brief
