@@ -42,9 +42,14 @@ def manifest(folder, pulled, last, held, offenses_last=None):
     return job.Snapshot.load(folder)
 
 
+# The made-up city's records are from September and October 2026. One offense and one call in August 2025 give those
+# two months the 13 months behind them that an edition needs.
+EARLIER = ([test_pull.offense("2025-08-15", "78201", "Arson", "PROPERTY", "R0")], [test_pull.call("2025-08-15 12:00:00.000", "78201", "Burglary")])
+
+
 def made_up(folder):
-    """A snapshot of the made-up city, which holds September and October 2026."""
-    city = test_pull.City(test_pull.OFFENSES, test_pull.CALLS)
+    """A snapshot of the made-up city: its files start in August 2025, so its editions are September and October 2026."""
+    city = test_pull.City(test_pull.OFFENSES + EARLIER[0], test_pull.CALLS + EARLIER[1])
     return job.Snapshot.load(pull.pull(folder, city.ask, "2026-11-29", say=quiet))
 
 
@@ -86,7 +91,7 @@ class TheSnapshot(unittest.TestCase):
             with open(snapshot.folder / "offenses.csv", "a") as table:
                 table.write("78201,2026-10,1\n")
             (snapshot.folder / "calls" / "2026-09" / "waits.csv").unlink()
-            with self.assertRaisesRegex(job.JobError, "not as it was pulled: 2 of its 13 tables are missing or changed, calls/2026-09/waits.csv, offenses.csv"):
+            with self.assertRaisesRegex(job.JobError, "not as it was pulled: 2 of its 52 tables are missing or changed, calls/2026-09/waits.csv, offenses.csv"):
                 job.Snapshot.load(snapshot.folder)
 
     def test_the_newest_edition_is_the_newest_month_both_files_hold_to_its_last_day(self):
@@ -97,14 +102,25 @@ class TheSnapshot(unittest.TestCase):
             self.assertEqual(manifest(folder, "2026-12-29", "2026-11-30", held).newest, "2026-11")
             # The calls run to the end of November and the offenses stop short of it: November is not an edition yet.
             behind = manifest(folder, "2026-12-29", "2026-11-30", held, offenses_last="2026-11-28")
-            self.assertEqual((behind.newest, behind.editions[0], behind.editions[-1], len(behind.editions)), ("2026-10", "2023-01", "2026-10", 46))
+            self.assertEqual(behind.newest, "2026-10")
+
+    def test_the_first_edition_is_the_first_month_the_rule_can_judge(self):
+        # The city's files start in January 2023. The rule needs 13 months behind a month: the 12 of its usual range and
+        # the month before it. So the site's history starts in February 2024, and the 13 months before it have no edition.
+        with tempfile.TemporaryDirectory() as folder:
+            snapshot = manifest(folder, "2026-11-29", "2026-10-31", months.span("2023-01", "2026-10"))
+            self.assertEqual((snapshot.first, snapshot.editions[0], snapshot.editions[-1], len(snapshot.editions)), ("2024-02", "2024-02", "2026-10", 33))
+            with self.assertRaisesRegex(job.JobError, "has editions from 2024-02 to 2026-10, not 2024-01: the first is the first month with 13 months"):
+                job.build(snapshot, "2024-01", "out")
 
 
 class TheCut(unittest.TestCase):
     def test_an_edition_sees_nothing_after_its_month(self):
         with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as work:
             tables = job.cut(made_up(folder), "2026-09", work)
-            for name in job.CUT_AT_THE_MONTH + job.CALL_TABLES:
+            for name in job.CUT_AT_THE_MONTH:       # every month up to the edition's, and none after it
+                self.assertEqual({row["month"] for row in read(tables[name])}, {"2025-08", "2026-09"}, name)
+            for name in job.CALL_TABLES:            # the 12 months that end with it: August 2025 is before them
                 self.assertEqual({row["month"] for row in read(tables[name])}, {"2026-09"}, name)
             self.assertEqual([tuple(row.values()) for row in read(tables["areas.csv"])], [("78201", "NORTH", "5"), ("78202", "EAST", "1")])
             self.assertEqual(tables["offense-groups.csv"].read_text(), "type,against\nArson,PROPERTY\nAssault Offenses,PERSON\nLarceny/Theft Offenses,PROPERTY\n")
@@ -118,8 +134,8 @@ class TheCut(unittest.TestCase):
 
     def test_a_year_with_no_calls_on_file_cannot_be_cut(self):
         with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as work:
-            with self.assertRaisesRegex(job.JobError, "holds no calls for the 12 months to 2025-08"):
-                job.cut(made_up(folder), "2025-08", work)
+            with self.assertRaisesRegex(job.JobError, "holds no calls for the 12 months to 2024-06"):
+                job.cut(made_up(folder), "2024-06", work)
 
     def test_a_zip_gets_a_brief_when_it_has_a_map_and_calls(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -179,7 +195,7 @@ class AnEdition(unittest.TestCase):
 
     def test_a_month_the_snapshot_does_not_hold_whole_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:
-            with self.assertRaisesRegex(job.JobError, "holds 2026-09 to 2026-10 whole, not 2026-11"):
+            with self.assertRaisesRegex(job.JobError, "has editions from 2026-09 to 2026-10, not 2026-11"):
                 job.build(made_up(folder), "2026-11", "out")
 
 
@@ -216,7 +232,7 @@ class TheCommand(unittest.TestCase):
         self.assertIn("has no manifest.json", failed)
 
     def test_with_no_snapshot_named_the_city_is_asked_and_the_pull_is_built_from(self):
-        city, asked = test_pull.City(test_pull.OFFENSES, test_pull.CALLS), []
+        city, asked = test_pull.City(test_pull.OFFENSES + EARLIER[0], test_pull.CALLS + EARLIER[1]), []
         service = mock.Mock(ask=city.ask)
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(pull, "Service", return_value=service), \
                 mock.patch.object(pull, "today", return_value="2026-11-29"), contextlib.redirect_stdout(io.StringIO()) as said, \
