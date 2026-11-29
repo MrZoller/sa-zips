@@ -85,6 +85,12 @@ def all_zips_address(month: str) -> str:
     return f"{month}/zips"
 
 
+def all_zips_link(words: sentences.Words, judged: int, month: str, root: str) -> dict:
+    """The link to the list of every zip, in the front page's own words: "See all 51 zips". In a month with no flagged
+    zip that list is the month's receipt, so a page that would open a zip's receipt opens it."""
+    return {"href": root + all_zips_address(month), "label": words.raw("ui.front.box_all_link").format(judged=words.count(judged))}
+
+
 def locator_address(zip_code: str) -> str:
     """A zip's map is the same picture every month, so it has one address."""
     return f"{zip_code}/map.svg"
@@ -206,9 +212,9 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
                   if any(ed.zips[z].status == side for z in ed.flagged)]
         legend.append({"swatch": "normal", "label": ui["front"]["legend_normal"]})
     else:
-        judged = words.count(len(ed.judged))
+        judged, every = words.count(len(ed.judged)), all_zips_link(words, len(ed.judged), month, root)
         box = {"label": ui["front"]["box_all"].format(judged=judged), "bars": None, "text": ui["front"]["box_all_text"].format(month=name),
-               "link": ui["front"]["box_all_link"].format(judged=judged), "href": root + all_zips_address(month)}
+               "link": every["label"], "href": every["href"]}
         legend = [{"swatch": "dot", "label": ui["front"]["legend_outside"].format(month=name)}] if ed.outside else []
         legend.append({"swatch": "normal", "label": ui["front"]["legend_inside"]})
 
@@ -582,8 +588,9 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
         "names": {"offenses": names(offense_names), "offenses_show": words.line("brief.types.show", count=words.count(len(offense_names))).text,
                   "calls": names(call_names),
                   "calls_show": words.line("brief.kinds.fold.show", count=words.count(len(call_names))).text},
-        # A month with no flagged zip has no receipt for a zip, so "See a receipt" is left out, as on the questions page.
-        "check": [*([{"href": f"{root}{receipt_address(f.flagged.zip_code, month)}", "label": page["check"]["receipt"]}] if f.flagged else []),
+        # A month with no flagged zip has no receipt for a zip. Its receipt is the list of every zip, as on its front page.
+        "check": [{"href": f"{root}{receipt_address(f.flagged.zip_code, month)}", "label": page["check"]["receipt"]} if f.flagged
+                  else all_zips_link(words, f.judged, month, root),
                   *([{"href": CODE, "label": page["check"]["code"]}] if CODE else []), {"href": f"{root}corrections", "label": page["check"]["corrections"]}],
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
