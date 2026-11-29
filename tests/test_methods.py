@@ -173,9 +173,12 @@ class ThePage(unittest.TestCase):
                 context = build.methods_context(TABLES, MONTH, PULLED, WORDS)
             return context, build.render_methods(context)
 
-        context, html = page(flagged=None)      # a month with no flagged zip: the other example alone, and no receipt to open
+        # A month with no flagged zip: the other example alone. Its receipt is the list of every zip, in the front page's words.
+        context, html = page(flagged=None)
         self.assertEqual(([shown["zip"] for shown in context["judged"]["examples"]], context["judged"]["examples_heading"]), (["78227"], "One example from October"))
-        self.assertEqual((html.count('<figure class="example">'), [link["label"] for link in context["check"]]), (1, ["Corrections log"]))
+        self.assertEqual((html.count('<figure class="example">'), context["check"]),
+                         (1, [{"href": "../2026-10/zips", "label": "See all 51 zips"}, {"href": "../corrections", "label": "Corrections log"}]))
+        self.assertEqual(context["check"][0]["label"], WORDS.raw("ui.front.box_all_link").format(judged=51))
         context, html = page(one_month=None)
         self.assertEqual(([shown["zip"] for shown in context["judged"]["examples"]], context["judged"]["examples_heading"]), (["78216"], "One example from October"))
         self.assertEqual(context["judged"]["examples"][0]["link"]["href"], "../78216/2026-10/offenses")
