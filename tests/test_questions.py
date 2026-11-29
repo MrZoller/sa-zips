@@ -41,7 +41,7 @@ class TheFigures(unittest.TestCase):
     """sazips/questions.py gathers them. Nothing here is worded yet."""
 
     def test_what_the_answers_state(self):
-        self.assertEqual((FACTS.by_chance, FACTS.minimum, FACTS.named), (8, 30, ("Castle Hills", "Alamo Heights")))
+        self.assertEqual((FACTS.judged, FACTS.by_chance, FACTS.minimum, FACTS.named), (51, 8, 30, ("Castle Hills", "Alamo Heights")))
 
     def test_the_example_of_too_few_to_judge_is_the_largest_such_zip_with_a_brief(self):
         too_few = edition.build(TABLES.offenses, MONTH).too_few
@@ -86,13 +86,23 @@ class TheAnswers(unittest.TestCase):
                          ["../about", "https://data.sanantonio.gov/", "../corrections", "../methods", "../78239/2026-10", "../methods",
                           "../78216/2026-10/offenses", build.DASHBOARD])
 
-    def test_a_month_with_no_such_zip_leaves_the_example_link_out(self):
-        quiet = dataclasses.replace(FACTS, few=None, receipt=None)
-        self.assertEqual(sorted(sentences.questions(WORDS, quiet)), ["few", "range"])
+    def test_a_month_with_no_flagged_zip_opens_the_list_of_every_zip(self):
+        # Its receipt is that list, as on its front page, and the link is in the front page's words.
+        quiet = dataclasses.replace(FACTS, receipt=None)
+        self.assertNotIn("check_link", sentences.questions(WORDS, quiet))
         with mock.patch.object(build.questions_module, "facts", return_value=quiet):
             page = build.questions_context(TABLES, MONTH, PULLED, WORDS, BRIEFED)
-        self.assertEqual([row["link"] is None for row in page["asked"]], [False, False, False, False, True, False, True, False])
-        self.assertEqual(build.render_questions(page).count('class="text-link start"'), 6)
+        self.assertEqual(page["asked"][6]["link"], {"href": "../2026-10/zips", "label": "See all 51 zips"})
+        self.assertEqual(page["asked"][6]["link"]["label"], WORDS.raw("ui.front.box_all_link").format(judged=51))
+        self.assertEqual(build.render_questions(page).count('class="text-link start"'), 8)
+
+    def test_a_month_with_no_zip_too_few_to_judge_leaves_that_example_out(self):
+        none = dataclasses.replace(FACTS, few=None)
+        self.assertEqual(sorted(sentences.questions(WORDS, none)), ["check_link", "few", "range"])
+        with mock.patch.object(build.questions_module, "facts", return_value=none):
+            page = build.questions_context(TABLES, MONTH, PULLED, WORDS, BRIEFED)
+        self.assertEqual([row["link"] is None for row in page["asked"]], [False, False, False, False, True, False, False, False])
+        self.assertEqual(build.render_questions(page).count('class="text-link start"'), 7)
 
 
 class ThePage(unittest.TestCase):

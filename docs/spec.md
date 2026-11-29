@@ -908,10 +908,11 @@ Built November 28, 2026, from its mockup, while the owner was away, on top of th
 | "about eight zips land there every month by chance" (4) | The zips judged on reported crime times 2 in 13, as on the methods page, spelled out | 51 judged, so eight |
 | "fewer than 30 offenses a month" (5) | The rule's own minimum | 30 |
 | "See an example: 78239" (5) | The zip with a brief whose reported crime is too few to judge. With several, the one with the most offenses in the 12 months | 78239, with 309. It would be picked from all 16 such zips: the next has 171 |
-| "See a receipt: 78216" (7) | The flagged zip with the most offenses that month, as on the methods page | 78216, with 411 |
+| "See a receipt: 78216" (7) | The flagged zip with the most offenses that month, as on the methods page. A month with no flagged zip opens the list of every zip | 78216, with 411 |
 
 - **Answer 5 names two cities, Castle Hills and Alamo Heights.** They were chosen by hand on the mockup and stay. The build stops if either no longer holds part of a zip the site judges.
 - **The page is dated**, like the methods page. Its mockup had no dates line, and the owner chose on November 28, 2026: every page carries one. So answer 3 is true as written: "Every page gives the day its records were pulled." The mockup now has the block the front page's footer has.
+- **A month with no flagged zip opens the list of every zip under answer 7.** Decided November 28, 2026, by the owner. Such a month has no receipt for a zip: its receipt is that list, as on its front page, and the link reads "See all 51 zips", in the front page's own words. That was 13 of the 33 months the rule can judge. The link under answer 5 is left out in a month with no zip that fits it.
 - **The questions are asked in the order of one list in the code**, so adding one is a new entry there and its words in the strings file.
 
 What the answers say that the built site does not do yet. None is a decision. Each must be true before launch, or its answer changes:
@@ -923,12 +924,12 @@ What the answers say that the built site does not do yet. None is a decision. Ea
 | 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 52 of the 67 zips with offenses on file have one. The other 15 have no map yet, and a zip with no map gets no brief |
 | 7 | "Every claim has a 'How we know' link" | Only the front page has the link, on each flagged zip. A brief links no receipt, and calls have none |
 | 8 | "use the 'Report a problem' link on any receipt" | A receipt's link reads "Report a problem with this receipt" and opens About |
+| 7, in a month with no flagged zip | A link to the list of every zip | The list has its address, /2026-10/zips, and is not built |
 
 Left for the owner. Each is a question the page raised, and none is decided:
 
 | | What the page does now | The question |
 | --- | --- | --- |
-| A month with no flagged zip | The link under answer 7 is left out | Such a month has no receipt for a zip. Its front page offers the list of every zip as its receipt: should the answer link that? |
 | How long an answer runs | Answers 4, 5 and 8 have four, five and six sentences, as drafted | "FAQ" asks for two or three |
 | Copies of the page | None | "FAQ" says the answers are in the plain-text copy too. A text copy needs a title line and an address line that are not written. No Spanish yet either |
 
@@ -1082,7 +1083,7 @@ Eight questions are still open, and the twenty-two ticked ones are settled. Of t
 - [ ] What do the 17 names that wait on SAPD mean? Seven are readings of a short form and ten have no reading at all: the table is under "Plain names". Ask SAPD before launch. A reading still unconfirmed then goes back to the city's wording.
 - [ ] Does a brief that names suicide calls carry the 988 line? 78245's opening for October 2026 says "20 calls about a suicide in progress". Raised with the plain names and left for the owner.
 - [ ] The methods page: six things are the owner's to settle, from the link to the code to a definition a reviewer found too narrow. They are in the table under "The methods page".
-- [ ] The questions page: three things it raised are the owner's to settle, from its link in a month with no flagged zip to how long an answer runs. They are in the second table under "The questions page", and the first lists what its answers say that the site does not do yet.
+- [ ] The questions page: two things it raised are the owner's to settle, how long an answer runs and copies of the page. They are in the second table under "The questions page", and the first lists what its answers say that the site does not do yet.
 
 ## Worked example: October 2026
 

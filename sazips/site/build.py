@@ -627,8 +627,10 @@ def questions_context(tables: brief_module.Tables, month: str, pulled: str, word
     def asked(key: str) -> dict:
         fixed = page[key]
         label = said[f"{key}_link"].text if f"{key}_link" in said else fixed.get("link")
-        return {"question": fixed["question"], "answer": said[key].text if key in said else fixed["answer"],
-                "link": {"href": opens[key], "label": label} if label and opens[key] else None}
+        link = {"href": opens[key], "label": label} if label and opens[key] else None
+        if key == "check" and link is None:     # a month with no flagged zip: its receipt is the list of every zip, as on its front page
+            link = all_zips_link(words, f.judged, month, root)
+        return {"question": fixed["question"], "answer": said[key].text if key in said else fixed["answer"], "link": link}
 
     return {
         "lang": "en", "title": page["title"], "root": root, "home": root, "ui": ui, "page": page, "postmark": plain_postmark(logo),

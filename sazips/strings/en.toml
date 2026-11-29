@@ -1538,7 +1538,7 @@ range = "A zip's usual range is the lowest and highest count from its own past y
 few = "Every zip where San Antonio police have recorded offenses has a brief. Where a zip averages fewer than {minimum} offenses a month, its crime figures are marked too few to judge, because luck alone swings a small count a long way. Such a zip is called out only when a change is more than luck could explain. Many zips also reach into other cities, such as {first} or {second}, which have their own police. Only the San Antonio part is counted, and each brief's map shows what is left out."
 # The link under answer 5: the zip with a brief whose reported crime is too few to judge, the one with the most offenses in the 12 months.
 few_link = "See an example: {zip}"
-# The link under answer 7: the flagged zip with the most offenses this month. A month with no flagged zip has no receipt, and no link.
+# The link under answer 7: the flagged zip with the most offenses this month. A month with no flagged zip links the list of every zip, in the front page's words (ui.front.box_all_link).
 check_link = "See a receipt: {zip}"
 
 # The questions page's fixed words. The questions are asked in the order of sentences.QUESTIONS, so the list can grow.

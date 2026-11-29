@@ -19,11 +19,12 @@ NAMED = ("Castle Hills", "Alamo Heights")
 @dataclass(frozen=True)
 class Facts:
     month: str
+    judged: int             # zips judged on reported crime this month
     by_chance: int          # zips that land outside their usual range in a month by chance alone
     minimum: int            # a measure that averages under this many a month is too few to judge
     named: tuple            # two other cities that hold part of a zip judged on reported crime
     few: str | None         # a zip with a brief whose reported crime is too few to judge: the one with the most offenses in 12 months
-    receipt: str | None     # a zip with a receipt: the flagged one with the most offenses this month
+    receipt: str | None     # a zip with a receipt: the flagged one with the most offenses this month. None in a month with no flagged zip
 
 
 def facts(tables, month: str, briefed) -> Facts:
@@ -37,5 +38,5 @@ def facts(tables, month: str, briefed) -> Facts:
     year = months.span(months.shift(month, -11), month)
     held = lambda zip_code: sum(tables.offenses.by_zip[zip_code].get(each, 0) for each in year)
     few = max((zip_code for zip_code in ed.too_few if zip_code in set(briefed)), key=lambda zip_code: (held(zip_code), zip_code), default=None)
-    return Facts(month=month, by_chance=f.by_chance, minimum=rules.MINIMUM, named=NAMED, few=few,
+    return Facts(month=month, judged=f.judged, by_chance=f.by_chance, minimum=rules.MINIMUM, named=NAMED, few=few,
                  receipt=f.flagged.zip_code if f.flagged else None)
