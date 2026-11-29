@@ -162,6 +162,18 @@ class OtherChanges(Pulls):
         self.assertEqual([(cell.key, cell.month, cell.before, cell.after) for cell in groups.changed], [(("Robbery",), "", None, ("PERSON",))])
         self.assertEqual(found.moved, ())
 
+    def test_records_with_no_zip_count_toward_the_city_and_toward_no_zip(self):
+        # 40 calls a month come with no zip, all of one kind. The city takes September's away. The city's calls are judged
+        # again, because every call counts toward them. The kind is not: no page judges the kinds of calls with no zip.
+        nowhere = [record for month in months.span("2025-08", "2026-10") for record in calls(None, month, 40, "Fight")]
+        first = snapshot(self.folder.name, BASE_OFFENSES, BASE_CALLS + nowhere, "2026-11-30")
+        revised = [record for record in nowhere if not record["Response_Date"].startswith("2026-09")]
+        found = compare.compare(first, self.second(BASE_OFFENSES, BASE_CALLS + revised), briefed=["78201", "78202"])
+        kinds = next(table for table in found.tables if table.name == "call-kinds.csv")
+        self.assertEqual([(cell.key, cell.before, cell.after) for cell in kinds.changed], [(("", "2026-09", "Fight"), ("40",), None)])
+        self.assertEqual([(m.measure, m.zip_code, m.month, m.before.status, m.after.status) for m in found.moved],
+                         [(compare.CALLS, "", "2026-09", rules.INSIDE, rules.BELOW)])
+
     def test_a_new_month_is_named_and_is_not_a_revision(self):
         newer = self.second(BASE_OFFENSES + offenses("78201", "2026-11", 44), BASE_CALLS + calls("78201", "2026-11", 30))
         found = compare.compare(self.first, newer, briefed=["78201"])

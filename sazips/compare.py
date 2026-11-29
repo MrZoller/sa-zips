@@ -209,14 +209,18 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
     editions = older.editions
     if not editions or not any(cell.table in MEASURES for cell in changed):
         return []
-    # The series to judge again, each with the editions a changed count reaches.
+    # The series to judge again, each with the editions a changed count reaches. A record the city gives no zip, or
+    # a word in place of one ("Not Listed"), counts toward the city's totals and toward no zip: no page judges the
+    # kinds or types of those records on their own.
     reached = {}
     for cell in changed:
         measure = MEASURES.get(cell.table)
         if measure is None:
             continue
         zip_code, name = cell.key[0], cell.key[2] if measure in (TYPE, KIND) else ""
-        keys = [(measure, zip_code, name)] + ([(measure, "", "")] if measure in (CRIME, CALLS) else [])
+        keys = [(measure, zip_code, name)] if counts.ZIP.match(zip_code) else []
+        if measure in (CRIME, CALLS):
+            keys.append((measure, "", ""))      # the city: every record of the file, with a zip or without
         last = months.shift(cell.month, REACH)
         for key in keys:
             reached.setdefault(key, set()).update(month for month in editions if cell.month <= month <= last)
@@ -238,8 +242,6 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
 
     found = []
     for (measure, zip_code, name), which in sorted(reached.items()):
-        if zip_code and not counts.ZIP.match(zip_code):
-            continue
         was, now = before.get((measure, zip_code, name), {}), after.get((measure, zip_code, name), {})
         for month in sorted(which):
             if not on_a_page(measure, zip_code, month):
