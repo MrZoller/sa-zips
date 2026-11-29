@@ -1618,25 +1618,25 @@ October 2026: Every page gives the last day its records cover and the day they w
 
 > Flag line, {line}
 
-78213, October 2026: Flag line, 5.6
+78227, October 2026: Flag line, 10.6
 
 **On an example's bar: the usual range, per day.** `methods.example.usual`
 
 > Usual range, {low} to {high}
 
-78213, October 2026: Usual range, 6.4 to 8.6
+78227, October 2026: Usual range, 10.5 to 13.6
 
 **Under an example's bar, when its two months sit close together: both in one label.** `methods.example.both`
 
 > {last_month} {last}, {month} {this}
 
-78213, October 2026: Sep 6.7, Oct 5.5
+78227, October 2026: Sep 11.2, Oct 10.0
 
 **Under an example's bar, when its two months sit apart: one label under each.** `methods.example.one`
 
 > {month} {rate}
 
-78213, October 2026: Sep 6.7
+78227, October 2026: Sep 11.2
 
 **Under the example of a zip that is unusually low.** `methods.example.low`
 
@@ -1648,7 +1648,7 @@ October 2026: Every page gives the last day its records cover and the day they w
 
 > {month}'s {this} offenses a day is below the usual range of {low} to {high}, and past the flag line of {line}. {last_month}, at {last}, was inside the range. That makes one month, not two, so it is not flagged.
 
-78213, October 2026: October's 5.5 offenses a day is below the usual range of 6.4 to 8.6, and past the flag line of 5.6. September, at 6.7, was inside the range. That makes one month, not two, so it is not flagged.
+78227, October 2026: October's 10.0 offenses a day is below the usual range of 10.5 to 13.6, and past the flag line of 10.6. September, at 11.2, was inside the range. That makes one month, not two, so it is not flagged.
 
 **Wait times: the calls that cannot be timed, as shares of the city's non-emergency calls over 12 months, and the two minimums.** `methods.waits.left`
 
