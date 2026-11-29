@@ -1331,6 +1331,8 @@ zip = "The zip code is the only location in the city's files. There are no addre
 outside = "Outside the range this month, but not for two months running. It is not flagged. About {by_chance} of {judged} zips land here every month by chance."
 few = "The zip averages fewer than {minimum} a month of that measure, and luck alone swings a count that small. It is called out only when luck would put the month that far out less than 1 time in {chance}. Otherwise the brief shows the total and the usual range, with no label."
 examples = "Two examples from {month}"
+# A month with no flagged zip, or with no zip a month outside its range and past its flag line, has one example. Approved November 28, 2026.
+one_example = "One example from {month}"
 front = "The front page counts only the zips judged on reported crime, {judged} today. Any page calls out at most {callouts} things."
 dates = "Every page gives the last day its records cover and the day they were pulled. The city's files start in {first}, so {first_judged} is the first month that can be judged."
 
@@ -1341,6 +1343,9 @@ both = "{last_month} {last}, {month} {this}"
 one = "{month} {rate}"
 low = "The 12 months before {last_month} ran from {low} to {high} offenses a day and averaged {average}. Two standard deviations below that average is {line}. {last_month} came in at {last} a day and {month} at {this}. Both are past the line, so the zip is flagged."
 below = "{month}'s {this} offenses a day is below the usual range of {low} to {high}, and past the flag line of {line}. {last_month}, at {last}, was inside the range. That makes one month, not two, so it is not flagged."
+# The same two sentences for the other side, each with one word changed. Approved November 28, 2026.
+high = "The 12 months before {last_month} ran from {low} to {high} offenses a day and averaged {average}. Two standard deviations above that average is {line}. {last_month} came in at {last} a day and {month} at {this}. Both are past the line, so the zip is flagged."
+above = "{month}'s {this} offenses a day is above the usual range of {low} to {high}, and past the flag line of {line}. {last_month}, at {last}, was inside the range. That makes one month, not two, so it is not flagged."
 
 [methods.waits]
 left = "Calls with no recorded arrival, about 1 in {no_arrival}, cannot be timed. Waits under four seconds, about {by_officer} in 10, are calls an officer started, and the city leaves those out too. Every brief says how many calls were timed. Waits appear once a zip has {needed} timed calls in the last 12 months, and for an hour of the day once it has {hourly}."

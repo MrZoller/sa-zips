@@ -58,11 +58,11 @@
 <div class="entry"><span class="term marked"><span class="swatch high" aria-hidden="true"></span>{{ page.judged.high }}</span><span class="term marked"><span class="swatch low" aria-hidden="true"></span>{{ page.judged.low }}</span><span class="body">{{ page.judged.flagged }}</span></div>
 <div class="entry"><span class="term marked"><span class="swatch ring" aria-hidden="true"></span>{{ page.judged.few }}</span><span class="body">{{ judged.few }}</span><span class="body">{{ page.judged.each }}</span></div>
 </div>
-<h3>{{ judged.examples_heading }}</h3>
-{% for example in judged.examples %}<figure class="example">
+{% if judged.examples %}<h3>{{ judged.examples_heading }}</h3>
+{% endif %}{% for example in judged.examples %}<figure class="example">
 <div class="zip-head"><span class="term">{{ example.zip }}</span><span class="kicker{% if example.status.side %} {{ example.status.side }}{% endif %}">{{ example.status.label }}</span></div>
 <div class="line-bar" role="img" aria-label="{{ example.said }}">
-<span class="at-start">{{ example.line }}</span>
+<span class="at-{{ example.bar.line_end }}">{{ example.line }}</span>
 <span class="over" style="left: {{ example.bar.usual_at }}%">{{ example.usual }}</span>
 <div class="range-axis"></div>
 <div class="range-band" style="left: {{ example.bar.band_left }}%; width: {{ example.bar.band_width }}%"></div>
@@ -70,8 +70,8 @@
 <div class="range-mark{% if example.mark %} {{ example.mark }}{% endif %}" style="left: calc({{ example.bar.last_at }}% - 6px)"></div>
 <div class="range-mark{% if example.mark %} {{ example.mark }}{% endif %}" style="left: calc({{ example.bar.this_at }}% - 6px)"></div>
 {% if example.bar.together %}<span class="under {{ example.bar.end }}{% if example.mark %} {{ example.mark }}{% endif %}">{{ example.both }}</span>
-{% else %}<span class="under" style="left: {{ example.bar.this_at }}%">{{ example.this }}</span>
-<span class="under" style="left: {{ example.bar.last_at }}%">{{ example.last }}</span>
+{% else %}<span class="under" style="left: {{ example.bar.this_under }}%">{{ example.this }}</span>
+<span class="under" style="left: {{ example.bar.last_under }}%">{{ example.last }}</span>
 {% endif %}</div>
 <p class="body">{{ example.said }}</p>
 <a class="text-link start" href="{{ example.link.href }}">{{ example.link.label }}</a>

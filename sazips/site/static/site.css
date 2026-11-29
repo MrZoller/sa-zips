@@ -329,6 +329,7 @@ a.button:hover { color: var(--paper); }
 .line-bar { position: relative; height: 64px; font-family: var(--label); font-size: 12px; line-height: 1.2; font-weight: 500; color: var(--ink-soft); }
 .line-bar span { position: absolute; white-space: nowrap; }
 .line-bar .at-start { left: 0; top: 0; }
+.line-bar .at-end { right: 0; top: 0; }
 .line-bar .over { top: 0; transform: translateX(-50%); }
 .line-bar .range-axis { top: 30px; }
 .line-bar .range-band { top: 28px; }
