@@ -26,15 +26,14 @@ import argparse
 import contextlib
 import csv
 import io
-import json
 import sys
 import tempfile
 import traceback
-from dataclasses import dataclass
 from pathlib import Path
 
 from . import coverage, months, pull, rules
 from .site import build as site
+from .snapshot import Snapshot, SnapshotError
 
 A_YEAR = 12
 CUT_AT_THE_MONTH = ("offenses.csv", "calls.csv", "offense-types.csv", "call-kinds.csv", "reports.csv")
@@ -42,48 +41,7 @@ CALL_TABLES = ("waits.csv", "outcomes.csv", "starts.csv")
 
 
 class JobError(Exception):
-    """The job cannot go on: the snapshot is not whole, or does not hold the month asked for."""
-
-
-@dataclass(frozen=True)
-class Snapshot:
-    """One pull of the city's files: a dated folder of tables with its manifest (sazips/pull.py)."""
-    folder: Path
-    pulled: str
-    files: dict       # for each of the city's two files: its records, first day and last day when pulled
-    months: tuple     # every month the calls file held
-
-    @classmethod
-    def load(cls, folder) -> "Snapshot":
-        """Read a snapshot's manifest, and check every table against it: a snapshot is built from only as it was pulled."""
-        folder = Path(folder)
-        path = folder / pull.MANIFEST
-        if not path.exists():
-            raise JobError(f"{folder} has no {pull.MANIFEST}: a snapshot gets one only when its pull is whole. Pull again.")
-        manifest = json.loads(path.read_text(encoding="utf-8"))
-        changed = [name for name, was in manifest["tables"].items()
-                   if not (folder / name).is_file() or pull.checksum(folder / name) != was["sha256"]]
-        if changed:
-            raise JobError(f"{folder} is not as it was pulled: {len(changed)} of its {len(manifest['tables'])} tables are missing or changed, "
-                           f"{', '.join(changed[:3])}{' and others' if len(changed) > 3 else ''}. Pull again.")
-        return cls(folder, manifest["pulled"], manifest["files"], tuple(manifest["months"]))
-
-    @property
-    def newest(self) -> str:
-        """The newest month both of the city's files hold whole: each runs to its last day."""
-        last = min(held["last"] for held in self.files.values())
-        month = last[:7]
-        return month if int(last[8:10]) == months.days_in(month) else months.shift(month, -1)
-
-    @property
-    def first(self) -> str:
-        """The first edition: the first month with the 13 months the rule needs behind it, in both of the city's files."""
-        return months.shift(max(held["first"] for held in self.files.values())[:7], rules.BASELINE + 1)
-
-    @property
-    def editions(self) -> list:
-        """Every month an edition can be asked for: from the first the rule can judge to the newest whole one."""
-        return [month for month in self.months if self.first <= month <= self.newest]
+    """The job cannot go on: the snapshot does not hold the month asked for, or holds no calls for its year."""
 
 
 def rows(path: Path):
@@ -190,7 +148,7 @@ def main(argv=None) -> int:
             print(f"{month}: {'built' if code == 0 else 'not built: ' + said}", flush=True)
             if code:
                 failed.append(month)
-    except (pull.PullError, JobError) as error:
+    except (pull.PullError, SnapshotError, JobError) as error:
         print(error, file=sys.stderr)
         return 2
     print(f"{len(wanted) - len(failed)} of {len(wanted)} editions built under {args.out}, from the city's files as pulled on {snapshot.pulled}")
