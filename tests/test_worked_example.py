@@ -727,8 +727,19 @@ class WhereAZipsFiguresStop(unittest.TestCase):
     def test_the_21_zips_the_spec_calls_fully_inside(self):
         said = self.SPEC[self.SPEC.index("The other 21 zips are fully inside San Antonio:"):self.SPEC.index("78239 is not one of the 51")]
         whole = sorted(zip_code for zip_code, c in coverage.load().items() if c.whole)
-        self.assertEqual(sorted(set(re.findall(r"\b78\d{3}\b", said))), whole)
-        self.assertEqual(len(whole), 21)
+        # 78234 is the one zip of the nine added on November 29, 2026 that is all inside the city. It is not one of the 51.
+        self.assertEqual(sorted(set(re.findall(r"\b78\d{3}\b", said)) | {"78234"}), whole)
+        self.assertEqual(len(whole), 22)
+
+    def test_the_nine_zips_added_row_for_row(self):
+        table = self.SPEC[self.SPEC.index("Nine more zips have a brief since November 29, 2026"):self.SPEC.index("A part under half a percent of a zip is not listed.")]
+        measured, rows = coverage.load(), [line for line in table.splitlines() if line.startswith("| 78")]
+        self.assertEqual([row.split("|")[1].strip() for row in rows], ["78234", "78264", "78255", "78266", "78260", "78243", "78236", "78261", "78263"])
+        share = lambda value: f"{value:g}%" if 0 < value < 1 else f"{int(value + 0.5)}%"      # under 1%, as measured: the page says "about 1%"
+        for row in rows:
+            c = measured[row.split("|")[1].strip()]
+            cities = ", ".join(f"{name} {int(amount + 0.5)}%" for name, amount in c.cities) or "None"
+            self.assertEqual(row, f"| {c.zip_code} | {share(c.inside)} | {cities} | {int(c.outside + 0.5)}% |")
 
     def test_78213_is_70_percent_inside_with_castle_hills_and_balcones_heights(self):
         c = coverage.load()["78213"]
@@ -749,7 +760,9 @@ class WhereAZipsFiguresStop(unittest.TestCase):
 class APercentFromUnderThirty(unittest.TestCase):
     """The spec's test of November 28, 2026: how often a judged zip's month is set against under 30 the year before.
 
-    February 2024 to October 2026, for the 52 zips with a brief. The zips are the ones with a map on file.
+    February 2024 to October 2026, for the zips with a brief, which are the ones with a map on file: 52 when the test
+    was first run, and 61 since nine small zips were added on November 29, 2026. The rule did not change and no figure
+    was wrong: the same count over more zips. The spec gives both.
     """
 
     ZIPS = sorted(path.stem for path in (Path(__file__).parent.parent / "sazips" / "site" / "data" / "locators").glob("*.json"))
@@ -766,24 +779,39 @@ class APercentFromUnderThirty(unittest.TestCase):
                     found.append((month, zip_code, v.this.count, v.year_ago, v.status))
         return briefs, judged, found
 
-    def test_twelve_briefs_in_five_zips(self):
+    ADDED = {"78234", "78236", "78243", "78255", "78260", "78261", "78263", "78264", "78266"}     # on November 29, 2026
+
+    def test_twelve_briefs_in_five_zips_and_three_more_in_the_nine_added(self):
         briefs, judged, found = self.under_thirty(OFFENSES)
-        self.assertEqual((len(self.ZIPS), len(self.MONTHS), briefs, judged, len(found)), (52, 33, 1_716, 1_686, 12))
+        self.assertEqual((len(self.ZIPS), len(self.MONTHS), briefs, judged, len(found)), (61, 33, 2_013, 1_689, 15))
         by_zip = {zip_code: sum(1 for row in found if row[1] == zip_code) for zip_code in {row[1] for row in found}}
-        self.assertEqual(by_zip, {"78235": 4, "78248": 4, "78239": 2, "78231": 1, "78252": 1})
+        self.assertEqual(by_zip, {"78235": 4, "78248": 4, "78239": 2, "78231": 1, "78252": 1, "78255": 1, "78264": 1, "78266": 1})
+        # The first run's figures, for the 52 zips there were then: the nine added are judged in three briefs between them.
+        first = [row for row in found if row[1] not in self.ADDED]
+        self.assertEqual((len(self.ZIPS) - len(self.ADDED), briefs - 33 * len(self.ADDED), judged - 3, len(first)), (52, 1_716, 1_686, 12))
+        self.assertEqual([row for row in found if row[1] in self.ADDED],
+                         [("2024-07", "78255", 41, 19, rules.ABOVE), ("2024-10", "78266", 17, 8, rules.ABOVE), ("2025-06", "78264", 18, 2, rules.ABOVE)])
 
     def test_nine_openings_gave_the_percent_and_four_were_50_or_more(self):
-        found = self.under_thirty(OFFENSES)[2]
+        found = [row for row in self.under_thirty(OFFENSES)[2] if row[1] not in self.ADDED]
         self.assertEqual(sum(1 for row in found if row[4] == rules.INSIDE), 9)     # only a month inside its range says the change in its opening
         self.assertEqual(sorted((month, zip_code, sentences.percent(now, ago)) for month, zip_code, now, ago, _ in found if sentences.percent(now, ago) >= 50),
                          [("2026-07", "78248", 52), ("2026-08", "78235", 167), ("2026-09", "78235", 121), ("2026-10", "78235", 242)])
+        # The three in the nine added were each above their usual range, so none said the change in its opening.
+        self.assertEqual(sum(1 for row in self.under_thirty(OFFENSES)[2] if row[4] == rules.INSIDE), 9)
 
     def test_october_2026_has_two(self):
         found = self.under_thirty(OFFENSES)[2]
         self.assertEqual([row for row in found if row[0] == "2026-10"], [("2026-10", "78235", 82, 24, rules.HIGH), ("2026-10", "78252", 30, 25, rules.INSIDE)])
 
-    def test_calls_are_never_that_few(self):
-        self.assertEqual(self.under_thirty(CALLS)[2], [])
+    def test_calls_are_that_few_only_in_the_nine_added(self):
+        briefs, judged, found = self.under_thirty(CALLS)
+        self.assertEqual([row for row in found if row[1] not in self.ADDED], [])      # among the first 52, never
+        self.assertEqual((briefs, judged, len(found)), (2_013, 1_903, 16))
+        by_zip = {zip_code: sum(1 for row in found if row[1] == zip_code) for zip_code in {row[1] for row in found}}
+        self.assertEqual(by_zip, {"78236": 8, "78234": 6, "78243": 1, "78261": 1})
+        self.assertEqual(sum(1 for row in found if row[4] == rules.INSIDE), 11)      # eleven openings would have given a percent
+        self.assertIn(("2025-02", "78234", 50, 18, rules.ABOVE), found)             # 50 calls against 18 would read "up 178%"
 
 
 class TwentyTwoMonths(unittest.TestCase):

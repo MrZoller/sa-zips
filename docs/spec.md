@@ -135,6 +135,24 @@ The other 21 zips are fully inside San Antonio: 78202, 78203, 78204, 78205, 7820
 
 78239 is not one of the 51, because its reported crime is too few to judge, and it has a brief all the same. Measured the same way, 19% of it is inside San Antonio, 27% is Windcrest and 54% is outside any city.
 
+Nine more zips have a brief since November 29, 2026. Each has offenses on file and a shape the Census draws. Reported crime in them is almost always too few to judge: it could be judged in 3 of their 297 briefs. Measured the same way:
+
+| Zip | In San Antonio | In other cities | Outside any city |
+| --- | --- | --- | --- |
+| 78234 | 100% | None | 0% |
+| 78264 | 23% | None | 77% |
+| 78255 | 20% | None | 80% |
+| 78266 | 13% | Garden Ridge 17% | 70% |
+| 78260 | 11% | None | 89% |
+| 78243 | 3% | None | 97% |
+| 78236 | 2% | None | 98% |
+| 78261 | 0.44% | None | 99% |
+| 78263 | 0.15% | China Grove 10% | 90% |
+
+78234 is fully inside San Antonio, which makes 22 such zips with a brief. The last two rows are under half a percent, the line below which a part of a zip is not listed, so the black on those two maps may be no more than a difference between two drawings. San Antonio police have offenses on file in both all the same. Their briefs say "about 1%", the least that sentence gives. Whether it should say "less than 1%" is the owner's to word.
+
+Six zips with offenses on file get no brief, because the Census draws no shape for them and a map cannot be drawn: 78206, 78241, 78246, 78279, 78284 and 78288. Together they had 56 offenses in the 12 months to October 2026, under 5 a month.
+
 A part under half a percent of a zip is not listed. The Census's shapes and the city's were drawn separately and do not meet to the foot, so a sliver that thin is as likely a difference between two drawings as land. A zip with no part that large is called fully inside.
 
 What the site does about it:
@@ -201,6 +219,7 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 | Three controls only, and fixed links only under "Look further" | A dashboard is a non-goal, and the figures cannot say why | Non-goals, and Look further |
 | Records start in January 2023 | The city's files start there | Nothing earlier is published |
 | A type of offense's change from the 12 months before, and a zip's calls over 12 months against the 12 before, are given only where those earlier 12 months are all on file | Nothing to compare with: the city's files start in January 2023, so the editions for February to November 2024 have no whole 12 months before their last 12 | Each type's count is shown, under the heading "Count." in place of "Count, and change from the 12 months before." The row "Calls, 12 months" reads "no record" for the zip and the city |
+| A zip gets a brief only when it has offenses on file and a shape the Census draws: 61 of the 67 with offenses | A brief has to show where its figures stop, and its map and the share of the zip inside the city are measured from the Census's shape. It draws none for 78206, 78241, 78246, 78279, 78284 and 78288 | Their counts are in the city's totals. On the front page a row for a zip with no brief is set like the others and is not a link |
 | The first edition is February 2024 | Too few months to judge: the rule needs 13 behind a month, the 12 of its usual range and the month before it, and the files start in January 2023. A page that cannot say whether a month was unusual has little to say | The 13 months before it are in the usual ranges and the charts of the editions after them, and the methods page says which month is the first that can be judged |
 
 Eight limits had no reason and were removed the same day:
@@ -463,7 +482,7 @@ What the check cannot see: it compares totals, so a record that moved from one t
 | Built: a front page, 52 briefs with their text copies, and a receipt for each flagged zip. 40 flags in all, 13 months with none. 3,644 files, 162 MB | 33: February 2024 to October 2026 | Done |
 | Not built: the rule needs 13 months behind an edition, and the builder stops without them | 13: January 2023 to January 2024 | Settled the same day: the site's history starts in February 2024. This spec had said "any month from January 2023" |
 | Built, with two lines on every brief that lean on the 12 months before the last 12, which the city's files do not hold: the offenses by type are headed "Count, and change from the 12 months before" and show no change, and the row "Calls, 12 months" reads "no record" | 10: February to November 2024, 520 briefs | Settled the same day: in those editions the list is headed "Count." and its text copy promises no brackets. The row keeps "no record" |
-| Built, with a front page that links a brief the site does not have: a zip judged on reported crime in that one month, with no map | 2: 78255 in July 2024, 78264 in June 2025 | Waits on "Which zips get a brief?" |
+| Built, with a front page that links a brief the site does not have: a zip judged on reported crime in that one month, with no map | 2: 78255 in July 2024, 78264 in June 2025 | Settled the same day: the nine zips with offenses on file and a Census shape get a map and a brief, these two among them, and a row for a zip with no brief is not a link |
 | Built, with links to pages not built yet: About, Corrections, the list of every zip, and the Spanish copy of each page | All 33 | Steps 3 and 4 of the road to Version 1 |
 | No mark was drawn for the month | 31 | Drawn with `scripts/mkmark.py` |
 
@@ -679,6 +698,15 @@ What the first full run showed, and what changed:
 
 The pictures add 3.7 MB to the repository, 72 KB a map on average and about a third of that when a server compresses it. Most of the weight is hatching.
 
+**Nine more maps, November 29, 2026.** The nine zips named above now have a map each, drawn the same way and looked at on the sheet: 61 maps and 625 names. The nine carry 75 names: their own, 45 bordering zips, two other cities and 19 highways. The rule placed every one.
+
+- 78243 is framed by hand, drawn smaller so that Loop 410 is in the picture: at the usual size its map showed no highway.
+- 78261's map names no highway, the one map that does not. No primary road crosses its picture. Framed wide enough to take one in, the rule set "US 281" where it read as the name of Loop 1604, so the usual frame stands.
+- The script lists five things to look at on four of the nine, each a bordering zip's name across a road, in places with no better spot.
+- On 20 of the first 52 maps, 26 names that were plain text are links now, because the zip they name has a brief. No picture or record of those maps changed: a name is a link or not when the page is built.
+- 19 bordering zips named on the 61 maps have no map of their own, and none of them is in the offenses file.
+- All 61 October briefs were opened in a browser at 320, 360 and 390 px wide. Nothing runs past the edge of a page, and the nine new maps hold to the same measure as the first 52.
+
 ### What all 52 briefs showed
 
 Built and read November 27, 2026: every brief for October 2026, the 51 zips judged on reported crime and 78239, from the whole-city call tables of the November 25 pull. Those tables stay on the machine that fetched them, as the city's records always do. Only two zips' tables are pinned for tests, so this was the first time the builder met the other 50.
@@ -824,6 +852,7 @@ Tested over the same 33 months and 52 zips as the two sections above.
 - **The city's change goes with it.** A zip is set beside the city only by how much each changed. Where the zip has no percent, the city's is left out of that sentence and that figure. The front page gives it.
 - **The line has an edge.** 78252's 30 offenses against 25 give a count; against 30 they would give a percent. A type of offense has the same edge.
 - **The line itself is still a starting value.** It is the site's 30, and no other line was tried.
+- **Counted again on November 29, 2026, with nine zips added**: 61 zips and 2,013 briefs. Neither the rule nor a figure above changed; more zips were counted. Reported crime: 15 of the 1,689 briefs that can be judged, the 12 above and one each for 78255, 78264 and 78266. Each of the three was above its usual range in the one month it was judged, so no opening would have given a percent. Calls, which had none: 16 of the 1,903 briefs whose calls can be judged, all in four of the nine: 78236 eight times, 78234 six, 78243 and 78261 once. Eleven of those openings would have given a percent, and 78234's 50 calls against 18 in February 2025 would have read "up 178%". The line already held for calls, so those briefs give the earlier count.
 
 | A brief said | It says now |
 | --- | --- |
@@ -959,7 +988,7 @@ What the answers say that the built site does not do yet. None is a decision. Ea
 | --- | --- | --- |
 | 1 and 8 | A link to "About this site", and "the address on the About page" | About is not built. The address is chosen, contact@sazips.com, and not set up yet |
 | 3 | "the corrections log records it", with a link | The corrections log is not built |
-| 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 52 of the 67 zips with offenses on file have one. The other 15 have no map yet, and a zip with no map gets no brief |
+| 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 61 of the 67 zips with offenses on file have one, since nine maps were drawn on November 29, 2026. The Census draws no shape for the other six, so no map can be drawn and they get no brief: the answer is the owner's to reword |
 | 7 | "Every claim has a 'How we know' link" | Only the front page has the link, on each flagged zip. A brief links no receipt, and calls have none |
 | 8 | "use the 'Report a problem' link on any receipt" | A receipt's link reads "Report a problem with this receipt" and opens About |
 | 7, in a month with no flagged zip | A link to the list of every zip | The list has its address, /2026-10/zips, and is not built |
@@ -1115,7 +1144,7 @@ Six questions are still open, and the twenty-six ticked ones are settled. Of the
 - [x] One definition of usual range. The 78213 brief mockup uses a 10th-to-90th percentile band for calls, while receipts use lowest to highest. Pick one.
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
 - [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
-- [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026. One of the four, 78109, borders 78239: its name on that brief's map is a link only if it gets a brief. The first full run of the one command, on November 29, 2026, found the same gap on two front pages: 78255 in July 2024 and 78264 in June 2025 were each judged on reported crime in that one month and listed as outside their usual range, with a link to a brief the site does not have, because neither zip has a map.
+- [ ] Which zips get a brief? Settled in part on November 29, 2026: every zip with offenses on file that the Census draws a shape for, 61 of the 67. Nine maps were drawn that day, for 78234, 78236, 78243, 78255, 78260, 78261, 78263, 78264 and 78266, and on the front page a row for a zip with no brief is not a link. The first full run of the one command had found two such rows: 78255 in July 2024 and 78264 in June 2025, each judged on reported crime in that one month. The Census draws no shape for the other six with offenses, so they get no brief. Still open: the twelve zips that appear only in calls. Four have 150 to 570 calls a month and no offenses on file, and three are in cities far from San Antonio. A brief needs both files, so one for them would be a new kind of page. One of the four, 78109, borders 78239: its name on that brief's map is a link only if it gets a brief.
 - [x] Which kinds of call does "What people call about, and how it ends" list? Settled November 26, 2026: every kind with 50 calls in the 12 months, most calls first, with the smaller kinds added together in a last row. A phone shows the first eight and opens the rest on a tap. Kinds officers mostly start are listed apart. The mockups had shown eight, chosen by hand.
 - [x] Does a brief show waits by hour when only some hours have 100 timed calls? Settled November 26, 2026: yes. Every hour with enough timed calls is on the chart and the others are marked as too few. Enough is 50, tested the same day. 78239 has 20 such hours, and its mockup now shows them.
 - [x] Which kinds of call does "Is this month unusual?" judge? Settled November 26, 2026: every kind the city defines. A kind at 30 calls a month is judged by the rule as it stood. A smaller kind is judged by the same rule plus the chance check, so it is called out only when its change is more than luck could explain. No kinds are grouped by hand. The 78213 mockup had judged seven groups. Both brief mockups now list every kind, in the four parts set out under Rules and definitions. The section has since been headed "Police calls" on every brief.
@@ -1193,7 +1222,7 @@ A change from under 30:
 
 - 78252, October 2026: 30 offenses, inside the usual 25 to 43, against 25 in October 2025. Its opening says "up from 25 last October", and its second figure is "Last October: 25".
 - 78235, October 2026: 82 offenses against 24 in October 2025. It is unusually high, so its opening says nothing of last year, and its second figure is "Last October: 24".
-- From February 2024 to October 2026, 12 of the 1,686 briefs whose crime can be judged were set against a month with under 30 offenses. No brief's calls were.
+- From February 2024 to October 2026, 15 of the 1,689 briefs whose crime can be judged were set against a month with under 30 offenses, and 16 of the 1,903 whose calls can be judged against a month with under 30 calls. For the 52 zips with a brief when this was first counted, on November 28, the figures were 12 of 1,686 and none.
 
 Zip 78239, where crime is too few to judge:
 
