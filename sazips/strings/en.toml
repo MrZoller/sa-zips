@@ -1333,6 +1333,8 @@ few = "The zip averages fewer than {minimum} a month of that measure, and luck a
 examples = "Two examples from {month}"
 # A month with no flagged zip, or with no zip a month outside its range and past its flag line, has one example. Approved November 28, 2026.
 one_example = "One example from {month}"
+# {months} is 150 divided by the zips judged, spelled out: luck alone flags a zip in about 1 month in 150 (methods.FLAGGED_BY_CHANCE).
+why = "One month outside the range happens often by chance. Two in a row rarely does: about one zip every {months} months."
 front = "The front page counts only the zips judged on reported crime, {judged} today. Any page calls out at most {callouts} things."
 dates = "Every page gives the last day its records cover and the day they were pulled. The city's files start in {first}, so {first_judged} is the first month that can be judged."
 
@@ -1431,7 +1433,6 @@ text = "Between those two numbers. Most months are."
 
 [ui.methods.judged.why]
 term = "Why two months"
-text = "One month outside the range happens often by chance. Two in a row rarely does: about one zip every three months."
 
 [ui.methods.judged.deviation]
 term = "Standard deviation"

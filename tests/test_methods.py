@@ -41,6 +41,16 @@ class TheFigures(unittest.TestCase):
         # Of the city's 1,663,234 non-emergency calls in the 12 months: 399,719 with no arrival, 478,925 an officer started.
         self.assertEqual((FACTS.no_arrival, FACTS.by_officer), (Fraction(399_719, 1_663_234), Fraction(478_925, 1_663_234)))
 
+    def test_how_often_luck_alone_flags_a_zip(self):
+        # About 1 month in 150 for each zip (scripts/flag_chance.py), so among 51 zips one flag every 2.9 months: "three".
+        import dataclasses
+        self.assertEqual((methods.FLAGGED_BY_CHANCE, FACTS.judged, FACTS.months_a_flag), (Fraction(1, 150), 51, 3))
+        between = lambda judged: dataclasses.replace(FACTS, judged=judged).months_a_flag
+        self.assertEqual([judged for judged in range(30, 80) if between(judged) == 3], list(range(43, 61)))
+        self.assertTrue(sentences.methods(WORDS, dataclasses.replace(FACTS, judged=67))["why"].text.endswith("about one zip every two months."))
+        with self.assertRaisesRegex(ValueError, "no wording for a flag by chance every 1 month among 120 zips"):
+            sentences.methods(WORDS, dataclasses.replace(FACTS, judged=120))
+
     def test_what_is_not_covered(self):
         self.assertEqual(FACTS.cities, ("Alamo Heights", "Balcones Heights", "Castle Hills", "China Grove", "Elmendorf", "Helotes", "Hill Country Village",
                                         "Hollywood Park", "Kirby", "Leon Valley", "Live Oak", "Olmos Park", "Shavano Park", "Terrell Hills", "Universal City", "Windcrest"))
@@ -72,6 +82,7 @@ class TheSentences(unittest.TestCase):
         self.assertIn("fewer than 30 a month", SAID["few"])
         self.assertIn("less than 1 time in 1,000", SAID["few"])
         self.assertEqual(SAID["examples"], "Two examples from October")
+        self.assertEqual(SAID["why"], "One month outside the range happens often by chance. Two in a row rarely does: about one zip every three months.")
         self.assertEqual(SAID["front"], "The front page counts only the zips judged on reported crime, 51 today. Any page calls out at most three things.")
         self.assertTrue(SAID["dates"].endswith("The city's files start in January 2023, so February 2024 is the first month that can be judged."))
         self.assertEqual(SAID["left"], "Calls with no recorded arrival, about 1 in 4, cannot be timed. Waits under four seconds, about 3 in 10, are calls an officer "

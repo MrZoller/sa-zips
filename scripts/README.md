@@ -59,7 +59,7 @@ python scripts/fetch_zip.py data/small 78239
 
 ## Testing the flag rule
 
-`flag_test.py`, `flag_null.py` and `flag_fixes.py` are the test written up in [`docs/flag-rule-test.md`](../docs/flag-rule-test.md). Run them in that order; the second reads what the first writes.
+`flag_test.py`, `flag_null.py` and `flag_fixes.py` are the test written up in [`docs/flag-rule-test.md`](../docs/flag-rule-test.md). Run them in that order; the second reads what the first writes. `flag_chance.py` draws how often luck alone flags a zip under the adopted rule, the figure behind the methods page's "about one zip every three months". It needs numpy and no data.
 
 ## Testing the type minimum and the citywide check
 
