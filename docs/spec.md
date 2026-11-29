@@ -432,6 +432,41 @@ A monthly job turns the city's files into small summary files, and the website o
 
 No server runs when someone visits. The site calls the city's service only when a reader opens the records link on a receipt.
 
+### The one command
+
+`python -m sazips.job <folder>` does steps 1 to 3 for the pages the site has so far. It pulls a snapshot of the city's files into `<folder>/<today>` and builds the newest whole month from it. `--month` builds another month, `--all` builds every month on file, and `--snapshot <dated folder>` builds from a pull already made and asks the city nothing. Built November 29, 2026.
+
+**The pull** (`sazips/pull.py`) asks the city's service to add up every table an edition is read from, for every month the two files hold. No record is fetched. A snapshot holds:
+
+| Table | What it counts |
+| --- | --- |
+| `offenses.csv`, `calls.csv` | Offenses and calls by zip and month |
+| `offense-types.csv`, `call-kinds.csv` | The same by the city's type of offense or kind of call |
+| `reports.csv` | Police reports by zip and month |
+| `offense-groups.csv` | The city's class for each type of offense |
+| `areas.csv` | Records by zip, month and patrol area, both files together |
+| `calls/<month>/waits.csv`, `outcomes.csv`, `starts.csv` | One month's calls by the seconds they waited, by how they ended, and by whether an officer started them |
+| `manifest.json` | The day of the pull, what each file held (its records, first day and last day), and each table's size and checksum |
+
+**A pull is whole or it is nothing.** The city can change a file while it is being read, so the tables are checked against each other at the end. Counted by zip and month and counted by type, each file must add up to the records it holds. For each month, the calls counted by zip must equal the calls in that month's three tables. And each file must hold the same records, first day and last day as when the pull began. If anything disagrees, no manifest is written and the pull is run again. The job builds only from a folder with a manifest, and checks every table against its checksum first, so a snapshot is built from only as it was pulled. A pull that is cut off picks up where it stopped the same day.
+
+What the check cannot see: it compares totals, so a record that moved from one type to another during the pull, with every total unchanged, would pass. The city seems to refresh its files once, early in the month, and in its first five days the daily watch saw no count move.
+
+**An edition is cut from the snapshot at its month.** Every table is cut at the edition's month before the page builder reads it, so a page for March 2025 holds nothing from a later month. Its patrol areas, waits and outcomes are read from the 12 months that end with it. Its dates line gives the last day of its month and the day of the pull: a past month is shown as the city's files held it on that day, not as they held it then. A zip gets a brief when it has a map and calls in those 12 months. Only the newest month writes the pages that are the site's and not a month's. The masthead's mark is drawn ahead for each month (`scripts/mkmark.py`), and the job says so when a month has none.
+
+**The first full run, November 29, 2026.** One pull asked the city 442 questions in 13 and a half minutes. A snapshot is 145 tables and 146 MB. October 2026 built from it came out the same as October built from the tables the separate scripts pulled on November 25 and 26: 178 files, none different. Then every month on file was put through the command, at about 24 seconds a month:
+
+| What happened | Months | Where it stands |
+| --- | --- | --- |
+| Built: a front page, 52 briefs with their text copies, and a receipt for each flagged zip. 40 flags in all, 13 months with none. 3,644 files, 162 MB | 33: February 2024 to October 2026 | Done |
+| Not built: the rule needs 13 months behind an edition, and the builder stops without them | 13: January 2023 to January 2024 | Open. Under Screens this spec says "any month from January 2023" |
+| Built, with two lines on every brief that lean on the 12 months before the last 12, which the city's files do not hold: the offenses by type are headed "Count, and change from the 12 months before" and show no change, and the row "Calls, 12 months" reads "no record" | 10: February to November 2024, 520 briefs | Open. The words are the owner's |
+| Built, with a front page that links a brief the site does not have: a zip judged on reported crime in that one month, with no map | 2: 78255 in July 2024, 78264 in June 2025 | Waits on "Which zips get a brief?" |
+| Built, with links to pages not built yet: About, Corrections, the list of every zip, and the Spanish copy of each page | All 33 | Steps 3 and 4 of the road to Version 1 |
+| No mark was drawn for the month | 31 | Drawn with `scripts/mkmark.py` |
+
+Across the 33 months the same 51 zips are judged on reported crime every month. 78239 is judged in three, and 78241, 78255, 78264 and 78266 in one each. No page or text copy, of 3,548 read by a script, held a blank a template left unfilled.
+
 ### The rules engine
 
 Built November 25, 2026, as the first piece of the monthly job. It is the `sazips` package in the repository.
@@ -1057,7 +1092,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 
 | Step | What is in it | Why here |
 | --- | --- | --- |
-| 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month from January 2023 is built with it: 46 through October 2026, 33 of them judged | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
+| 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month from January 2023 is built with it: 46 through October 2026, 33 of them judged. The command was built on November 29, 2026 and builds those 33. The 13 before them wait on where the site's history starts, and the maps on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
 | 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed. Cloudflare serves the site at sazips.com, published when the owner merges | The quiet period starts with the first edition published this way |
 | 3. The missing pages | About, the list of every zip, the month picker, the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
 | 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
@@ -1069,7 +1104,7 @@ The owner's along the way: the Cloudflare account, its storage and the domain's 
 
 ## Open questions
 
-Six questions are still open, and the twenty-four ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. Two came with the plain names on November 28, 2026.
+Eight questions are still open, and the twenty-four ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. Two came with the plain names on November 28, 2026, and two with the first full run of the one command on November 29.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -1078,7 +1113,7 @@ Six questions are still open, and the twenty-four ticked ones are settled. Of th
 - [x] One definition of usual range. The 78213 brief mockup uses a 10th-to-90th percentile band for calls, while receipts use lowest to highest. Pick one.
 - [ ] Per-resident rates: how to estimate the population SAPD serves in the 30 partly covered zips, and what to do with zips that have few residents, like downtown?
 - [ ] How long do months keep moving after the city posts them? Only a record of the city's revisions can show it. The daily watch has kept one since November 25, 2026. If changes stop after a month or two, the site can say so, with the numbers. Decide after two or three monthly cycles.
-- [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026. One of the four, 78109, borders 78239: its name on that brief's map is a link only if it gets a brief.
+- [ ] Which zips get a brief? The two files name 79 zips. Twelve appear only in calls: four with 150 to 560 calls a month and no offenses on file, and three in cities far from San Antonio. Found by the rules engine on November 25, 2026. One of the four, 78109, borders 78239: its name on that brief's map is a link only if it gets a brief. The first full run of the one command, on November 29, 2026, found the same gap on two front pages: 78255 in July 2024 and 78264 in June 2025 were each judged on reported crime in that one month and listed as outside their usual range, with a link to a brief the site does not have, because neither zip has a map.
 - [x] Which kinds of call does "What people call about, and how it ends" list? Settled November 26, 2026: every kind with 50 calls in the 12 months, most calls first, with the smaller kinds added together in a last row. A phone shows the first eight and opens the rest on a tap. Kinds officers mostly start are listed apart. The mockups had shown eight, chosen by hand.
 - [x] Does a brief show waits by hour when only some hours have 100 timed calls? Settled November 26, 2026: yes. Every hour with enough timed calls is on the chart and the others are marked as too few. Enough is 50, tested the same day. 78239 has 20 such hours, and its mockup now shows them.
 - [x] Which kinds of call does "Is this month unusual?" judge? Settled November 26, 2026: every kind the city defines. A kind at 30 calls a month is judged by the rule as it stood. A smaller kind is judged by the same rule plus the chance check, so it is called out only when its change is more than luck could explain. No kinds are grouped by hand. The 78213 mockup had judged seven groups. Both brief mockups now list every kind, in the four parts set out under Rules and definitions. The section has since been headed "Police calls" on every brief.
@@ -1099,6 +1134,8 @@ Six questions are still open, and the twenty-four ticked ones are settled. Of th
 - [x] Should "too few to judge" be decided per measure? 78239 averages 25 offenses a month but 295 calls, with 2,326 timed calls in the last 12 months. The page-level rule hides its waits and call outcomes.
 - [ ] What do the 17 names that wait on SAPD mean? Seven are readings of a short form and ten have no reading at all: the table is under "Plain names". Ask SAPD before launch. A reading still unconfirmed then goes back to the city's wording.
 - [ ] Does a brief that names suicide calls carry the 988 line? 78245's opening for October 2026 says "20 calls about a suicide in progress". Raised with the plain names and left for the owner.
+- [ ] Where does the site's history start? Under Screens this spec says "any month from January 2023", with flags from February 2024. The one command cannot build the 13 months before February 2024: the rule needs 13 months behind an edition, and the builder stops without them. Either those months get pages that judge nothing, with new words for that, or the history starts in February 2024 and this spec says so. Found by the first full run, November 29, 2026 (How it runs, "The one command").
+- [ ] What does a brief say when the city's files do not reach back 24 months? In the editions for February to November 2024, two lines on each of the 520 briefs lean on the 12 months before the last 12. The offenses by type are headed "Count, and change from the 12 months before" and show no change, and the row "Calls, 12 months" reads "no record". The words are the owner's. Found by the same run.
 - [x] The methods page: what did it raise that was the owner's to settle? Settled November 28 and 29, 2026, one question at a time: its dates line, how its examples are picked and worded in every month, two figures, one definition, and what waits for later. Each is under "The methods page".
 - [x] The questions page: what did it raise that was the owner's to settle? Settled November 28 and 29, 2026: its dates line, its link in a month with no flagged zip, how long an answer runs, and its copies, which wait. Each is under "The questions page", with the list of what its answers say that the site does not do yet.
 

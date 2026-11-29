@@ -12,6 +12,8 @@ pip install -r requirements.txt
 
 All police data comes from the city's query service at `https://data.sanantonio.gov/api/3/action/`.
 
+The monthly job does not use these. It pulls every table an edition needs in one go with `python -m sazips.pull <folder>`, or pulls and builds with `python -m sazips.job <folder>` (the spec, "The one command"). The scripts below stay for exploring one table or one zip at a time.
+
 | Script | Usage | What it fetches |
 | --- | --- | --- |
 | `fields.py` | `python scripts/fields.py` | Lists the portal's police datasets and their fields |
