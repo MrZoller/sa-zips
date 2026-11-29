@@ -6,7 +6,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
-- 203 of the 275 sentences have been needed so far. The rest are marked "not needed yet".
+- 205 of the 279 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -684,6 +684,12 @@ Not needed yet.
 
 78213, as measured on November 26, 2026: About 70% of the zip's area is inside San Antonio. The rest is Castle Hills and Balcones Heights.
 
+**The same, when under half a percent of the zip is: "about 1%" would overstate it.** `brief.map.inside.least`
+
+> Less than 1% of the zip's area is inside San Antonio. The rest is {rest}.
+
+Not needed yet.
+
 **Under the map, when all of the zip is inside San Antonio.** `brief.map.caption.whole`
 
 > Zip {zip} is shown in black, and all of it is inside San Antonio. The inset shows the whole city.
@@ -695,6 +701,12 @@ Not needed yet.
 > Zip {zip} is black where it is inside San Antonio, about {percent}% of its area. The hatched part is {rest}. What happens there is not counted here. The inset shows the whole city.
 
 78213, as measured on November 26, 2026: Zip 78213 is black where it is inside San Antonio, about 70% of its area. The hatched part is Castle Hills and Balcones Heights, which have their own police. What happens there is not counted here. The inset shows the whole city.
+
+**Under the map, when under half a percent of the zip is inside San Antonio.** `brief.map.caption.least`
+
+> Zip {zip} is black where it is inside San Antonio, less than 1% of its area. The hatched part is {rest}. What happens there is not counted here. The inset shows the whole city.
+
+Not needed yet.
 
 ## Brief, sentence 1: reported crime
 
@@ -953,6 +965,12 @@ Not needed yet.
 > Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, below the usual range of {low} to {high}.
 
 78249, October 2026: Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 298 offenses, below the usual range of 303 to 383.
+
+**Read aloud in place of the chart, when no month of the usual range had an offense.** `brief.reported.alt_none`
+
+> Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}. Usually none.
+
+78279, October 2026: Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 0 offenses. Usually none.
 
 **Under the chart, on every brief whose reported crime is not unusually high or low.** `brief.reported.caption`
 
@@ -1492,6 +1510,12 @@ Not needed yet.
 
 78288, July 2026: That is below this zip's usual range of 2 to 9, but counts this small swing too much to judge.
 
+**No offense in any of the 12 months of the usual range: "usually none", never a range of 0 to 0.** `small.range.none`
+
+> This zip usually has none, but counts this small swing too much to judge.
+
+78279, October 2026: This zip usually has none, but counts this small swing too much to judge.
+
 **One more offense than the same month last year.** `small.swing.more_one`
 
 > Last {month} had {year_ago}, and one more report would read as a {percent}% jump.
@@ -1832,6 +1856,7 @@ Parts that the sentences above are filled with.
 - `brief.text.title`: SA Zips brief · zip {zip} · {month}
 - `brief.text.where`: Where the figures stop: {inside}
 - `brief.text.crime`: Reported crime in {month}: {offenses}. Usual range {low} to {high}. {status}.
+- `brief.text.crime_none`: Reported crime in {month}: {offenses}. Usually none. {status}.
 - `brief.text.types`: Offenses by type over the last 12 months, with the 12 months before in brackets: {items}.
 - `brief.text.types_alone`: Offenses by type over the last 12 months: {items}.
 - `brief.text.type`: {name} {now} ({before})

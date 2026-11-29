@@ -366,7 +366,9 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     briefed = {key[0] for key in tables.waits.cells} if briefed is None else set(briefed)
     ui, zip_code, month = words.raw("ui"), b.zip_code, b.month
     page, name, year = ui["brief"], words.month(month), months.split(month)[0]
-    said = sentences.brief_page(words, b)
+    # Each chart of months starts two years back, or at the first month on file: what is said of it starts there too.
+    back = months.shift(month, -BRIEF_MONTHS)
+    said = sentences.brief_page(words, b, crime_from=max(tables.offenses.first, back), calls_from=max(tables.calls.first, back))
     address = f"{SITE}/{brief_address(zip_code, month)}"
     last_day = f"{month}-{months.days_in(month):02d}"
     v, wait, emergency = b.calls, b.waited.non_emergency, b.waited.emergency

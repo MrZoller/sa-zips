@@ -323,6 +323,8 @@ other = "Every kind with 50 calls has a row. From fewer, a share swings too much
 alt_inside = "Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, inside the usual range of {low} to {high}."
 alt_above = "Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, above the usual range of {low} to {high}."
 alt_below = "Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}, below the usual range of {low} to {high}."
+# Where none of the 12 months of the usual range had an offense: "Usually none", never a range of 0 to 0. Settled November 29, 2026.
+alt_none = "Reported offenses a day, by month, from {first} to {last}. {last} had {offenses}. Usually none."
 caption = "Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two black bars are {last_month} and {month}."
 # The two bars take the status's color when reported crime is unusually high or low, as on a receipt.
 caption_high = "Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before {last_month}. The two red bars are {last_month} and {month}."
@@ -468,11 +470,14 @@ alt_no_roads = "Map of zip {zip} and the zips around it."
 [brief.map.inside]
 whole = "All of the zip is inside San Antonio."
 part = "About {percent}% of the zip's area is inside San Antonio. The rest is {rest}."
+# Under half a percent: "about 1%" would overstate it. Settled November 29, 2026.
+least = "Less than 1% of the zip's area is inside San Antonio. The rest is {rest}."
 
 # Under the map.
 [brief.map.caption]
 whole = "Zip {zip} is shown in black, and all of it is inside San Antonio. The inset shows the whole city."
 part = "Zip {zip} is black where it is inside San Antonio, about {percent}% of its area. The hatched part is {rest}. What happens there is not counted here. The inset shows the whole city."
+least = "Zip {zip} is black where it is inside San Antonio, less than 1% of its area. The hatched part is {rest}. What happens there is not counted here. The inset shows the whole city."
 
 # What the rest of a zip is, inside those sentences. The first is listed after the cities' names where a plain list is wanted.
 [brief.map.rest]
@@ -486,6 +491,7 @@ and_outside = "{cities}, and land outside any city"
 title = "SA Zips brief · zip {zip} · {month}"
 where = "Where the figures stop: {inside}"
 crime = "Reported crime in {month}: {offenses}. Usual range {low} to {high}. {status}."
+crime_none = "Reported crime in {month}: {offenses}. Usually none. {status}."
 types = "Offenses by type over the last 12 months, with the 12 months before in brackets: {items}."
 # Where the city's files do not reach back to the 12 months before, the list has no brackets and does not promise any.
 types_alone = "Offenses by type over the last 12 months: {items}."
@@ -521,6 +527,8 @@ other = "San Antonio police recorded {count} offenses here in {month}."
 inside = "That is inside this zip's usual range of {low} to {high}, but counts this small swing too much to judge."
 above = "That is above this zip's usual range of {low} to {high}, but counts this small swing too much to judge."
 below = "That is below this zip's usual range of {low} to {high}, but counts this small swing too much to judge."
+# Where none of the 12 months of the usual range had an offense. Settled November 29, 2026.
+none = "This zip usually has none, but counts this small swing too much to judge."
 
 # How far a handful of reports moves a small count, shown with last year's figure.
 [small.swing]

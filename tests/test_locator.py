@@ -294,6 +294,19 @@ class TheWords(unittest.TestCase):
         self.assertIn("The hatched part is Hill Country Village and Hollywood Park, which have their own police, and land outside any city.",
                       said(covered(69.0, [("Hill Country Village", 18.0), ("Hollywood Park", 12.0)], 1.0)))
 
+    def test_under_half_a_percent_inside_is_less_than_one_percent(self):
+        # 78261 and 78263 are 0.44% and 0.15% inside San Antonio. "About 1%" was the least the sentence gave, and overstated both.
+        self.assertEqual((MEASURED["78261"].inside, MEASURED["78263"].inside), (0.44, 0.15))
+        self.assertEqual(sentences.inside(WORDS, MEASURED["78263"]).text,
+                         "Less than 1% of the zip's area is inside San Antonio. The rest is China Grove and land outside any city.")
+        self.assertEqual(sentences.locator_caption(WORDS, "78261", MEASURED["78261"]).text,
+                         "Zip 78261 is black where it is inside San Antonio, less than 1% of its area. The hatched part is land outside any city. "
+                         "What happens there is not counted here. The inset shows the whole city.")
+        # From half a percent it rounds to 1, and is said as before. No other zip with a map is under it.
+        self.assertTrue(sentences.inside(WORDS, covered(0.5, outside=99.5)).text.startswith("About 1% of the zip's area"))
+        self.assertTrue(sentences.inside(WORDS, MEASURED["78236"]).text.startswith("About 2% of the zip's area"))
+        self.assertEqual(sorted(zip_code for zip_code, c in MEASURED.items() if sentences.least(c.inside)), ["78261", "78263"])
+
     def test_in_place_of_the_map(self):
         alt = lambda zip_code, roads: " ".join(line.text for line in sentences.locator_alt(WORDS, zip_code, MEASURED[zip_code], roads))
         self.assertEqual(alt("78213", ["I-10", "Loop 410", "US 281"]),
