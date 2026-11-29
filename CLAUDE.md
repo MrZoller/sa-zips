@@ -4,7 +4,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 
 ## Where things are
 
-- `docs/spec.md` is the product spec and the source of truth. If code and the spec disagree, say so; do not pick one quietly.
+- `docs/spec.md` is the product spec and the source of truth. If code and the spec disagree, say so; do not pick one quietly. What is left before Version 1 is under its "Phases", as "The road to Version 1", in the order the pieces depend on each other: take the next step from there.
 - `docs/flag-rule-test.md` explains why "unusual" takes two months running.
 - `docs/type-and-city-tests.md` explains why a type needs 30 a month to be judged, and why a citywide move changes no zip's flag.
 - `docs/small-numbers-test.md` explains why a measure under 30 a month is judged by a chance check, and why the check stops at 30.
