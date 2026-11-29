@@ -270,7 +270,7 @@ A brief leaves an hour of the day blank when it has too few timed calls for a ty
 
 ## Screens and controls
 
-Every screen of the first version is mocked up. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections.
+Every screen of the first version is mocked up. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections. That means every page, with no exceptions: the owner settled it on November 28, 2026, when the methods page and the questions page were built from mockups that had none. Both carry it at the foot, under "How current this is", and About and Corrections get it when they are built.
 
 | Screen | What it holds | Status |
 | --- | --- | --- |
@@ -866,6 +866,36 @@ Decided November 28, 2026, by the owner: on a brief's chart of months, the two n
 - Navy on a short bar is close to black. The status marker and the caption carry the same thing in words.
 - No rule changed.
 
+### The methods page
+
+Built November 28, 2026, from its mockup, while the owner was away. Where the mockup had gone stale or left a gap, the page took the smallest step that was true and listed the choice. The owner settled each one on November 28 and 29, 2026, and each is dated below.
+
+- **One page, at `methods/`, written with the newest edition.** It says "51 today" and "Two examples from October", so its figures move with the newest month. It is the site's page, not a month's: the build writes it only with `--latest`, so rebuilding an older month cannot put that month's figures on it.
+- **An example opens its brief only when the site has it**, as a bordering zip on a brief's map does. The example is still the one the rule picks; without its brief it is shown with no link. A reviewer found this and the line above on the pull request, and both were right.
+- **Every figure comes from the tables**, through `sazips/methods.py`, and each is a test: 559,843 offenses and 6.58 million calls on file; about 3 calls in 100 with no zip; of the city's non-emergency calls in the 12 months, about 1 in 4 with no recorded arrival and about 3 in 10 started by an officer; 16 other cities, by name; 30 of the 51 judged zips with land outside San Antonio; February 2024 as the first month that can be judged. All of them matched the mockup.
+- **"About 8 of 51 zips land here every month by chance"** is the 51 judged zips times 2 in 13: a usual range is the lowest and highest of 12 months, so a level count lands outside it 2 months in 13.
+- **"About one zip every three months" is filled in too.** Decided November 28, 2026, by the owner. It is the rule test's chance figure: with nothing going on, the adopted rule flags a zip in about 1 month in 150, which is 0.3 flags a month among 51 zips (`docs/flag-rule-test.md`, and `scripts/flag_chance.py` draws it). The page divides 150 by the zips judged that month and spells the result, so it moves with the count in the line above it: "three" from 43 to 60 zips.
+- **"Above or below its usual range" is defined as the rule has it.** The mockup said "Outside the range this month, but not for two months running". A reviewer found that too narrow, and it was: a zip outside its range two months running, but not by two standard deviations both times, is also above or below and not flagged. In October that was 2 of the 9 such zips, 78205 and 78223. The owner chose on November 28, 2026: "Outside the range this month, but not by a wide margin two months running", in the words a brief and the questions page use for a flag. The mockup says the same. No other page had the narrow wording.
+- **Its fixed words are the mockup's, line for line.** They were read out of the mockup by script, not retyped. The lines with a figure are sentences like any other, in the catalogue with real examples.
+- **Both examples are picked by one rule.** Decided November 28, 2026, by the owner: of the zips that fit, the one with the most offenses that month. The first is a flagged zip, as in the front page's box. The second is a zip judged on reported crime that is one month outside its usual range, after a month inside it, and past its flag line. In October four zips fit the second, 78213, 78221, 78227 and 78230, and the rule picks 78227, with 311 offenses. The mockup had 78213, named by hand; `scripts/one-off/mock_example.py` drew 78227 on it from the tables. A flag line can sit inside the usual range, as 78227's does, at 10.6 against a range of 10.5 to 13.6: both tests must be met.
+- **A month shows the examples it has.** Decided November 28, 2026, by the owner. Of the 33 months the rule can judge, 20 have both examples, 11 have one and 2 have none: 13 had no flagged zip. With one example the heading reads "One example from March", and with none the heading and the block are left out, because there is nothing to show. A month with no flagged zip has no receipt for a zip either. Its receipt is the list of every zip, as on its front page, so "See a receipt" under "Check it yourself" becomes "See all 51 zips", in the front page's own words. The owner chose that the same day. The list has its address, /2026-10/zips, and is not built yet.
+- **The other side has the same sentences with one word changed.** The owner approved both the same day: "Two standard deviations above that average" for a zip that is unusually high, and "is above the usual range" for a zip a month above its range. Ten of the 33 months need one of them. A zip that fits neither example has no sentence, and the build refuses it.
+- **Figures that would read alike get a second decimal.** An example gives its figures per day to one decimal. In 4 of the 51 examples the 33 months show, a month then read the same as the line it is past: "above that average is 2.5. March came in at 2.5 a day". The owner chose on November 28, 2026: such an example, and only such an example, says every figure to two decimals, "is 2.49. March came in at 2.55 a day". Two decimals separate all four, and October's examples are not among them.
+- **A label gives way to stay on its bar.** The mockup's bars were drawn for October. Drawn for all 33 months at 320, 360 and 390 px, a month's label hung past the end of its bar in eight of them, and once the range's label ran up against the flag line's. Now the flag line's label sits at the end its line is nearer, the range's label keeps clear of it, a month's label is centred no nearer an end than half its width, and two months whose labels would touch share one. The band, the line and the marks stay where the figures put them, and October sits where it did. `scripts/check_examples.py` draws every month again and checks.
+- **The two examples are drawn from the engine.** Each bar runs to the nearest half an offense a day on each side, a quarter clear of what it shows. Four of the mockup's positions had been rounded by hand and were a tenth of a percent off; the mockup now has the tables' positions, and its one bare mark has the ring the others have.
+- **The page is dated.** Its mockup had no dates line. The owner chose on November 28, 2026: every page carries one. It sits at the foot, in the words the front page and a brief use, and the mockup has the same block.
+- **The page matches its mockup exactly**, words and pixels, but for the link to the code. Nothing overflows at 320, 360, 375 or 390 px.
+- **The mockup is now two boards on the canvas.** With eight names of each kind and its dates line it is 8,775 px tall, past the 8,000 the canvas shows, so it is cut at "Wait times" as the 78213 brief is cut at "Police calls". The whole mockup is still the file to edit and the one the built page is compared with.
+
+The last four questions the page raised, settled by the owner on November 29, 2026:
+
+| | What the page does | Settled |
+| --- | --- | --- |
+| Plain names | Every name, in the order of the site's own words, eight showing and the rest behind "Show all" | Kept. The mockup showed three of each, chosen by hand, and said the rest were still to come |
+| The code | No link | It stays off until the repository is public. The mockup says "[link to come]" |
+| What the page leaves unsaid | Nothing added | A later pass. Of the decisions made since the mockup, two could trip a reader: a change is a percent only from 30, and "calls reporting". Their entries need the owner's words |
+| Copies of the page | None | Later, with the text copies, data files and Spanish for the rest of the site |
+
 ### Built with
 
 Decided November 25, 2026.
@@ -985,7 +1015,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Six questions are still open, and the twenty-two ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. The two newest came with the plain names on November 28, 2026.
+Six questions are still open, and the twenty-three ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. Two came with the plain names on November 28, 2026.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -1015,6 +1045,7 @@ Six questions are still open, and the twenty-two ticked ones are settled. Of the
 - [x] Should "too few to judge" be decided per measure? 78239 averages 25 offenses a month but 295 calls, with 2,326 timed calls in the last 12 months. The page-level rule hides its waits and call outcomes.
 - [ ] What do the 17 names that wait on SAPD mean? Seven are readings of a short form and ten have no reading at all: the table is under "Plain names". Ask SAPD before launch. A reading still unconfirmed then goes back to the city's wording.
 - [ ] Does a brief that names suicide calls carry the 988 line? 78245's opening for October 2026 says "20 calls about a suicide in progress". Raised with the plain names and left for the owner.
+- [x] The methods page: what did it raise that was the owner's to settle? Settled November 28 and 29, 2026, one question at a time: its dates line, how its examples are picked and worded in every month, two figures, one definition, and what waits for later. Each is under "The methods page".
 
 ## Worked example: October 2026
 

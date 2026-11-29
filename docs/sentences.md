@@ -6,7 +6,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
-- 176 of the 248 sentences have been needed so far. The rest are marked "not needed yet".
+- 199 of the 271 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -1564,6 +1564,146 @@ Not needed yet.
 
 78284, October 2026: Police calls here are too few to judge as well.
 
+## Methods page: the lines with a figure in them
+
+**Where the numbers come from: the offenses file and how many offenses it holds.** `methods.data.offenses`
+
+> The city's SAPD Offenses file. One row is one offense listed in a police report. It holds {offenses} offenses since {first}.
+
+October 2026: The city's SAPD Offenses file. One row is one offense listed in a police report. It holds 559,843 offenses since January 2023.
+
+**The same for the calls file, in millions.** `methods.data.calls`
+
+> The city's SAPD Calls for Service file. One row is one call. It holds {calls} million calls since {first}.
+
+October 2026: The city's SAPD Calls for Service file. One row is one call. It holds 6.58 million calls since January 2023.
+
+**What is counted: zip codes only, with the share of calls that list no zip.** `methods.counted.zip`
+
+> The zip code is the only location in the city's files. There are no addresses on this site, and nothing about any person. About {no_zip} in 100 calls list no zip, and count only toward the city total.
+
+October 2026: The zip code is the only location in the city's files. There are no addresses on this site, and nothing about any person. About 3 in 100 calls list no zip, and count only toward the city total.
+
+**How a month is judged: one month outside the range, and how many zips land there by chance. That is 2 months in 13 of the zips judged.** `methods.judged.outside`
+
+> Outside the range this month, but not by a wide margin two months running. It is not flagged. About {by_chance} of {judged} zips land here every month by chance.
+
+October 2026: Outside the range this month, but not by a wide margin two months running. It is not flagged. About 8 of 51 zips land here every month by chance.
+
+**Too few to judge, with the site's line of 30 and the chance check's 1 in 1,000.** `methods.judged.few`
+
+> The zip averages fewer than {minimum} a month of that measure, and luck alone swings a count that small. It is called out only when luck would put the month that far out less than 1 time in {chance}. Otherwise the brief shows the total and the usual range, with no label.
+
+October 2026: The zip averages fewer than 30 a month of that measure, and luck alone swings a count that small. It is called out only when luck would put the month that far out less than 1 time in 1,000. Otherwise the brief shows the total and the usual range, with no label.
+
+**The heading over the two worked examples, with the month of the newest edition.** `methods.judged.examples`
+
+> Two examples from {month}
+
+October 2026: Two examples from October
+
+**The same heading in a month that has one example: no flagged zip, or no zip a month outside its range and past its flag line.** `methods.judged.one_example`
+
+> One example from {month}
+
+March 2026: One example from March
+
+**Under "Why two months": how often luck alone flags one of the zips judged, 150 divided by their number.** `methods.judged.why`
+
+> One month outside the range happens often by chance. Two in a row rarely does: about one zip every {months} months.
+
+October 2026: One month outside the range happens often by chance. Two in a row rarely does: about one zip every three months.
+
+**The fine print: how many zips the front page counts, and how many things a page calls out.** `methods.judged.front`
+
+> The front page counts only the zips judged on reported crime, {judged} today. Any page calls out at most {callouts} things.
+
+October 2026: The front page counts only the zips judged on reported crime, 51 today. Any page calls out at most three things.
+
+**The fine print: the first month on file, and the first month that can be judged.** `methods.judged.dates`
+
+> Every page gives the last day its records cover and the day they were pulled. The city's files start in {first}, so {first_judged} is the first month that can be judged.
+
+October 2026: Every page gives the last day its records cover and the day they were pulled. The city's files start in January 2023, so February 2024 is the first month that can be judged.
+
+**On an example's bar: the flag line, two standard deviations from the average on the side the month fell.** `methods.example.line`
+
+> Flag line, {line}
+
+78212, April 2026: Flag line, 9.9
+
+**On an example's bar: the usual range, per day.** `methods.example.usual`
+
+> Usual range, {low} to {high}
+
+78212, April 2026: Usual range, 8.0 to 9.8
+
+**Under an example's bar, when its two months sit close together: both in one label.** `methods.example.both`
+
+> {last_month} {last}, {month} {this}
+
+78212, April 2026: Mar 9.6, Apr 10.6
+
+**Under an example's bar, when its two months sit apart: one label under each.** `methods.example.one`
+
+> {month} {rate}
+
+78212, April 2026: Mar 9.6
+
+**Under the example of a zip that is unusually low.** `methods.example.low`
+
+> The 12 months before {last_month} ran from {low} to {high} offenses a day and averaged {average}. Two standard deviations below that average is {line}. {last_month} came in at {last} a day and {month} at {this}. Both are past the line, so the zip is flagged.
+
+78216, October 2026: The 12 months before September ran from 14.3 to 18.8 offenses a day and averaged 16.5. Two standard deviations below that average is 14.0. September came in at 12.9 a day and October at 13.3. Both are past the line, so the zip is flagged.
+
+**Under the example of a zip one month below its range and past the flag line, after a month inside it.** `methods.example.below`
+
+> {month}'s {this} offenses a day is below the usual range of {low} to {high}, and past the flag line of {line}. {last_month}, at {last}, was inside the range. That makes one month, not two, so it is not flagged.
+
+78227, October 2026: October's 10.0 offenses a day is below the usual range of 10.5 to 13.6, and past the flag line of 10.6. September, at 11.2, was inside the range. That makes one month, not two, so it is not flagged.
+
+**Under the example of a zip that is unusually high.** `methods.example.high`
+
+> The 12 months before {last_month} ran from {low} to {high} offenses a day and averaged {average}. Two standard deviations above that average is {line}. {last_month} came in at {last} a day and {month} at {this}. Both are past the line, so the zip is flagged.
+
+78225, April 2026: The 12 months before March ran from 1.96 to 2.52 offenses a day and averaged 2.17. Two standard deviations above that average is 2.49. March came in at 2.55 a day and April at 2.77. Both are past the line, so the zip is flagged.
+
+**Under the example of a zip one month above its range and past the flag line, after a month inside it.** `methods.example.above`
+
+> {month}'s {this} offenses a day is above the usual range of {low} to {high}, and past the flag line of {line}. {last_month}, at {last}, was inside the range. That makes one month, not two, so it is not flagged.
+
+78212, April 2026: April's 10.6 offenses a day is above the usual range of 8.0 to 9.8, and past the flag line of 9.9. March, at 9.6, was inside the range. That makes one month, not two, so it is not flagged.
+
+**Wait times: the calls that cannot be timed, as shares of the city's non-emergency calls over 12 months, and the two minimums.** `methods.waits.left`
+
+> Calls with no recorded arrival, about 1 in {no_arrival}, cannot be timed. Waits under four seconds, about {by_officer} in 10, are calls an officer started, and the city leaves those out too. Every brief says how many calls were timed. Waits appear once a zip has {needed} timed calls in the last 12 months, and for an hour of the day once it has {hourly}.
+
+October 2026: Calls with no recorded arrival, about 1 in 4, cannot be timed. Waits under four seconds, about 3 in 10, are calls an officer started, and the city leaves those out too. Every brief says how many calls were timed. Waits appear once a zip has 100 timed calls in the last 12 months, and for an hour of the day once it has 50.
+
+**How calls end: the minimum for a kind to have a row of its own.** `methods.outcomes.rows`
+
+> Each kind with at least {least} calls has its own row, and the smaller kinds are added together. Kinds that officers mostly start themselves, such as traffic stops, are listed apart.
+
+October 2026: Each kind with at least 50 calls has its own row, and the smaller kinds are added together. Kinds that officers mostly start themselves, such as traffic stops, are listed apart.
+
+**What is not covered: how many other cities hold part of a zip judged on reported crime.** `methods.notcovered.cities`
+
+> {Count} other cities touch these zips, and their police records are not in the city's files.
+
+October 2026: Sixteen other cities touch these zips, and their police records are not in the city's files.
+
+**Those cities, by name.** `methods.notcovered.names`
+
+> {names}.
+
+October 2026: Alamo Heights, Balcones Heights, Castle Hills, China Grove, Elmendorf, Helotes, Hill Country Village, Hollywood Park, Kirby, Leon Valley, Live Oak, Olmos Park, Shavano Park, Terrell Hills, Universal City and Windcrest.
+
+**How many of the zips judged on reported crime include land outside San Antonio.** `methods.notcovered.zips`
+
+> Of the {judged} zips judged on reported crime, {partly} include land outside San Antonio. Each of those briefs says so, and its map marks the part left out.
+
+October 2026: Of the 51 zips judged on reported crime, 30 include land outside San Antonio. Each of those briefs says so, and its map marks the part left out.
+
 ## Every page: the dates line
 
 **On every page.** `dates.records`
@@ -1713,7 +1853,7 @@ Parts that the sentences above are filled with.
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
 
-- Fixed text: 147 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Fixed text: 245 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering; Forcible sex offenses for Sex Offenses, Forcible; Weapons violations for Weapon Law Violations; Robbery for Robbery; Forgery and counterfeiting for Counterfeiting/Forgery; Pornography or obscene material for Pornography/Obscene Material; Stolen property for Stolen Property Offenses; Embezzlement for Embezzlement; Extortion or blackmail for Extortion/Blackmail; Animal cruelty for Animal Cruelty; Homicide for Homicide Offenses; Kidnapping or abduction for Kidnapping/Abduction; Arson for Arson; Prostitution for Prostitution Offenses; Human trafficking for Human Trafficking; Bribery for Bribery; Gambling for Gambling Offenses; Nonforcible sex offenses for Sex Offenses, Nonforcible.
 - Plain names for 149 of the city's kinds of call, so far: 911 hang-up for 911 Hang Up; Alarm for ALARMS; Checkpoint alarm for ALARMS CHECKPOINT; Fire alarm for ALARMS FIRE; Air operations area inspection for AOA INSPECTION; Arson response for ARSON RESPONSE; Assist EMS for ASSIST EMS; Assist law enforcement for ASSIST LEO; Assist an outside agency for ASSIST OUTSIDE AGENCY; Abandoned vehicle for Abandoned Vehicle; Major crash for Accident Major; Major crash involving an officer for Accident Major Officer; Minor crash for Accident Minor; Minor crash involving an officer for Accident Minor Officer; Crash on private property for Accident Private Property; Animal bite for Animal Bite; Animal bite in progress for Animal Bite in Progress; Animal related for Animal Related; Assault for Assault; Assault in progress for Assault In Progress; Assist the public for Assist the Public; Automatic crash alert for Automatic Crash Alert; Burglary for Burglary; Burglary in progress for Burglary (In Progress); Burglar alarm for Burglary Alarm; Vehicle break-in for Burglary Vehicle; Vehicle break-in in progress for Burglary Vehicle In Progress; C-ordinance violation for C-Ordinance Viol; Crisis Response Team follow-up for CRT Follow Up; Child locked in a vehicle for Child Locked in Vehicle; Crime plan, high visibility for Crime Plan - High Visibility; Crime plan, proactive for Crime Plan - Proactive; Criminal mischief for Criminal Mischief; Criminal mischief in progress for Criminal Mischief In Progres; Stabbing or cutting for Cutting; Stabbing or cutting in progress for Cutting In Progress; Death for DOA; DWI for DWI; Disturbance for Disturbance; Disturbance with a gun for Disturbance (Gun Involved); Disturbance with a knife for Disturbance (Knife Involved); Barking dog for Disturbance Barking Dog; Disturbance, Child Protective Services for Disturbance Child Protect Serv; Family disturbance for Disturbance Family; Family disturbance with a gun for Disturbance Family Gun Inv; Family disturbance with a knife for Disturbance Family Knife Inv; Fireworks for Disturbance Fireworks; Loud music for Disturbance Loud Music; Neighbor disturbance for Disturbance Neighbor; Neighbor disturbance with a gun for Disturbance Neighbor Gun Inv; Neighbor disturbance with a knife for Disturbance Neighbor Knife In; Drowning for Drowning; Drunk person for Drunk; Family violence for Family Violence; Family violence with a gun for Family Violence Gun Inv; Family violence with a knife for Family Violence Knife Inv; Fight for Fight; Fight with a gun for Fight Gun Involved; Fight with a knife for Fight Knife Involved; Fire for Fire; Grass fire for Fire Only-Grass; Forgery for Forgery; Forgery in progress for Forgery In Progress; Graffiti in progress for Graffiti In Progress; High water for High Water; High-water rescue for High Water Rescue; Holdup alarm in progress for Holdup Alarm In Progress; Home holdup alarm in progress for Holdup Alarm Res In Progress; Homeless camp for Homeless Camp; Homeless related for Homeless Related; Homeless welfare check for Homeless Welfare Check; Identity theft for ID Theft; Perimeter inspection for INSPECTION PERIMETER; Primary gate inspection for INSPECTION PRIM GATE; Random ID inspection for INSPECTION RANDOM ID; Information for Information; Injured or sick person for Injured/Sick Person; Internet predator for Internet Predator; K-9 sweep for K9 SWEEP; Lewd conduct for Lewd Conduct; Liquor law violation for Liquor Law Violation; Mental health disturbance for Mental Health Disturbance; Mental health, in progress for Mental Health In Progress; Mental health, routine for Mental Health Routine; Miscellaneous for Miscellaneous; Missing person, endangered for Missing Person - Endangered; Missing person or runaway for Missing Person/Runaway; Move to another location for Move to Another Location; Drugs for Narcotic Laws; Officer or EMS in trouble in progress for Officer EMS In Trouble in Pro; Officer in trouble in progress for Officer In Trouble In Progres; On-site activity for On Site Activity; Ordinance violation for Ordinance Violation; Overdose for Overdose; Overdose in progress for Overdose In Progress; Parking inspection for PARKING INSPECTION; Panhandling for Panhandler; Patrol-by for Patrol By; Prisoner transport for Prisoner Transport; Found property for Property Found; Lost property for Property Lost; Prowler for Prowler; Rape for Rape; Rape in progress for Rape In Progress; Recovered stolen property for Recovered Stolen Property; Robbery for Robbery; Robbery in progress for Robbery In Progress; Robbery of a person for Robbery of Individual; Robbery of a person in progress for Robbery of Individual Progres; SAPD emergency call for SAPD Call - Emerg; SAPD non-emergency call for SAPD Call - NonEmerg; Security breach for SECURITY BREACH; Security violation for SECURITY VIOLATION; SWAT for SWAT; Sexual offense against a child for Sexual Offense-Child; Shooting for Shooting; Shooting in progress for Shooting In Progress; Shoplifting for Shoplifting; Shoplifting in progress for Shoplifting In Progress; Shots fired or heard for Shot Fired/Heard; Shots fired, just occurred for Shots Fired Just Occurred; Suicide for Suicide; Suicide in progress for Suicide In Progress; Suspicious person for Suspicious Person; Suspicious person with a gun for Suspicious Person with Gun; Suspicious person with a knife for Suspicious Person with Knife; Suspicious vehicle for Suspicious Vehicle; Suspicious vehicle with a gun for Suspicious Vehicle with Gun; Terminal inspection for TERMINAL INSPECTION; Theft for Theft; Theft in progress for Theft In Progress; Stolen vehicle for Theft of Vehicle; Vehicle theft in progress for Theft of Vehicle In Progress; Bomb threat with a device for Threat - Bomb with Device; Threats for Threats; Bomb threat for Threats Bomb; Bomb threat in progress for Threats Bomb In Progress; Traffic related for Traffic Related; Traffic stop for Traffic Stop; Traffic violation for Traffic Violation; Vice for Vice; Sex offender registration violation for Violation Sex Off Reg; Protective order violation for Violation of Protective Order; Visitation violation for Visitation Violation; Weather related for WEATHER RELATED; Wanted person for Wanted Person; Weapons for Weapons; Welfare check for Welfare Check; Wrong-way driver for Wrong Way Driver.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.

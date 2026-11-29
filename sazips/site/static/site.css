@@ -302,10 +302,61 @@ a.button:hover { color: var(--paper); }
 .beside .line:last-child { border-bottom: 1px solid var(--hairline); }
 .beside .line .here { font-family: var(--display); font-weight: 600; }
 
+/* ---------------------------------------------------------------- methods */
+.column.reference { gap: 26px; }
+.page-kicker { padding-top: 4px; }
+.lead { margin: 0; font-style: italic; font-size: 17px; line-height: 1.4; }
+.toc { display: flex; flex-direction: column; gap: 2px; }
+.toc-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; font-family: var(--label); font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.link-row { display: flex; flex-wrap: wrap; gap: 0 18px; font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.toc-links a, .link-row a { display: flex; align-items: center; min-height: 44px; }
+
+/* A term and what it means, one under the other, with a hairline between entries */
+.entries { display: flex; flex-direction: column; }
+.entry { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.entry:first-child { padding-top: 0; }
+.entry:last-child { padding-bottom: 0; border-bottom: 0; }
+.term { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.2; }
+.term.marked { display: flex; align-items: center; gap: 9px; }
+.term .swatch { flex: none; }
+.swatch.ink { border-radius: 50%; background: var(--ink); }
+.swatch.ring { border-radius: 50%; border: 2px solid var(--ink); }
+.kicker.low { color: var(--navy); }
+.kicker.high { color: var(--red-text); }
+
+/* A worked example: the range bar, with the flag line across it and both months marked */
+.example { margin: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--hairline); padding-top: 12px; }
+.line-bar { position: relative; height: 64px; font-family: var(--label); font-size: 12px; line-height: 1.2; font-weight: 500; color: var(--ink-soft); }
+.line-bar span { position: absolute; white-space: nowrap; }
+.line-bar .at-start { left: 0; top: 0; }
+.line-bar .at-end { right: 0; top: 0; }
+.line-bar .over { top: 0; transform: translateX(-50%); }
+.line-bar .range-axis { top: 30px; }
+.line-bar .range-band { top: 28px; }
+.line-bar .flag-line { position: absolute; top: 17px; height: 27px; border-left: 1px solid var(--ink); }
+.line-bar .range-mark { top: 25px; }
+.line-bar .under { top: 49px; font-weight: 700; color: var(--ink); transform: translateX(-50%); }
+.line-bar .under.left { left: 0; transform: none; }
+.line-bar .under.right { right: 0; transform: none; }
+.line-bar .under.low { color: var(--navy); }
+.line-bar .under.high { color: var(--red-text); }
+
+/* Two columns: what the site says, and the city's own label */
+.section h3.close { margin-top: 4px; }
+.pairs { display: flex; flex-direction: column; border-bottom: 1px solid var(--hairline); }
+.pairs .head, .pairs .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; column-gap: 12px; }
+.pairs.names .head, .pairs.names .row { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); }
+.pairs .head { padding: 0 0 6px; font-family: var(--label); font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.pairs .row { padding: 10px 0; border-top: 1px solid var(--hairline); }
+.pairs .says { font-size: 18px; line-height: 1.3; }
+.pairs .city { font-family: var(--label); font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--ink-soft); }
+.note-box { background: var(--fill); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+
 /* On paper: no buttons and no navigation; the dates, the source and the page's address stay. */
 @media print {
   .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report, .show-all { display: none; }
   .fold .more { display: flex !important; }
+  .pairs.fold .more { display: grid !important; }
   .page { padding: 0; }
   a { text-decoration: none; }
   .foot::after, .footer::after { content: attr(data-address); display: block; }

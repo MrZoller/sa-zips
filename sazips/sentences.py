@@ -18,6 +18,8 @@ from fractions import Fraction
 from pathlib import Path
 
 from . import months, rules
+from . import outcomes as outcomes_module
+from . import waits as waits_module
 from .brief import PERCENT_FROM, in_percent
 from .kinds import called_out
 from .edition import Edition
@@ -47,10 +49,12 @@ def percent(this: int, base: int) -> int:
     return int(Fraction(abs(this - base) * 100, base) + Fraction(1, 2))
 
 
-def rate(value: Fraction) -> str:
-    """A count per day with one decimal, halves rounded up: "13.3"."""
-    tenths = int(Fraction(value) * 10 + Fraction(1, 2))
-    return f"{tenths // 10}.{tenths % 10}"
+def rate(value, places: int = 1) -> str:
+    """A count per day, halves rounded up: "13.3". It has one decimal everywhere but in a methods example whose
+    figures would read alike at one (`methods.Example.places`)."""
+    scale = 10 ** places
+    whole = int(Fraction(value) * scale + Fraction(1, 2))
+    return f"{whole // scale}.{whole % scale:0{places}d}"
 
 
 def minutes(seconds: int) -> int:
@@ -92,6 +96,11 @@ class Words:
     def count(self, n: int) -> str:
         """A count of zips, kinds or months: a word up to ten, digits beyond."""
         words = self.raw("numbers.words")
+        return words[n] if 0 <= n < len(words) else self.number(n)
+
+    def spelled(self, n: int) -> str:
+        """A count that opens a sentence, as a word up to twenty: "sixteen". Digits beyond."""
+        words = self.raw("numbers.words") + self.raw("numbers.teens")
         return words[n] if 0 <= n < len(words) else self.number(n)
 
     def month(self, month: str) -> str:
@@ -424,6 +433,60 @@ def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, addr
               t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
               said["source"].text, "", t["address"].format(address=address)]
     return "\n".join(lines) + "\n"
+
+
+# --------------------------------------------------------------------- methods
+
+def methods_example(words: Words, example) -> dict:
+    """One worked example on the methods page: the labels on its bar and the paragraph under it. `example` is a methods.Example.
+
+    The paragraph is written for a flagged zip, unusually low or unusually high, and for a zip a single month outside
+    its range and past its flag line, below or above. Nothing else is an example, and wording is the owner's to write.
+    """
+    v = example.verdict
+    short = words.raw("months.short.names")
+    name = lambda month: short[months.split(month)[1] - 1]
+    said = lambda value: rate(value, example.places)       # one decimal, or more where two figures would read alike
+    this, last = said(example.per_day(v.this)), said(example.per_day(v.last))
+    fields = {"low": said(v.low_per_day), "high": said(v.high_per_day), "average": said(v.average_per_day), "line": said(example.line_per_day),
+              "this": this, "last": last, "month": words.month(v.this.month), "last_month": words.month(v.last.month)}
+    if v.flagged:
+        key = v.status      # unusually low or unusually high: both months past the line
+    elif example.one_month_out:
+        key = v.status      # below or above its range and past the flag line this month, and inside the range last month
+    else:
+        raise ValueError(f"the methods page has no wording for an example that is {v.status} after a month {v.last.side} its range")
+    return {"line": words.line("methods.example.line", line=fields["line"]), "usual": words.line("methods.example.usual", low=fields["low"], high=fields["high"]),
+            "both": words.line("methods.example.both", last_month=name(v.last.month), last=last, month=name(v.this.month), this=this),
+            "this": words.line("methods.example.one", month=name(v.this.month), rate=this), "last": words.line("methods.example.one", month=name(v.last.month), rate=last),
+            "said": words.line(f"methods.example.{key}", **fields)}
+
+
+def methods(words: Words, f) -> dict:
+    """The methods page's lines that carry a figure. `f` is a methods.Facts: every figure here comes from the tables."""
+    first = words.month_year(f.first)
+    whole = lambda value: int(value + Fraction(1, 2))
+    between = f.months_a_flag
+    if between < 2:     # "about one zip every one months": with this many zips judged the sentence needs other words
+        raise ValueError(f"the methods page has no wording for a flag by chance every {between} month among {f.judged} zips")
+    return {
+        "offenses": words.line("methods.data.offenses", offenses=words.number(f.offenses), first=first),
+        "calls": words.line("methods.data.calls", calls=f"{f.calls / 1_000_000:.2f}", first=first),
+        "zip": words.line("methods.counted.zip", no_zip=whole(f.no_zip * 100)),
+        "outside": words.line("methods.judged.outside", by_chance=f.by_chance, judged=f.judged),
+        "why": words.line("methods.judged.why", months=words.spelled(between)),
+        "few": words.line("methods.judged.few", minimum=rules.MINIMUM, chance=words.number(rules.CHANCE.denominator)),
+        "front": words.line("methods.judged.front", judged=f.judged, callouts=words.count(CALLOUTS)),
+        "dates": words.line("methods.judged.dates", first=first, first_judged=words.month_year(f.first_judged)),
+        "left": words.line("methods.waits.left", no_arrival=whole(1 / f.no_arrival), by_officer=whole(f.by_officer * 10),
+                           needed=waits_module.ENOUGH, hourly=waits_module.ENOUGH_IN_AN_HOUR),
+        "rows": words.line("methods.outcomes.rows", least=outcomes_module.ENOUGH),
+        "cities": words.line("methods.notcovered.cities", Count=capital(words.spelled(len(f.cities)))),
+        "names": words.line("methods.notcovered.names", names=words.listed(f.cities)),
+        "zips": words.line("methods.notcovered.zips", judged=f.judged, partly=f.partly),
+        # The heading over the worked examples says how many the month has. A month with none has no heading.
+        **({"examples": words.line(f"methods.judged.{'examples' if len(f.examples) == 2 else 'one_example'}", month=words.month(f.month))} if f.examples else {}),
+    }
 
 
 # ----------------------------------------------------------------------- brief

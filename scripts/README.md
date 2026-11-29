@@ -59,7 +59,7 @@ python scripts/fetch_zip.py data/small 78239
 
 ## Testing the flag rule
 
-`flag_test.py`, `flag_null.py` and `flag_fixes.py` are the test written up in [`docs/flag-rule-test.md`](../docs/flag-rule-test.md). Run them in that order; the second reads what the first writes.
+`flag_test.py`, `flag_null.py` and `flag_fixes.py` are the test written up in [`docs/flag-rule-test.md`](../docs/flag-rule-test.md). Run them in that order; the second reads what the first writes. `flag_chance.py` draws how often luck alone flags a zip under the adopted rule, the figure behind the methods page's "about one zip every three months". It needs numpy and no data.
 
 ## Testing the type minimum and the citywide check
 
@@ -88,6 +88,7 @@ python scripts/citywide_check_test.py tests/fixtures/counts-2026-11-25/offenses.
 | Script | Usage | What it does |
 | --- | --- | --- |
 | `compare_page.py` | `compare_page.py <built.html> <mockup board> [--without <selector> ...]` | Draws a built page and its mockup 390px wide, compares the words line by line, and writes the two side by side with every differing pixel marked, in `work/compare/`. `--without` takes a part of the mockup that is not built yet off it first |
+| `check_examples.py` | `check_examples.py <built site> <folder>` | Draws the methods page's worked examples for every month the rule can judge, at 320, 360 and 390 px, and reports a label that hangs off its bar or touches the one beside it. The mockup shows one month; the examples move every month. Run it after changing `build.example_bar`, the example's template or its styles. Needs playwright and Chrome via `CHROME=/path`. |
 | `make_zip_shapes.py` | `make_zip_shapes.py <zips.geojson> sazips/site/data/zip_shapes.json` | Turns Census zip shapes, fetched by `fetch_geo.py`, into the small file the front page's map is drawn from |
 
 ## Maps
@@ -123,6 +124,8 @@ These ran once and will not run again as they stand.
 - `receipt_types.py` brought the receipt mockup's "What drove it" in line with the built page: every type that averages 30 a month, and a sentence from the templates.
 - `mock_small_numbers.py` reworded the mockups that said a measure under 30 a month is never called out, brought three lines of the methods mockup up to date, and took three sample rows of plain names off it to stay inside the canvas.
 - `mock_list_and_hours.py` rewrote two sections of both brief mockups from the pinned call tables: the list of kinds of call, folded after eight rows, and the chart of waits by hour, with the slowest hour in ink.
+- `mock_names.py` rewrote the "Plain names" section of the methods mockup from the names the site holds: the first eight of each kind, and the button that opens the rest. It can be run again.
+- `mock_example.py` redrew the second worked example on the methods mockup from the tables, when the owner chose a rule for it: 78227 for October 2026, in place of 78213. It can be run again.
 - `mock_locator.py` wrote the map and the line on police coverage on both brief mockups from the page builder: every bordering zip named, every other city named in words, and one wording for both. It can be run again, and was on November 27, 2026, when a link's tap area stopped being 44px square.
 - `mock_reported_crime.py` wrote the section on reported crime on both brief mockups from the page builder's figures: every type of offense behind the fold, the lists on 78239, and the button to the month's records. It can be run again.
 - `mock_police_calls.py` gave the 78213 brief mockup's section on calls the layout of 78239's: headed "Police calls", with the month's totals over the chart. It can be run again.

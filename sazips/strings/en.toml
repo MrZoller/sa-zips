@@ -12,6 +12,8 @@
 # Counts of zips, kinds and months from zero to ten are written as words.
 # Counts of records are always digits.
 words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+# Eleven to twenty, for a count that opens a sentence: "Sixteen other cities touch these zips".
+teens = ["eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
 
 [months]
 names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -1313,3 +1315,216 @@ city = "The city's own view"
 city_text = "The city's Police Response Dashboard draws on the same two files, and on arrest reports."
 city_link = "Open the city's dashboard"
 ai = "For an AI assistant"
+
+# -------------------------------------------------------------------- methods
+# The methods page. Its fixed words are under ui.methods; the lines here carry a figure, and each figure comes from
+# the tables through sazips/methods.py. docs/spec.md, "The methods page".
+
+[methods.data]
+offenses = "The city's SAPD Offenses file. One row is one offense listed in a police report. It holds {offenses} offenses since {first}."
+calls = "The city's SAPD Calls for Service file. One row is one call. It holds {calls} million calls since {first}."
+
+[methods.counted]
+zip = "The zip code is the only location in the city's files. There are no addresses on this site, and nothing about any person. About {no_zip} in 100 calls list no zip, and count only toward the city total."
+
+[methods.judged]
+# A zip is above or below its range when it is outside this month and not flagged: last month was inside, or the two months were not both two
+# standard deviations out. "By a wide margin" is how a brief and the questions page say that. Approved November 28, 2026.
+outside = "Outside the range this month, but not by a wide margin two months running. It is not flagged. About {by_chance} of {judged} zips land here every month by chance."
+few = "The zip averages fewer than {minimum} a month of that measure, and luck alone swings a count that small. It is called out only when luck would put the month that far out less than 1 time in {chance}. Otherwise the brief shows the total and the usual range, with no label."
+examples = "Two examples from {month}"
+# A month with no flagged zip, or with no zip a month outside its range and past its flag line, has one example. Approved November 28, 2026.
+one_example = "One example from {month}"
+# {months} is 150 divided by the zips judged, spelled out: luck alone flags a zip in about 1 month in 150 (methods.FLAGGED_BY_CHANCE).
+why = "One month outside the range happens often by chance. Two in a row rarely does: about one zip every {months} months."
+front = "The front page counts only the zips judged on reported crime, {judged} today. Any page calls out at most {callouts} things."
+dates = "Every page gives the last day its records cover and the day they were pulled. The city's files start in {first}, so {first_judged} is the first month that can be judged."
+
+[methods.example]
+line = "Flag line, {line}"
+usual = "Usual range, {low} to {high}"
+both = "{last_month} {last}, {month} {this}"
+one = "{month} {rate}"
+low = "The 12 months before {last_month} ran from {low} to {high} offenses a day and averaged {average}. Two standard deviations below that average is {line}. {last_month} came in at {last} a day and {month} at {this}. Both are past the line, so the zip is flagged."
+below = "{month}'s {this} offenses a day is below the usual range of {low} to {high}, and past the flag line of {line}. {last_month}, at {last}, was inside the range. That makes one month, not two, so it is not flagged."
+# The same two sentences for the other side, each with one word changed. Approved November 28, 2026.
+high = "The 12 months before {last_month} ran from {low} to {high} offenses a day and averaged {average}. Two standard deviations above that average is {line}. {last_month} came in at {last} a day and {month} at {this}. Both are past the line, so the zip is flagged."
+above = "{month}'s {this} offenses a day is above the usual range of {low} to {high}, and past the flag line of {line}. {last_month}, at {last}, was inside the range. That makes one month, not two, so it is not flagged."
+
+[methods.waits]
+left = "Calls with no recorded arrival, about 1 in {no_arrival}, cannot be timed. Waits under four seconds, about {by_officer} in 10, are calls an officer started, and the city leaves those out too. Every brief says how many calls were timed. Waits appear once a zip has {needed} timed calls in the last 12 months, and for an hour of the day once it has {hourly}."
+
+[methods.outcomes]
+rows = "Each kind with at least {least} calls has its own row, and the smaller kinds are added together. Kinds that officers mostly start themselves, such as traffic stops, are listed apart."
+
+[methods.notcovered]
+cities = "{Count} other cities touch these zips, and their police records are not in the city's files."
+names = "{names}."
+zips = "Of the {judged} zips judged on reported crime, {partly} include land outside San Antonio. Each of those briefs says so, and its map marks the part left out."
+
+# The methods page's fixed words: headings, definitions and links.
+
+[ui.methods]
+title = "Methods | SA Zips"
+kicker = "Methods"
+headline = "How SA Zips counts, compares and flags."
+lead = "The same rules run on every zip, every month. Here they are in full."
+on_this_page = "On this page"
+says = "SA Zips says"
+label = "The city's label"
+
+[ui.methods.contents]
+data = "The data"
+counted = "What is counted"
+judged = "Judging a month"
+waits = "Wait times"
+outcomes = "How calls end"
+notcovered = "Not covered"
+limits = "Known limits"
+names = "Plain names"
+
+[ui.methods.data]
+heading = "Where the numbers come from"
+intro = "Everything here comes from two files the City of San Antonio publishes on its open data site."
+offenses = "Reported crime"
+calls = "Police calls"
+after = "The city adds each month after it ends. SA Zips pulls both files then and keeps a dated copy of every pull, so any past figure can be rebuilt."
+offenses_link = "Offenses file at the city"
+calls_link = "Calls file at the city"
+
+[ui.methods.counted]
+heading = "What is counted"
+zip = "Zip codes only"
+
+[ui.methods.counted.month]
+term = "A month"
+text = "A calendar month. Offenses go by the date of the report, and calls by the date of the call. Months are compared per day, so a short February is not marked low, and each brief shows the usual range for a month of that length."
+
+[ui.methods.counted.offenses]
+term = "Offenses, not reports"
+text = "One police report can list several offenses. SA Zips counts each offense, which is how the city totals them."
+
+[ui.methods.counted.calls]
+term = "Calls are not crimes"
+text = "A call for service is not a crime. Many calls are hang-ups, alarms or welfare checks. Calls and reported crime are kept apart on every page."
+
+[ui.methods.counted.areas]
+term = "Patrol areas"
+text = "The words after a zip name the police patrol area on most of its records in the last 12 months, and a second area when it is on a fifth or more. The city's files call these service areas, and call Northwest \"Prue\"."
+
+[ui.methods.judged]
+heading = "How a month is judged"
+intro = "Each zip is measured against its own past year. Zips are never ranked against each other, and a zip is compared with the city only by how much each changed."
+outside = "Above or below its usual range"
+high = "Unusually high"
+low = "Unusually low"
+flagged = "Outside the range this month and last month, on the same side, and at least two standard deviations from the 12-month average both times."
+few = "Too few to judge"
+each = "Reported crime and calls are each judged on their own, and so is each kind of offense or call."
+fine = "The fine print"
+receipt = "See its receipt"
+brief = "See its brief"
+
+[ui.methods.judged.range]
+term = "Usual range"
+text = "The lowest and the highest of the 12 months before last month. This month and last month are both measured against it."
+
+[ui.methods.judged.inside]
+term = "Inside its usual range"
+text = "Between those two numbers. Most months are."
+
+[ui.methods.judged.why]
+term = "Why two months"
+
+[ui.methods.judged.deviation]
+term = "Standard deviation"
+text = "A measure of how much the 12 months vary. SA Zips uses the sample form, which divides by 11."
+
+[ui.methods.judged.city]
+term = "The city goes first"
+text = "The city total is tested by the same rule before any zip. If the city is outside its usual range, the front page says so once. Zip flags do not change."
+
+[ui.methods.judged.front]
+term = "The front page and callouts"
+
+[ui.methods.judged.dates]
+term = "Dates and the first month"
+
+[ui.methods.waits]
+heading = "Wait times"
+intro = "A wait runs from 911 pickup to the first officer arriving."
+left = "Calls left out"
+
+[ui.methods.waits.typical]
+term = "Typical wait"
+text = "The median. Half of calls waited less, and half waited longer. Briefs also give the wait that 3 in 4 calls and 9 in 10 calls came in under, and the share that waited more than an hour."
+
+[ui.methods.waits.emergency]
+term = "Emergency calls"
+text = "The city's file marks each call emergency or non-emergency. Emergency calls are rare in any one zip, so they get a typical wait and a count, and nothing finer. The city's own figure comes from all of its timed calls together, not from averaging the zips."
+
+[ui.methods.outcomes]
+heading = "How calls end"
+intro = "The city's file gives nearly every call one of three endings."
+nor_heading = "What NOR means"
+nor = "NOR is the city's label for No Official Report. The officer wrote no report and closed the call with a short code."
+
+[ui.methods.outcomes.endings]
+report = "Report written"
+none = "No report"
+cancelled = "Cancelled"
+
+[ui.methods.outcomes.city]
+report = "Cleared"
+none = "NOR"
+cancelled = "Cancelled Call"
+
+[ui.methods.notcovered]
+heading = "What is not covered"
+intro = "These are San Antonio Police records only."
+cities = "Other cities"
+
+[ui.methods.notcovered.outside]
+term = "Land outside any city"
+text = "Taken to be county land and military bases, which other agencies serve. SA Zips has not checked each area."
+
+[ui.methods.notcovered.other]
+term = "Other police inside the city"
+text = "Campus police and similar forces keep their own records. Those are not here."
+
+[ui.methods.limits]
+heading = "Known limits"
+
+[ui.methods.limits.reported]
+term = "Reported, not proven"
+text = "An offense report records a possible crime as first written up. It is not a conviction, and crime that nobody reports is not counted."
+
+[ui.methods.limits.fbi]
+term = "Not the FBI's totals"
+text = "These totals differ from the official counts San Antonio police send to the FBI."
+
+[ui.methods.limits.change]
+term = "Recent months change"
+text = "The city can change any month at any time. When a figure already published here changes, the change goes in the corrections log."
+
+[ui.methods.limits.places]
+term = "Hospitals and substations"
+text = "Many reports are taken at hospitals and police substations. A zip that has one can show reports of things that happened somewhere else."
+
+[ui.methods.names]
+heading = "Plain names"
+intro = "Briefs use plain words in place of the city's labels."
+offenses = "Offenses"
+calls = "Calls"
+
+[ui.methods.check]
+heading = "Check it yourself"
+text = "Every flagged number has a receipt. It shows the months behind the number, the rule that flagged it, and a link to the same records on the city's site."
+receipt = "See a receipt"
+code = "The code"
+corrections = "Corrections log"
+
+[ui.methods.foot]
+# Every page is dated. The methods page states figures as of a pull, so it says which, in the words every page uses.
+current = "How current this is"
+source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. Independent, not affiliated with the City of San Antonio."

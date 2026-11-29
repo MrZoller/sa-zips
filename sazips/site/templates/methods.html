@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ page.headline }} {{ page.lead }}">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+<noscript><style>.fold .more { display: grid !important; } .show-all { display: none; }</style></noscript>
+</head>
+<body>
+{% macro entries(rows, small=false) %}<div class="entries">
+{% for row in rows %}<div class="entry"><span class="{{ 'label' if small else 'term' }}">{{ row.term }}</span><span class="body">{{ row.text }}</span>{% if row.listed is defined %}<span class="caption">{{ row.listed }}</span>{% endif %}</div>
+{% endfor %}</div>{% endmacro %}
+{% macro pairs(rows, kind="", fold="") %}<div class="pairs{% if kind %} {{ kind }}{% endif %}{% if fold %} fold{% endif %}"{% if fold %} id="{{ fold }}"{% endif %}>
+<div class="head"><span>{{ page.says }}</span><span>{{ page.label }}</span></div>
+{% for row in rows %}<div class="row{% if row.more is defined and row.more %} more{% endif %}"><span class="says">{{ row.says }}</span><span class="city">{{ row.city }}</span></div>
+{% endfor %}</div>{% endmacro %}
+<div class="page">
+<div class="column reference">
+
+<header class="stack">
+<div class="strip"><a class="home" href="{{ home }}"><svg width="20" height="20" viewBox="0 0 512 512" aria-hidden="true">{{ postmark | safe }}</svg>{{ ui.site.name }}</a><a href="{{ other_language.href }}" lang="{{ other_language.code }}" hreflang="{{ other_language.code }}">{{ other_language.label }}</a></div>
+<div class="kicker red page-kicker">{{ page.kicker }}</div>
+<h1 class="headline">{{ page.headline }}</h1>
+<p class="lead">{{ page.lead }}</p>
+<div class="double-rule"></div>
+</header>
+
+<nav class="toc" aria-label="{{ page.on_this_page }}">
+<div class="label">{{ page.on_this_page }}</div>
+<div class="toc-links">{% for link in contents %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</div>
+</nav>
+
+<section class="section" id="data">
+<h2>{{ page.data.heading }}</h2>
+<p class="body">{{ page.data.intro }}</p>
+{{ entries(data.entries) }}
+<p class="body">{{ page.data.after }}</p>
+<div class="link-row">{% for link in data.links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</div>
+</section>
+
+<section class="section" id="counted">
+<h2>{{ page.counted.heading }}</h2>
+{{ entries(counted) }}
+</section>
+
+<section class="section" id="judged">
+<h2>{{ page.judged.heading }}</h2>
+<p class="body">{{ page.judged.intro }}</p>
+<div class="entries">
+<div class="entry"><span class="term">{{ judged.range.term }}</span><span class="body">{{ judged.range.text }}</span></div>
+<div class="entry"><span class="term marked"><span class="swatch ink" aria-hidden="true"></span>{{ judged.inside.term }}</span><span class="body">{{ judged.inside.text }}</span></div>
+<div class="entry"><span class="term marked"><span class="swatch ink" aria-hidden="true"></span>{{ page.judged.outside }}</span><span class="body">{{ judged.outside }}</span></div>
+<div class="entry"><span class="term marked"><span class="swatch high" aria-hidden="true"></span>{{ page.judged.high }}</span><span class="term marked"><span class="swatch low" aria-hidden="true"></span>{{ page.judged.low }}</span><span class="body">{{ page.judged.flagged }}</span></div>
+<div class="entry"><span class="term marked"><span class="swatch ring" aria-hidden="true"></span>{{ page.judged.few }}</span><span class="body">{{ judged.few }}</span><span class="body">{{ page.judged.each }}</span></div>
+</div>
+{% if judged.examples %}<h3>{{ judged.examples_heading }}</h3>
+{% endif %}{% for example in judged.examples %}<figure class="example">
+<div class="zip-head"><span class="term">{{ example.zip }}</span><span class="kicker{% if example.status.side %} {{ example.status.side }}{% endif %}">{{ example.status.label }}</span></div>
+<div class="line-bar" role="img" aria-label="{{ example.said }}">
+<span class="at-{{ example.bar.line_end }}">{{ example.line }}</span>
+<span class="over" style="left: {{ example.bar.usual_at }}%">{{ example.usual }}</span>
+<div class="range-axis"></div>
+<div class="range-band" style="left: {{ example.bar.band_left }}%; width: {{ example.bar.band_width }}%"></div>
+<div class="flag-line" style="left: {{ example.bar.line_at }}%"></div>
+<div class="range-mark{% if example.mark %} {{ example.mark }}{% endif %}" style="left: calc({{ example.bar.last_at }}% - 6px)"></div>
+<div class="range-mark{% if example.mark %} {{ example.mark }}{% endif %}" style="left: calc({{ example.bar.this_at }}% - 6px)"></div>
+{% if example.bar.together %}<span class="under {{ example.bar.end }}{% if example.mark %} {{ example.mark }}{% endif %}">{{ example.both }}</span>
+{% else %}<span class="under" style="left: {{ example.bar.this_under }}%">{{ example.this }}</span>
+<span class="under" style="left: {{ example.bar.last_under }}%">{{ example.last }}</span>
+{% endif %}</div>
+<p class="body">{{ example.said }}</p>
+{% if example.link %}<a class="text-link start" href="{{ example.link.href }}">{{ example.link.label }}</a>{% endif %}
+</figure>
+{% endfor %}<h3>{{ page.judged.fine }}</h3>
+{{ entries(judged.fine, small=true) }}
+</section>
+
+<section class="section" id="waits">
+<h2>{{ page.waits.heading }}</h2>
+<p class="body">{{ page.waits.intro }}</p>
+{{ entries(waits) }}
+</section>
+
+<section class="section" id="outcomes">
+<h2>{{ page.outcomes.heading }}</h2>
+<p class="body">{{ page.outcomes.intro }}</p>
+{{ pairs(outcomes.rows) }}
+<p class="body">{{ outcomes.said }}</p>
+<div class="note-box"><div class="kicker">{{ page.outcomes.nor_heading }}</div><p class="body">{{ page.outcomes.nor }}</p></div>
+</section>
+
+<section class="section" id="notcovered">
+<h2>{{ page.notcovered.heading }}</h2>
+<p class="body">{{ page.notcovered.intro }}</p>
+{{ entries(notcovered.entries) }}
+<p class="body">{{ notcovered.zips }}</p>
+</section>
+
+<section class="section" id="limits">
+<h2>{{ page.limits.heading }}</h2>
+{{ entries(limits) }}
+</section>
+
+<section class="section" id="names">
+<h2>{{ page.names.heading }}</h2>
+<p class="body">{{ page.names.intro }}</p>
+<h3 class="close">{{ page.names.offenses }}</h3>
+{{ pairs(names.offenses, kind="names", fold="names-offenses") }}
+<div class="show-all"><button type="button" class="text-button" data-do="show" aria-expanded="false" aria-controls="names-offenses">{{ names.offenses_show }}</button></div>
+<h3>{{ page.names.calls }}</h3>
+{{ pairs(names.calls, kind="names", fold="names-calls") }}
+<div class="show-all"><button type="button" class="text-button" data-do="show" aria-expanded="false" aria-controls="names-calls">{{ names.calls_show }}</button></div>
+</section>
+
+<section class="section" id="check">
+<h2>{{ page.check.heading }}</h2>
+<p class="body">{{ page.check.text }}</p>
+<div class="link-row">{% for link in check %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</div>
+</section>
+
+<footer class="footer">
+<div class="kicker">{{ page.foot.current }}</div>
+{% for line in dates %}<div>{{ line }}</div>
+{% endfor %}<div>{{ page.foot.source }}</div>
+<nav class="site-nav" aria-label="{{ ui.site.name }}">{% for link in nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</nav>
+<div class="credit">{{ credit | safe }}</div>
+</footer>
+
+</div>
+</div>
+<script src="{{ root }}assets/site.js" defer></script>
+</body>
+</html>

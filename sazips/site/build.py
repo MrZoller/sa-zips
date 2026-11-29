@@ -30,6 +30,7 @@ from .. import brief as brief_module
 from .. import counts as counts_module
 from .. import coverage as coverage_module
 from .. import edition, months, outcomes, rules, sentences, starts, waits
+from .. import methods as methods_module
 from . import maps
 
 HERE = Path(__file__).parent
@@ -53,6 +54,14 @@ MARK = ("\x02", "\x03")   # set around a word in a sentence that the page puts i
 OFFENSES_RESOURCE = "f36bb931-8fb4-481c-83d9-a3589108bb20"
 QUERY = "https://data.sanantonio.gov/api/3/action/datastore_search_sql?sql="
 DATASET = "https://data.sanantonio.gov/dataset/sapd-offenses"
+CALLS_DATASET = "https://data.sanantonio.gov/dataset/sapd-calls-for-service"
+CODE = None        # where the code can be read. The repository is private, so the methods page has no link to it yet
+TOGETHER = 25      # on a methods example, two marks closer than this share of the bar are labelled together
+# Room for an example's labels, in percent of the narrowest bar: half the width of a month's label ("Sep 12.9"), and where
+# the usual range's label may be centred when the flag line's label is at the start. An example said to two decimals has
+# wider labels. No month on file needs three decimals; scripts/check_examples.py would say if one did and this fell short.
+UNDER_ROOM = {1: 10, 2: 12}
+USUAL_ROOM = {1: (56, 75), 2: (62, 73)}
 SUBSTATION = "https://www.sa.gov/Directory/Departments/SAPD/About/Substations/"
 # The files' Downtown area has no confirmed page on the city's site, so it has no link here.
 SUBSTATIONS = {"CENTRAL": "Central", "EAST": "East", "NORTH": "North", "PRUE": "Northwest-Prue", "SOUTH": "South", "WEST": "West"}
@@ -77,6 +86,12 @@ def receipt_address(zip_code: str, month: str) -> str:
 
 def all_zips_address(month: str) -> str:
     return f"{month}/zips"
+
+
+def all_zips_link(words: sentences.Words, judged: int, month: str, root: str) -> dict:
+    """The link to the list of every zip, in the front page's own words: "See all 51 zips". In a month with no flagged
+    zip that list is the month's receipt, so a page that would open a zip's receipt opens it."""
+    return {"href": root + all_zips_address(month), "label": words.raw("ui.front.box_all_link").format(judged=words.count(judged))}
 
 
 def locator_address(zip_code: str) -> str:
@@ -200,9 +215,9 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
                   if any(ed.zips[z].status == side for z in ed.flagged)]
         legend.append({"swatch": "normal", "label": ui["front"]["legend_normal"]})
     else:
-        judged = words.count(len(ed.judged))
+        judged, every = words.count(len(ed.judged)), all_zips_link(words, len(ed.judged), month, root)
         box = {"label": ui["front"]["box_all"].format(judged=judged), "bars": None, "text": ui["front"]["box_all_text"].format(month=name),
-               "link": ui["front"]["box_all_link"].format(judged=judged), "href": root + all_zips_address(month)}
+               "link": every["label"], "href": every["href"]}
         legend = [{"swatch": "dot", "label": ui["front"]["legend_outside"].format(month=name)}] if ed.outside else []
         legend.append({"swatch": "normal", "label": ui["front"]["legend_inside"]})
 
@@ -499,6 +514,114 @@ def render_receipt(context: dict) -> str:
     return environment().get_template("receipt.html").render(**context)
 
 
+# ------------------------------------------------------------------- methods
+
+def example_bar(example) -> dict:
+    """Where an example's parts sit along its bar, in percent of its width. `example` is a methods.Example.
+
+    The band, the flag line and the two marks sit where the figures put them. A label gives way so that it stays on the
+    bar and clear of its neighbour, on a bar as narrow as a 320 px screen leaves: every month from February 2024 to
+    October 2026 was drawn at 320, 360 and 390 px to set these, and October 2026 sits where it did without them.
+    """
+    v = example.verdict
+    low, high = methods_module.axis(example)
+    at = lambda value: round((float(value) - low) / (high - low) * 100, 1)
+    within = lambda value, least, most: min(max(value, least), most)
+    left, right = at(v.low_per_day), at(v.high_per_day)
+    last, this = at(example.per_day(v.last)), at(example.per_day(v.this))
+    line = at(example.line_per_day)
+    # The flag line's label sits at the end of the bar the line is nearer: the left for a low side, the right for a high one.
+    line_end = "start" if line < (left + right) / 2 else "end"
+    # The usual range's label is centred over its band, but no nearer the flag line's label than its own width allows,
+    # and no further than keeps it on the bar.
+    places = min(example.places, 2)
+    nearest, furthest = USUAL_ROOM[places]
+    usual = within(round((left + right) / 2, 1), *((nearest, furthest) if line_end == "start" else (100 - furthest, 100 - nearest)))
+    # A month's label is centred under its mark, but no nearer an end of the bar than half its own width.
+    room = UNDER_ROOM[places]
+    last_under, this_under = within(last, room, 100 - room), within(this, room, 100 - room)
+    return {"band_left": f"{left:.1f}", "band_width": f"{round(right - left, 1):.1f}", "usual_at": f"{usual:.1f}", "line_at": f"{line:.1f}", "line_end": line_end,
+            "last_at": f"{last:.1f}", "this_at": f"{this:.1f}", "last_under": f"{last_under:.1f}", "this_under": f"{this_under:.1f}",
+            # Two months whose labels would sit close together share one label, set at the nearer end of the bar.
+            "together": abs(this_under - last_under) < TOGETHER, "end": "left" if (this + last) / 2 < 50 else "right"}
+
+
+def methods_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../",
+                    briefed=None) -> dict:
+    """What the methods page shows. Its figures and its worked examples come from the tables for `month`, the newest
+    edition. A month has two examples, one or none: the page shows the ones there are.
+
+    `briefed` names every zip the site has a brief for. An example opens its zip's brief only when the site has it, as a
+    bordering zip on a brief's map does; left out, every zip is taken to have one."""
+    ui = words.raw("ui")
+    page = ui["methods"]
+    f = methods_module.facts(tables, month)
+    said = sentences.methods(words, f)
+    text = lambda key: said[key].text
+    last_day = f"{month}-{months.days_in(month):02d}"
+
+    def example(shown, link: dict) -> dict:
+        v = shown.verdict
+        return {"zip": shown.zip_code, "status": {"side": v.status if v.flagged else "", "label": ui["brief"]["status"][v.status]},
+                "mark": v.status if v.flagged else "", "bar": example_bar(shown), "link": link,
+                **{key: line.text for key, line in sentences.methods_example(words, shown).items()}}
+
+    def entry(table: dict, **more) -> dict:
+        return {"term": table["term"], "text": table["text"], **more}
+
+    # Each table of names is in the order of the site's own words, so a reader can look one up. It folds after eight rows.
+    names = lambda table: [{"says": table[city]["label"], "city": city, "more": place >= sentences.FOLD}
+                           for place, city in enumerate(sorted(table, key=lambda city: (table[city]["label"].lower(), city)))]
+    offense_names, call_names = words.raw("names.offenses"), words.raw("names.calls")
+    judged = page["judged"]
+    return {
+        "lang": "en", "title": page["title"], "root": root, "home": root, "ui": ui, "page": page, "postmark": plain_postmark(logo),
+        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/methods"},
+        "contents": [{"href": f"#{key}", "label": label} for key, label in page["contents"].items()],
+        "data": {"entries": [{"term": page["data"]["offenses"], "text": text("offenses")}, {"term": page["data"]["calls"], "text": text("calls")}],
+                 "links": [{"href": DATASET, "label": page["data"]["offenses_link"]}, {"href": CALLS_DATASET, "label": page["data"]["calls_link"]}]},
+        "counted": [entry(page["counted"]["month"]), entry(page["counted"]["offenses"]), entry(page["counted"]["calls"]),
+                    {"term": page["counted"]["zip"], "text": text("zip")}, entry(page["counted"]["areas"])],
+        "judged": {"range": entry(judged["range"]), "inside": entry(judged["inside"]), "outside": text("outside"), "few": text("few"),
+                   # A flagged zip's example opens its receipt. The other opens its brief: a zip that is not flagged has no receipt.
+                   "examples_heading": text("examples") if f.examples else None,
+                   "examples": [example(shown, {"href": f"{root}{receipt_address(shown.zip_code, month)}", "label": judged["receipt"]} if shown is f.flagged
+                                        else {"href": f"{root}{brief_address(shown.zip_code, month)}", "label": judged["brief"]}
+                                        if briefed is None or shown.zip_code in set(briefed) else None) for shown in f.examples],
+                   "fine": [{"term": judged["why"]["term"], "text": text("why")}, entry(judged["deviation"]), entry(judged["city"]),
+                            {"term": judged["front"]["term"], "text": text("front")}, {"term": judged["dates"]["term"], "text": text("dates")}]},
+        "waits": [entry(page["waits"]["typical"]), entry(page["waits"]["emergency"]), {"term": page["waits"]["left"], "text": text("left")}],
+        "outcomes": {"rows": [{"says": page["outcomes"]["endings"][key], "city": page["outcomes"]["city"][key]} for key in ("report", "none", "cancelled")],
+                     "said": text("rows")},
+        "notcovered": {"entries": [{"term": page["notcovered"]["cities"], "text": text("cities"), "listed": text("names")},
+                                   entry(page["notcovered"]["outside"]), entry(page["notcovered"]["other"])], "zips": text("zips")},
+        "limits": [entry(page["limits"][key]) for key in ("reported", "fbi", "change", "places")],
+        "names": {"offenses": names(offense_names), "offenses_show": words.line("brief.types.show", count=words.count(len(offense_names))).text,
+                  "calls": names(call_names),
+                  "calls_show": words.line("brief.kinds.fold.show", count=words.count(len(call_names))).text},
+        # A month with no flagged zip has no receipt for a zip. Its receipt is the list of every zip, as on its front page.
+        "check": [{"href": f"{root}{receipt_address(f.flagged.zip_code, month)}", "label": page["check"]["receipt"]} if f.flagged
+                  else all_zips_link(words, f.judged, month, root),
+                  *([{"href": CODE, "label": page["check"]["code"]}] if CODE else []), {"href": f"{root}corrections", "label": page["check"]["corrections"]}],
+        "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+        "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
+        "credit": Markup(escape(ui["site"]["credit"])).format(maker=Markup('<a href="{}">{}</a>').format(MAKER, ui["site"]["maker"])),
+    }
+
+
+def render_methods(context: dict) -> str:
+    return environment().get_template("methods.html").render(**context)
+
+
+def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO, briefed=None) -> list:
+    """Write the methods page under `out`, from the tables for the newest edition. Returns the files written.
+    The page is the site's, not a month's: write it only when the newest edition is built."""
+    path = Path(out) / "methods" / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_methods(methods_context(tables, month, pulled, sentences.Words.load(language), logo, briefed=briefed)), encoding="utf-8")
+    return [path]
+
+
 def environment() -> Environment:
     return Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]),
                        undefined=StrictUndefined, keep_trailing_newline=True)
@@ -582,7 +705,8 @@ def main(argv=None) -> int:
     parser.add_argument("--out", default="build", help="where to write the site (default: build)")
     parser.add_argument("--logo", default=str(LOGO), help="folder with the mark and icon files")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")
-    parser.add_argument("--latest", action="store_true", help="also write this month as the site's first page")
+    parser.add_argument("--latest", action="store_true", help="this is the newest edition: also write it as the site's first page and, with the "
+                                                              "tables a brief needs, write the methods page from it")
     parser.add_argument("--types", help="CSV of offenses by zip, month and type: with it, a receipt is written for each flagged zip")
     parser.add_argument("--reports", help="CSV of police reports by zip and month, for the receipts")
     parser.add_argument("--groups", help="CSV of the city's class for each type of offense (scripts/fetch_offense_groups.py). "
@@ -610,7 +734,10 @@ def main(argv=None) -> int:
                                  args.city_types, args.city_waits)
             written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo),
                                     briefed=args.has_brief)
-    except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError) as error:
+            if args.latest:     # a page that is the site's, not a month's: rebuilding an older month must not put its figures there
+                briefed = args.has_brief or args.briefs or sorted({key[0] for key in tables.waits.cells})
+                written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo), briefed=briefed)
+    except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2
     print(f"{len(written)} files written under {args.out}")
