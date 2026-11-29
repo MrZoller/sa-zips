@@ -73,6 +73,18 @@ The third line writes October's front page under `build/`, which git ignores: th
 
 `scripts/compare_page.py` sets a built page beside its mockup and marks every pixel that differs.
 
+## Building an edition from the city's files
+
+One command pulls every table an edition needs and builds the edition:
+
+```
+python -m sazips.job data/snapshots
+```
+
+It asks the city's query service to add up the tables, which takes about 13 minutes and fetches no record. It saves them as a dated snapshot under `data/snapshots/`, which git ignores, and builds the newest whole month under `build/`. `--month 2025-03` builds another month, `--all` builds every month on file, and `--snapshot data/snapshots/2026-11-29` builds from a pull already made and asks the city nothing. `python -m sazips.pull data/snapshots` pulls without building.
+
+A snapshot is whole or it is nothing: the tables are checked against each other and against the records each file holds, and only then does the folder get its `manifest.json`. The [spec](docs/spec.md#the-one-command) says what a snapshot holds, how an edition is cut from it, and what the first run over every month found.
+
 ## Data
 
 All police data comes from [Open Data SA](https://data.sanantonio.gov/), the City of San Antonio's open data site, under a Creative Commons Attribution license.

@@ -1,0 +1,237 @@
+"""The one command: an edition is built from a snapshot of the city's files, cut at the edition's month.
+
+No test asks the city anything. The snapshots here are the made-up city's (tests/test_pull.py) and one put together
+from the pinned tables, which builds the same pages the pinned tables build when the builder is handed them itself.
+"""
+
+import contextlib
+import csv
+import filecmp
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from sazips import job, months, pull
+from sazips.site import build as site
+from tests import test_pull
+
+FIXTURES = Path(__file__).parent / "fixtures"
+COUNTS, CALL_TABLES = FIXTURES / "counts-2026-11-25", FIXTURES / "calls-2026-11-25"
+TYPES = FIXTURES / "types-2026-11-25" / "worked-examples.csv"
+AREAS, REPORTS = FIXTURES / "areas-2026-11-25" / "areas.csv", FIXTURES / "reports-2026-11-25" / "reports.csv"
+GROUPS = FIXTURES / "groups-2026-11-26" / "offense-groups.csv"
+CITY = ["--city-types", str(FIXTURES / "types-2026-11-25" / "city-offenses.csv"), "--city-waits", str(CALL_TABLES / "city-waits.csv")]
+MONTH, PULLED = "2026-10", "2026-11-25"
+quiet = lambda line: None
+
+
+def read(path):
+    with open(path, newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def manifest(folder, pulled, last, held, offenses_last=None):
+    """Give a folder of tables the manifest a pull would, and read it as a snapshot."""
+    folder = Path(folder)
+    files = {"offenses": {"rows": 1, "first": "2023-01-01", "last": offenses_last or last}, "calls": {"rows": 1, "first": "2023-01-01", "last": last}}
+    tables = {path.relative_to(folder).as_posix(): {"bytes": path.stat().st_size, "sha256": pull.checksum(path)} for path in folder.rglob("*.csv")}
+    (folder / pull.MANIFEST).write_text(json.dumps({"pulled": pulled, "files": files, "months": held, "tables": tables}))
+    return job.Snapshot.load(folder)
+
+
+def made_up(folder):
+    """A snapshot of the made-up city, which holds September and October 2026."""
+    city = test_pull.City(test_pull.OFFENSES, test_pull.CALLS)
+    return job.Snapshot.load(pull.pull(folder, city.ask, "2026-11-29", say=quiet))
+
+
+def pinned(folder):
+    """A snapshot put together from the pinned tables, laid out the way a pull lays one out."""
+    folder = Path(folder)
+    for name in ("offenses.csv", "calls.csv"):
+        (folder / name).write_bytes((COUNTS / name).read_bytes())
+    (folder / "reports.csv").write_bytes(REPORTS.read_bytes())
+    (folder / "offense-groups.csv").write_bytes(GROUPS.read_bytes())
+    for file, name in (("offenses", "offense-types.csv"), ("calls", "call-kinds.csv")):
+        pull.write(folder / name, ["zip", "month", "type", "count"],
+                   ([row["zip"], row["month"], row["type"], row["count"]] for row in read(TYPES) if row["file"] == file))
+    # The pinned patrol areas are already summed over the 12 months to October: a snapshot gives them month by month.
+    pull.write(folder / "areas.csv", ["zip", "month", "area", "count"], ([row["zip"], MONTH, row["area"], row["count"]] for row in read(AREAS)))
+    for name in job.CALL_TABLES:
+        by_month = {}
+        for row in read(CALL_TABLES / name):
+            by_month.setdefault(row["month"], []).append(row)
+        for month, rows in by_month.items():
+            (folder / "calls" / month).mkdir(parents=True, exist_ok=True)
+            pull.write(folder / "calls" / month / name, list(rows[0]), (list(row.values()) for row in rows))
+    return manifest(folder, PULLED, "2026-10-31", months.span("2023-01", MONTH))
+
+
+def every_file(folder):
+    return sorted(str(path.relative_to(folder)) for path in Path(folder).rglob("*") if path.is_file())
+
+
+class TheSnapshot(unittest.TestCase):
+    def test_a_folder_with_no_manifest_is_not_a_snapshot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(job.JobError, "has no manifest.json.*Pull again"):
+                job.Snapshot.load(folder)
+
+    def test_a_snapshot_changed_since_its_pull_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            snapshot = made_up(folder)
+            with open(snapshot.folder / "offenses.csv", "a") as table:
+                table.write("78201,2026-10,1\n")
+            (snapshot.folder / "calls" / "2026-09" / "waits.csv").unlink()
+            with self.assertRaisesRegex(job.JobError, "not as it was pulled: 2 of its 13 tables are missing or changed, calls/2026-09/waits.csv, offenses.csv"):
+                job.Snapshot.load(snapshot.folder)
+
+    def test_the_newest_edition_is_the_newest_month_both_files_hold_to_its_last_day(self):
+        held = months.span("2023-01", "2026-11")
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(manifest(folder, "2026-11-29", "2026-10-31", held).newest, "2026-10")
+            self.assertEqual(manifest(folder, "2026-12-03", "2026-11-12", held).newest, "2026-10")     # November has begun, and is not whole
+            self.assertEqual(manifest(folder, "2026-12-29", "2026-11-30", held).newest, "2026-11")
+            # The calls run to the end of November and the offenses stop short of it: November is not an edition yet.
+            behind = manifest(folder, "2026-12-29", "2026-11-30", held, offenses_last="2026-11-28")
+            self.assertEqual((behind.newest, behind.editions[0], behind.editions[-1], len(behind.editions)), ("2026-10", "2023-01", "2026-10", 46))
+
+
+class TheCut(unittest.TestCase):
+    def test_an_edition_sees_nothing_after_its_month(self):
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as work:
+            tables = job.cut(made_up(folder), "2026-09", work)
+            for name in job.CUT_AT_THE_MONTH + job.CALL_TABLES:
+                self.assertEqual({row["month"] for row in read(tables[name])}, {"2026-09"}, name)
+            self.assertEqual([tuple(row.values()) for row in read(tables["areas.csv"])], [("78201", "NORTH", "5"), ("78202", "EAST", "1")])
+            self.assertEqual(tables["offense-groups.csv"].read_text(), "type,against\nArson,PROPERTY\nAssault Offenses,PERSON\nLarceny/Theft Offenses,PROPERTY\n")
+
+    def test_areas_and_calls_are_read_from_the_twelve_months_that_end_with_the_edition(self):
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as work:
+            tables = job.cut(made_up(folder), "2026-10", work)
+            self.assertEqual([tuple(row.values()) for row in read(tables["areas.csv"])], [("78201", "NORTH", "7"), ("78202", "EAST", "2")])
+            self.assertEqual([row["month"] for row in read(tables["starts.csv"])], ["2026-09", "2026-09", "2026-10", "2026-10"])
+            self.assertEqual(sum(int(row["count"]) for row in read(tables["waits.csv"])), 5)
+
+    def test_a_year_with_no_calls_on_file_cannot_be_cut(self):
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as work:
+            with self.assertRaisesRegex(job.JobError, "holds no calls for the 12 months to 2025-08"):
+                job.cut(made_up(folder), "2025-08", work)
+
+    def test_a_zip_gets_a_brief_when_it_has_a_map_and_calls(self):
+        with tempfile.TemporaryDirectory() as folder:
+            locators, waits = Path(folder) / "locators", Path(folder) / "waits.csv"
+            locators.mkdir()
+            for zip_code in ("78201", "78299"):     # two zips with a map
+                (locators / f"{zip_code}.json").write_text((job.coverage.MEASURED / "78213.json").read_text().replace("78213", zip_code))
+            pull.write(waits, ["zip", "month", "type", "hour", "seconds", "count"], [("78201", "2026-10", "Emergency", 8, 120, 1),
+                                                                                    ("78202", "2026-10", "Emergency", 8, 120, 1)])
+            self.assertEqual(job.briefed({"waits.csv": waits}, locators), ["78201"])     # 78299 has no calls, and 78202 no map
+
+
+class AnEdition(unittest.TestCase):
+    def test_the_command_builds_the_pages_the_pinned_tables_build(self):
+        # The pinned tables hold two zips' calls, so both builds are handed the city's own tables as well.
+        direct = [str(COUNTS / "offenses.csv"), str(AREAS), MONTH, "--pulled", PULLED, "--types", str(TYPES), "--reports", str(REPORTS),
+                  "--groups", str(GROUPS), "--calls", str(COUNTS / "calls.csv"), "--kinds", str(TYPES), "--waits", str(CALL_TABLES / "waits.csv"),
+                  "--outcomes", str(CALL_TABLES / "outcomes.csv"), "--starts", str(CALL_TABLES / "starts.csv"),
+                  "--briefs", "78213", "78239", "--has-brief", "78213", "78239", "--latest"]
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as work, tempfile.TemporaryDirectory() as ours, \
+                tempfile.TemporaryDirectory() as theirs, contextlib.redirect_stdout(io.StringIO()):
+            tables = job.cut(pinned(folder), MONTH, work)
+            zips = job.briefed(tables)
+            self.assertEqual(zips, ["78213", "78239"])
+            self.assertEqual(site.main(job.arguments(tables, MONTH, PULLED, ours, True, zips) + CITY), 0)
+            self.assertEqual(site.main(direct + CITY + ["--out", theirs]), 0)
+            self.assertEqual(every_file(ours), every_file(theirs))
+            self.assertIn("78213/2026-10/index.html", every_file(ours))
+            self.assertEqual(filecmp.cmpfiles(ours, theirs, every_file(ours), shallow=False)[1:], ([], []))
+
+    def test_the_builder_is_told_the_month_the_day_of_the_pull_and_which_zips_have_a_brief(self):
+        told = []
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(job, "briefed", return_value=["78201"]), \
+                mock.patch.object(site, "main", side_effect=lambda argv: told.append(argv) or 0):
+            snapshot = made_up(folder)
+            self.assertEqual(job.build(snapshot, "2026-10", "out", latest=True), (0, ""))
+            self.assertEqual(job.build(snapshot, "2026-09", "out"), (0, ""))
+        newest, older = told
+        self.assertEqual(newest[2:7], ["2026-10", "--pulled", "2026-11-29", "--out", "out"])
+        self.assertEqual(newest[newest.index("--briefs"):], ["--briefs", "78201", "--has-brief", "78201", "--latest"])
+        self.assertEqual((older[2], "--latest" in older), ("2026-09", False))
+
+    def test_what_the_builder_says_when_it_cannot_build_is_handed_back(self):
+        def refuses(argv):
+            print("78201 has 11 months before 2026-10; the rule needs 13", file=site.sys.stderr)
+            return 2
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(job, "briefed", return_value=[]), mock.patch.object(site, "main", refuses):
+            self.assertEqual(job.build(made_up(folder), "2026-10", "out"), (2, "78201 has 11 months before 2026-10; the rule needs 13"))
+
+    def test_a_fault_in_the_code_is_handed_back_with_the_line_it_came_from(self):
+        def faulty(argv):
+            return job.header(Path("no such table"))      # any error the builder does not expect
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(job, "briefed", return_value=[]), mock.patch.object(site, "main", faulty):
+            code, said = job.build(made_up(folder), "2026-10", "out")
+        self.assertEqual(code, 1)
+        self.assertRegex(said, r"^FileNotFoundError: .*no such table.* \(job\.py, line \d+\)$")
+
+    def test_a_month_the_snapshot_does_not_hold_whole_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(job.JobError, "holds 2026-09 to 2026-10 whole, not 2026-11"):
+                job.build(made_up(folder), "2026-11", "out")
+
+
+class TheCommand(unittest.TestCase):
+    def run_it(self, argv, build):
+        said, failed = io.StringIO(), io.StringIO()
+        never = mock.patch.object(pull, "pull", side_effect=AssertionError("the city was asked"))
+        with never, mock.patch.object(job, "build", build), contextlib.redirect_stdout(said), contextlib.redirect_stderr(failed):
+            code = job.main(argv)
+        return code, said.getvalue(), failed.getvalue()
+
+    def test_the_newest_whole_month_is_built_as_the_sites_first_page(self):
+        asked = []
+        with tempfile.TemporaryDirectory() as folder:
+            snapshot = made_up(folder)
+            code, said, _ = self.run_it(["snapshots", "--snapshot", str(snapshot.folder), "--out", "site"],
+                                        lambda *given, **more: asked.append((given[1:], more)) or (0, ""))
+        self.assertEqual((code, asked), (0, [(("2026-10", "site"), {"latest": True, "fonts": None})]))
+        self.assertIn("1 of 1 editions built under site, from the city's files as pulled on 2026-11-29", said)
+
+    def test_with_all_a_month_that_cannot_be_built_is_reported_and_the_rest_go_on(self):
+        built = lambda snapshot, month, out, latest, fonts: (2, "not enough history") if month == "2026-09" else (0, "")
+        with tempfile.TemporaryDirectory() as folder:
+            code, said, failed = self.run_it(["snapshots", "--snapshot", str(made_up(folder).folder), "--all"], built)
+        self.assertEqual(code, 1)
+        self.assertEqual(said.splitlines()[:2], ["2026-09: not built: not enough history", "2026-10: built"])
+        self.assertIn("1 of 2 editions built", said)
+        self.assertEqual(failed.strip(), "not built: 2026-09")
+
+    def test_a_snapshot_that_is_not_whole_stops_the_command(self):
+        with tempfile.TemporaryDirectory() as folder:
+            code, said, failed = self.run_it(["snapshots", "--snapshot", folder], lambda *given, **more: (0, ""))
+        self.assertEqual((code, said), (2, ""))
+        self.assertIn("has no manifest.json", failed)
+
+    def test_with_no_snapshot_named_the_city_is_asked_and_the_pull_is_built_from(self):
+        city, asked = test_pull.City(test_pull.OFFENSES, test_pull.CALLS), []
+        service = mock.Mock(ask=city.ask)
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(pull, "Service", return_value=service), \
+                mock.patch.object(pull, "today", return_value="2026-11-29"), contextlib.redirect_stdout(io.StringIO()) as said, \
+                mock.patch.object(job, "build", lambda snapshot, month, out, latest, fonts: asked.append((snapshot.folder, month, latest)) or (0, "")):
+            self.assertEqual(job.main([folder, "--month", "2026-09"]), 0)
+            self.assertEqual(asked, [(Path(folder) / "2026-11-29", "2026-09", False)])
+            self.assertTrue((Path(folder) / "2026-11-29" / pull.MANIFEST).exists())
+        self.assertIn("as pulled on 2026-11-29", said.getvalue())
+
+    def test_a_pull_that_fails_stops_the_command(self):
+        with mock.patch.object(pull, "pull", side_effect=pull.PullError("the city's files changed while they were read")), \
+                contextlib.redirect_stderr(io.StringIO()) as failed:
+            self.assertEqual(job.main(["snapshots"]), 2)
+        self.assertIn("changed while they were read", failed.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
