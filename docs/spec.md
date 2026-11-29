@@ -278,9 +278,9 @@ Every screen of the first version is mocked up. Compare waits for version 1.1. E
 | Zip brief | The map, summary sentences, reported crime, calls, waits, how calls end, comparison with the city, where to look further, how to read it | Mocked up for 78213, and for 78239, where crime is too few to judge. Both are built whole |
 | Receipt | The claim, its numbers, the rule, what was counted, the source with a live link to the records, caveats, where to look further, the date | Mocked up for 78216, unusually low two months running |
 | Compare | Two or three zips or groups side by side | Not designed |
-| Methods | Every rule, mapping and known limit on one page | Mocked up; the full names table is still to come |
-| FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up |
-| About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up; contact address and code link still to come |
+| Methods | Every rule, mapping and known limit on one page | Mocked up and built, with every plain name |
+| FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up and built |
+| About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up; the address, chosen since, and the code link are still to go on it |
 | Corrections log | Corrections, city revisions and rule changes, newest first, each with what was published and what stands now | Mocked up with sample entries |
 
 Controls:
@@ -495,7 +495,7 @@ Built November 25, 2026: a receipt for each zip a month flags on reported offens
 - **Plain names.** Seven offense groups had the site's plain name when this was built, and any other kept the city's own. The table was finished on November 28, 2026: "Plain names", below.
 - **The copy as text.** It is written beside the page, at /78216/2026-10/offenses.txt, and it is what the "Copy this receipt as text" button copies: the claim, the 12 months, the types, what was counted, the rule in one sentence, what to keep in mind, the source and the page's address.
 - **Share and print.** Share opens the phone's share sheet, or copies the link where there is none. Print opens the browser's print dialog, and a first print stylesheet drops the buttons and the navigation.
-- "Report a problem" leads to the About page until the project address is chosen.
+- "Report a problem" leads to the About page. The project address was chosen on November 28, 2026, and the About page will carry it when it is built.
 
 Not built yet for receipts: a note on how much of the zip San Antonio police cover, and receipts for calls.
 
@@ -896,6 +896,44 @@ The last four questions the page raised, settled by the owner on November 29, 20
 | What the page leaves unsaid | Nothing added | A later pass. Of the decisions made since the mockup, two could trip a reader: a change is a percent only from 30, and "calls reporting". Their entries need the owner's words |
 | Copies of the page | None | Later, with the text copies, data files and Spanish for the rest of the site |
 
+### The questions page
+
+Built November 28, 2026, from its mockup, while the owner was away, on top of the methods page. The owner settled what it raised on November 28 and 29, 2026, and each is dated below.
+
+- **One page, at `questions/`, written with the newest edition.** Like the methods page it is the site's, not a month's, so the build writes it only with `--latest`. It has no script.
+- **Every word is the mockup's.** The questions, answers and link words were read out of the mockup by script, and a test holds each against the mockup. The page matches it exactly, words and pixels, and nothing overflows at 320, 360, 375 or 390 px.
+- **The build fills in four things**, through `sazips/questions.py`, and each is a test:
+
+| In the answer | Where it comes from | October 2026 |
+| --- | --- | --- |
+| "about eight zips land there every month by chance" (4) | The zips judged on reported crime times 2 in 13, as on the methods page, spelled out | 51 judged, so eight |
+| "fewer than 30 offenses a month" (5) | The rule's own minimum | 30 |
+| "See an example: 78239" (5) | The zip with a brief whose reported crime is too few to judge. With several, the one with the most offenses in the 12 months | 78239, with 309. It would be picked from all 16 such zips: the next has 171 |
+| "See a receipt: 78216" (7) | The flagged zip with the most offenses that month, as on the methods page. A month with no flagged zip opens the list of every zip | 78216, with 411 |
+
+- **Answer 5 names two cities, Castle Hills and Alamo Heights.** They were chosen by hand on the mockup and stay. The build stops if either no longer holds part of a zip the site judges.
+- **The page is dated**, like the methods page. Its mockup had no dates line, and the owner chose on November 28, 2026: every page carries one. So answer 3 is true as written: "Every page gives the day its records were pulled." The mockup now has the block the front page's footer has.
+- **A month with no flagged zip opens the list of every zip under answer 7.** Decided November 28, 2026, by the owner. Such a month has no receipt for a zip: its receipt is that list, as on its front page, and the link reads "See all 51 zips", in the front page's own words. That was 13 of the 33 months the rule can judge. The link under answer 5 is left out in a month with no zip that fits it.
+- **The questions are asked in the order of one list in the code**, so adding one is a new entry there and its words in the strings file.
+
+What the answers say that the built site does not do yet. None is a decision. Each must be true before launch, or its answer changes:
+
+| Answer | It says | Today |
+| --- | --- | --- |
+| 1 and 8 | A link to "About this site", and "the address on the About page" | About is not built. The address is chosen, contact@sazips.com, and not set up yet |
+| 3 | "the corrections log records it", with a link | The corrections log is not built |
+| 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 52 of the 67 zips with offenses on file have one. The other 15 have no map yet, and a zip with no map gets no brief |
+| 7 | "Every claim has a 'How we know' link" | Only the front page has the link, on each flagged zip. A brief links no receipt, and calls have none |
+| 8 | "use the 'Report a problem' link on any receipt" | A receipt's link reads "Report a problem with this receipt" and opens About |
+| 7, in a month with no flagged zip | A link to the list of every zip | The list has its address, /2026-10/zips, and is not built |
+
+The last two questions the page raised, settled by the owner on November 29, 2026:
+
+| | What the page does | Settled |
+| --- | --- | --- |
+| How long an answer runs | Answers 4, 5 and 8 have four, five and six sentences, as drafted | Kept. "FAQ" now asks for short answers, two or three sentences where the answer allows |
+| Copies of the page | None | Later, with the text copies and Spanish for the rest of the site. A text copy needs a title line and an address line that are not written |
+
 ### Built with
 
 Decided November 25, 2026.
@@ -948,7 +986,7 @@ Wording standards:
 - "Unusually high" or "unusually low" for flags, always relative to the zip's own range.
 - Never "safest", "most dangerous" or similar.
 
-Before launch, ask the city's Integrated Community Safety Office to confirm the definitions the site relies on.
+Before launch, ask the city's Integrated Community Safety Office to confirm the definitions the site relies on. The note about the 17 names of kinds of call goes to that office first, on its own, from contact@sazips.com: a short note on one subject is likelier to be answered. The definitions, such as "NOR", follow once the office replies. The owner chose that order on November 29, 2026. The note is drafted and not sent.
 
 ## About, contact and corrections
 
@@ -964,7 +1002,7 @@ About page:
 
 Contact:
 
-- One project address on sazips.com, forwarded to an inbox already in use. The exact address is still to be chosen.
+- One project address on sazips.com, forwarded to an inbox already in use. It is contact@sazips.com, chosen by the owner on November 28, 2026: a plain address for the site, not one in a person's name. The owner sets up the forwarding, and nothing is sent from it or to it until he has.
 - No personal email address, phone number or street address anywhere on the site.
 
 Feedback and requests, decided November 25, 2026:
@@ -984,9 +1022,9 @@ Corrections:
 
 ## FAQ
 
-The site has one FAQ page, linked from the footer of every page. Decided November 24, 2026. Its headline is "What people ask about SA Zips." and gives no count, so the list can grow; it starts with the eight questions below. The answers are a first draft.
+The site has one FAQ page, linked from the footer of every page. Decided November 24, 2026. Its headline is "What people ask about SA Zips." and gives no count, so the list can grow; it starts with the eight questions below. The answers are a first draft. The page was built on November 28, 2026: "The questions page", under How it runs, says what the build fills in and what the answers say that the site does not do yet.
 
-- Each answer is two or three sentences and links to the methods page, the About page or a receipt for depth, so nothing is explained twice.
+- Each answer is short, two or three sentences where the answer allows, and links to the methods page, the About page or a receipt for depth, so nothing is explained twice. Answers 4, 5 and 8 run to four, five and six, and the owner kept them on November 29, 2026.
 - The answers live in the strings file, so they exist in both languages and in the plain-text copy.
 - Counts and dates inside an answer are filled in by the build, never typed by hand.
 1. **Is this an official city or police site?** No. SA Zips is independent and is not affiliated with the City of San Antonio or the San Antonio Police Department. It is a non-commercial project by Chris Zoller, built on data the city publishes.
@@ -1015,7 +1053,7 @@ First readers come from low-key channels: a post in r/sanantonio, per-zip links 
 
 ## Open questions
 
-Six questions are still open, and the twenty-three ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. Two came with the plain names on November 28, 2026.
+Six questions are still open, and the twenty-four ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. Two came with the plain names on November 28, 2026.
 
 - [x] What does the "NOR" disposition mean exactly? Settled November 25, 2026: No Official Report. No official report is taken and the call is resolved another way, with brief notes and an "N-code" kept in the system. That is the definition in a 2021 UTSA study of SAPD calls [presented to the city](https://www.sanantonio.gov/Portals/47/Files/UTSA-Presentation-2021-04.pdf?ver=2021-05-06-121630-063), found by the owner. SAPD's [Procedure 402](https://www.sa.gov/files/assets/main/sapd/policy-and-procedures/402differentialpoliceresponse.pdf), in effect since December 1, 2024, describes the same thing without the name: an officer clears a call with an N-code in place of a written report, and a criminal offense still needs a written report. The site's reading, "no report", stands. It is still one of the definitions to confirm with the city before launch.
 - [x] Is the flag test right: outside the 12-month range and two standard deviations away? Settled November 24, 2026: count per day and require two months running. The test is recorded under Rules and definitions.
@@ -1046,6 +1084,7 @@ Six questions are still open, and the twenty-three ticked ones are settled. Of t
 - [ ] What do the 17 names that wait on SAPD mean? Seven are readings of a short form and ten have no reading at all: the table is under "Plain names". Ask SAPD before launch. A reading still unconfirmed then goes back to the city's wording.
 - [ ] Does a brief that names suicide calls carry the 988 line? 78245's opening for October 2026 says "20 calls about a suicide in progress". Raised with the plain names and left for the owner.
 - [x] The methods page: what did it raise that was the owner's to settle? Settled November 28 and 29, 2026, one question at a time: its dates line, how its examples are picked and worded in every month, two figures, one definition, and what waits for later. Each is under "The methods page".
+- [x] The questions page: what did it raise that was the owner's to settle? Settled November 28 and 29, 2026: its dates line, its link in a month with no flagged zip, how long an answer runs, and its copies, which wait. Each is under "The questions page", with the list of what its answers say that the site does not do yet.
 
 ## Worked example: October 2026
 

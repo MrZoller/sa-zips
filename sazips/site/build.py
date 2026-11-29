@@ -1,5 +1,5 @@
 """Build the site's pages from the engine's verdicts. So far: a month's front page, a receipt for each zip it flags,
-and a zip's brief with its map.
+a zip's brief with its map, the methods page and the questions page.
 
     python -m sazips.site <offenses.csv> <areas.csv> <YYYY-MM> --pulled <YYYY-MM-DD> [--out build] [--latest]
                           [--types <types.csv> --reports <reports.csv>]
@@ -31,6 +31,7 @@ from .. import counts as counts_module
 from .. import coverage as coverage_module
 from .. import edition, months, outcomes, rules, sentences, starts, waits
 from .. import methods as methods_module
+from .. import questions as questions_module
 from . import maps
 
 HERE = Path(__file__).parent
@@ -55,6 +56,7 @@ OFFENSES_RESOURCE = "f36bb931-8fb4-481c-83d9-a3589108bb20"
 QUERY = "https://data.sanantonio.gov/api/3/action/datastore_search_sql?sql="
 DATASET = "https://data.sanantonio.gov/dataset/sapd-offenses"
 CALLS_DATASET = "https://data.sanantonio.gov/dataset/sapd-calls-for-service"
+OPEN_DATA = "https://data.sanantonio.gov/"
 CODE = None        # where the code can be read. The repository is private, so the methods page has no link to it yet
 TOGETHER = 25      # on a methods example, two marks closer than this share of the bar are labelled together
 # Room for an example's labels, in percent of the narrowest bar: half the width of a month's label ("Sep 12.9"), and where
@@ -622,6 +624,49 @@ def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, lan
     return [path]
 
 
+def questions_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, briefed, logo: Path = LOGO, root: str = "../") -> dict:
+    """What the questions page shows. Its answers are fixed words but for a figure and two example links, which come
+    from the tables for `month`, the newest edition. `briefed` names every zip the site has a brief for."""
+    ui = words.raw("ui")
+    page = ui["questions"]
+    f = questions_module.facts(tables, month, briefed)
+    said = sentences.questions(words, f)
+    last_day = f"{month}-{months.days_in(month):02d}"
+    opens = {"official": root + "about", "source": OPEN_DATA, "updated": root + "corrections", "range": root + "methods",
+             "few": root + brief_address(f.few, month) if f.few else None, "ranking": root + "methods",
+             "check": root + receipt_address(f.receipt, month) if f.receipt else None, "more": DASHBOARD}
+
+    def asked(key: str) -> dict:
+        fixed = page[key]
+        label = said[f"{key}_link"].text if f"{key}_link" in said else fixed.get("link")
+        link = {"href": opens[key], "label": label} if label and opens[key] else None
+        if key == "check" and link is None:     # a month with no flagged zip: its receipt is the list of every zip, as on its front page
+            link = all_zips_link(words, f.judged, month, root)
+        return {"question": fixed["question"], "answer": said[key].text if key in said else fixed["answer"], "link": link}
+
+    return {
+        "lang": "en", "title": page["title"], "root": root, "home": root, "ui": ui, "page": page, "postmark": plain_postmark(logo),
+        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/questions"},
+        "asked": [asked(key) for key in sentences.QUESTIONS],
+        "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+        "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
+        "credit": Markup(escape(ui["site"]["credit"])).format(maker=Markup('<a href="{}">{}</a>').format(MAKER, ui["site"]["maker"])),
+    }
+
+
+def render_questions(context: dict) -> str:
+    return environment().get_template("questions.html").render(**context)
+
+
+def build_questions(tables: brief_module.Tables, month: str, pulled: str, out, briefed, language: str = "en", logo: Path = LOGO) -> list:
+    """Write the questions page under `out`, from the tables for the newest edition. Returns the files written.
+    Like the methods page it is the site's, not a month's: write it only when the newest edition is built."""
+    path = Path(out) / "questions" / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_questions(questions_context(tables, month, pulled, sentences.Words.load(language), briefed, logo)), encoding="utf-8")
+    return [path]
+
+
 def environment() -> Environment:
     return Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]),
                        undefined=StrictUndefined, keep_trailing_newline=True)
@@ -706,7 +751,7 @@ def main(argv=None) -> int:
     parser.add_argument("--logo", default=str(LOGO), help="folder with the mark and icon files")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")
     parser.add_argument("--latest", action="store_true", help="this is the newest edition: also write it as the site's first page and, with the "
-                                                              "tables a brief needs, write the methods page from it")
+                                                              "tables a brief needs, write the methods page and the questions page from it")
     parser.add_argument("--types", help="CSV of offenses by zip, month and type: with it, a receipt is written for each flagged zip")
     parser.add_argument("--reports", help="CSV of police reports by zip and month, for the receipts")
     parser.add_argument("--groups", help="CSV of the city's class for each type of offense (scripts/fetch_offense_groups.py). "
@@ -734,9 +779,10 @@ def main(argv=None) -> int:
                                  args.city_types, args.city_waits)
             written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo),
                                     briefed=args.has_brief)
-            if args.latest:     # a page that is the site's, not a month's: rebuilding an older month must not put its figures there
+            if args.latest:     # pages that are the site's, not a month's: rebuilding an older month must not put its figures there
                 briefed = args.has_brief or args.briefs or sorted({key[0] for key in tables.waits.cells})
                 written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo), briefed=briefed)
+                written += build_questions(tables, args.month, args.pulled, args.out, briefed, logo=Path(args.logo))
     except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2

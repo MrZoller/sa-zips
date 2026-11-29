@@ -1528,3 +1528,66 @@ corrections = "Corrections log"
 # Every page is dated. The methods page states figures as of a pull, so it says which, in the words every page uses.
 current = "How current this is"
 source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. Independent, not affiliated with the City of San Antonio."
+
+# ---------------------------------------------------------------- the questions page
+# Its answers with a figure or a zip in them. The build fills each one from the tables: how many zips land outside
+# their range by chance, the line for too few to judge, and the zip each example link opens.
+
+[questions]
+# Answer 4. {zips} is the zips judged on reported crime times 2 in 13, spelled out.
+range = "A zip's usual range is the lowest and highest count from its own past year. A zip is unusually high or unusually low when it is outside that range two months running, by a wide margin both times. One month outside is called above or below its usual range and is not flagged, because about {zips} zips land there every month by chance. The methods page has the exact rule."
+# Answer 5. The two cities it names were chosen by hand (questions.NAMED); the build stops if either holds no part of a zip the site judges.
+few = "Every zip where San Antonio police have recorded offenses has a brief. Where a zip averages fewer than {minimum} offenses a month, its crime figures are marked too few to judge, because luck alone swings a small count a long way. Such a zip is called out only when a change is more than luck could explain. Many zips also reach into other cities, such as {first} or {second}, which have their own police. Only the San Antonio part is counted, and each brief's map shows what is left out."
+# The link under answer 5: the zip with a brief whose reported crime is too few to judge, the one with the most offenses in the 12 months.
+few_link = "See an example: {zip}"
+# The link under answer 7: the flagged zip with the most offenses this month. A month with no flagged zip links the list of every zip, in the front page's words (ui.front.box_all_link).
+check_link = "See a receipt: {zip}"
+
+# The questions page's fixed words. The questions are asked in the order of sentences.QUESTIONS, so the list can grow.
+
+[ui.questions]
+title = "Questions | SA Zips"
+kicker = "Questions and answers"
+headline = "What people ask about SA Zips."
+lead = "Short answers, each with a link to the detail."
+
+[ui.questions.official]
+question = "Is this an official city or police site?"
+answer = "No. SA Zips is independent and is not affiliated with the City of San Antonio or the San Antonio Police Department. It is a non-commercial project by Chris Zoller, built on data the city publishes."
+link = "About this site"
+
+[ui.questions.source]
+question = "Where does the data come from?"
+answer = "From two files the San Antonio Police Department publishes on Open Data SA, the city's open data site: Calls for Service and Offenses. The city licenses them for reuse with credit. Map shapes come from the U.S. Census Bureau and the city."
+link = "Open Data SA"
+
+[ui.questions.updated]
+question = "How often is it updated, and can numbers change?"
+answer = "Once a month, after the city adds the month that just ended. Every page gives the day its records were pulled. The city can change any month at any time, and when a figure the site has published changes, the corrections log records it."
+link = "Corrections log"
+
+[ui.questions.range]
+question = "What do \"usual range\" and \"unusually high\" mean?"
+link = "Methods"
+
+[ui.questions.few]
+question = "Why does my zip say \"too few to judge\", or show only part of the zip?"
+
+[ui.questions.ranking]
+question = "Which zip is safest?"
+answer = "SA Zips does not rank zips and never calls one safe or dangerous. Counts depend on how many people live, work and visit in a zip and on how much police activity there is, so zips cannot be compared fairly with each other. Each zip is compared only with its own past."
+link = "Methods"
+
+[ui.questions.check]
+question = "How can I check a number myself?"
+answer = "Every claim has a \"How we know\" link. It opens a receipt with the months behind the number, what was counted, and a link to the same records on the city's site."
+
+[ui.questions.more]
+question = "Where can I get more detail, report an error or suggest something?"
+answer = "The methods page explains every rule, and the city's Police Response Dashboard is built on the same files. To report an error, use the \"Report a problem\" link on any receipt. A mistake in the site's math is fixed and logged, and for a mistake in the city's data the page points you to the city. Ideas for making the site more useful are welcome at the address on the About page. This site cannot take crime reports, so contact San Antonio police for that."
+link = "Police Response Dashboard"
+
+[ui.questions.foot]
+# Every page is dated. Answer 3 says so, and answer 4 states a figure as of a pull.
+current = "How current this is"
+source = "Independent, and not a ranking. Not affiliated with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY."

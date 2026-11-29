@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ page.headline }} {{ page.lead }}">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+</head>
+<body>
+<div class="page">
+<div class="column">
+
+<header class="stack">
+<div class="strip"><a class="home" href="{{ home }}"><svg width="20" height="20" viewBox="0 0 512 512" aria-hidden="true">{{ postmark | safe }}</svg>{{ ui.site.name }}</a><a href="{{ other_language.href }}" lang="{{ other_language.code }}" hreflang="{{ other_language.code }}">{{ other_language.label }}</a></div>
+<div class="kicker red page-kicker">{{ page.kicker }}</div>
+<h1 class="headline">{{ page.headline }}</h1>
+<p class="lead">{{ page.lead }}</p>
+<div class="double-rule"></div>
+</header>
+
+<ol class="asked">
+{% for row in asked %}<li>
+<h2><span aria-hidden="true">{{ loop.index }}</span><span>{{ row.question }}</span></h2>
+<p class="body">{{ row.answer }}</p>
+{% if row.link %}<a class="text-link start" href="{{ row.link.href }}">{{ row.link.label }}</a>
+{% endif %}</li>
+{% endfor %}</ol>
+
+<footer class="footer">
+<div class="kicker">{{ page.foot.current }}</div>
+{% for line in dates %}<div>{{ line }}</div>
+{% endfor %}<div>{{ page.foot.source }}</div>
+<nav class="site-nav" aria-label="{{ ui.site.name }}">{% for link in nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</nav>
+<div class="credit">{{ credit | safe }}</div>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

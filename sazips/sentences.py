@@ -462,6 +462,22 @@ def methods_example(words: Words, example) -> dict:
             "said": words.line(f"methods.example.{key}", **fields)}
 
 
+# The questions the questions page asks, in order. Each has its words under ui.questions; a new one is added here.
+QUESTIONS = ("official", "source", "updated", "range", "few", "ranking", "check", "more")
+
+
+def questions(words: Words, f) -> dict:
+    """The questions page's lines that carry a figure or a zip. `f` is a questions.Facts: each comes from the tables.
+    An example link is left out when the month has no such zip."""
+    said = {"range": words.line("questions.range", zips=words.spelled(f.by_chance)),
+            "few": words.line("questions.few", minimum=f.minimum, first=f.named[0], second=f.named[1])}
+    if f.few:
+        said["few_link"] = words.line("questions.few_link", zip=f.few)
+    if f.receipt:
+        said["check_link"] = words.line("questions.check_link", zip=f.receipt)
+    return said
+
+
 def methods(words: Words, f) -> dict:
     """The methods page's lines that carry a figure. `f` is a methods.Facts: every figure here comes from the tables."""
     first = words.month_year(f.first)

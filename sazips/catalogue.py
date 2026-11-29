@@ -15,7 +15,7 @@ import dataclasses
 from pathlib import Path
 
 from . import areas as areas_module
-from . import brief, counts, coverage, edition, kinds, methods, months, outcomes, rules, sentences, starts, waits
+from . import brief, counts, coverage, edition, kinds, methods, months, outcomes, questions, rules, sentences, starts, waits
 from .site import maps
 
 FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
@@ -74,6 +74,7 @@ SECTIONS = [
     ("brief.read.", "Brief: how to read this"),
     ("small.", "Brief for a zip whose crime is too few to judge"),
     ("methods.", "Methods page: the lines with a figure in them"),
+    ("questions.", "Questions page: the answers with a figure or a zip in them"),
     ("dates.", "Every page: the dates line"),
 ]
 
@@ -338,6 +339,10 @@ WHEN.update({
     "methods.notcovered.cities": "What is not covered: how many other cities hold part of a zip judged on reported crime.",
     "methods.notcovered.names": "Those cities, by name.",
     "methods.notcovered.zips": "How many of the zips judged on reported crime include land outside San Antonio.",
+    "questions.range": "Answer 4, on what the terms mean: how many zips land outside their range in a month by chance, spelled out.",
+    "questions.few": "Answer 5, on too few to judge and on zips that reach into other cities: the site's line of 30, and two of those cities.",
+    "questions.few_link": "The link under answer 5: a zip with a brief whose reported crime is too few to judge.",
+    "questions.check_link": "The link under answer 7: a zip the month flags, which has a receipt.",
 })
 
 
@@ -493,6 +498,9 @@ def examples(words: sentences.Words) -> dict:
                 keep(line, f"{example.zip_code}, {months.name(month)}")
     flagged, one_month = methods.picked(edition.build(offenses, "2026-03"))
     keep(sentences.methods(words, dataclasses.replace(facts, month="2026-03", flagged=flagged, one_month=one_month))["examples"], "March 2026")
+    # The questions page fills its answers from the same tables. The two zips with pinned tables stand for the zips with a brief.
+    for line in sentences.questions(words, questions.facts(brief_tables(), offenses.last, ("78213", "78239"))).values():
+        keep(line, months.name(offenses.last))
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
     return found
