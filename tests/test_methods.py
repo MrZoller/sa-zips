@@ -9,7 +9,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-from sazips import edition, methods, rules, sentences
+from sazips import edition, methods, months, rules, sentences
 from sazips.site import build
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -62,14 +62,6 @@ class TheFigures(unittest.TestCase):
         for zip_code in ("78205", "78223", "78222", "78216"):
             self.assertFalse(methods.Example(zip_code, ed.zips[zip_code]).one_month_out, zip_code)
 
-    def test_a_month_without_both_examples_stops_the_build(self):
-        import dataclasses
-        from unittest import mock
-        for missing, reason in (({"one_month": None}, "no zip one month outside its range and past its flag line"), ({"flagged": None}, "no flagged zip")):
-            with mock.patch.object(build.methods_module, "facts", return_value=dataclasses.replace(FACTS, **missing)):
-                with self.assertRaisesRegex(ValueError, reason):
-                    build.methods_context(TABLES, MONTH, PULLED, WORDS)
-
 
 class TheSentences(unittest.TestCase):
     def test_the_lines_with_a_figure_in_them(self):
@@ -102,11 +94,34 @@ class TheSentences(unittest.TestCase):
         self.assertEqual(said["said"], "October's 10.0 offenses a day is below the usual range of 10.5 to 13.6, and past the flag line of 10.6. September, at 11.2, "
                                        "was inside the range. That makes one month, not two, so it is not flagged.")
 
-    def test_a_case_with_no_wording_yet_is_refused_and_not_written_by_the_build(self):
-        # 78235 is unusually high. The page has wording for a zip that is unusually low, and for one a month below its range.
-        high = methods.Example("78235", edition.build(TABLES.offenses, MONTH).zips["78235"])
-        with self.assertRaisesRegex(ValueError, "no wording for an example that is high"):
-            sentences.methods_example(WORDS, high)
+    def test_the_other_side_has_the_same_sentences_with_one_word_changed(self):
+        # The owner approved both on November 28, 2026: "below" becomes "above", and nothing else moves.
+        example = WORDS.raw("methods.example")
+        self.assertEqual(example["high"], example["low"].replace("Two standard deviations below that average", "Two standard deviations above that average"))
+        self.assertEqual(example["above"], example["below"].replace("is below the usual range", "is above the usual range"))
+        # April 2026 had both: 78225 unusually high, and 78212 a month above its range and past its flag line.
+        flagged, one_month = methods.picked(edition.build(TABLES.offenses, "2026-04"))
+        self.assertEqual((flagged.zip_code, flagged.verdict.status, one_month.zip_code, one_month.verdict.status), ("78225", rules.HIGH, "78212", rules.ABOVE))
+        self.assertEqual(sentences.methods_example(WORDS, flagged)["said"].text,
+                         "The 12 months before March ran from 2.0 to 2.5 offenses a day and averaged 2.2. Two standard deviations above that average is 2.5. "
+                         "March came in at 2.5 a day and April at 2.8. Both are past the line, so the zip is flagged.")
+        self.assertEqual(sentences.methods_example(WORDS, one_month)["said"].text,
+                         "April's 10.6 offenses a day is above the usual range of 8.0 to 9.8, and past the flag line of 9.9. March, at 9.6, was inside the range. "
+                         "That makes one month, not two, so it is not flagged.")
+
+    def test_a_zip_that_is_neither_kind_of_example_is_refused(self):
+        # 78205 is above its range for a second month without being flagged: no sentence on the page describes that.
+        other = methods.Example("78205", edition.build(TABLES.offenses, MONTH).zips["78205"])
+        with self.assertRaisesRegex(ValueError, "no wording for an example that is above after a month above its range"):
+            sentences.methods_example(WORDS, other)
+
+    def test_the_heading_says_how_many_examples_the_month_has(self):
+        import dataclasses
+        heading = lambda **missing: sentences.methods(WORDS, dataclasses.replace(FACTS, **missing)).get("examples")
+        self.assertEqual(heading().text, "Two examples from October")
+        self.assertEqual(heading(flagged=None).text, "One example from October")
+        self.assertEqual(heading(one_month=None).text, "One example from October")
+        self.assertIsNone(heading(flagged=None, one_month=None))
 
     def test_a_count_that_opens_a_sentence_is_a_word_up_to_twenty(self):
         self.assertEqual([WORDS.spelled(n) for n in (3, 11, 16, 20, 21)], ["three", "eleven", "sixteen", "twenty", "21"])
@@ -116,11 +131,59 @@ class TheSentences(unittest.TestCase):
 class ThePage(unittest.TestCase):
     def test_where_each_example_sits_on_its_bar(self):
         flagged, one_month = PAGE["judged"]["examples"]
-        self.assertEqual(flagged["bar"], {"band_left": "25.6", "band_width": "64.9", "usual_at": "58.0", "line_at": "21.5", "last_at": "5.7", "this_at": "10.8",
-                                          "together": True, "end": "left"})
+        self.assertEqual(flagged["bar"], {"band_left": "25.6", "band_width": "64.9", "usual_at": "58.0", "line_at": "21.5", "line_end": "start", "last_at": "5.7",
+                                          "this_at": "10.8", "last_under": "10.0", "this_under": "10.8", "together": True, "end": "left"})
         self.assertEqual((one_month["bar"]["this_at"], one_month["bar"]["last_at"], one_month["bar"]["together"]), ("11.8", "37.8", False))
         self.assertEqual((flagged["mark"], flagged["status"]["label"], one_month["mark"], one_month["status"]["label"]), ("low", "Unusually low", "", "Below its usual range"))
         self.assertEqual((flagged["link"]["href"], one_month["link"]["href"]), ("../78216/2026-10/offenses", "../78227/2026-10"))
+
+    def test_a_label_gives_way_to_stay_on_the_bar_and_clear_of_its_neighbour(self):
+        picked = lambda month: methods.picked(edition.build(TABLES.offenses, month))
+        # November 2024: the month's mark sits 3.5% along, and its label is centred no nearer the end than 10%.
+        bar = build.example_bar(picked("2024-11")[1])
+        self.assertEqual((bar["this_at"], bar["this_under"], bar["last_at"], bar["last_under"], bar["together"]), ("3.5", "10.0", "42.7", "42.7", False))
+        # July 2024, on the high side: the flag line's label is at the far end, and the range's label stays clear of it.
+        bar = build.example_bar(picked("2024-07")[1])
+        self.assertEqual((bar["line_end"], bar["usual_at"], bar["this_at"], bar["this_under"]), ("end", "44.0", "94.7", "90.0"))
+        # October 2026 sits where its figures put it: nothing had to give way but one label that shares its mark's end.
+        for example in (FACTS.flagged, FACTS.one_month):
+            bar, v = build.example_bar(example), example.verdict
+            low, high = methods.axis(example)
+            centre = (float(v.low_per_day) + float(v.high_per_day)) / 2
+            self.assertEqual(bar["usual_at"], f"{round((centre - low) / (high - low) * 100, 1):.1f}")
+        self.assertEqual(build.example_bar(FACTS.one_month)["this_under"], build.example_bar(FACTS.one_month)["this_at"])
+
+    def test_a_month_shows_the_examples_it_has(self):
+        import dataclasses
+        from unittest import mock
+
+        def page(**missing):
+            with mock.patch.object(build.methods_module, "facts", return_value=dataclasses.replace(FACTS, **missing)):
+                context = build.methods_context(TABLES, MONTH, PULLED, WORDS)
+            return context, build.render_methods(context)
+
+        context, html = page(flagged=None)      # a month with no flagged zip: the other example alone, and no receipt to open
+        self.assertEqual(([shown["zip"] for shown in context["judged"]["examples"]], context["judged"]["examples_heading"]), (["78227"], "One example from October"))
+        self.assertEqual((html.count('<figure class="example">'), [link["label"] for link in context["check"]]), (1, ["Corrections log"]))
+        context, html = page(one_month=None)
+        self.assertEqual(([shown["zip"] for shown in context["judged"]["examples"]], context["judged"]["examples_heading"]), (["78216"], "One example from October"))
+        self.assertEqual(context["judged"]["examples"][0]["link"]["href"], "../78216/2026-10/offenses")
+        context, html = page(flagged=None, one_month=None)
+        self.assertEqual((context["judged"]["examples"], context["judged"]["examples_heading"], html.count('<figure class="example">')), ([], None, 0))
+        self.assertNotIn("example from", html)
+        self.assertNotRegex(html, r"\{\{|None|Undefined")
+
+    def test_the_examples_of_every_month_on_file_can_be_worded(self):
+        # Of the 33 months the rule can judge, 20 have both examples, 11 have one and 2 have none.
+        month, shown = months.shift(TABLES.offenses.first, 13), []
+        while month <= MONTH:
+            examples = [example for example in methods.picked(edition.build(TABLES.offenses, month)) if example]
+            for example in examples:
+                sentences.methods_example(WORDS, example)
+                build.example_bar(example)
+            shown.append(len(examples))
+            month = months.shift(month, 1)
+        self.assertEqual((len(shown), shown.count(2), shown.count(1), shown.count(0)), (33, 20, 11, 2))
 
     def test_every_name_is_listed_in_the_sites_own_order_and_folds_after_eight(self):
         offenses, calls = PAGE["names"]["offenses"], PAGE["names"]["calls"]

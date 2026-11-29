@@ -59,6 +59,8 @@ CALLS_DATASET = "https://data.sanantonio.gov/dataset/sapd-calls-for-service"
 OPEN_DATA = "https://data.sanantonio.gov/"
 CODE = None        # where the code can be read. The repository is private, so the methods page has no link to it yet
 TOGETHER = 25      # on a methods example, two marks closer than this share of the bar are labelled together
+UNDER_ROOM = 10         # percent of the bar: half the width of a month's label, "Sep 12.9", on the narrowest bar
+USUAL_ROOM = (56, 75)   # percent of the bar: where the usual range's label may be centred when the flag line's label is at the start
 SUBSTATION = "https://www.sa.gov/Directory/Departments/SAPD/About/Substations/"
 # The files' Downtown area has no confirmed page on the city's site, so it has no link here.
 SUBSTATIONS = {"CENTRAL": "Central", "EAST": "East", "NORTH": "North", "PRUE": "Northwest-Prue", "SOUTH": "South", "WEST": "West"}
@@ -508,27 +510,38 @@ def render_receipt(context: dict) -> str:
 # ------------------------------------------------------------------- methods
 
 def example_bar(example) -> dict:
-    """Where an example's parts sit along its bar, in percent of its width. `example` is a methods.Example."""
+    """Where an example's parts sit along its bar, in percent of its width. `example` is a methods.Example.
+
+    The band, the flag line and the two marks sit where the figures put them. A label gives way so that it stays on the
+    bar and clear of its neighbour, on a bar as narrow as a 320 px screen leaves: every month from February 2024 to
+    October 2026 was drawn at 320, 360 and 390 px to set these, and October 2026 sits where it did without them.
+    """
     v = example.verdict
     low, high = methods_module.axis(example)
     at = lambda value: round((float(value) - low) / (high - low) * 100, 1)
+    within = lambda value, least, most: min(max(value, least), most)
     left, right = at(v.low_per_day), at(v.high_per_day)
     last, this = at(example.per_day(v.last)), at(example.per_day(v.this))
-    return {"band_left": f"{left:.1f}", "band_width": f"{round(right - left, 1):.1f}", "usual_at": f"{round((left + right) / 2, 1):.1f}",
-            "line_at": f"{at(example.line_per_day):.1f}", "last_at": f"{last:.1f}", "this_at": f"{this:.1f}",
-            # Two marks close together share one label, set at the nearer end of the bar. Apart, each has its own under it.
-            "together": abs(this - last) < TOGETHER, "end": "left" if (this + last) / 2 < 50 else "right"}
+    line = at(example.line_per_day)
+    # The flag line's label sits at the end of the bar the line is nearer: the left for a low side, the right for a high one.
+    line_end = "start" if line < (left + right) / 2 else "end"
+    # The usual range's label is centred over its band, but no nearer the flag line's label than its own width allows,
+    # and no further than keeps it on the bar.
+    usual = within(round((left + right) / 2, 1), *(USUAL_ROOM if line_end == "start" else (100 - USUAL_ROOM[1], 100 - USUAL_ROOM[0])))
+    # A month's label is centred under its mark, but no nearer an end of the bar than half its own width.
+    last_under, this_under = within(last, UNDER_ROOM, 100 - UNDER_ROOM), within(this, UNDER_ROOM, 100 - UNDER_ROOM)
+    return {"band_left": f"{left:.1f}", "band_width": f"{round(right - left, 1):.1f}", "usual_at": f"{usual:.1f}", "line_at": f"{line:.1f}", "line_end": line_end,
+            "last_at": f"{last:.1f}", "this_at": f"{this:.1f}", "last_under": f"{last_under:.1f}", "this_under": f"{this_under:.1f}",
+            # Two months whose labels would sit close together share one label, set at the nearer end of the bar.
+            "together": abs(this_under - last_under) < TOGETHER, "end": "left" if (this + last) / 2 < 50 else "right"}
 
 
 def methods_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../") -> dict:
-    """What the methods page shows. Its figures and its two examples come from the tables for `month`, the newest edition.
-    The page has no wording for a month without both examples, so the build stops there: the words are the owner's."""
+    """What the methods page shows. Its figures and its worked examples come from the tables for `month`, the newest
+    edition. A month has two examples, one or none: the page shows the ones there are."""
     ui = words.raw("ui")
     page = ui["methods"]
     f = methods_module.facts(tables, month)
-    if f.flagged is None or f.one_month is None:
-        missing = "flagged zip" if f.flagged is None else "zip one month outside its range and past its flag line"
-        raise ValueError(f"the methods page has no wording for a month with no {missing}: {month} has none")
     said = sentences.methods(words, f)
     text = lambda key: said[key].text
     last_day = f"{month}-{months.days_in(month):02d}"
@@ -556,9 +569,10 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
         "counted": [entry(page["counted"]["month"]), entry(page["counted"]["offenses"]), entry(page["counted"]["calls"]),
                     {"term": page["counted"]["zip"], "text": text("zip")}, entry(page["counted"]["areas"])],
         "judged": {"range": entry(judged["range"]), "inside": entry(judged["inside"]), "outside": text("outside"), "few": text("few"),
-                   "examples_heading": text("examples"),
-                   "examples": [example(f.flagged, {"href": f"{root}{receipt_address(f.flagged.zip_code, month)}", "label": judged["receipt"]}),
-                                example(f.one_month, {"href": f"{root}{brief_address(f.one_month.zip_code, month)}", "label": judged["brief"]})],
+                   # A flagged zip's example opens its receipt. The other opens its brief: a zip that is not flagged has no receipt.
+                   "examples_heading": text("examples") if f.examples else None,
+                   "examples": [example(shown, {"href": f"{root}{receipt_address(shown.zip_code, month)}", "label": judged["receipt"]} if shown is f.flagged
+                                        else {"href": f"{root}{brief_address(shown.zip_code, month)}", "label": judged["brief"]}) for shown in f.examples],
                    "fine": [entry(judged["why"]), entry(judged["deviation"]), entry(judged["city"]),
                             {"term": judged["front"]["term"], "text": text("front")}, {"term": judged["dates"]["term"], "text": text("dates")}]},
         "waits": [entry(page["waits"]["typical"]), entry(page["waits"]["emergency"]), {"term": page["waits"]["left"], "text": text("left")}],
@@ -570,7 +584,8 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
         "names": {"offenses": names(offense_names), "offenses_show": words.line("brief.types.show", count=words.count(len(offense_names))).text,
                   "calls": names(call_names),
                   "calls_show": words.line("brief.kinds.fold.show", count=words.count(len(call_names))).text},
-        "check": [{"href": f"{root}{receipt_address(f.flagged.zip_code, month)}", "label": page["check"]["receipt"]},
+        # A month with no flagged zip has no receipt for a zip, so "See a receipt" is left out, as on the questions page.
+        "check": [*([{"href": f"{root}{receipt_address(f.flagged.zip_code, month)}", "label": page["check"]["receipt"]}] if f.flagged else []),
                   *([{"href": CODE, "label": page["check"]["code"]}] if CODE else []), {"href": f"{root}corrections", "label": page["check"]["corrections"]}],
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],

@@ -11,6 +11,7 @@ the strings file.
 from __future__ import annotations
 
 import csv
+import dataclasses
 from pathlib import Path
 
 from . import areas as areas_module
@@ -321,6 +322,7 @@ WHEN.update({
     "methods.judged.outside": "How a month is judged: one month outside the range, and how many zips land there by chance. That is 2 months in 13 of the zips judged.",
     "methods.judged.few": "Too few to judge, with the site's line of 30 and the chance check's 1 in 1,000.",
     "methods.judged.examples": "The heading over the two worked examples, with the month of the newest edition.",
+    "methods.judged.one_example": "The same heading in a month that has one example: no flagged zip, or no zip a month outside its range and past its flag line.",
     "methods.judged.front": "The fine print: how many zips the front page counts, and how many things a page calls out.",
     "methods.judged.dates": "The fine print: the first month on file, and the first month that can be judged.",
     "methods.example.line": "On an example's bar: the flag line, two standard deviations from the average on the side the month fell.",
@@ -329,6 +331,8 @@ WHEN.update({
     "methods.example.one": "Under an example's bar, when its two months sit apart: one label under each.",
     "methods.example.low": "Under the example of a zip that is unusually low.",
     "methods.example.below": "Under the example of a zip one month below its range and past the flag line, after a month inside it.",
+    "methods.example.high": "Under the example of a zip that is unusually high.",
+    "methods.example.above": "Under the example of a zip one month above its range and past the flag line, after a month inside it.",
     "methods.waits.left": "Wait times: the calls that cannot be timed, as shares of the city's non-emergency calls over 12 months, and the two minimums.",
     "methods.outcomes.rows": "How calls end: the minimum for a kind to have a row of its own.",
     "methods.notcovered.cities": "What is not covered: how many other cities hold part of a zip judged on reported crime.",
@@ -481,13 +485,18 @@ def examples(words: sentences.Words) -> dict:
         for line in [said["over"], said["city"], said["types"]["show"], said["types"]["note"]] + said["split"] + [line for group in said["read"] for line in group]:
             if line is not None and not line.key.startswith(FIXED):
                 keep(line, measured if line.key.startswith("brief.read.covers.") else f"{zip_code}, the 12 months to {months.name(given['month'])}")
-    # The methods page states its figures from the same tables, with 78213 as its example of one month outside the range.
+    # The methods page states its figures from the same tables, and picks its worked examples by rule. October 2026 has a
+    # zip that is unusually low and one a month below its range. April 2026 has the other side of each, and March 2026
+    # has one example, not two.
     facts = methods.facts(brief_tables(), offenses.last)
     for line in list(sentences.methods(words, facts).values()):
         keep(line, months.name(offenses.last))
-    for example in (facts.flagged, facts.one_month):
-        for line in sentences.methods_example(words, example).values():
-            keep(line, f"{example.zip_code}, {months.name(offenses.last)}")
+    for month in (offenses.last, "2026-04"):
+        for example in methods.picked(edition.build(offenses, month)):
+            for line in sentences.methods_example(words, example).values():
+                keep(line, f"{example.zip_code}, {months.name(month)}")
+    flagged, one_month = methods.picked(edition.build(offenses, "2026-03"))
+    keep(sentences.methods(words, dataclasses.replace(facts, month="2026-03", flagged=flagged, one_month=one_month))["examples"], "March 2026")
     # The questions page fills its answers from the same tables. The two zips with pinned tables stand for the zips with a brief.
     for line in sentences.questions(words, questions.facts(brief_tables(), offenses.last, ("78213", "78239"))).values():
         keep(line, months.name(offenses.last))

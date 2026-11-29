@@ -438,8 +438,8 @@ def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, addr
 def methods_example(words: Words, example) -> dict:
     """One worked example on the methods page: the labels on its bar and the paragraph under it. `example` is a methods.Example.
 
-    The paragraph is written for the two cases the page has had so far: a zip that is unusually low, and one a
-    single month below its range. Any other case has no wording yet, and wording is the owner's to write.
+    The paragraph is written for a flagged zip, unusually low or unusually high, and for a zip a single month outside
+    its range and past its flag line, below or above. Nothing else is an example, and wording is the owner's to write.
     """
     v = example.verdict
     short = words.raw("months.short.names")
@@ -447,10 +447,10 @@ def methods_example(words: Words, example) -> dict:
     this, last = rate(example.per_day(v.this)), rate(example.per_day(v.last))
     fields = {"low": rate(v.low_per_day), "high": rate(v.high_per_day), "average": rate(v.average_per_day), "line": f"{example.line_per_day:.1f}",
               "this": this, "last": last, "month": words.month(v.this.month), "last_month": words.month(v.last.month)}
-    if v.status == rules.LOW:
-        key = "low"
-    elif v.status == rules.BELOW and example.one_month_out:
-        key = "below"       # below its range and past the flag line this month, and inside the range last month
+    if v.flagged:
+        key = v.status      # unusually low or unusually high: both months past the line
+    elif example.one_month_out:
+        key = v.status      # below or above its range and past the flag line this month, and inside the range last month
     else:
         raise ValueError(f"the methods page has no wording for an example that is {v.status} after a month {v.last.side} its range")
     return {"line": words.line("methods.example.line", line=fields["line"]), "usual": words.line("methods.example.usual", low=fields["low"], high=fields["high"]),
@@ -485,7 +485,6 @@ def methods(words: Words, f) -> dict:
         "zip": words.line("methods.counted.zip", no_zip=whole(f.no_zip * 100)),
         "outside": words.line("methods.judged.outside", by_chance=f.by_chance, judged=f.judged),
         "few": words.line("methods.judged.few", minimum=rules.MINIMUM, chance=words.number(rules.CHANCE.denominator)),
-        "examples": words.line("methods.judged.examples", month=words.month(f.month)),
         "front": words.line("methods.judged.front", judged=f.judged, callouts=words.count(CALLOUTS)),
         "dates": words.line("methods.judged.dates", first=first, first_judged=words.month_year(f.first_judged)),
         "left": words.line("methods.waits.left", no_arrival=whole(1 / f.no_arrival), by_officer=whole(f.by_officer * 10),
@@ -494,6 +493,8 @@ def methods(words: Words, f) -> dict:
         "cities": words.line("methods.notcovered.cities", Count=capital(words.spelled(len(f.cities)))),
         "names": words.line("methods.notcovered.names", names=words.listed(f.cities)),
         "zips": words.line("methods.notcovered.zips", judged=f.judged, partly=f.partly),
+        # The heading over the worked examples says how many the month has. A month with none has no heading.
+        **({"examples": words.line(f"methods.judged.{'examples' if len(f.examples) == 2 else 'one_example'}", month=words.month(f.month))} if f.examples else {}),
     }
 
 

@@ -57,7 +57,12 @@ class Facts:
     cities: tuple               # every other city that holds part of a judged zip, by name
     partly: int                 # judged zips with land outside San Antonio
     flagged: Example | None     # a zip that is unusually high or low: the one with the most offenses
-    one_month: Example | None   # a zip one month outside its range, named by the caller
+    one_month: Example | None   # a zip one month outside its range and past its flag line: the one with the most offenses
+
+    @property
+    def examples(self) -> tuple:
+        """The worked examples the month has, the flagged zip first: two, one or none."""
+        return tuple(example for example in (self.flagged, self.one_month) if example is not None)
 
     @property
     def by_chance(self) -> int:
@@ -65,10 +70,20 @@ class Facts:
         return int(self.judged * OUTSIDE_BY_CHANCE + Fraction(1, 2))
 
 
+def picked(ed) -> tuple:
+    """The two worked examples for an edition, each an Example or None: the flagged zip with the most offenses that
+    month, and the zip judged on reported crime with the most that is one month outside its range and past its flag line."""
+    largest = lambda zips: max(zips, key=lambda zip_code: (ed.zips[zip_code].this.count, zip_code), default=None)
+    example = lambda zip_code: Example(zip_code, ed.zips[zip_code]) if zip_code else None
+    return (example(largest(ed.flagged)),
+            example(largest([zip_code for zip_code in ed.judged if Example(zip_code, ed.zips[zip_code]).one_month_out])))
+
+
 def facts(tables, month: str) -> Facts:
     """`tables` is a brief.Tables. Each example is picked by one rule, the same for both: of the zips that fit, the one
     with the most offenses that month. The first is a flagged zip. The second is a zip judged on reported crime that is
-    one month outside its range and past its flag line (`Example.one_month_out`). A month with no zip that fits has none."""
+    one month outside its range and past its flag line (`Example.one_month_out`). A month with no zip that fits one of
+    them has the other alone, and a month with neither has no example."""
     offenses, calls = tables.offenses, tables.calls
     ed = edition_module.build(offenses, month)
     year = months.span(months.shift(month, -11), month)
@@ -76,9 +91,7 @@ def facts(tables, month: str) -> Facts:
     wait = city.reading()       # the city's non-emergency calls over the 12 months
     total = sum(calls.city.values())
     judged = [zip_code for zip_code in ed.judged if zip_code in tables.coverage]
-    largest = lambda zips: max(zips, key=lambda zip_code: (ed.zips[zip_code].this.count, zip_code), default=None)
-    flagged = largest(ed.flagged)
-    one_month = largest([zip_code for zip_code in ed.judged if Example(zip_code, ed.zips[zip_code]).one_month_out])
+    flagged, one_month = picked(ed)
     return Facts(
         month=month, first=offenses.first, first_judged=months.shift(offenses.first, 13),
         offenses=sum(offenses.city.values()), calls=total,
@@ -87,8 +100,7 @@ def facts(tables, month: str) -> Facts:
         no_arrival=Fraction(wait.no_arrival, wait.calls), by_officer=Fraction(wait.by_officer, wait.calls),
         cities=tuple(sorted({name for zip_code in judged for name in tables.coverage[zip_code].names})),
         partly=sum(1 for zip_code in judged if not tables.coverage[zip_code].whole),
-        flagged=Example(flagged, ed.zips[flagged]) if flagged else None,
-        one_month=Example(one_month, ed.zips[one_month]) if one_month else None)
+        flagged=flagged, one_month=one_month)
 
 
 def axis(example: Example) -> tuple:

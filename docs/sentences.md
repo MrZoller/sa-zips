@@ -6,7 +6,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
-- 199 of the 271 sentences have been needed so far. The rest are marked "not needed yet".
+- 202 of the 274 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -1602,6 +1602,12 @@ October 2026: The zip averages fewer than 30 a month of that measure, and luck a
 
 October 2026: Two examples from October
 
+**The same heading in a month that has one example: no flagged zip, or no zip a month outside its range and past its flag line.** `methods.judged.one_example`
+
+> One example from {month}
+
+March 2026: One example from March
+
 **The fine print: how many zips the front page counts, and how many things a page calls out.** `methods.judged.front`
 
 > The front page counts only the zips judged on reported crime, {judged} today. Any page calls out at most {callouts} things.
@@ -1618,25 +1624,25 @@ October 2026: Every page gives the last day its records cover and the day they w
 
 > Flag line, {line}
 
-78227, October 2026: Flag line, 10.6
+78212, April 2026: Flag line, 9.9
 
 **On an example's bar: the usual range, per day.** `methods.example.usual`
 
 > Usual range, {low} to {high}
 
-78227, October 2026: Usual range, 10.5 to 13.6
+78212, April 2026: Usual range, 8.0 to 9.8
 
 **Under an example's bar, when its two months sit close together: both in one label.** `methods.example.both`
 
 > {last_month} {last}, {month} {this}
 
-78227, October 2026: Sep 11.2, Oct 10.0
+78212, April 2026: Mar 9.6, Apr 10.6
 
 **Under an example's bar, when its two months sit apart: one label under each.** `methods.example.one`
 
 > {month} {rate}
 
-78227, October 2026: Sep 11.2
+78212, April 2026: Mar 9.6
 
 **Under the example of a zip that is unusually low.** `methods.example.low`
 
@@ -1649,6 +1655,18 @@ October 2026: Every page gives the last day its records cover and the day they w
 > {month}'s {this} offenses a day is below the usual range of {low} to {high}, and past the flag line of {line}. {last_month}, at {last}, was inside the range. That makes one month, not two, so it is not flagged.
 
 78227, October 2026: October's 10.0 offenses a day is below the usual range of 10.5 to 13.6, and past the flag line of 10.6. September, at 11.2, was inside the range. That makes one month, not two, so it is not flagged.
+
+**Under the example of a zip that is unusually high.** `methods.example.high`
+
+> The 12 months before {last_month} ran from {low} to {high} offenses a day and averaged {average}. Two standard deviations above that average is {line}. {last_month} came in at {last} a day and {month} at {this}. Both are past the line, so the zip is flagged.
+
+78225, April 2026: The 12 months before March ran from 2.0 to 2.5 offenses a day and averaged 2.2. Two standard deviations above that average is 2.5. March came in at 2.5 a day and April at 2.8. Both are past the line, so the zip is flagged.
+
+**Under the example of a zip one month above its range and past the flag line, after a month inside it.** `methods.example.above`
+
+> {month}'s {this} offenses a day is above the usual range of {low} to {high}, and past the flag line of {line}. {last_month}, at {last}, was inside the range. That makes one month, not two, so it is not flagged.
+
+78212, April 2026: April's 10.6 offenses a day is above the usual range of 8.0 to 9.8, and past the flag line of 9.9. March, at 9.6, was inside the range. That makes one month, not two, so it is not flagged.
 
 **Wait times: the calls that cannot be timed, as shares of the city's non-emergency calls over 12 months, and the two minimums.** `methods.waits.left`
 
