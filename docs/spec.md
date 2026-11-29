@@ -280,7 +280,7 @@ Every screen of the first version is mocked up. Compare waits for version 1.1. E
 | Compare | Two or three zips or groups side by side | Not designed |
 | Methods | Every rule, mapping and known limit on one page | Mocked up and built, with every plain name |
 | FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up and built |
-| About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up; contact address and code link still to come |
+| About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up; the address, chosen since, and the code link are still to go on it |
 | Corrections log | Corrections, city revisions and rule changes, newest first, each with what was published and what stands now | Mocked up with sample entries |
 
 Controls:
@@ -495,7 +495,7 @@ Built November 25, 2026: a receipt for each zip a month flags on reported offens
 - **Plain names.** Seven offense groups had the site's plain name when this was built, and any other kept the city's own. The table was finished on November 28, 2026: "Plain names", below.
 - **The copy as text.** It is written beside the page, at /78216/2026-10/offenses.txt, and it is what the "Copy this receipt as text" button copies: the claim, the 12 months, the types, what was counted, the rule in one sentence, what to keep in mind, the source and the page's address.
 - **Share and print.** Share opens the phone's share sheet, or copies the link where there is none. Print opens the browser's print dialog, and a first print stylesheet drops the buttons and the navigation.
-- "Report a problem" leads to the About page until the project address is chosen.
+- "Report a problem" leads to the About page. The project address was chosen on November 28, 2026, and the About page will carry it when it is built.
 
 Not built yet for receipts: a note on how much of the zip San Antonio police cover, and receipts for calls.
 
@@ -919,7 +919,7 @@ What the answers say that the built site does not do yet. None is a decision. Ea
 
 | Answer | It says | Today |
 | --- | --- | --- |
-| 1 and 8 | A link to "About this site", and "the address on the About page" | About is not built, and the address is not chosen |
+| 1 and 8 | A link to "About this site", and "the address on the About page" | About is not built. The address is chosen, contact@sazips.com, and not set up yet |
 | 3 | "the corrections log records it", with a link | The corrections log is not built |
 | 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 52 of the 67 zips with offenses on file have one. The other 15 have no map yet, and a zip with no map gets no brief |
 | 7 | "Every claim has a 'How we know' link" | Only the front page has the link, on each flagged zip. A brief links no receipt, and calls have none |
@@ -1001,7 +1001,7 @@ About page:
 
 Contact:
 
-- One project address on sazips.com, forwarded to an inbox already in use. The exact address is still to be chosen.
+- One project address on sazips.com, forwarded to an inbox already in use. It is contact@sazips.com, chosen by the owner on November 28, 2026: a plain address for the site, not one in a person's name. The owner sets up the forwarding, and nothing is sent from it or to it until he has.
 - No personal email address, phone number or street address anywhere on the site.
 
 Feedback and requests, decided November 25, 2026:
