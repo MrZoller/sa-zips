@@ -658,7 +658,7 @@ def small_brief(words: Words, crime: rules.Verdict, calls: rules.Verdict) -> lis
     """The lead of a brief for a zip whose reported crime is too few to judge."""
     month, count, ago = words.month(crime.this.month), crime.this.count, crime.year_ago
     lines = [words.line("small.count." + ("none" if count == 0 else "one" if count == 1 else "other"), count=words.number(count), month=month),
-             words.line(f"small.range.{crime.this.side}", **usual(words, crime.this))]
+             words.line("small.range." + ("none" if flat(crime.this) == "none" else crime.this.side), **usual(words, crime.this))]
     if ago:
         gap = abs(count - ago)
         key = "same" if gap == 0 else ("more" if count > ago else "fewer") + ("_one" if gap == 1 else "")
@@ -698,7 +698,8 @@ def beside_city(table: dict, now: int, before: int | None) -> str:
 def reported_alt(words: Words, v: rules.Verdict, first: str) -> Line:
     """What a screen reader says in place of the chart of offenses by month. `first` is the chart's first month."""
     offenses = words.raw("brief.reported.offenses." + ("one" if v.this.count == 1 else "other")).format(count=words.number(v.this.count))
-    return words.line(f"brief.reported.alt_{v.this.side}", first=words.month_year(first), last=words.month_year(v.this.month),
+    side = "none" if flat(v.this) == "none" else v.this.side      # no offense in any month of the range: "Usually none", never "0 to 0"
+    return words.line(f"brief.reported.alt_{side}", first=words.month_year(first), last=words.month_year(v.this.month),
                       offenses=offenses, **usual(words, v.this))
 
 
@@ -824,6 +825,11 @@ def whole_percent(share: float) -> int:
     return min(99, max(1, int(share + 0.5)))
 
 
+def least(share: float) -> bool:
+    """Whether a share of a zip is under half a percent, which rounds to none: it is said as "less than 1%", not "about 1%"."""
+    return int(share + 0.5) < 1
+
+
 def rest_of(words: Words, c) -> str:
     """What the part of a zip outside San Antonio is, as a plain list: "Windcrest and land outside any city"."""
     return words.listed(list(c.names) + ([words.raw("brief.map.rest.outside")] if c.outside else []))
@@ -833,7 +839,7 @@ def inside(words: Words, c) -> Line:
     """How much of the zip is inside San Antonio, by area."""
     if c.whole:
         return words.line("brief.map.inside.whole")
-    return words.line("brief.map.inside.part", percent=whole_percent(c.inside), rest=rest_of(words, c))
+    return words.line("brief.map.inside." + ("least" if least(c.inside) else "part"), percent=whole_percent(c.inside), rest=rest_of(words, c))
 
 
 def locator_alt(words: Words, zip_code: str, c, roads: list) -> list:
@@ -852,7 +858,7 @@ def locator_caption(words: Words, zip_code: str, c) -> Line:
             rest = words.raw("brief.map.rest.and_outside").format(cities=rest)
     else:
         rest = words.raw("brief.map.rest.outside")
-    return words.line("brief.map.caption.part", zip=zip_code, percent=whole_percent(c.inside), rest=rest)
+    return words.line("brief.map.caption." + ("least" if least(c.inside) else "part"), zip=zip_code, percent=whole_percent(c.inside), rest=rest)
 
 
 def covers(words: Words, zip_code: str, c) -> Line:
@@ -883,8 +889,13 @@ def read_lines(words: Words, b) -> list:
     return lines
 
 
-def brief_page(words: Words, b) -> dict:
-    """Every sentence on a brief's page that is filled from its figures."""
+def brief_page(words: Words, b, crime_from: str | None = None, calls_from: str | None = None) -> dict:
+    """Every sentence on a brief's page that is filled from its figures.
+
+    `crime_from` and `calls_from` are the first month each chart of months shows: two years back, or the first month
+    on file where the city's records start later than that.
+    """
+    two_years_back = months.shift(b.month, -24)
     wait = b.waited.non_emergency
     if b.small:
         lead = small_brief(words, b.crime, b.calls)
@@ -893,14 +904,14 @@ def brief_page(words: Words, b) -> dict:
         lead = brief(words, b.crime, b.calls, b.city_crime, b.city_calls, call_kinds, wait.median, wait.nine_in_ten, b.listing.everything.counted())
     return {
         "lead": lead,
-        "reported_alt": reported_alt(words, b.crime, months.shift(b.month, -24)),
+        "reported_alt": reported_alt(words, b.crime, crime_from or two_years_back),
         "reported_caption": reported_caption(words, b.crime),
         "reported_note": [] if b.small else reported_note(words, b.crime, b.crime_extreme),
         "types": types_notes(words, b.types, PERCENT_FROM),
         "split": split(words, b.split, b.city_split, PERCENT_FROM),
         "years": years(words, b.by_year, b.city_by_year, PERCENT_FROM),
         "records": records(words, b.crime.this.count),
-        "chart_alt": chart_alt(words, b.calls, months.shift(b.month, -24)),
+        "chart_alt": chart_alt(words, b.calls, calls_from or two_years_back),
         "pair": chart_pair(words, b.calls),
         "over": over_an_hour(words, wait),
         "hours": hours(words, b.waited.by_hour),
@@ -930,12 +941,12 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
     # Reported crime: the month, every type over 12 months with the 12 before, the split, and the year so far.
     crime = b.crime
     offenses = words.raw("brief.reported.offenses." + ("one" if crime.this.count == 1 else "other")).format(count=words.number(crime.this.count))
-    lines.append(" ".join([t["crime"].format(month=month, offenses=offenses, status=status(crime), low=words.number(crime.this.usual_low),
+    lines.append(" ".join([t["crime_none" if flat(crime.this) == "none" else "crime"].format(month=month, offenses=offenses, status=status(crime), low=words.number(crime.this.usual_low),
                                              high=words.number(crime.this.usual_high))] + [line.text for line in said["reported_note"]]))
     if b.types:
         listed = "; ".join((t["type_alone"] if kind.before is None else t["type"]).format(
             name=words.offense(kind.name)["label"], now=words.number(kind.now), before=words.number(kind.before or 0)) for kind in b.types)
-        lines.append(" ".join([t["types"].format(items=listed)] + [line.text for line in said["split"]]))
+        lines.append(" ".join([t["types" if b.types_compared else "types_alone"].format(items=listed)] + [line.text for line in said["split"]]))
     if b.by_year:
         key = "years_january" if months.split(b.month)[1] == 1 else "years"
         counted = ", ".join(t["year"].format(year=year, count=words.number(count)) for year, count in b.by_year)

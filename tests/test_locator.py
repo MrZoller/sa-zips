@@ -55,9 +55,12 @@ def tap_area(locator, name, reach, wide) -> tuple:
 class TheShares(unittest.TestCase):
     """How much of each zip is inside San Antonio, by area, as measured on November 26, 2026."""
 
-    def test_every_zip_on_the_front_page_is_measured_and_so_is_78239(self):
-        self.assertEqual(sorted(MEASURED), sorted(JUDGED + ["78239"]))
-        self.assertEqual(len(MEASURED), 52)
+    def test_every_zip_on_the_front_page_is_measured_and_so_are_ten_too_small_to_judge(self):
+        # 78239, and since November 29, 2026 the nine other zips with offenses on file that the Census draws a shape for.
+        # Six more zips have offenses on file and no shape, so no map can be drawn: 78206, 78241, 78246, 78279, 78284 and 78288.
+        added = ["78234", "78236", "78243", "78255", "78260", "78261", "78263", "78264", "78266"]
+        self.assertEqual(sorted(MEASURED), sorted(JUDGED + ["78239"] + added))
+        self.assertEqual(len(MEASURED), 61)
         self.assertEqual({c.measured for c in MEASURED.values()}, {"2026-11-26"})
 
     def test_78213_is_seven_tenths_inside_and_the_rest_is_two_cities(self):
@@ -181,7 +184,9 @@ class ThePictures(unittest.TestCase):
     def test_only_the_eight_highways_carry_a_name(self):
         named = {name.text for locator in LOCATORS.values() for name in locator.named("road")}
         self.assertLessEqual(named, {"I-10", "I-35", "I-37", "Loop 410", "Loop 1604", "US 90", "US 281", "Highway 151"})
-        self.assertFalse([zip_code for zip_code, locator in LOCATORS.items() if not locator.named("road")])   # and every map names at least one
+        # Every map names at least one, but 78261's: no primary road crosses its picture, and framed wide enough to take
+        # one in, the rule set "US 281" where it read as the name of Loop 1604.
+        self.assertEqual([zip_code for zip_code, locator in LOCATORS.items() if not locator.named("road")], ["78261"])
 
     def test_the_record_and_the_sentences_read_the_same_shares(self):
         for zip_code in MEASURED:
@@ -198,7 +203,7 @@ class ThePictures(unittest.TestCase):
             placed = {name.text: (name.x, name.y) for name in LOCATORS[zip_code].names}
             for text, spot in names.items():
                 self.assertEqual(placed[text], tuple(spot), (zip_code, text))
-        self.assertEqual(sorted(zip_code for zip_code, entry in by_hand.items() if "frame" in entry), ["78201", "78258"])
+        self.assertEqual(sorted(zip_code for zip_code, entry in by_hand.items() if "frame" in entry), ["78201", "78243", "78258"])
 
     def test_the_mockups_show_the_same_pictures(self):
         for zip_code in ZIPS:
@@ -256,14 +261,17 @@ class TheTaps(unittest.TestCase):
         self.assertLess(reach["78220"][1] * maps.PHONE / 100, 20.1)
 
     def test_a_plain_name_is_not_tapped_and_keeps_taps_off_itself(self):
-        # 78243 has no map, so on 78242's it is plain text: 78226 beside it is tapped up to its edge and no further.
-        locator = maps.load_locator("78242")
-        self.assertNotIn("78243", MEASURED)
+        # 78109 has no map, so on 78239's it is plain text and takes no tap.
+        locator = maps.load_locator("78239")
+        self.assertNotIn("78109", MEASURED)
+        self.assertIn("78109", [name.text for name in locator.names])
+        self.assertNotIn("78109", locator.taps(self.linked(locator)))
+        # A highway's name is plain too. On 78231's map 78216 sits beside "US 281": it is tapped up to that name's edge and no further.
+        locator = maps.load_locator("78231")
         reach = locator.taps(self.linked(locator))
-        self.assertNotIn("78243", reach)
         names = {name.text: name for name in locator.names}
-        gap = abs(names["78226"].x - names["78243"].x) - (names["78226"].w + names["78243"].w) / 2
-        self.assertAlmostEqual(reach["78226"][0], names["78226"].w + 2 * gap, delta=0.011)
+        gap = abs(names["78216"].x - names["US 281"].x) - (names["78216"].w + names["US 281"].w) / 2
+        self.assertAlmostEqual(reach["78216"][0], names["78216"].w + 2 * gap, delta=0.011)
         self.assertEqual(locator.taps(set()), {})
 
 
@@ -285,6 +293,19 @@ class TheWords(unittest.TestCase):
         self.assertIn("The hatched part is land outside any city. What happens there", said(covered(16.5, outside=83.5)))
         self.assertIn("The hatched part is Hill Country Village and Hollywood Park, which have their own police, and land outside any city.",
                       said(covered(69.0, [("Hill Country Village", 18.0), ("Hollywood Park", 12.0)], 1.0)))
+
+    def test_under_half_a_percent_inside_is_less_than_one_percent(self):
+        # 78261 and 78263 are 0.44% and 0.15% inside San Antonio. "About 1%" was the least the sentence gave, and overstated both.
+        self.assertEqual((MEASURED["78261"].inside, MEASURED["78263"].inside), (0.44, 0.15))
+        self.assertEqual(sentences.inside(WORDS, MEASURED["78263"]).text,
+                         "Less than 1% of the zip's area is inside San Antonio. The rest is China Grove and land outside any city.")
+        self.assertEqual(sentences.locator_caption(WORDS, "78261", MEASURED["78261"]).text,
+                         "Zip 78261 is black where it is inside San Antonio, less than 1% of its area. The hatched part is land outside any city. "
+                         "What happens there is not counted here. The inset shows the whole city.")
+        # From half a percent it rounds to 1, and is said as before. No other zip with a map is under it.
+        self.assertTrue(sentences.inside(WORDS, covered(0.5, outside=99.5)).text.startswith("About 1% of the zip's area"))
+        self.assertTrue(sentences.inside(WORDS, MEASURED["78236"]).text.startswith("About 2% of the zip's area"))
+        self.assertEqual(sorted(zip_code for zip_code, c in MEASURED.items() if sentences.least(c.inside)), ["78261", "78263"])
 
     def test_in_place_of_the_map(self):
         alt = lambda zip_code, roads: " ".join(line.text for line in sentences.locator_alt(WORDS, zip_code, MEASURED[zip_code], roads))

@@ -2,7 +2,7 @@
 
     python -m sazips.job snapshots                    pull today's snapshot and build the newest whole month
     python -m sazips.job snapshots --month 2026-09    pull, and build that month
-    python -m sazips.job snapshots --all              pull, and build every month the city's files hold
+    python -m sazips.job snapshots --all              pull, and build every edition: each month the rule can judge
     python -m sazips.job snapshots --snapshot snapshots/2026-11-29 --all     build from a snapshot already pulled
 
 The site is written under `build/` (`--out`). The newest whole month is also written as the site's first page, with
@@ -12,6 +12,10 @@ An edition is built from the records through its last day, as they stood on the 
 at the edition's month before the builder sees it, so a page for March 2025 cannot lean on a month after it. Its
 patrol areas, waits and outcomes are read from the 12 months that end with it. A zip gets a brief when it has a map
 (`sazips/site/data/locators`) and calls on file.
+
+The first edition is the first month the rule can judge: the one with 13 months of records behind it, which is
+February 2024 for files that start in January 2023 (docs/spec.md, "Every limit, and its reason"). The months before
+it have no edition. They are counted in the usual ranges and the charts of the editions after them.
 
 With `--all`, a month that cannot be built is reported and the rest go on. The command ends with what failed.
 """
@@ -29,7 +33,7 @@ import traceback
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import coverage, months, pull
+from . import coverage, months, pull, rules
 from .site import build as site
 
 A_YEAR = 12
@@ -72,9 +76,14 @@ class Snapshot:
         return month if int(last[8:10]) == months.days_in(month) else months.shift(month, -1)
 
     @property
+    def first(self) -> str:
+        """The first edition: the first month with the 13 months the rule needs behind it, in both of the city's files."""
+        return months.shift(max(held["first"] for held in self.files.values())[:7], rules.BASELINE + 1)
+
+    @property
     def editions(self) -> list:
-        """Every month an edition can be asked for: from the first on file to the newest whole one."""
-        return [month for month in self.months if month <= self.newest]
+        """Every month an edition can be asked for: from the first the rule can judge to the newest whole one."""
+        return [month for month in self.months if self.first <= month <= self.newest]
 
 
 def rows(path: Path):
@@ -147,7 +156,8 @@ def build(snapshot: Snapshot, month: str, out, latest: bool = False, fonts=None)
     the months after it from being tried.
     """
     if month not in snapshot.editions:
-        raise JobError(f"the snapshot of {snapshot.pulled} holds {snapshot.editions[0]} to {snapshot.newest} whole, not {month}")
+        raise JobError(f"the snapshot of {snapshot.pulled} has editions from {snapshot.first} to {snapshot.newest}, not {month}: "
+                       f"the first is the first month with {rules.BASELINE + 1} months of records behind it, and the last is the newest whole month")
     with tempfile.TemporaryDirectory(prefix="sazips-edition-") as work:
         tables = cut(snapshot, month, work)
         said = io.StringIO()
@@ -164,12 +174,12 @@ def main(argv=None) -> int:
     parser.add_argument("snapshots", help="where snapshots are kept; a pull goes in a folder named for today")
     parser.add_argument("--snapshot", help="build from this snapshot, already pulled, and ask the city nothing")
     parser.add_argument("--month", help="the edition to build, YYYY-MM (default: the newest whole month)")
-    parser.add_argument("--all", action="store_true", help="build every month the city's files hold")
+    parser.add_argument("--all", action="store_true", help="build every edition: each month the rule can judge")
     parser.add_argument("--out", default="build", help="where to write the site (default: build)")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")
     args = parser.parse_args(argv)
     if args.all and args.month:
-        parser.error("--all builds every month; leave --month out")
+        parser.error("--all builds every edition; leave --month out")
     try:
         folder = args.snapshot or pull.pull(args.snapshots, pull.Service().ask)
         snapshot = Snapshot.load(folder)

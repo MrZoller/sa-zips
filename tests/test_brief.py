@@ -6,13 +6,14 @@ page with its mockup pixel by pixel; that needs a browser, so it is not part of 
 """
 
 import copy
+import dataclasses
 import re
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from sazips import areas, brief, edition, rules, sentences, waits
+from sazips import areas, brief, counts, edition, rules, sentences, waits
 from sazips.site import build
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -512,6 +513,58 @@ class ThePages(unittest.TestCase):
         self.assertEqual(page.count('<a class="button" href="https://data.sanantonio.gov/'), 1)        # one solid button a screen
         self.assertIn("<noscript><style>.fold .more { display: flex !important; } .show-all { display: none; }</style></noscript>", page)
         self.assertIn("around <strong>1 pm</strong> waited the longest", page)
+
+    def test_where_the_records_do_not_reach_back_the_list_of_types_promises_no_change(self):
+        # The city's files start in January 2023, so an edition before December 2024 has no whole 12 months before its
+        # last 12. Its list gives each count alone, and neither the page nor the text copy says a change is shown.
+        self.assertTrue(BRIEFS["78213"].types_compared)
+        page = build.render_brief(PAGES["78213"])
+        self.assertIn('<p class="caption">Count, and change from the 12 months before.</p>', page)
+        early = dataclasses.replace(BRIEFS["78213"], types=[dataclasses.replace(kind, before=None) for kind in BRIEFS["78213"].types])
+        self.assertFalse(early.types_compared)
+        context = build.brief_context(early, TABLES, AREAS, PULLED, WORDS)
+        page = build.render_brief(context)
+        self.assertIn('<p class="caption">Count.</p>', page)
+        self.assertNotIn("change from the 12 months before", page)
+        listed = page[page.index('id="types"'):page.index('<div class="years">')]
+        self.assertEqual(set(re.findall(r'<span class="label">([^<]*)</span>', listed)), {""})       # a count on every row, and no change beside it
+        types = next(line for line in context["text"].split("\n") if line.startswith("Offenses by type over the last 12 months"))
+        self.assertTrue(types.startswith("Offenses by type over the last 12 months: Theft 848; Assault 654;"))
+        self.assertNotIn("brackets", context["text"])
+        self.assertEqual(types.split(". ")[0].count("("), 0)
+
+    def test_a_chart_is_said_to_start_where_it_does(self):
+        # A chart of months goes back two years, or to the first month on file. What is read aloud in its place had
+        # always said two years: in the edition for February 2024, "from February 2022", a year before the city's files start.
+        self.assertIn('aria-label="Reported offenses a day, by month, from October 2024 to October 2026.', build.render_brief(PAGES["78213"]))
+        later = lambda table: counts.Counts(by_zip={z: {m: n for m, n in series.items() if m >= "2025-03"} for z, series in table.by_zip.items()},
+                                            city={m: n for m, n in table.city.items() if m >= "2025-03"})
+        tables = dataclasses.replace(TABLES, offenses=later(TABLES.offenses), calls=later(TABLES.calls))
+        early = brief.build(tables, "78213", MONTH)
+        page = build.render_brief(build.brief_context(early, tables, AREAS, PULLED, WORDS))
+        self.assertIn('aria-label="Reported offenses a day, by month, from March 2025 to October 2026.', page)
+        self.assertIn('aria-label="Police calls a day, by month, from March 2025 to October 2026.', page)
+        self.assertNotIn("October 2024", page)
+        self.assertIn('<p class="caption">Count.</p>', page)       # and with under two years on file, the list of types promises no change
+
+    def test_a_usual_range_of_none_is_said_as_usually_none(self):
+        # 78263 had no offense in any of the 12 months to December 2023, so in February 2024 its usual range is 0 to 0.
+        # The site says "usually none" of a kind of call, and now of a zip.
+        crime, calls = (edition.build(table, "2024-02").zips["78263"] for table in (TABLES.offenses, TABLES.calls))
+        self.assertEqual((crime.this.count, crime.this.usual_low, crime.this.usual_high, crime.judged), (0, 0, 0, False))
+        lead = [line.text for line in sentences.small_brief(WORDS, crime, calls)]
+        self.assertEqual(lead[:2], ["San Antonio police recorded no offenses here in February.",
+                                    "This zip usually has none, but counts this small swing too much to judge."])
+        self.assertEqual(sentences.reported_alt(WORDS, crime, "2023-01").text,
+                         "Reported offenses a day, by month, from January 2023 to February 2024. February 2024 had 0 offenses. Usually none.")
+        # One offense where there are usually none is said the same way: March 2025.
+        march = edition.build(TABLES.offenses, "2025-03").zips["78263"]
+        self.assertEqual((march.this.count, march.this.usual_high), (1, 0))
+        self.assertEqual(sentences.small_brief(WORDS, march, calls)[1].text, "This zip usually has none, but counts this small swing too much to judge.")
+        # A range with something in it is said as before.
+        self.assertEqual(sentences.small_brief(WORDS, BRIEFS["78239"].crime, BRIEFS["78239"].calls)[1].text,
+                         "That is inside this zip's usual range of 17 to 37, but counts this small swing too much to judge.")
+        self.assertNotIn("0 to 0", " ".join(lead))
 
     def test_the_copy_as_text_holds_every_list_whole(self):
         text = PAGES["78213"]["text"]

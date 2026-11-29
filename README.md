@@ -81,7 +81,7 @@ One command pulls every table an edition needs and builds the edition:
 python -m sazips.job data/snapshots
 ```
 
-It asks the city's query service to add up the tables, which takes about 13 minutes and fetches no record. It saves them as a dated snapshot under `data/snapshots/`, which git ignores, and builds the newest whole month under `build/`. `--month 2025-03` builds another month, `--all` builds every month on file, and `--snapshot data/snapshots/2026-11-29` builds from a pull already made and asks the city nothing. `python -m sazips.pull data/snapshots` pulls without building.
+It asks the city's query service to add up the tables, which takes about 13 minutes and fetches no record. It saves them as a dated snapshot under `data/snapshots/`, which git ignores, and builds the newest whole month under `build/`. `--month 2025-03` builds another month, `--all` builds every edition from February 2024, the first month the rule can judge, and `--snapshot data/snapshots/2026-11-29` builds from a pull already made and asks the city nothing. `python -m sazips.pull data/snapshots` pulls without building.
 
 A snapshot is whole or it is nothing: the tables are checked against each other and against the records each file holds, and only then does the folder get its `manifest.json`. The [spec](docs/spec.md#the-one-command) says what a snapshot holds, how an edition is cut from it, and what the first run over every month found.
 

@@ -57,7 +57,7 @@
 {% if crime.note %}<p class="body">{{ crime.note }}</p>
 {% endif %}
 {% if crime.types %}<h3>{{ ui.brief.crime.types }}</h3>
-<p class="caption">{{ ui.brief.crime.types_intro }}</p>
+<p class="caption">{{ crime.types_intro }}</p>
 <div class="types fold" id="types">
 {% for row in crime.types %}<div class="type{% if row.more %} more{% endif %}"><div class="top"><span class="name">{{ row.name }}</span><span class="figures"><span class="label">{{ row.change }}</span><span class="n">{{ row.count }}</span></span></div><div class="share" aria-hidden="true"><div></div><div style="width: {{ row.width }}%"></div></div></div>
 {% endfor %}</div>

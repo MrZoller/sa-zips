@@ -252,12 +252,30 @@ class TheFiles(unittest.TestCase):
 
     def test_every_month_on_record_can_be_built(self):
         from sazips import edition, months
-        # The dated postmark is drawn for each month by scripts/mkmark.py. Only two are in the repository, so it is left out here.
-        with mock.patch.object(build, "postmark", return_value=""):
-            for month in months.span(edition.first_judgeable(OFFENSES), OFFENSES.last):
-                context = build.front_context(OFFENSES, AREAS, month, PULLED, WORDS)
-                self.assertNotIn("{", context["headline"] + context["city"] + context["rest"], month)
-                self.assertIn("</html>", build.render_front(context))
+        # With its masthead's mark: scripts/mkmark.py has drawn the dated postmark for every edition, February 2024 on.
+        for month in months.span(edition.first_judgeable(OFFENSES), OFFENSES.last):
+            context = build.front_context(OFFENSES, AREAS, month, PULLED, WORDS)
+            self.assertNotIn("{", context["headline"] + context["city"] + context["rest"], month)
+            self.assertIn("</html>", build.render_front(context))
+
+    def test_a_row_opens_a_brief_only_when_the_site_has_it(self):
+        # July 2024 flags nothing and lists ten zips outside their usual range. One of them, 78255, is too small to be
+        # judged in most months and may have no brief: its row is then set as the others are, and is not a link.
+        rows = lambda text: re.findall(r'<(a|div) class="zip-row compact[^"]*"(?: href="([^"]*)")?>\s*<div class="zip-head"><div class="zip-where"><span class="zip">(\d{5})', text)
+        every = rows(build.render_front(page("2024-07")))
+        self.assertEqual(len(every), 10)
+        self.assertEqual({tag for tag, _, _ in every}, {"a"})                       # not told otherwise, every zip has a brief
+        self.assertIn(("a", "../78255/2024-07", "78255"), every)
+        others = [zip_code for _, _, zip_code in every if zip_code != "78255"]
+        text = build.render_front(build.front_context(OFFENSES, AREAS, "2024-07", PULLED, WORDS, briefed=others))
+        told = rows(text)
+        self.assertIn(("div", "", "78255"), told)
+        self.assertEqual([(tag, zip_code) for tag, _, zip_code in told if zip_code != "78255"], [("a", zip_code) for zip_code in others])
+        self.assertEqual(text.count("</a>") + 1, build.render_front(page("2024-07")).count("</a>"))    # and its closing tag goes with it
+        # A flagged zip's row opens its receipt, which it has whether or not the site has its brief.
+        flagged = build.render_front(build.front_context(OFFENSES, AREAS, "2026-10", PULLED, WORDS, briefed=[]))
+        self.assertEqual(flagged.count('<a class="zip-row'), 3)
+        self.assertIn('href="../78216/2026-10/offenses"', flagged)
 
     def test_what_is_written(self):
         with tempfile.TemporaryDirectory() as out:

@@ -1,0 +1,22 @@
+{
+ "zip": "78266",
+ "measured": "2026-11-26",
+ "inside": 12.7,
+ "cities": [["Garden Ridge", 17.15]],
+ "outside": 70.12,
+ "width": 700,
+ "height": 400,
+ "labels": [
+  {"kind": "focus", "text": "78266", "x": 46.4, "y": 36.0, "chip": true, "w": 18.19, "h": 11.0},
+  {"kind": "zip", "text": "78132", "x": 76.4, "y": 28.6, "chip": true, "w": 12.42, "h": 7.5},
+  {"kind": "zip", "text": "78154", "x": 62.1, "y": 92.7, "chip": true, "w": 12.6, "h": 7.5},
+  {"kind": "zip", "text": "78163", "x": 49.7, "y": 7.2, "chip": true, "w": 12.56, "h": 7.5},
+  {"kind": "zip", "text": "78233", "x": 39.7, "y": 94.7, "chip": true, "w": 12.96, "h": 7.5},
+  {"kind": "zip", "text": "78247", "x": 25.8, "y": 87.0, "chip": false, "w": 11.16, "h": 5.5},
+  {"kind": "zip", "text": "78259", "x": 25.6, "y": 64.1, "chip": false, "w": 11.33, "h": 5.5},
+  {"kind": "zip", "text": "78261", "x": 27.5, "y": 31.5, "chip": true, "w": 12.48, "h": 7.5},
+  {"kind": "city", "text": "Garden Ridge", "x": 55.4, "y": 61.4, "w": 20.87, "h": 7.5},
+  {"kind": "road", "text": "I-35", "x": 74.2, "y": 62.1, "w": 8.45, "h": 6.5},
+  {"kind": "road", "text": "US 281", "x": 13.0, "y": 82.9, "w": 12.91, "h": 6.5}
+ ]
+}

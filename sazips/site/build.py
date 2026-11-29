@@ -179,19 +179,26 @@ def postmark(month: str, logo: Path) -> str:
 
 
 def front_context(counts, areas: dict, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../",
-                  map_src: str = "map.svg") -> dict:
-    """Everything the front page's template is given. `root` is the way from the page to the top of the site."""
+                  map_src: str = "map.svg", briefed=None) -> dict:
+    """Everything the front page's template is given. `root` is the way from the page to the top of the site.
+
+    `briefed` names every zip the site has a brief for, when that is not every zip: a row that would open a brief is a
+    link only for one of them, as a bordering zip's name is on a brief's map. A flagged zip's row opens its receipt,
+    which every flagged zip has.
+    """
     ed = edition.build(counts, month)
     said = sentences.front_page(words, ed)
     ui = words.raw("ui")
     name, year = words.month(month), months.split(month)[0]
     shapes = maps.load_shapes()
+    has_brief = lambda zip_code: briefed is None or zip_code in briefed
 
     def row(zip_code: str, line: sentences.Line, receipt: bool) -> dict:
         v = ed.zips[zip_code]
         return {"zip": zip_code, "area": words.area(areas_module.named(areas[zip_code])) if areas.get(zip_code) else "",
                 "count": words.number(v.this.count), "note": line.text, "how": receipt,
-                "href": root + (receipt_address(zip_code, month) if receipt else brief_address(zip_code, month)), **range_bar(v)}
+                "href": root + (receipt_address(zip_code, month) if receipt else brief_address(zip_code, month)) if receipt or has_brief(zip_code) else None,
+                **range_bar(v)}
 
     groups = []
     for status, label in ((rules.HIGH, ui["front"]["group_high"]), (rules.LOW, ui["front"]["group_low"])):
@@ -359,7 +366,9 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     briefed = {key[0] for key in tables.waits.cells} if briefed is None else set(briefed)
     ui, zip_code, month = words.raw("ui"), b.zip_code, b.month
     page, name, year = ui["brief"], words.month(month), months.split(month)[0]
-    said = sentences.brief_page(words, b)
+    # Each chart of months starts two years back, or at the first month on file: what is said of it starts there too.
+    back = months.shift(month, -BRIEF_MONTHS)
+    said = sentences.brief_page(words, b, crime_from=max(tables.offenses.first, back), calls_from=max(tables.calls.first, back))
     address = f"{SITE}/{brief_address(zip_code, month)}"
     last_day = f"{month}-{months.days_in(month):02d}"
     v, wait, emergency = b.calls, b.waited.non_emergency, b.waited.emergency
@@ -394,6 +403,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "note": " ".join(line.text for line in said["reported_note"]) or None,
         "types": [{"name": words.offense(kind.name)["label"], "count": words.number(kind.now), "change": sentences.type_change(words, kind) or "",
                    "width": int(Fraction(kind.now * 100, most) + Fraction(1, 2)), "more": place >= sentences.FOLD} for place, kind in enumerate(b.types)],
+        "types_intro": page["crime"]["types_intro" if b.types_compared else "types_intro_alone"],
         "types_show": said["types"]["show"].text if said["types"]["show"] else None,
         "types_note": said["types"]["note"].text if said["types"]["note"] else None,
         "split": " ".join(line.text for line in said["split"]) or None,
@@ -677,10 +687,11 @@ def render_front(context: dict) -> str:
 
 
 def build_front(counts_path, areas_path, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO,
-                fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None) -> list:
+                fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None, briefed=None) -> list:
     """Write a month's front page, its map and the site's shared files under `out`. Returns the files written.
 
-    With a table of counts by type, a receipt is written for each flagged zip as well.
+    With a table of counts by type, a receipt is written for each flagged zip as well. `briefed` names every zip the site
+    has a brief for, when that is not every zip: a row opens a brief only for one of them.
     """
     out = Path(out)
     counts, areas, words = counts_module.load(counts_path), areas_module.load(areas_path), sentences.Words.load(language)
@@ -691,7 +702,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         path.write_text(text, encoding="utf-8")
         written.append(path)
 
-    context = front_context(counts, areas, month, pulled, words, logo)
+    context = front_context(counts, areas, month, pulled, words, logo, briefed=briefed)
     write(out / month / "map.svg", context["map"]["svg"])
     write(out / month / "index.html", render_front(context))
     if types_path:   # a receipt, and its copy as plain text, for each zip the month flags
@@ -702,7 +713,8 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
             write(out / zip_code / month / "offenses" / "index.html", render_receipt(receipt))
             write(out / zip_code / month / "offenses.txt", receipt["text"])
     if latest:   # the newest edition is also the site's first page
-        write(out / "index.html", render_front(front_context(counts, areas, month, pulled, words, logo, root="", map_src=f"{month}/map.svg")))
+        write(out / "index.html", render_front(front_context(counts, areas, month, pulled, words, logo, root="", map_src=f"{month}/map.svg",
+                                                             briefed=briefed)))
     for name in ("site.css", "site.js"):
         write(out / "assets" / name, (HERE / "static" / name).read_text(encoding="utf-8"))
     for name in ICONS:
@@ -764,8 +776,9 @@ def main(argv=None) -> int:
     parser.add_argument("--starts", help="CSV, for the whole city, of calls by whether an officer started them")
     parser.add_argument("--city-waits", help="CSV of the whole city's waits, summed (scripts/city_waits.py). Needed when --waits does not hold every zip")
     parser.add_argument("--briefs", nargs="*", metavar="ZIP", help="the zips to write a brief for (default: every zip in --waits)")
-    parser.add_argument("--has-brief", nargs="*", metavar="ZIP", help="every zip the site has a brief for: on a brief's map, a bordering zip "
-                                                                      "is a link only when it has one. Needed when --waits does not hold every zip")
+    parser.add_argument("--has-brief", nargs="*", metavar="ZIP", help="every zip the site has a brief for: on a brief's map a bordering zip, and "
+                                                                      "on the front page a zip's row, is a link only when it has one. "
+                                                                      "Needed when --waits does not hold every zip")
     args = parser.parse_args(argv)
     given = [name for name in BRIEF_TABLES if name != "types" and getattr(args, name)]
     if given and (len(given) != len(BRIEF_TABLES) - 1 or not args.types):
@@ -773,7 +786,7 @@ def main(argv=None) -> int:
     try:
         written = build_front(args.counts, args.areas, args.month, args.pulled, args.out, logo=Path(args.logo),
                               fonts=Path(args.fonts) if args.fonts else None, latest=args.latest,
-                              types_path=args.types, reports_path=args.reports)
+                              types_path=args.types, reports_path=args.reports, briefed=args.has_brief or args.briefs or None)
         if given:
             tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
                                  args.city_types, args.city_waits)

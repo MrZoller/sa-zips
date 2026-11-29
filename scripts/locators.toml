@@ -21,3 +21,6 @@ oy = -40        # drawn a tenth of the picture higher: 78248 and 78232 border it
 
 [78257.move]
 "I-10" = [33.0, 24.0]       # the same
+
+[78243.frame]
+fh = 0.40       # drawn smaller, so that Loop 410 is in the picture: at the usual size the map shows no highway to steer by

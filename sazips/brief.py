@@ -101,6 +101,12 @@ class Brief:
     coverage: coverage_module.Coverage   # how much of the zip lies inside San Antonio, and what the rest is
 
     @property
+    def types_compared(self) -> bool:
+        """Whether the list of types sets each count against the 12 months before. It does only where the records reach
+        back that far: in the editions for February to November 2024 they do not, and the list gives the count alone."""
+        return any(kind.before is not None for kind in self.types)
+
+    @property
     def small(self) -> bool:
         """Reported crime here is too few to judge, so the brief opens by saying so in place of its five sentences."""
         return not self.crime.judged
