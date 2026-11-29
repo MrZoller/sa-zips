@@ -394,6 +394,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "note": " ".join(line.text for line in said["reported_note"]) or None,
         "types": [{"name": words.offense(kind.name)["label"], "count": words.number(kind.now), "change": sentences.type_change(words, kind) or "",
                    "width": int(Fraction(kind.now * 100, most) + Fraction(1, 2)), "more": place >= sentences.FOLD} for place, kind in enumerate(b.types)],
+        "types_intro": page["crime"]["types_intro" if b.types_compared else "types_intro_alone"],
         "types_show": said["types"]["show"].text if said["types"]["show"] else None,
         "types_note": said["types"]["note"].text if said["types"]["note"] else None,
         "split": " ".join(line.text for line in said["split"]) or None,

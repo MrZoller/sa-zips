@@ -6,6 +6,7 @@ page with its mockup pixel by pixel; that needs a browser, so it is not part of 
 """
 
 import copy
+import dataclasses
 import re
 import tempfile
 import unittest
@@ -512,6 +513,25 @@ class ThePages(unittest.TestCase):
         self.assertEqual(page.count('<a class="button" href="https://data.sanantonio.gov/'), 1)        # one solid button a screen
         self.assertIn("<noscript><style>.fold .more { display: flex !important; } .show-all { display: none; }</style></noscript>", page)
         self.assertIn("around <strong>1 pm</strong> waited the longest", page)
+
+    def test_where_the_records_do_not_reach_back_the_list_of_types_promises_no_change(self):
+        # The city's files start in January 2023, so an edition before December 2024 has no whole 12 months before its
+        # last 12. Its list gives each count alone, and neither the page nor the text copy says a change is shown.
+        self.assertTrue(BRIEFS["78213"].types_compared)
+        page = build.render_brief(PAGES["78213"])
+        self.assertIn('<p class="caption">Count, and change from the 12 months before.</p>', page)
+        early = dataclasses.replace(BRIEFS["78213"], types=[dataclasses.replace(kind, before=None) for kind in BRIEFS["78213"].types])
+        self.assertFalse(early.types_compared)
+        context = build.brief_context(early, TABLES, AREAS, PULLED, WORDS)
+        page = build.render_brief(context)
+        self.assertIn('<p class="caption">Count.</p>', page)
+        self.assertNotIn("change from the 12 months before", page)
+        listed = page[page.index('id="types"'):page.index('<div class="years">')]
+        self.assertEqual(set(re.findall(r'<span class="label">([^<]*)</span>', listed)), {""})       # a count on every row, and no change beside it
+        types = next(line for line in context["text"].split("\n") if line.startswith("Offenses by type over the last 12 months"))
+        self.assertTrue(types.startswith("Offenses by type over the last 12 months: Theft 848; Assault 654;"))
+        self.assertNotIn("brackets", context["text"])
+        self.assertEqual(types.split(". ")[0].count("("), 0)
 
     def test_the_copy_as_text_holds_every_list_whole(self):
         text = PAGES["78213"]["text"]

@@ -935,7 +935,7 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
     if b.types:
         listed = "; ".join((t["type_alone"] if kind.before is None else t["type"]).format(
             name=words.offense(kind.name)["label"], now=words.number(kind.now), before=words.number(kind.before or 0)) for kind in b.types)
-        lines.append(" ".join([t["types"].format(items=listed)] + [line.text for line in said["split"]]))
+        lines.append(" ".join([t["types" if b.types_compared else "types_alone"].format(items=listed)] + [line.text for line in said["split"]]))
     if b.by_year:
         key = "years_january" if months.split(b.month)[1] == 1 else "years"
         counted = ", ".join(t["year"].format(year=year, count=words.number(count)) for year, count in b.by_year)
