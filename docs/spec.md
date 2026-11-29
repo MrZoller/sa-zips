@@ -1051,6 +1051,22 @@ The first version covers offenses and calls for zips and the city. Everything el
 
 First readers come from low-key channels: a post in r/sanantonio, per-zip links that preview well, the owner's own neighborhood, and a request to list the site on the city portal's showcase.
 
+### The road to Version 1
+
+Written November 29, 2026, with the owner: what is left, in the order the pieces depend on each other. The monthly job comes first because the quiet period runs on the calendar. It cannot start until the job publishes an edition, so each month without the job puts sharing back a month.
+
+| Step | What is in it | Why here |
+| --- | --- | --- |
+| 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month from January 2023 is built with it: 46 through October 2026, 33 of them judged | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
+| 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed. Cloudflare serves the site at sazips.com, published when the owner merges | The quiet period starts with the first edition published this way |
+| 3. The missing pages | About, the list of every zip, the month picker, the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
+| 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
+| 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. Then share, through the channels above | Last |
+
+The owner's along the way: the Cloudflare account, its storage and the domain's records; forwarding for contact@sazips.com; sending the note to the city; which zips get a brief; and the 988 question. The About page is small and can be built at any point. Per-resident rates and the named sides of town stay in later versions.
+
+**What the quiet period is for, and what a replay cannot show.** The site can go live as soon as step 2 is done: the quiet period only holds back sharing it widely. It tests one thing, whether a flag the site publishes still holds after the city revises the month. Replaying past months tests the build, and step 1 does that. It cannot test revisions, because only today's copy of the city's files exists: nobody kept what they said three months ago. The daily watch has kept that record since November 25, 2026. In its first four days no count moved in either file. The calls file was last changed on November 4 and the offenses file is stamped November 1 inside, so the city seems to refresh both early in the month. The first evidence comes when November is posted: whether October and the months before it change with it. Two or three such refreshes are what the quiet period waits for, and how many is the owner's call once the first one is in.
+
 ## Open questions
 
 Six questions are still open, and the twenty-four ticked ones are settled. Of the four older ones, the first three change what the site says and the last changes how it is built. Two came with the plain names on November 28, 2026.
