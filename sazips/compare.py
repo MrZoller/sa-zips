@@ -11,8 +11,10 @@ new (docs/spec.md, "How it runs", step 4). This says two things:
   only named.
 - **Which verdicts are not what they were**, in every edition the earlier pull could build. A verdict is what the
   rule says of one measure in one month: the city's reported crime and calls, each zip's, and within a zip each kind
-  of call and each type of offense. A zip's reported crime is on the front page, so it is checked for every zip.
-  The rest is on a brief or a receipt, so it is checked for the zips with a brief.
+  of call and each type of offense. Each is checked where the site shows it. A zip's reported crime is on the front
+  page, so it is checked for every zip. Its calls and its kinds of call are on its brief, so they are checked for
+  the zips with a brief. Its types of offense are judged on its receipt, which a zip has in an edition that flags
+  it, brief or no brief: they are checked wherever the earlier pull flagged the zip.
 
 A verdict is worked out again only where a count behind it changed: a count for one month reaches the edition of
 that month and the 13 after it, because an edition reads its own month, the month before and the 12 before that.
@@ -219,13 +221,29 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
         for key in keys:
             reached.setdefault(key, set()).update(month for month in editions if cell.month <= month <= last)
     (before, first_before), (after, first_after) = series_of(older), series_of(newer)
+    receipts = {}
+
+    def had_receipt(zip_code: str, month: str) -> bool:
+        """Whether the earlier pull flagged the zip's reported crime in that edition: only then is there a receipt, which judges its types."""
+        if (zip_code, month) not in receipts:
+            receipts[zip_code, month] = rules.judge(before.get((CRIME, zip_code, ""), {}), month, first_before[CRIME]).flagged
+        return receipts[zip_code, month]
+
+    def on_a_page(measure: str, zip_code: str, month: str) -> bool:
+        if not zip_code or measure == CRIME:
+            return True                                 # the front page judges the city and every zip
+        if measure == TYPE:
+            return had_receipt(zip_code, month)         # a receipt judges the types, and a flagged zip has one with or without a brief
+        return zip_code in briefed                      # calls and kinds of call are on a brief
+
     found = []
     for (measure, zip_code, name), which in sorted(reached.items()):
-        on_a_page = not zip_code or (measure == CRIME) or zip_code in briefed
-        if not on_a_page or (zip_code and not counts.ZIP.match(zip_code)):
+        if zip_code and not counts.ZIP.match(zip_code):
             continue
         was, now = before.get((measure, zip_code, name), {}), after.get((measure, zip_code, name), {})
         for month in sorted(which):
+            if not on_a_page(measure, zip_code, month):
+                continue
             try:
                 then, again = rules.judge(was, month, first_before[measure]), rules.judge(now, month, first_after[measure])
             except rules.NotEnoughHistory as error:     # the later pull's file starts later than the earlier one's did

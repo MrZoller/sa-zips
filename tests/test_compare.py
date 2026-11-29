@@ -123,21 +123,22 @@ class ARevision(Pulls):
         self.assertEqual((september.before.status, september.after.status, september.flag), (rules.ABOVE, rules.INSIDE, False))
         self.assertEqual((september.before.this.count, september.after.this.count), (80, 41))
         # The city is nearly all this one zip, and the zip's offenses nearly all one type, so the city's verdicts and that
-        # type's moved with the zip's. A flag that came or went is listed first.
+        # type's moved with the zip's. A flag that came or went is listed first. The type is listed for October alone:
+        # a type's verdict is on a receipt, and the zip had one in October, when it was flagged, and none in September.
         self.assertEqual([(m.month, m.zip_code, m.measure, m.name, m.flag) for m in self.found.moved],
                          [("2026-10", "", compare.CRIME, "", True), ("2026-10", "78201", compare.CRIME, "", True),
                           ("2026-10", "78201", compare.TYPE, "Assault Offenses", True),
-                          ("2026-09", "", compare.CRIME, "", False), ("2026-09", "78201", compare.CRIME, "", False),
-                          ("2026-09", "78201", compare.TYPE, "Assault Offenses", False)])
+                          ("2026-09", "", compare.CRIME, "", False), ("2026-09", "78201", compare.CRIME, "", False)])
         said = compare.report(self.found)
         self.assertIn("Months the first pull held whole (2025-08 to 2026-10): 4 counts are not what they were, in 4 of the 10 kinds of table.", said)
         self.assertIn("  offenses by zip and month (offenses.csv): 1 of 30 counts, in 2026-09; 39 fewer offenses", said)
-        self.assertIn("Verdicts in the 2 editions the first pull could build (2026-09 to 2026-10): 6 are not what they were, and in 3 a flag came or went.", said)
+        self.assertIn("Verdicts in the 2 editions the first pull could build (2026-09 to 2026-10): 5 are not what they were, and in 3 a flag came or went.", said)
         self.assertIn('  2026-10, zip 78201, type of offense "Assault Offenses": unusually high, now above its usual range. Count 80 both times. '
                       'Usual range 40 to 44 both times.', said)
 
-    def test_a_zip_with_no_brief_is_checked_on_reported_crime_alone(self):
-        # Calls, kinds of call and types of offense are on a brief or a receipt. Reported crime is on the front page for every zip.
+    def test_each_verdict_is_checked_where_the_site_shows_it(self):
+        # Reported crime is on the front page for every zip. Calls and kinds of call are on a brief. Types of offense are
+        # on a receipt, which a flagged zip has whether or not it has a brief: 78201 was flagged in October.
         fewer_calls = [record for record in BASE_CALLS if not (record["Postal_Code"] == "78201" and record["Response_Date"].startswith("2026-09"))]
         revised = self.second(without(BASE_OFFENSES, "78201", "2026-09", 39), fewer_calls, pulled="2026-12-09")
         with_brief = compare.compare(self.first, revised, briefed=["78201"])
@@ -145,7 +146,8 @@ class ARevision(Pulls):
         on = lambda found: sorted({(m.measure, m.zip_code) for m in found.moved})
         self.assertIn((compare.CALLS, "78201"), on(with_brief))
         self.assertIn((compare.KIND, "78201"), on(with_brief))
-        self.assertEqual(on(none), [(compare.CALLS, ""), (compare.CRIME, ""), (compare.CRIME, "78201")])
+        self.assertEqual(on(none), [(compare.CALLS, ""), (compare.CRIME, ""), (compare.CRIME, "78201"), (compare.TYPE, "78201")])
+        self.assertEqual([m.month for m in none.moved if m.measure == compare.TYPE], ["2026-10"])
 
 
 class OtherChanges(Pulls):
