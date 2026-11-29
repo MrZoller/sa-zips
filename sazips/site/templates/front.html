@@ -49,22 +49,22 @@
 {% if groups %}
 <section class="rows">
 {% for group in groups %}<div class="group kicker{% if not loop.first %} next{% endif %}"><span>{{ group.label }}</span><span class="rule"></span><span>{{ group.rows | length }}</span></div>
-{% for row in group.rows %}<a class="zip-row{% if not loop.last %} divided{% endif %}" href="{{ row.href }}">
+{% for row in group.rows %}<{% if row.href %}a{% else %}div{% endif %} class="zip-row{% if not loop.last %} divided{% endif %}"{% if row.href %} href="{{ row.href }}"{% endif %}>
 <div class="zip-head"><div class="zip-where"><span class="zip">{{ row.zip }}</span><span class="area">{{ row.area }}</span></div><span class="count">{{ row.count }}</span></div>
 <div class="range" aria-hidden="true"><div class="range-axis"></div><div class="range-band" style="left: {{ row.band_left }}%; width: {{ row.band_width }}%"></div><div class="range-mark {{ row.mark }}" style="left: calc({{ row.mark_left }}% - 6px)"></div></div>
 {% if row.how %}<div class="zip-note label"><span>{{ row.note }}</span><span class="how">{{ ui.front.how_we_know }}</span></div>
 {% else %}<div class="label">{{ row.note }}</div>
-{% endif %}</a>
+{% endif %}</{% if row.href %}a{% else %}div{% endif %}>
 {% endfor %}{% endfor %}<p class="caption">{{ bar_caption }}</p>
 </section>
 {% endif %}{% if outside %}
 <section class="rows">
 <div class="group kicker"><span>{{ outside.label }}</span><span class="rule"></span><span>{{ outside.rows | length }}</span></div>
 <p class="body outside-note">{{ outside.note }}</p>
-{% for row in outside.rows %}<a class="zip-row compact{% if not loop.last %} divided{% endif %}" href="{{ row.href }}">
+{% for row in outside.rows %}<{% if row.href %}a{% else %}div{% endif %} class="zip-row compact{% if not loop.last %} divided{% endif %}"{% if row.href %} href="{{ row.href }}"{% endif %}>
 <div class="zip-head"><div class="zip-where"><span class="zip">{{ row.zip }}</span><span class="area">{{ row.area }}</span></div><span class="count">{{ row.count }}</span></div>
 <div class="outside-line label"><span>{{ row.note }}</span></div>
-</a>
+</{% if row.href %}a{% else %}div{% endif %}>
 {% endfor %}</section>
 {% endif %}
 <section class="box">
