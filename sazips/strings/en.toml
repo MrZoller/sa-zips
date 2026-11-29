@@ -1328,7 +1328,9 @@ calls = "The city's SAPD Calls for Service file. One row is one call. It holds {
 zip = "The zip code is the only location in the city's files. There are no addresses on this site, and nothing about any person. About {no_zip} in 100 calls list no zip, and count only toward the city total."
 
 [methods.judged]
-outside = "Outside the range this month, but not for two months running. It is not flagged. About {by_chance} of {judged} zips land here every month by chance."
+# A zip is above or below its range when it is outside this month and not flagged: last month was inside, or the two months were not both two
+# standard deviations out. "By a wide margin" is how a brief and the questions page say that. Approved November 28, 2026.
+outside = "Outside the range this month, but not by a wide margin two months running. It is not flagged. About {by_chance} of {judged} zips land here every month by chance."
 few = "The zip averages fewer than {minimum} a month of that measure, and luck alone swings a count that small. It is called out only when luck would put the month that far out less than 1 time in {chance}. Otherwise the brief shows the total and the usual range, with no label."
 examples = "Two examples from {month}"
 # A month with no flagged zip, or with no zip a month outside its range and past its flag line, has one example. Approved November 28, 2026.
