@@ -40,6 +40,20 @@ class Example:
         return Fraction(reading.count, months.days_in(reading.month))
 
     @property
+    def places(self) -> int:
+        """How many decimals the example's figures are said to. One, unless a month would then read the same as the flag
+        line or the edge of the range it is past: "is 2.5. March came in at 2.5 a day". Then two, or three, for every
+        figure in the example."""
+        v = self.verdict
+        edge = v.low_per_day if v.this.side == rules.BELOW else v.high_per_day
+        past = [self.per_day(v.this)] + ([self.per_day(v.last)] if v.flagged else [])
+        rounded = lambda value, places: int(Fraction(value) * 10 ** places + Fraction(1, 2))     # as sentences.rate rounds
+        for places in (1, 2):
+            if all(rounded(month, places) != rounded(other, places) for month in past for other in (self.line_per_day, edge)):
+                return places
+        return 3
+
+    @property
     def one_month_out(self) -> bool:
         """Outside its usual range this month and past its flag line, after a month inside the range: one month of the
         two a flag takes. This is what the page's second example shows."""

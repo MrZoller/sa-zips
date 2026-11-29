@@ -1666,7 +1666,7 @@ October 2026: Every page gives the last day its records cover and the day they w
 
 > The 12 months before {last_month} ran from {low} to {high} offenses a day and averaged {average}. Two standard deviations above that average is {line}. {last_month} came in at {last} a day and {month} at {this}. Both are past the line, so the zip is flagged.
 
-78225, April 2026: The 12 months before March ran from 2.0 to 2.5 offenses a day and averaged 2.2. Two standard deviations above that average is 2.5. March came in at 2.5 a day and April at 2.8. Both are past the line, so the zip is flagged.
+78225, April 2026: The 12 months before March ran from 1.96 to 2.52 offenses a day and averaged 2.17. Two standard deviations above that average is 2.49. March came in at 2.55 a day and April at 2.77. Both are past the line, so the zip is flagged.
 
 **Under the example of a zip one month above its range and past the flag line, after a month inside it.** `methods.example.above`
 

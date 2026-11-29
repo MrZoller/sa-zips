@@ -123,11 +123,35 @@ class TheSentences(unittest.TestCase):
         flagged, one_month = methods.picked(edition.build(TABLES.offenses, "2026-04"))
         self.assertEqual((flagged.zip_code, flagged.verdict.status, one_month.zip_code, one_month.verdict.status), ("78225", rules.HIGH, "78212", rules.ABOVE))
         self.assertEqual(sentences.methods_example(WORDS, flagged)["said"].text,
-                         "The 12 months before March ran from 2.0 to 2.5 offenses a day and averaged 2.2. Two standard deviations above that average is 2.5. "
-                         "March came in at 2.5 a day and April at 2.8. Both are past the line, so the zip is flagged.")
+                         "The 12 months before March ran from 1.96 to 2.52 offenses a day and averaged 2.17. Two standard deviations above that average is 2.49. "
+                         "March came in at 2.55 a day and April at 2.77. Both are past the line, so the zip is flagged.")
         self.assertEqual(sentences.methods_example(WORDS, one_month)["said"].text,
                          "April's 10.6 offenses a day is above the usual range of 8.0 to 9.8, and past the flag line of 9.9. March, at 9.6, was inside the range. "
                          "That makes one month, not two, so it is not flagged.")
+
+    def test_figures_that_would_read_alike_get_a_second_decimal(self):
+        # At one decimal April 2026's example read "above that average is 2.5. March came in at 2.5 a day": March was 2.55
+        # against a line of 2.49. The owner chose on November 28, 2026: two decimals, in such an example only.
+        month, shown = months.shift(TABLES.offenses.first, 13), {}
+        while month <= MONTH:
+            for example in methods.picked(edition.build(TABLES.offenses, month)):
+                if example:
+                    shown[month, example.zip_code] = example.places
+            month = months.shift(month, 1)
+        self.assertEqual({key for key, places in shown.items() if places != 1}, {("2024-02", "78251"), ("2025-07", "78221"), ("2026-03", "78225"), ("2026-04", "78225")})
+        self.assertEqual((len(shown), max(shown.values()), FACTS.flagged.places, FACTS.one_month.places), (51, 2, 1, 1))
+        # Every figure in such an example has the second decimal, on its bar and under it, and each now differs from the line it is past.
+        low = methods.picked(edition.build(TABLES.offenses, "2024-02"))[0]
+        said = {key: line.text for key, line in sentences.methods_example(WORDS, low).items()}
+        self.assertEqual((said["line"], said["usual"], said["both"]), ("Flag line, 11.82", "Usual range, 11.87 to 14.39", "Jan 11.29, Feb 11.76"))
+        self.assertIn("averaged 13.42. Two standard deviations below that average is 11.82. January came in at 11.29 a day and February at 11.76.", said["said"])
+        # Its wider labels are given more room on the bar.
+        self.assertEqual((build.example_bar(low)["usual_at"], build.example_bar(low)["last_under"]), ("62.0", "12.0"))
+
+    def test_a_rate_rounds_halves_up_at_any_number_of_decimals(self):
+        self.assertEqual([sentences.rate(Fraction(255, 100), 2), sentences.rate(2.494, 2), sentences.rate(Fraction(1, 3)), sentences.rate(Fraction(5, 100)),
+                          sentences.rate(13.25), sentences.rate(Fraction(1005, 100), 2), sentences.rate(Fraction(7, 2), 3)],
+                         ["2.55", "2.49", "0.3", "0.1", "13.3", "10.05", "3.500"])
 
     def test_a_zip_that_is_neither_kind_of_example_is_refused(self):
         # 78205 is above its range for a second month without being flagged: no sentence on the page describes that.

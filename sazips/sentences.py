@@ -49,10 +49,12 @@ def percent(this: int, base: int) -> int:
     return int(Fraction(abs(this - base) * 100, base) + Fraction(1, 2))
 
 
-def rate(value: Fraction) -> str:
-    """A count per day with one decimal, halves rounded up: "13.3"."""
-    tenths = int(Fraction(value) * 10 + Fraction(1, 2))
-    return f"{tenths // 10}.{tenths % 10}"
+def rate(value, places: int = 1) -> str:
+    """A count per day, halves rounded up: "13.3". It has one decimal everywhere but in a methods example whose
+    figures would read alike at one (`methods.Example.places`)."""
+    scale = 10 ** places
+    whole = int(Fraction(value) * scale + Fraction(1, 2))
+    return f"{whole // scale}.{whole % scale:0{places}d}"
 
 
 def minutes(seconds: int) -> int:
@@ -444,8 +446,9 @@ def methods_example(words: Words, example) -> dict:
     v = example.verdict
     short = words.raw("months.short.names")
     name = lambda month: short[months.split(month)[1] - 1]
-    this, last = rate(example.per_day(v.this)), rate(example.per_day(v.last))
-    fields = {"low": rate(v.low_per_day), "high": rate(v.high_per_day), "average": rate(v.average_per_day), "line": f"{example.line_per_day:.1f}",
+    said = lambda value: rate(value, example.places)       # one decimal, or more where two figures would read alike
+    this, last = said(example.per_day(v.this)), said(example.per_day(v.last))
+    fields = {"low": said(v.low_per_day), "high": said(v.high_per_day), "average": said(v.average_per_day), "line": said(example.line_per_day),
               "this": this, "last": last, "month": words.month(v.this.month), "last_month": words.month(v.last.month)}
     if v.flagged:
         key = v.status      # unusually low or unusually high: both months past the line
