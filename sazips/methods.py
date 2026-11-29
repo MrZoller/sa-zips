@@ -17,6 +17,11 @@ from . import months, rules, waits
 # outside it 2 months in 13. That is how many zips are above or below their range in a month by chance alone.
 OUTSIDE_BY_CHANCE = Fraction(2, 13)
 
+# With nothing going on, luck alone flags a zip in about 1 month in 150: both months outside the range of the 12
+# before them, on the same side, and each two standard deviations out. scripts/flag_chance.py draws it, and
+# docs/flag-rule-test.md records it as 0.3 flags a month among 51 zips. It changes only if the rule does.
+FLAGGED_BY_CHANCE = Fraction(1, 150)
+
 
 @dataclass(frozen=True)
 class Example:
@@ -63,6 +68,11 @@ class Facts:
     def examples(self) -> tuple:
         """The worked examples the month has, the flagged zip first: two, one or none."""
         return tuple(example for example in (self.flagged, self.one_month) if example is not None)
+
+    @property
+    def months_a_flag(self) -> int:
+        """How many months pass, on average, between flags that luck alone gives one of the judged zips."""
+        return int(1 / (self.judged * FLAGGED_BY_CHANCE) + Fraction(1, 2))
 
     @property
     def by_chance(self) -> int:

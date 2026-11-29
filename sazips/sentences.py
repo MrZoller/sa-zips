@@ -479,11 +479,15 @@ def methods(words: Words, f) -> dict:
     """The methods page's lines that carry a figure. `f` is a methods.Facts: every figure here comes from the tables."""
     first = words.month_year(f.first)
     whole = lambda value: int(value + Fraction(1, 2))
+    between = f.months_a_flag
+    if between < 2:     # "about one zip every one months": with this many zips judged the sentence needs other words
+        raise ValueError(f"the methods page has no wording for a flag by chance every {between} month among {f.judged} zips")
     return {
         "offenses": words.line("methods.data.offenses", offenses=words.number(f.offenses), first=first),
         "calls": words.line("methods.data.calls", calls=f"{f.calls / 1_000_000:.2f}", first=first),
         "zip": words.line("methods.counted.zip", no_zip=whole(f.no_zip * 100)),
         "outside": words.line("methods.judged.outside", by_chance=f.by_chance, judged=f.judged),
+        "why": words.line("methods.judged.why", months=words.spelled(between)),
         "few": words.line("methods.judged.few", minimum=rules.MINIMUM, chance=words.number(rules.CHANCE.denominator)),
         "front": words.line("methods.judged.front", judged=f.judged, callouts=words.count(CALLOUTS)),
         "dates": words.line("methods.judged.dates", first=first, first_judged=words.month_year(f.first_judged)),

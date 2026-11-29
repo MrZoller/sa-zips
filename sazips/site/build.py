@@ -573,7 +573,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
                    "examples_heading": text("examples") if f.examples else None,
                    "examples": [example(shown, {"href": f"{root}{receipt_address(shown.zip_code, month)}", "label": judged["receipt"]} if shown is f.flagged
                                         else {"href": f"{root}{brief_address(shown.zip_code, month)}", "label": judged["brief"]}) for shown in f.examples],
-                   "fine": [entry(judged["why"]), entry(judged["deviation"]), entry(judged["city"]),
+                   "fine": [{"term": judged["why"]["term"], "text": text("why")}, entry(judged["deviation"]), entry(judged["city"]),
                             {"term": judged["front"]["term"], "text": text("front")}, {"term": judged["dates"]["term"], "text": text("dates")}]},
         "waits": [entry(page["waits"]["typical"]), entry(page["waits"]["emergency"]), {"term": page["waits"]["left"], "text": text("left")}],
         "outcomes": {"rows": [{"says": page["outcomes"]["endings"][key], "city": page["outcomes"]["city"][key]} for key in ("report", "none", "cancelled")],

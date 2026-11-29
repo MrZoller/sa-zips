@@ -321,6 +321,7 @@ WHEN.update({
     "methods.counted.zip": "What is counted: zip codes only, with the share of calls that list no zip.",
     "methods.judged.outside": "How a month is judged: one month outside the range, and how many zips land there by chance. That is 2 months in 13 of the zips judged.",
     "methods.judged.few": "Too few to judge, with the site's line of 30 and the chance check's 1 in 1,000.",
+    "methods.judged.why": "Under \"Why two months\": how often luck alone flags one of the zips judged, 150 divided by their number.",
     "methods.judged.examples": "The heading over the two worked examples, with the month of the newest edition.",
     "methods.judged.one_example": "The same heading in a month that has one example: no flagged zip, or no zip a month outside its range and past its flag line.",
     "methods.judged.front": "The fine print: how many zips the front page counts, and how many things a page calls out.",
