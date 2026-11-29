@@ -546,9 +546,13 @@ def example_bar(example) -> dict:
             "together": abs(this_under - last_under) < TOGETHER, "end": "left" if (this + last) / 2 < 50 else "right"}
 
 
-def methods_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../") -> dict:
+def methods_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../",
+                    briefed=None) -> dict:
     """What the methods page shows. Its figures and its worked examples come from the tables for `month`, the newest
-    edition. A month has two examples, one or none: the page shows the ones there are."""
+    edition. A month has two examples, one or none: the page shows the ones there are.
+
+    `briefed` names every zip the site has a brief for. An example opens its zip's brief only when the site has it, as a
+    bordering zip on a brief's map does; left out, every zip is taken to have one."""
     ui = words.raw("ui")
     page = ui["methods"]
     f = methods_module.facts(tables, month)
@@ -582,7 +586,8 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
                    # A flagged zip's example opens its receipt. The other opens its brief: a zip that is not flagged has no receipt.
                    "examples_heading": text("examples") if f.examples else None,
                    "examples": [example(shown, {"href": f"{root}{receipt_address(shown.zip_code, month)}", "label": judged["receipt"]} if shown is f.flagged
-                                        else {"href": f"{root}{brief_address(shown.zip_code, month)}", "label": judged["brief"]}) for shown in f.examples],
+                                        else {"href": f"{root}{brief_address(shown.zip_code, month)}", "label": judged["brief"]}
+                                        if briefed is None or shown.zip_code in set(briefed) else None) for shown in f.examples],
                    "fine": [{"term": judged["why"]["term"], "text": text("why")}, entry(judged["deviation"]), entry(judged["city"]),
                             {"term": judged["front"]["term"], "text": text("front")}, {"term": judged["dates"]["term"], "text": text("dates")}]},
         "waits": [entry(page["waits"]["typical"]), entry(page["waits"]["emergency"]), {"term": page["waits"]["left"], "text": text("left")}],
@@ -608,11 +613,12 @@ def render_methods(context: dict) -> str:
     return environment().get_template("methods.html").render(**context)
 
 
-def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO) -> list:
-    """Write the methods page under `out`, from the tables for the newest edition. Returns the files written."""
+def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO, briefed=None) -> list:
+    """Write the methods page under `out`, from the tables for the newest edition. Returns the files written.
+    The page is the site's, not a month's: write it only when the newest edition is built."""
     path = Path(out) / "methods" / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_methods(methods_context(tables, month, pulled, sentences.Words.load(language), logo)), encoding="utf-8")
+    path.write_text(render_methods(methods_context(tables, month, pulled, sentences.Words.load(language), logo, briefed=briefed)), encoding="utf-8")
     return [path]
 
 
@@ -699,7 +705,8 @@ def main(argv=None) -> int:
     parser.add_argument("--out", default="build", help="where to write the site (default: build)")
     parser.add_argument("--logo", default=str(LOGO), help="folder with the mark and icon files")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")
-    parser.add_argument("--latest", action="store_true", help="also write this month as the site's first page")
+    parser.add_argument("--latest", action="store_true", help="this is the newest edition: also write it as the site's first page and, with the "
+                                                              "tables a brief needs, write the methods page from it")
     parser.add_argument("--types", help="CSV of offenses by zip, month and type: with it, a receipt is written for each flagged zip")
     parser.add_argument("--reports", help="CSV of police reports by zip and month, for the receipts")
     parser.add_argument("--groups", help="CSV of the city's class for each type of offense (scripts/fetch_offense_groups.py). "
@@ -727,7 +734,9 @@ def main(argv=None) -> int:
                                  args.city_types, args.city_waits)
             written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo),
                                     briefed=args.has_brief)
-            written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo))
+            if args.latest:     # a page that is the site's, not a month's: rebuilding an older month must not put its figures there
+                briefed = args.has_brief or args.briefs or sorted({key[0] for key in tables.waits.cells})
+                written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo), briefed=briefed)
     except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2

@@ -74,7 +74,7 @@
 <span class="under" style="left: {{ example.bar.last_under }}%">{{ example.last }}</span>
 {% endif %}</div>
 <p class="body">{{ example.said }}</p>
-<a class="text-link start" href="{{ example.link.href }}">{{ example.link.label }}</a>
+{% if example.link %}<a class="text-link start" href="{{ example.link.href }}">{{ example.link.label }}</a>{% endif %}
 </figure>
 {% endfor %}<h3>{{ page.judged.fine }}</h3>
 {{ entries(judged.fine, small=true) }}

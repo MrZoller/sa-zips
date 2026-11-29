@@ -4,6 +4,8 @@ The figures below are the ones on design/mockups/AlmanacMethods.dc.html. scripts
 compares the built page with that mockup pixel by pixel; that needs a browser, so it is not part of these tests.
 """
 
+import contextlib
+import io
 import re
 import unittest
 from fractions import Fraction
@@ -219,6 +221,33 @@ class ThePage(unittest.TestCase):
         self.assertEqual((context["judged"]["examples"], context["judged"]["examples_heading"], html.count('<figure class="example">')), ([], None, 0))
         self.assertNotIn("example from", html)
         self.assertNotRegex(html, r"\{\{|None|Undefined")
+
+    def test_an_example_opens_its_brief_only_when_the_site_has_it(self):
+        # As a bordering zip on a brief's map does. The example is still the one the rule picks.
+        link = lambda **given: build.methods_context(TABLES, MONTH, PULLED, WORDS, **given)["judged"]["examples"][1]["link"]
+        self.assertEqual(link(), {"href": "../78227/2026-10", "label": "See its brief"})
+        self.assertEqual(link(briefed=("78213", "78227")), {"href": "../78227/2026-10", "label": "See its brief"})
+        self.assertIsNone(link(briefed=("78213", "78239")))
+        page = build.render_methods(build.methods_context(TABLES, MONTH, PULLED, WORDS, briefed=("78213", "78239")))
+        self.assertEqual((page.count('<figure class="example">'), page.count("See its brief"), page.count("See its receipt"), page.count(">78227<")), (2, 0, 1, 1))
+
+    def test_only_the_newest_edition_writes_the_page(self):
+        # The page is the site's, not a month's: rebuilding an older month must not put that month's figures on it.
+        import tempfile
+        fixtures = FIXTURES
+        tables = [str(COUNTS / "offenses.csv"), str(fixtures / "areas-2026-11-25" / "areas.csv"), MONTH, "--pulled", PULLED,
+                  "--types", str(TYPES), "--reports", str(fixtures / "reports-2026-11-25" / "reports.csv"),
+                  "--groups", str(fixtures / "groups-2026-11-26" / "offense-groups.csv"), "--city-types", str(fixtures / "types-2026-11-25" / "city-offenses.csv"),
+                  "--calls", str(COUNTS / "calls.csv"), "--kinds", str(TYPES), "--waits", str(CALL_TABLES / "waits.csv"),
+                  "--outcomes", str(CALL_TABLES / "outcomes.csv"), "--starts", str(CALL_TABLES / "starts.csv"), "--city-waits", str(CALL_TABLES / "city-waits.csv")]
+        with tempfile.TemporaryDirectory() as out, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(build.main(tables + ["--out", out]), 0)
+            self.assertTrue((Path(out) / "78213" / "2026-10" / "index.html").exists())
+            self.assertFalse((Path(out) / "methods").exists())
+            self.assertEqual(build.main(tables + ["--out", out, "--latest"]), 0)
+            page = (Path(out) / "methods" / "index.html").read_text()
+            # These tables hold two zips' briefs, and the second example's zip is not one of them: it is shown without the link.
+            self.assertEqual((page.count(">78227<"), page.count("See its brief"), page.count("See its receipt")), (1, 0, 1))
 
     def test_the_examples_of_every_month_on_file_can_be_worded(self):
         # Of the 33 months the rule can judge, 20 have both examples, 11 have one and 2 have none.
