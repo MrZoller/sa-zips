@@ -270,7 +270,7 @@ A brief leaves an hour of the day blank when it has too few timed calls for a ty
 
 ## Screens and controls
 
-Every screen of the first version is mocked up. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections.
+Every screen of the first version is mocked up. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections. That means every page, with no exceptions: the owner settled it on November 28, 2026, when the methods page and the questions page were built from mockups that had none. Both carry it at the foot, under "How current this is", and About and Corrections get it when they are built.
 
 | Screen | What it holds | Status |
 | --- | --- | --- |
@@ -875,20 +875,21 @@ Built November 28, 2026, from its mockup, while the owner was away. Nothing on i
 - **"About 8 of 51 zips land here every month by chance"** is the 51 judged zips times 2 in 13: a usual range is the lowest and highest of 12 months, so a level count lands outside it 2 months in 13.
 - **Its fixed words are the mockup's, line for line.** They were read out of the mockup by script, not retyped. The lines with a figure are sentences like any other, in the catalogue with real examples.
 - **The two examples are drawn from the engine.** Each bar runs to the nearest half an offense a day on each side, a quarter clear of what it shows. Four of the mockup's positions had been rounded by hand and were a tenth of a percent off; the mockup now has the tables' positions, and its one bare mark has the ring the others have.
+- **The page is dated.** Its mockup had no dates line. The owner chose on November 28, 2026: every page carries one. It sits at the foot, in the words the front page and a brief use, and the mockup has the same block.
 - **The page matches its mockup exactly**, words and pixels, but for the link to the code. Nothing overflows at 320, 360, 375 or 390 px.
 - **The mockup is now two boards on the canvas.** With eight names of each kind and its dates line it is 8,723 px tall, past the 8,000 the canvas shows, so it is cut at "Wait times" as the 78213 brief is cut at "Police calls". The whole mockup is still the file to edit and the one the built page is compared with.
 
-Left for the owner. Each is a question the page raised, and none is decided:
+Left for the owner. Each is a question the page raised, or a reviewer did, and none is decided:
 
 | | What the page does now | The question |
 | --- | --- | --- |
-| The dates line | Carries it at its foot, under "How current this is", in the words the front page and a brief use. The mockup now has it too | The mockup had none, and "every page is dated" is a rule: the page states figures as of a pull. The rule was followed. Say if this page should go without |
 | The second example | 78213, named by hand with `--methods-example`, as on the mockup | No plain rule picks it. In October the largest zip one month outside its range and past its flag line was 78227 |
 | An example that is not low | The build stops and says there is no wording | The page has wording for a zip that is unusually low and for one a month below its range. A month whose flagged zip is unusually high, or with no flagged zip, needs sentences that are the owner's to write |
 | "about one zip every three months" | Kept as on the mockup | Nothing in the repository gives this figure. Every other figure on the page was reproduced |
 | Plain names | Every name, in the order of the site's own words, eight showing and the rest behind "Show all". The mockup's "the rest are still to come" is gone | The mockup showed three of each, chosen by hand |
 | The code | No link | The mockup says "[link to come]". The repository is private |
 | What the page leaves unsaid | Nothing added | Decisions made since the mockup: a change is a percent only from 30; an unusual kind is named first; "calls reporting"; the five kinds left in the city's words; a chart's bars take the status's color |
+| Above or below for two months | Says "Outside the range this month, but not for two months running", as on the mockup | A reviewer found it too narrow, and it is: a zip outside its range two months running, but not by two standard deviations both times, is also above or below and not flagged. In October that was 2 of the 9 such zips, 78205 and 78223. The words are the owner's to change |
 | Copies of the page | None | The page has no text copy, no data file and no Spanish yet |
 
 ### Built with
@@ -1040,7 +1041,7 @@ Seven questions are still open, and the twenty-two ticked ones are settled. Of t
 - [x] Should "too few to judge" be decided per measure? 78239 averages 25 offenses a month but 295 calls, with 2,326 timed calls in the last 12 months. The page-level rule hides its waits and call outcomes.
 - [ ] What do the 17 names that wait on SAPD mean? Seven are readings of a short form and ten have no reading at all: the table is under "Plain names". Ask SAPD before launch. A reading still unconfirmed then goes back to the city's wording.
 - [ ] Does a brief that names suicide calls carry the 988 line? 78245's opening for October 2026 says "20 calls about a suicide in progress". Raised with the plain names and left for the owner.
-- [ ] The methods page: eight things it raised are the owner's to settle, from its dates line to its second example. They are in the table under "The methods page".
+- [ ] The methods page: eight things are the owner's to settle, from its second example to a definition a reviewer found too narrow. They are in the table under "The methods page".
 
 ## Worked example: October 2026
 
