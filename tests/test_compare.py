@@ -174,6 +174,20 @@ class OtherChanges(Pulls):
         self.assertEqual([(m.measure, m.zip_code, m.month, m.before.status, m.after.status) for m in found.moved],
                          [(compare.CALLS, "", "2026-09", rules.INSIDE, rules.BELOW)])
 
+    def test_a_brief_is_one_editions_and_so_is_what_is_checked_on_it(self):
+        # Zip 78203 has a map and offenses every month, and calls in August 2025 alone: 400 of them. September 2026's
+        # edition reads the 12 months from October 2025, finds no calls there and builds no brief for it. So when the
+        # city cuts those 400 calls to one, September's calls verdict was on no page, and is not listed as a correction.
+        steady = [record for month in months.span("2025-08", "2026-10") for record in offenses("78203", month, 4)]
+        first = snapshot(self.folder.name, BASE_OFFENSES + steady, BASE_CALLS + calls("78203", "2025-08", 400), "2026-11-30")
+        found = compare.compare(first, self.second(BASE_OFFENSES + steady, BASE_CALLS + calls("78203", "2025-08", 1)), briefed=["78201", "78203"])
+        self.assertEqual([cell.before for cell in found.changed if cell.table == "calls.csv"], [("400",)])
+        self.assertEqual([(m.measure, m.zip_code) for m in found.moved], [])
+        # A zip with calls in an edition's 12 months has its brief, and is checked: 78201, as in the tests above.
+        fewer = [record for record in BASE_CALLS if not (record["Postal_Code"] == "78201" and record["Response_Date"].startswith("2026-09"))]
+        found = compare.compare(first, self.second(BASE_OFFENSES + steady, fewer + calls("78203", "2025-08", 400), pulled="2026-12-09"), briefed=["78201", "78203"])
+        self.assertIn((compare.CALLS, "78201", "2026-09"), [(m.measure, m.zip_code, m.month) for m in found.moved])
+
     def test_a_new_month_is_named_and_is_not_a_revision(self):
         newer = self.second(BASE_OFFENSES + offenses("78201", "2026-11", 44), BASE_CALLS + calls("78201", "2026-11", 30))
         found = compare.compare(self.first, newer, briefed=["78201"])

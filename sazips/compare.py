@@ -12,9 +12,10 @@ new (docs/spec.md, "How it runs", step 4). This says two things:
 - **Which verdicts are not what they were**, in every edition the earlier pull could build. A verdict is what the
   rule says of one measure in one month: the city's reported crime and calls, each zip's, and within a zip each kind
   of call and each type of offense. Each is checked where the site shows it. A zip's reported crime is on the front
-  page, so it is checked for every zip. Its calls and its kinds of call are on its brief, so they are checked for
-  the zips with a brief. Its types of offense are judged on its receipt, which a zip has in an edition that flags
-  it, brief or no brief: they are checked wherever the earlier pull flagged the zip.
+  page, so it is checked for every zip. Its calls and its kinds of call are on its brief, so they are checked in
+  the editions where it had one: it has a map, and the earlier pull holds calls for it in the 12 months that end
+  with the edition, as the job asks before it builds a brief. Its types of offense are judged on its receipt, which
+  a zip has in an edition that flags it, brief or no brief: they are checked wherever the earlier pull flagged it.
 
 A verdict is worked out again only where a count behind it changed: a count for one month reaches the edition of
 that month and the 13 after it, because an edition reads its own month, the month before and the 12 before that.
@@ -225,7 +226,7 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
         for key in keys:
             reached.setdefault(key, set()).update(month for month in editions if cell.month <= month <= last)
     (before, first_before), (after, first_after) = series_of(older), series_of(newer)
-    receipts = {}
+    receipts, briefs = {}, {}
 
     def had_receipt(zip_code: str, month: str) -> bool:
         """Whether the earlier pull flagged the zip's reported crime in that edition: only then is there a receipt, which judges its types."""
@@ -233,12 +234,21 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
             receipts[zip_code, month] = rules.judge(before.get((CRIME, zip_code, ""), {}), month, first_before[CRIME]).flagged
         return receipts[zip_code, month]
 
+    def had_brief(zip_code: str, month: str) -> bool:
+        """Whether the edition had a brief for the zip, as the job decides it: a map, and calls in the 12 months that end with the edition."""
+        if zip_code not in briefed:
+            return False
+        if (zip_code, month) not in briefs:
+            held = before.get((CALLS, zip_code, ""), {})
+            briefs[zip_code, month] = any(held.get(each) for each in months.span(months.shift(month, -(rules.BASELINE - 1)), month))
+        return briefs[zip_code, month]
+
     def on_a_page(measure: str, zip_code: str, month: str) -> bool:
         if not zip_code or measure == CRIME:
             return True                                 # the front page judges the city and every zip
         if measure == TYPE:
             return had_receipt(zip_code, month)         # a receipt judges the types, and a flagged zip has one with or without a brief
-        return zip_code in briefed                      # calls and kinds of call are on a brief
+        return had_brief(zip_code, month)               # calls and kinds of call are on a brief
 
     found = []
     for (measure, zip_code, name), which in sorted(reached.items()):
@@ -257,7 +267,8 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
 
 
 def compare(older: Snapshot, newer: Snapshot, briefed=None) -> Comparison:
-    """Set two pulls beside each other. `briefed` names the zips with a brief: by default, those with a map."""
+    """Set two pulls beside each other. `briefed` names the zips that can have a brief: by default, those with a map.
+    Such a zip has one in each edition where the earlier pull holds calls for it in the 12 months that end with it."""
     if older.pulled >= newer.pulled:
         raise CompareError(f"the first snapshot was pulled on {older.pulled} and the second on {newer.pulled}: give the earlier pull first")
     found = tables(older, newer)

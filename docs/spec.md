@@ -509,7 +509,7 @@ And one thing for the month picker, in step 3 of the road to Version 1: an older
 | --- | --- | --- |
 | The city's reported crime and calls | The front page says once when the city's reported crime is outside its range, and a brief sets a zip's change beside the city's | The city |
 | A zip's reported crime | The front page, the brief and a flagged zip's receipt | Every zip |
-| A zip's calls, and each kind of call in it | The brief | Zips with a brief |
+| A zip's calls, and each kind of call in it | The brief | A zip with a brief, in the editions where it had one: it has a map, and calls in the 12 months that end with the edition |
 | Each type of offense in a zip | A flagged zip's receipt | Every zip, in an edition where the earlier pull flagged it: a flagged zip has a receipt with or without a brief |
 
 Each verdict that differs gets its own line, with the count and the usual range before and after. A flag that came or went is listed first.
