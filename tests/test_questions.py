@@ -4,8 +4,10 @@ scripts/compare_page.py goes further and compares the built page with design/moc
 pixel; that needs a browser, so it is not part of these tests.
 """
 
+import contextlib
 import dataclasses
 import html
+import io
 import re
 import tempfile
 import unittest
@@ -129,6 +131,20 @@ class ThePage(unittest.TestCase):
         page = build.render_questions(PAGE)
         self.assertIn("Independent, and not a ranking. Not affiliated with the City of San Antonio.", page)
         self.assertIn("Open Data SA, CC BY", page)
+
+    def test_only_the_newest_edition_writes_the_page(self):
+        # Like the methods page it is the site's, not a month's: rebuilding an older month leaves it alone.
+        given = [str(COUNTS / "offenses.csv"), str(FIXTURES / "areas-2026-11-25" / "areas.csv"), MONTH, "--pulled", PULLED,
+                 "--types", str(TYPES), "--reports", str(FIXTURES / "reports-2026-11-25" / "reports.csv"),
+                 "--groups", str(FIXTURES / "groups-2026-11-26" / "offense-groups.csv"), "--city-types", str(FIXTURES / "types-2026-11-25" / "city-offenses.csv"),
+                 "--calls", str(COUNTS / "calls.csv"), "--kinds", str(TYPES), "--waits", str(CALL_TABLES / "waits.csv"),
+                 "--outcomes", str(CALL_TABLES / "outcomes.csv"), "--starts", str(CALL_TABLES / "starts.csv"), "--city-waits", str(CALL_TABLES / "city-waits.csv")]
+        with tempfile.TemporaryDirectory() as out, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(build.main(given + ["--out", out]), 0)
+            self.assertFalse((Path(out) / "questions").exists())
+            self.assertEqual(build.main(given + ["--out", out, "--latest"]), 0)
+            # With these tables the site has two briefs, 78213 and 78239, and the page is the one built from them.
+            self.assertEqual((Path(out) / "questions" / "index.html").read_text(), build.render_questions(PAGE))
 
     def test_the_build_writes_it_beside_the_briefs(self):
         with tempfile.TemporaryDirectory() as out:
