@@ -82,7 +82,7 @@ def every_file(folder):
 class TheSnapshot(unittest.TestCase):
     def test_a_folder_with_no_manifest_is_not_a_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
-            with self.assertRaisesRegex(job.JobError, "has no manifest.json.*Pull again"):
+            with self.assertRaisesRegex(job.SnapshotError, "has no manifest.json.*Pull again"):
                 job.Snapshot.load(folder)
 
     def test_a_snapshot_changed_since_its_pull_is_refused(self):
@@ -91,7 +91,7 @@ class TheSnapshot(unittest.TestCase):
             with open(snapshot.folder / "offenses.csv", "a") as table:
                 table.write("78201,2026-10,1\n")
             (snapshot.folder / "calls" / "2026-09" / "waits.csv").unlink()
-            with self.assertRaisesRegex(job.JobError, "not as it was pulled: 2 of its 52 tables are missing or changed, calls/2026-09/waits.csv, offenses.csv"):
+            with self.assertRaisesRegex(job.SnapshotError, "not as it was pulled: 2 of its 52 tables are missing or changed, calls/2026-09/waits.csv, offenses.csv"):
                 job.Snapshot.load(snapshot.folder)
 
     def test_the_newest_edition_is_the_newest_month_both_files_hold_to_its_last_day(self):

@@ -497,6 +497,32 @@ Across the 33 months the same 51 zips are judged on reported crime every month. 
 
 And one thing for the month picker, in step 3 of the road to Version 1: an older edition's front page lists the months up to its own and none after, because its tables are cut there. February 2024's lists one month.
 
+### Comparing two pulls
+
+`python -m sazips.compare <earlier snapshot> <later snapshot>` is step 4, built November 29, 2026 (`sazips/compare.py`). It says what the city changed between two pulls, and whether anything the site has published moved.
+
+**Counts.** Every table of the two snapshots is set side by side, and each count that differs is listed: the table, the row, and the number before and after. Only the months the earlier pull held whole are revisions. A month it did not hold whole is new, or was still filling in, and is only named. A type of offense that first appears in such a month is new with it, and so is the city's class for it. A month's call tables whose checksum is the same in both manifests are counted and not read, so a quiet month takes seconds.
+
+**Verdicts.** For every edition the earlier pull could build, each verdict a changed count can reach is worked out again from the later pull and set beside the earlier one. A count for one month reaches the edition of that month and the 13 after it, because an edition reads its own month, the month before and the 12 before that. A verdict is what the rule says of one measure in one month:
+
+| Measure | Where the site shows it | Checked for |
+| --- | --- | --- |
+| The city's reported crime | The front page says once when it is outside its usual range | The city. Its calls are judged on no page: a brief sets a zip's change in calls beside the city's, which is a figure and not a verdict |
+| A zip's reported crime | The front page, the brief and a flagged zip's receipt | Every zip |
+| A zip's calls, and each kind of call in it | The brief | A zip with a brief, in the editions where it had one: it has a map, and calls in the 12 months that end with the edition |
+| Each type of offense in a zip | A flagged zip's receipt | Every zip, in an edition where the earlier pull flagged it: a flagged zip has a receipt with or without a brief |
+
+Each verdict that differs gets its own line, with the count and the usual range before and after. A flag that came or went is listed first.
+
+**What it writes.** It prints the summary as plain lines, for the monthly pull request. With `--out`, the full list of changed counts goes to `changes.csv` and the summary to `revision.json`. These are step 4's revision note, and the corrections log will be written from them once that page is built.
+
+**What it does not do.** It words no page and publishes nothing. It does not say which sentences changed: a figure that is neither a count nor a verdict, such as a typical wait or a percent, is worked out from the counts, so the count behind it is listed and the figure is not. What the corrections log counts as "a figure that moved" is settled with that page.
+
+**How it was tried.** Nothing the city has published has changed since the first snapshot, so there is no real revision to compare yet. The first comes with the city's next refresh. Until then:
+
+- In the tests a made-up city is pulled twice, with records taken out of a published month, a record moved from one type to another, a new month, and a month that was still filling in. A record that changes type moves no total, so the daily watch cannot see it and this comparison can.
+- The real snapshot was set beside a copy of itself with a made-up revision. Sixty-three more offenses in 78216 in September 2026 would put that month back inside its usual range, and October would no longer be a second month below it: the comparison lists the flag that went, for the zip and for its thefts, in under three seconds. The copy was not kept.
+
 ### The rules engine
 
 Built November 25, 2026, as the first piece of the monthly job. It is the `sazips` package in the repository.
@@ -1133,7 +1159,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | Step | What is in it | Why here |
 | --- | --- | --- |
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
-| 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed. Cloudflare serves the site at sazips.com, published when the owner merges | The quiet period starts with the first edition published this way |
+| 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges | The quiet period starts with the first edition published this way |
 | 3. The missing pages | About, the list of every zip, the month picker (an older edition's front page lists no month after its own today), the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
 | 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. Then share, through the channels above | Last |
