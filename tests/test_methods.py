@@ -41,6 +41,14 @@ class TheFigures(unittest.TestCase):
         # Of the city's 1,663,234 non-emergency calls in the 12 months: 399,719 with no arrival, 478,925 an officer started.
         self.assertEqual((FACTS.no_arrival, FACTS.by_officer), (Fraction(399_719, 1_663_234), Fraction(478_925, 1_663_234)))
 
+    def test_above_or_below_covers_two_months_outside_by_too_little(self):
+        # The page once said such a zip was "not for two months running" outside its range. In October two of the nine
+        # were: 78205 above both months and 78223 below both, and neither far enough out both times to be flagged.
+        ed = edition.build(TABLES.offenses, MONTH)
+        outside = {zip_code: v for zip_code, v in ed.zips.items() if v.status in (rules.ABOVE, rules.BELOW)}
+        both = sorted(zip_code for zip_code, v in outside.items() if v.last.side == v.this.side)
+        self.assertEqual((len(outside), both, [outside[zip_code].flagged for zip_code in both]), (9, ["78205", "78223"], [False, False]))
+
     def test_how_often_luck_alone_flags_a_zip(self):
         # About 1 month in 150 for each zip (scripts/flag_chance.py), so among 51 zips one flag every 2.9 months: "three".
         import dataclasses
@@ -78,7 +86,8 @@ class TheSentences(unittest.TestCase):
         self.assertTrue(SAID["offenses"].endswith("It holds 559,843 offenses since January 2023."))
         self.assertTrue(SAID["calls"].endswith("It holds 6.58 million calls since January 2023."))
         self.assertTrue(SAID["zip"].endswith("About 3 in 100 calls list no zip, and count only toward the city total."))
-        self.assertTrue(SAID["outside"].endswith("About 8 of 51 zips land here every month by chance."))
+        self.assertEqual(SAID["outside"], "Outside the range this month, but not by a wide margin two months running. It is not flagged. "
+                                          "About 8 of 51 zips land here every month by chance.")
         self.assertIn("fewer than 30 a month", SAID["few"])
         self.assertIn("less than 1 time in 1,000", SAID["few"])
         self.assertEqual(SAID["examples"], "Two examples from October")

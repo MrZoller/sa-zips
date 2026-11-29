@@ -1586,9 +1586,9 @@ October 2026: The zip code is the only location in the city's files. There are n
 
 **How a month is judged: one month outside the range, and how many zips land there by chance. That is 2 months in 13 of the zips judged.** `methods.judged.outside`
 
-> Outside the range this month, but not for two months running. It is not flagged. About {by_chance} of {judged} zips land here every month by chance.
+> Outside the range this month, but not by a wide margin two months running. It is not flagged. About {by_chance} of {judged} zips land here every month by chance.
 
-October 2026: Outside the range this month, but not for two months running. It is not flagged. About 8 of 51 zips land here every month by chance.
+October 2026: Outside the range this month, but not by a wide margin two months running. It is not flagged. About 8 of 51 zips land here every month by chance.
 
 **Too few to judge, with the site's line of 30 and the chance check's 1 in 1,000.** `methods.judged.few`
 
