@@ -189,6 +189,16 @@ class OtherChanges(Pulls):
                                                        BASE_CALLS + calls("78201", "2026-11", 30), pulled="2026-12-09"), briefed=["78201"])
         self.assertEqual([cell.key for cell in both.changed if cell.table == "offense-groups.csv"], [("Robbery",)])
 
+    def test_a_type_seen_only_in_a_month_still_filling_in_can_go_without_a_revision(self):
+        # The other way round. A pull on November 13 holds three robberies, all in November, which it does not hold
+        # whole. The city then takes them away. Nothing in a month already pulled changed, and the class that went
+        # with them is not listed as if something had.
+        early = snapshot(self.folder.name, BASE_OFFENSES + offenses("78201", "2026-11", 3, "Robbery"), BASE_CALLS + calls("78201", "2026-11", 12), "2026-11-13")
+        self.assertEqual(early.newest, "2026-10")
+        found = compare.compare(early, self.second(BASE_OFFENSES, BASE_CALLS + calls("78201", "2026-11", 30)), briefed=["78201"])
+        groups = next(table for table in found.tables if table.name == "offense-groups.csv")
+        self.assertEqual((found.changed, groups.new), ([], 1))
+
     def test_a_brief_is_one_editions_and_so_is_what_is_checked_on_it(self):
         # Zip 78203 has a map and offenses every month, and calls in August 2025 alone: 400 of them. September 2026's
         # edition reads the 12 months from October 2025, finds no calls there and builds no brief for it. So when the

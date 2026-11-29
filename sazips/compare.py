@@ -187,13 +187,13 @@ def tables(older: Snapshot, newer: Snapshot) -> list:
                 entry["new"] += 1
             else:
                 entry["changed"].append(cell)
-    # The city's class for a type has no month of its own. A type that first appears in a month the earlier pull did
-    # not hold whole is new with that month: its class is not a change to anything already pulled.
+    # The city's class for a type has no month of its own, so it goes by the months the type has records in. A class
+    # that came, went or changed is a revision only if the type has a record in a month the earlier pull held whole,
+    # in either pull. A type seen only in a newer month is new with that month, or was still filling in.
     groups = found["offense-groups.csv"]
-    if any(cell.before is None for cell in groups["changed"]):
-        _, held = load(newer.folder / "offense-types.csv")
-        already = {key[2] for key in held if key[1] <= whole}       # the types with a record in a month already pulled
-        fresh = [cell for cell in groups["changed"] if cell.before is None and cell.key[0] not in already]
+    if groups["changed"]:
+        already = {key[2] for pull_ in (older, newer) for key in load(pull_.folder / "offense-types.csv")[1] if key[1] <= whole}
+        fresh = [cell for cell in groups["changed"] if cell.key[0] not in already]
         groups["changed"] = [cell for cell in groups["changed"] if cell not in fresh]
         groups["new"] += len(fresh)
     return [Table(name, tuple(entry["columns"]), entry["rows"], tuple(entry["changed"]), entry["new"]) for name, entry in found.items()]
