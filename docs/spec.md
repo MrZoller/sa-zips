@@ -541,7 +541,7 @@ A snapshot is about 146 MB. Cloudflare stores the first 10 GB free, which is abo
 
 1. It gets the day's snapshot through the bucket, as above.
 2. It builds every edition from it, with the typefaces fetched at the version the names on the maps were measured from. If one edition cannot be built, the job stops and nothing is uploaded.
-3. It uploads the finished folder to Cloudflare Pages as a preview. The run's summary gives the preview's address and the number of files in the site.
+3. It uploads the finished folder to Cloudflare Pages as a preview. The run's summary gives the preview's address and the number of files in the site. The tool that uploads is Cloudflare's own, Wrangler, fetched at one exact version because it is handed the upload token.
 
 **It cannot publish.** A Pages project serves one branch at the project's own address, which is where sazips.com will point, and gives an upload to any other branch a preview address. This job uploads to a branch named `preview` and no other, and a test holds it to that. Anyone who has a preview's address can open it. The upload carries a header that asks search engines not to list it. The upload that publishes belongs to step 2 of the road to Version 1: the job that opens a pull request and publishes when the owner merges. That job is not built.
 

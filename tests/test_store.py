@@ -335,6 +335,9 @@ class Fetching(unittest.TestCase):
             store.fetch(self.shelf, DAY, self.back, quiet)
         self.assertIn("cannot be read as a snapshot's", str(stopped.exception))
 
+    def test_a_day_typed_with_a_space_around_it_is_still_the_day(self):
+        self.assertEqual(store.fetch(self.shelf, f" {DAY}\n", self.back, quiet), self.back / DAY)
+
     def test_a_day_must_be_a_day_before_the_bucket_is_asked_anything(self):
         for day in ("2026-11", "20261129", "../2026-11-29", "2026-11-29/..", "2026-13-01", "today", ""):
             with self.subTest(day=day):
@@ -491,6 +494,10 @@ class TheJobStartedByHand(unittest.TestCase):
         render = json.loads((WORKFLOW.parent.parent.parent / "scripts" / "render" / "package.json").read_text())["dependencies"]
         for package, version in pinned.items():
             self.assertEqual(render[f"@fontsource-variable/{package}"], f"^{version}")
+
+    def test_the_tool_that_is_handed_the_upload_token_is_fetched_at_one_exact_version(self):
+        self.assertRegex(self.text, r"\n  WRANGLER: wrangler@\d+\.\d+\.\d+\n")
+        self.assertEqual(set(re.findall(r"npx --yes (\S+)", self.text)), {'"$WRANGLER"'})
 
     def test_it_can_only_upload_a_preview(self):
         self.assertEqual(re.findall(r"--branch[ =](\S+)", self.text), ["preview"])

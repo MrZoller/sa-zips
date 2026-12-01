@@ -39,7 +39,8 @@ defaults:
 env:
   BUCKET: sazips-snapshots
   PROJECT: sazips
-  WRANGLER: wrangler@4
+  # Cloudflare's tool for the upload, at one exact version: it is handed the upload token.
+  WRANGLER: wrangler@4.169.1
   WRANGLER_SEND_METRICS: "false"
   # The faces the site serves, at the version every name on a map was measured from.
   FONTS: >-

@@ -150,10 +150,11 @@ class Bucket:
 def a_day(text: str) -> str:
     """The day a snapshot is filed under, checked: it names a folder in the bucket and on disk."""
     try:
+        text = text.strip()     # a day typed into a form can carry a space
         if len(text) != 10:
             raise ValueError
         return datetime.date.fromisoformat(text).isoformat()
-    except (TypeError, ValueError):
+    except (AttributeError, TypeError, ValueError):
         raise StoreError(f"{text!r} is not a day: a snapshot is filed under the day it was pulled, as YYYY-MM-DD") from None
 
 
