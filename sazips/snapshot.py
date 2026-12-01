@@ -17,6 +17,12 @@ from pathlib import Path
 from . import months, pull, rules
 
 
+def whole_through(last_day: str) -> str:
+    """The newest whole month in a file whose newest record is dated `last_day`: that month if the day is its last, else the one before."""
+    month = last_day[:7]
+    return month if int(last_day[8:10]) == months.days_in(month) else months.shift(month, -1)
+
+
 class SnapshotError(Exception):
     """The folder is not a whole snapshot, or is not as it was pulled."""
 
@@ -47,9 +53,7 @@ class Snapshot:
     @property
     def newest(self) -> str:
         """The newest month both of the city's files hold whole: each runs to its last day."""
-        last = min(held["last"] for held in self.files.values())
-        month = last[:7]
-        return month if int(last[8:10]) == months.days_in(month) else months.shift(month, -1)
+        return whole_through(min(held["last"] for held in self.files.values()))
 
     @property
     def first(self) -> str:

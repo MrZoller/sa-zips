@@ -1,0 +1,165 @@
+name: The month's edition
+
+# Proposes a month. Every evening, after the daily watch's check, it reads the
+# watch's record and asks whether the city's two files both hold a whole month
+# the site does not have. Most days none is due and the job ends there, having
+# asked the city nothing. It can also be started by hand.
+#
+# When a month is due and no pull request for it is open, it gets the day's
+# snapshot of the city's files through the project's bucket.
+# If that pull holds a whole month the site does not have, it sets the pull
+# beside the one the site is built from, builds every edition, uploads the
+# site as a preview, and opens a pull request that names the new pull in
+# published/site.toml. If the pull adds no month, the snapshot is stored and
+# nothing else happens.
+#
+# It publishes nothing. Merging the pull request is the owner's, and the
+# rebuild that follows is .github/workflows/publish.yml. See docs/spec.md,
+# "The month's edition".
+
+on:
+  schedule:
+    # 23:47 UTC, half an hour after the daily watch's check at 23:17.
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Propose the snapshot stored for this day (YYYY-MM-DD). Empty: today's, pulled if the bucket does not hold it"
+        type: string
+        default: ""
+      even_without_a_new_month:
+        description: "Propose the pull even if it adds no month. By hand only: for a test, or to rebuild from a newer pull"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edition
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # so a failure anywhere in a pipe fails the step
+
+env:
+  BUCKET: sazips-snapshots
+  # The faces the site serves, at the version every name on a map was measured from.
+  FONTS: >-
+    @fontsource-variable/fraunces@5.3.0
+    @fontsource-variable/libre-franklin@5.3.0
+    @fontsource-variable/newsreader@5.3.0
+
+jobs:
+  propose:
+    name: Propose the month
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write # to push the proposal's own branch. It never pushes to main
+      pull-requests: write # to open the pull request
+      issues: write # to tell the owner when the job fails
+    env:
+      FAILING: The month's edition is failing
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Get the watch's record
+        if: ${{ github.event_name == 'schedule' }}
+        uses: actions/checkout@v7
+        with:
+          ref: watch-data
+          path: record
+
+      # The evening run goes on only when a month is due, no pull request already
+      # proposes it, and no earlier failure is waiting for the owner. Each of those
+      # is asked again the next evening, so a day that is missed is made up.
+      - name: See whether a month is due
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BY_HAND: ${{ github.event_name == 'workflow_dispatch' }}
+        run: scripts/is_a_month_due.sh record/checks.csv
+
+      # The pages are built with Jinja2. Everything else uses the standard library only.
+      - name: Install Jinja2
+        if: ${{ steps.due.outputs.due == 'true' }}
+        run: python3 -m venv .venv && .venv/bin/pip install --quiet -r requirements-site.txt
+
+      # A pull request opened by a job starts no checks of its own, so the tests run here first.
+      # They run before the city is asked anything.
+      - name: Run the tests
+        if: ${{ steps.due.outputs.due == 'true' }}
+        run: .venv/bin/python -m unittest discover -s tests -t .
+
+      - name: Fetch the typefaces
+        if: ${{ steps.due.outputs.due == 'true' }}
+        run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/fonts" $FONTS
+
+      # Nothing is proposed unless every edition builds from the pull.
+      - name: Get the day's pull and see whether it holds a new month
+        if: ${{ steps.due.outputs.due == 'true' }}
+        id: month
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          DAY: ${{ inputs.day }}
+          EVEN_WITHOUT: ${{ inputs.even_without_a_new_month }}
+        run: |
+          options=(--bucket "$BUCKET" --out "$RUNNER_TEMP/site" --notes "$RUNNER_TEMP/notes")
+          options+=(--fonts "$RUNNER_TEMP/fonts/node_modules/@fontsource-variable")
+          if [ -n "$DAY" ]; then options+=(--day "$DAY"); fi
+          if [ "$EVEN_WITHOUT" = "true" ]; then options+=(--even-without-a-new-month); fi
+          .venv/bin/python -u -m sazips.monthly "$RUNNER_TEMP/snapshots" "${options[@]}"
+          note() { python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get(sys.argv[2], ""))' "$RUNNER_TEMP/notes/proposal.json" "$1"; }
+          {
+            echo "propose=$(note propose)"
+            echo "preview=$(note preview)"
+          } >> "$GITHUB_OUTPUT"
+          {
+            note why
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the proposal's preview
+        if: ${{ steps.month.outputs.propose == 'True' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIEW: ${{ steps.month.outputs.preview }}
+        run: scripts/upload_site.sh "$RUNNER_TEMP/site" "$PREVIEW"
+
+      - name: Open the pull request
+        if: ${{ steps.month.outputs.propose == 'True' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: ADDRESSES="$RUNNER_TEMP/addresses.txt" scripts/open_proposal.sh "$RUNNER_TEMP/notes"
+
+      # One open issue at a time. While it is open the evening run does nothing, so a
+      # job that stays broken does not pull and store a snapshot every day.
+      - name: Tell the owner the month's edition is failing
+        if: ${{ failure() && github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "in:title \"$FAILING\"" --json number --jq length)
+          if [ "$open" != "0" ]; then
+            echo "An issue is already open."
+            exit 0
+          fi
+          {
+            echo "The evening job that proposes a new month failed."
+            echo
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "While this issue is open the evening job does nothing, so it does not pull the city's files again each day."
+            echo "Close this issue once the fault is fixed. The job asks again the next evening, and it can be started by hand at any time."
+          } > "$RUNNER_TEMP/failing.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$FAILING" --body-file "$RUNNER_TEMP/failing.md" --assignee "$OWNER" \
+            || gh issue create --repo "$GITHUB_REPOSITORY" --title "$FAILING" --body-file "$RUNNER_TEMP/failing.md"

@@ -9,7 +9,6 @@ import hashlib
 import io
 import json
 import os
-import re
 import tempfile
 import unittest
 import urllib.error
@@ -17,11 +16,9 @@ from pathlib import Path
 from unittest import mock
 
 from sazips import job, pull, store
-from sazips.site import build as site
 from sazips.snapshot import Snapshot, SnapshotError
 from tests import test_job, test_pull
 
-WORKFLOW = Path(__file__).parent.parent / ".github" / "workflows" / "build-site.yml"
 DAY = "2026-11-29"      # the day the made-up city's snapshot is pulled
 quiet = lambda line: None
 
@@ -619,46 +616,6 @@ class TheCommands(unittest.TestCase):
         self.assertEqual(self.store(["keep", self.folder.name])[0], 2)     # not a snapshot: it has no manifest
         self.assertEqual(self.store(["--bucket", "another-bucket", "has"])[0], 0)
         self.assertEqual(self.named[-1], "another-bucket")
-
-
-class TheJobStartedByHand(unittest.TestCase):
-    """The workflow is read as text: these hold it to the code it runs."""
-
-    def setUp(self):
-        self.text = WORKFLOW.read_text(encoding="utf-8")
-
-    def test_it_hands_the_store_every_part_of_the_buckets_key_and_names_its_bucket(self):
-        for variable in store.ENVIRONMENT:
-            self.assertIn(f"{variable}: ${{{{ secrets.{variable} }}}}", self.text)
-        self.assertIn(f"BUCKET: {store.BUCKET}\n", self.text)
-
-    def test_it_fetches_the_typefaces_the_site_serves_at_the_version_the_maps_were_measured_from(self):
-        packages = {name.split("/")[0] for name in site.FONTS}
-        pinned = dict(re.findall(r"@fontsource-variable/([a-z-]+)@(\d+\.\d+\.\d+)", self.text))
-        self.assertEqual(set(pinned), packages)
-        render = json.loads((WORKFLOW.parent.parent.parent / "scripts" / "render" / "package.json").read_text())["dependencies"]
-        for package, version in pinned.items():
-            self.assertEqual(render[f"@fontsource-variable/{package}"], f"^{version}")
-
-    def test_the_tool_that_is_handed_the_upload_token_is_fetched_at_one_exact_version(self):
-        self.assertRegex(self.text, r"\n  WRANGLER: wrangler@\d+\.\d+\.\d+\n")
-        self.assertEqual(set(re.findall(r"npx --yes (\S+)", self.text)), {'"$WRANGLER"'})
-
-    def test_it_can_only_upload_a_preview(self):
-        self.assertEqual(re.findall(r"--branch[ =](\S+)", self.text), ["preview"])
-        self.assertEqual(re.findall(r"--production-branch[ =](\S+)", self.text), ["main"])
-        self.assertEqual(len(re.findall(r"pages deploy", self.text)), 1)
-
-    def test_it_is_started_by_hand_or_checked_on_a_pull_request_and_never_runs_a_forks_code_with_the_keys(self):
-        self.assertIn("workflow_dispatch:", self.text)
-        self.assertNotIn("pull_request_target", self.text)
-        self.assertNotIn("schedule:", self.text)
-        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", self.text)
-
-    def test_what_is_typed_when_it_is_started_reaches_the_shell_only_through_the_environment(self):
-        for line in self.text.splitlines():
-            if "${{ inputs." in line:
-                self.assertRegex(line, r"^\s+[A-Z_]+: \$\{\{ inputs\.[a-z_]+ \}\}$", line)
 
 
 if __name__ == "__main__":

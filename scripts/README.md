@@ -85,6 +85,16 @@ python scripts/citywide_check_test.py tests/fixtures/counts-2026-11-25/offenses.
 
 `patrol_areas.py <last month, YYYY-MM> [zip ...]` prints the patrol area each zip's row names: the SAPD service area on most of its records in the 12 months ending that month, and a second when it is on at least a fifth of them. `python scripts/patrol_areas.py 2026-10` lists every zip, the split ones first.
 
+## What the jobs call
+
+Three shell scripts that GitHub's jobs run. Their tests run them against stand-ins (`tests/test_workflows.py`).
+
+| Script | Usage | What it does |
+| --- | --- | --- |
+| `upload_site.sh` | `upload_site.sh <built site> <name>` | Uploads a built site to the project's Cloudflare Pages as a preview, under a name: `preview`, `staging` or `edition-` and a month. It refuses the branch the project's own address serves. `--check` only asks Cloudflare whether the upload token is accepted. The three jobs that build the site call it. Needs `npx` and the two Cloudflare values in the environment. |
+| `is_a_month_due.sh` | `is_a_month_due.sh <the watch's checks.csv>` | Decides whether the evening run of the month's edition goes on: a month is due by the watch's record, no pull request for it is open, and no issue says an earlier run failed. A run started by hand always goes on. Needs python3 and the GitHub CLI with `GH_TOKEN`. |
+| `open_proposal.sh` | `open_proposal.sh <notes>` | Commits what `python -m sazips.monthly` changed under `published/` on the proposal's own branch, pushes it and opens the pull request, or brings the open one's words up to date. The month's edition calls it. Needs git, the GitHub CLI with `GH_TOKEN`, and python3. |
+
 ## Checking a built page
 
 | Script | Usage | What it does |

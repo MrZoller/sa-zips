@@ -138,6 +138,18 @@ def build(snapshot: Snapshot, month: str, out, latest: bool = False, fonts=None)
     return code, said.getvalue().strip()
 
 
+def build_each(snapshot: Snapshot, wanted: list, out, fonts=None, say=None) -> list:
+    """Build each edition wanted, one after another, saying how each went. Returns the months that could not be built."""
+    say = say or (lambda line: print(line, flush=True))
+    failed = []
+    for month in wanted:
+        code, said = build(snapshot, month, out, latest=month == snapshot.newest, fonts=fonts)
+        say(f"{month}: {'built' if code == 0 else 'not built: ' + said}")
+        if code:
+            failed.append(month)
+    return failed
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Pull a snapshot of the city's files and build an edition from it.")
     parser.add_argument("snapshots", help="where snapshots are kept; a pull goes in a folder named for today")
@@ -166,12 +178,7 @@ def main(argv=None) -> int:
             folder = pull.pull(args.snapshots, pull.Service().ask)
         snapshot = Snapshot.load(folder)
         wanted = snapshot.editions if args.all else [args.month or snapshot.newest]
-        failed = []
-        for month in wanted:
-            code, said = build(snapshot, month, args.out, latest=month == snapshot.newest, fonts=args.fonts)
-            print(f"{month}: {'built' if code == 0 else 'not built: ' + said}", flush=True)
-            if code:
-                failed.append(month)
+        failed = build_each(snapshot, wanted, args.out, args.fonts)
     except (pull.PullError, SnapshotError, JobError, store.StoreError) as error:
         print(error, file=sys.stderr)
         return 2
