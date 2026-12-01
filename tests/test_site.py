@@ -250,6 +250,23 @@ class TheFiles(unittest.TestCase):
         self.assertNotIn("googleapis", text)                                       # nothing is fetched from a third party
         self.assertEqual(re.findall(r'<script[^>]*src="([^"]+)"', text), ["../assets/site.js"])
 
+    def test_the_script_sets_the_picker_to_the_pages_own_month_when_the_page_is_shown(self):
+        # A browser restores the month last picked when it goes back to a page. Checked in a browser; this holds the lines in place.
+        script = (Path(build.__file__).parent / "static" / "site.js").read_text()
+        self.assertIn('window.addEventListener("pageshow"', script)
+        self.assertIn("defaultSelected", script)
+
+    def test_the_month_picker_lists_the_editions_it_is_told_newest_first(self):
+        told = ["2026-08", "2026-10", "2026-09"]
+        listed = build.front_context(OFFENSES, AREAS, "2026-09", PULLED, WORDS, editions=told)["months"]
+        self.assertEqual(listed, [{"href": "../2026-10/", "selected": False, "label": "October 2026"},
+                                  {"href": "../2026-09/", "selected": True, "label": "September 2026"},
+                                  {"href": "../2026-08/", "selected": False, "label": "August 2026"}])
+
+    def test_a_page_whose_month_is_not_among_the_editions_it_is_told_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "run from 2026-09 to 2026-10 and do not include 2026-08"):
+            build.front_context(OFFENSES, AREAS, "2026-08", PULLED, WORDS, editions=["2026-09", "2026-10"])
+
     def test_every_month_on_record_can_be_built(self):
         from sazips import edition, months
         # With its masthead's mark: scripts/mkmark.py has drawn the dated postmark for every edition, February 2024 on.

@@ -495,7 +495,7 @@ Across the 33 months the same 51 zips are judged on reported crime every month. 
 - 78263 had no offenses in any of the 12 months of its usual range in 7 of its 33 briefs. Those said "usual range of 0 to 0", in the opening and beside the count. The opening says "This zip usually has none, but counts this small swing too much to judge", and the count is followed by "Usually none", as a kind of call always was. What is read aloud in place of the chart ends the same way.
 - What is read aloud in place of each chart of months said the chart starts two years back, whatever the files hold: in the edition for February 2024, "from February 2022", eleven months before the city's files start. The chart itself starts at January 2023, and the words now start where the chart does. Every brief in the 11 editions before January 2025 had it, on both charts.
 
-And one thing for the month picker, in step 3 of the road to Version 1: an older edition's front page lists the months up to its own and none after, because its tables are cut there. February 2024's lists one month.
+And one thing for the month picker: an older edition's front page listed the months up to its own and none after, because its tables are cut there. February 2024's listed one month. Closed on November 30, 2026, the evening the owner met it on the first preview: a reader who picked an older month could not pick a newer one. See "The first page".
 
 ### Comparing two pulls
 
@@ -548,7 +548,9 @@ A snapshot is about 146 MB. Cloudflare stores the first 10 GB free, which is abo
 
 **On a pull request** that changes this job or the store, a short check runs in its place. It asks the bucket whether it holds today's snapshot, asks Cloudflare to list the account's Pages projects, and fetches the typefaces. Either answer from the bucket shows that its key was accepted. The check reads nothing else and changes nothing.
 
-**What its first run found.** The check ran on the pull request that added the job, on November 30, 2026, and passed: the bucket accepted its key, Cloudflare accepted the upload token, and the typefaces were fetched. That was the first time the four secrets were used. The job itself has not been run. Its first run is its test, and what it finds is recorded here.
+**What its first run found.** The check ran on the pull request that added the job, on November 30, 2026, and passed: the bucket accepted its key, Cloudflare accepted the upload token, and the typefaces were fetched. That was the first time the four secrets were used.
+
+The owner started the job itself at 9:04 pm the same day. It finished in 23 minutes with every step done: today's snapshot was pulled and stored in the bucket, every edition was built, the Pages project was made and the site was uploaded as a preview. The pull, the 146 MB sent to the bucket and read back, the write that can only create, and the upload of the whole site had none of them been tried against the real services before. Looking at the preview, the owner found that a reader who picked an older month could not pick a newer one. That gap was known from the first full run and is closed ("The first page").
 
 ### The rules engine
 
@@ -594,6 +596,8 @@ Three things the page does that the mockups did not settle:
 
 - **Which receipt the box leads into.** In a month with flags, the "How we know" box shows one flagged zip: the one with the most offenses that month, so the example has the most records behind it. October's is 78216, as on the mockup.
 - **The caption under a range bar.** "The dark band on each bar is the zip's usual range" now appears wherever a row has a bar. The quiet month's mockup had a bar and no caption.
+- **The month picker lists every edition, on every edition.** An edition's tables are cut at its month, so its page cannot see the months after it. The job tells it every edition by name (`--editions`), for the picker and nothing else: the picker is the one place an older edition's page names a later month, and no figure on the page comes from one. Before November 30, 2026 an older edition listed only the months up to its own.
+- **The picker shows the page's own month.** A browser that goes back to a page restores the month last picked on it, so the picker named one month over another month's page, and picking the named month again did nothing. The script now sets the picker to the page's own month whenever the page is shown. Checked in Chrome: newest to March 2025, on to October 2026, then back twice.
 - **Addresses.** A brief is at /78213/2026-10, as set under Agent access. New here: a month's front page at /2026-10/, with the latest month also at the top of the site; a receipt at /78216/2026-10/offenses; and the list of every zip at /2026-10/zips. They are in one place in the code and easy to change.
 
 Left out on purpose: the mockups' "See an example brief: 78213" button, which was there to move between mockups.
@@ -1189,7 +1193,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | --- | --- | --- |
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
 | 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Two of its parts were built on November 30, 2026: the bucket that keeps each snapshot, and a job started by hand that builds every edition and uploads the site as a preview (How it runs, "The bucket" and "The job started by hand") | The quiet period starts with the first edition published this way |
-| 3. The missing pages | About, the list of every zip, the month picker (an older edition's front page lists no month after its own today), the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
+| 3. The missing pages | About, the list of every zip, the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
 | 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. Then share, through the channels above | Last |
 

@@ -9,6 +9,7 @@ import csv
 import filecmp
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -175,8 +176,30 @@ class AnEdition(unittest.TestCase):
             self.assertEqual(job.build(snapshot, "2026-09", "out"), (0, ""))
         newest, older = told
         self.assertEqual(newest[2:7], ["2026-10", "--pulled", "2026-11-29", "--out", "out"])
-        self.assertEqual(newest[newest.index("--briefs"):], ["--briefs", "78201", "--has-brief", "78201", "--latest"])
+        self.assertEqual(newest[newest.index("--briefs"):], ["--briefs", "78201", "--has-brief", "78201", "--editions", "2026-09", "2026-10", "--latest"])
         self.assertEqual((older[2], "--latest" in older), ("2026-09", False))
+        # The older edition's tables stop at September. It is told October exists, by name, for its month picker.
+        self.assertEqual(older[older.index("--editions"):], ["--editions", "2026-09", "2026-10"])
+
+    def test_every_editions_month_picker_lists_every_edition_and_an_older_one_can_leave_for_a_newer(self):
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as out:
+            snapshot = pinned(folder)
+            for month in ("2026-09", "2026-10"):
+                self.assertEqual(job.build(snapshot, month, out, latest=month == snapshot.newest), (0, ""))
+            options = lambda path: re.findall(r'<option value="([^"]+)"( selected)?>([^<]+)</option>', (Path(out) / path).read_text())
+            every = [words for _, _, words in options("2026-10/index.html")]
+            self.assertEqual((len(every), every[0], every[-1]), (33, "October 2026", "February 2024"))
+            # September's tables stop at September. Its picker still lists October, first, and opens it.
+            september = options("2026-09/index.html")
+            self.assertEqual([words for _, _, words in september], every)
+            self.assertEqual(september[:2], [("../2026-10/", "", "October 2026"), ("../2026-09/", " selected", "September 2026")])
+            self.assertTrue((Path(out) / "2026-09" / "../2026-10/" / "index.html").resolve().is_file())
+            self.assertEqual(options("index.html")[:2], [("2026-10/", " selected", "October 2026"), ("2026-09/", "", "September 2026")])
+            # Told that October exists, the September page still says nothing from it.
+            page = re.sub(r"<option[^>]*>[^<]*</option>", "", (Path(out) / "2026-09/index.html").read_text())
+            self.assertIn("normal September", page)
+            self.assertNotIn("October 2026", page)
+            self.assertNotIn("2026-10", page)
 
     def test_what_the_builder_says_when_it_cannot_build_is_handed_back(self):
         def refuses(argv):
