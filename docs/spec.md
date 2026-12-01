@@ -547,7 +547,7 @@ A snapshot is about 146 MB. Cloudflare stores the first 10 GB free, which is abo
 
 **On a pull request** that changes this job or the store, a short check runs in its place. It asks the bucket whether it holds today's snapshot, asks Cloudflare to list the account's Pages projects, and fetches the typefaces. Either answer from the bucket shows that its key was accepted. The check reads nothing else and changes nothing.
 
-**What its first run found.** It has not been run. Its first run is its test, and what it finds is recorded here.
+**What its first run found.** The check ran on the pull request that added the job, on November 30, 2026, and passed: the bucket accepted its key, Cloudflare accepted the upload token, and the typefaces were fetched. That was the first time the four secrets were used. The job itself has not been run. Its first run is its test, and what it finds is recorded here.
 
 ### The rules engine
 
