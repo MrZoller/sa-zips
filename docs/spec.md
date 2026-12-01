@@ -456,7 +456,7 @@ No server runs when someone visits. The site calls the city's service only when 
 
 ### The one command
 
-`python -m sazips.job <folder>` does steps 1 to 3 for the pages the site has so far. It pulls a snapshot of the city's files into `<folder>/<today>` and builds the newest whole month from it. `--month` builds another month, `--all` builds every edition, and `--snapshot <dated folder>` builds from a pull already made and asks the city nothing. Built November 29, 2026.
+`python -m sazips.job <folder>` does steps 1 to 3 for the pages the site has so far. It pulls a snapshot of the city's files into `<folder>/<today>` and builds the newest whole month from it. `--month` builds another month, `--all` builds every edition, and `--snapshot <dated folder>` builds from a pull already made and asks the city nothing. `--bucket` keeps the snapshot in the project's bucket, described under "The bucket". Built November 29, 2026.
 
 **The pull** (`sazips/pull.py`) asks the city's service to add up every table an edition is read from, for every month the two files hold. No record is fetched. A snapshot holds:
 
@@ -522,6 +522,32 @@ Each verdict that differs gets its own line, with the count and the usual range 
 
 - In the tests a made-up city is pulled twice, with records taken out of a published month, a record moved from one type to another, a new month, and a month that was still filling in. A record that changes type moves no total, so the daily watch cannot see it and this comparison can.
 - The real snapshot was set beside a copy of itself with a made-up revision. Sixty-three more offenses in 78216 in September 2026 would put that month back inside its usual range, and October would no longer be a second month below it: the comparison lists the flag that went, for the zip and for its thefts, in under three seconds. The copy was not kept.
+
+### The bucket
+
+Snapshots are kept in object storage: a bucket named `sazips-snapshots` in the project's Cloudflare account, set up by the owner on November 30, 2026. `sazips/store.py` puts a snapshot there and brings one back, built the same day. The bucket holds one folder a day, named for the day of the pull, with every table and the manifest.
+
+- **A stored snapshot is never changed.** A day is stored once. Storing the same snapshot again sends nothing, and another pull for a day already stored is refused. Only today's copy of the city's files exists, so a snapshot that is lost or altered cannot be pulled again: the bucket is the project's record of what the files said on the day of each pull.
+- **Whole or nothing, as on disk.** Only a snapshot with its manifest is stored, and it is read with every table checked against its checksum. Each table is read back after it is sent and must come back as it went. The manifest goes up last, so a day has one in the bucket only when every table is there.
+- **Checked again on the way back.** A fetched table must match the manifest's checksum, and the manifest is written last.
+- **One snapshot a day.** `python -m sazips.job <folder> --bucket` fetches the day's snapshot if the bucket holds it and asks the city nothing. If the bucket does not hold today's, it is pulled and stored before anything is built from it. So everything built from a day is built from the same pull, and running the job twice in a day asks the city once. `--day` builds from a day already stored. A day that is not today and is not in the bucket cannot be had: the city's files are read as they stand now.
+- **The key** is three values kept as secrets of the GitHub repository, which the owner set. It was made to read and write this one bucket and nothing else. The code never prints it.
+
+A snapshot is about 146 MB. Cloudflare stores the first 10 GB free, which is about 68 snapshots, and charges $0.015 a month for each gigabyte after that. Limits as of November 2026.
+
+### The job started by hand
+
+`.github/workflows/build-site.yml`, built November 30, 2026. The owner starts it from the repository's Actions page. It is the first time the pieces run together away from one machine: the pull, the bucket, the build and the host.
+
+1. It gets the day's snapshot through the bucket, as above.
+2. It builds every edition from it, with the typefaces fetched at the version the names on the maps were measured from. If one edition cannot be built, the job stops and nothing is uploaded.
+3. It uploads the finished folder to Cloudflare Pages as a preview. The run's summary gives the preview's address and the number of files in the site.
+
+**It cannot publish.** A Pages project serves one branch at the project's own address, which is where sazips.com will point, and gives an upload to any other branch a preview address. This job uploads to a branch named `preview` and no other, and a test holds it to that. Anyone who has a preview's address can open it. The upload carries a header that asks search engines not to list it. The upload that publishes belongs to step 2 of the road to Version 1: the job that opens a pull request and publishes when the owner merges. That job is not built.
+
+**On a pull request** that changes this job or the store, a short check runs in its place. It asks the bucket whether it holds today's snapshot, asks Cloudflare to list the account's Pages projects, and fetches the typefaces. Either answer from the bucket shows that its key was accepted. The check reads nothing else and changes nothing.
+
+**What its first run found.** It has not been run. Its first run is its test, and what it finds is recorded here.
 
 ### The rules engine
 
@@ -1041,8 +1067,9 @@ Decided November 25, 2026.
 
 - **Python** for the monthly job and the site build. Pages are plain HTML filled in from Jinja2 templates.
 - **GitHub Actions** runs the daily watch and the monthly job. The code, the mockups and the design system are in the project's GitHub repository, MrZoller/sa-zips.
-- **Cloudflare** hosts the site. Its free plan allows 20,000 files per site. If all 79 zips in either file get a page, the site is about 21,800 files at launch, which is 79 zips times 46 months times 6 files, and it grows by about 470 a month before receipts are counted. That is over the free limit from the first day, so plan on the paid tier, from $5 a month for 100,000 files, or publish fewer files. Limits as of November 2026.
-- **Object storage** holds the dated snapshots of the city's files. They do not go in the repository.
+- **Cloudflare** hosts the site, on Cloudflare Pages by direct upload: GitHub Actions builds the pages and hands Cloudflare the finished folder. Pages was the owner's choice on November 25, 2026, and he kept it when the account was set up on November 30. By then Cloudflare pointed new projects at Workers, which serves a folder of files the same way under the same free limit. Pages is still supported, and moving later would change only the upload step.
+- **The free plan is enough for now.** It allows 20,000 files per site. The site as built on November 29, 2026 is 4,247 files for 33 editions, and a month adds about 126: a page and a text copy for each of 61 zips, the front page, its mark and the month's receipts. At that rate the limit is about ten years off. An earlier estimate here put the site at about 21,800 files at launch, over the limit from the first day. It counted 79 zips, 46 months and six files for each zip and month. Sixty-one zips have a brief, the history starts in February 2024, and of the six files only the page and its text copy are built. Spanish would about double the count, to roughly 8,300 files and four years of room. A share image for every page as well would make it roughly 12,300 and under two years. The paid tier, from $5 a month for 100,000 files, is for then. Limits as of November 2026.
+- **Object storage** holds the dated snapshots of the city's files: a bucket in the project's Cloudflare account (How it runs, "The bucket"). They do not go in the repository.
 - **No map library.** Every map is a static image drawn by the monthly job.
 
 The exploration used Python against the city's query service, which handled filtered pulls and citywide aggregates over 6.58 million rows.
@@ -1103,7 +1130,8 @@ About page:
 
 Contact:
 
-- One project address on sazips.com, forwarded to an inbox already in use. It is contact@sazips.com, chosen by the owner on November 28, 2026: a plain address for the site, not one in a person's name. The owner sets up the forwarding, and nothing is sent from it or to it until he has.
+- One project address on sazips.com: contact@sazips.com, chosen by the owner on November 28, 2026. It is a plain address for the site, not one in a person's name.
+- It is a mailbox of its own, in a mail account that holds nothing but this project, so a reply comes from contact@sazips.com and shows no other address. Mail from it carries the name SA Zips. The owner set it up on November 30, 2026, and mail to it and from it works. An earlier plan here forwarded the address to an inbox already in use. A forwarded address can receive and cannot send, so a reply would have shown that inbox's address.
 - No personal email address, phone number or street address anywhere on the site.
 
 Feedback and requests, decided November 25, 2026:
@@ -1159,12 +1187,12 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | Step | What is in it | Why here |
 | --- | --- | --- |
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
-| 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges | The quiet period starts with the first edition published this way |
+| 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Two of its parts were built on November 30, 2026: the bucket that keeps each snapshot, and a job started by hand that builds every edition and uploads the site as a preview (How it runs, "The bucket" and "The job started by hand") | The quiet period starts with the first edition published this way |
 | 3. The missing pages | About, the list of every zip, the month picker (an older edition's front page lists no month after its own today), the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
 | 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. Then share, through the channels above | Last |
 
-The owner's along the way: the Cloudflare account, its storage and the domain's records; forwarding for contact@sazips.com; sending the note to the city; which zips get a brief; and the 988 question. The About page is small and can be built at any point. Per-resident rates and the named sides of town stay in later versions.
+The owner's along the way: sending the note to the city; which zips get a brief; and the 988 question. The Cloudflare account, its storage, the domain's records and the mailbox for contact@sazips.com were the owner's too, and he set them up on November 30, 2026. The About page is small and can be built at any point. Per-resident rates and the named sides of town stay in later versions.
 
 **What the quiet period is for, and what a replay cannot show.** The site can go live as soon as step 2 is done: the quiet period only holds back sharing it widely. It tests one thing, whether a flag the site publishes still holds after the city revises the month. Replaying past months tests the build, and step 1 does that. It cannot test revisions, because only today's copy of the city's files exists: nobody kept what they said three months ago. The daily watch has kept that record since November 25, 2026. In its first four days no count moved in either file. The calls file was last changed on November 4 and the offenses file is stamped November 1 inside, so the city seems to refresh both early in the month. The first evidence comes when November is posted: whether October and the months before it change with it. Two or three such refreshes are what the quiet period waits for, and how many is the owner's call once the first one is in.
 

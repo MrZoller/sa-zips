@@ -85,6 +85,8 @@ It asks the city's query service to add up the tables, which takes about 13 minu
 
 `python -m sazips.compare data/snapshots/2026-11-29 data/snapshots/2026-12-08` sets two pulls beside each other: which counts the city changed in months already pulled, and whether any verdict in an edition already built came out differently.
 
+With `--bucket`, the snapshot is kept in the project's storage bucket: the day's snapshot is fetched if the bucket holds it, and today's is pulled and stored if it does not. A stored snapshot is never changed. That needs the bucket's key in the environment, so it is for the job on GitHub. That job, [`build-site.yml`](.github/workflows/build-site.yml), is started by hand: it builds every edition and uploads the site to Cloudflare as a preview. It cannot publish.
+
 A snapshot is whole or it is nothing: the tables are checked against each other and against the records each file holds, and only then does the folder get its `manifest.json`. The [spec](docs/spec.md#the-one-command) says what a snapshot holds, how an edition is cut from it, and what the first run over every month found.
 
 ## Data
@@ -105,7 +107,7 @@ The city states no schedule for its files, and its "last modified" stamp moves o
 
 - **Python**, with pages filled in from Jinja2 templates. No map library: every map is a static image.
 - **GitHub Actions** for the daily watch and the monthly job. The monthly job opens a pull request, and nothing is published until the owner merges it.
-- **Cloudflare** for hosting, with dated snapshots of the city's files in object storage.
+- **Cloudflare** for hosting, on Cloudflare Pages, with dated snapshots of the city's files in a storage bucket.
 
 The [spec](docs/spec.md#how-it-runs) has the reasons and the limits.
 
