@@ -4,6 +4,8 @@
     python -m sazips.job snapshots --month 2026-09    pull, and build that month
     python -m sazips.job snapshots --all              pull, and build every edition: each month the rule can judge
     python -m sazips.job snapshots --snapshot snapshots/2026-11-29 --all     build from a snapshot already pulled
+    python -m sazips.job snapshots --bucket --all     keep the snapshot in the project's bucket (sazips/store.py)
+    python -m sazips.job snapshots --bucket --day 2026-11-29 --all           build from the snapshot stored for that day
 
 The site is written under `build/` (`--out`). The newest whole month is also written as the site's first page, with
 the pages that are the site's and not a month's.
@@ -16,6 +18,10 @@ patrol areas, waits and outcomes are read from the 12 months that end with it. A
 The first edition is the first month the rule can judge: the one with 13 months of records behind it, which is
 February 2024 for files that start in January 2023 (docs/spec.md, "Every limit, and its reason"). The months before
 it have no edition. They are counted in the usual ranges and the charts of the editions after them.
+
+With `--bucket`, the day's snapshot is fetched from the project's bucket if it is there, and the city is asked
+nothing. If it is not, today's is pulled and stored there before anything is built from it. A stored snapshot is never
+changed, so everything built from a day is built from the same pull.
 
 With `--all`, a month that cannot be built is reported and the rest go on. The command ends with what failed.
 """
@@ -31,7 +37,7 @@ import tempfile
 import traceback
 from pathlib import Path
 
-from . import coverage, months, pull, rules
+from . import coverage, months, pull, rules, store
 from .site import build as site
 from .snapshot import Snapshot, SnapshotError
 
@@ -131,6 +137,10 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Pull a snapshot of the city's files and build an edition from it.")
     parser.add_argument("snapshots", help="where snapshots are kept; a pull goes in a folder named for today")
     parser.add_argument("--snapshot", help="build from this snapshot, already pulled, and ask the city nothing")
+    parser.add_argument("--bucket", nargs="?", const=store.BUCKET, metavar="NAME",
+                        help=f"keep snapshots in the project's bucket (default name: {store.BUCKET}): the day's is fetched if it is "
+                             "there, and today's is stored once pulled")
+    parser.add_argument("--day", help="with --bucket: build from the snapshot stored for this day, YYYY-MM-DD, and ask the city nothing")
     parser.add_argument("--month", help="the edition to build, YYYY-MM (default: the newest whole month)")
     parser.add_argument("--all", action="store_true", help="build every edition: each month the rule can judge")
     parser.add_argument("--out", default="build", help="where to write the site (default: build)")
@@ -138,8 +148,17 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.all and args.month:
         parser.error("--all builds every edition; leave --month out")
+    if args.snapshot and (args.bucket or args.day):
+        parser.error("--snapshot builds from a folder on this machine; leave --bucket and --day out")
+    if args.day and not args.bucket:
+        parser.error("--day names a snapshot in the bucket; give --bucket with it")
     try:
-        folder = args.snapshot or pull.pull(args.snapshots, pull.Service().ask)
+        if args.snapshot:
+            folder = args.snapshot
+        elif args.bucket:
+            folder = store.snapshot(store.Bucket.from_environment(args.bucket), args.snapshots, pull.Service().ask, args.day)
+        else:
+            folder = pull.pull(args.snapshots, pull.Service().ask)
         snapshot = Snapshot.load(folder)
         wanted = snapshot.editions if args.all else [args.month or snapshot.newest]
         failed = []
@@ -148,7 +167,7 @@ def main(argv=None) -> int:
             print(f"{month}: {'built' if code == 0 else 'not built: ' + said}", flush=True)
             if code:
                 failed.append(month)
-    except (pull.PullError, SnapshotError, JobError) as error:
+    except (pull.PullError, SnapshotError, JobError, store.StoreError) as error:
         print(error, file=sys.stderr)
         return 2
     print(f"{len(wanted) - len(failed)} of {len(wanted)} editions built under {args.out}, from the city's files as pulled on {snapshot.pulled}")
