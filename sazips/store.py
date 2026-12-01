@@ -5,12 +5,21 @@
     python -m sazips.store has 2026-11-30                      say whether the bucket holds that day (default: today)
 
 The bucket is `sazips-snapshots`, object storage in the project's Cloudflare account, reached through the S3 interface
-it offers. It holds one folder a day: `<day>/` with every table of that day's pull and its `manifest.json`.
+it offers. It holds one folder a day:
 
-A stored snapshot is never changed. `keep` stores a day once: when the bucket already holds this snapshot it stores
-nothing, and when it holds another for the same day it refuses. Each table is read back after it is sent and must come
-back as it went. The manifest goes up last, so a day has one in the bucket only once every table is there, which is
-the rule a pull keeps on disk. `fetch` checks each table against the manifest's checksum as it arrives, and writes the
+    <day>/snapshot.json            which pull the day holds: the checksum of its manifest. Created once, never replaced
+    <day>/<pull>/manifest.json     that pull's manifest, as the pull wrote it
+    <day>/<pull>/<table>           every table of that pull
+
+`<pull>` is the first 16 characters of the checksum of the pull's manifest, so the folder a pull is sent to is its own
+and nobody else's: a manifest fixes every table's checksum, and a table that does not match it is not sent. Two pulls
+of one day can be sent at once and neither touches the other's tables.
+
+A stored snapshot is never changed. Which pull is the day's is settled by one write: `snapshot.json` is created only
+if the day has none, and the bucket's host lets at most one such write succeed. A pull that loses is refused, and what
+it sent is read by nobody. Each object is read back after it is sent and must come back as it went. `snapshot.json`
+goes up last, so the bucket holds a day only once every table is there, which is the rule a pull keeps on disk.
+`fetch` checks the manifest against `snapshot.json` and each table against the manifest as it arrives, and writes the
 manifest last.
 
 `snapshot` is what the job calls (`python -m sazips.job <folder> --bucket`): the day's snapshot, fetched if the bucket
@@ -46,6 +55,7 @@ REGION, SERVICE = "auto", "s3"      # the host takes "auto" for the region
 ENVIRONMENT = ("CLOUDFLARE_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")
 USER_AGENT = "sa-zips-store/1 (+https://sazips.com)"
 KINDS = {".csv": "text/csv", ".json": "application/json"}
+COMMIT = "snapshot.json"    # in a day's folder: which pull the day holds
 
 
 class StoreError(Exception):
@@ -110,13 +120,17 @@ class Bucket:
         account, key, secret = (environment[variable].strip() for variable in ENVIRONMENT)
         return cls(name, account, key, secret, **options)
 
-    def send(self, method: str, key: str, data: bytes = b"") -> bytes | None:
+    def send(self, method: str, key: str, data: bytes = b"", new: bool = False) -> bytes | None:
+        """One request. None from a GET of an object the bucket does not hold, and from a PUT that may only create
+        (`new`) when the object is already there."""
         path = f"/{self.name}/{key}"
         digest = hashlib.sha256(data).hexdigest()
         failure = None
         for attempt in range(self.tries):
             stamp = self.now().strftime("%Y%m%dT%H%M%SZ")
             signed = {"x-amz-content-sha256": digest, "x-amz-date": stamp}
+            if new:     # the host commits this write only if the bucket holds no such object, and lets one writer win
+                signed["if-none-match"] = "*"
             headers = {**signed, "User-Agent": USER_AGENT,
                        "Authorization": authorization(method, self.host, path, {}, signed, digest, stamp, self.key, self.secret)}
             if method == "PUT":
@@ -130,6 +144,8 @@ class Bucket:
                 why = refusal(error)
                 if error.code == 404 and method == "GET" and "NoSuchBucket" not in why:
                     return None     # the bucket is there and holds no such object
+                if error.code == 412 and new:
+                    return None     # the object is already there, and it was left as it is
                 if error.code < 500 and error.code not in (408, 429):   # refused: asking again changes nothing
                     raise StoreError(f"the bucket refused to {method} {key} ({why}). If the key was refused, check "
                                      f"the three values it is made of: {', '.join(ENVIRONMENT)}.") from None
@@ -143,8 +159,9 @@ class Bucket:
     def get(self, key: str) -> bytes | None:
         return self.send("GET", key)
 
-    def put(self, key: str, data: bytes) -> None:
-        self.send("PUT", key, data)
+    def put(self, key: str, data: bytes, new: bool = False) -> bool:
+        """Send an object. With `new`, only if the bucket holds none by that name: False when it does, and nothing is changed."""
+        return self.send("PUT", key, data, new) is not None
 
 
 def a_day(text: str) -> str:
@@ -159,69 +176,110 @@ def a_day(text: str) -> str:
 
 
 def has(bucket, day: str) -> bool:
-    """Whether the bucket holds a whole snapshot for the day: one with its manifest."""
-    return bucket.get(f"{a_day(day)}/{pull.MANIFEST}") is not None
+    """Whether the bucket holds a snapshot for the day: a pull has been settled as the day's."""
+    return bucket.get(f"{a_day(day)}/{COMMIT}") is not None
+
+
+def commit(day: str, manifest: bytes, tables: dict) -> bytes:
+    """What `snapshot.json` says: the day, and the checksum of the manifest of the pull the day holds. The same pull
+    always gives the same bytes, so two of them can be told apart by comparing."""
+    return (json.dumps({"pulled": day, "manifest": hashlib.sha256(manifest).hexdigest(), "tables": len(tables),
+                        "bytes": sum(was["bytes"] for was in tables.values())}, sort_keys=True, indent=1) + "\n").encode()
+
+
+def place(day: str, manifest_sha: str) -> str:
+    """The folder a pull is sent to: under its day, named for its manifest's checksum."""
+    return f"{day}/{manifest_sha[:16]}"
+
+
+def sent(bucket, key: str, data: bytes, day: str) -> None:
+    """Send an object and read it back: it must come back as it went."""
+    bucket.put(key, data)
+    if bucket.get(key) != data:
+        raise StoreError(f"{key} did not come back from the bucket as it was sent. The day was not settled, so the bucket holds no snapshot for {day}. Run again.")
 
 
 def keep(bucket, folder, say=print) -> bool:
-    """Store a snapshot under the day it was pulled. False when the bucket already held it, and nothing was sent.
+    """Store a snapshot under the day it was pulled. False when the bucket already held it.
 
     Only a whole snapshot is stored, as it was pulled: it is read through `Snapshot.load`, which checks every table.
+    Raises StoreError when the bucket holds another pull for the day, whether it was there before or was settled while
+    this one was being sent.
     """
     snapshot = Snapshot.load(folder)
     day = a_day(snapshot.pulled)
     manifest = (snapshot.folder / pull.MANIFEST).read_bytes()
-    there = bucket.get(f"{day}/{pull.MANIFEST}")
+    ours = commit(day, manifest, snapshot.tables)
+    another = StoreError(f"the bucket already holds another snapshot for {day}, and a stored snapshot is never changed. "
+                         f"Build from the stored one: python -m sazips.job <folder> --bucket --day {day}")
+    there = bucket.get(f"{day}/{COMMIT}")
     if there is not None:
-        if there != manifest:
-            raise StoreError(f"the bucket already holds another snapshot for {day}, and a stored snapshot is never changed. "
-                             f"Build from the stored one: python -m sazips.job <folder> --bucket --day {day}")
+        if there != ours:
+            raise another
         say(f"the bucket already holds the snapshot of {day}: nothing was sent")
         return False
-    sent = 0
+    folder_there = place(day, hashlib.sha256(manifest).hexdigest())
     for name, was in snapshot.tables.items():
         data = (snapshot.folder / name).read_bytes()
         if hashlib.sha256(data).hexdigest() != was["sha256"]:
-            raise StoreError(f"{name} changed while the snapshot was being stored. No manifest was sent, so the bucket holds no snapshot for {day}. Pull again.")
-        bucket.put(f"{day}/{name}", data)
-        if bucket.get(f"{day}/{name}") != data:
-            raise StoreError(f"{day}/{name} did not come back from the bucket as it was sent. No manifest was sent, so the bucket holds no snapshot for {day}. Run again.")
-        sent += len(data)
-    bucket.put(f"{day}/{pull.MANIFEST}", manifest)
-    say(f"stored the snapshot of {day} in the bucket: {len(snapshot.tables)} tables, {sent:,} bytes")
+            raise StoreError(f"{name} changed while the snapshot was being stored. The day was not settled, so the bucket holds no snapshot for {day}. Pull again.")
+        sent(bucket, f"{folder_there}/{name}", data, day)
+    sent(bucket, f"{folder_there}/{pull.MANIFEST}", manifest, day)
+    if not bucket.put(f"{day}/{COMMIT}", ours, new=True):
+        # Someone settled the day while this pull was being sent. Its tables are in their own folder and were not touched.
+        if bucket.get(f"{day}/{COMMIT}") != ours:
+            raise another
+        say(f"the bucket already holds the snapshot of {day}: it was settled while this was being sent")
+        return False
+    say(f"stored the snapshot of {day} in the bucket: {len(snapshot.tables)} tables, {sum(was['bytes'] for was in snapshot.tables.values()):,} bytes")
     return True
 
 
 def fetch(bucket, day: str, folder, say=print) -> Path:
     """Bring a day's snapshot back into `<folder>/<day>` and return that folder. Raises NotStored if the bucket holds none.
 
-    Every table is checked against the manifest as it arrives, and the manifest is written last.
+    The manifest is checked against `snapshot.json`, and every table against the manifest as it arrives. The manifest
+    is written last.
     """
     day = a_day(day)
-    manifest = bucket.get(f"{day}/{pull.MANIFEST}")
-    if manifest is None:
+    settled = bucket.get(f"{day}/{COMMIT}")
+    if settled is None:
         raise NotStored(f"the bucket holds no snapshot for {day}")
     try:
-        listed = json.loads(manifest)
-        pulled, tables = listed["pulled"], dict(listed["tables"])
-        sums = {name: was["sha256"] for name, was in tables.items()}
+        said = json.loads(settled)
+        pulled, manifest_sha = said["pulled"], said["manifest"]
+        if not re.fullmatch(r"[0-9a-f]{64}", manifest_sha):
+            raise ValueError
     except (ValueError, KeyError, TypeError):
-        raise StoreError(f"the manifest stored for {day} cannot be read as a snapshot's") from None
+        raise StoreError(f"{day}/{COMMIT} in the bucket cannot be read: it does not name a pull") from None
     if pulled != day:
-        raise StoreError(f"the manifest stored under {day} is of a pull dated {pulled}")
+        raise StoreError(f"{COMMIT} stored under {day} is of a pull dated {pulled}")
+    there = place(day, manifest_sha)
+    manifest = bucket.get(f"{there}/{pull.MANIFEST}")
+    if manifest is None:
+        raise StoreError(f"{there}/{pull.MANIFEST} is named by {day}/{COMMIT} and is not in the bucket")
+    if hashlib.sha256(manifest).hexdigest() != manifest_sha:
+        raise StoreError(f"{there}/{pull.MANIFEST} is not as it was stored: its checksum is not the one in {day}/{COMMIT}")
+    try:
+        listed = json.loads(manifest)
+        if listed["pulled"] != day:
+            raise ValueError
+        sums = {name: was["sha256"] for name, was in dict(listed["tables"]).items()}
+    except (ValueError, KeyError, TypeError):
+        raise StoreError(f"the manifest stored for {day} cannot be read as that day's snapshot") from None
     out = Path(folder) / day
     out.mkdir(parents=True, exist_ok=True)
     (out / pull.MANIFEST).unlink(missing_ok=True)   # on disk too, a snapshot has a manifest only once it is whole
     for name, sha in sums.items():
-        place = PurePosixPath(name)
-        if place.is_absolute() or ".." in place.parts or not place.parts:
+        parts = PurePosixPath(name)
+        if parts.is_absolute() or ".." in parts.parts or not parts.parts:
             raise StoreError(f"the manifest stored for {day} names a table outside the snapshot: {name!r}")
-        data = bucket.get(f"{day}/{name}")
+        data = bucket.get(f"{there}/{name}")
         if data is None:
-            raise StoreError(f"{day}/{name} is in the stored manifest and not in the bucket")
+            raise StoreError(f"{there}/{name} is in the stored manifest and not in the bucket")
         if hashlib.sha256(data).hexdigest() != sha:
-            raise StoreError(f"{day}/{name} is not as it was stored: its checksum is not the manifest's")
-        path = out.joinpath(*place.parts)
+            raise StoreError(f"{there}/{name} is not as it was stored: its checksum is not the manifest's")
+        path = out.joinpath(*parts.parts)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     (out / pull.MANIFEST).write_bytes(manifest)

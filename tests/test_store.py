@@ -27,18 +27,41 @@ quiet = lambda line: None
 
 
 class Shelf:
-    """A stand-in for the bucket: what it holds, every object sent to it in order, and every object asked for."""
+    """A stand-in for the bucket: what it holds, every object sent to it in order, and every object asked for.
+
+    Like the bucket's host, it lets a write that may only create succeed once. `before` runs just ahead of a write to
+    a named object, which is how another writer is put in the middle of this one.
+    """
 
     def __init__(self, held=None):
-        self.held, self.sent, self.asked, self.back = dict(held or {}), [], [], {}
+        self.held, self.sent, self.asked, self.back, self.before = dict(held or {}), [], [], {}, {}
 
     def get(self, key):
         self.asked.append(key)
         return self.back.get(key, self.held.get(key))
 
-    def put(self, key, data):
+    def put(self, key, data, new=False):
+        for name, step in list(self.before.items()):
+            if key.endswith(name):
+                del self.before[name]
+                step()
+        if new and key in self.held:
+            return False
         self.sent.append(key)
         self.held[key] = data
+        return True
+
+
+def where(snapshot):
+    """The folder in the bucket a snapshot is sent to: under its day, named for its manifest's checksum."""
+    return f"{snapshot.pulled}/{hashlib.sha256((snapshot.folder / 'manifest.json').read_bytes()).hexdigest()[:16]}"
+
+
+def another_pull(folder, day=DAY):
+    """A second pull dated the same day, after the city added an offense: a different snapshot."""
+    later = test_pull.City(test_pull.OFFENSES + test_job.EARLIER[0] + [test_pull.offense("2026-10-30", "78201", "Arson", "PROPERTY", "R99")],
+                           test_pull.CALLS + test_job.EARLIER[1])
+    return Snapshot.load(pull.pull(folder, later.ask, day, say=quiet))
 
 
 def city():
@@ -155,6 +178,26 @@ class TheBucket(unittest.TestCase):
         self.assertEqual(headers(table)["x-amz-content-sha256"], hashlib.sha256(body).hexdigest())
         self.assertEqual((headers(table)["content-type"], headers(manifest)["content-type"]), ("text/csv", "application/json"))
 
+    def test_a_write_that_may_only_create_says_so_to_the_host_under_the_signature(self):
+        host = Host(b"")
+        self.assertTrue(self.bucket(host).put("2026-11-29/snapshot.json", b"{}", new=True))
+        sent = headers(host.requests[0])
+        self.assertEqual(sent["if-none-match"], "*")
+        self.assertIn("SignedHeaders=host;if-none-match;x-amz-content-sha256;x-amz-date,", sent["authorization"])
+
+    def test_a_write_that_may_only_create_changes_nothing_when_the_object_is_there(self):
+        host = Host(refused(412, b"<Error><Code>PreconditionFailed</Code></Error>"))
+        self.assertFalse(self.bucket(host).put("2026-11-29/snapshot.json", b"{}", new=True))
+        self.assertEqual(len(host.requests), 1)
+
+    def test_an_ordinary_write_carries_no_condition_and_a_412_to_it_is_a_refusal(self):
+        host = Host(b"", refused(412, b"<Error><Code>PreconditionFailed</Code></Error>"))
+        bucket = self.bucket(host)
+        self.assertTrue(bucket.put("2026-11-29/abc/offenses.csv", b"x"))
+        self.assertNotIn("if-none-match", headers(host.requests[0]))
+        with self.assertRaises(store.StoreError):
+            bucket.put("2026-11-29/abc/offenses.csv", b"x")
+
     def test_an_object_the_bucket_does_not_hold_is_none(self):
         self.assertIsNone(self.bucket(Host(refused(404, b"<Error><Code>NoSuchKey</Code></Error>"))).get("2026-11-29/manifest.json"))
 
@@ -210,27 +253,33 @@ class Keeping(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
-        self.snapshot = test_job.made_up(self.folder.name)
+        self.snapshot = test_job.made_up(Path(self.folder.name) / "pulled")
+        self.there = where(self.snapshot)
 
-    def test_every_table_goes_up_under_the_day_and_the_manifest_goes_last(self):
+    def test_every_table_goes_to_the_pulls_own_folder_and_the_day_is_settled_last(self):
         shelf, said = Shelf(), []
         self.assertTrue(store.keep(shelf, self.snapshot.folder, said.append))
         here = tables(self.snapshot.folder)
-        self.assertEqual(shelf.sent[-1], f"{DAY}/manifest.json")
-        self.assertEqual(sorted(shelf.sent[:-1]), sorted(f"{DAY}/{name}" for name in here))
-        self.assertEqual({key: data for key, data in shelf.held.items() if key.endswith(".csv")}, {f"{DAY}/{name}": data for name, data in here.items()})
-        self.assertEqual(shelf.held[f"{DAY}/manifest.json"], (self.snapshot.folder / "manifest.json").read_bytes())
-        self.assertNotIn(f"{DAY}/calls/held.json", shelf.held)     # the pull's own note is not part of the snapshot
+        self.assertEqual(shelf.sent[-2:], [f"{self.there}/manifest.json", f"{DAY}/snapshot.json"])
+        self.assertEqual(sorted(shelf.sent[:-2]), sorted(f"{self.there}/{name}" for name in here))
+        self.assertEqual({key: data for key, data in shelf.held.items() if key.endswith(".csv")}, {f"{self.there}/{name}": data for name, data in here.items()})
+        manifest = (self.snapshot.folder / "manifest.json").read_bytes()
+        self.assertEqual(shelf.held[f"{self.there}/manifest.json"], manifest)
+        self.assertEqual(json.loads(shelf.held[f"{DAY}/snapshot.json"]),
+                         {"pulled": DAY, "manifest": hashlib.sha256(manifest).hexdigest(), "tables": len(here), "bytes": sum(map(len, here.values()))})
+        self.assertFalse(any("held.json" in key for key in shelf.held))     # the pull's own note is not part of the snapshot
         self.assertEqual(said, [f"stored the snapshot of {DAY} in the bucket: {len(here)} tables, {sum(map(len, here.values())):,} bytes"])
 
-    def test_each_table_is_read_back_and_one_that_comes_back_changed_stops_the_keeping(self):
-        shelf = Shelf()
-        shelf.back[f"{DAY}/calls.csv"] = b"zip,month,count\n"
-        with self.assertRaises(store.StoreError) as stopped:
-            store.keep(shelf, self.snapshot.folder, quiet)
-        self.assertIn(f"{DAY}/calls.csv did not come back from the bucket as it was sent", str(stopped.exception))
-        self.assertNotIn(f"{DAY}/manifest.json", shelf.held)        # so the bucket holds no snapshot for the day
-        self.assertFalse(store.has(shelf, DAY))
+    def test_each_object_is_read_back_and_one_that_comes_back_changed_stops_the_keeping(self):
+        for name in ("calls.csv", "manifest.json"):
+            with self.subTest(name=name):
+                shelf = Shelf()
+                shelf.back[f"{self.there}/{name}"] = b"zip,month,count\n"
+                with self.assertRaises(store.StoreError) as stopped:
+                    store.keep(shelf, self.snapshot.folder, quiet)
+                self.assertIn(f"{self.there}/{name} did not come back from the bucket as it was sent", str(stopped.exception))
+                self.assertNotIn(f"{DAY}/snapshot.json", shelf.held)        # so the bucket holds no snapshot for the day
+                self.assertFalse(store.has(shelf, DAY))
 
     def test_a_day_the_bucket_already_holds_is_left_alone(self):
         shelf, said = Shelf(), []
@@ -239,16 +288,12 @@ class Keeping(unittest.TestCase):
         self.assertFalse(store.keep(shelf, self.snapshot.folder, said.append))
         self.assertEqual((shelf.sent, said), ([], [f"the bucket already holds the snapshot of {DAY}: nothing was sent"]))
 
-    def test_another_snapshot_for_a_day_already_stored_is_refused(self):
+    def test_another_pull_for_a_day_already_stored_is_refused_and_sends_nothing(self):
         shelf = Shelf()
         store.keep(shelf, self.snapshot.folder, quiet)
         before = dict(shelf.held)
-        with tempfile.TemporaryDirectory() as other:
-            later = test_pull.City(test_pull.OFFENSES + test_job.EARLIER[0] + [test_pull.offense("2026-10-30", "78201", "Arson", "PROPERTY", "R99")],
-                                   test_pull.CALLS + test_job.EARLIER[1])
-            again = pull.pull(other, later.ask, DAY, say=quiet)
-            with self.assertRaises(store.StoreError) as stopped:
-                store.keep(shelf, again, quiet)
+        with self.assertRaises(store.StoreError) as stopped:
+            store.keep(shelf, another_pull(Path(self.folder.name) / "again").folder, quiet)
         self.assertIn(f"already holds another snapshot for {DAY}, and a stored snapshot is never changed", str(stopped.exception))
         self.assertEqual(shelf.held, before)
 
@@ -268,19 +313,88 @@ class Keeping(unittest.TestCase):
         self.assertEqual(shelf.sent, [])
 
 
+class TwoWritersAtOnce(unittest.TestCase):
+    """Two pulls of one day sent at the same time. Each goes to a folder of its own, and one write settles the day."""
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.first = test_job.made_up(Path(self.folder.name) / "first")
+        self.second = another_pull(Path(self.folder.name) / "second")
+        self.shelf = Shelf()
+
+    def fetched(self):
+        with tempfile.TemporaryDirectory() as back:
+            out = store.fetch(self.shelf, DAY, back, quiet)
+            Snapshot.load(out)      # every table is as its manifest says
+            return tables(out), (out / "manifest.json").read_bytes()
+
+    def test_the_two_pulls_are_different_snapshots_sent_to_different_folders(self):
+        self.assertNotEqual(tables(self.first.folder)["offenses.csv"], tables(self.second.folder)["offenses.csv"])
+        self.assertNotEqual(where(self.first), where(self.second))
+
+    def test_a_pull_that_another_overtakes_is_refused_and_the_one_stored_is_whole(self):
+        # While the first pull is still sending its tables, the second sends all of its own and settles the day.
+        self.shelf.before["areas.csv"] = lambda: store.keep(self.shelf, self.second.folder, quiet)
+        with self.assertRaises(store.StoreError) as stopped:
+            store.keep(self.shelf, self.first.folder, quiet)
+        self.assertIn(f"already holds another snapshot for {DAY}, and a stored snapshot is never changed", str(stopped.exception))
+        self.assertEqual(self.fetched(), (tables(self.second.folder), (self.second.folder / "manifest.json").read_bytes()))
+
+    def test_a_pull_that_finishes_first_is_not_touched_by_one_still_sending(self):
+        # The second pull has checked the day and begun sending when the first sends everything and settles the day.
+        self.shelf.before["areas.csv"] = lambda: store.keep(self.shelf, self.first.folder, quiet)
+        with self.assertRaises(store.StoreError):
+            store.keep(self.shelf, self.second.folder, quiet)
+        stored = {key: data for key, data in self.shelf.held.items() if key.startswith(where(self.first) + "/")}
+        self.assertEqual(stored, {**{f"{where(self.first)}/{name}": data for name, data in tables(self.first.folder).items()},
+                                  f"{where(self.first)}/manifest.json": (self.first.folder / "manifest.json").read_bytes()})
+        self.assertEqual(self.fetched(), (tables(self.first.folder), (self.first.folder / "manifest.json").read_bytes()))
+
+    def test_the_day_is_settled_by_whoever_creates_it_even_at_the_last_moment(self):
+        # Both have sent every table. The second settles the day just as the first is about to.
+        self.shelf.before["snapshot.json"] = lambda: store.keep(self.shelf, self.second.folder, quiet)
+        with self.assertRaises(store.StoreError):
+            store.keep(self.shelf, self.first.folder, quiet)
+        self.assertEqual(self.fetched()[0], tables(self.second.folder))
+
+    def test_the_same_snapshot_sent_twice_at_once_is_stored_once(self):
+        said = []
+        self.shelf.before["snapshot.json"] = lambda: store.keep(self.shelf, self.first.folder, quiet)
+        self.assertFalse(store.keep(self.shelf, self.first.folder, said.append))
+        self.assertEqual(said, [f"the bucket already holds the snapshot of {DAY}: it was settled while this was being sent"])
+        self.assertEqual(self.fetched()[0], tables(self.first.folder))
+
+    def test_what_a_writer_that_stopped_partway_left_is_not_a_snapshot_and_is_in_nobodys_way(self):
+        self.shelf.back[f"{where(self.first)}/reports.csv"] = b"spoiled"     # the first stops partway: one table does not come back
+        with self.assertRaises(store.StoreError):
+            store.keep(self.shelf, self.first.folder, quiet)
+        self.assertFalse(store.has(self.shelf, DAY))
+        self.shelf.back.clear()
+        self.assertTrue(store.keep(self.shelf, self.second.folder, quiet))
+        self.assertEqual(self.fetched()[0], tables(self.second.folder))
+
+
 class Fetching(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.snapshot = test_job.made_up(Path(self.folder.name) / "pulled")
-        self.shelf = Shelf()
+        self.shelf, self.there = Shelf(), where(self.snapshot)
         store.keep(self.shelf, self.snapshot.folder, quiet)
         self.back = Path(self.folder.name) / "fetched"
 
     def stored_manifest(self, change):
-        manifest = json.loads(self.shelf.held[f"{DAY}/manifest.json"])
+        """Change the stored manifest, and name the changed one in the day's snapshot.json, as a writer of it would."""
+        manifest = json.loads(self.shelf.held[f"{self.there}/manifest.json"])
         change(manifest)
-        self.shelf.held[f"{DAY}/manifest.json"] = json.dumps(manifest).encode()
+        changed = json.dumps(manifest).encode()
+        there = store.place(DAY, hashlib.sha256(changed).hexdigest())
+        for key in [key for key in self.shelf.held if key.startswith(self.there + "/")]:
+            self.shelf.held[there + key[len(self.there):]] = self.shelf.held.pop(key)
+        self.shelf.held[f"{there}/manifest.json"] = changed
+        self.shelf.held[f"{DAY}/snapshot.json"] = store.commit(DAY, changed, manifest["tables"])
+        self.there = there
 
     def test_a_stored_snapshot_comes_back_as_it_was_pulled(self):
         said = []
@@ -298,21 +412,34 @@ class Fetching(unittest.TestCase):
         self.assertFalse(self.back.exists())
 
     def test_a_table_that_is_not_as_it_was_stored_stops_the_fetch_and_leaves_no_snapshot(self):
-        self.shelf.held[f"{DAY}/reports.csv"] += b"78201,2026-10,1\n"
+        self.shelf.held[f"{self.there}/reports.csv"] += b"78201,2026-10,1\n"
         with self.assertRaises(store.StoreError) as stopped:
             store.fetch(self.shelf, DAY, self.back, quiet)
-        self.assertIn(f"{DAY}/reports.csv is not as it was stored", str(stopped.exception))
+        self.assertIn(f"{self.there}/reports.csv is not as it was stored", str(stopped.exception))
         self.assertFalse((self.back / DAY / "manifest.json").exists())
         with self.assertRaises(SnapshotError):
             Snapshot.load(self.back / DAY)
 
-    def test_a_fetch_over_an_earlier_one_that_failed_leaves_no_manifest_from_it(self):
-        store.fetch(self.shelf, DAY, self.back, quiet)
-        del self.shelf.held[f"{DAY}/areas.csv"]
+    def test_a_manifest_that_is_not_the_one_the_day_was_settled_on_is_refused(self):
+        self.shelf.held[f"{self.there}/manifest.json"] = (another_pull(Path(self.folder.name) / "again").folder / "manifest.json").read_bytes()
         with self.assertRaises(store.StoreError) as stopped:
             store.fetch(self.shelf, DAY, self.back, quiet)
-        self.assertIn(f"{DAY}/areas.csv is in the stored manifest and not in the bucket", str(stopped.exception))
+        self.assertIn(f"{self.there}/manifest.json is not as it was stored: its checksum is not the one in {DAY}/snapshot.json", str(stopped.exception))
+        self.assertFalse((self.back / DAY).exists())
+
+    def test_a_fetch_over_an_earlier_one_that_failed_leaves_no_manifest_from_it(self):
+        store.fetch(self.shelf, DAY, self.back, quiet)
+        del self.shelf.held[f"{self.there}/areas.csv"]
+        with self.assertRaises(store.StoreError) as stopped:
+            store.fetch(self.shelf, DAY, self.back, quiet)
+        self.assertIn(f"{self.there}/areas.csv is in the stored manifest and not in the bucket", str(stopped.exception))
         self.assertFalse((self.back / DAY / "manifest.json").exists())
+
+    def test_a_manifest_missing_from_the_bucket(self):
+        del self.shelf.held[f"{self.there}/manifest.json"]
+        with self.assertRaises(store.StoreError) as stopped:
+            store.fetch(self.shelf, DAY, self.back, quiet)
+        self.assertIn(f"{self.there}/manifest.json is named by {DAY}/snapshot.json and is not in the bucket", str(stopped.exception))
 
     def test_a_manifest_that_names_a_table_outside_the_snapshot_is_refused(self):
         for name in ("../offenses.csv", "/tmp/offenses.csv", "calls/../../offenses.csv"):
@@ -323,17 +450,25 @@ class Fetching(unittest.TestCase):
                 self.assertIn("names a table outside the snapshot", str(stopped.exception))
                 self.stored_manifest(lambda manifest: manifest["tables"].pop(name))
 
-    def test_a_manifest_filed_under_another_day_is_refused(self):
-        self.shelf.held["2026-11-30/manifest.json"] = self.shelf.held[f"{DAY}/manifest.json"]
+    def test_a_day_settled_on_a_pull_of_another_day_is_refused(self):
+        for key in [key for key in self.shelf.held]:
+            self.shelf.held[key.replace(DAY, "2026-11-30", 1)] = self.shelf.held[key]
         with self.assertRaises(store.StoreError) as stopped:
             store.fetch(self.shelf, "2026-11-30", self.back, quiet)
-        self.assertIn("the manifest stored under 2026-11-30 is of a pull dated 2026-11-29", str(stopped.exception))
-
-    def test_a_manifest_that_is_not_a_snapshots_is_refused(self):
-        self.shelf.held[f"{DAY}/manifest.json"] = b"<html>not found</html>"
+        self.assertIn("snapshot.json stored under 2026-11-30 is of a pull dated 2026-11-29", str(stopped.exception))
+        self.stored_manifest(lambda manifest: manifest.update(pulled="2026-11-28"))
+        self.shelf.held[f"{DAY}/snapshot.json"] = self.shelf.held[f"{DAY}/snapshot.json"].replace(b"2026-11-28", DAY.encode())
         with self.assertRaises(store.StoreError) as stopped:
             store.fetch(self.shelf, DAY, self.back, quiet)
-        self.assertIn("cannot be read as a snapshot's", str(stopped.exception))
+        self.assertIn(f"the manifest stored for {DAY} cannot be read as that day's snapshot", str(stopped.exception))
+
+    def test_a_snapshot_json_that_names_no_pull_is_refused(self):
+        for body in (b"<html>not found</html>", b"{}", json.dumps({"pulled": DAY, "manifest": "../../elsewhere"}).encode(), b"[1, 2]"):
+            with self.subTest(body=body):
+                self.shelf.held[f"{DAY}/snapshot.json"] = body
+                with self.assertRaises(store.StoreError) as stopped:
+                    store.fetch(self.shelf, DAY, self.back, quiet)
+                self.assertIn(f"{DAY}/snapshot.json in the bucket cannot be read: it does not name a pull", str(stopped.exception))
 
     def test_a_day_typed_with_a_space_around_it_is_still_the_day(self):
         self.assertEqual(store.fetch(self.shelf, f" {DAY}\n", self.back, quiet), self.back / DAY)
@@ -362,8 +497,8 @@ class TheDaysSnapshot(unittest.TestCase):
         shelf = Shelf()
         out = store.snapshot(shelf, self.folder.name, city().ask, say=quiet)
         self.assertEqual(out, Path(self.folder.name) / DAY)
-        self.assertEqual(shelf.held[f"{DAY}/manifest.json"], (out / "manifest.json").read_bytes())
-        self.assertEqual(Snapshot.load(out).pulled, DAY)
+        self.assertEqual(shelf.held[f"{where(Snapshot.load(out))}/manifest.json"], (out / "manifest.json").read_bytes())
+        self.assertTrue(store.has(shelf, DAY))
 
     def test_a_second_run_the_same_day_is_built_from_the_same_pull_and_asks_the_city_nothing(self):
         shelf = Shelf()
@@ -387,6 +522,16 @@ class TheDaysSnapshot(unittest.TestCase):
             store.snapshot(shelf, self.folder.name, never, day="2026-11-01", say=quiet)
         self.assertIn("the bucket holds no snapshot for 2026-11-01, and only today's (2026-11-29) can be pulled", str(stopped.exception))
         self.assertEqual(shelf.sent, [])
+
+    def test_a_pull_overtaken_by_another_run_stops_the_job_and_the_next_run_builds_from_the_one_stored(self):
+        shelf = Shelf()
+        other = another_pull(Path(self.folder.name) / "other")
+        shelf.before["snapshot.json"] = lambda: store.keep(shelf, other.folder, quiet)
+        with self.assertRaises(store.StoreError) as stopped:
+            store.snapshot(shelf, Path(self.folder.name) / "first", city().ask, say=quiet)
+        self.assertIn(f"Build from the stored one: python -m sazips.job <folder> --bucket --day {DAY}", str(stopped.exception))
+        again = store.snapshot(shelf, Path(self.folder.name) / "second", never, say=quiet)
+        self.assertEqual(tables(again), tables(other.folder))
 
     def test_a_pull_that_is_not_whole_is_not_kept(self):
         changing = city()
