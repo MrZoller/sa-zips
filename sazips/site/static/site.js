@@ -8,6 +8,11 @@
     var month = form.querySelector("select");
     var zip = form.querySelector("input");
     month.addEventListener("change", function () { window.location.href = month.value; });
+    // A page brought back from the browser's history keeps the month last picked on it. Show the page's own month
+    // again, so the picker says where the reader is and picking that other month a second time still goes there.
+    window.addEventListener("pageshow", function () {
+      for (var i = 0; i < month.options.length; i++) if (month.options[i].defaultSelected) month.selectedIndex = i;
+    });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var value = zip.value.trim();

@@ -11,7 +11,8 @@ The site is written under `build/` (`--out`). The newest whole month is also wri
 the pages that are the site's and not a month's.
 
 An edition is built from the records through its last day, as they stood on the day of the pull: every table is cut
-at the edition's month before the builder sees it, so a page for March 2025 cannot lean on a month after it. Its
+at the edition's month before the builder sees it, so a page for March 2025 cannot lean on a month after it. The
+one thing it is told about those months is that they exist: the month picker on every edition lists every edition. Its
 patrol areas, waits and outcomes are read from the 12 months that end with it. A zip gets a brief when it has a map
 (`sazips/site/data/locators`) and calls on file.
 
@@ -95,13 +96,17 @@ def briefed(tables: dict, locators=coverage.MEASURED) -> list:
     return sorted(zip_code for zip_code in coverage.load(locators) if zip_code in with_calls)
 
 
-def arguments(tables: dict, month: str, pulled: str, out, latest: bool, zips: list, fonts=None) -> list:
-    """What the page builder is told (sazips/site/build.py)."""
+def arguments(tables: dict, month: str, pulled: str, out, latest: bool, zips: list, fonts=None, editions=()) -> list:
+    """What the page builder is told (sazips/site/build.py).
+
+    `editions` is every edition the snapshot can build. The tables are cut at the month, so the builder cannot see
+    the months after it: it is told them by name, for the month picker and nothing else.
+    """
     told = [str(tables["offenses.csv"]), str(tables["areas.csv"]), month, "--pulled", pulled, "--out", str(out),
             "--types", str(tables["offense-types.csv"]), "--reports", str(tables["reports.csv"]), "--groups", str(tables["offense-groups.csv"]),
             "--calls", str(tables["calls.csv"]), "--kinds", str(tables["call-kinds.csv"]), "--waits", str(tables["waits.csv"]),
             "--outcomes", str(tables["outcomes.csv"]), "--starts", str(tables["starts.csv"]),
-            "--briefs", *zips, "--has-brief", *zips]
+            "--briefs", *zips, "--has-brief", *zips, "--editions", *editions]
     return told + (["--latest"] if latest else []) + (["--fonts", str(fonts)] if fonts else [])
 
 
@@ -127,7 +132,7 @@ def build(snapshot: Snapshot, month: str, out, latest: bool = False, fonts=None)
         said = io.StringIO()
         with contextlib.redirect_stderr(said), contextlib.redirect_stdout(io.StringIO()):
             try:
-                code = site.main(arguments(tables, month, snapshot.pulled, out, latest, briefed(tables), fonts))
+                code = site.main(arguments(tables, month, snapshot.pulled, out, latest, briefed(tables), fonts, snapshot.editions))
             except Exception as error:      # noqa: BLE001: every fault is reported, whatever its kind
                 return 1, where(error)
     return code, said.getvalue().strip()

@@ -179,8 +179,12 @@ def postmark(month: str, logo: Path) -> str:
 
 
 def front_context(counts, areas: dict, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../",
-                  map_src: str = "map.svg", briefed=None) -> dict:
+                  map_src: str = "map.svg", briefed=None, editions=None) -> dict:
     """Everything the front page's template is given. `root` is the way from the page to the top of the site.
+
+    `editions` names every edition the site has, for the month picker. Without it the picker lists the months the counts
+    hold that the rule can judge, which is every edition only when the counts run to the newest: an edition built from
+    counts cut at its own month must be told the months after it, or its picker cannot leave for one.
 
     `briefed` names every zip the site has a brief for, when that is not every zip: a row that would open a brief is a
     link only for one of them, as a bordering zip's name is on a brief's map. A flagged zip's row opens its receipt,
@@ -230,7 +234,9 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         legend = [{"swatch": "dot", "label": ui["front"]["legend_outside"].format(month=name)}] if ed.outside else []
         legend.append({"swatch": "normal", "label": ui["front"]["legend_inside"]})
 
-    editions = months.span(edition.first_judgeable(counts), counts.last)
+    editions = sorted(editions) if editions else months.span(edition.first_judgeable(counts), counts.last)
+    if month not in editions:
+        raise ValueError(f"the editions named for the month picker run from {editions[0]} to {editions[-1]} and do not include {month}")
     last_day = f"{month}-{months.days_in(month):02d}"
     return {
         **shared(words, root), "month": month,
@@ -687,7 +693,7 @@ def render_front(context: dict) -> str:
 
 
 def build_front(counts_path, areas_path, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO,
-                fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None, briefed=None) -> list:
+                fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None, briefed=None, editions=None) -> list:
     """Write a month's front page, its map and the site's shared files under `out`. Returns the files written.
 
     With a table of counts by type, a receipt is written for each flagged zip as well. `briefed` names every zip the site
@@ -702,7 +708,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         path.write_text(text, encoding="utf-8")
         written.append(path)
 
-    context = front_context(counts, areas, month, pulled, words, logo, briefed=briefed)
+    context = front_context(counts, areas, month, pulled, words, logo, briefed=briefed, editions=editions)
     write(out / month / "map.svg", context["map"]["svg"])
     write(out / month / "index.html", render_front(context))
     if types_path:   # a receipt, and its copy as plain text, for each zip the month flags
@@ -714,7 +720,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
             write(out / zip_code / month / "offenses.txt", receipt["text"])
     if latest:   # the newest edition is also the site's first page
         write(out / "index.html", render_front(front_context(counts, areas, month, pulled, words, logo, root="", map_src=f"{month}/map.svg",
-                                                             briefed=briefed)))
+                                                             briefed=briefed, editions=editions)))
     for name in ("site.css", "site.js"):
         write(out / "assets" / name, (HERE / "static" / name).read_text(encoding="utf-8"))
     for name in ICONS:
@@ -779,6 +785,9 @@ def main(argv=None) -> int:
     parser.add_argument("--has-brief", nargs="*", metavar="ZIP", help="every zip the site has a brief for: on a brief's map a bordering zip, and "
                                                                       "on the front page a zip's row, is a link only when it has one. "
                                                                       "Needed when --waits does not hold every zip")
+    parser.add_argument("--editions", nargs="*", metavar="MONTH", help="every edition the site has, YYYY-MM: the month picker lists them. "
+                                                                        "Needed when the counts stop at this month (default: every "
+                                                                        "month in the counts that the rule can judge)")
     args = parser.parse_args(argv)
     given = [name for name in BRIEF_TABLES if name != "types" and getattr(args, name)]
     if given and (len(given) != len(BRIEF_TABLES) - 1 or not args.types):
@@ -786,7 +795,8 @@ def main(argv=None) -> int:
     try:
         written = build_front(args.counts, args.areas, args.month, args.pulled, args.out, logo=Path(args.logo),
                               fonts=Path(args.fonts) if args.fonts else None, latest=args.latest,
-                              types_path=args.types, reports_path=args.reports, briefed=args.has_brief or args.briefs or None)
+                              types_path=args.types, reports_path=args.reports, briefed=args.has_brief or args.briefs or None,
+                              editions=args.editions or None)
         if given:
             tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
                                  args.city_types, args.city_waits)
