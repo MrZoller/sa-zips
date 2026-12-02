@@ -120,7 +120,12 @@ def front_map(flags: dict, dots: list = (), shapes: dict | None = None, few=()) 
     for zip_code in sorted(z for z in flags if z in zips):
         shape = zips[zip_code]
         if shape["area"] < SMALL:
-            out.append(f'<circle cx="{shape["x"]}" cy="{shape["y"]}" r="7.5" fill="{COLORS[flags[zip_code]]}" stroke="{PAPER}" stroke-width="1.5"/>')
+            # High is a circle and low is a square, so the flag does not rest on its color alone.
+            if flags[zip_code] == rules.LOW:
+                out.append(f'<rect x="{round(shape["x"] - 6.75, 2)}" y="{round(shape["y"] - 6.75, 2)}" width="13.5" height="13.5" '
+                           f'fill="{COLORS[rules.LOW]}" stroke="{PAPER}" stroke-width="1.5"/>')
+            else:
+                out.append(f'<circle cx="{shape["x"]}" cy="{shape["y"]}" r="7.5" fill="{COLORS[flags[zip_code]]}" stroke="{PAPER}" stroke-width="1.5"/>')
             out.append(f'<text x="{shape["x"]}" y="{round(shape["y"] - 12, 1)}" text-anchor="middle" {LABEL}>{zip_code}</text>')
         else:
             out.append(f'<text x="{shape["x"]}" y="{round(shape["y"] + 4, 1)}" text-anchor="middle" {LABEL}>{zip_code}</text>')

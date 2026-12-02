@@ -1308,6 +1308,11 @@ neighbor = "The brief for zip {zip}"
 
 # "How to read this": the lines that are the same on every brief. The section on calls says what a call is,
 # so the foot of the page does not; the copy as text carries that line with the figures.
+[ui.brief.marks]
+# The key to the marks, under "How to read this" on every brief. Three of its four labels are the status words above.
+# This is the fourth: the solid black circle in front of a reading that is inside its usual range, or one month outside it.
+other = "Not flagged"
+
 [ui.brief.read]
 call = "A call is a request for police, not a confirmed crime."
 few = "\"Too few to judge\" means the zip averages fewer than 30 a month of that measure, so luck alone swings its counts a long way. It is called out only when a change is more than luck could explain."

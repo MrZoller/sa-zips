@@ -108,6 +108,23 @@ class October2026(unittest.TestCase):
         self.assertTrue(all(inside(spans[z]) for z in judged))
         self.assertEqual(sorted(z for z in spans if not inside(spans[z])), ["78260", "78261", "78264", "78266"])
 
+    def test_a_small_flagged_zip_gets_a_circle_when_high_and_a_square_when_low(self):
+        # High is a circle and low is a square everywhere, so a flag never rests on its color alone. The marker beside a
+        # small zip's name had been a circle either way, and four editions had drawn a navy one: January 2026 for 78215.
+        then = build.front_context(OFFENSES, AREAS, "2026-01", PULLED, WORDS)["map"]["svg"]
+        self.assertEqual(edition.build(OFFENSES, "2026-01").zips["78215"].status, rules.LOW)
+        self.assertIn(f'<rect x="{round(maps.load_shapes()["zips"]["78215"]["x"] - 6.75, 2)}"', then)
+        self.assertNotIn(f'<circle cx="{maps.load_shapes()["zips"]["78215"]["x"]}"', then)
+        shapes = maps.load_shapes()
+        self.assertLess(shapes["zips"]["78205"]["area"], maps.SMALL)
+        high, low = maps.front_map({"78205": rules.HIGH}), maps.front_map({"78205": rules.LOW})
+        self.assertEqual((high.count("<circle"), high.count("<rect")), (1, 0))
+        self.assertEqual((low.count("<circle"), low.count("<rect")), (0, 1))
+        self.assertIn(f'width="13.5" height="13.5" fill="{maps.COLORS[rules.LOW]}"', low)
+        self.assertIn(f'r="7.5" fill="{maps.COLORS[rules.HIGH]}"', high)
+        big = maps.front_map({"78216": rules.LOW})                 # a zip with room for its name gets no marker
+        self.assertEqual((big.count("<circle"), big.count("<rect")), (0, 0))
+
     def test_a_small_zip_judged_in_one_month_is_filled_that_month(self):
         # 78255 is too few to judge in most months and was judged in July 2024: that month it is drawn as the judged zips are.
         then = build.front_context(OFFENSES, AREAS, "2024-07", PULLED, WORDS)
