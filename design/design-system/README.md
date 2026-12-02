@@ -28,7 +28,7 @@ One theme, paper. Everything is ink on paper, and color is used only where it ca
 | `navy` | Unusually low, only: the square marker and a flagged bar. |
 | `bar` | Earlier months in a bar chart, chart axes, a third chart segment. Marks, not text. |
 | `hairline` | Dividers between rows. Decorative. |
-| `fill` | Normal zips on the map and the second segment of a split bar, always edged in `ink`. |
+| `fill` | Normal zips on the map and the second segment of a split bar, always edged in `ink`. A zip too few to judge is left `paper` inside its `ink` edge, on the map and in its legend. |
 
 - High is a circle and low is a square, so a flag never rests on color alone. A solid `ink` circle means not flagged, and a hollow `ink` ring means too few to judge.
 - Text is `ink`, `ink-soft` or `red-text` on `paper`.

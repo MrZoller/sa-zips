@@ -242,6 +242,9 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
     if month not in editions:
         raise ValueError(f"the editions named for the month picker run from {editions[0]} to {editions[-1]} and do not include {month}")
     last_day = f"{month}-{months.days_in(month):02d}"
+    # The map draws every zip with a brief. One the month does not judge on reported crime is outlined, not filled:
+    # it has too few offenses on file, and the page's count of zips leaves it out.
+    few = sorted(set(shapes["zips"]) - set(ed.judged))
     return {
         **shared(words, root), "month": month,
         "title": ui["front"]["title"].format(month=name, year=year),
@@ -252,8 +255,8 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
                     "label": ui["site"]["edition"].format(month=words.month(m), year=months.split(m)[0])} for m in reversed(editions)],
         "headline": said["headline"].text, "city": said["city"].text, "with_city": said["with_city"].text if said["with_city"] else None,
         "map": {"src": map_src, "alt": said["map_alt"].text, "width": shapes["width"], "height": shapes["height"],
-                "svg": maps.front_map({z: ed.zips[z].status for z in ed.flagged}, [] if ed.flagged else ed.outside, shapes)},
-        "legend": legend, "groups": groups, "bar_caption": ui["front"]["bar_caption"].format(month=name),
+                "svg": maps.front_map({z: ed.zips[z].status for z in ed.flagged}, [] if ed.flagged else ed.outside, shapes, few=few)},
+        "legend": legend + ([{"swatch": "few", "label": ui["front"]["legend_few"]}] if few else []), "groups": groups, "bar_caption": ui["front"]["bar_caption"].format(month=name),
         "outside": outside, "box": box, "rest": said["rest"].text,
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
     }

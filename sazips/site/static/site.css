@@ -69,6 +69,7 @@ input::placeholder { color: var(--ink-soft); opacity: 1; }
 .swatch.high { border-radius: 50%; background: var(--red); }
 .swatch.low { background: var(--navy); }
 .swatch.normal { background: var(--fill); border: 1px solid var(--ink); }
+.swatch.few { background: var(--paper); border: 1px solid var(--ink); }
 .swatch.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
 
 /* Zip rows */

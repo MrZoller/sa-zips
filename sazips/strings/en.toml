@@ -1161,6 +1161,8 @@ kicker = "The month at a glance"
 legend_high = "Unusually high"
 legend_low = "Unusually low"
 legend_normal = "Normal"
+# A zip the map outlines and does not fill: it has a brief, and too few offenses on file to judge. The rule's own words.
+legend_few = "Too few to judge"
 legend_outside = "Outside its usual range in {month}"
 legend_inside = "Inside"
 map_caption = "Each zip is judged against its own past year, never against other zips."

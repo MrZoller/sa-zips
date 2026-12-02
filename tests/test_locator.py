@@ -22,7 +22,7 @@ from .test_brief import AREAS, AREAS_PATH, BRIEFS, MONTH, PAGES, PULLED, TABLES,
 REPOSITORY = Path(__file__).parent.parent
 MEASURED = coverage.load()
 ZIPS = ("78213", "78239")                                            # the two with a mocked-up brief
-JUDGED = sorted(maps.load_shapes()["zips"])                          # the 51 zips on the front page's map
+JUDGED = sorted(maps.load_shapes()["frame"])                         # the 51 zips the front page's map is framed by
 LOCATORS = {zip_code: maps.load_locator(zip_code) for zip_code in MEASURED}
 
 
