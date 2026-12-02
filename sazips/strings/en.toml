@@ -143,6 +143,10 @@ below = "Below its usual range of {low} to {high}."
 above_again = "Above its usual range of {low} to {high}. Above it in {last_month} too."
 below_again = "Below its usual range of {low} to {high}. Below it in {last_month} too."
 
+# A zip inside its usual range, on the list of every zip. The front page gives such a zip no row of its own.
+[front.row.inside]
+range = "Usual range {low} to {high}."
+
 [front.outside]
 # "About eight" is what chance alone gives among 51 zips: docs/flag-rule-test.md.
 note = "None of these is flagged. About eight zips land outside their usual range in any month by chance. A zip is flagged only when it is well outside two months running."
@@ -1623,6 +1627,18 @@ link = "Police Response Dashboard"
 # Every page is dated. Answer 3 says so, and answer 4 states a figure as of a pull.
 current = "How current this is"
 source = "Independent, and not a ranking. Not affiliated with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY."
+
+# ---------------------------------------------------------------- the list of every zip
+# One page a month: every zip with an offense on file, by its reading. Its opening sentence is the front page's own
+# headline, its second line the front page's words for this list (ui.front.box_all_text), and its groups take the
+# front page's and a brief's own labels. These are the only words of its own. A new or changed one is the owner's to approve.
+
+[ui.zips]
+title = "Every zip, {month} {year} | SA Zips"
+kicker = "Every zip, {month} {year}"
+records = "The city's records"
+# The front page's own line without its credit for the map's shapes: this page draws no map.
+source = "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Independent, not affiliated with the City of San Antonio."
 
 # ---------------------------------------------------------------- the about page
 # Every word is the mockup's, which the owner approved. A new or changed word here is the owner's to approve.

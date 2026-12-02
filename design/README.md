@@ -23,7 +23,7 @@ Each image is the full page at phone width (390px, shown at 2x).
 | Logo directions | [logo-directions.png](screens/logo-directions.png) | `AlmanacLogos.dc.html` | The six directions the postmark was chosen from |
 | Favicon options | [favicon-options.png](screens/favicon-options.png) | `AlmanacFavicon.dc.html` | An earlier round: the range bar and the letters SA |
 
-Not designed yet: the list of all zips that the quiet-month front page links to, and the Compare screen planned for version 1.1.
+Built with no mockup, from pieces these screens have: the not-found page and the list of every zip, which the quiet-month front page links to (the spec, "The not-found page" and "The list of every zip"). Not designed yet: the Compare screen planned for version 1.1.
 
 ## The mark
 

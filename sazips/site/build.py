@@ -723,6 +723,57 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
     }
 
 
+def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../../", briefed=None) -> dict:
+    """The list of every zip for a month: each zip with an offense on file, its count, its usual range and its reading,
+    with a link to the city's own records. It is the receipt for the front page's count of zips, and in a month with no
+    flagged zip the only one. The zips are grouped by reading and, within a reading, listed in the order of their
+    numbers: never by count, which would be a ranking. `briefed` names every zip the site has a brief for, when that is
+    not every zip: a row opens a brief only for one of them."""
+    ed = edition.build(counts, month)
+    said, ui = sentences.front_page(words, ed), words.raw("ui")
+    name, year = words.month(month), months.split(month)[0]
+    last_day = f"{month}-{months.days_in(month):02d}"
+    has_brief = lambda zip_code: briefed is None or zip_code in briefed
+
+    def row(zip_code: str) -> dict:
+        v = ed.zips[zip_code]
+        # A zip too few to judge gets its count and its usual range with no label and no bar, as a kind of call too
+        # few to judge does on a brief: the bar would set the month against a range the rule does not judge it by.
+        note = sentences.flagged_row(words, v).text if v.flagged else sentences.outside_row(words, v).text if v.outside \
+            else sentences.inside_row(words, v).text if v.judged else sentences.usual_said(words, v.this)
+        return {"zip": zip_code, "area": words.area(areas_module.named(areas[zip_code])) if areas.get(zip_code) else "",
+                "count": words.number(v.this.count), "note": note, "bar": v.judged,
+                # Every row opens its zip's brief, where the site has one. A flagged zip's receipt is the link under it.
+                "href": root + brief_address(zip_code, month) if has_brief(zip_code) else None,
+                "how": root + receipt_address(zip_code, month) if v.flagged else None,
+                # The city's records behind the count. A month with none on file has nothing to open.
+                "records": records_address(zip_code, month, month) if v.this.count else None, **range_bar(v)}
+
+    # The front page's own order and its own labels: flagged high, flagged low, outside and not flagged, then what the
+    # front page gives no row: inside, and too few to judge. A zip above its range and one below it share a group, as
+    # they do on the front page, and each row's sentence says which.
+    status, front = ui["brief"]["status"], ui["front"]
+    parts = [(front["group_high"], (rules.HIGH,), None), (front["group_low"], (rules.LOW,), None),
+             (front["group_outside"].format(month=name), (rules.ABOVE, rules.BELOW), words.raw("front.outside.note")),
+             (status["inside"], (rules.INSIDE,), None), (status["few"], (rules.FEW,), ui["brief"]["read"]["few"])]
+    # Within the group outside its range, above comes before below, as on the front page: the same rows in the same order.
+    groups = [{"label": label, "note": note, "rows": [row(z) for side in which for z in sorted(ed.zips) if ed.zips[z].status == side]}
+              for label, which, note in parts]
+    return {
+        **shared(words, root), "month": month, "title": ui["zips"]["title"].format(month=name, year=year),
+        "kicker": ui["zips"]["kicker"].format(month=name, year=year), "headline": said["headline"].text,
+        "lead": front["box_all_text"].format(month=name), "edition": ui["site"]["edition"].format(month=name, year=year),
+        "postmark": plain_postmark(logo), "home": root + front_address(month),
+        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{all_zips_address(month)}"},
+        "groups": [group for group in groups if group["rows"]], "bar_caption": front["bar_caption"].format(month=name),
+        "dates": [line.text for line in sentences.dates(words, last_day, pulled)], "source": ui["zips"]["source"],
+    }
+
+
+def render_zips(context: dict) -> str:
+    return environment().get_template("zips.html").render(**context)
+
+
 def render_about(context: dict) -> str:
     return environment().get_template("about.html").render(**context)
 
@@ -775,6 +826,8 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
     context = front_context(counts, areas, month, pulled, words, logo, briefed=briefed, editions=editions)
     write(out / month / "map.svg", context["map"]["svg"])
     write(out / month / "index.html", render_front(context))
+    # The list of every zip: the receipt for the page's count of zips, and in a month with no flag the only one.
+    write(out / all_zips_address(month) / "index.html", render_zips(zips_context(counts, areas, month, pulled, words, logo, briefed=briefed)))
     if types_path:   # a receipt, and its copy as plain text, for each zip the month flags
         types = counts_module.load_types(types_path, "offenses")
         reports = counts_module.load_reports(reports_path) if reports_path else {}
