@@ -368,6 +368,17 @@ class TheFiles(unittest.TestCase):
             mockup = (Path(__file__).parent.parent / "design" / "mockups" / f"{name}.dc.html").read_text()
             self.assertEqual(len(re.findall(r'id="zipfind-almanac"[^>]*><button type="button"[^>]*>Go</button>', mockup)), 1)
 
+    def test_the_month_picker_and_the_zip_box_stack_on_a_phone_too_narrow_for_the_longest_month(self):
+        # Side by side the picker cut "September 2026" short on every phone narrower than 390 px, and most months at 320.
+        css = (build.HERE / "static" / "site.css").read_text()
+        self.assertIn(".controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));", css)
+        self.assertIn("@media (max-width: 389px) { .controls { grid-template-columns: minmax(0, 1fr); } }", css)
+        at = css.index("@media (max-width: 389px) { .controls")
+        self.assertLess(css.index(".controls { display: grid;"), at)                    # the later rule wins
+        bare = re.sub(r"/\*.*?\*/", "", css[:at], flags=re.S)
+        self.assertEqual(bare.count("{"), bare.count("}"))                               # and it stands on its own, inside no other rule
+        self.assertEqual(max(len(WORDS.month(f"2026-{n:02d}")) for n in range(1, 13)), len("September"))
+
     def test_what_is_written(self):
         with tempfile.TemporaryDirectory() as out:
             written = build.build_front(OFFENSES_PATH, AREAS_PATH, "2026-10", PULLED, out, latest=True)
