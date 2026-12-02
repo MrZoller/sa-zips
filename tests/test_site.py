@@ -294,6 +294,22 @@ class TheFiles(unittest.TestCase):
         self.assertEqual(flagged.count('<a class="zip-row'), 3)
         self.assertIn('href="../78216/2026-10/offenses"', flagged)
 
+    def test_the_zip_box_has_a_button_because_a_phones_keypad_for_digits_has_no_key_that_sends_it(self):
+        # Found on a phone on December 1, 2026: the keypad the box brings up has only a key that closes it, so with no
+        # button a reader there had no way to go. The button sends the form, which the page's one script already heeds.
+        text = build.render_front(page("2026-10"))
+        form = text[text.index('<form class="controls"'):text.index("</form>")]
+        self.assertEqual(WORDS.raw("ui")["front"]["go"], "Go")
+        self.assertEqual(re.findall(r"<button[^>]*>([^<]*)</button>", form), ["Go"])
+        self.assertIn('<div class="go"><input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" '
+                      'autocomplete="postal-code" enterkeyhint="go" placeholder="78213"><button type="submit">Go</button></div>', form)
+        self.assertEqual(text.count("<form"), 1)
+        script = (build.HERE / "static" / "site.js").read_text()
+        self.assertIn('form.addEventListener("submit"', script)                 # Enter still sends it, where a keyboard has one
+        for name in ("AlmanacFront", "AlmanacFrontQuiet"):                      # and both mockups show the button
+            mockup = (Path(__file__).parent.parent / "design" / "mockups" / f"{name}.dc.html").read_text()
+            self.assertEqual(len(re.findall(r'id="zipfind-almanac"[^>]*><button type="button"[^>]*>Go</button>', mockup)), 1)
+
     def test_what_is_written(self):
         with tempfile.TemporaryDirectory() as out:
             written = build.build_front(OFFENSES_PATH, AREAS_PATH, "2026-10", PULLED, out, latest=True)

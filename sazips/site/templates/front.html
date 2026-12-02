@@ -29,7 +29,7 @@
 </div>
 <div class="control">
 <label class="kicker" for="zip">{{ ui.front.find }}</label>
-<input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="{{ ui.front.find_example }}">
+<div class="go"><input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" enterkeyhint="go" placeholder="{{ ui.front.find_example }}"><button type="submit">{{ ui.front.go }}</button></div>
 </div>
 </form>
 

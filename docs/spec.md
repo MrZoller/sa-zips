@@ -626,6 +626,8 @@ Built November 25, 2026: the front page for any month, in `sazips/site`. It is t
 - The map is drawn from the Census Bureau's zip shapes, kept as a small file in the repository. A flagged zip is filled and named. In a month with no flags, each zip outside its range gets a dot.
 - A zip's patrol area comes from a table of its records by service area for the last 12 months, by the rule under Screens and controls.
 - The one script on the page makes the month picker and the zip box go to a page. Without it the page reads the same.
+- **The zip box has a button, "Go".** Added December 1, 2026. The box brings up a phone's keypad for digits, and on the owner's iPhone that keypad has no key that sends the box, only one that closes it: a reader there typed a zip and had no way to go. Until then the page had been tried with a keyboard, where Enter sends it. The owner chose a button over going when the keypad closes. It is there to see, it works on every phone and keyboard, and a screen reader can say it. Going when the keypad closes would show nothing, and would send a reader off for tapping anywhere else after typing a zip. Enter still sends the box where there is a key for it. The button is the front page's one solid button, as tall as the box. A zip the site has no brief for opens the not-found page.
+- Noticed the same day and not changed: at 320 px wide the month picker cuts the last figure off "October 2026".
 
 Checked against the mockups, drawn in the same browser at the same width, by `scripts/compare_page.py`:
 
