@@ -71,7 +71,7 @@
     },
     "AlmanacFront.dc.html": {
       "expand": "fill",
-      "h": 2731,
+      "h": 2798,
       "is_interactive": true,
       "page": "almanac",
       "title": "Front page",
@@ -81,7 +81,7 @@
     },
     "AlmanacFrontQuiet.dc.html": {
       "expand": "fill",
-      "h": 2547,
+      "h": 2558,
       "is_interactive": true,
       "page": "almanac",
       "title": "Front page, nothing unusual (July)",
