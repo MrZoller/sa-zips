@@ -50,6 +50,8 @@ FILES = {
     "offenses": {"resource": "f36bb931-8fb4-481c-83d9-a3589108bb20", "zip": "Zip_Code", "date": "Report_Date"},
     "calls": {"resource": "9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5", "zip": "Postal_Code", "date": "Response_Date"},
 }
+# What a type is in each file: the city's NIBRS group for an offense, and its "Problem" for a call.
+TYPE_COLUMN = {"offenses": "NIBRS_Group", "calls": "Problem"}
 # The stamp reads "2026-10-14 13:05:22.000", so the hour is the first two of its last twelve characters.
 HOUR = 'LEFT(RIGHT("Response_Date", 12), 2)'
 # The file writes a wait as text, "0.0". Under 4 seconds an officer started the call (sazips/waits.py).
@@ -141,8 +143,8 @@ def by_month(ask, file: str, held: dict) -> dict:
 
 def by_type(ask, file: str, held: dict) -> dict:
     """{(zip, month, type): records}. A type is the city's NIBRS group for an offense and its "Problem" for a call."""
-    spec, kind = FILES[file], {"offenses": "NIBRS_Group", "calls": "Problem"}[file]
-    return grouped(ask, file, f'"{spec["zip"]}" AS z, LEFT("{spec["date"]}", 7) AS m, "{kind}" AS t', *span_of(held))
+    spec = FILES[file]
+    return grouped(ask, file, f'"{spec["zip"]}" AS z, LEFT("{spec["date"]}", 7) AS m, "{TYPE_COLUMN[file]}" AS t', *span_of(held))
 
 
 def reports(ask, held: dict) -> dict:
