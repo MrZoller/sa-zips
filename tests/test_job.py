@@ -7,6 +7,7 @@ from the pinned tables, which builds the same pages the pinned tables build when
 import contextlib
 import csv
 import filecmp
+import html
 import io
 import json
 import re
@@ -181,6 +182,22 @@ class AnEdition(unittest.TestCase):
             self.assertEqual(missing, ["/es/2026-10/", "/corrections"])
             for address in ("/", "/assets/site.css", "/favicon.ico", "/questions", "/methods"):
                 self.assertIn(address, found)
+
+    def test_the_site_has_the_list_of_every_zip_and_its_links_open_what_the_site_has(self):
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as out:
+            self.assertEqual(job.build(pinned(folder), "2026-10", out, latest=True), (0, ""))
+            there = Path(out) / "2026-10" / "zips" / "index.html"
+            page = there.read_text()
+            at = lambda address: (there.parent / address).resolve()
+            opens = lambda address: at(address).is_file() or (at(address) / "index.html").is_file()
+            ours = [address for address in re.findall(r'(?:href|src)="([^"]*)"', page) if not address.startswith("http")]
+            # Not built yet, here as on every page: Corrections and the Spanish copy (steps 3 and 4 of the road to Version 1).
+            self.assertEqual([address for address in ours if not opens(address)], ["../../es/2026-10/zips", "../../corrections"])
+            # The pinned tables build two zips' briefs and three zips' receipts: a row opens a brief only for those two.
+            self.assertEqual(re.findall(r'<a class="zip-row[^"]*" href="([^"]+)"', page), ["../../78213/2026-10", "../../78239/2026-10"])
+            self.assertEqual(re.findall(r'href="([^"]+)">How we know</a>', page),
+                             ["../../78235/2026-10/offenses", "../../78216/2026-10/offenses", "../../78240/2026-10/offenses"])
+            self.assertEqual(len(re.findall(r'<a class="text-link" href="https://data\.sanantonio\.gov/[^"]+">The city\'s records</a>', html.unescape(page))), 62)
 
     def test_the_builder_is_told_the_month_the_day_of_the_pull_and_which_zips_have_a_brief(self):
         told = []

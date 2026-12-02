@@ -253,6 +253,11 @@ def no_longer_row(words: Words, v: rules.Verdict, was: str) -> Line:
                       month=words.month(v.this.month), **usual(words, v.this))
 
 
+def inside_row(words: Words, v: rules.Verdict) -> Line:
+    """A zip inside its usual range, on the list of every zip."""
+    return words.line("front.row.inside.range", **usual(words, v.this))
+
+
 def outside_row(words: Words, v: rules.Verdict) -> Line:
     again = "_again" if v.last.side == v.this.side else ""
     return words.line(f"front.row.outside.{v.status}{again}", last_month=words.month(v.last.month), **usual(words, v.this))

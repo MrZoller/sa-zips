@@ -41,6 +41,7 @@ SECTIONS = [
     ("front.teaser.", "Front page: the line that leads into a receipt"),
     ("front.row.no_longer.", "Front page: a zip that is no longer unusual"),
     ("front.row.outside.", "Front page: a zip outside its range, not flagged"),
+    ("front.row.inside.", "The list of every zip: a zip inside its range"),
     ("front.outside.", "Front page: the note over those zips"),
     ("front.rest.", "Front page: everything else"),
     ("front.map.", "Front page: the map, in words"),
@@ -105,6 +106,7 @@ WHEN = {
     "front.teaser.high": "Under a zip flagged unusually high.",
     "front.row.flagged.high": "A zip flagged unusually high.",
     "front.row.flagged.low": "A zip flagged unusually low.",
+    "front.row.inside.range": "Inside its usual range this month. Only the list of every zip gives such a zip a row.",
     "front.row.outside.above": "Above its range this month, and inside it last month.",
     "front.row.outside.below": "Below its range this month, and inside it last month.",
     "front.row.outside.above_again": "Above its range this month and last, without the margin a flag needs.",
@@ -413,6 +415,9 @@ def examples(words: sentences.Words) -> dict:
                     keep(line, f"{zip_code}, {label}")
             else:
                 keep(value, label)
+        for zip_code, verdict in sorted(crime.zips.items()):   # the list of every zip: its row for a zip inside its range
+            if verdict.status == rules.INSIDE:
+                keep(sentences.inside_row(words, verdict), f"{zip_code}, {label}")
         first = {zip_code: sentences.measure(words, "crime", crime.zips[zip_code], crime.city) for zip_code in crime.judged}
         for zip_code, line in first.items():
             keep(line, f"{zip_code}, {label}")

@@ -97,6 +97,14 @@ h2.group { margin: 0; }
 
 /* The compact row, for a zip outside its range and not flagged */
 .zip-row.compact { gap: 6px; padding: 12px 0; }
+/* The list of every zip: a row opens the zip's brief, and the links under it open what its count rests on. */
+.zip-entry { display: flex; flex-direction: column; }
+.zip-entry.divided { border-bottom: 1px solid var(--hairline); }
+/* A row with nothing under its numbers is still a full tap high. */
+.zip-entry .zip-row { padding-bottom: 0; min-height: 44px; box-sizing: border-box; }
+.zip-entry .zip-row:last-child { padding-bottom: 12px; }
+.entry-links { display: flex; flex-wrap: wrap; column-gap: 22px; }
+.rows.every + .rows.every { margin-top: -4px; }
 .compact .zip { font-size: 24px; }
 .compact .count { font-size: 22px; }
 .outside-note { padding: 12px 0 2px; }
@@ -374,7 +382,8 @@ a.button:hover { color: var(--paper); }
 
 /* On paper: no buttons and no navigation; the dates, the source and the page's address stay. */
 @media print {
-  .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report, .show-all { display: none; }
+  .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report, .show-all, .entry-links { display: none; }
+  .zip-entry .zip-row { padding-bottom: 12px; }
   .fold .more { display: flex !important; }
   .pairs.fold .more { display: grid !important; }
   .page { padding: 0; }
