@@ -544,13 +544,54 @@ A snapshot is about 146 MB. Cloudflare stores the first 10 GB free, which is abo
 2. It builds every edition from it, with the typefaces fetched at the version the names on the maps were measured from. If one edition cannot be built, the job stops and nothing is uploaded.
 3. It uploads the finished folder to Cloudflare Pages as a preview. The run's summary gives the preview's address and the number of files in the site. The tool that uploads is Cloudflare's own, Wrangler, fetched at one exact version because it is handed the upload token.
 
-**It cannot publish.** A Pages project serves one branch at the project's own address, which is where sazips.com will point, and gives an upload to any other branch a preview address. This job uploads to a branch named `preview` and no other, and a test holds it to that. Anyone who has a preview's address can open it. The upload carries a header that asks search engines not to list it. The upload that publishes belongs to step 2 of the road to Version 1: the job that opens a pull request and publishes when the owner merges. That job is not built.
+**It cannot publish.** A Pages project serves one branch at the project's own address, which is where sazips.com will point, and gives an upload to any other branch a preview address. This job uploads under the name `preview` and no other. Every upload goes through one script, `scripts/upload_site.sh`, which refuses the branch the project's own address serves, and tests hold both to that. Anyone who has a preview's address can open it. The upload carries a header that asks search engines not to list it. The upload that publishes belongs to step 2 of the road to Version 1: the job that opens a pull request and publishes when the owner merges. That job is not built.
 
 **On a pull request** that changes this job or the store, a short check runs in its place. It asks the bucket whether it holds today's snapshot, asks Cloudflare to list the account's Pages projects, and fetches the typefaces. Either answer from the bucket shows that its key was accepted. The check reads nothing else and changes nothing.
 
 **What its first run found.** The check ran on the pull request that added the job, on November 30, 2026, and passed: the bucket accepted its key, Cloudflare accepted the upload token, and the typefaces were fetched. That was the first time the four secrets were used.
 
 The owner started the job itself at 9:04 pm the same day. It finished in 23 minutes with every step done: today's snapshot was pulled and stored in the bucket, every edition was built, the Pages project was made and the site was uploaded as a preview. The pull, the 146 MB sent to the bucket and read back, the write that can only create, and the upload of the whole site had none of them been tried against the real services before. Looking at the preview, the owner found that a reader who picked an older month could not pick a newer one. That gap was known from the first full run and is closed ("The first page").
+
+A second run, on December 1, 2026, was given the day of the first. It fetched that snapshot from the bucket, asked the city nothing, and finished in 16 minutes. Building and uploading are most of a run: the pull and its storing added about 7 minutes to the first.
+
+### The month's edition
+
+Built December 1, 2026: the job that runs on its own, and the rebuild that follows a merge. This is steps 1 to 7 at the top of this part. What is still to come is named at the end.
+
+**The record.** `published/site.toml` names the pull the site is built from: the day it was pulled, which is its folder in the bucket, and the newest edition it builds. Only a pull request the owner merges changes that file. It began as the pull of November 30, 2026, the first one stored. Beside it, `published/revisions/` gets one revision note for each pull after the first: the comparison of that pull with the one before it, as data.
+
+**The job** is `.github/workflows/edition.yml`. What it decides and writes is `sazips/monthly.py`, and whether it has anything to do is `sazips/published.py`.
+
+1. It runs every evening, half an hour after the daily watch's check, and the owner can start it by hand.
+2. It first asks whether a month is due, from the watch's own record of its checks. A month is due when the newest reading of each of the city's files runs to the last day of a month after the site's newest edition. Most evenings none is, and the job ends there in a few seconds, having installed nothing and asked the city nothing.
+3. When a month is due, it still does nothing if a pull request for that month is already open, or if an issue says an earlier run failed.
+4. Otherwise it runs the tests, then gets the day's snapshot through the bucket, so the pull is stored before anything else. If the pull itself does not hold the month whole, it stops there.
+5. It fetches the published pull from the bucket and sets the two beside each other ("Comparing two pulls"), builds every edition from the new pull, and uploads the site as a preview under the name `edition-` and the month.
+6. It commits two files on a branch of its own, the record's change and the revision note, and opens a pull request assigned to the owner.
+
+**The question is asked again every evening,** which is why it is a question and not a signal. A month stays due until a pull request for it is merged, so an evening the job fails, or a day the city's files are caught half loaded, is made up the next. A month that arrives in parts is due on the day it is whole. If the owner closes a proposal without merging it, the next evening proposes the month again from that day's pull: a proposal being looked at is left open.
+
+**When it fails** on an evening run it opens one issue, assigned to the owner, and while that issue is open the evening run does nothing. So a fault that lasts does not pull the city's files and store a snapshot every day. Closing the issue lets it ask again. The tests run before the city is asked anything, and one of them holds that the postmark is drawn for the six months after the site's newest edition, because an edition cannot be built without its month's mark. The marks are drawn through December 2028.
+
+**What the pull request says.** The dates line as the pages will carry it; which pull would replace which, and which months arrived; the preview's address; the month as the front page will say it, in the page's own sentences, with every zip the page names; and the comparison's own report of what the city changed in months already published. Then what was checked before it opened and what was not. No sentence in it is written by a model: each is fixed, or filled from the same figures as the page.
+
+**It proposes nothing unless every edition builds,** and it never proposes a pull older than the published one, or one that no longer holds a month the site has. Each of those stops the job with the reason.
+
+**By hand only,** a pull that adds no month can be proposed: the box "even without a new month". That is for a test, or to rebuild from a newer pull. The evening run never does it, because the site is a monthly edition and what the city changes in between goes in the next edition's revision note. A run started by hand skips the evening's questions and goes straight to the pull.
+
+**What merging does.** `.github/workflows/publish.yml` runs when `published/site.toml` changes on main. It fetches the pull that file names, builds every edition and uploads the site. Until launch the upload is a preview, under the name `staging`, and not the address sazips.com will serve: the owner chose that on December 1, 2026, because the site is not finished. He chose the same day that the job starts on its own and does not wait to be started by hand, since nothing it does publishes. Launch changes it in a pull request of its own.
+
+**Three previews, three names.** `preview` is the job started by hand. `edition-` and a month is a proposal waiting for the owner. `staging` is the site as rebuilt from the published pull. None is the branch the project's own address serves, and the upload script refuses that one.
+
+**What GitHub requires.** The repository must let a job open a pull request; the owner turned that on on December 1, 2026. A pull request opened by a job starts no checks of its own, so the job runs the tests itself before it proposes anything.
+
+**Not built.**
+
+- The code check under "Checks and review" that recomputes each flag straight from the city's service, apart from the snapshot. The pull request says so until it is.
+- A reviewer that reads the built pages.
+- The corrections log, which will be written from the revision notes (step 3 of the road to Version 1).
+
+**What its first run found.** It has not run. The pull request that added it also added the record, so merging that one is the first run of the rebuild.
 
 ### The rules engine
 
@@ -1087,6 +1128,7 @@ Running since November 25, 2026. Once a day a job asks the city's service for th
 - It compares counts. The city's last-modified stamp is recorded but not relied on.
 - It does not publish. The site stays a monthly edition, and what the watch records feeds the next entry in the corrections log. Once the site is live, a change that would alter a published verdict is raised with the owner. That check is not built yet.
 - It tells the owner through GitHub's own notifications: an issue when a new month appears, an issue when the watch itself fails, and a comment every Monday on one standing issue that says which posted months changed, by how much, and whether the check ran every day. All three are assigned to the owner.
+- Its record of each check is what the month's edition reads every evening to see whether a month is due (How it runs, "The month's edition"). The watch itself starts nothing.
 - It watches totals by zip and month. A record that moves between offense types without changing a zip's monthly total goes unseen until the monthly job's snapshots are compared.
 
 The code is in `watch/`, with its own notes in [`watch/README.md`](../watch/README.md). The record is on the repository's `watch-data` branch, which holds counts only.
@@ -1192,7 +1234,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | Step | What is in it | Why here |
 | --- | --- | --- |
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
-| 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Two of its parts were built on November 30, 2026: the bucket that keeps each snapshot, and a job started by hand that builds every edition and uploads the site as a preview (How it runs, "The bucket" and "The job started by hand") | The quiet period starts with the first edition published this way |
+| 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. Still to build: the check that recomputes each flag from the city's service | The quiet period starts with the first edition published this way |
 | 3. The missing pages | About, the list of every zip, the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
 | 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. Then share, through the channels above | Last |

@@ -87,6 +87,8 @@ It asks the city's query service to add up the tables, which takes about 13 minu
 
 With `--bucket`, the snapshot is kept in the project's storage bucket: the day's snapshot is fetched if the bucket holds it, and today's is pulled and stored if it does not. A stored snapshot is never changed. That needs the bucket's key in the environment, so it is for the job on GitHub. That job, [`build-site.yml`](.github/workflows/build-site.yml), is started by hand: it builds every edition and uploads the site to Cloudflare as a preview. It cannot publish.
 
+Every evening a second job, [`edition.yml`](.github/workflows/edition.yml), reads the watch's record. Once both of the city's files hold a whole month the site does not have, it pulls and stores a snapshot, compares it with the one the site is built from, builds every edition, uploads a preview and opens a pull request for the owner. [`published/site.toml`](published/site.toml) names the pull the site is built from, and merging a change to it rebuilds the site ([`publish.yml`](.github/workflows/publish.yml)). Until launch that rebuild goes to a preview address.
+
 A snapshot is whole or it is nothing: the tables are checked against each other and against the records each file holds, and only then does the folder get its `manifest.json`. The [spec](docs/spec.md#the-one-command) says what a snapshot holds, how an edition is cut from it, and what the first run over every month found.
 
 ## Data

@@ -1,0 +1,419 @@
+"""The jobs GitHub runs, and the two scripts they call.
+
+The workflows are read as text and held to the code they run. The scripts are run for real, against stand-ins: a
+made-up `npx` in place of Cloudflare's tool, a made-up `gh` in place of GitHub's, and a repository on this machine
+in place of the one on GitHub. Nothing here reaches a network.
+"""
+
+import json
+import os
+import re
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from sazips import monthly, store
+from sazips.site import build as site
+
+REPO = Path(__file__).parent.parent
+WORKFLOWS = REPO / ".github" / "workflows"
+UPLOAD, OPEN = REPO / "scripts" / "upload_site.sh", REPO / "scripts" / "open_proposal.sh"
+BUILDS = ("build-site.yml", "edition.yml", "publish.yml")       # the three that build the site
+
+
+def text(name):
+    return (WORKFLOWS / name).read_text(encoding="utf-8")
+
+
+class TheWorkflows(unittest.TestCase):
+    def test_each_that_builds_hands_the_store_every_part_of_the_buckets_key_and_names_its_bucket(self):
+        for name in BUILDS:
+            with self.subTest(name=name):
+                for variable in store.ENVIRONMENT:
+                    self.assertIn(f"{variable}: ${{{{ secrets.{variable} }}}}", text(name))
+                self.assertIn(f"BUCKET: {store.BUCKET}\n", text(name))
+
+    def test_each_that_builds_fetches_the_typefaces_at_the_version_the_maps_were_measured_from(self):
+        packages = {name.split("/")[0] for name in site.FONTS}
+        render = json.loads((REPO / "scripts" / "render" / "package.json").read_text())["dependencies"]
+        for name in BUILDS:
+            with self.subTest(name=name):
+                pinned = dict(re.findall(r"@fontsource-variable/([a-z-]+)@(\d+\.\d+\.\d+)", text(name)))
+                self.assertEqual(set(pinned), packages)
+                for package, version in pinned.items():
+                    self.assertEqual(render[f"@fontsource-variable/{package}"], f"^{version}")
+
+    def test_the_site_is_uploaded_only_through_the_script_and_only_as_a_preview(self):
+        uploads = {}
+        for path in sorted(WORKFLOWS.glob("*.yml")):
+            body = path.read_text(encoding="utf-8")
+            for word in ("npx", "wrangler", "pages deploy", "--branch"):      # Cloudflare's tool is the script's to run
+                self.assertNotIn(word, re.sub(r"(?m)^\s*#.*$", "", body), (path.name, word))
+            uploads[path.name] = re.findall(r"scripts/upload_site\.sh (?:\"\$RUNNER_TEMP/site\" )?(\S+)", body)
+        self.assertEqual({name: found for name, found in uploads.items() if found},
+                         {"build-site.yml": ["--check", "preview"], "edition.yml": ['"$PREVIEW"'], "publish.yml": ["staging"]})
+        # The one name that is not fixed in the workflow is the proposal's own, which the code makes.
+        self.assertIn("PREVIEW: ${{ steps.month.outputs.preview }}", text("edition.yml"))
+        self.assertTrue(monthly.preview("2026-11").startswith("edition-"))
+
+    def test_the_tool_that_is_handed_the_upload_token_is_fetched_at_one_exact_version(self):
+        script = UPLOAD.read_text()
+        self.assertRegex(script, r'\nWRANGLER="\$\{WRANGLER:-wrangler@\d+\.\d+\.\d+\}"\n')
+        self.assertEqual(set(re.findall(r"npx --yes (\S+)", script)), {'"$WRANGLER"'})
+
+    def test_the_job_started_by_hand_is_started_by_hand_or_checked_on_a_pull_request(self):
+        body = text("build-site.yml")
+        self.assertIn("workflow_dispatch:", body)
+        self.assertNotIn("schedule:", body)
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", body)
+
+    def test_no_job_runs_a_forks_code_with_the_keys(self):
+        for path in WORKFLOWS.glob("*.yml"):
+            self.assertNotIn("pull_request_target", path.read_text(), path.name)
+        for name in ("edition.yml", "publish.yml"):      # these two are never run for a pull request at all
+            self.assertNotIn("pull_request", text(name))
+
+    def test_what_is_typed_when_a_job_is_started_reaches_the_shell_only_through_the_environment(self):
+        for path in WORKFLOWS.glob("*.yml"):
+            for line in path.read_text().splitlines():
+                if "${{ inputs." in line:
+                    self.assertRegex(line, r"^\s+[A-Z_]+: \$\{\{ inputs\.[a-z_]+ \}\}$", (path.name, line))
+
+    def test_the_months_edition_runs_each_evening_after_the_watch_or_by_hand(self):
+        body = text("edition.yml")
+        self.assertEqual(re.findall(r"(?m)^  ([a-z_]+):$", body[body.index("\non:\n"):body.index("\npermissions:\n")]), ["schedule", "workflow_dispatch"])
+        watch, evening = (re.search(r'cron: "(\d+) (\d+) \* \* \*"', text(name)).groups() for name in ("data-watch.yml", "edition.yml"))
+        self.assertEqual(watch[1], evening[1])                          # the same hour,
+        self.assertGreaterEqual(int(evening[0]) - int(watch[0]), 20)    # with time for the watch to finish and save its record
+        self.assertNotIn("gh workflow run", text("data-watch.yml"))     # the watch starts nothing: its record is read
+
+    def test_the_months_edition_goes_on_only_when_a_month_is_due_and_may_write_only_a_branch_a_pull_request_and_an_issue(self):
+        body = text("edition.yml")
+        self.assertIn("\npermissions:\n  contents: read\n", body)
+        self.assertEqual(re.findall(r"(?m)^      ([a-z-]+): write", body), ["contents", "pull-requests", "issues"])
+        self.assertNotIn("git push", body)          # the script pushes the proposal's branch, and nothing pushes to main
+        steps = [step for step in body.split("\n      - name: ")[1:]]
+        names = [step.splitlines()[0] for step in steps]
+        self.assertEqual(names, ["Get the code", "Get the watch's record", "See whether a month is due", "Install Jinja2", "Run the tests",
+                                 "Fetch the typefaces", "Get the day's pull and see whether it holds a new month", "Upload the proposal's preview",
+                                 "Open the pull request", "Tell the owner the month's edition is failing"])
+        self.assertIn("run: scripts/is_a_month_due.sh record/checks.csv", steps[2])
+        for step in steps[3:7]:         # nothing is installed, tested or asked of the city unless a month is due
+            self.assertIn("if: ${{ steps.due.outputs.due == 'true' }}", step, step.splitlines()[0])
+        for step in steps[7:9]:         # and nothing is uploaded or opened unless the pull is proposed
+            self.assertIn("if: ${{ steps.month.outputs.propose == 'True' }}", step, step.splitlines()[0])
+        self.assertIn('scripts/open_proposal.sh "$RUNNER_TEMP/notes"', steps[8])
+        self.assertLess(names.index("Run the tests"), names.index("Get the day's pull and see whether it holds a new month"))
+        self.assertIn("if: ${{ failure() && github.event_name == 'schedule' }}", steps[9])
+
+    def test_the_rebuild_runs_when_the_record_changes_on_main_and_may_write_nothing(self):
+        body = text("publish.yml")
+        self.assertIn('  push:\n    branches: [main]\n    paths:\n      - "published/site.toml"\n  workflow_dispatch:\n', body)
+        self.assertNotIn(": write", body)
+        self.assertIn('day="$(python3 -m sazips.published snapshot)"', body)
+        self.assertIn('--bucket "$BUCKET" --day "$day" --all', body)
+
+
+NPX = r'''#!/bin/bash
+echo "npx $*" >> "$LOG"
+case "$*" in
+  *"pages project list --json"*) echo "$FAKE_PROJECTS" ;;
+  *"pages project list"*) echo "sazips" ;;
+  *"pages project create"*) echo "Successfully created the project" ;;
+  *"pages deploy"*)
+    if [ -n "$FAKE_DEPLOY_FAILS" ]; then echo "Authentication error" >&2; exit 1; fi
+    echo "Uploading... (4247/4247)"
+    echo "Deployment complete! Take a peek over at https://abc123.sazips.pages.dev"
+    echo "Deployment alias URL: https://$FAKE_ALIAS.sazips.pages.dev" ;;
+esac
+'''
+
+
+class TheUploadScript(unittest.TestCase):
+    def setUp(self):
+        self.work = tempfile.TemporaryDirectory()
+        self.addCleanup(self.work.cleanup)
+        self.root = Path(self.work.name)
+        for folder in ("bin", "site", "notes"):
+            (self.root / folder).mkdir()
+        (self.root / "site" / "index.html").write_text("<html></html>")
+        (self.root / "site" / "2026-10").mkdir()
+        (self.root / "site" / "2026-10" / "index.html").write_text("<html></html>")
+        (self.root / "bin" / "npx").write_text(NPX)
+        (self.root / "bin" / "npx").chmod(0o755)
+
+    def run_it(self, *arguments, **environment):
+        env = {"PATH": f"{self.root / 'bin'}:/usr/bin:/bin", "LOG": str(self.root / "log"), "RUNNER_TEMP": str(self.root / "notes"),
+               "GITHUB_STEP_SUMMARY": str(self.root / "summary"), "FAKE_PROJECTS": '[{"Project Name": "sazips"}]', "FAKE_ALIAS": "preview", **environment}
+        done = subprocess.run(["bash", str(UPLOAD), *arguments], env=env, capture_output=True, text=True)
+        log = (self.root / "log").read_text().splitlines() if (self.root / "log").exists() else []
+        return done, log
+
+    def test_a_site_is_uploaded_under_the_name_given_with_a_header_that_keeps_search_engines_off(self):
+        done, log = self.run_it(str(self.root / "site"), "edition-2026-11", FAKE_ALIAS="edition-2026-11")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        version = re.search(r"wrangler@\d+\.\d+\.\d+", UPLOAD.read_text())[0]
+        self.assertEqual(log, [f"npx --yes {version} pages project list --json",
+                               f"npx --yes {version} pages deploy {self.root / 'site'} --project-name sazips --branch edition-2026-11"])
+        self.assertEqual((self.root / "site" / "_headers").read_text(), "/*\n  X-Robots-Tag: noindex\n")
+        self.assertEqual((self.root / "notes" / "addresses.txt").read_text().split(),
+                         ["https://abc123.sazips.pages.dev", "https://edition-2026-11.sazips.pages.dev"])
+        summary = (self.root / "summary").read_text()
+        self.assertIn("- 3 files in the site. Cloudflare's free plan allows 20,000.", summary)
+        self.assertIn("- https://edition-2026-11.sazips.pages.dev", summary)
+
+    def test_the_branch_the_sites_own_address_serves_is_refused_and_nothing_is_run(self):
+        done, log = self.run_it(str(self.root / "site"), "main")
+        self.assertEqual((done.returncode, log), (2, []))
+        self.assertIn('refused: "main" is the branch the site\'s own address serves. This script uploads previews only.', done.stderr)
+        self.assertFalse((self.root / "site" / "_headers").exists())
+
+    def test_a_name_that_cannot_name_a_preview_is_refused(self):
+        for name in ("Main", "MAIN", "a_b", "-x", "x-", "a b", "edition/2026-11", "x" * 29, "main "):
+            with self.subTest(name=name):
+                done, log = self.run_it(str(self.root / "site"), name)
+                self.assertEqual((done.returncode, log), (2, []))
+
+    def test_a_folder_that_is_not_a_built_site_is_refused(self):
+        done, log = self.run_it(str(self.root / "notes"), "preview")
+        self.assertEqual((done.returncode, log), (2, []))
+        self.assertIn("holds no index.html", done.stderr)
+
+    def test_the_project_is_made_only_when_it_is_missing(self):
+        _, log = self.run_it(str(self.root / "site"), "preview", FAKE_PROJECTS="[]")
+        self.assertEqual([line.split("pages ")[1].split(" ")[0:2] for line in log], [["project", "list"], ["project", "create"], ["deploy", str(self.root / "site")]])
+        self.assertIn("pages project create sazips --production-branch main", log[1])
+        (self.root / "log").unlink()
+        _, log = self.run_it(str(self.root / "site"), "preview", FAKE_PROJECTS='[{"Project Name": "sazips-old"}]')
+        self.assertIn("project create", log[1])       # another project whose name only contains this one's is not this one
+
+    def test_an_upload_that_fails_fails_the_script(self):
+        done, _ = self.run_it(str(self.root / "site"), "preview", FAKE_DEPLOY_FAILS="1")
+        self.assertNotEqual(done.returncode, 0)
+
+    def test_the_check_only_asks_whether_the_token_is_accepted(self):
+        done, log = self.run_it("--check")
+        self.assertEqual(done.returncode, 0)
+        self.assertEqual([line.split(" ", 3)[3] for line in log], ["pages project list"])
+
+
+GH = r'''#!/bin/bash
+echo "gh $*" >> "$LOG"
+case "$1 $2" in
+  "pr list") echo "$FAKE_OPEN_NUMBER" ;;
+  "pr create")
+    while [ $# -gt 0 ]; do if [ "$1" = "--body-file" ]; then cp "$2" "$LOG.body"; fi; shift; done
+    echo "https://github.com/MrZoller/sa-zips/pull/41" ;;
+  "pr edit")
+    while [ $# -gt 0 ]; do if [ "$1" = "--body-file" ]; then cp "$2" "$LOG.body"; fi; shift; done ;;
+  "pr view") echo "https://github.com/MrZoller/sa-zips/pull/$3" ;;
+esac
+'''
+
+
+DUE_GH = r'''#!/bin/bash
+echo "gh $*" >> "$LOG"
+filter=""
+previous=""
+for word in "$@"; do if [ "$previous" = "--jq" ]; then filter="$word"; fi; previous="$word"; done
+case "$1 $2" in
+  "issue list") echo "$FAKE_ISSUES" | jq -r "$filter" ;;
+  "pr list") echo "$FAKE_PRS" | jq -r "$filter" ;;
+esac
+'''
+
+
+class TheEveningsQuestion(unittest.TestCase):
+    '''scripts/is_a_month_due.sh, with the real question (sazips/published.py) and a stand-in for GitHub.'''
+
+    HEADER = "checked_at,file,result,rows,first_record,last_record,months,cells,cells_changed,cells_new,cells_gone,months_new,city_last_modified,stamp_in_file,note"
+
+    def setUp(self):
+        self.work = tempfile.TemporaryDirectory()
+        self.addCleanup(self.work.cleanup)
+        self.root = Path(self.work.name)
+        (self.root / "bin").mkdir()
+        (self.root / "bin" / "gh").write_text(DUE_GH)
+        (self.root / "bin" / "gh").chmod(0o755)
+        (self.root / "site.toml").write_text(monthly.Published("2026-11-30", "2026-10").text())
+        self.watch_read("2026-11-30")
+
+    def watch_read(self, last):
+        lines = [f"2026-12-04T23:20:04Z,{name},ok,1,2023-01-01,{last},46,2880,0,0,0,,,," for name in ("offenses", "calls")]
+        (self.root / "checks.csv").write_text("\n".join([self.HEADER, *lines]) + "\n")
+
+    def ask(self, **environment):
+        env = {"PATH": f"{self.root / 'bin'}:{os.environ['PATH']}", "LOG": str(self.root / "log"), "GH_TOKEN": "a-token", "GITHUB_REPOSITORY": "MrZoller/sa-zips",
+               "FAILING": "The month's edition is failing", "RECORD": str(self.root / "site.toml"), "GITHUB_OUTPUT": str(self.root / "output"),
+               "GITHUB_STEP_SUMMARY": str(self.root / "summary"), "FAKE_ISSUES": "[]", "FAKE_PRS": "[]", **environment}
+        done = subprocess.run(["bash", str(REPO / "scripts" / "is_a_month_due.sh"), str(self.root / "checks.csv")], cwd=REPO, env=env, capture_output=True, text=True)
+        log = (self.root / "log").read_text().splitlines() if (self.root / "log").exists() else []
+        output = (self.root / "output").read_text().split() if (self.root / "output").exists() else []
+        for name in ("log", "output"):
+            (self.root / name).unlink(missing_ok=True)
+        return done, output, log
+
+    def test_a_month_that_is_due_with_nothing_in_its_way_goes_on(self):
+        done, output, log = self.ask()
+        self.assertEqual((done.returncode, output), (0, ["due=true"]), done.stderr)
+        self.assertIn("2026-11 is due: the offenses file runs to 2026-11-30 and the calls file to 2026-11-30", done.stdout)
+        self.assertEqual([line.split()[1:3] for line in log], [["issue", "list"], ["pr", "list"]])
+        self.assertIn("### The month's edition\n\n2026-11 is due:", (self.root / "summary").read_text())
+
+    def test_when_no_month_is_due_it_stops_and_asks_github_nothing(self):
+        self.watch_read("2026-10-31")
+        done, output, log = self.ask()
+        self.assertEqual((done.returncode, output, log), (0, ["due=false"], []))
+        self.assertIn("No month is due:", done.stdout)
+
+    def test_an_open_issue_from_a_failed_run_holds_it_back(self):
+        done, output, log = self.ask(FAKE_ISSUES='[{"number": 52}]')
+        self.assertEqual((done.returncode, output), (0, ["due=false"]))
+        self.assertIn("Issue #52 says an earlier run failed. Nothing is done until that issue is closed.", done.stdout)
+        self.assertIn("in:title \"The month's edition is failing\"", log[0])
+        self.assertEqual(len(log), 1)
+
+    def test_an_open_pull_request_for_the_month_holds_it_back_and_one_for_another_month_does_not(self):
+        done, output, _ = self.ask(FAKE_PRS='[{"number": 40, "headRefName": "a-fix"}, {"number": 41, "headRefName": "edition/2026-11/2026-12-04"}]')
+        self.assertEqual((done.returncode, output), (0, ["due=false"]))
+        self.assertIn("Pull request #41 already proposes 2026-11. Nothing more is done until it is merged or closed.", done.stdout)
+        done, output, _ = self.ask(FAKE_PRS='[{"number": 39, "headRefName": "edition/2026-10/2026-11-30"}, {"number": 40, "headRefName": "a-fix"}]')
+        self.assertEqual((done.returncode, output), (0, ["due=true"]))
+
+    def test_started_by_hand_it_goes_on_without_asking_anything(self):
+        self.watch_read("2026-10-31")
+        done, output, log = self.ask(BY_HAND="true", FAKE_ISSUES='[{"number": 52}]')
+        self.assertEqual((done.returncode, output, log), (0, ["due=true"], []))
+        self.assertIn("Started by hand.", done.stdout)
+
+    def test_a_record_it_cannot_read_fails_the_step(self):
+        (self.root / "checks.csv").unlink()
+        done, output, log = self.ask()
+        self.assertEqual((done.returncode, output, log), (1, [], []))
+        self.assertIn("cannot be read as the watch's record", done.stderr)
+
+
+def git(*arguments, cwd):
+    done = subprocess.run(["git", "-c", "user.name=A test", "-c", "user.email=test@example.invalid", "-c", "init.defaultBranch=main", *arguments],
+                          cwd=cwd, capture_output=True, text=True)
+    if done.returncode:
+        raise AssertionError(done.stderr)
+    return done.stdout.strip()
+
+
+class TheScriptThatOpensThePullRequest(unittest.TestCase):
+    """A repository on this machine stands in for GitHub's. The monthly job has changed published/ in the working tree."""
+
+    def setUp(self):
+        self.work = tempfile.TemporaryDirectory()
+        self.addCleanup(self.work.cleanup)
+        self.root = Path(self.work.name)
+        self.origin, self.tree, self.notes = self.root / "origin.git", self.root / "tree", self.root / "notes"
+        for folder in (self.root / "bin", self.notes, self.tree / "published"):
+            folder.mkdir(parents=True)
+        (self.root / "bin" / "gh").write_text(GH)
+        (self.root / "bin" / "gh").chmod(0o755)
+        git("init", "--bare", "--quiet", str(self.origin), cwd=self.root)
+        git("init", "--quiet", cwd=self.tree)
+        (self.tree / monthly.RECORD).write_text(monthly.Published("2026-11-30", "2026-10").text())
+        (self.tree / "README.md").write_text("the code\n")
+        git("add", "-A", cwd=self.tree)
+        git("commit", "--quiet", "-m", "main as it stands", cwd=self.tree)
+        git("remote", "add", "origin", str(self.origin), cwd=self.tree)
+        git("push", "--quiet", "origin", "main", cwd=self.tree)
+        self.main = git("rev-parse", "main", cwd=self.tree)
+        self.proposed()
+
+    def proposed(self, propose=True, snapshot="2026-12-03"):
+        """What `python -m sazips.monthly` leaves: two files changed under published/, and the notes."""
+        if propose:
+            (self.tree / monthly.RECORD).write_text(monthly.Published(snapshot, "2026-11").text())
+            (self.tree / monthly.REVISIONS).mkdir(exist_ok=True)
+            (self.tree / monthly.REVISIONS / f"{snapshot}.json").write_text('{"new_months": ["2026-11"]}\n')
+        (self.tree / "scratch.txt").write_text("left by the build, and not part of the proposal\n")
+        (self.notes / "proposal.json").write_text(json.dumps({"propose": propose, "branch": f"edition/2026-11/{snapshot}", "title": "The November 2026 edition"}))
+        (self.notes / "body.md").write_text(f"Records through November 30.\n\n{monthly.PREVIEW_MARK}\n\n## November 2026 on the front page\n")
+        (self.notes / "commit.txt").write_text("The November 2026 edition\n\nBuild the site from the pull of 2026-12-03.\n")
+        (self.notes / "addresses.txt").write_text("https://abc123.sazips.pages.dev\nhttps://edition-2026-11.sazips.pages.dev\n")
+
+    def run_it(self, **environment):
+        env = {"PATH": f"{self.root / 'bin'}:/usr/bin:/bin", "LOG": str(self.root / "log"), "HOME": str(self.root), "GH_TOKEN": "a-token",
+               "GITHUB_REPOSITORY": "MrZoller/sa-zips", "OWNER": "MrZoller", "ADDRESSES": str(self.notes / "addresses.txt"),
+               "GITHUB_STEP_SUMMARY": str(self.root / "summary"), "FAKE_OPEN_NUMBER": "", **environment}
+        done = subprocess.run(["bash", str(OPEN), str(self.notes)], cwd=self.tree, env=env, capture_output=True, text=True)
+        log = (self.root / "log").read_text().splitlines() if (self.root / "log").exists() else []
+        return done, log
+
+    def on_github(self, *arguments):
+        return git(*arguments, cwd=self.origin)
+
+    def test_the_proposal_is_committed_on_its_own_branch_and_a_pull_request_is_opened(self):
+        done, log = self.run_it()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        branch = "edition/2026-11/2026-12-03"
+        self.assertEqual(self.on_github("rev-parse", "main"), self.main)                     # main is as it was
+        self.assertEqual(self.on_github("rev-parse", f"{branch}~1"), self.main)              # one commit, on top of main
+        self.assertEqual(sorted(self.on_github("diff", "--name-only", "main", branch).splitlines()),
+                         ["published/revisions/2026-12-03.json", "published/site.toml"])     # and nothing the build left lying about
+        self.assertEqual(self.on_github("log", "-1", "--format=%an <%ae>|%s", branch),
+                         "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>|The November 2026 edition")
+        self.assertEqual(log[0], f"gh pr list --repo MrZoller/sa-zips --head {branch} --state open --json number --jq .[0].number // empty")
+        self.assertTrue(log[1].startswith(f"gh pr create --repo MrZoller/sa-zips --base main --head {branch} --title The November 2026 edition --body-file "))
+        self.assertIn("--assignee MrZoller", log[1])
+        self.assertEqual(len(log), 2)
+        body = (self.root / "log.body").read_text()
+        self.assertNotIn(monthly.PREVIEW_MARK, body)
+        self.assertIn("Anyone with the address can open it:\n\n- https://abc123.sazips.pages.dev\n- https://edition-2026-11.sazips.pages.dev\n", body)
+        self.assertIn("The pull request: https://github.com/MrZoller/sa-zips/pull/41", (self.root / "summary").read_text())
+
+    def test_run_again_for_the_same_pull_it_brings_the_open_pull_request_up_to_date(self):
+        self.run_it()
+        (self.root / "log").unlink()
+        first = self.on_github("rev-parse", "edition/2026-11/2026-12-03")
+        git("switch", "--quiet", "--detach", "main", cwd=self.tree)        # a fresh run starts from main again
+        git("branch", "--quiet", "-D", "edition/2026-11/2026-12-03", cwd=self.tree)
+        self.proposed()
+        done, log = self.run_it(FAKE_OPEN_NUMBER="41")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.on_github("rev-parse", "edition/2026-11/2026-12-03"), first)      # the branch on GitHub is not rewritten
+        self.assertEqual([line.split()[1:3] for line in log], [["pr", "list"], ["pr", "edit"], ["pr", "view"]])
+        self.assertIn("Brought pull request #41 up to date", done.stdout)
+
+    def test_a_branch_already_on_github_that_proposes_something_else_is_left_alone(self):
+        self.run_it()
+        (self.root / "log").unlink()
+        git("switch", "--quiet", "--detach", "main", cwd=self.tree)
+        git("branch", "--quiet", "-D", "edition/2026-11/2026-12-03", cwd=self.tree)
+        self.proposed()
+        (self.tree / monthly.REVISIONS / "2026-12-03.json").write_text('{"new_months": ["2026-11"], "something": "else"}\n')
+        first = self.on_github("rev-parse", "edition/2026-11/2026-12-03")
+        done, log = self.run_it(FAKE_OPEN_NUMBER="41")
+        self.assertEqual((done.returncode, log), (1, []))
+        self.assertIn("is already on GitHub and proposes something else", done.stderr)
+        self.assertEqual(self.on_github("rev-parse", "edition/2026-11/2026-12-03"), first)
+
+    def test_with_nothing_proposed_nothing_is_committed_pushed_or_opened(self):
+        git("checkout", "--quiet", "--", "published", cwd=self.tree)
+        self.proposed(propose=False)
+        done, log = self.run_it()
+        self.assertEqual((done.returncode, log), (0, []))
+        self.assertEqual(self.on_github("for-each-ref", "--format=%(refname)"), "refs/heads/main")
+
+    def test_a_proposal_that_changes_nothing_under_published_is_refused(self):
+        git("checkout", "--quiet", "--", "published", cwd=self.tree)
+        (self.tree / monthly.REVISIONS / "2026-12-03.json").unlink()
+        done, log = self.run_it()
+        self.assertEqual((done.returncode, log), (1, []))
+        self.assertEqual(self.on_github("for-each-ref", "--format=%(refname)"), "refs/heads/main")
+
+    def test_when_the_owner_cannot_be_assigned_the_pull_request_is_opened_all_the_same(self):
+        (self.root / "bin" / "gh").write_text(GH.replace('  "pr create")\n', '  "pr create")\n    case "$*" in *--assignee*) echo "could not assign" >&2; exit 1 ;; esac\n'))
+        done, log = self.run_it()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual([("--assignee" in line) for line in log if " pr create " in line], [True, False])
+        self.assertIn("Opened the pull request: https://github.com/MrZoller/sa-zips/pull/41", done.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
