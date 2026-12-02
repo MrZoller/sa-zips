@@ -167,6 +167,21 @@ class AnEdition(unittest.TestCase):
             self.assertIn("78213/2026-10/index.html", every_file(ours))
             self.assertEqual(filecmp.cmpfiles(ours, theirs, every_file(ours), shallow=False)[1:], ([], []))
 
+    def test_the_site_has_a_not_found_page_whose_links_open_what_the_site_has(self):
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as out:
+            snapshot = pinned(folder)
+            self.assertEqual(job.build(snapshot, "2026-10", out, latest=True), (0, ""))
+            page = (Path(out) / "404.html").read_text()
+            found = [address for address in re.findall(r'(?:href|src)="([^"]*)"', page) if address.startswith("/")]
+            # The host serves the page at any address, so each link is followed from the top of the site.
+            at = lambda address: Path(out) / address.strip("/")
+            opens = lambda address: at(address).is_file() or (at(address) / "index.html").is_file()
+            missing = [address for address in found if not opens(address)]
+            # Not built yet, here as on every page: About, Corrections and the Spanish copy (steps 3 and 4 of the road to Version 1).
+            self.assertEqual(missing, ["/es/2026-10/", "/about", "/corrections"])
+            for address in ("/", "/assets/site.css", "/favicon.ico", "/questions", "/methods"):
+                self.assertIn(address, found)
+
     def test_the_builder_is_told_the_month_the_day_of_the_pull_and_which_zips_have_a_brief(self):
         told = []
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(job, "briefed", return_value=["78201"]), \

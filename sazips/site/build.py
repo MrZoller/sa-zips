@@ -1,5 +1,5 @@
 """Build the site's pages from the engine's verdicts. So far: a month's front page, a receipt for each zip it flags,
-a zip's brief with its map, the methods page and the questions page.
+a zip's brief with its map, the methods page, the questions page and the site's not-found page.
 
     python -m sazips.site <offenses.csv> <areas.csv> <YYYY-MM> --pulled <YYYY-MM-DD> [--out build] [--latest]
                           [--types <types.csv> --reports <reports.csv>]
@@ -69,6 +69,10 @@ SUBSTATION = "https://www.sa.gov/Directory/Departments/SAPD/About/Substations/"
 SUBSTATIONS = {"CENTRAL": "Central", "EAST": "East", "NORTH": "North", "PRUE": "Northwest-Prue", "SOUTH": "South", "WEST": "West"}
 LOOKUP = "https://gis.sanantonio.gov/mycouncilmember/default.html"
 DASHBOARD = "https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Police-Response-Dashboard"
+# The page the host serves, with "not found", for an address the site has no page for. Cloudflare Pages looks for
+# this name at the top of the site, and without it answers every wrong address with the first page.
+NOT_FOUND = "404.html"
+TOP = "/"           # the top of the site, for a page that can be served at any address
 
 
 # ------------------------------------------------------------------ addresses
@@ -683,6 +687,26 @@ def build_questions(tables: brief_module.Tables, month: str, pulled: str, out, b
     return [path]
 
 
+def not_found_context(month: str, pulled: str, words: sentences.Words, logo: Path = LOGO) -> dict:
+    """What the not-found page shows: fixed words, the way back to the front page and the footer every page carries,
+    dated by `month`, the newest edition.
+
+    The host serves this one file at whatever address was asked for, however deep, so every link in it starts at the
+    top of the site and none is written from where the page sits."""
+    ui = words.raw("ui")
+    page = ui["notfound"]
+    last_day = f"{month}-{months.days_in(month):02d}"
+    return {
+        **shared(words, TOP), "title": page["title"], "home": TOP, "page": page, "postmark": plain_postmark(logo),
+        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{TOP}es/{front_address(month)}"},
+        "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+    }
+
+
+def render_not_found(context: dict) -> str:
+    return environment().get_template("notfound.html").render(**context)
+
+
 def environment() -> Environment:
     return Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]),
                        undefined=StrictUndefined, keep_trailing_newline=True)
@@ -721,6 +745,9 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
     if latest:   # the newest edition is also the site's first page
         write(out / "index.html", render_front(front_context(counts, areas, month, pulled, words, logo, root="", map_src=f"{month}/map.svg",
                                                              briefed=briefed, editions=editions)))
+        # And the site gets its not-found page with it. A site uploaded without one has every wrong address answered
+        # with the first page, as if the address were right.
+        write(out / NOT_FOUND, render_not_found(not_found_context(month, pulled, words, logo)))
     for name in ("site.css", "site.js"):
         write(out / "assets" / name, (HERE / "static" / name).read_text(encoding="utf-8"))
     for name in ICONS:
@@ -768,8 +795,9 @@ def main(argv=None) -> int:
     parser.add_argument("--out", default="build", help="where to write the site (default: build)")
     parser.add_argument("--logo", default=str(LOGO), help="folder with the mark and icon files")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")
-    parser.add_argument("--latest", action="store_true", help="this is the newest edition: also write it as the site's first page and, with the "
-                                                              "tables a brief needs, write the methods page and the questions page from it")
+    parser.add_argument("--latest", action="store_true", help="this is the newest edition: also write it as the site's first page, with the "
+                                                              "site's not-found page, and, with the tables a brief needs, write the "
+                                                              "methods page and the questions page from it")
     parser.add_argument("--types", help="CSV of offenses by zip, month and type: with it, a receipt is written for each flagged zip")
     parser.add_argument("--reports", help="CSV of police reports by zip and month, for the receipts")
     parser.add_argument("--groups", help="CSV of the city's class for each type of offense (scripts/fetch_offense_groups.py). "
