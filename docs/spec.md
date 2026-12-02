@@ -571,16 +571,16 @@ Built December 1, 2026: the job that runs on its own, and the rebuild that follo
 2. It first asks whether a month is due, from the watch's own record of its checks. A month is due when the newest reading of each of the city's files runs to the last day of a month after the site's newest edition. Most evenings none is, and the job ends there in a few seconds, having installed nothing and asked the city nothing.
 3. When a month is due, it still does nothing if a pull request for that month is already open, or if an issue says an earlier run failed.
 4. Otherwise it runs the tests, then gets the day's snapshot through the bucket, so the pull is stored before anything else. If the pull itself does not hold the month whole, it stops there.
-5. It fetches the published pull from the bucket and sets the two beside each other ("Comparing two pulls"), builds every edition from the new pull, and uploads the site as a preview under the name `edition-` and the month.
+5. It fetches the published pull from the bucket and sets the two beside each other ("Comparing two pulls"), and builds every edition from the new pull. Then it works the newest edition's flags out again straight from the city's service ("Each flag, worked out again"). It uploads the site as a preview under the name `edition-` and the month.
 6. It commits two files on a branch of its own, the record's change and the revision note, and opens a pull request assigned to the owner.
 
 **The question is asked again every evening,** which is why it is a question and not a signal. A month stays due until a pull request for it is merged, so an evening the job fails, or a day the city's files are caught half loaded, is made up the next. A month that arrives in parts is due on the day it is whole. If the owner closes a proposal without merging it, the next evening proposes the month again from that day's pull: a proposal being looked at is left open.
 
 **When it fails** on an evening run it opens one issue, assigned to the owner, and while that issue is open the evening run does nothing. So a fault that lasts does not pull the city's files and store a snapshot every day. Closing the issue lets it ask again. The tests run before the city is asked anything, and one of them holds that the postmark is drawn for the six months after the site's newest edition, because an edition cannot be built without its month's mark. The marks are drawn through December 2028.
 
-**What the pull request says.** The dates line as the pages will carry it; which pull would replace which, and which months arrived; the preview's address; the month as the front page will say it, in the page's own sentences, with every zip the page names; and the comparison's own report of what the city changed in months already published. Then what was checked before it opened and what was not. No sentence in it is written by a model: each is fixed, or filled from the same figures as the page.
+**What the pull request says.** The dates line as the pages will carry it; which pull would replace which, and which months arrived; the preview's address; the month as the front page will say it, in the page's own sentences, with every zip the page names; the comparison's own report of what the city changed in months already published; and the check's own report of each flag worked out again. If a reading does not hold, the pull request says that before anything else. Then what was checked before it opened and what was not. No sentence in it is written by a model: each is fixed, or filled from the same figures as the page.
 
-**It proposes nothing unless every edition builds,** and it never proposes a pull older than the published one, or one that no longer holds a month the site has. Each of those stops the job with the reason.
+**It proposes nothing unless every edition builds and the check of its flags could be run,** and it never proposes a pull older than the published one, or one that no longer holds a month the site has. Each of those stops the job with the reason.
 
 **By hand only,** a pull that adds no month can be proposed: the box "even without a new month". That is for a test, or to rebuild from a newer pull. The evening run never does it, because the site is a monthly edition and what the city changes in between goes in the next edition's revision note. A run started by hand skips the evening's questions and goes straight to the pull.
 
@@ -592,11 +592,45 @@ Built December 1, 2026: the job that runs on its own, and the rebuild that follo
 
 **Not built.**
 
-- The code check under "Checks and review" that recomputes each flag straight from the city's service, apart from the snapshot. The pull request says so until it is.
 - A reviewer that reads the built pages.
 - The corrections log, which will be written from the revision notes (step 3 of the road to Version 1).
 
 **What its first run found.** The rebuild first ran on December 1, 2026, when the pull request that added it was merged, because that one added the record. It took 14 minutes and every step was done: the published pull was fetched from the bucket, all 33 editions were built and the site was uploaded under `staging`. The front page, a brief, a receipt, the methods page, the questions page and an older edition were opened there, and each was the page it should be. The run showed one fault, in the site and not in the job: an address the site has no page for was answered with the front page ("The not-found page"). As of December 1 the evening job has not run: its first evening is December 2.
+
+### Each flag, worked out again
+
+Built December 1, 2026: the second code check under "Checks and review". The first, that every way of counting a file gives the same total, is the pull's own ("The one command").
+
+**Why.** An edition is built from a snapshot: one pull of counts for every zip at once, saved, stored in the bucket, fetched, cut at the month and read back. A fault anywhere on that way would put a wrong flag in a pull request, and nothing would notice. So after the editions are built and before a pull request opens, `sazips/recheck.py` asks the city's service again for the counts behind what the newest edition says, runs the same rule on the answers, and sets the two readings beside each other.
+
+**What is worked out again.** The owner chose this on December 1, 2026, from three: only the flags an edition makes; those and every zip's reading on the front page; or every reading on every brief, about 8,000 in October 2026, which is a second pull by another route and several more minutes of load on the city each month. He chose the second.
+
+| Where the site shows it | Worked out again | In October 2026 |
+| --- | --- | --- |
+| The front page | The city's reported crime and every zip's, flagged or not. The page counts the zips that had a normal month, so a flag that should have been made is caught as well as one that should not | The city and 67 zips, 3 of them flagged |
+| A flagged zip's receipt | Every type of offense in the zip, since the receipt names types by their reading | 65 types in 3 zips, 2 of them flagged |
+| A brief | Each flag: a zip's calls, and each kind of call, where the rule says unusually high or low | 3 zips' calls and 24 kinds of call |
+
+That is 160 readings, 32 of them flags, from 95 questions. Three types of offense that the rule flags in October are in zips with no receipt, so no page judges them and they are not among the 32.
+
+- **Each question is about one zip, or about the whole city:** its records month by month over the 14 months the rule reads, and by type of offense or kind of call as well for a receipt or a brief. The pull asks about every zip at once over every month a file holds. A question holds a five-digit zip and nothing else from the tables: no name of a type or a kind is put in one.
+- **The answers are judged with the file's first month as the city gives it now,** not as the snapshot recorded it. A file that no longer holds the month whole, or now starts too late for the rule, stops the check.
+- **A reading comes out one of three ways.** Every count is what the pull holds. Or a count differs and the reading is the same. Or the reading itself differs, whether or not it is a flag: a zip that was inside its usual range and is now above it is said, because the front page counts and lists such zips. The city can change any month at any time, so a count that differs may be the city's doing since the pull.
+- **It changes nothing:** not a number, a sentence or a flag. The pages and the record stay the pull's. Its report is fixed lines filled with its figures, as the comparison's is.
+
+**What the job does with it** ("The month's edition"). With no check there is no proposal: if the city's service does not answer, the job stops before anything is written and its failure is the owner's to see. When the check runs, its report goes in the pull request under "Each flag, worked out again". A reading that does not hold is the first thing the pull request says, and the proposal still opens: the owner decides, and a proposal he closes is made again the next evening from that day's pull.
+
+**By hand:** `python -m sazips.recheck <snapshot> [--month <YYYY-MM>]` prints the report. It ends with 0 when every reading holds, 1 when one does not, and 2 when it could not be run.
+
+Every limit, and its reason:
+
+| What is not worked out again | Why |
+| --- | --- |
+| On a brief, a zip's calls or a kind of call that the edition does not flag | The owner's choice above: it would be a second pull. A flag a brief should have made is not caught by this check. The pull request says so each time |
+| Any edition but the newest | An older edition was the newest once. The 33 editions built before this check existed were never checked this way |
+| The waits and the call outcomes on a brief | Neither is a flag: the rule does not judge them |
+
+**Tried against the city's service on December 2, 2026.** The city's open-data site was down on December 1 ("The daily watch"), the day the check was built, so it first ran only against a stand-in that holds what a pull holds. The site was answering again the next morning, and the check was run for real on the October 2026 edition, built from the pull of November 29: 160 readings from 95 questions, in 56 seconds. The city's firewall refused none of them. All 32 flags held, every reading was what the edition says, and every count was what the pull holds.
 
 ### The rules engine
 
@@ -1221,6 +1255,8 @@ Decided November 25, 2026. Nothing in this list can change a number, a sentence 
 2. **One reviewer agent reads the monthly pull request.** It is an AI model with no memory of how the month was produced. It reports sentences that do not match their numbers, wording that ranks zips or calls a place safe or dangerous, and flags that look like a fault in the data rather than a change in the zip.
 3. **The owner decides.** The reviewer's report is advice, and only the owner merges.
 
+Both code checks are built. The pull checks every table against the others and against the records each file holds (How it runs, "The one command"), and each flag is worked out again from the city's service before a month is proposed (How it runs, "Each flag, worked out again"), since December 1, 2026. The reviewer agent is not built.
+
 This does not settle whether summary sentences are templated or model-written, which is still an open question.
 
 ## Trust and corrections
@@ -1314,7 +1350,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | Step | What is in it | Why here |
 | --- | --- | --- |
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
-| 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. Still to build: the check that recomputes each flag from the city's service | The quiet period starts with the first edition published this way |
+| 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. The check that works each flag out again from the city's service was built on December 1 too ("Each flag, worked out again") | The quiet period starts with the first edition published this way |
 | 3. The missing pages | About and the list of every zip, both built December 1, 2026 (How it runs, "The About page" and "The list of every zip"); the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
 | 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. Then share, through the channels above | Last |

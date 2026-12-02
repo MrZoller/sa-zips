@@ -13,13 +13,16 @@ To propose a pull it:
 
 1. fetches the published pull from the bucket and sets the two beside each other (sazips/compare.py),
 2. builds every edition from the new pull, and proposes nothing if one cannot be built,
-3. writes the change to `published/site.toml` and the revision note, `published/revisions/<day>.json`, in the
+3. works the newest edition's flags out again straight from the city's service (sazips/recheck.py), and proposes
+   nothing if that cannot be done. What the check finds goes in the pull request, first if a reading does not hold,
+4. writes the change to `published/site.toml` and the revision note, `published/revisions/<day>.json`, in the
    repository's working tree, for the job to commit on a branch of its own,
-4. writes what the job needs under `--notes`: `proposal.json`, the pull request's `body.md`, the commit's message, and
-   the full list of changed counts.
+5. writes what the job needs under `--notes`: `proposal.json`, the pull request's `body.md`, the commit's message,
+   the check's report and the full list of changed counts.
 
-It words the pull request from the front page's own sentences and the comparison's own report. It opens nothing and
-publishes nothing: the job does the first (.github/workflows/edition.yml) and merging does the second.
+It words the pull request from the front page's own sentences, the comparison's own report and the check's own
+report. It opens nothing and publishes nothing: the job does the first (.github/workflows/edition.yml) and merging
+does the second.
 """
 
 from __future__ import annotations
@@ -30,7 +33,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import compare, counts as counts_module, edition, job, months, pull, rules, sentences, store
+from . import compare, counts as counts_module, edition, job, months, pull, recheck, rules, sentences, store
 from .published import RECORD, REVISIONS, Published, RecordError
 from .snapshot import Snapshot, SnapshotError
 
@@ -73,13 +76,19 @@ def the_month(new: Snapshot, month: str, words: sentences.Words) -> list:
     return lines
 
 
-def body(before: Published, new: Snapshot, added: list, comparison: compare.Comparison, built: int, words: sentences.Words) -> str:
+def body(before: Published, new: Snapshot, added: list, comparison: compare.Comparison, built: int, words: sentences.Words,
+         checked: recheck.Result) -> str:
     month = new.newest
     name = f"{words.month(month)} {months.split(month)[0]}"
     reason = (f"The city's files now hold {' and '.join(f'{words.month(m)} {months.split(m)[0]}' for m in added)} whole."
               if added else "The pull adds no month. This was asked for by hand.")
     last_day = f"{month}-{months.days_in(month):02d}"
+    lost = len(checked.lost)
+    # A reading that does not hold is the first thing the pull request says.
+    warning = [f"**Look before merging.** Worked out again from the city's service, {recheck.many(lost, 'reading is', 'readings are')} "
+               f"not what this edition says. {'It is' if lost == 1 else 'They are'} listed under \"Each flag, worked out again\".", ""] if lost else []
     lines = [
+        *warning,
         sentences.dates(words, last_day, new.pulled)[0].text, "",
         f"This proposes building the site from the pull of {words.day(new.pulled)} in place of the pull of {words.day(before.snapshot)}. {reason}", "",
         "Merging rebuilds the site from that pull. Until launch the rebuilt site goes to a preview address and not to sazips.com.", "",
@@ -90,12 +99,18 @@ def body(before: Published, new: Snapshot, added: list, comparison: compare.Comp
         "```text", compare.report(comparison).rstrip("\n"), "```", "",
         f"The summary is in `{(REVISIONS / (new.pulled + '.json')).as_posix()}`. The full list of changed counts can be made again from the two pulls, "
         "which the bucket keeps: `python -m sazips.compare`.", "",
+        "## Each flag, worked out again", "",
+        f"After the edition was built, the city's service was asked again for the counts behind what {name} says, one zip at a time, "
+        "and the same rule was run on its answers.", "",
+        "```text", recheck.report(checked).rstrip("\n"), "```", "",
         "## Checked before this was opened", "",
         "- The tests passed in the run that opened this.",
         "- Every table of the pull agrees with the others and with the records each of the city's files holds.",
-        f"- All {built} editions were built from this pull.", "",
+        f"- All {built} editions were built from this pull.",
+        f"- {name}'s flags were worked out again straight from the city's service, as set out above.", "",
         "## Not checked", "",
-        "- No flag was recomputed straight from the city's service. That check is not built.",
+        "- On a brief, only the flags were worked out again. A zip's calls or a kind of call that the edition does not flag was not.",
+        "- No edition before this one was worked out again.",
         "- No reviewer has read the built pages.", "",
     ]
     return "\n".join(lines)
@@ -141,6 +156,10 @@ def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, force
         raise MonthlyError(f"{len(failed)} of {len(new.editions)} editions could not be built from the pull of {new.pulled}: {', '.join(failed)}. Nothing is proposed.")
 
     month, after = new.newest, Published(new.pulled, new.newest)
+    try:        # before anything is written: with no check there is no proposal
+        checked = recheck.check(new, month, ask, say=say)
+    except (recheck.RecheckError, pull.PullError) as error:
+        raise MonthlyError(f"the {month} edition could not be worked out again from the city's service: {error}. Nothing is proposed.") from None
     name = f"{words.month(month)} {months.split(month)[0]}"
     title = f"The {name} edition" if added else f"{name}, rebuilt from the pull of {words.day(new.pulled)}"
     note = REVISIONS / f"{new.pulled}.json"
@@ -148,7 +167,8 @@ def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, force
     (repo / note).parent.mkdir(parents=True, exist_ok=True)
     (repo / note).write_text(json.dumps(compare.summary(comparison), indent=2) + "\n", encoding="utf-8")
     compare.write(comparison, notes)       # the full list of changed counts, beside a copy of the summary
-    (notes / "body.md").write_text(body(before, new, added, comparison, len(new.editions), words), encoding="utf-8")
+    (notes / "body.md").write_text(body(before, new, added, comparison, len(new.editions), words, checked), encoding="utf-8")
+    (notes / "recheck.txt").write_text(recheck.report(checked), encoding="utf-8")
     (notes / "commit.txt").write_text(
         f"{title}\n\nBuild the site from the city's files as pulled on {new.pulled}, in place of the pull of {before.snapshot}.\n"
         f"The revision note is {note.as_posix()}.\n", encoding="utf-8")
@@ -157,6 +177,7 @@ def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, force
         "new_months": added, "title": title, "branch": branch(month, new.pulled), "preview": preview(month),
         "files": [RECORD.as_posix(), note.as_posix()], "editions": len(new.editions),
         "counts_changed": sum(len(table.changed) for table in comparison.tables), "verdicts_changed": len(comparison.moved),
+        "rechecked": recheck.summary(checked),
         "why": f"{title}: the pull of {new.pulled} is proposed in place of the pull of {before.snapshot}.",
     })
 
@@ -169,7 +190,8 @@ def main(argv=None) -> int:
     parser.add_argument("--notes", required=True, help="where to write proposal.json, the pull request's body and the commit's message")
     parser.add_argument("--repo", default=".", help="the repository's working tree (default: here)")
     parser.add_argument("--bucket", default=store.BUCKET, metavar="NAME", help=f"the bucket's name (default: {store.BUCKET})")
-    parser.add_argument("--day", help="propose the snapshot stored for this day, YYYY-MM-DD, and ask the city nothing (default: today's)")
+    parser.add_argument("--day", help="propose the snapshot stored for this day, YYYY-MM-DD. The city is asked only for the check of the "
+                                      "edition's flags (default: today's pull)")
     parser.add_argument("--even-without-a-new-month", action="store_true", dest="forced",
                         help="propose the pull even when it adds no month. By hand only: the site is a monthly edition")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")

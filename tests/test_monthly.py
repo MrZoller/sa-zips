@@ -1,7 +1,8 @@
 """Proposing the month (sazips/monthly.py).
 
 No test reaches the bucket, asks the city anything, or opens a pull request. The bucket is the shelf in memory from
-tests/test_store.py, and the pulls are put together from the pinned tables, cut at one month or another.
+tests/test_store.py, and the pulls are put together from the pinned tables, cut at one month or another. The city's
+service is the stand-in from tests/test_recheck.py: it holds what the day's pull holds, unless a test changes it.
 """
 
 import contextlib
@@ -12,9 +13,10 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sazips import compare, job, monthly, months, pull, store
+from sazips import compare, job, monthly, months, pull, recheck, store
 from sazips.snapshot import Snapshot
 from tests import test_job
+from tests.test_recheck import Tables
 from tests.test_store import Shelf, never
 
 REPO = Path(__file__).parent.parent
@@ -77,7 +79,8 @@ class Proposing(unittest.TestCase):
         cls.half = pinned_through(pulls / "2026-11-03", "2026-09", "2026-11-03", offenses_last="2026-10-31")     # only one file has October
         cls.revised = pinned_through(pulls / "2026-11-26", "2026-10", "2026-11-26", more={("78216", "2026-09"): 63})
         cls.august = pinned_through(pulls / "2026-09-20", "2026-08", "2026-09-20")
-        for snapshot in (cls.september, cls.october, cls.half, cls.revised, cls.august):
+        cls.pulls = {snapshot.pulled: snapshot for snapshot in (cls.september, cls.october, cls.half, cls.revised, cls.august)}
+        for snapshot in cls.pulls.values():
             store.keep(cls.shelf, snapshot.folder, quiet)
 
     def setUp(self):
@@ -95,7 +98,9 @@ class Proposing(unittest.TestCase):
         (self.repo / monthly.RECORD).write_text(monthly.Published(snapshot, newest).text())
 
     def propose(self, day, **options):
-        return monthly.propose(self.repo, Path(self.work.name) / "snapshots", self.shelf, never, Path(self.work.name) / "site", self.notes,
+        """Propose the pull of `day`. The city holds what that pull holds, unless a test hands in a city that has changed since."""
+        self.city = options.pop("city", None) or Tables(self.pulls[day or "2026-11-25"])
+        return monthly.propose(self.repo, Path(self.work.name) / "snapshots", self.shelf, self.city.ask, Path(self.work.name) / "site", self.notes,
                                day=day, say=options.pop("say", quiet), **options)
 
     def record(self):
@@ -129,7 +134,65 @@ class Proposing(unittest.TestCase):
         self.assertIn("Until launch the rebuilt site goes to a preview address and not to sazips.com.", body)
         self.assertEqual(body.count(monthly.PREVIEW_MARK), 1)
         self.assertIn("- All 33 editions were built from this pull.", body)
-        self.assertIn("- No flag was recomputed straight from the city's service. That check is not built.", body)
+        self.assertIn("- October 2026's flags were worked out again straight from the city's service, as set out above.", body)
+        self.assertNotIn("That check is not built", body)
+
+    def test_the_editions_flags_are_worked_out_again_from_the_citys_service_before_anything_is_written(self):
+        result = self.propose("2026-11-25")
+        checked = recheck.check(self.october, "2026-10", Tables(self.october).ask, today=lambda: "2026-11-25")
+        body = (self.notes / "body.md").read_text()
+        self.assertIn("## Each flag, worked out again\n\nAfter the edition was built, the city's service was asked again for the counts behind "
+                      "what October 2026 says, one zip at a time, and the same rule was run on its answers.\n\n```text\n", body)
+        self.assertIn("The edition makes 8 flags among these readings. All 8 hold.\nEvery reading is what the edition says.\n"
+                      "Every count is what the pull holds.\n```", body)
+        self.assertEqual((self.notes / "recheck.txt").read_text().splitlines()[1:], recheck.report(checked).splitlines()[1:])
+        self.assertFalse(body.startswith("**Look before merging.**"))
+        said = result["rechecked"]
+        self.assertEqual((said["month"], said["pulled"], said["holds"], said["flags"], said["counts_differ"], said["not_holding"]),
+                         ("2026-10", "2026-11-25", True, 8, 0, []))
+        self.assertEqual(said["questions"], len(self.city.asked))
+        self.assertGreater(said["questions"], 70)
+        # It says what was not worked out again, every time.
+        self.assertIn("- On a brief, only the flags were worked out again. A zip's calls or a kind of call that the edition does not flag was not.", body)
+
+    def test_a_flag_that_does_not_hold_is_the_first_thing_the_pull_request_says(self):
+        # Between the pull and the check the city adds a hundred offenses to 78216's October: it is no longer unusually low.
+        city = Tables(self.october)
+        city.add("offenses", "78216", "2026-10", 100)
+        result = self.propose("2026-11-25", city=city)
+        self.assertTrue(result["propose"])                         # it is still proposed: the owner decides, and can close it
+        body = (self.notes / "body.md").read_text()
+        self.assertTrue(body.startswith("**Look before merging.** Worked out again from the city's service, 1 reading is not what this edition says. "
+                                        "It is listed under \"Each flag, worked out again\".\n\nRecords through October 31, 2026"))
+        self.assertIn("1 reading is not what the edition says:\n  zip 78216, reported crime: unusually low in the edition, inside its usual range "
+                      "by the city's answer. 2026-10, 411 in the pull and 511 now.\n", body)
+        self.assertEqual((result["rechecked"]["holds"], [(x["zip"], x["edition"], x["city"]) for x in result["rechecked"]["not_holding"]]),
+                         (False, [("78216", "low", "inside")]))
+        # The pages and the record are the pull's all the same: the check changes no number, sentence or flag.
+        self.assertIn("- **78216**: 411. Usual range 443 to 583. September was below its range too.", body)
+        self.assertEqual(self.record(), monthly.Published("2026-11-25", "2026-10"))
+
+    def test_nothing_is_proposed_when_the_check_cannot_be_run(self):
+        city = Tables(self.october)
+        city.down = True
+        with self.assertRaisesRegex(monthly.MonthlyError, "the 2026-10 edition could not be worked out again from the city's service: "
+                                                          "the city's service did not answer after 3 tries: made up. Nothing is proposed."):
+            self.propose("2026-11-25", city=city)
+        self.assertEqual(self.record(), monthly.Published("2026-10-28", "2026-09"))
+        self.assertFalse((self.repo / monthly.REVISIONS).exists())
+        self.assertFalse((self.notes / "proposal.json").exists())
+        self.assertFalse((self.notes / "body.md").exists())
+        self.assertEqual(self.built, months.span("2024-02", "2026-10"))        # the editions were built first, and the check came after
+        # The same when the city's file no longer holds the month whole.
+        city = Tables(self.october)
+        city.files["offenses"]["last"] = "2026-10-29"
+        with self.assertRaisesRegex(monthly.MonthlyError, "it no longer holds 2026-10 whole.*Nothing is proposed"):
+            self.propose("2026-11-25", city=city)
+
+    def test_the_city_is_asked_nothing_when_nothing_is_proposed(self):
+        for day, forced in (("2026-11-03", False), ("2026-10-28", False), ("2026-10-28", True)):
+            self.assertFalse(self.propose(day, forced=forced)["propose"])
+            self.assertEqual(self.city.asked, [])
 
     def test_the_revision_note_is_the_comparison_with_the_pull_the_site_was_built_from(self):
         self.propose("2026-11-25")
@@ -170,6 +233,7 @@ class Proposing(unittest.TestCase):
         result = self.propose("2026-11-03", forced=True)
         self.assertEqual((result["propose"], result["edition"], result["new_months"], result["title"], result["branch"]),
                          (True, "2026-09", [], "September 2026, rebuilt from the pull of November 3, 2026", "edition/2026-09/2026-11-03"))
+        self.assertEqual((result["rechecked"]["month"], result["rechecked"]["holds"]), ("2026-09", True))     # the edition proposed is the one checked
         self.assertIn("The pull adds no month. This was asked for by hand.", (self.notes / "body.md").read_text())
         self.assertEqual(self.record(), monthly.Published("2026-11-03", "2026-09"))
 
@@ -219,8 +283,9 @@ class Proposing(unittest.TestCase):
 
     def command(self, argv):
         said, failed = io.StringIO(), io.StringIO()
+        city = Tables(self.pulls[argv[argv.index("--day") + 1]])
         with mock.patch.object(store.Bucket, "from_environment", side_effect=lambda name=store.BUCKET: self.shelf), \
-                mock.patch.object(pull, "Service", return_value=mock.Mock(ask=never)), contextlib.redirect_stdout(said), contextlib.redirect_stderr(failed):
+                mock.patch.object(pull, "Service", return_value=mock.Mock(ask=city.ask)), contextlib.redirect_stdout(said), contextlib.redirect_stderr(failed):
             code = monthly.main([str(Path(self.work.name) / "snapshots"), "--repo", str(self.repo), "--out", str(Path(self.work.name) / "site"),
                                  "--notes", str(self.notes), *argv])
         return code, said.getvalue(), failed.getvalue()
