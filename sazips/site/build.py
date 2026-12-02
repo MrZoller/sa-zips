@@ -513,6 +513,9 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "crime": crime, "calls": calls, "waits": waited, "ended": ended, "city": city,
         "look": {"lead": look["lead"].text, "who": look["who"].text, "ai": look["copy"].text, "lookup": LOOKUP, "dashboard": DASHBOARD,
                  "saffe": [{"href": SUBSTATION + SUBSTATIONS[area], "label": label} for area, label in look["saffe"]]},
+        # The key to the marks a reading carries. A reader met the ring first, with nothing to say what it was.
+        "marks": [{"swatch": "high", "label": page["status"]["high"]}, {"swatch": "low", "label": page["status"]["low"]},
+                  {"swatch": "ink", "label": page["marks"]["other"]}, {"swatch": "ring", "label": page["status"]["few"]}],
         "read": [" ".join(line.text for line in group) for group in said["read"]], "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text": sentences.brief_text(words, b, said, address, last_day, pulled), "text_href": f"../{month}.txt",
     }

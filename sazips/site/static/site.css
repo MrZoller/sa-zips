@@ -65,6 +65,8 @@ input::placeholder { color: var(--ink-soft); opacity: 1; }
 .map img { width: 100%; height: auto; display: block; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .legend span { display: flex; align-items: center; gap: 6px; }
+.legend.marks { padding: 2px 0 4px; }
+.legend.marks .swatch { flex: none; }
 .swatch { width: 11px; height: 11px; box-sizing: border-box; }
 .swatch.high { border-radius: 50%; background: var(--red); }
 .swatch.low { background: var(--navy); }
