@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sazips import areas, counts, rules, sentences
+from sazips import areas, counts, coverage, edition, rules, sentences
 from sazips.site import build, maps
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -70,11 +70,52 @@ class October2026(unittest.TestCase):
 
     def test_the_map(self):
         self.assertEqual(self.page["map"]["alt"], "Map of San Antonio zip codes. Unusually high: 78235. Unusually low: 78216 and 78240. The other 48 are normal.")
-        self.assertEqual([item["label"] for item in self.page["legend"]], ["Unusually high", "Unusually low", "Normal"])
+        self.assertEqual([item["label"] for item in self.page["legend"]], ["Unusually high", "Unusually low", "Normal", "Too few to judge"])
         svg = self.page["map"]["svg"]
         # Two zips filled navy; 78235 filled red, and small enough to get a red marker beside its name as well.
-        self.assertEqual((svg.count("<path"), svg.count('fill="#1E3A5F"'), svg.count('fill="#C8321A"')), (51, 2, 2))
+        self.assertEqual((svg.count("<path"), svg.count('fill="#1E3A5F"'), svg.count('fill="#C8321A"')), (61, 2, 2))
         self.assertEqual(re.findall(r">(\d{5})</text>", svg), ["78216", "78235", "78240"])
+
+    def test_a_zip_too_few_to_judge_is_outlined_on_the_map_and_the_legend_says_so(self):
+        # The map had holes where a zip with a brief was left off: Fort Sam Houston's 78234 in the middle of the city. The
+        # owner asked what they were on December 1, 2026. Every zip with a brief is drawn now, and one the month does
+        # not judge is the color of the page inside its outline.
+        shapes, svg = maps.load_shapes(), self.page["map"]["svg"]
+        self.assertEqual(sorted(shapes["zips"]), sorted(coverage.load()))                    # every zip with a brief, and no other
+        ed = edition.build(OFFENSES, "2026-10")
+        few = sorted(set(shapes["zips"]) - set(ed.judged))
+        self.assertEqual(few, ["78234", "78236", "78239", "78243", "78255", "78260", "78261", "78263", "78264", "78266"])
+        fills = re.findall(r'<path d="([^"]+)" fill="(#[0-9A-F]{6})"', svg)
+        self.assertEqual([fill for _, fill in fills].count(maps.PAPER), 10)
+        self.assertEqual({path for path, fill in fills if fill == maps.PAPER}, {shapes["zips"][z]["path"] for z in few})
+        self.assertEqual([fill for _, fill in fills[:10]], [maps.PAPER] * 10)                # drawn first, under their neighbors' outlines
+        self.assertIn(fills[-1][1], maps.COLORS.values())                                    # and a flagged zip is still drawn last
+        self.assertEqual(self.page["legend"][-1], {"swatch": "few", "label": "Too few to judge"})
+        self.assertIn(".swatch.few { background: var(--paper); border: 1px solid var(--ink); }", (build.HERE / "static" / "site.css").read_text())
+
+    def test_the_map_keeps_the_frame_of_the_zips_usually_judged(self):
+        # The ten others are large and mostly outside San Antonio. Framing the map to hold them whole would shrink the
+        # city by a quarter, so the frame stays the 51's and a zip past its edge is cut there. The owner chose that.
+        shapes = maps.load_shapes()
+        self.assertEqual((shapes["width"], shapes["height"]), (318, 282))
+        self.assertEqual(shapes["frame"], sorted(edition.build(OFFENSES, "2026-10").judged))     # the 51 judged in October 2026
+        spans = {}
+        for zip_code, shape in shapes["zips"].items():
+            numbers = [float(n) for n in re.findall(r"-?\d+\.?\d*", shape["path"])]
+            spans[zip_code] = (min(numbers[0::2]), max(numbers[0::2]), min(numbers[1::2]), max(numbers[1::2]))
+        inside = lambda box: box[0] >= 0 and box[1] <= shapes["width"] and box[2] >= 0 and box[3] <= shapes["height"]
+        judged = edition.build(OFFENSES, "2026-10").judged
+        self.assertTrue(all(inside(spans[z]) for z in judged))
+        self.assertEqual(sorted(z for z in spans if not inside(spans[z])), ["78260", "78261", "78264", "78266"])
+
+    def test_a_small_zip_judged_in_one_month_is_filled_that_month(self):
+        # 78255 is too few to judge in most months and was judged in July 2024: that month it is drawn as the judged zips are.
+        then = build.front_context(OFFENSES, AREAS, "2024-07", PULLED, WORDS)
+        shape = maps.load_shapes()["zips"]["78255"]["path"]
+        self.assertIn("78255", edition.build(OFFENSES, "2024-07").judged)
+        self.assertIn(f'<path d="{shape}" fill="{maps.FILL}"', then["map"]["svg"])
+        self.assertIn(f'<path d="{shape}" fill="{maps.PAPER}"', self.page["map"]["svg"])
+        self.assertEqual(then["map"]["svg"].count(f'fill="{maps.PAPER}"'), 9)
 
     def test_the_rows(self):
         groups = {group["label"]: group["rows"] for group in self.page["groups"]}
@@ -122,7 +163,7 @@ class July2026(unittest.TestCase):
             ("78231", "Northwest patrol area", "12"), ("78240", "Northwest patrol area", "284"), ("78259", "North patrol area", "84")])
 
     def test_the_map_and_the_box(self):
-        self.assertEqual([item["label"] for item in self.page["legend"]], ["Outside its usual range in July", "Inside"])
+        self.assertEqual([item["label"] for item in self.page["legend"]], ["Outside its usual range in July", "Inside", "Too few to judge"])
         self.assertEqual(self.page["map"]["svg"].count('r="4.5"'), 5)             # a dot on each zip outside its range
         box = self.page["box"]
         self.assertEqual((box["label"], box["link"], box["bars"], box["href"]), ("How we know · all 51 zips", "See all 51 zips", None, "../2026-07/zips"))
