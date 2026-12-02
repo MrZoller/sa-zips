@@ -15,7 +15,7 @@ Each image is the full page at phone width (390px, shown at 2x).
 | Receipt, 78216 | [receipt-78216.png](screens/receipt-78216.png) | `AlmanacReceipt.dc.html` | Unusually low two months running |
 | Methods | [methods.png](screens/methods.png) | `AlmanacMethods.dc.html` | The names table is partial. The canvas shows at most 8,000 px of a board, and this one is close to that |
 | Questions | [questions.png](screens/questions.png) | `AlmanacFaq.dc.html` | The first eight questions; the headline gives no count |
-| About | [about.png](screens/about.png) | `AlmanacAbout.dc.html` | Contact address and code link are placeholders |
+| About | [about.png](screens/about.png) | `AlmanacAbout.dc.html` | The code link is a placeholder. Built December 1, 2026 |
 | Corrections log | [corrections-log.png](screens/corrections-log.png) | `AlmanacCorrections.dc.html` | Entries are samples; the log starts empty |
 | Share card, brief | [share-card-brief.png](screens/share-card-brief.png) | `AlmanacShareBrief.dc.html` | How a shared link previews |
 | Share card, receipt | [share-card-receipt.png](screens/share-card-receipt.png) | `AlmanacShareReceipt.dc.html` | How a shared link previews |

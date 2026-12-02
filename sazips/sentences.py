@@ -416,6 +416,15 @@ def look_further(words: Words, zip_code: str, areas: list, page: str) -> dict:
             "saffe": [(area, words.raw("look.who.saffe").format(a=name)) for area, name in zip(areas, names)]}
 
 
+MAIL = ("zip", "month", "claim", "page", "ask")     # the lines of the letter a report starts, in order
+
+
+def report_mail(words: Words, zip_code: str, month: str, claim: str, address: str) -> list:
+    """The letter a receipt's "Report a problem" link starts: its subject, then its lines. `claim` is the receipt's headline."""
+    told = {"zip": zip_code, "month": words.month_year(month), "claim": claim, "address": address}
+    return [words.line(f"receipt.report_mail.{key}", **told) for key in ("subject", *MAIL)]
+
+
 def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, address: str) -> str:
     """The receipt as plain text: what its copy button copies, and the file beside the page."""
     t = words.raw("receipt.text")

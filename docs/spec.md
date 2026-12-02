@@ -303,7 +303,7 @@ Every screen of the first version is mocked up but the not-found page, which was
 | Compare | Two or three zips or groups side by side | Not designed |
 | Methods | Every rule, mapping and known limit on one page | Mocked up and built, with every plain name |
 | FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up and built |
-| About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up; the address, chosen since, and the code link are still to go on it |
+| About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up, and built December 1, 2026 with the project's address. The link to the code waits until the code can be read |
 | Corrections log | Corrections, city revisions and rule changes, newest first, each with what was published and what stands now | Mocked up with sample entries |
 | Not found | One sentence that there is no page at the address, and a button to the front page | Built December 1, 2026, with no mockup (How it runs, "The not-found page") |
 
@@ -699,7 +699,7 @@ Built November 25, 2026: a receipt for each zip a month flags on reported offens
 - **Plain names.** Seven offense groups had the site's plain name when this was built, and any other kept the city's own. The table was finished on November 28, 2026: "Plain names", below.
 - **The copy as text.** It is written beside the page, at /78216/2026-10/offenses.txt, and it is what the "Copy this receipt as text" button copies: the claim, the 12 months, the types, what was counted, the rule in one sentence, what to keep in mind, the source and the page's address.
 - **Share and print.** Share opens the phone's share sheet, or copies the link where there is none. Print opens the browser's print dialog, and a first print stylesheet drops the buttons and the navigation.
-- "Report a problem" leads to the About page. The project address was chosen on November 28, 2026, and the About page will carry it when it is built.
+- "Report a problem" starts a letter to the project's address with the zip, the month and the receipt's claim in it, since December 1, 2026 ("The About page"). Until then it led to the About page, which was not built.
 
 Not built yet for receipts: a note on how much of the zip San Antonio police cover, and receipts for calls.
 
@@ -1135,11 +1135,11 @@ What the answers say that the built site does not do yet. None is a decision. Ea
 
 | Answer | It says | Today |
 | --- | --- | --- |
-| 1 and 8 | A link to "About this site", and "the address on the About page" | About is not built. The address, contact@sazips.com, has had its own mailbox since November 30, 2026 |
+| 1 and 8 | A link to "About this site", and "the address on the About page" | True since December 1, 2026: the About page is built and carries contact@sazips.com |
 | 3 | "the corrections log records it", with a link | The corrections log is not built |
 | 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 61 of the 67 zips with offenses on file have one, since nine maps were drawn on November 29, 2026. The Census draws no shape for the other six, so no map can be drawn and they get no brief: the answer is the owner's to reword |
 | 7 | "Every claim has a 'How we know' link" | Only the front page has the link, on each flagged zip. A brief links no receipt, and calls have none |
-| 8 | "use the 'Report a problem' link on any receipt" | A receipt's link reads "Report a problem with this receipt" and opens About |
+| 8 | "use the 'Report a problem' link on any receipt" | A receipt's link reads "Report a problem with this receipt" and, since December 1, 2026, starts a letter to the project's address with the zip, the month and the claim |
 | 7, in a month with no flagged zip | A link to the list of every zip | The list has its address, /2026-10/zips, and is not built |
 
 The last two questions the page raised, settled by the owner on November 29, 2026:
@@ -1148,6 +1148,24 @@ The last two questions the page raised, settled by the owner on November 29, 202
 | --- | --- | --- |
 | How long an answer runs | Answers 4, 5 and 8 have four, five and six sentences, as drafted | Kept. "FAQ" now asks for short answers, two or three sentences where the answer allows |
 | Copies of the page | None | Later, with the text copies and Spanish for the rest of the site. A text copy needs a title line and an address line that are not written |
+
+### The About page
+
+Built December 1, 2026, from its mockup: the first of the missing pages (step 3 of the road to Version 1).
+
+- **One page, at `about/`, written with the site's first page.** It is the site's, not a month's, and it needs no table, so a site never has a first page without it. It has no script.
+- **Every word is the mockup's, and a test holds it so.** The mockup left two things open. The address is filled in: contact@sazips.com, as a link that starts a letter. It is the only address on the page, and a test holds that too. The link to the code is left out until the code can be read, as on the methods page.
+- **It is dated like every page.** The mockup had no dates line. The page and the mockup now carry it at the foot, under "How current this is".
+- **"Report a problem" starts a letter.** The page says the link on a receipt "fills in the zip, the month and the claim for you". That link had opened the About page, which sent a reader in a circle. It now starts a letter to the project's address. Its subject is "A problem with a receipt: 78216, October 2026". It says "Zip: 78216", "Month: October 2026", "The receipt says:" with the receipt's own headline, and "Page:" with its address, then leaves "What looks wrong:" for the reader to finish. The words are in the strings file under `receipt.report_mail`, and the owner approved them in the pull request that added them. Nothing is sent by the site: the letter opens in the reader's own mail, and the reader sends it or does not.
+- **The built page matches its mockup:** the same height at 390 px, and the same words but for the link to the code. Checked at 320 and 360 px as well.
+
+What the page says that the site does not do yet. None is a decision. Each must be true before launch, or its line changes:
+
+| It says | Today |
+| --- | --- |
+| "The rules and the code are public, so anyone can rerun the numbers" | The rules are on the methods page. The repository is private, and the page has no link to the code |
+| "Every fix goes in a public corrections log", with a link | The corrections log is not built. The link opens the not-found page |
+| "Use the 'Report a problem' link on the number's receipt" | Only a flagged zip's reported crime has a receipt. A brief links none, and calls have none |
 
 ### The not-found page
 
@@ -1302,7 +1320,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | --- | --- | --- |
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
 | 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. The check that works each flag out again from the city's service was built on December 1 too ("Each flag, worked out again") | The quiet period starts with the first edition published this way |
-| 3. The missing pages | About, the list of every zip, the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
+| 3. The missing pages | About, built December 1, 2026 (How it runs, "The About page"); the list of every zip, the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
 | 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. Then share, through the channels above | Last |
 

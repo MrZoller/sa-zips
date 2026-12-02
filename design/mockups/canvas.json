@@ -3,7 +3,7 @@
   "boards": {
     "AlmanacAbout.dc.html": {
       "expand": "fill",
-      "h": 1941,
+      "h": 2064,
       "is_interactive": true,
       "page": "almanac",
       "title": "About",
