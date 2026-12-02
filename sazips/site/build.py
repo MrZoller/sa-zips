@@ -259,6 +259,9 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
                 "svg": maps.front_map({z: ed.zips[z].status for z in ed.flagged}, [] if ed.flagged else ed.outside, shapes, few=few)},
         "legend": legend + ([{"swatch": "few", "label": ui["front"]["legend_few"]}] if few else []), "groups": groups, "bar_caption": ui["front"]["bar_caption"].format(month=name),
         "outside": outside, "box": box, "rest": said["rest"].text,
+        # The list of every zip. In a month with no flag the box above is the link to it. In a month with a flag the
+        # box opens a receipt, so the link goes under "Everything else", in the same words.
+        "all_zips": all_zips_link(words, len(ed.judged), month, root) if lead else None,
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
     }
 

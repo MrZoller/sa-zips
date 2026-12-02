@@ -677,13 +677,15 @@ Checked against the mockups, drawn in the same browser at the same width, by `sc
 | October 2026, three flags | Every line the same, less one mockup-only button | The same down to that button, but for the order the map's outlines are drawn in (0.03% of pixels) |
 | July 2026, no flags | Every line the same, less that button, plus the caption under the range bar | The same down to the map |
 
-Three things the page does that the mockups did not settle:
+What the page does that the mockups did not settle:
 
 - **Which receipt the box leads into.** In a month with flags, the "How we know" box shows one flagged zip: the one with the most offenses that month, so the example has the most records behind it. October's is 78216, as on the mockup.
 - **The caption under a range bar.** "The dark band on each bar is the zip's usual range" now appears wherever a row has a bar. The quiet month's mockup had a bar and no caption.
 - **The month picker lists every edition, on every edition.** An edition's tables are cut at its month, so its page cannot see the months after it. The job tells it every edition by name (`--editions`), for the picker and nothing else: the picker is the one place an older edition's page names a later month, and no figure on the page comes from one. Before November 30, 2026 an older edition listed only the months up to its own.
 - **The picker shows the page's own month.** A browser that goes back to a page restores the month last picked on it, so the picker named one month over another month's page, and picking the named month again did nothing. The script now sets the picker to the page's own month whenever the page is shown. Checked in Chrome: newest to March 2025, on to October 2026, then back twice.
 - **Addresses.** A brief is at /78213/2026-10, as set under Agent access. New here: a month's front page at /2026-10/, with the latest month also at the top of the site; a receipt at /78216/2026-10/offenses; and the list of every zip at /2026-10/zips. They are in one place in the code and easy to change.
+
+- **A month with a flag links the list of every zip under "Everything else".** Added December 2, 2026, with the list (How it runs, "The list of every zip"). The mockup has the link too.
 
 Left out on purpose: the mockups' "See an example brief: 78213" button, which was there to move between mockups.
 
@@ -1181,7 +1183,7 @@ Built December 1, 2026, the day the first rebuild showed it was missing.
 - **It names no cause as the cause.** The page is one file. It cannot tell a mistyped address from a zip with no brief or a month before February 2024, so it names the three and claims none. It states no figure.
 - **Every link starts at the top of the site.** Every other page writes its links from where it sits. This one is served at whatever address was asked for, however deep, and a link written that way would open a different place from each. One test holds every link and file the page names to the top of the site, and another follows each into a built site.
 - **It is dated like every page,** with the footer the questions page has: the dates line, the source, whose site it is not, and the links to the other pages.
-- **No mockup.** It is the one screen built without one, from pieces the other screens have: the top strip, a kicker and a headline, the italic line under them, the one solid button and the footer. It was drawn at 320, 360 and 390 px wide from a site served on one machine the way the host serves it (`scripts/serve_site.py`), at wrong addresses of several depths, and its typefaces and styles loaded at every one. Typing a zip with no brief into the front page's box opened it, and its button went back to the front page.
+- **No mockup.** It was the first screen built without one, from pieces the other screens have: the top strip, a kicker and a headline, the italic line under them, the one solid button and the footer. It was drawn at 320, 360 and 390 px wide from a site served on one machine the way the host serves it (`scripts/serve_site.py`), at wrong addresses of several depths, and its typefaces and styles loaded at every one. Typing a zip with no brief into the front page's box opened it, and its button went back to the front page.
 - **The upload script refuses a site without it,** so no upload can go back to answering a wrong address with the first page.
 
 Not decided here:
@@ -1208,10 +1210,10 @@ Built December 1, 2026: the second of the missing pages (step 3 of the road to V
 - **It is dated like every page,** with the front page's "How to read this" and its dates line. Its source line is the front page's without the credit for the map's shapes, because the page draws no map.
 - **Words of its own:** the title and the kicker, "Every zip, October 2026"; the sentence for a zip inside its range; the label "The city's records"; and the source line. They are in the strings file under `ui.zips` and `front.row.inside`, and the owner approved them in the pull request that added the page. A test holds that nothing else on the page is new.
 - **No mockup.** It is the second screen built without one, from pieces the front page and the brief have. It was drawn at 320, 360 and 390 px wide from the snapshot of November 29, 2026: nothing runs past the side of the screen, and every link is at least 44 px tall.
+- **Every month's front page links its list, once.** Decided December 2, 2026, by the owner. In a month with no flagged zip the front page's box is the link, as it was, and the methods page and answer 7 on the questions page link the list too. In a month with a flag the box opens a receipt, so the link is the last line under "Everything else", in the words the box uses: "See all 51 zips". Until then a month with a flag had no link to its list, and October 2026's was reached only by its address. The link was tapped on a touch screen at 320, 360 and 390 px wide and opened the list.
 
 Not decided here:
 
-- **How a reader reaches it in a month with a flag.** The front page links the list only in a month with no flagged zip, from its box, and so do the methods page and answer 7 on the questions page. October 2026 has three flags, so today no page links October's list: it is reached by its address. Whether a front page with flags should link it, and where, is the owner's.
 - **Its copy as text.** A brief and a receipt have one. The list's comes with the copies (step 4).
 - **The Spanish copy.** The Español link opens the not-found page until the Spanish pages are built, as on every page.
 

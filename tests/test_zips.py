@@ -208,6 +208,10 @@ class TheSite(unittest.TestCase):
             self.assertEqual(there, (Path(out) / QUIET / "zips" / "index.html").resolve())
             page = there.read_text()
             self.assertIn("<title>Every zip, July 2026 | SA Zips</title>", page)
+            # A month with a flag links its list too, under "Everything else", and every month's front page links it once.
+            flagged = (Path(out) / MONTH / "index.html").read_text()
+            self.assertEqual(re.findall(r'<a class="text-link[^"]*" href="([^"]+)">See all 51 zips</a>', flagged), ["../2026-10/zips"])
+            self.assertTrue((Path(out) / MONTH / "../2026-10/zips" / "index.html").is_file())
             # Its links to the front page and the site's own files open. The briefs and the two pages built from the call
             # tables are not written here; tests/test_job.py follows the list's links on a whole site.
             at = lambda address: (there.parent / address).resolve()

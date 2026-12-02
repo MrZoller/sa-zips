@@ -157,6 +157,16 @@ class October2026(unittest.TestCase):
         self.assertEqual([b["now"] for b in box["bars"]], [False] * 12 + [True] * 2)
         self.assertEqual(box["bars_label"], "Offenses a day in 78216 over fourteen months. The last two, September and October, are the lowest.")
 
+    def test_a_month_with_a_flag_links_the_list_of_every_zip_under_everything_else(self):
+        # Its box opens a receipt, so without this no page of a month with a flag would link that month's list.
+        # Decided December 2, 2026, by the owner. The words are the ones the box uses in a month with no flag.
+        self.assertEqual(self.page["all_zips"], {"href": "../2026-10/zips", "label": "See all 51 zips"})
+        text = build.render_front(self.page)
+        closing = text[text.index(">Everything else<"):text.index("<footer")]
+        self.assertEqual(re.findall(r'<a class="text-link start" href="([^"]+)">([^<]+)</a>', closing), [("../2026-10/zips", "See all 51 zips")])
+        self.assertLess(closing.index("Pick a zip to see its full brief."), closing.index("See all 51 zips"))    # the section's last line
+        self.assertEqual(text.count("/zips\""), 1)                                # and the page links the list once
+
     def test_the_foot(self):
         self.assertEqual(self.page["dates"][0], "Records through October 31, 2026, as pulled from the city's files on November 24, 2026.")
         self.assertEqual(str(self.page["credit"]), 'A project by <a href="https://zoller.ai">Chris Zoller</a>.')
@@ -184,6 +194,10 @@ class July2026(unittest.TestCase):
         self.assertEqual(self.page["map"]["svg"].count('r="4.5"'), 5)             # a dot on each zip outside its range
         box = self.page["box"]
         self.assertEqual((box["label"], box["link"], box["bars"], box["href"]), ("How we know · all 51 zips", "See all 51 zips", None, "../2026-07/zips"))
+        # The box is this month's link to the list, so "Everything else" does not carry a second one.
+        self.assertIsNone(self.page["all_zips"])
+        text = build.render_front(self.page)
+        self.assertEqual((text.count("See all 51 zips"), text.count("/zips\"")), (1, 1))
 
 
 class January2026(unittest.TestCase):
@@ -331,7 +345,12 @@ class TheFiles(unittest.TestCase):
         for month in months.span(edition.first_judgeable(OFFENSES), OFFENSES.last):
             context = build.front_context(OFFENSES, AREAS, month, PULLED, WORDS)
             self.assertNotIn("{", context["headline"] + context["city"] + context["rest"], month)
-            self.assertIn("</html>", build.render_front(context))
+            text = build.render_front(context)
+            self.assertIn("</html>", text)
+            # Every month's front page links that month's list of every zip, once: from the box in a month with no
+            # flagged zip, and under "Everything else" in a month with one.
+            self.assertEqual(re.findall(r'href="\.\./([^"]+/zips)"', text), [f"{month}/zips"], month)
+            self.assertEqual(context["all_zips"] is None, context["box"]["href"].endswith("/zips"), month)
 
     def test_a_row_opens_a_brief_only_when_the_site_has_it(self):
         # July 2024 flags nothing and lists ten zips outside their usual range. One of them, 78255, is too small to be
