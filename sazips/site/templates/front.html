@@ -80,7 +80,8 @@
 <div class="kicker">{{ ui.front.rest }}</div>
 <p class="body">{{ rest }}</p>
 <p class="body">{{ ui.front.pick }}</p>
-</section>
+{% if all_zips %}<a class="text-link start" href="{{ all_zips.href }}">{{ all_zips.label }}</a>
+{% endif %}</section>
 
 <footer class="footer">
 <div class="kicker">{{ ui.front.read }}</div>
