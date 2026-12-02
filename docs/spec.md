@@ -630,7 +630,7 @@ Every limit, and its reason:
 | Any edition but the newest | An older edition was the newest once. The 33 editions built before this check existed were never checked this way |
 | The waits and the call outcomes on a brief | Neither is a flag: the rule does not judge them |
 
-**Not tried against the city's service yet.** The city's open-data site was down on December 1, 2026 ("The daily watch"), so the check has run only against a stand-in that holds what a pull holds, with the real pull of November 29: 160 readings, all 32 flags held. Its questions use only wording that the pull, or the script that fetched the pinned call tables, has already sent through the city's firewall. It is to be run against the service when it is back, before a month is proposed.
+**Tried against the city's service on December 2, 2026.** The city's open-data site was down on December 1 ("The daily watch"), the day the check was built, so it first ran only against a stand-in that holds what a pull holds. The site was answering again the next morning, and the check was run for real on the October 2026 edition, built from the pull of November 29: 160 readings from 95 questions, in 56 seconds. The city's firewall refused none of them. All 32 flags held, every reading was what the edition says, and every count was what the pull holds.
 
 ### The rules engine
 
