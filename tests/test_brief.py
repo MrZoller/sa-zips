@@ -485,6 +485,33 @@ class Brief78239(unittest.TestCase):
         self.assertEqual([(row["here"], row["city"]) for row in self.page["city"]["rows"]], [("down 10%", "down 5%"), ("up 13%", "down 3%"), ("21:44", "17:34")])
         self.assertEqual(self.page["city"]["said"], "The typical non-emergency wait here is about four minutes longer than the city's.")
 
+    def test_how_to_read_it_starts_with_a_key_to_the_marks(self):
+        # Each reading on a brief has a mark in front of it. On 78239's the first mark a reader meets is the ring before
+        # "too few to judge", with nothing to say what it was: the owner took it for a stray bullet on December 1, 2026.
+        # He chose to keep the marks and give every brief a key, since the other three would want explaining too.
+        key = [{"swatch": "high", "label": "Unusually high"}, {"swatch": "low", "label": "Unusually low"},
+               {"swatch": "ink", "label": "Not flagged"}, {"swatch": "ring", "label": "Too few to judge"}]
+        for zip_code in ("78213", "78239"):
+            self.assertEqual(PAGES[zip_code]["marks"], key)
+            page = build.render_brief(PAGES[zip_code])
+            foot = page[page.index('<footer class="footer"'):]
+            self.assertTrue(foot.split("\n")[1].startswith('<div class="kicker">How to read this</div>'))
+            self.assertEqual(foot.split("\n")[2],
+                             '<div class="legend label marks"><span><span class="swatch high" aria-hidden="true"></span>Unusually high</span>'
+                             '<span><span class="swatch low" aria-hidden="true"></span>Unusually low</span>'
+                             '<span><span class="swatch ink" aria-hidden="true"></span>Not flagged</span>'
+                             '<span><span class="swatch ring" aria-hidden="true"></span>Too few to judge</span></div>')
+        # The key's marks are the ones a status line draws: the same shape and color for each word.
+        css = (build.HERE / "static" / "site.css").read_text()
+        for mark, status in ((".swatch.high { border-radius: 50%; background: var(--red); }", ".status.high::before { border-radius: 50%; background: var(--red); }"),
+                             (".swatch.low { background: var(--navy); }", ".status.low::before { background: var(--navy); }"),
+                             (".swatch.ink { border-radius: 50%; background: var(--ink); }", "border-radius: 50%; background: var(--ink); }"),
+                             (".swatch.ring { border-radius: 50%; border: 2px solid var(--ink); }", ".status.few::before { border-radius: 50%; border: 2px solid var(--ink);")):
+            self.assertIn(mark, css)
+            self.assertIn(status, css)
+        # Three of the four labels are the words a status line says, and the fourth is the only new one.
+        self.assertEqual(WORDS.raw("ui")["brief"]["marks"], {"other": "Not flagged"})
+
     def test_how_to_read_it_starts_with_what_too_few_means(self):
         read = self.page["read"]
         self.assertEqual(read[0], '"Too few to judge" means the zip averages fewer than 30 a month of that measure, so luck alone swings its counts a long way. '

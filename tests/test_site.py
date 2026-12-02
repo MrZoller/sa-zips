@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sazips import areas, counts, rules, sentences
+from sazips import areas, counts, coverage, edition, rules, sentences
 from sazips.site import build, maps
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -70,11 +70,69 @@ class October2026(unittest.TestCase):
 
     def test_the_map(self):
         self.assertEqual(self.page["map"]["alt"], "Map of San Antonio zip codes. Unusually high: 78235. Unusually low: 78216 and 78240. The other 48 are normal.")
-        self.assertEqual([item["label"] for item in self.page["legend"]], ["Unusually high", "Unusually low", "Normal"])
+        self.assertEqual([item["label"] for item in self.page["legend"]], ["Unusually high", "Unusually low", "Normal", "Too few to judge"])
         svg = self.page["map"]["svg"]
         # Two zips filled navy; 78235 filled red, and small enough to get a red marker beside its name as well.
-        self.assertEqual((svg.count("<path"), svg.count('fill="#1E3A5F"'), svg.count('fill="#C8321A"')), (51, 2, 2))
+        self.assertEqual((svg.count("<path"), svg.count('fill="#1E3A5F"'), svg.count('fill="#C8321A"')), (61, 2, 2))
         self.assertEqual(re.findall(r">(\d{5})</text>", svg), ["78216", "78235", "78240"])
+
+    def test_a_zip_too_few_to_judge_is_outlined_on_the_map_and_the_legend_says_so(self):
+        # The map had holes where a zip with a brief was left off: 78234, for one, in the middle of the city. The
+        # owner asked what they were on December 1, 2026. Every zip with a brief is drawn now, and one the month does
+        # not judge is the color of the page inside its outline.
+        shapes, svg = maps.load_shapes(), self.page["map"]["svg"]
+        self.assertEqual(sorted(shapes["zips"]), sorted(coverage.load()))                    # every zip with a brief, and no other
+        ed = edition.build(OFFENSES, "2026-10")
+        few = sorted(set(shapes["zips"]) - set(ed.judged))
+        self.assertEqual(few, ["78234", "78236", "78239", "78243", "78255", "78260", "78261", "78263", "78264", "78266"])
+        fills = re.findall(r'<path d="([^"]+)" fill="(#[0-9A-F]{6})"', svg)
+        self.assertEqual([fill for _, fill in fills].count(maps.PAPER), 10)
+        self.assertEqual({path for path, fill in fills if fill == maps.PAPER}, {shapes["zips"][z]["path"] for z in few})
+        self.assertEqual([fill for _, fill in fills[:10]], [maps.PAPER] * 10)                # drawn first, under their neighbors' outlines
+        self.assertIn(fills[-1][1], maps.COLORS.values())                                    # and a flagged zip is still drawn last
+        self.assertEqual(self.page["legend"][-1], {"swatch": "few", "label": "Too few to judge"})
+        self.assertIn(".swatch.few { background: var(--paper); border: 1px solid var(--ink); }", (build.HERE / "static" / "site.css").read_text())
+
+    def test_the_map_keeps_the_frame_of_the_zips_usually_judged(self):
+        # The ten others are large and mostly outside San Antonio. Framing the map to hold them whole would shrink the
+        # city by a quarter, so the frame stays the 51's and a zip past its edge is cut there. The owner chose that.
+        shapes = maps.load_shapes()
+        self.assertEqual((shapes["width"], shapes["height"]), (318, 282))
+        self.assertEqual(shapes["frame"], sorted(edition.build(OFFENSES, "2026-10").judged))     # the 51 judged in October 2026
+        spans = {}
+        for zip_code, shape in shapes["zips"].items():
+            numbers = [float(n) for n in re.findall(r"-?\d+\.?\d*", shape["path"])]
+            spans[zip_code] = (min(numbers[0::2]), max(numbers[0::2]), min(numbers[1::2]), max(numbers[1::2]))
+        inside = lambda box: box[0] >= 0 and box[1] <= shapes["width"] and box[2] >= 0 and box[3] <= shapes["height"]
+        judged = edition.build(OFFENSES, "2026-10").judged
+        self.assertTrue(all(inside(spans[z]) for z in judged))
+        self.assertEqual(sorted(z for z in spans if not inside(spans[z])), ["78260", "78261", "78264", "78266"])
+
+    def test_a_small_flagged_zip_gets_a_circle_when_high_and_a_square_when_low(self):
+        # High is a circle and low is a square everywhere, so a flag never rests on its color alone. The marker beside a
+        # small zip's name had been a circle either way, and four editions had drawn a navy one: January 2026 for 78215.
+        then = build.front_context(OFFENSES, AREAS, "2026-01", PULLED, WORDS)["map"]["svg"]
+        self.assertEqual(edition.build(OFFENSES, "2026-01").zips["78215"].status, rules.LOW)
+        self.assertIn(f'<rect x="{round(maps.load_shapes()["zips"]["78215"]["x"] - 6.75, 2)}"', then)
+        self.assertNotIn(f'<circle cx="{maps.load_shapes()["zips"]["78215"]["x"]}"', then)
+        shapes = maps.load_shapes()
+        self.assertLess(shapes["zips"]["78205"]["area"], maps.SMALL)
+        high, low = maps.front_map({"78205": rules.HIGH}), maps.front_map({"78205": rules.LOW})
+        self.assertEqual((high.count("<circle"), high.count("<rect")), (1, 0))
+        self.assertEqual((low.count("<circle"), low.count("<rect")), (0, 1))
+        self.assertIn(f'width="13.5" height="13.5" fill="{maps.COLORS[rules.LOW]}"', low)
+        self.assertIn(f'r="7.5" fill="{maps.COLORS[rules.HIGH]}"', high)
+        big = maps.front_map({"78216": rules.LOW})                 # a zip with room for its name gets no marker
+        self.assertEqual((big.count("<circle"), big.count("<rect")), (0, 0))
+
+    def test_a_small_zip_judged_in_one_month_is_filled_that_month(self):
+        # 78255 is too few to judge in most months and was judged in July 2024: that month it is drawn as the judged zips are.
+        then = build.front_context(OFFENSES, AREAS, "2024-07", PULLED, WORDS)
+        shape = maps.load_shapes()["zips"]["78255"]["path"]
+        self.assertIn("78255", edition.build(OFFENSES, "2024-07").judged)
+        self.assertIn(f'<path d="{shape}" fill="{maps.FILL}"', then["map"]["svg"])
+        self.assertIn(f'<path d="{shape}" fill="{maps.PAPER}"', self.page["map"]["svg"])
+        self.assertEqual(then["map"]["svg"].count(f'fill="{maps.PAPER}"'), 9)
 
     def test_the_rows(self):
         groups = {group["label"]: group["rows"] for group in self.page["groups"]}
@@ -122,7 +180,7 @@ class July2026(unittest.TestCase):
             ("78231", "Northwest patrol area", "12"), ("78240", "Northwest patrol area", "284"), ("78259", "North patrol area", "84")])
 
     def test_the_map_and_the_box(self):
-        self.assertEqual([item["label"] for item in self.page["legend"]], ["Outside its usual range in July", "Inside"])
+        self.assertEqual([item["label"] for item in self.page["legend"]], ["Outside its usual range in July", "Inside", "Too few to judge"])
         self.assertEqual(self.page["map"]["svg"].count('r="4.5"'), 5)             # a dot on each zip outside its range
         box = self.page["box"]
         self.assertEqual((box["label"], box["link"], box["bars"], box["href"]), ("How we know · all 51 zips", "See all 51 zips", None, "../2026-07/zips"))
@@ -293,6 +351,33 @@ class TheFiles(unittest.TestCase):
         flagged = build.render_front(build.front_context(OFFENSES, AREAS, "2026-10", PULLED, WORDS, briefed=[]))
         self.assertEqual(flagged.count('<a class="zip-row'), 3)
         self.assertIn('href="../78216/2026-10/offenses"', flagged)
+
+    def test_the_zip_box_has_a_button_because_a_phones_keypad_for_digits_has_no_key_that_sends_it(self):
+        # Found on a phone on December 1, 2026: the keypad the box brings up has only a key that closes it, so with no
+        # button a reader there had no way to go. The button sends the form, which the page's one script already heeds.
+        text = build.render_front(page("2026-10"))
+        form = text[text.index('<form class="controls"'):text.index("</form>")]
+        self.assertEqual(WORDS.raw("ui")["front"]["go"], "Go")
+        self.assertEqual(re.findall(r"<button[^>]*>([^<]*)</button>", form), ["Go"])
+        self.assertIn('<div class="go"><input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" '
+                      'autocomplete="postal-code" enterkeyhint="go" placeholder="78213"><button type="submit">Go</button></div>', form)
+        self.assertEqual(text.count("<form"), 1)
+        script = (build.HERE / "static" / "site.js").read_text()
+        self.assertIn('form.addEventListener("submit"', script)                 # Enter still sends it, where a keyboard has one
+        for name in ("AlmanacFront", "AlmanacFrontQuiet"):                      # and both mockups show the button
+            mockup = (Path(__file__).parent.parent / "design" / "mockups" / f"{name}.dc.html").read_text()
+            self.assertEqual(len(re.findall(r'id="zipfind-almanac"[^>]*><button type="button"[^>]*>Go</button>', mockup)), 1)
+
+    def test_the_month_picker_and_the_zip_box_stack_on_a_phone_too_narrow_for_the_longest_month(self):
+        # Side by side the picker cut "September 2026" short on every phone narrower than 390 px, and most months at 320.
+        css = (build.HERE / "static" / "site.css").read_text()
+        self.assertIn(".controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));", css)
+        self.assertIn("@media (max-width: 389px) { .controls { grid-template-columns: minmax(0, 1fr); } }", css)
+        at = css.index("@media (max-width: 389px) { .controls")
+        self.assertLess(css.index(".controls { display: grid;"), at)                    # the later rule wins
+        bare = re.sub(r"/\*.*?\*/", "", css[:at], flags=re.S)
+        self.assertEqual(bare.count("{"), bare.count("}"))                               # and it stands on its own, inside no other rule
+        self.assertEqual(max(len(WORDS.month(f"2026-{n:02d}")) for n in range(1, 13)), len("September"))
 
     def test_what_is_written(self):
         with tempfile.TemporaryDirectory() as out:

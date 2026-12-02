@@ -1154,10 +1154,15 @@ title = "SA Zips: San Antonio police data by zip code, {month} {year}"
 month = "Month"
 find = "Find a zip"
 find_example = "78213"
+# The button at the end of the zip box. The keypad a phone shows for digits has no key that sends the box, so the
+# box needs a button of its own. The owner chose it on December 1, 2026.
+go = "Go"
 kicker = "The month at a glance"
 legend_high = "Unusually high"
 legend_low = "Unusually low"
 legend_normal = "Normal"
+# A zip the map outlines and does not fill: it has a brief, and too few offenses on file to judge. The rule's own words.
+legend_few = "Too few to judge"
 legend_outside = "Outside its usual range in {month}"
 legend_inside = "Inside"
 map_caption = "Each zip is judged against its own past year, never against other zips."
@@ -1303,6 +1308,11 @@ neighbor = "The brief for zip {zip}"
 
 # "How to read this": the lines that are the same on every brief. The section on calls says what a call is,
 # so the foot of the page does not; the copy as text carries that line with the figures.
+[ui.brief.marks]
+# The key to the marks, under "How to read this" on every brief. Three of its four labels are the status words above.
+# This is the fourth: the solid black circle in front of a reading that is inside its usual range, or one month outside it.
+other = "Not flagged"
+
 [ui.brief.read]
 call = "A call is a request for police, not a confirmed crime."
 few = "\"Too few to judge\" means the zip averages fewer than 30 a month of that measure, so luck alone swings its counts a long way. It is called out only when a change is more than luck could explain."

@@ -159,6 +159,7 @@
 
 <footer class="footer" data-address="{{ address }}">
 <div class="kicker">{{ ui.brief.how_to_read }}</div>
+<div class="legend label marks">{% for item in marks %}<span><span class="swatch {{ item.swatch }}" aria-hidden="true"></span>{{ item.label }}</span>{% endfor %}</div>
 {% for line in read %}<div>{{ line }}</div>
 {% endfor %}<div class="kicker again">{{ ui.brief.current }}</div>
 {% for line in dates %}<div>{{ line }}</div>

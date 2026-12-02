@@ -26,7 +26,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", TYPES.get(path.suffix, "application/octet-stream"))
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):     # the browser left before the page was sent
+            pass
 
     def do_GET(self):
         address = self.path.split("?")[0].split("#")[0]

@@ -104,19 +104,28 @@ def load_shapes(path: Path = SHAPES) -> dict:
     return json.loads(Path(path).read_text())
 
 
-def front_map(flags: dict, dots: list = (), shapes: dict | None = None) -> str:
-    """The map as SVG text. `flags` maps a zip to HIGH or LOW; `dots` lists zips to mark with a dot."""
+def front_map(flags: dict, dots: list = (), shapes: dict | None = None, few=()) -> str:
+    """The map as SVG text. `flags` maps a zip to HIGH or LOW; `dots` lists zips to mark with a dot; `few` lists the
+    zips too few to judge, which are outlined and left the color of the page.
+
+    The picture is framed by the zips usually judged. A zip drawn beside them can run past its edge, and is cut there."""
     shapes = shapes or load_shapes()
     zips = shapes["zips"]
+    few = set(few) - set(flags)
     out = []
-    # Flagged zips are drawn last, so their outlines sit on top of their neighbors'.
-    for zip_code in sorted(zips, key=lambda z: (z in flags, z)):
-        fill = COLORS.get(flags.get(zip_code), FILL)
+    # The outlined zips are drawn first and the flagged zips last, so a flag's outline sits on top of its neighbors'.
+    for zip_code in sorted(zips, key=lambda z: (z not in few, z in flags, z)):
+        fill = PAPER if zip_code in few else COLORS.get(flags.get(zip_code), FILL)
         out.append(f'<path d="{zips[zip_code]["path"]}" fill="{fill}" stroke="{INK}" stroke-width="0.45" stroke-linejoin="round"/>')
     for zip_code in sorted(z for z in flags if z in zips):
         shape = zips[zip_code]
         if shape["area"] < SMALL:
-            out.append(f'<circle cx="{shape["x"]}" cy="{shape["y"]}" r="7.5" fill="{COLORS[flags[zip_code]]}" stroke="{PAPER}" stroke-width="1.5"/>')
+            # High is a circle and low is a square, so the flag does not rest on its color alone.
+            if flags[zip_code] == rules.LOW:
+                out.append(f'<rect x="{round(shape["x"] - 6.75, 2)}" y="{round(shape["y"] - 6.75, 2)}" width="13.5" height="13.5" '
+                           f'fill="{COLORS[rules.LOW]}" stroke="{PAPER}" stroke-width="1.5"/>')
+            else:
+                out.append(f'<circle cx="{shape["x"]}" cy="{shape["y"]}" r="7.5" fill="{COLORS[flags[zip_code]]}" stroke="{PAPER}" stroke-width="1.5"/>')
             out.append(f'<text x="{shape["x"]}" y="{round(shape["y"] - 12, 1)}" text-anchor="middle" {LABEL}>{zip_code}</text>')
         else:
             out.append(f'<text x="{shape["x"]}" y="{round(shape["y"] + 4, 1)}" text-anchor="middle" {LABEL}>{zip_code}</text>')

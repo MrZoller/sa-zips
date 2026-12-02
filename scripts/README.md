@@ -102,7 +102,7 @@ Three shell scripts that GitHub's jobs run. Their tests run them against stand-i
 | --- | --- | --- |
 | `compare_page.py` | `compare_page.py <built.html> <mockup board> [--without <selector> ...]` | Draws a built page and its mockup 390px wide, compares the words line by line, and writes the two side by side with every differing pixel marked, in `work/compare/`. `--without` takes a part of the mockup that is not built yet off it first |
 | `check_examples.py` | `check_examples.py <built site> <folder>` | Draws the methods page's worked examples for every month the rule can judge, at 320, 360 and 390 px, and reports a label that hangs off its bar or touches the one beside it. The mockup shows one month; the examples move every month. Run it after changing `build.example_bar`, the example's template or its styles. Needs playwright and Chrome via `CHROME=/path`. |
-| `make_zip_shapes.py` | `make_zip_shapes.py <zips.geojson> sazips/site/data/zip_shapes.json` | Turns Census zip shapes, fetched by `fetch_geo.py`, into the small file the front page's map is drawn from |
+| `make_zip_shapes.py` | `make_zip_shapes.py <zips.geojson> sazips/site/data/zip_shapes.json [more.geojson]` | Turns Census zip shapes, fetched by `fetch_geo.py`, into the small file the front page's map is drawn from. The map is framed by the zips in the first file, the 51 judged on reported crime. The zips in a second file are drawn on the same map and may run past its edge: the ten others with a brief |
 
 ## Maps
 
