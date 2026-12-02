@@ -39,6 +39,10 @@ if [ ! -f "$site/index.html" ]; then
   echo "refused: $site holds no index.html, so it is not a built site." >&2
   exit 2
 fi
+if [ ! -f "$site/404.html" ]; then
+  echo "refused: $site holds no 404.html. Without one, Cloudflare answers every wrong address with the first page." >&2
+  exit 2
+fi
 
 # The site is not launched: ask search engines to leave a preview alone.
 printf '/*\n  X-Robots-Tag: noindex\n' > "$site/_headers"

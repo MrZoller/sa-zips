@@ -1603,3 +1603,20 @@ link = "Police Response Dashboard"
 # Every page is dated. Answer 3 says so, and answer 4 states a figure as of a pull.
 current = "How current this is"
 source = "Independent, and not a ranking. Not affiliated with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY."
+
+# ---------------------------------------------------------------- the not-found page
+# What a reader sees at an address the site has no page for: a mistyped address, a zip with no brief typed into the
+# front page's box, a month the site does not have. The page cannot know which, so it says no more than that, and it
+# states no figure. A new or changed word here is the owner's to approve.
+
+[ui.notfound]
+title = "Page not found | SA Zips"
+kicker = "Not found"
+headline = "There is no page at this address."
+lead = "The address may be mistyped, or it may be for a zip code or a month that SA Zips has no page for."
+home = "Go to the front page"
+
+[ui.notfound.foot]
+# Every page is dated, and every page credits the source and says whose site it is not.
+current = "How current this is"
+source = "Independent, and not a ranking. Not affiliated with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY."

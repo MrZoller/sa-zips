@@ -138,6 +138,7 @@ class TheUploadScript(unittest.TestCase):
         for folder in ("bin", "site", "notes"):
             (self.root / folder).mkdir()
         (self.root / "site" / "index.html").write_text("<html></html>")
+        (self.root / "site" / "404.html").write_text("<html></html>")
         (self.root / "site" / "2026-10").mkdir()
         (self.root / "site" / "2026-10" / "index.html").write_text("<html></html>")
         (self.root / "bin" / "npx").write_text(NPX)
@@ -160,7 +161,7 @@ class TheUploadScript(unittest.TestCase):
         self.assertEqual((self.root / "notes" / "addresses.txt").read_text().split(),
                          ["https://abc123.sazips.pages.dev", "https://edition-2026-11.sazips.pages.dev"])
         summary = (self.root / "summary").read_text()
-        self.assertIn("- 3 files in the site. Cloudflare's free plan allows 20,000.", summary)
+        self.assertIn("- 4 files in the site. Cloudflare's free plan allows 20,000.", summary)
         self.assertIn("- https://edition-2026-11.sazips.pages.dev", summary)
 
     def test_the_branch_the_sites_own_address_serves_is_refused_and_nothing_is_run(self):
@@ -179,6 +180,14 @@ class TheUploadScript(unittest.TestCase):
         done, log = self.run_it(str(self.root / "notes"), "preview")
         self.assertEqual((done.returncode, log), (2, []))
         self.assertIn("holds no index.html", done.stderr)
+
+    def test_a_site_with_no_not_found_page_is_refused(self):
+        # Cloudflare answers every wrong address of such a site with its first page, as if the address were right.
+        (self.root / "site" / "404.html").unlink()
+        done, log = self.run_it(str(self.root / "site"), "preview")
+        self.assertEqual((done.returncode, log), (2, []))
+        self.assertIn("holds no 404.html", done.stderr)
+        self.assertFalse((self.root / "site" / "_headers").exists())
 
     def test_the_project_is_made_only_when_it_is_missing(self):
         _, log = self.run_it(str(self.root / "site"), "preview", FAKE_PROJECTS="[]")

@@ -292,7 +292,7 @@ A brief leaves an hour of the day blank when it has too few timed calls for a ty
 
 ## Screens and controls
 
-Every screen of the first version is mocked up. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections. That means every page, with no exceptions: the owner settled it on November 28, 2026, when the methods page and the questions page were built from mockups that had none. Both carry it at the foot, under "How current this is", and About and Corrections get it when they are built.
+Every screen of the first version is mocked up but the not-found page, which was built without one. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections. That means every page, with no exceptions: the owner settled it on November 28, 2026, when the methods page and the questions page were built from mockups that had none. Both carry it at the foot, under "How current this is", as the not-found page does, and About and Corrections get it when they are built.
 
 | Screen | What it holds | Status |
 | --- | --- | --- |
@@ -304,6 +304,7 @@ Every screen of the first version is mocked up. Compare waits for version 1.1. E
 | FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up and built |
 | About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up; the address, chosen since, and the code link are still to go on it |
 | Corrections log | Corrections, city revisions and rule changes, newest first, each with what was published and what stands now | Mocked up with sample entries |
+| Not found | One sentence that there is no page at the address, and a button to the front page | Built December 1, 2026, with no mockup (How it runs, "The not-found page") |
 
 Controls:
 
@@ -544,7 +545,7 @@ A snapshot is about 146 MB. Cloudflare stores the first 10 GB free, which is abo
 2. It builds every edition from it, with the typefaces fetched at the version the names on the maps were measured from. If one edition cannot be built, the job stops and nothing is uploaded.
 3. It uploads the finished folder to Cloudflare Pages as a preview. The run's summary gives the preview's address and the number of files in the site. The tool that uploads is Cloudflare's own, Wrangler, fetched at one exact version because it is handed the upload token.
 
-**It cannot publish.** A Pages project serves one branch at the project's own address, which is where sazips.com will point, and gives an upload to any other branch a preview address. This job uploads under the name `preview` and no other. Every upload goes through one script, `scripts/upload_site.sh`, which refuses the branch the project's own address serves, and tests hold both to that. Anyone who has a preview's address can open it. The upload carries a header that asks search engines not to list it. The upload that publishes belongs to step 2 of the road to Version 1: the job that opens a pull request and publishes when the owner merges. That job is not built.
+**It cannot publish.** A Pages project serves one branch at the project's own address, which is where sazips.com will point, and gives an upload to any other branch a preview address. This job uploads under the name `preview` and no other. Every upload goes through one script, `scripts/upload_site.sh`, which refuses the branch the project's own address serves, and tests hold both to that. Anyone who has a preview's address can open it. The upload carries a header that asks search engines not to list it. The upload that publishes belongs to the rebuild that follows a merge ("The month's edition"), and until launch that one uploads a preview too.
 
 **On a pull request** that changes this job or the store, a short check runs in its place. It asks the bucket whether it holds today's snapshot, asks Cloudflare to list the account's Pages projects, and fetches the typefaces. Either answer from the bucket shows that its key was accepted. The check reads nothing else and changes nothing.
 
@@ -591,7 +592,7 @@ Built December 1, 2026: the job that runs on its own, and the rebuild that follo
 - A reviewer that reads the built pages.
 - The corrections log, which will be written from the revision notes (step 3 of the road to Version 1).
 
-**What its first run found.** It has not run. The pull request that added it also added the record, so merging that one is the first run of the rebuild.
+**What its first run found.** The rebuild first ran on December 1, 2026, when the pull request that added it was merged, because that one added the record. It took 14 minutes and every step was done: the published pull was fetched from the bucket, all 33 editions were built and the site was uploaded under `staging`. The front page, a brief, a receipt, the methods page, the questions page and an older edition were opened there, and each was the page it should be. The run showed one fault, in the site and not in the job: an address the site has no page for was answered with the front page ("The not-found page"). As of December 1 the evening job has not run: its first evening is December 2.
 
 ### The rules engine
 
@@ -1093,7 +1094,7 @@ What the answers say that the built site does not do yet. None is a decision. Ea
 
 | Answer | It says | Today |
 | --- | --- | --- |
-| 1 and 8 | A link to "About this site", and "the address on the About page" | About is not built. The address is chosen, contact@sazips.com, and not set up yet |
+| 1 and 8 | A link to "About this site", and "the address on the About page" | About is not built. The address, contact@sazips.com, has had its own mailbox since November 30, 2026 |
 | 3 | "the corrections log records it", with a link | The corrections log is not built |
 | 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 61 of the 67 zips with offenses on file have one, since nine maps were drawn on November 29, 2026. The Census draws no shape for the other six, so no map can be drawn and they get no brief: the answer is the owner's to reword |
 | 7 | "Every claim has a 'How we know' link" | Only the front page has the link, on each flagged zip. A brief links no receipt, and calls have none |
@@ -1107,6 +1108,27 @@ The last two questions the page raised, settled by the owner on November 29, 202
 | How long an answer runs | Answers 4, 5 and 8 have four, five and six sentences, as drafted | Kept. "FAQ" now asks for short answers, two or three sentences where the answer allows |
 | Copies of the page | None | Later, with the text copies and Spanish for the rest of the site. A text copy needs a title line and an address line that are not written |
 
+### The not-found page
+
+Built December 1, 2026, the day the first rebuild showed it was missing.
+
+**What was wrong.** Cloudflare Pages treats a site with no `404.html` at its top as one page that handles its own addresses: every address the site has no file for is answered with the first page, as if the address were right (Cloudflare's documentation, "Serving Pages"). On the rebuilt site the links to About, Corrections and the Spanish copies each opened October's front page again. So did any zip typed into the front page's box that the site has no brief for. Nothing said the address was wrong.
+
+- **One page, `404.html` at the top of the site.** The host serves it, with "not found", for every address the site has no page for. It is the site's, not a month's: the build writes it with the site's first page, so only with `--latest`, and a site never has one without the other. It has no script.
+- **What it says.** A kicker, "Not found". One sentence: "There is no page at this address." A line under it: "The address may be mistyped, or it may be for a zip code or a month that SA Zips has no page for." One button: "Go to the front page". The words are fixed, under `ui.notfound` in the strings file, and the owner approved them in the pull request that added the page.
+- **It names no cause as the cause.** The page is one file. It cannot tell a mistyped address from a zip with no brief or a month before February 2024, so it names the three and claims none. It states no figure.
+- **Every link starts at the top of the site.** Every other page writes its links from where it sits. This one is served at whatever address was asked for, however deep, and a link written that way would open a different place from each. One test holds every link and file the page names to the top of the site, and another follows each into a built site.
+- **It is dated like every page,** with the footer the questions page has: the dates line, the source, whose site it is not, and the links to the other pages.
+- **No mockup.** It is the one screen built without one, from pieces the other screens have: the top strip, a kicker and a headline, the italic line under them, the one solid button and the footer. It was drawn at 320, 360 and 390 px wide from a site served on one machine the way the host serves it (`scripts/serve_site.py`), at wrong addresses of several depths, and its typefaces and styles loaded at every one. Typing a zip with no brief into the front page's box opened it, and its button went back to the front page.
+- **The upload script refuses a site without it,** so no upload can go back to answering a wrong address with the first page.
+
+Not decided here:
+
+- **What a reader who types a zip with no brief is told.** Today they get this page, which is true and says little. "Search explains coverage" (Coverage) is not built, and which zips get a brief is an open question. A page that says why one zip has no brief would be a new page with words of its own.
+- **The Spanish copy.** The host serves the nearest `404.html` up the tree, so `es/404.html` will answer wrong addresses under `es/` in Spanish. It comes with the Spanish pages. Until then the Español link on this page opens this page, as the one on every page now does.
+
+It adds one file to the site.
+
 ### Built with
 
 Decided November 25, 2026.
@@ -1114,7 +1136,7 @@ Decided November 25, 2026.
 - **Python** for the monthly job and the site build. Pages are plain HTML filled in from Jinja2 templates.
 - **GitHub Actions** runs the daily watch and the monthly job. The code, the mockups and the design system are in the project's GitHub repository, MrZoller/sa-zips.
 - **Cloudflare** hosts the site, on Cloudflare Pages by direct upload: GitHub Actions builds the pages and hands Cloudflare the finished folder. Pages was the owner's choice on November 25, 2026, and he kept it when the account was set up on November 30. By then Cloudflare pointed new projects at Workers, which serves a folder of files the same way under the same free limit. Pages is still supported, and moving later would change only the upload step.
-- **The free plan is enough for now.** It allows 20,000 files per site. The site as built on November 29, 2026 is 4,247 files for 33 editions, and a month adds about 126: a page and a text copy for each of 61 zips, the front page, its mark and the month's receipts. At that rate the limit is about ten years off. An earlier estimate here put the site at about 21,800 files at launch, over the limit from the first day. It counted 79 zips, 46 months and six files for each zip and month. Sixty-one zips have a brief, the history starts in February 2024, and of the six files only the page and its text copy are built. Spanish would about double the count, to roughly 8,300 files and four years of room. A share image for every page as well would make it roughly 12,300 and under two years. The paid tier, from $5 a month for 100,000 files, is for then. Limits as of November 2026.
+- **The free plan is enough for now.** It allows 20,000 files per site. The site as built on November 29, 2026 is 4,247 files for 33 editions, and a month adds about 126: a page and a text copy for each of 61 zips, the front page, its mark and the month's receipts. The not-found page, added December 1, is one more. At that rate the limit is about ten years off. An earlier estimate here put the site at about 21,800 files at launch, over the limit from the first day. It counted 79 zips, 46 months and six files for each zip and month. Sixty-one zips have a brief, the history starts in February 2024, and of the six files only the page and its text copy are built. Spanish would about double the count, to roughly 8,300 files and four years of room. A share image for every page as well would make it roughly 12,300 and under two years. The paid tier, from $5 a month for 100,000 files, is for then. Limits as of November 2026.
 - **Object storage** holds the dated snapshots of the city's files: a bucket in the project's Cloudflare account (How it runs, "The bucket"). They do not go in the repository.
 - **No map library.** Every map is a static image drawn by the monthly job.
 
@@ -1130,6 +1152,8 @@ Running since November 25, 2026. Once a day a job asks the city's service for th
 - It tells the owner through GitHub's own notifications: an issue when a new month appears, an issue when the watch itself fails, and a comment every Monday on one standing issue that says which posted months changed, by how much, and whether the check ran every day. All three are assigned to the owner.
 - Its record of each check is what the month's edition reads every evening to see whether a month is due (How it runs, "The month's edition"). The watch itself starts nothing.
 - It watches totals by zip and month. A record that moves between offense types without changing a zip's monthly total goes unseen until the monthly job's snapshots are compared.
+
+**Its first failed check** was on December 1, 2026, and the fault was neither the watch's nor in the city's files. OpenGov, which hosts the city's open-data site, had an outage across its products from 9:30 that morning. Every address on data.sanantonio.gov answered with the host's status page, a web page where the watch expects data. The check failed after three tries, recorded the failure and opened its issue, as built. A pull tried that evening stopped the same way in half a minute, with nothing written. The outage was still on at 7 that evening. A day without a check leaves a gap in the record and no more: the month's edition reads the newest check that held a reading, and a failed one holds none.
 
 The code is in `watch/`, with its own notes in [`watch/README.md`](../watch/README.md). The record is on the repository's `watch-data` branch, which holds counts only.
 
