@@ -77,7 +77,7 @@ class October2026(unittest.TestCase):
         self.assertEqual(re.findall(r">(\d{5})</text>", svg), ["78216", "78235", "78240"])
 
     def test_a_zip_too_few_to_judge_is_outlined_on_the_map_and_the_legend_says_so(self):
-        # The map had holes where a zip with a brief was left off: Fort Sam Houston's 78234 in the middle of the city. The
+        # The map had holes where a zip with a brief was left off: 78234, for one, in the middle of the city. The
         # owner asked what they were on December 1, 2026. Every zip with a brief is drawn now, and one the month does
         # not judge is the color of the page inside its outline.
         shapes, svg = maps.load_shapes(), self.page["map"]["svg"]
