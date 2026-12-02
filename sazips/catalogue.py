@@ -53,6 +53,7 @@ SECTIONS = [
     ("receipt.counted.", "Receipt: what was counted"),
     ("receipt.source.", "Receipt: the source"),
     ("receipt.mind.", "Receipt: keep in mind"),
+    ("receipt.report_mail.", "Receipt: the letter that \"Report a problem\" starts"),
     ("receipt.foot.", "Receipt: the foot of the page"),
     ("look.", "Look further, on a brief or a receipt"),
     ("brief.map.", "Brief: the map, in words and under it"),
@@ -167,6 +168,12 @@ WHEN.update({
     "receipt.counted.per_day": "On every receipt.",
     "receipt.counted.reports": "When the number of police reports behind the month is known.",
     "receipt.source.credit": "On every receipt.",
+    "receipt.report_mail.subject": "The subject of the letter a receipt's \"Report a problem\" link starts.",
+    "receipt.report_mail.zip": "The letter's first line.",
+    "receipt.report_mail.month": "Its second.",
+    "receipt.report_mail.claim": "Its third: the receipt's own headline.",
+    "receipt.report_mail.page": "Its fourth: the receipt's address.",
+    "receipt.report_mail.ask": "Its last, after a blank line, for the reader to finish.",
     "receipt.source.open": "On the button that opens the two months' records at the city.",
     "receipt.mind.changes": "On every receipt, last.",
     "receipt.foot.computed": "On every receipt.",
@@ -422,8 +429,10 @@ def examples(words: sentences.Words) -> dict:
             mine = [(name, rules.judge(series, month, offenses.first)) for (z, name), series in sorted(types.items()) if z == zip_code]
             if mine:
                 verdict = rules.judge(offenses.by_zip[zip_code], month, offenses.first)
-                for value in sentences.receipt(words, zip_code, verdict, offenses.by_zip[zip_code], offenses.first, mine,
-                                               reports.get((zip_code, month)), PULLED).values():
+                said = sentences.receipt(words, zip_code, verdict, offenses.by_zip[zip_code], offenses.first, mine,
+                                         reports.get((zip_code, month)), PULLED)
+                letter = sentences.report_mail(words, zip_code, month, said["headline"].text, f"https://sazips.com/{zip_code}/{month}/offenses")
+                for value in [*said.values(), letter]:
                     for line in value if isinstance(value, list) else [value]:
                         if isinstance(line, sentences.Line):
                             keep(line, f"{zip_code}, {months.name(month)}")

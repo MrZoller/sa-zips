@@ -82,6 +82,7 @@ input::placeholder { color: var(--ink-soft); opacity: 1; }
 .group { display: flex; align-items: center; gap: 10px; }
 .group + .zip-row, .rows > .group { margin: 0; }
 .group.next { padding-top: 8px; }
+h2.group { margin: 0; }
 .rule { flex: 1; border-top: 1px solid var(--ink); }
 .zip-row { display: flex; flex-direction: column; gap: 10px; padding: 14px 0; text-decoration: none; color: var(--ink); }
 .zip-row.divided { border-bottom: 1px solid var(--hairline); }

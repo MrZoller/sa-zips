@@ -57,6 +57,7 @@ QUERY = "https://data.sanantonio.gov/api/3/action/datastore_search_sql?sql="
 DATASET = "https://data.sanantonio.gov/dataset/sapd-offenses"
 CALLS_DATASET = "https://data.sanantonio.gov/dataset/sapd-calls-for-service"
 OPEN_DATA = "https://data.sanantonio.gov/"
+CONTACT = "contact@sazips.com"      # the project's address: the only one on the site, and never a person's own
 CODE = None        # where the code can be read. The repository is private, so the methods page has no link to it yet
 TOGETHER = 25      # on a methods example, two marks closer than this share of the bar are labelled together
 # Room for an example's labels, in percent of the narrowest bar: half the width of a month's label ("Sep 12.9"), and where
@@ -316,7 +317,7 @@ def receipt_context(counts, areas: dict, types: dict, reports: dict, zip_code: s
         "mind": [line.text for line in said["mind"]],
         "look": {"lead": look["lead"].text, "who": look["who"].text, "ai": look["copy"].text, "lookup": LOOKUP, "dashboard": DASHBOARD,
                  "saffe": [{"href": SUBSTATION + SUBSTATIONS[area], "label": label} for area, label in look["saffe"]]},
-        "report": root + "about", "computed": said["computed"].text,
+        "report": report_address(words, zip_code, month, said["headline"].text, address), "computed": said["computed"].text,
         "text": sentences.receipt_text(words, zip_code, v, said, address), "text_href": "../offenses.txt",
     }
 
@@ -693,6 +694,39 @@ def build_questions(tables: brief_module.Tables, month: str, pulled: str, out, b
     return [path]
 
 
+def report_address(words: sentences.Words, zip_code: str, month: str, claim: str, address: str) -> str:
+    """Where a receipt's "Report a problem" link goes: a letter to the project's address, with the zip, the month, what
+    the receipt says and the page already in it."""
+    subject, *lines = [line.text for line in sentences.report_mail(words, zip_code, month, claim, address)]
+    body = "\n".join(lines[:-1]) + "\n\n" + lines[-1]       # a blank line, then the one line the reader finishes
+    quote = lambda text: urllib.parse.quote(text, safe="")
+    return f"mailto:{CONTACT}?subject={quote(subject)}&body={quote(body)}"
+
+
+def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../") -> dict:
+    """What the About page shows: fixed words, the maker's name and the project's address as links, and the footer every
+    page carries, dated by `month`, the newest edition. The link to the code is there once the code can be read."""
+    ui = words.raw("ui")
+    page = ui["about"]
+    last_day = f"{month}-{months.days_in(month):02d}"
+    link = lambda href, label: Markup('<a href="{}">{}</a>').format(href, label)
+    return {
+        **shared(words, root), "title": page["title"], "home": root, "page": page, "postmark": plain_postmark(logo),
+        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/about"},
+        "made": Markup(escape(page["who"]["made"])).format(maker=link(MAKER, ui["site"]["maker"])),
+        "what": [page["what"][key] for key in ("independent", "noncommercial", "ranking", "open")],
+        "links": [{"href": root + "methods", "label": page["what"]["methods"]}, *([{"href": CODE, "label": page["what"]["code"]}] if CODE else [])],
+        "write": Markup(escape(page["touch"]["write"])).format(address=link("mailto:" + CONTACT, CONTACT)),
+        "wrong": [page["wrong"][key] for key in ("math", "city")],
+        "corrections": root + "corrections",
+        "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+    }
+
+
+def render_about(context: dict) -> str:
+    return environment().get_template("about.html").render(**context)
+
+
 def not_found_context(month: str, pulled: str, words: sentences.Words, logo: Path = LOGO) -> dict:
     """What the not-found page shows: fixed words, the way back to the front page and the footer every page carries,
     dated by `month`, the newest edition.
@@ -754,6 +788,8 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         # And the site gets its not-found page with it. A site uploaded without one has every wrong address answered
         # with the first page, as if the address were right.
         write(out / NOT_FOUND, render_not_found(not_found_context(month, pulled, words, logo)))
+        # The About page is the site's too, and needs no table: every page's footer links to it.
+        write(out / "about" / "index.html", render_about(about_context(month, pulled, words, logo)))
     for name in ("site.css", "site.js"):
         write(out / "assets" / name, (HERE / "static" / name).read_text(encoding="utf-8"))
     for name in ICONS:

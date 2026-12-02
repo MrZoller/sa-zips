@@ -641,6 +641,16 @@ low = "Fewer reports can mean less crime or less reporting. These figures cannot
 high = "More reports can mean more crime or more reporting. These figures cannot tell which."
 changes = "If the city later changes these records, this receipt changes with them, and the corrections log says so."
 
+# The mail that "Report a problem with this receipt" starts, to the project's address. It carries the zip, the month,
+# what the receipt says and the page, so a reader has only to say what looks wrong. A new or changed word here is the owner's to approve.
+[receipt.report_mail]
+subject = "A problem with a receipt: {zip}, {month}"
+zip = "Zip: {zip}"
+month = "Month: {month}"
+claim = "The receipt says: {claim}"
+page = "Page: {address}"
+ask = "What looks wrong: "
+
 [receipt.foot]
 computed = "Computed {pulled}. Independent, not affiliated with the City of San Antonio."
 
@@ -1613,6 +1623,68 @@ link = "Police Response Dashboard"
 # Every page is dated. Answer 3 says so, and answer 4 states a figure as of a pull.
 current = "How current this is"
 source = "Independent, and not a ranking. Not affiliated with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY."
+
+# ---------------------------------------------------------------- the about page
+# Every word is the mockup's, which the owner approved. A new or changed word here is the owner's to approve.
+# {maker} is the maker's name, linked. {address} is the project's address, linked for mail.
+
+[ui.about]
+title = "About | SA Zips"
+kicker = "About"
+headline = "An independent look at San Antonio's police data."
+lead = "No ads, nothing for sale, and no connection to the city."
+
+[ui.about.who]
+heading = "Who makes it"
+made = "SA Zips is made by {maker}, a software developer in San Antonio."
+why = "He built it because the city publishes its police data, but it is hard to tell from that data what is normal for your own zip code."
+own = "It is a personal project, run on his own time."
+
+[ui.about.what]
+heading = "What it is"
+methods = "Methods"
+code = "The code"
+
+[ui.about.what.independent]
+term = "Independent"
+text = "Not affiliated with the City of San Antonio or the San Antonio Police Department."
+
+[ui.about.what.noncommercial]
+term = "Non-commercial"
+text = "No ads, and nothing for sale."
+
+[ui.about.what.ranking]
+term = "Not a ranking"
+text = "Each zip is compared only with its own past, never with other zips."
+
+[ui.about.what.open]
+term = "Open"
+text = "The rules and the code are public, so anyone can rerun the numbers."
+
+[ui.about.touch]
+heading = "Get in touch"
+write = "Write to {address}."
+ideas = "Ideas for making this more useful are welcome. Three things will not be added: rankings of zip codes, street addresses, and maps of single incidents."
+reply = "A reply may take a while. This is one person's project."
+
+[ui.about.wrong]
+heading = "If a number looks wrong"
+use = "Use the \"Report a problem\" link on the number's receipt. It fills in the zip, the month and the claim for you."
+log = "Every fix goes in a public corrections log, beside the notes on figures the city has revised."
+link = "Corrections log"
+
+[ui.about.wrong.math]
+term = "If the site's math is wrong"
+text = "It is fixed, and the fix is logged."
+
+[ui.about.wrong.city]
+term = "If the city's data is wrong"
+text = "The page points you to the city, which keeps the records."
+
+[ui.about.foot]
+# Every page is dated. The source line is the mockup's.
+current = "How current this is"
+source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau."
 
 # ---------------------------------------------------------------- the not-found page
 # What a reader sees at an address the site has no page for: a mistyped address, a zip with no brief typed into the

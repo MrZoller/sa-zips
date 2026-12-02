@@ -177,8 +177,8 @@ class AnEdition(unittest.TestCase):
             at = lambda address: Path(out) / address.strip("/")
             opens = lambda address: at(address).is_file() or (at(address) / "index.html").is_file()
             missing = [address for address in found if not opens(address)]
-            # Not built yet, here as on every page: About, Corrections and the Spanish copy (steps 3 and 4 of the road to Version 1).
-            self.assertEqual(missing, ["/es/2026-10/", "/about", "/corrections"])
+            # Not built yet, here as on every page: Corrections and the Spanish copy (steps 3 and 4 of the road to Version 1).
+            self.assertEqual(missing, ["/es/2026-10/", "/corrections"])
             for address in ("/", "/assets/site.css", "/favicon.ico", "/questions", "/methods"):
                 self.assertIn(address, found)
 
