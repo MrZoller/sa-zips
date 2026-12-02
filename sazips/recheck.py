@@ -166,7 +166,9 @@ def answer(ask, file: str, month: str, zip_code: str = "", by_type: bool = False
         raise RecheckError(f"{zip_code!r} is not a zip code, so it is not put in a question to the city")
     start, end = pull.day(f"{read_by(month)[0]}-01"), pull.day(f"{months.shift(month, 1)}-01")
     select = f'LEFT("{spec["date"]}", 7) AS m' + (f', "{pull.TYPE_COLUMN[file]}" AS t' if by_type else "")
-    where = f" AND \"{spec['zip']}\" = '{zip_code}'" if zip_code else ""
+    # Worded as the city's firewall is known to pass it: it refuses some wording outright (sazips/pull.py), and a zip
+    # named this way went through when the pinned call tables were fetched (scripts/fetch_call_tables.py).
+    where = f" AND \"{spec['zip']}\" IN ('{zip_code}')" if zip_code else ""
     found = pull.grouped(ask, file, select, start, end, where)
     return found if by_type else {key[0]: n for key, n in found.items()}
 

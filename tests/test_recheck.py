@@ -22,7 +22,7 @@ RESOURCE = {spec["resource"]: file for file, spec in pull.FILES.items()}
 # over a span of days, for one zip or for none.
 QUESTION = re.compile(r'^SELECT LEFT\("(?P<date>\w+)", 7\) AS m(?:, "(?P<type>\w+)" AS t)?, count\(\*\) AS n FROM "(?P<resource>[0-9a-f-]+)" '
                       r'WHERE "(?P=date)" >= \'(?P<start>\d{4}-\d\d-01)\' AND "(?P=date)" < \'(?P<end>\d{4}-\d\d-01)\''
-                      r'(?: AND "(?P<zip_column>\w+)" = \'(?P<zip>\d{5})\')? GROUP BY (?P<by>1|1, 2)$')
+                      r'(?: AND "(?P<zip_column>\w+)" IN \(\'(?P<zip>\d{5})\'\))? GROUP BY (?P<by>1|1, 2)$')
 
 
 def rows(path):
