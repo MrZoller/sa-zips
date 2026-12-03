@@ -178,10 +178,29 @@ class AnEdition(unittest.TestCase):
             at = lambda address: Path(out) / address.strip("/")
             opens = lambda address: at(address).is_file() or (at(address) / "index.html").is_file()
             missing = [address for address in found if not opens(address)]
-            # Not built yet, here as on every page: Corrections and the Spanish copy (steps 3 and 4 of the road to Version 1).
-            self.assertEqual(missing, ["/es/2026-10/", "/corrections"])
-            for address in ("/", "/assets/site.css", "/favicon.ico", "/questions", "/methods"):
+            # Not built yet, here as on every page: the Spanish copy (step 4 of the road to Version 1).
+            self.assertEqual(missing, ["/es/2026-10/"])
+            for address in ("/", "/assets/site.css", "/favicon.ico", "/questions", "/methods", "/corrections", "/about"):
                 self.assertIn(address, found)
+
+    def test_the_corrections_log_is_built_from_the_folder_of_notes_the_job_is_told(self):
+        from tests.test_corrections import note
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as out, tempfile.TemporaryDirectory() as notes:
+            snapshot = pinned(folder)
+            # Told nothing, the builder reads the checkout's own notes, and the job names no folder.
+            self.assertNotIn("--revisions", job.arguments(job.cut(snapshot, "2026-10", folder + "/cut"), "2026-10", snapshot.pulled, out, True, []))
+            (Path(notes) / "2026-12-08.json").write_text(json.dumps(note(tables={"offenses.csv": (3, ["2026-09"])})))
+            (Path(notes) / "2026-12-08.csv").write_text("table,month,row,before,after\n")
+            self.assertEqual(job.build(snapshot, "2026-10", out, latest=True, revisions=notes), (0, ""))
+            page = (Path(out) / "corrections" / "index.html").read_text()
+            self.assertIn("3 published figures changed", page)
+            self.assertIn("The December pull differs from 3 figures published here, for September.", page)
+            self.assertTrue((Path(out) / "corrections" / "2026-12-08.csv").is_file())
+            # A note the log cannot read stops the build, and says which note.
+            (Path(notes) / "2026-12-09.json").write_text("{}")
+            code, said = job.build(snapshot, "2026-10", out, latest=True, revisions=notes)
+            self.assertEqual(code, 2)            # the builder knows why it cannot build, and says so
+            self.assertIn("2026-12-09.json: the note does not hold what a revision note holds", said)
 
     def test_the_site_has_the_list_of_every_zip_and_its_links_open_what_the_site_has(self):
         with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as out:
@@ -191,8 +210,8 @@ class AnEdition(unittest.TestCase):
             at = lambda address: (there.parent / address).resolve()
             opens = lambda address: at(address).is_file() or (at(address) / "index.html").is_file()
             ours = [address for address in re.findall(r'(?:href|src)="([^"]*)"', page) if not address.startswith("http")]
-            # Not built yet, here as on every page: Corrections and the Spanish copy (steps 3 and 4 of the road to Version 1).
-            self.assertEqual([address for address in ours if not opens(address)], ["../../es/2026-10/zips", "../../corrections"])
+            # Not built yet, here as on every page: the Spanish copy (step 4 of the road to Version 1).
+            self.assertEqual([address for address in ours if not opens(address)], ["../../es/2026-10/zips"])
             # The pinned tables build two zips' briefs and three zips' receipts: a row opens a brief only for those two.
             self.assertEqual(re.findall(r'<a class="zip-row[^"]*" href="([^"]+)"', page), ["../../78213/2026-10", "../../78239/2026-10"])
             self.assertEqual(re.findall(r'href="([^"]+)">How we know</a>', page),

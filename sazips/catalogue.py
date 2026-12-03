@@ -15,13 +15,16 @@ import dataclasses
 from pathlib import Path
 
 from . import areas as areas_module
-from . import brief, counts, coverage, edition, kinds, methods, months, outcomes, questions, rules, sentences, starts, waits
+from . import brief, corrections, counts, coverage, edition, kinds, methods, months, outcomes, questions, rules, sentences, starts, waits
 from .site import maps
 
 FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
 TYPES = FIXTURES / "types-2026-11-25" / "worked-examples.csv"
 PULLED = "2026-11-25"
+# Revision notes pinned for the catalogue's examples, as the tables are. Never the site's own under published/: a
+# monthly proposal adds a note there and does not write this catalogue again, so the two would fall out of step.
+REVISIONS = FIXTURES / "revisions"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
@@ -55,6 +58,7 @@ SECTIONS = [
     ("receipt.source.", "Receipt: the source"),
     ("receipt.mind.", "Receipt: keep in mind"),
     ("receipt.report_mail.", "Receipt: the letter that \"Report a problem\" starts"),
+    ("corrections.city.", "The corrections log: the entry for a monthly pull"),
     ("receipt.foot.", "Receipt: the foot of the page"),
     ("look.", "Look further, on a brief or a receipt"),
     ("brief.map.", "Brief: the map, in words and under it"),
@@ -170,6 +174,19 @@ WHEN.update({
     "receipt.counted.per_day": "On every receipt.",
     "receipt.counted.reports": "When the number of police reports behind the month is known.",
     "receipt.source.credit": "On every receipt.",
+    "corrections.city.headline": "The pull differs from two or more published figures. A figure is one zip's count for one month, of offenses reported or of calls.",
+    "corrections.city.headline_one": "It differs from one.",
+    "corrections.city.headline_none": "It differs from none.",
+    "corrections.city.text": "Two or more figures differ, in three months or fewer. A month is named with its year when the months are not all in the pull's own year.",
+    "corrections.city.text_one": "One figure differs.",
+    "corrections.city.text_span": "The figures that differ are in more than three months.",
+    "corrections.city.text_none": "No figure differs.",
+    "corrections.city.others": "Another count differs: under the row that counts them, what they are counts of, for the tables that changed.",
+    "corrections.city.verdicts": "Two or more verdicts are not what was published.",
+    "corrections.city.verdicts_one": "One verdict is not what was published.",
+    "corrections.city.verdict": "Beside each such verdict: the measure and the edition.",
+    "corrections.city.data": "The link to the file that lists every count that differs, when there are two or more.",
+    "corrections.city.data_one": "The same, for one.",
     "receipt.report_mail.subject": "The subject of the letter a receipt's \"Report a problem\" link starts.",
     "receipt.report_mail.zip": "The letter's first line.",
     "receipt.report_mail.month": "Its second.",
@@ -521,6 +538,14 @@ def examples(words: sentences.Words) -> dict:
         keep(line, months.name(offenses.last))
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
+    # The corrections log: one entry for each revision note pinned beside the tables. None is pinned yet, because no
+    # pull has replaced another, so its sentences are listed as not needed yet. Pin the first real one when it comes.
+    for entry in reversed(corrections.read(REVISIONS)):
+        where = f"the pull of {words.day(entry.day)}"
+        for line in sentences.correction(words, entry).values():
+            keep(line, where)
+        for moved in entry.verdicts[:1]:
+            keep(sentences.moved_verdict(words, moved), where)
     return found
 
 

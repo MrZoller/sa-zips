@@ -4,7 +4,7 @@
 #   scripts/open_proposal.sh <notes>
 #
 # <notes> is the folder `python -m sazips.monthly` wrote: proposal.json, body.md and commit.txt. That command
-# has already changed the two files a proposal changes, under published/, in this working tree. This script
+# has already changed the three files a proposal changes, under published/, in this working tree. This script
 # commits them on the proposal's own branch, pushes it, and opens the pull request, or brings the open one's
 # words up to date when the job is run again for the same pull.
 #

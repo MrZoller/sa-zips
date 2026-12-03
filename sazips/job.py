@@ -96,18 +96,19 @@ def briefed(tables: dict, locators=coverage.MEASURED) -> list:
     return sorted(zip_code for zip_code in coverage.load(locators) if zip_code in with_calls)
 
 
-def arguments(tables: dict, month: str, pulled: str, out, latest: bool, zips: list, fonts=None, editions=()) -> list:
+def arguments(tables: dict, month: str, pulled: str, out, latest: bool, zips: list, fonts=None, editions=(), revisions=None) -> list:
     """What the page builder is told (sazips/site/build.py).
 
     `editions` is every edition the snapshot can build. The tables are cut at the month, so the builder cannot see
-    the months after it: it is told them by name, for the month picker and nothing else.
+    the months after it: it is told them by name, for the month picker and nothing else. `revisions` is the folder of
+    revision notes the corrections log is written from, when it is not the checkout's own `published/revisions`.
     """
     told = [str(tables["offenses.csv"]), str(tables["areas.csv"]), month, "--pulled", pulled, "--out", str(out),
             "--types", str(tables["offense-types.csv"]), "--reports", str(tables["reports.csv"]), "--groups", str(tables["offense-groups.csv"]),
             "--calls", str(tables["calls.csv"]), "--kinds", str(tables["call-kinds.csv"]), "--waits", str(tables["waits.csv"]),
             "--outcomes", str(tables["outcomes.csv"]), "--starts", str(tables["starts.csv"]),
             "--briefs", *zips, "--has-brief", *zips, "--editions", *editions]
-    return told + (["--latest"] if latest else []) + (["--fonts", str(fonts)] if fonts else [])
+    return told + (["--latest"] if latest else []) + (["--fonts", str(fonts)] if fonts else []) + (["--revisions", str(revisions)] if revisions else [])
 
 
 def where(error: Exception) -> str:
@@ -117,7 +118,7 @@ def where(error: Exception) -> str:
     return f"{type(error).__name__}: {error}{place}"
 
 
-def build(snapshot: Snapshot, month: str, out, latest: bool = False, fonts=None) -> tuple:
+def build(snapshot: Snapshot, month: str, out, latest: bool = False, fonts=None, revisions=None) -> tuple:
     """Build one edition from a snapshot. Returns (the builder's exit code, what it said when it failed).
 
     The builder says why when it knows it cannot build a month. An error it did not expect is a fault in the code, not in
@@ -132,18 +133,20 @@ def build(snapshot: Snapshot, month: str, out, latest: bool = False, fonts=None)
         said = io.StringIO()
         with contextlib.redirect_stderr(said), contextlib.redirect_stdout(io.StringIO()):
             try:
-                code = site.main(arguments(tables, month, snapshot.pulled, out, latest, briefed(tables), fonts, snapshot.editions))
+                code = site.main(arguments(tables, month, snapshot.pulled, out, latest, briefed(tables), fonts, snapshot.editions, revisions))
             except Exception as error:      # noqa: BLE001: every fault is reported, whatever its kind
                 return 1, where(error)
     return code, said.getvalue().strip()
 
 
-def build_each(snapshot: Snapshot, wanted: list, out, fonts=None, say=None) -> list:
-    """Build each edition wanted, one after another, saying how each went. Returns the months that could not be built."""
+def build_each(snapshot: Snapshot, wanted: list, out, fonts=None, say=None, revisions=None) -> list:
+    """Build each edition wanted, one after another, saying how each went. Returns the months that could not be built.
+    `revisions` is the folder of revision notes the corrections log is written from, when it is not the checkout's own."""
     say = say or (lambda line: print(line, flush=True))
     failed = []
     for month in wanted:
-        code, said = build(snapshot, month, out, latest=month == snapshot.newest, fonts=fonts)
+        told = {"revisions": revisions} if revisions else {}      # named only when it is not the checkout's own
+        code, said = build(snapshot, month, out, latest=month == snapshot.newest, fonts=fonts, **told)
         say(f"{month}: {'built' if code == 0 else 'not built: ' + said}")
         if code:
             failed.append(month)
