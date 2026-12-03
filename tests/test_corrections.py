@@ -74,10 +74,21 @@ class TheEmptyLog(unittest.TestCase):
         self.assertLess(self.page.index("Rule change"), self.page.index("No entries yet."))
         self.assertLess(self.page.index("No entries yet."), self.page.index("How this log works"))
 
-    def test_the_site_has_published_no_revision_note_yet(self):
-        # When the first is merged this test goes, and the log's first entry is the owner's to read on the preview.
-        self.assertEqual(corrections.read(build.REVISIONS), [])
-        self.assertEqual(corrections.read(Path(tempfile.gettempdir()) / "no-such-folder-of-notes"), [])
+    def test_no_folder_of_notes_or_an_empty_one_is_an_empty_log(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(corrections.read(folder), [])
+            self.assertEqual(corrections.read(Path(folder) / "no-such-folder"), [])
+
+    def test_every_note_the_site_has_published_can_be_read_and_drawn(self):
+        # Whatever the site has published: none today, and one more with each monthly proposal the owner merges. This
+        # must hold after each, because the tests run before the site is rebuilt. No test may count on the log being empty.
+        entries = corrections.read(build.REVISIONS)
+        self.assertEqual([e.day for e in entries], sorted((e.day for e in entries), reverse=True))
+        for e in entries:
+            self.assertTrue((build.REVISIONS / f"{e.day}.csv").is_file(), f"the note of {e.day} has no list beside it")
+        page = build.render_corrections(log(entries))
+        self.assertEqual(page.count("<article"), len(entries))
+        self.assertEqual("No entries yet." in page, not entries)
 
     def test_every_fixed_word_is_the_mockups(self):
         mockup = MOCKUP.read_text()

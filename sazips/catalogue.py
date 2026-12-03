@@ -22,8 +22,9 @@ FIXTURES = Path(__file__).parent.parent / "tests" / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
 TYPES = FIXTURES / "types-2026-11-25" / "worked-examples.csv"
 PULLED = "2026-11-25"
-# The site's own revision notes: what the corrections log is written from.
-REVISIONS = Path(__file__).parent.parent / "published" / "revisions"
+# Revision notes pinned for the catalogue's examples, as the tables are. Never the site's own under published/: a
+# monthly proposal adds a note there and does not write this catalogue again, so the two would fall out of step.
+REVISIONS = FIXTURES / "revisions"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
@@ -537,8 +538,8 @@ def examples(words: sentences.Words) -> dict:
         keep(line, months.name(offenses.last))
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
-    # The corrections log: one entry for each revision note the site has published. Until a pull replaces another
-    # there is none, and its sentences are listed as not needed yet.
+    # The corrections log: one entry for each revision note pinned beside the tables. None is pinned yet, because no
+    # pull has replaced another, so its sentences are listed as not needed yet. Pin the first real one when it comes.
     for entry in reversed(corrections.read(REVISIONS)):
         where = f"the pull of {words.day(entry.day)}"
         for line in sentences.correction(words, entry).values():

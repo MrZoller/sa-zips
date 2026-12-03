@@ -335,11 +335,12 @@ class TheScriptThatOpensThePullRequest(unittest.TestCase):
         self.proposed()
 
     def proposed(self, propose=True, snapshot="2026-12-03"):
-        """What `python -m sazips.monthly` leaves: two files changed under published/, and the notes."""
+        """What `python -m sazips.monthly` leaves: three files changed under published/, and the notes."""
         if propose:
             (self.tree / monthly.RECORD).write_text(monthly.Published(snapshot, "2026-11").text())
             (self.tree / monthly.REVISIONS).mkdir(exist_ok=True)
             (self.tree / monthly.REVISIONS / f"{snapshot}.json").write_text('{"new_months": ["2026-11"]}\n')
+            (self.tree / monthly.REVISIONS / f"{snapshot}.csv").write_text("table,month,row,before,after\n")
         (self.tree / "scratch.txt").write_text("left by the build, and not part of the proposal\n")
         (self.notes / "proposal.json").write_text(json.dumps({"propose": propose, "branch": f"edition/2026-11/{snapshot}", "title": "The November 2026 edition"}))
         (self.notes / "body.md").write_text(f"Records through November 30.\n\n{monthly.PREVIEW_MARK}\n\n## November 2026 on the front page\n")
@@ -364,7 +365,7 @@ class TheScriptThatOpensThePullRequest(unittest.TestCase):
         self.assertEqual(self.on_github("rev-parse", "main"), self.main)                     # main is as it was
         self.assertEqual(self.on_github("rev-parse", f"{branch}~1"), self.main)              # one commit, on top of main
         self.assertEqual(sorted(self.on_github("diff", "--name-only", "main", branch).splitlines()),
-                         ["published/revisions/2026-12-03.json", "published/site.toml"])     # and nothing the build left lying about
+                         ["published/revisions/2026-12-03.csv", "published/revisions/2026-12-03.json", "published/site.toml"])   # and nothing the build left lying about
         self.assertEqual(self.on_github("log", "-1", "--format=%an <%ae>|%s", branch),
                          "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>|The November 2026 edition")
         self.assertEqual(log[0], f"gh pr list --repo MrZoller/sa-zips --head {branch} --state open --json number --jq .[0].number // empty")
@@ -411,7 +412,8 @@ class TheScriptThatOpensThePullRequest(unittest.TestCase):
 
     def test_a_proposal_that_changes_nothing_under_published_is_refused(self):
         git("checkout", "--quiet", "--", "published", cwd=self.tree)
-        (self.tree / monthly.REVISIONS / "2026-12-03.json").unlink()
+        for name in ("2026-12-03.json", "2026-12-03.csv"):
+            (self.tree / monthly.REVISIONS / name).unlink()
         done, log = self.run_it()
         self.assertEqual((done.returncode, log), (1, []))
         self.assertEqual(self.on_github("for-each-ref", "--format=%(refname)"), "refs/heads/main")
