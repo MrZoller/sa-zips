@@ -734,6 +734,7 @@ def methods(words: Words, f) -> dict:
         "outside": words.line("methods.judged.outside", by_chance=f.by_chance, judged=f.judged),
         "why": words.line("methods.judged.why", months=words.spelled(between)),
         "few": words.line("methods.judged.few", minimum=rules.MINIMUM, chance=words.number(rules.CHANCE.denominator)),
+        "percent": words.line("methods.judged.percent", line=PERCENT_FROM),
         "front": words.line("methods.judged.front", judged=f.judged, callouts=words.count(CALLOUTS)),
         "dates": words.line("methods.judged.dates", first=first, first_judged=words.month_year(f.first_judged)),
         "left": words.line("methods.waits.left", no_arrival=whole(1 / f.no_arrival), by_officer=whole(f.by_officer * 10),
