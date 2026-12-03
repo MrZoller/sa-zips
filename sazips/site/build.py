@@ -414,8 +414,12 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         second = against(b.crime, b.city_crime)
     most = max((kind.now for kind in b.types), default=0) or 1
     year_key = "years_january" if months.split(month)[1] == 1 else "years"
+    # A flag opens its receipt, "How we know", as a flagged zip's row on the front page does. Only a flag has a receipt:
+    # the owner's choice of December 2, 2026. For any other reading the brief is its own: the chart, the rule and the records.
+    receipts = {"crime": receipt_address(zip_code, month)} if b.crime.flagged else {}
+    how = lambda measure: {"href": root + receipts[measure], "label": ui["front"]["how_we_know"]} if measure in receipts else None
     crime = {
-        "status": {"side": b.crime.status, "label": page["status"][b.crime.status]},
+        "status": {"side": b.crime.status, "label": page["status"][b.crime.status], "how": how("crime")},
         "cells": [count_cell(page["crime"]["count"], b.crime), second],
         "chart": {"alt": said["reported_alt"].text, "bars": crime_chart["bars"], "band_bottom": crime_chart["band_bottom"],
                   "band_height": crime_chart["band_height"], "axis": [words.month_year(m, short=True) for m in crime_chart["months"]],
@@ -525,7 +529,8 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "marks": [{"swatch": "high", "label": page["status"]["high"]}, {"swatch": "low", "label": page["status"]["low"]},
                   {"swatch": "ink", "label": page["marks"]["other"]}, {"swatch": "ring", "label": page["status"]["few"]}],
         "read": [" ".join(line.text for line in group) for group in said["read"]], "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
-        "text": sentences.brief_text(words, b, said, address, last_day, pulled), "text_href": f"../{month}.txt",
+        "text": sentences.brief_text(words, b, said, address, last_day, pulled, {measure: f"{SITE}/{at}" for measure, at in receipts.items()}),
+        "text_href": f"../{month}.txt",
     }
 
 

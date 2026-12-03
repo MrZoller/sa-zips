@@ -521,6 +521,8 @@ city = "Compared with the city. Calls against last {month}: {here} here, {city} 
 mind = "Keep in mind: {lines}"
 source = "SAPD Calls for Service and SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. {records}"
 address = "This brief: {address}"
+# After a flagged measure's line: where its receipt is.
+receipt = "How we know: {address}"
 
 [small.count]
 none = "San Antonio police recorded no offenses here in {month}."

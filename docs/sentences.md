@@ -2007,6 +2007,7 @@ Parts that the sentences above are filled with.
 - `brief.text.mind`: Keep in mind: {lines}
 - `brief.text.source`: SAPD Calls for Service and SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. {records}
 - `brief.text.address`: This brief: {address}
+- `brief.text.receipt`: How we know: {address}
 - `receipt.count.one`: 1 offense
 - `receipt.count.other`: {count} offenses
 - `receipt.text.title`: SA Zips receipt · zip {zip} · {month}

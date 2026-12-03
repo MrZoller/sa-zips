@@ -707,7 +707,30 @@ Built November 25, 2026: a receipt for each zip a month flags on reported offens
 - **Share and print.** Share opens the phone's share sheet, or copies the link where there is none. Print opens the browser's print dialog, and a first print stylesheet drops the buttons and the navigation.
 - "Report a problem" starts a letter to the project's address with the zip, the month and the receipt's claim in it, since December 1, 2026 ("The About page"). Until then it led to the About page, which was not built.
 
-Not built yet for receipts: a note on how much of the zip San Antonio police cover, and receipts for calls.
+Not built yet for receipts: a note on how much of the zip San Antonio police cover, and receipts for calls ("Which claims get a receipt", next).
+
+### Which claims get a receipt
+
+Decided December 2, 2026, by the owner: **every flag gets a receipt, and only a flag.** A zip's reported crime, a zip's calls, and each kind of call in a zip, wherever the rule says unusually high or unusually low. That is what the methods page promises, "Every flagged number has a receipt", and what the flag check works out again each month ("Each flag, worked out again").
+
+He chose from three, with the counts over the 33 editions built from the snapshot of November 29, 2026, 61 briefs each:
+
+| Choice | Receipts it adds to the 40 for reported crime | What it would mean |
+| --- | --- | --- |
+| Every flag | 55 for a zip's calls and 879 for a kind of call: about 28 a month | Chosen |
+| Every reading outside its usual range | About 6,950 more, nearly all kinds of call one month outside | A receipt is a page and its copy as text, so about 13,900 more files. The site is about 4,300, and the host's free plan allows 20,000 |
+| Only a zip's two totals | 55 | The 879 flagged kinds of call would have none |
+
+**For every other reading the brief is its own receipt:** the chart of months, the rule under "How to read this", and a button that opens the month's records at the city. Reported crime has that button. Calls do not yet.
+
+**A flag on a brief opens its receipt.** Since December 2, 2026 the status line of a flagged "Reported crime" carries "How we know", the front page's words, and the brief's copy as text gives the receipt's address with that line: "How we know: https://sazips.com/78216/2026-10/offenses". No other reading has the link. The link was tapped on a touch screen at 320, 360 and 390 px wide on October's flagged briefs and opened the receipt. Neither mockup of a brief shows a flagged one, so there was none to bring in line.
+
+Still to build, in this order:
+
+1. A receipt for a zip's calls when they are flagged, and the link to it from the brief.
+2. A receipt for each flagged kind of call, and the link to it from its row.
+3. The button that opens the month's calls at the city, on every brief.
+4. Answer 7 on the questions page says "Every claim has a 'How we know' link". With this choice it is every flagged number. The answer is the owner's to change.
 
 ### The call tables
 
@@ -1144,7 +1167,7 @@ What the answers say that the built site does not do yet. None is a decision. Ea
 | 1 and 8 | A link to "About this site", and "the address on the About page" | True since December 1, 2026: the About page is built and carries contact@sazips.com |
 | 3 | "the corrections log records it", with a link | True since December 2, 2026 for what a monthly pull changes: the log is built (How it runs, "The corrections log") |
 | 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 61 of the 67 zips with offenses on file have one, since nine maps were drawn on November 29, 2026. The Census draws no shape for the other six, so no map can be drawn and they get no brief: the answer is the owner's to reword |
-| 7 | "Every claim has a 'How we know' link" | Only the front page has the link, on each flagged zip. A brief links no receipt, and calls have none |
+| 7 | "Every claim has a 'How we know' link" | Every flag gets a receipt and only a flag, by the owner's choice of December 2, 2026, so the answer is his to change (How it runs, "Which claims get a receipt"). The front page has the link on each flagged zip, and since that day so does the zip's brief, for reported crime. Calls have no receipt yet |
 | 8 | "use the 'Report a problem' link on any receipt" | A receipt's link reads "Report a problem with this receipt" and, since December 1, 2026, starts a letter to the project's address with the zip, the month and the claim |
 | 7, in a month with no flagged zip | A link to the list of every zip | True since December 1, 2026: the list is built (How it runs, "The list of every zip") |
 
@@ -1171,7 +1194,7 @@ What the page says that the site does not do yet. None is a decision. Each must 
 | --- | --- |
 | "The rules and the code are public, so anyone can rerun the numbers" | The rules are on the methods page. The repository is private, and the page has no link to the code |
 | "Every fix goes in a public corrections log", with a link | The log is built, since December 2, 2026, and the link opens it. A fix of the site's own is written by hand, and there is nowhere to write one yet (How it runs, "The corrections log") |
-| "Use the 'Report a problem' link on the number's receipt" | Only a flagged zip's reported crime has a receipt. A brief links none, and calls have none |
+| "Use the 'Report a problem' link on the number's receipt" | Only a flagged zip's reported crime has a receipt, which its brief links since December 2, 2026. Calls have none yet (How it runs, "Which claims get a receipt") |
 
 ### The not-found page
 
@@ -1382,7 +1405,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | --- | --- | --- |
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
 | 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. The check that works each flag out again from the city's service was built on December 1 too ("Each flag, worked out again") | The quiet period starts with the first edition published this way |
-| 3. The missing pages | About and the list of every zip, both built December 1, 2026, and the corrections log, built December 2 (How it runs, "The About page", "The list of every zip" and "The corrections log"); receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log's first entry comes with the first monthly proposal |
+| 3. The missing pages | About and the list of every zip, both built December 1, 2026, and the corrections log, built December 2 (How it runs, "The About page", "The list of every zip" and "The corrections log"); receipts for a brief's flags, begun December 2, 2026 (How it runs, "Which claims get a receipt"), and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log's first entry comes with the first monthly proposal |
 | 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. Then share, through the channels above | Last |
 

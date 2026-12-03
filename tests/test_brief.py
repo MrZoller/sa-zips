@@ -78,6 +78,29 @@ class TheTwoNewestBars(unittest.TestCase):
         page = build.render_brief(PAGES["78213"])
         self.assertEqual(page.count('<div class="chart long" role="img"'), 2)
 
+    def test_a_flagged_reading_opens_its_receipt_and_no_other_reading_does(self):
+        # Every flag gets a receipt, and only a flag: the owner's choice of December 2, 2026. 78216's reported crime is
+        # unusually low in October, so its brief's status line carries "How we know", as its row on the front page does.
+        flagged = dataclasses.replace(BRIEFS["78213"], zip_code="78216", crime=edition.build(TABLES.offenses, MONTH).zips["78216"])
+        context = build.brief_context(flagged, TABLES, AREAS, PULLED, WORDS)
+        self.assertEqual(context["crime"]["status"], {"side": "low", "label": "Unusually low", "how": {"href": "../../78216/2026-10/offenses", "label": "How we know"}})
+        page = build.render_brief(context)
+        self.assertIn('<div class="status-line"><div class="status kicker low">Unusually low</div>'
+                      '<a class="text-link" href="../../78216/2026-10/offenses">How we know</a></div>', page)
+        self.assertEqual(page.count(">How we know</a>"), 1)
+        # Its text copy gives the receipt's address with the line it belongs to.
+        line = next(line for line in context["text"].splitlines() if line.startswith("Reported crime in October"))
+        self.assertTrue(line.startswith("Reported crime in October: 411 offenses. Usual range 443 to 583. Unusually low."))
+        self.assertTrue(line.endswith("How we know: https://sazips.com/78216/2026-10/offenses"))
+        # One month below its range, and too few to judge, are no flag: no link on the page, and none in the text.
+        for zip_code in ("78213", "78239"):
+            plain = build.render_brief(PAGES[zip_code])
+            self.assertNotIn("How we know", plain)
+            self.assertNotIn("status-line", plain)
+            self.assertNotIn("How we know", PAGES[zip_code]["text"])
+        # The address the brief links is the one the receipt is written at.
+        self.assertEqual(build.receipt_address("78216", MONTH), "78216/2026-10/offenses")
+
     def test_the_page_carries_the_color_as_a_class(self):
         context = copy.deepcopy(PAGES["78213"])
         context["crime"]["chart"]["side"], context["calls"]["chart"]["side"] = "high", "low"
@@ -317,7 +340,7 @@ class Brief78213(unittest.TestCase):
 
     def test_reported_crime(self):
         crime = self.page["crime"]
-        self.assertEqual(crime["status"], {"side": "below", "label": "Below its usual range"})
+        self.assertEqual(crime["status"], {"side": "below", "label": "Below its usual range", "how": None})      # one month outside is no flag, so no receipt
         self.assertEqual(crime["cells"], [{"label": "Offenses in October", "value": "171", "note": "usual 197 to 265"},
                                           {"label": "Against last October", "value": "Down 30%", "note": "city down 9%"}])
         chart = crime["chart"]
@@ -439,7 +462,7 @@ class Brief78239(unittest.TestCase):
 
     def test_reported_crime_gives_a_typical_month_in_place_of_a_percent(self):
         crime = self.page["crime"]
-        self.assertEqual(crime["status"], {"side": "few", "label": "Too few to judge"})
+        self.assertEqual(crime["status"], {"side": "few", "label": "Too few to judge", "how": None})
         self.assertEqual(crime["cells"], [{"label": "Offenses in October", "value": "28", "note": "usual 17 to 37"},
                                           {"label": "A typical month", "value": "25", "note": "12-month average"}])
         self.assertIsNone(crime["note"])           # nothing is said about a month that cannot be judged: the opening has said why
