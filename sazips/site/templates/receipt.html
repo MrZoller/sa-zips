@@ -34,7 +34,7 @@
 <div class="axis label"><span>{{ chart.first }}</span><span>{{ chart.last }}</span></div>
 <p class="caption">{{ chart.caption }}</p>
 <div class="label">{{ table.label }}</div>
-<div class="year">
+<div class="year{% if table.wide %} wide{% endif %}">
 {% for cell in table.cells %}<div><span class="m">{{ cell.month }}</span><span class="v">{{ cell.rate }}</span></div>
 {% endfor %}</div>
 <div class="rows">

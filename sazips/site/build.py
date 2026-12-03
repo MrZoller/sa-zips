@@ -321,6 +321,9 @@ def plain_postmark(logo: Path) -> str:
     return re.sub(r"<title>.*?</title>", "", inner, flags=re.S).strip()
 
 
+WIDE_FIGURE = 5     # characters in a per-day figure with more than one decimal, from which the table of 12 months takes three to a row
+
+
 def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series: dict, said: dict, areas: dict, month: str, logo: Path, root: str,
                  at: str, title: str, close: str, count: str, records: str, dataset: str, text: str, officers: dict | None = None,
                  fold: bool = False) -> dict:
@@ -334,6 +337,7 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
     look = sentences.look_further(words, zip_code, linked, "receipt")
     address = f"{SITE}/{at}"
     span = [m for m, _ in v.baseline]
+    cells = [{"month": words.raw("months.short.names")[months.split(m)[1] - 1], "rate": sentences.rate(Fraction(n, months.days_in(m)), places)} for m, n in v.baseline]
     return {
         **shared(words, root), "side": v.status, "address": address, "title": title,
         "postmark": plain_postmark(logo),
@@ -342,9 +346,9 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
         "headline": said["headline"].text, "last": said["last"].text,
         "chart": {"alt": said["chart_alt"].text, "bars": month_bars(series, v, CHART), **usual_band(series, v),
                   "first": words.month_year(span[0], short=True), "last": words.month_year(month, short=True), "caption": said["chart_caption"].text},
-        "table": {"label": said["table"].text,
-                  "cells": [{"month": words.raw("months.short.names")[months.split(m)[1] - 1],
-                             "rate": sentences.rate(Fraction(n, months.days_in(m)), places)} for m, n in v.baseline]},
+        # Four months to a row, or three when a kind's figures have more decimals and run to five characters: on a phone
+        # 320 px wide a quarter of the row holds "156.9" and not "0.000".
+        "table": {"label": said["table"].text, "cells": cells, "wide": places > 1 and max(len(cell["rate"]) for cell in cells) >= WIDE_FIGURE},
         "months": [{"month": words.month_year(r.month), "rate": sentences.rate(r.per_day, places),
                     "count": words.raw(f"{count}.one" if r.count == 1 else f"{count}.other").format(count=words.number(r.count))}
                    for r in (v.last, v.this)],

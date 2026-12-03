@@ -215,6 +215,24 @@ class TheDecimals(unittest.TestCase):
         near = dataclasses.replace(v, high_per_day=v.this.per_day - Fraction(1, 100000))
         self.assertEqual(sentences.places_for(near), 3)
 
+    def test_long_figures_go_three_months_to_a_row(self):
+        # On a phone 320 px wide a quarter of the row holds "156.9" and not "0.000": eight receipts ran 2 or 3 px past the edge.
+        b = dataclasses.replace(SHOTS_BRIEF, month="2026-10")
+        long = kinds.Kind("Shot Fired/Heard", judged([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5]))
+        tables = dataclasses.replace(TABLES, kinds={**TABLES.kinds, ("78213", "Shot Fired/Heard"): series([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5])})
+        page = build.kind_receipt_context(b, long, False, tables, AREAS, PULLED, WORDS)
+        self.assertEqual([cell["rate"] for cell in page["table"]["cells"]][:4], ["0.000", "0.000", "0.000", "0.032"])
+        self.assertTrue(page["table"]["wide"])
+        self.assertIn('<div class="year wide">', build.render_receipt(page))
+        # Two decimals of four characters, and one decimal of any length, keep four to a row: the zip's receipts are as they were.
+        from tests import test_calls_receipt
+        for other in (CRASH, SHOTS, test_calls_receipt.PAGE["78213"]):
+            self.assertFalse(other["table"]["wide"])
+            self.assertIn('<div class="year">', build.render_receipt(other))
+        self.assertEqual(max(len(cell["rate"]) for cell in CRASH["table"]["cells"]), 4)
+        self.assertEqual(max(len(cell["rate"]) for cell in test_calls_receipt.PAGE["78213"]["table"]["cells"]), 4)
+        self.assertEqual(build.WIDE_FIGURE, 5)
+
     def test_the_other_receipts_keep_one(self):
         from tests import test_calls_receipt
         self.assertEqual([month["rate"] for month in test_calls_receipt.PAGE["78213"]["months"]], ["65.6", "64.3"])

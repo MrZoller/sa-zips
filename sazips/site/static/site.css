@@ -164,6 +164,7 @@ h2.group { margin: 0; }
 .chart .usual { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--ink); border-bottom: 1px dashed var(--ink); box-sizing: border-box; }
 .axis { display: flex; justify-content: space-between; }
 .year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; }
+.year.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .year div { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding: 7px 0; border-bottom: 1px solid var(--hairline); }
 .year .m { font-family: var(--label); font-size: 11px; font-weight: 600; color: var(--ink-soft); }
 .year .v { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1; }
