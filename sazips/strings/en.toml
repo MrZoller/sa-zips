@@ -718,6 +718,30 @@ types = "By kind in {month}: {items}."
 officers = "Started by officers: {items}."
 rule = "The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A zip, or a kind of call within it, that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000."
 
+# ---------------------------------------------------------------- the receipt for the whole city
+# The city's own total is judged first, by the same rule. When it is unusually high or low the front page says so
+# once, and "How we know" beside that sentence opens this receipt. These are the lines that speak of the city.
+# Every other line is the receipt's.
+[receipt.city]
+headline = "Citywide there were {count} offenses reported in {month}. The usual range is {low} to {high}."
+chart_alt = "Offenses reported a day citywide, each month from {first} to {last}. The first twelve months ranged from {low} to {high} a day. {last_month} was {last_rate} and {month} was {rate}."
+counted = "Offenses reported to San Antonio police, wherever in the city they were located, dated {days}. Every offense type the city publishes. Records that list no zip are counted too."
+
+[receipt.city.why]
+lowest = "They are also the city's two lowest months since its records begin, in {first}."
+highest = "They are also the city's two highest months since its records begin, in {first}."
+
+# The letter "Report a problem with this receipt" starts, where it differs from a zip's.
+[receipt.city.report_mail]
+subject = "A problem with a receipt: the whole city, {month}"
+zip = "For: the whole city"
+
+# The receipt as plain text, where it differs from a zip's.
+[receipt.city.text]
+title = "SA Zips receipt · the whole city · {month}"
+rule = "The rule: the city's total is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A type of offense that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000."
+ranking = "This is not a ranking. The city is compared only with its own past."
+
 # ---------------------------------------------------------------- the receipt for one kind of call in a zip
 # Each kind of call the rule calls unusually high or low in a zip has a receipt, linked from its row on the brief.
 # It is the receipt's page with no "What drove it": a kind has no parts. These are the lines that speak of one kind.
@@ -1321,6 +1345,7 @@ source = "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map
 
 [ui.receipt]
 title = "{zip}, {month} {year}: how we know | SA Zips"
+title_city = "Citywide, {month} {year}: how we know | SA Zips"
 title_calls = "{zip}, {month} {year}: police calls, how we know | SA Zips"
 title_kind = "{zip}, {month} {year}: {kind}, how we know | SA Zips"
 strip = "SA Zips · How we know"
@@ -1735,7 +1760,7 @@ link = "Methods"
 
 [ui.questions.check]
 question = "How can I check a number myself?"
-answer = "Every claim has a \"How we know\" link. It opens a receipt with the months behind the number, what was counted, and a link to the same records on the city's site."
+answer = "Every number that is unusually high or low has a \"How we know\" link. It opens a receipt with the months behind the number, what was counted, and a link to the same records on the city's site. For the rest, each zip's page has buttons that open the month's records at the city."
 
 [ui.questions.more]
 question = "Where can I get more detail, report an error or suggest something?"

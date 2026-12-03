@@ -28,7 +28,7 @@ REVISIONS = FIXTURES / "revisions"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
-          "brief.kinds.item.", "brief.kinds.counted.", "brief.kinds.flagged.", "brief.kinds.rest.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.", "receipt.calls.text.", "receipt.calls.count.", "receipt.kind.text.",
+          "brief.kinds.item.", "brief.kinds.counted.", "brief.kinds.flagged.", "brief.kinds.rest.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.", "receipt.calls.text.", "receipt.calls.count.", "receipt.kind.text.", "receipt.city.text.",
           "names.", "places.", "look.who.saffe", "brief.text.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.", "brief.reported.offenses.",
           "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before", "brief.map.rest.")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
@@ -49,6 +49,7 @@ SECTIONS = [
     ("front.rest.", "Front page: everything else"),
     ("front.map.", "Front page: the map, in words"),
     ("front.bars.", "Front page: the small chart, in words"),
+    ("receipt.city.", "Receipt for the whole city: the lines that speak of the city"),
     ("receipt.calls.", "Receipt for a zip's calls: the lines it words for calls"),
     ("receipt.kind.", "Receipt for one kind of call in a zip: the lines it words for a kind"),
     ("receipt.headline.", "Receipt: the claim"),
@@ -229,6 +230,13 @@ WHEN.update({
     "corrections.city.verdict": "Beside each such verdict: the measure and the edition.",
     "corrections.city.data": "The link to the file that lists every count that differs, when there are two or more.",
     "corrections.city.data_one": "The same, for one.",
+    "receipt.city.headline": "The city's own total is unusually high or low: the claim. The front page's sentence about the city opens this receipt.",
+    "receipt.city.chart_alt": "What is read aloud in place of the chart.",
+    "receipt.city.counted": "On every receipt for the whole city.",
+    "receipt.city.why.lowest": "The two months are the city's lowest since its records begin.",
+    "receipt.city.why.highest": "The two months are the city's highest since its records begin.",
+    "receipt.city.report_mail.subject": "The subject of the letter, on the receipt for the whole city.",
+    "receipt.city.report_mail.zip": "The letter's first line, on the receipt for the whole city.",
     "receipt.report_mail.subject": "The subject of the letter a receipt's \"Report a problem\" link starts.",
     "receipt.report_mail.zip": "The letter's first line.",
     "receipt.report_mail.month": "Its second.",
@@ -500,6 +508,18 @@ def examples(words: sentences.Words) -> dict:
                     for line in value if isinstance(value, list) else [value]:
                         if isinstance(line, sentences.Line):
                             keep(line, f"{zip_code}, {months.name(month)}")
+    # The receipt for the whole city, in each month its own total is flagged: the city's offenses by type are pinned.
+    by_type = counts.load_city_types(FIXTURES / "types-2026-11-25" / "city-offenses.csv")
+    for month in months.span(edition.first_judgeable(offenses), offenses.last):
+        verdict = rules.judge(offenses.city, month, offenses.first)
+        if verdict.flagged:
+            mine = [(name, rules.judge(series, month, offenses.first)) for name, series in sorted(by_type.items())]
+            said = sentences.receipt_city(words, verdict, offenses.city, offenses.first, mine, PULLED)
+            letter = sentences.report_mail(words, None, month, said["headline"].text, f"https://sazips.com/{month}/offenses")
+            for value in [*said.values(), letter]:
+                for line in value if isinstance(value, list) else [value]:
+                    if isinstance(line, sentences.Line) and (line.key.startswith("receipt.city.") or line.key.startswith("receipt.types.")):
+                        keep(line, f"the whole city, {months.name(month)}")
     for zip_code in sorted(areas):
         named = [area for area in areas_module.named(areas[zip_code]) if area != "DOWNTOWN"]
         for page in ("receipt", "brief"):

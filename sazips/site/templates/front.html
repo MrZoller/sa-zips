@@ -37,7 +37,8 @@
 <div class="kicker red">{{ ui.front.kicker }}</div>
 <h1 class="headline">{{ headline }}</h1>
 <p class="body">{{ city }}{% if with_city %} {{ with_city }}{% endif %}</p>
-</section>
+{% if city_how %}<a class="text-link start" href="{{ city_how.href }}">{{ city_how.label }}</a>
+{% endif %}</section>
 
 <figure class="map">
 <img src="{{ map.src }}" width="{{ map.width }}" height="{{ map.height }}" alt="{{ map.alt }}">

@@ -471,6 +471,30 @@ def receipt(words: Words, zip_code: str, v: rules.Verdict, series: dict, first: 
     }
 
 
+def receipt_city(words: Words, v: rules.Verdict, series: dict, first: str, types: list, pulled: str) -> dict:
+    """Every filled sentence on the receipt for the whole city's reported crime, when the rule flags its total. The
+    front page says the city's reading once, and that sentence opens this receipt. It is a zip's receipt but for the
+    lines that name the place: the claim, what is read aloud for the chart, the two months' place in the record, and
+    what was counted. `series` is the city's monthly counts and `types` its offenses by type as the rule judges them.
+    It has no line on how many reports the offenses came from: the tables count reports zip by zip, and those do not
+    add up to the city's."""
+    if v.small or not any(t.judged for _, t in types):
+        raise ValueError("the whole city averages under 30 offenses a month, or none of its types can be judged: its receipt has no words for that")
+    side, month, last_month = v.status, words.month(v.this.month), words.month(v.last.month)
+    span = [m for m, _ in v.baseline]
+    said = receipt(words, "", v, series, first, types, None, pulled)      # a zip's, with no zip: the lines below take its place
+    return {
+        **said,
+        "headline": words.line("receipt.city.headline", month=month, **usual(words, v.this)),
+        "chart_alt": words.line("receipt.city.chart_alt", first=words.month_year(span[0]), last=words.month_year(v.this.month),
+                                low=rate(v.low_per_day), high=rate(v.high_per_day), last_month=words.month_year(v.last.month),
+                                last_rate=rate(v.last.per_day), month=words.month_year(v.this.month), rate=rate(v.this.per_day)),
+        "extreme": words.line(f"receipt.city.why.{'lowest' if side == rules.LOW else 'highest'}", first=words.month_year(first))
+                   if extreme(v, series, first) else None,
+        "counted": [words.line("receipt.city.counted", days=words.days(v.last.month, v.this.month)), *said["counted"][1:]],
+    }
+
+
 def receipt_calls(words: Words, zip_code: str, v: rules.Verdict, series: dict, first: str, listed, pulled: str) -> dict:
     """Every filled sentence on the receipt for a zip's calls, when the rule flags them. It has the lines the receipt
     for reported crime has, under the same names, so one page draws both. `series` is the zip's calls month by month,
@@ -611,22 +635,27 @@ def look_further(words: Words, zip_code: str, areas: list, page: str) -> dict:
 MAIL = ("zip", "month", "claim", "page", "ask")     # the lines of the letter a report starts, in order
 
 
-def report_mail(words: Words, zip_code: str, month: str, claim: str, address: str) -> list:
-    """The letter a receipt's "Report a problem" link starts: its subject, then its lines. `claim` is the receipt's headline."""
+def report_mail(words: Words, zip_code: str | None, month: str, claim: str, address: str) -> list:
+    """The letter a receipt's "Report a problem" link starts: its subject, then its lines. `claim` is the receipt's
+    headline. With no zip it is the letter for the whole city's receipt, whose subject and first line say so."""
     told = {"zip": zip_code, "month": words.month_year(month), "claim": claim, "address": address}
-    return [words.line(f"receipt.report_mail.{key}", **told) for key in ("subject", *MAIL)]
+    city = words.raw("receipt.city.report_mail") if zip_code is None else {}
+    return [words.line(f"receipt.city.report_mail.{key}" if key in city else f"receipt.report_mail.{key}", **told) for key in ("subject", *MAIL)]
 
 
-def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, address: str, calls: bool = False, kind: str | None = None) -> str:
+def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dict, address: str, calls: bool = False, kind: str | None = None) -> str:
     """The receipt as plain text: what its copy button copies, and the file beside the page. With `calls` it is the
     receipt for a zip's calls, which words four of its lines for calls and lists the kinds police start apart. With
     `kind`, the site's name for one kind of call, it is that kind's receipt: the one for calls, with its own first line
-    and rule, no list, and its per-day figures to the decimals the receipt says (`said["places"]`)."""
+    and rule, no list, and its per-day figures to the decimals the receipt says (`said["places"]`). With no zip it is
+    the whole city's: its own first line and rule, and its own word on rankings."""
     t = words.raw("receipt.text")
     if calls or kind:
         t = {**t, **words.raw("receipt.calls.text")}
     if kind:
         t = {**t, **words.raw("receipt.kind.text")}
+    if zip_code is None:
+        t = {**t, **words.raw("receipt.city.text")}
     places = said.get("places", 1)
     months_line = t["months"].format(items=words.raw("lists.comma").join(
         t["month"].format(month=words.month_year(m, short=True), rate=rate(Fraction(n, months.days_in(m)), places)) for m, n in v.baseline))
