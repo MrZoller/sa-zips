@@ -10,6 +10,7 @@ import dataclasses
 import re
 import tempfile
 import unittest
+import urllib.parse
 from pathlib import Path
 from unittest import mock
 
@@ -373,6 +374,28 @@ class Brief78213(unittest.TestCase):
         self.assertIn("%272026-10-01%27", crime["records"]["href"])
         self.assertIn("%272026-11-01%27", crime["records"]["href"])       # October's records and no others
 
+    def test_the_months_calls_open_at_the_city_too(self):
+        # Every flag has a receipt. For every other reading the brief is its own: the chart, the rule, and the records.
+        records = self.page["calls"]["records"]
+        self.assertEqual(records["label"], "Open these 2,041 records at the city")
+        self.assertEqual(BRIEFS["78213"].calls.this.count, 2041)
+        self.assertEqual(urllib.parse.unquote(records["href"]),
+                         "https://data.sanantonio.gov/api/3/action/datastore_search_sql?sql=SELECT * FROM \"9cb17985-ac16-49a6-ad69-6fe5ad8f2bf5\" "
+                         "WHERE \"Postal_Code\"='78213' AND \"Response_Date\">='2026-10-01' AND \"Response_Date\"<'2026-11-01'")
+        self.assertNotEqual(records["href"], self.page["crime"]["records"]["href"])       # the calls file, not the offenses file
+        self.assertEqual(PAGES["78239"]["calls"]["records"]["label"], "Open these 284 records at the city")
+
+    def test_a_month_with_no_call_has_nothing_to_open(self):
+        # None of the 2,013 briefs on file has such a month. A zip that small could.
+        b = BRIEFS["78213"]
+        none = dataclasses.replace(b, calls=dataclasses.replace(b.calls, this=dataclasses.replace(b.calls.this, count=0)))
+        self.assertIsNone(sentences.records(WORDS, 0))
+        context = build.brief_context(none, TABLES, AREAS, PULLED, WORDS)
+        self.assertIsNone(context["calls"]["records"])
+        self.assertNotIn('class="button outline" href=', build.render_brief(context))
+        one = dataclasses.replace(b, calls=dataclasses.replace(b.calls, this=dataclasses.replace(b.calls.this, count=1)))
+        self.assertEqual(build.brief_context(one, TABLES, AREAS, PULLED, WORDS)["calls"]["records"]["label"], "Open this record at the city")
+
     def test_calls_by_month(self):
         calls = self.page["calls"]
         self.assertEqual((calls["heading"], calls["status"]), ("Police calls", {"side": "inside", "label": "Inside its usual range", "how": None}))
@@ -561,6 +584,16 @@ class ThePages(unittest.TestCase):
         self.assertEqual(page.count('data-do="show"'), 4)
         self.assertEqual(len(re.findall(r'<div class="type( more)?">', page)), 20)
         self.assertEqual(page.count('<a class="button" href="https://data.sanantonio.gov/'), 1)        # one solid button a screen
+        # The month's calls open from the outlined form of the button, which does not count as the screen's one. It ends "Police calls".
+        self.assertEqual(page.count('<a class="button outline" href="https://data.sanantonio.gov/'), 1)
+        calls = page[page.index("<h2>Police calls</h2>"):page.index("<h2>How long is the wait?</h2>")]
+        self.assertTrue(calls.rstrip().endswith('">Open these 2,041 records at the city</a>\n</section>\n\n<section class="section">'))
+        self.assertNotIn("Open these 171 records", calls)
+        # As a link the outlined button was 50 px tall where the mockup's is 48: its 1 px edge went on top of its height.
+        # And a link's hover would turn its words the color of the page.
+        css = (build.HERE / "static" / "site.css").read_text()
+        self.assertIn(".button.outline { box-sizing: border-box; border: 1px solid var(--ink);", css)
+        self.assertIn("a.button.outline:hover { color: var(--ink); }", css)
         self.assertIn("<noscript><style>.fold .more { display: flex !important; } .show-all { display: none; }</style></noscript>", page)
         self.assertIn("around <strong>1 pm</strong> waited the longest", page)
 
