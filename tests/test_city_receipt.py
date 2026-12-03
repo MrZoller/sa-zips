@@ -247,6 +247,13 @@ class WhatIsWritten(unittest.TestCase):
             self.assertNotIn("2026-10/offenses.txt", names)
             self.assertIn("78216/2026-10/offenses/index.html", names)        # the month's flagged zips still have theirs
 
+    def test_the_command_line_hands_the_citys_types_on(self):
+        # The pinned table by type holds three zips. Added up, it would not be the city's.
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(build.main([str(test_site.OFFENSES_PATH), str(test_site.AREAS_PATH), "2024-11", "--pulled", PULLED, "--out", folder,
+                                         "--types", str(test_site.TYPES_PATH), "--reports", str(test_site.REPORTS_PATH), "--city-types", str(CITY_TYPES_PATH)]), 0)
+            self.assertEqual((Path(folder) / "2024-11/offenses.txt").read_text(encoding="utf-8"), PAGE["2024-11"]["text"])
+
     def test_with_every_zip_in_the_table_the_types_are_added_up(self):
         # The job's table by type holds every zip, with the records that list none: added up, it is the city's.
         whole = {("78216", name): series for name, series in BY_TYPE.items()}
