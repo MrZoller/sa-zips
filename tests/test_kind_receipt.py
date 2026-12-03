@@ -193,6 +193,14 @@ class TheDecimals(unittest.TestCase):
         self.assertEqual(sentences.places_for(v), 2)
         self.assertEqual((sentences.rate(v.this.per_day, 2), sentences.rate(v.high_per_day, 2)), ("3.52", "3.48"))
 
+    def test_more_where_the_two_edges_of_the_range_would_read_alike(self):
+        # A steady kind: 1.27 to 1.32 a day, which one decimal gives as "the usual range, 1.3 to 1.3 a day".
+        v = judged([39, 40, 39, 41, 40, 36, 40, 38, 40, 39, 40, 40, 10, 10])
+        self.assertEqual((v.status, sentences.rate(v.low_per_day), sentences.rate(v.high_per_day)), ("low", "1.3", "1.3"))
+        self.assertEqual(sentences.rate(v.this.per_day), "0.3")      # the month itself reads well apart from the range
+        self.assertEqual(sentences.places_for(v), 2)
+        self.assertEqual((sentences.rate(v.low_per_day, 2), sentences.rate(v.high_per_day, 2)), ("1.27", "1.32"))
+
     def test_a_range_of_none_needs_no_more(self):
         self.assertEqual(sentences.places_for(judged([0] * 12 + [61, 81])), 1)
 
