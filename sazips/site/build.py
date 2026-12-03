@@ -726,6 +726,30 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
     }
 
 
+def corrections_context(counts, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../", log=()) -> dict:
+    """What the corrections log shows: its fixed words, its entries, newest first, and the footer every page carries,
+    dated by `month`, the newest edition. With no entry it says so. Its link to a receipt opens the one the front page
+    leads into, and in a month with no flagged zip the list of every zip, in the front page's words."""
+    ui = words.raw("ui")
+    page = ui["corrections"]
+    ed = edition.build(counts, month)
+    lead = featured(ed)
+    receipt = {"href": root + receipt_address(lead, month), "label": page["works"]["receipt"]} if lead else all_zips_link(words, len(ed.judged), month, root)
+    last_day = f"{month}-{months.days_in(month):02d}"
+    return {
+        **shared(words, root), "title": page["title"], "home": root, "page": page, "postmark": plain_postmark(logo),
+        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/corrections"},
+        "kinds": [page["kinds"][key] for key in ("correction", "city", "rule")],
+        "works": [page["works"][key] for key in ("pull", "verdict", "erased", "problem")],
+        "links": [receipt, {"href": root + "methods", "label": page["works"]["methods"]}],
+        "log": list(log), "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+    }
+
+
+def render_corrections(context: dict) -> str:
+    return environment().get_template("corrections.html").render(**context)
+
+
 def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../../", briefed=None) -> dict:
     """The list of every zip for a month: each zip with an offense on file, its count, its usual range and its reading,
     with a link to the city's own records. It is the receipt for the front page's count of zips, and in a month with no
@@ -846,6 +870,8 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         write(out / NOT_FOUND, render_not_found(not_found_context(month, pulled, words, logo)))
         # The About page is the site's too, and needs no table: every page's footer links to it.
         write(out / "about" / "index.html", render_about(about_context(month, pulled, words, logo)))
+        # And the corrections log, which the dates line of every page points to.
+        write(out / "corrections" / "index.html", render_corrections(corrections_context(counts, month, pulled, words, logo)))
     for name in ("site.css", "site.js"):
         write(out / "assets" / name, (HERE / "static" / name).read_text(encoding="utf-8"))
     for name in ICONS:

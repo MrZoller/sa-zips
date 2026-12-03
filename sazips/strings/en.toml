@@ -1640,6 +1640,42 @@ records = "The city's records"
 # The front page's own line without its credit for the map's shapes: this page draws no map.
 source = "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Independent, not affiliated with the City of San Antonio."
 
+# ---------------------------------------------------------------- the corrections log
+# The site's page, not a month's. Every word is the mockup's but the line an empty log carries, which the mockup asks
+# for and does not word, and the heading over the dates. A new or changed one is the owner's to approve.
+
+[ui.corrections]
+title = "Corrections | SA Zips"
+kicker = "Corrections"
+headline = "What changed after it was published."
+lead = "Newest first. No published number changes without a line here."
+# The log before its first entry.
+empty = "No entries yet. Nothing published here has changed."
+
+[ui.corrections.rechecked]
+heading = "Every month is rechecked"
+text = "Each monthly pull is compared with every figure published here, for old months as well as new. Whatever changed is listed."
+
+[ui.corrections.kinds]
+heading = "Three kinds of entry"
+correction = { term = "Correction", text = "SA Zips got something wrong and fixed it." }
+city = { term = "City revision", text = "The city changed its records after SA Zips published them." }
+rule = { term = "Rule change", text = "A rule on the methods page changed." }
+
+[ui.corrections.works]
+heading = "How this log works"
+pull = { term = "After each monthly pull", text = "SA Zips compares the city's files with its last dated copy, for every month it has published. Each pull gets one entry that counts the figures that moved, with the full list in a data file." }
+verdict = { term = "When a verdict changes", text = "It gets its own line, with the number before and after." }
+erased = { term = "Nothing is erased", text = "Entries are not edited or removed. If an entry is wrong, a new entry corrects it." }
+problem = { term = "If you spot a problem", text = "Use the \"Report a problem\" link on any receipt. If the city's records are wrong, the receipt points you to the city, which keeps them." }
+receipt = "See a receipt"
+methods = "Methods"
+
+[ui.corrections.foot]
+# Every page is dated. The source line is the mockup's.
+current = "How current this is"
+source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Independent, not affiliated with the City of San Antonio."
+
 # ---------------------------------------------------------------- the about page
 # Every word is the mockup's, which the owner approved. A new or changed word here is the owner's to approve.
 # {maker} is the maker's name, linked. {address} is the project's address, linked for mail.

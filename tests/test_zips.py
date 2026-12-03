@@ -220,7 +220,7 @@ class TheSite(unittest.TestCase):
             briefs = [address for address in ours if re.fullmatch(r"\.\./\.\./\d{5}/2026-07", address)]
             self.assertEqual(len(briefs), 67)                                    # not told otherwise, every zip is taken to have a brief
             self.assertEqual([address for address in ours if address not in briefs and not opens(address)],
-                             ["../../es/2026-07/zips", "../../questions", "../../methods", "../../corrections"])
+                             ["../../es/2026-07/zips", "../../questions", "../../methods"])
             for address in ("../../2026-07/", "../../assets/site.css", "../../favicon.ico", "../../about"):
                 self.assertIn(address, ours)
 

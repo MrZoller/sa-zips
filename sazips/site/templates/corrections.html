@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ page.headline }} {{ page.lead }}">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+</head>
+<body>
+<div class="page">
+<div class="column reference">
+
+<header class="stack">
+<div class="strip"><a class="home" href="{{ home }}"><svg width="20" height="20" viewBox="0 0 512 512" aria-hidden="true">{{ postmark | safe }}</svg>{{ ui.site.name }}</a><a href="{{ other_language.href }}" lang="{{ other_language.code }}" hreflang="{{ other_language.code }}">{{ other_language.label }}</a></div>
+<div class="kicker red page-kicker">{{ page.kicker }}</div>
+<h1 class="headline">{{ page.headline }}</h1>
+<p class="lead">{{ page.lead }}</p>
+<div class="double-rule"></div>
+</header>
+
+<div class="note-box"><div class="kicker">{{ page.rechecked.heading }}</div><p class="body">{{ page.rechecked.text }}</p></div>
+
+<section class="stack">
+<h2 class="group kicker"><span>{{ page.kinds.heading }}</span><span class="rule"></span></h2>
+<div class="entries">
+{% for row in kinds %}<div class="entry"><span class="term">{{ row.term }}</span><span class="body">{{ row.text }}</span></div>
+{% endfor %}</div>
+</section>
+
+{% if not log %}<p class="body log-empty">{{ page.empty }}</p>
+
+{% endif %}<section class="section">
+<h2>{{ page.works.heading }}</h2>
+<div class="entries">
+{% for row in works %}<div class="entry"><span class="term">{{ row.term }}</span><span class="body">{{ row.text }}</span></div>
+{% endfor %}</div>
+<div class="link-row">{% for link in links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</div>
+</section>
+
+<footer class="footer">
+<div class="kicker">{{ page.foot.current }}</div>
+{% for line in dates %}<div>{{ line }}</div>
+{% endfor %}<div>{{ page.foot.source }}</div>
+<nav class="site-nav" aria-label="{{ ui.site.name }}">{% for link in nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</nav>
+<div class="credit">{{ credit | safe }}</div>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

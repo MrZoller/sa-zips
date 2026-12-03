@@ -178,9 +178,9 @@ class AnEdition(unittest.TestCase):
             at = lambda address: Path(out) / address.strip("/")
             opens = lambda address: at(address).is_file() or (at(address) / "index.html").is_file()
             missing = [address for address in found if not opens(address)]
-            # Not built yet, here as on every page: Corrections and the Spanish copy (steps 3 and 4 of the road to Version 1).
-            self.assertEqual(missing, ["/es/2026-10/", "/corrections"])
-            for address in ("/", "/assets/site.css", "/favicon.ico", "/questions", "/methods"):
+            # Not built yet, here as on every page: the Spanish copy (step 4 of the road to Version 1).
+            self.assertEqual(missing, ["/es/2026-10/"])
+            for address in ("/", "/assets/site.css", "/favicon.ico", "/questions", "/methods", "/corrections", "/about"):
                 self.assertIn(address, found)
 
     def test_the_site_has_the_list_of_every_zip_and_its_links_open_what_the_site_has(self):
@@ -191,8 +191,8 @@ class AnEdition(unittest.TestCase):
             at = lambda address: (there.parent / address).resolve()
             opens = lambda address: at(address).is_file() or (at(address) / "index.html").is_file()
             ours = [address for address in re.findall(r'(?:href|src)="([^"]*)"', page) if not address.startswith("http")]
-            # Not built yet, here as on every page: Corrections and the Spanish copy (steps 3 and 4 of the road to Version 1).
-            self.assertEqual([address for address in ours if not opens(address)], ["../../es/2026-10/zips", "../../corrections"])
+            # Not built yet, here as on every page: the Spanish copy (step 4 of the road to Version 1).
+            self.assertEqual([address for address in ours if not opens(address)], ["../../es/2026-10/zips"])
             # The pinned tables build two zips' briefs and three zips' receipts: a row opens a brief only for those two.
             self.assertEqual(re.findall(r'<a class="zip-row[^"]*" href="([^"]+)"', page), ["../../78213/2026-10", "../../78239/2026-10"])
             self.assertEqual(re.findall(r'href="([^"]+)">How we know</a>', page),
