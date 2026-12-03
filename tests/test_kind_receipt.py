@@ -229,6 +229,12 @@ class TheDecimals(unittest.TestCase):
         for other in (CRASH, SHOTS, test_calls_receipt.PAGE["78213"]):
             self.assertFalse(other["table"]["wide"])
             self.assertIn('<div class="year">', build.render_receipt(other))
+        # A busy kind's "133.3" has five characters and one decimal, as a zip's "156.9" has: four to a row, as the mockup draws it.
+        busy = [4000, 4100, 3950, 4050, 4000, 3700, 4100, 3950, 4050, 4000, 4100, 4050, 3000, 3000]
+        tables = dataclasses.replace(TABLES, kinds={**TABLES.kinds, ("78213", "Shot Fired/Heard"): series(busy)})
+        page = build.kind_receipt_context(b, kinds.Kind("Shot Fired/Heard", judged(busy)), False, tables, AREAS, PULLED, WORDS)
+        self.assertEqual(max(len(cell["rate"]) for cell in page["table"]["cells"]), 5)
+        self.assertFalse(page["table"]["wide"])
         self.assertEqual(max(len(cell["rate"]) for cell in CRASH["table"]["cells"]), 4)
         self.assertEqual(max(len(cell["rate"]) for cell in test_calls_receipt.PAGE["78213"]["table"]["cells"]), 4)
         self.assertEqual(build.WIDE_FIGURE, 5)
