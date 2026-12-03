@@ -1239,6 +1239,8 @@ Built December 2, 2026: the third of the missing pages (step 3 of the road to Ve
 
 **How it was tried.** No real pull has replaced another, so there is no real note. The tests make one with the comparison itself, from two pulls of a made-up city, and others by hand for what that city does not reach. The page was drawn at 320, 360 and 390 px wide from the snapshot of November 29, 2026, empty and with the mockup's sample as a note: nothing runs past the side of the screen and every link is at least 44 px tall. The first real entry comes with the first monthly proposal, and it is the owner's to read on the preview.
 
+**No test counts on the log being empty.** A proposal adds a note under `published/`, and the tests run before the site is rebuilt, so a test that held the site's notes to none would stop the first proposal's own publication. The reviewer found one on the pull request, and the catalogue of sentences had the same fault. The tests now read whatever the site has published and hold that each note can be read and drawn, which was tried with a note put in a scratch copy. The catalogue takes its examples from notes pinned beside the pinned tables: none yet, so it lists an entry's sentences as not needed yet. Pin the first real note when it comes.
+
 What the page says that the site does not do yet. Each must be true before launch:
 
 | What the page says | What is so today |
