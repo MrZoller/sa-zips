@@ -101,6 +101,18 @@ def calls_receipt_address(zip_code: str, month: str) -> str:
     return f"{zip_code}/{month}/calls"
 
 
+def kind_slug(city_name: str) -> str:
+    """One kind of call as part of an address: the city's own name for it, in lower case, with a hyphen for whatever is
+    not a letter or a digit. "Shot Fired/Heard" is shot-fired-heard. The city's name, not the site's plain one: a plain
+    name can be reworded, and an address must not move."""
+    return re.sub(r"[^a-z0-9]+", "-", city_name.lower()).strip("-")
+
+
+def kind_receipt_address(zip_code: str, month: str, city_name: str) -> str:
+    """The receipt for one kind of call in a zip, when the rule flags it: under the address of the one for the zip's calls."""
+    return f"{calls_receipt_address(zip_code, month)}/{kind_slug(city_name)}"
+
+
 def all_zips_address(month: str) -> str:
     return f"{month}/zips"
 
@@ -183,6 +195,16 @@ def calls_records_address(zip_code: str, first: str, last: str) -> str:
     """The city's own query for a zip's call records from the first day of one month to the last day of another."""
     sql = (f"SELECT * FROM \"{CALLS_RESOURCE}\" WHERE \"Postal_Code\"='{zip_code}' AND \"Response_Date\">='{first}-01' "
            f"AND \"Response_Date\"<'{months.shift(last, 1)}-01'")
+    return QUERY + urllib.parse.quote(sql, safe="*")
+
+
+def kind_records_address(zip_code: str, city_name: str, first: str, last: str) -> str:
+    """The city's own query for a zip's records of one kind of call, from the first day of one month to the last day of
+    another. The city's firewall passes a kind's name with a slash, a hyphen or brackets in it: tried December 2, 2026."""
+    if "'" in city_name:
+        raise ValueError(f"the kind of call {city_name!r} has a quote in its name, which the city's query cannot hold as written")
+    sql = (f"SELECT * FROM \"{CALLS_RESOURCE}\" WHERE \"Postal_Code\"='{zip_code}' AND \"Problem\"='{city_name}' "
+           f"AND \"Response_Date\">='{first}-01' AND \"Response_Date\"<'{months.shift(last, 1)}-01'")
     return QUERY + urllib.parse.quote(sql, safe="*")
 
 
@@ -302,10 +324,11 @@ def plain_postmark(logo: Path) -> str:
 def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series: dict, said: dict, areas: dict, month: str, logo: Path, root: str,
                  at: str, title: str, close: str, count: str, records: str, dataset: str, text: str, officers: dict | None = None,
                  fold: bool = False) -> dict:
-    """What the receipt's template is given, for a zip's reported crime or for its calls. `said` is the receipt's filled
-    sentences, `at` its address on the site, `count` the strings that say a month's count, and `officers` the kinds of
-    call police start, which the receipt for calls lists apart."""
-    ui = words.raw("ui")
+    """What the receipt's template is given, for a zip's reported crime, for its calls or for one kind of call in it.
+    `said` is the receipt's filled sentences, `at` its address on the site, `count` the strings that say a month's
+    count, and `officers` the kinds of call police start, which the receipt for calls lists apart. A receipt for one
+    kind has no "What drove it", and its per-day figures take the decimals its sentences were filled with."""
+    ui, places = words.raw("ui"), said.get("places", 1)
     named = areas_module.named(areas[zip_code]) if areas.get(zip_code) else []
     linked = [area for area in named if area in SUBSTATIONS]
     look = sentences.look_further(words, zip_code, linked, "receipt")
@@ -321,18 +344,18 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
                   "first": words.month_year(span[0], short=True), "last": words.month_year(month, short=True), "caption": said["chart_caption"].text},
         "table": {"label": said["table"].text,
                   "cells": [{"month": words.raw("months.short.names")[months.split(m)[1] - 1],
-                             "rate": sentences.rate(Fraction(n, months.days_in(m)))} for m, n in v.baseline]},
-        "months": [{"month": words.month_year(r.month), "rate": sentences.rate(r.per_day),
+                             "rate": sentences.rate(Fraction(n, months.days_in(m)), places)} for m, n in v.baseline]},
+        "months": [{"month": words.month_year(r.month), "rate": sentences.rate(r.per_day, places),
                     "count": words.raw(f"{count}.one" if r.count == 1 else f"{count}.other").format(count=words.number(r.count))}
                    for r in (v.last, v.this)],
-        "why": [line.text for line in (said["why"], said["extreme"], said["small"]) if line],
+        "why": [line.text for line in (said["why"], said["extreme"], said.get("began"), said["small"]) if line],
         # A long list is whole in the page: the first eight rows show, and a button opens the rest (room: a fold, never a cut).
         "types": {"label": said["types_label"].text,
                   "rows": [{**row, "more": place >= sentences.FOLD} for place, row in enumerate(said["types"])] if fold else said["types"],
                   "show": words.line("brief.kinds.fold.show", count=words.count(len(said["types"]))).text if fold and len(said["types"]) > sentences.FOLD else None,
                   "outside": said["outside"].text if said.get("outside") else None,
                   "said": " ".join(line.text for line in said["drove"]),
-                  "listed": said["listed"].text if said["listed"] else None, "officers": officers},
+                  "listed": said["listed"].text if said["listed"] else None, "officers": officers} if "drove" in said else None,
         "counted": [said["counted"][0].text, " ".join(line.text for line in said["counted"][1:])],
         "source": {"credit": said["source"].text, "open": said["open"].text, "records": records, "dataset": dataset},
         "mind": [line.text for line in said["mind"]],
@@ -377,6 +400,30 @@ def calls_receipt_context(b: brief_module.Brief, tables: brief_module.Tables, ar
         title=ui["receipt"]["title_calls"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0]),
         close=root + brief_address(zip_code, month), count="receipt.calls.count", records=calls_records_address(zip_code, v.last.month, month),
         dataset=CALLS_DATASET, text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}", calls=True), officers=officers, fold=True)
+
+
+def flagged_kinds(b: brief_module.Brief) -> list:
+    """The kinds of call a brief calls unusually high or low, each of which has a receipt: (kind, whether police mostly start it)."""
+    return [(kind, False) for kind in b.kinds.outside if kind.verdict.flagged] + [(kind, True) for kind in b.kinds.officers if kind.verdict.flagged]
+
+
+def kind_receipt_context(b: brief_module.Brief, kind, by_officers: bool, tables: brief_module.Tables, areas: dict, pulled: str, words: sentences.Words,
+                         logo: Path = LOGO, root: str = "../../../../") -> dict:
+    """Everything the receipt's template is given, for one kind of call the rule flags in the brief's zip and month.
+    `kind` is the brief's own judging of it (`kinds.Kind`), so the receipt and the brief's row cannot disagree. Like the
+    receipt for the zip's calls it closes to the brief, where its link is. It sits one folder deeper."""
+    zip_code, month, v = b.zip_code, b.month, kind.verdict
+    if not v.flagged:
+        raise ValueError(f"{kind.name} calls in {zip_code} are not flagged in {month}: only a flag has a receipt")
+    series, ui, named = tables.kinds[zip_code, kind.name], words.raw("ui"), words.call(kind.name)
+    said = sentences.receipt_kind(words, zip_code, kind.name, v, series, tables.calls.first, by_officers, pulled)
+    at = kind_receipt_address(zip_code, month, kind.name)
+    return receipt_page(
+        words, zip_code, v, series, said, areas, month, logo, root, at,
+        title=ui["receipt"]["title_kind"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0], kind=named["label"]),
+        close=root + brief_address(zip_code, month), count="receipt.calls.count",
+        records=kind_records_address(zip_code, kind.name, v.last.month, month), dataset=CALLS_DATASET,
+        text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}", kind=named["label"]))
 
 
 MAP_ORDER = ("focus", "city", "road", "zip")   # the order a brief's map names things in, for someone hearing the page
@@ -468,6 +515,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     # the owner's choice of December 2, 2026. For any other reading the brief is its own: the chart, the rule and the records.
     receipts = {**({"crime": receipt_address(zip_code, month)} if b.crime.flagged else {}),
                 **({"calls": calls_receipt_address(zip_code, month)} if b.calls.flagged else {})}
+    kind_receipts = {kind.name: kind_receipt_address(zip_code, month, kind.name) for kind, _ in flagged_kinds(b)}
     how = lambda measure: {"href": root + receipts[measure], "label": ui["front"]["how_we_know"]} if measure in receipts else None
     crime = {
         "status": {"side": b.crime.status, "label": page["status"][b.crime.status], "how": how("crime")},
@@ -503,6 +551,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         return {"name": words.call(listed.name)["label"], "count": words.number(r.count),
                 "usual": sentences.usual_said(words, r),
                 "status": page["status"][listed.verdict.status] if out else None, "side": listed.verdict.status if out else None,
+                "how": {"href": root + kind_receipts[listed.name], "label": ui["front"]["how_we_know"]} if listed.name in kind_receipts else None,
                 "more": place >= sentences.FOLD}
 
     parts = []
@@ -580,7 +629,9 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "marks": [{"swatch": "high", "label": page["status"]["high"]}, {"swatch": "low", "label": page["status"]["low"]},
                   {"swatch": "ink", "label": page["marks"]["other"]}, {"swatch": "ring", "label": page["status"]["few"]}],
         "read": [" ".join(line.text for line in group) for group in said["read"]], "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
-        "text": sentences.brief_text(words, b, said, address, last_day, pulled, {measure: f"{SITE}/{at}" for measure, at in receipts.items()}),
+        "text": sentences.brief_text(words, b, said, address, last_day, pulled,
+                                     {**{measure: f"{SITE}/{at}" for measure, at in receipts.items()},
+                                      "kinds": {name: f"{SITE}/{at}" for name, at in kind_receipts.items()}}),
         "text_href": f"../{month}.txt",
     }
 
@@ -1004,6 +1055,10 @@ def build_briefs(tables: brief_module.Tables, areas_path, month: str, pulled: st
             receipt = calls_receipt_context(b, tables, areas, pulled, words, logo)
             pages += [(out / calls_receipt_address(zip_code, month) / "index.html", render_receipt(receipt)),
                       (out / f"{calls_receipt_address(zip_code, month)}.txt", receipt["text"])]
+        for kind, by_officers in flagged_kinds(b):      # and one for each kind of call the rule flags
+            receipt = kind_receipt_context(b, kind, by_officers, tables, areas, pulled, words, logo)
+            at = kind_receipt_address(zip_code, month, kind.name)
+            pages += [(out / at / "index.html", render_receipt(receipt)), (out / f"{at}.txt", receipt["text"])]
         for path, text in pages:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")

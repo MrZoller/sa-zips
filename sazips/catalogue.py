@@ -28,7 +28,7 @@ REVISIONS = FIXTURES / "revisions"
 
 # Strings that are parts of sentences, not sentences. They are listed at the end.
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
-          "brief.kinds.item.", "brief.kinds.counted.", "brief.kinds.flagged.", "brief.kinds.rest.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.", "receipt.calls.text.", "receipt.calls.count.",
+          "brief.kinds.item.", "brief.kinds.counted.", "brief.kinds.flagged.", "brief.kinds.rest.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.", "receipt.calls.text.", "receipt.calls.count.", "receipt.kind.text.",
           "names.", "places.", "look.who.saffe", "brief.text.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.", "brief.reported.offenses.",
           "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before", "brief.map.rest.")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
@@ -50,6 +50,7 @@ SECTIONS = [
     ("front.map.", "Front page: the map, in words"),
     ("front.bars.", "Front page: the small chart, in words"),
     ("receipt.calls.", "Receipt for a zip's calls: the lines it words for calls"),
+    ("receipt.kind.", "Receipt for one kind of call in a zip: the lines it words for a kind"),
     ("receipt.headline.", "Receipt: the claim"),
     ("receipt.last.", "Receipt: last month"),
     ("receipt.chart.", "Receipt: the chart"),
@@ -194,6 +195,27 @@ WHEN.update({
     "receipt.calls.source.credit": "On every receipt for calls.",
     "receipt.calls.mind.low": "The zip's calls are unusually low.",
     "receipt.calls.mind.high": "The zip's calls are unusually high.",
+    "receipt.kind.headline.range": "A kind of call in a zip is unusually high or low: the claim.",
+    "receipt.kind.headline.flat": "The same, where all 12 months of its usual range had the same count.",
+    "receipt.kind.headline.none": "The same, where none of the 12 months had a call of the kind.",
+    "receipt.kind.last.low.flat": "The month before, unusually low, where its usual range has one number in it. A range of two is said in the receipt's own words.",
+    "receipt.kind.last.high.flat": "The same, unusually high.",
+    "receipt.kind.last.high.none": "The month before, where there are usually none.",
+    "receipt.kind.chart.alt": "What is read aloud in place of the chart.",
+    "receipt.kind.chart.alt_none": "The same, where none of the 12 months had a call of the kind.",
+    "receipt.kind.chart.caption_none": "Under the chart, where none of the 12 months had a call of the kind. Otherwise the caption is the one for a zip's calls.",
+    "receipt.kind.why.lowest": "The two months are the lowest for the kind in the zip since the records begin.",
+    "receipt.kind.why.highest": "The two months are the highest for the kind in the zip since the records begin.",
+    "receipt.kind.why.first": "The zip's first call of the kind came inside the 14 months the receipt shows.",
+    "receipt.kind.why.small.low": "The kind averages under 30 a month in the zip and is unusually low.",
+    "receipt.kind.why.small.high": "The same, unusually high.",
+    "receipt.kind.counted.what": "On every receipt for a kind of call: it gives the city's own name for the kind.",
+    "receipt.kind.counted.officers": "Police mostly start the kind themselves.",
+    "receipt.kind.mind.call": "A kind people start.",
+    "receipt.kind.mind.low": "A kind people start, unusually low.",
+    "receipt.kind.mind.high": "A kind people start, unusually high.",
+    "receipt.kind.mind.officers.low": "A kind police mostly start themselves, unusually low.",
+    "receipt.kind.mind.officers.high": "A kind police mostly start themselves, unusually high.",
     "corrections.city.headline": "The pull differs from two or more published figures. A figure is one zip's count for one month, of offenses reported or of calls.",
     "corrections.city.headline_one": "It differs from one.",
     "corrections.city.headline_none": "It differs from none.",
@@ -499,6 +521,13 @@ def examples(words: sentences.Words) -> dict:
                     for line in value if isinstance(value, list) else [value]:
                         if isinstance(line, sentences.Line) and line.key.startswith("receipt.calls."):
                             keep(line, f"{zip_code}, {months.name(month)}")
+            for kind, officers in [(kind, False) for kind in listed.outside] + [(kind, True) for kind in listed.officers]:
+                if kind.verdict.flagged:     # and the receipt for each kind of call the rule flags there
+                    said = sentences.receipt_kind(words, zip_code, kind.name, kind.verdict, kinds_by_month[zip_code, kind.name], calls.first, officers, PULLED)
+                    for value in said.values():
+                        for line in value if isinstance(value, list) else [value]:
+                            if isinstance(line, sentences.Line) and line.key.startswith("receipt.kind."):
+                                keep(line, f"{zip_code}, {months.name(month)}")
             keep(sentences.kinds(words, [(kind.name, kind.verdict) for kind in listed.judged]), f"{zip_code}, {months.name(month)}")
     where = f"{given['zip']}, {months.name(given['month'])}"
     keep(sentences.kinds(words, given["call_kinds"]), where)
@@ -592,8 +621,9 @@ def render(language: str = "en") -> str:
         "The example shown is the most recent.",
         "- A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 "
         "it takes the kinds officers start from the 12 months to October 2026, the one window pinned.",
-        "- The receipt for a zip's calls is run for those two zips as well. Other zips need sentences of its that these two do not: "
-        "the spec says how often (\"The receipt for a zip's calls\").",
+        "- The receipt for a zip's calls, and the one for each flagged kind of call, are run for those two zips as well. Other zips "
+        "need sentences of theirs that these two do not: the spec says how often (\"The receipt for a zip's calls\", "
+        "\"The receipt for a kind of call\").",
         f"- {used} of the {len(keys)} sentences have been needed so far. The rest are marked \"not needed yet\".",
         "- Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.",
         "- This file is written by `python -m sazips.catalogue`. Change the strings file, not this.",

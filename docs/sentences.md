@@ -6,8 +6,8 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - No model writes a sentence when the site is built, so the same counts always give the same words.
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
-- The receipt for a zip's calls is run for those two zips as well. Other zips need sentences of its that these two do not: the spec says how often ("The receipt for a zip's calls").
-- 225 of the 318 sentences have been needed so far. The rest are marked "not needed yet".
+- The receipt for a zip's calls, and the one for each flagged kind of call, are run for those two zips as well. Other zips need sentences of theirs that these two do not: the spec says how often ("The receipt for a zip's calls", "The receipt for a kind of call").
+- 237 of the 339 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -432,6 +432,134 @@ Not needed yet.
 > More calls can mean more happening, more people calling, or more stops and patrols by police. These figures cannot tell which.
 
 78239, May 2026: More calls can mean more happening, more people calling, or more stops and patrols by police. These figures cannot tell which.
+
+## Receipt for one kind of call in a zip: the lines it words for a kind
+
+**A kind of call in a zip is unusually high or low: the claim.** `receipt.kind.headline.range`
+
+> {zip} had {counted} in {month}. The usual range is {low} to {high}.
+
+78213, September 2026: 78213 had 32 shots fired or heard calls in September. The usual range is 48 to 101.
+
+**The same, where all 12 months of its usual range had the same count.** `receipt.kind.headline.flat`
+
+> {zip} had {counted} in {month}. The usual count is {low}.
+
+Not needed yet.
+
+**The same, where none of the 12 months had a call of the kind.** `receipt.kind.headline.none`
+
+> {zip} had {counted} in {month}. There are usually none.
+
+Not needed yet.
+
+**The month before, unusually low, where its usual range has one number in it. A range of two is said in the receipt's own words.** `receipt.kind.last.low.flat`
+
+> {last_month} was below it too, with {count} against a usual {low}.
+
+Not needed yet.
+
+**The same, unusually high.** `receipt.kind.last.high.flat`
+
+> {last_month} was above it too, with {count} against a usual {low}.
+
+Not needed yet.
+
+**The month before, where there are usually none.** `receipt.kind.last.high.none`
+
+> {last_month} was above it too, with {count} where there are usually none.
+
+Not needed yet.
+
+**What is read aloud in place of the chart.** `receipt.kind.chart.alt`
+
+> Calls of this kind a day in {zip}, each month from {first} to {last}. The first twelve months ranged from {low} to {high} a day. {last_month} was {last_rate} and {month} was {rate}.
+
+78213, September 2026: Calls of this kind a day in 78213, each month from August 2025 to September 2026. The first twelve months ranged from 1.6 to 3.4 a day. August 2026 was 1.1 and September 2026 was 1.1.
+
+**The same, where none of the 12 months had a call of the kind.** `receipt.kind.chart.alt_none`
+
+> Calls of this kind a day in {zip}, each month from {first} to {last}. The first twelve months had none. {last_month} was {last_rate} and {month} was {rate}.
+
+Not needed yet.
+
+**Under the chart, where none of the 12 months had a call of the kind. Otherwise the caption is the one for a zip's calls.** `receipt.kind.chart.caption_none`
+
+> Calls a day, by month. The 12 months before had none. The last two bars are {last_month} and {month}.
+
+Not needed yet.
+
+**The two months are the lowest for the kind in the zip since the records begin.** `receipt.kind.why.lowest`
+
+> They are also the two lowest months for this kind of call here since the city's records begin, in {first}.
+
+78213, September 2026: They are also the two lowest months for this kind of call here since the city's records begin, in January 2023.
+
+**The two months are the highest for the kind in the zip since the records begin.** `receipt.kind.why.highest`
+
+> They are also the two highest months for this kind of call here since the city's records begin, in {first}.
+
+78213, May 2026: They are also the two highest months for this kind of call here since the city's records begin, in January 2023.
+
+**The zip's first call of the kind came inside the 14 months the receipt shows.** `receipt.kind.why.first`
+
+> No call of this kind is on record here before {month}.
+
+78213, May 2026: No call of this kind is on record here before January 2026.
+
+**The kind averages under 30 a month in the zip and is unusually low.** `receipt.kind.why.small.low`
+
+> This kind of call averages under 30 a month here, where luck alone moves the count a long way. So each month also had to be lower than luck could explain: fewer than 1 time in 1,000.
+
+Not needed yet.
+
+**The same, unusually high.** `receipt.kind.why.small.high`
+
+> This kind of call averages under 30 a month here, where luck alone moves the count a long way. So each month also had to be higher than luck could explain: fewer than 1 time in 1,000.
+
+78213, May 2026: This kind of call averages under 30 a month here, where luck alone moves the count a long way. So each month also had to be higher than luck could explain: fewer than 1 time in 1,000.
+
+**On every receipt for a kind of call: it gives the city's own name for the kind.** `receipt.kind.counted.what`
+
+> Calls to San Antonio police that the city files as "{city}", located in zip {zip}, dated {days}.
+
+78213, September 2026: Calls to San Antonio police that the city files as "Shot Fired/Heard", located in zip 78213, dated August 1 to September 30, 2026.
+
+**Police mostly start the kind themselves.** `receipt.kind.counted.officers`
+
+> Police mostly start this kind themselves: work an officer starts, such as a traffic stop or a patrol past an address, is logged as a call.
+
+78213, February 2026: Police mostly start this kind themselves: work an officer starts, such as a traffic stop or a patrol past an address, is logged as a call.
+
+**A kind people start.** `receipt.kind.mind.call`
+
+> A call is a request for police, not a confirmed crime.
+
+78213, September 2026: A call is a request for police, not a confirmed crime.
+
+**A kind people start, unusually low.** `receipt.kind.mind.low`
+
+> Fewer calls of one kind can mean less of it happening, fewer people calling, or the city filing such calls under another kind. These figures cannot tell which.
+
+78213, September 2026: Fewer calls of one kind can mean less of it happening, fewer people calling, or the city filing such calls under another kind. These figures cannot tell which.
+
+**A kind people start, unusually high.** `receipt.kind.mind.high`
+
+> More calls of one kind can mean more of it happening, more people calling, or the city filing more calls under this kind. These figures cannot tell which.
+
+78213, May 2026: More calls of one kind can mean more of it happening, more people calling, or the city filing more calls under this kind. These figures cannot tell which.
+
+**A kind police mostly start themselves, unusually low.** `receipt.kind.mind.officers.low`
+
+> Fewer of these calls can mean officers doing less of this work, or the city filing it under another kind. These figures cannot tell which.
+
+Not needed yet.
+
+**A kind police mostly start themselves, unusually high.** `receipt.kind.mind.officers.high`
+
+> More of these calls can mean officers doing more of this work, or the city filing more of it under this kind. These figures cannot tell which.
+
+78213, February 2026: More of these calls can mean officers doing more of this work, or the city filing more of it under this kind. These figures cannot tell which.
 
 ## Receipt: the claim
 
@@ -2112,6 +2240,7 @@ Parts that the sentences above are filled with.
 - `brief.text.part`: {heading}: {items}.
 - `brief.text.kind`: {name} {count} ({usual})
 - `brief.text.kind_out`: {name} {count} ({usual}, {status})
+- `brief.text.kind_flagged`: {name} {count} ({usual}, {status}; how we know: {address})
 - `brief.text.waits`: Waits over the last 12 months, non-emergency: half within {half} minutes, 3 in 4 within {three}, 9 in 10 within {nine}, from {timed} timed calls.
 - `brief.text.waits_few`: Waits over the last 12 months, non-emergency: {timed} timed calls, too few to give a typical wait.
 - `brief.text.emergency`: Emergency: a typical {minutes} minutes, from {timed} timed calls.
@@ -2134,6 +2263,8 @@ Parts that the sentences above are filled with.
 - `receipt.calls.text.types`: By kind in {month}: {items}.
 - `receipt.calls.text.officers`: Started by officers: {items}.
 - `receipt.calls.text.rule`: The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A zip, or a kind of call within it, that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000.
+- `receipt.kind.text.title`: SA Zips receipt · police calls · {kind} · zip {zip} · {month}
+- `receipt.kind.text.rule`: The rule: a kind of call in a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A kind that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000.
 - `receipt.text.title`: SA Zips receipt · zip {zip} · {month}
 - `receipt.text.status`: Finding: {status}.
 - `receipt.text.rule`: The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A zip, or a type within it, that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000.
@@ -2156,7 +2287,7 @@ Parts that the sentences above are filled with.
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
 
-- Fixed text: 361 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
+- Fixed text: 362 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering; Forcible sex offenses for Sex Offenses, Forcible; Weapons violations for Weapon Law Violations; Robbery for Robbery; Forgery and counterfeiting for Counterfeiting/Forgery; Pornography or obscene material for Pornography/Obscene Material; Stolen property for Stolen Property Offenses; Embezzlement for Embezzlement; Extortion or blackmail for Extortion/Blackmail; Animal cruelty for Animal Cruelty; Homicide for Homicide Offenses; Kidnapping or abduction for Kidnapping/Abduction; Arson for Arson; Prostitution for Prostitution Offenses; Human trafficking for Human Trafficking; Bribery for Bribery; Gambling for Gambling Offenses; Nonforcible sex offenses for Sex Offenses, Nonforcible.
 - Plain names for 149 of the city's kinds of call, so far: 911 hang-up for 911 Hang Up; Alarm for ALARMS; Checkpoint alarm for ALARMS CHECKPOINT; Fire alarm for ALARMS FIRE; Air operations area inspection for AOA INSPECTION; Arson response for ARSON RESPONSE; Assist EMS for ASSIST EMS; Assist law enforcement for ASSIST LEO; Assist an outside agency for ASSIST OUTSIDE AGENCY; Abandoned vehicle for Abandoned Vehicle; Major crash for Accident Major; Major crash involving an officer for Accident Major Officer; Minor crash for Accident Minor; Minor crash involving an officer for Accident Minor Officer; Crash on private property for Accident Private Property; Animal bite for Animal Bite; Animal bite in progress for Animal Bite in Progress; Animal related for Animal Related; Assault for Assault; Assault in progress for Assault In Progress; Assist the public for Assist the Public; Automatic crash alert for Automatic Crash Alert; Burglary for Burglary; Burglary in progress for Burglary (In Progress); Burglar alarm for Burglary Alarm; Vehicle break-in for Burglary Vehicle; Vehicle break-in in progress for Burglary Vehicle In Progress; C-ordinance violation for C-Ordinance Viol; Crisis Response Team follow-up for CRT Follow Up; Child locked in a vehicle for Child Locked in Vehicle; Crime plan, high visibility for Crime Plan - High Visibility; Crime plan, proactive for Crime Plan - Proactive; Criminal mischief for Criminal Mischief; Criminal mischief in progress for Criminal Mischief In Progres; Stabbing or cutting for Cutting; Stabbing or cutting in progress for Cutting In Progress; Death for DOA; DWI for DWI; Disturbance for Disturbance; Disturbance with a gun for Disturbance (Gun Involved); Disturbance with a knife for Disturbance (Knife Involved); Barking dog for Disturbance Barking Dog; Disturbance, Child Protective Services for Disturbance Child Protect Serv; Family disturbance for Disturbance Family; Family disturbance with a gun for Disturbance Family Gun Inv; Family disturbance with a knife for Disturbance Family Knife Inv; Fireworks for Disturbance Fireworks; Loud music for Disturbance Loud Music; Neighbor disturbance for Disturbance Neighbor; Neighbor disturbance with a gun for Disturbance Neighbor Gun Inv; Neighbor disturbance with a knife for Disturbance Neighbor Knife In; Drowning for Drowning; Drunk person for Drunk; Family violence for Family Violence; Family violence with a gun for Family Violence Gun Inv; Family violence with a knife for Family Violence Knife Inv; Fight for Fight; Fight with a gun for Fight Gun Involved; Fight with a knife for Fight Knife Involved; Fire for Fire; Grass fire for Fire Only-Grass; Forgery for Forgery; Forgery in progress for Forgery In Progress; Graffiti in progress for Graffiti In Progress; High water for High Water; High-water rescue for High Water Rescue; Holdup alarm in progress for Holdup Alarm In Progress; Home holdup alarm in progress for Holdup Alarm Res In Progress; Homeless camp for Homeless Camp; Homeless related for Homeless Related; Homeless welfare check for Homeless Welfare Check; Identity theft for ID Theft; Perimeter inspection for INSPECTION PERIMETER; Primary gate inspection for INSPECTION PRIM GATE; Random ID inspection for INSPECTION RANDOM ID; Information for Information; Injured or sick person for Injured/Sick Person; Internet predator for Internet Predator; K-9 sweep for K9 SWEEP; Lewd conduct for Lewd Conduct; Liquor law violation for Liquor Law Violation; Mental health disturbance for Mental Health Disturbance; Mental health, in progress for Mental Health In Progress; Mental health, routine for Mental Health Routine; Miscellaneous for Miscellaneous; Missing person, endangered for Missing Person - Endangered; Missing person or runaway for Missing Person/Runaway; Move to another location for Move to Another Location; Drugs for Narcotic Laws; Officer or EMS in trouble in progress for Officer EMS In Trouble in Pro; Officer in trouble in progress for Officer In Trouble In Progres; On-site activity for On Site Activity; Ordinance violation for Ordinance Violation; Overdose for Overdose; Overdose in progress for Overdose In Progress; Parking inspection for PARKING INSPECTION; Panhandling for Panhandler; Patrol-by for Patrol By; Prisoner transport for Prisoner Transport; Found property for Property Found; Lost property for Property Lost; Prowler for Prowler; Rape for Rape; Rape in progress for Rape In Progress; Recovered stolen property for Recovered Stolen Property; Robbery for Robbery; Robbery in progress for Robbery In Progress; Robbery of a person for Robbery of Individual; Robbery of a person in progress for Robbery of Individual Progres; SAPD emergency call for SAPD Call - Emerg; SAPD non-emergency call for SAPD Call - NonEmerg; Security breach for SECURITY BREACH; Security violation for SECURITY VIOLATION; SWAT for SWAT; Sexual offense against a child for Sexual Offense-Child; Shooting for Shooting; Shooting in progress for Shooting In Progress; Shoplifting for Shoplifting; Shoplifting in progress for Shoplifting In Progress; Shots fired or heard for Shot Fired/Heard; Shots fired, just occurred for Shots Fired Just Occurred; Suicide for Suicide; Suicide in progress for Suicide In Progress; Suspicious person for Suspicious Person; Suspicious person with a gun for Suspicious Person with Gun; Suspicious person with a knife for Suspicious Person with Knife; Suspicious vehicle for Suspicious Vehicle; Suspicious vehicle with a gun for Suspicious Vehicle with Gun; Terminal inspection for TERMINAL INSPECTION; Theft for Theft; Theft in progress for Theft In Progress; Stolen vehicle for Theft of Vehicle; Vehicle theft in progress for Theft of Vehicle In Progress; Bomb threat with a device for Threat - Bomb with Device; Threats for Threats; Bomb threat for Threats Bomb; Bomb threat in progress for Threats Bomb In Progress; Traffic related for Traffic Related; Traffic stop for Traffic Stop; Traffic violation for Traffic Violation; Vice for Vice; Sex offender registration violation for Violation Sex Off Reg; Protective order violation for Violation of Protective Order; Visitation violation for Visitation Violation; Weather related for WEATHER RELATED; Wanted person for Wanted Person; Weapons for Weapons; Welfare check for Welfare Check; Wrong-way driver for Wrong Way Driver.
 - Numbers as words: zero, one, two, three, four, five, six, seven, eight, nine, ten.

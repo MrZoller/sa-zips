@@ -393,7 +393,7 @@ class Brief78213(unittest.TestCase):
             ("outside", "Outside their usual range", 1, None), ("inside", "Inside their usual range", 14, "Show all 14 kinds"),
             ("officers", "Started by officers", 4, None), ("few", "Too few to judge", 103, "Show all 103 kinds")])
         self.assertEqual(parts["outside"]["rows"], [{"name": "Assist the public", "count": "29", "usual": "usual 31 to 57",
-                                                     "status": "Below its usual range", "side": "below", "more": False}])
+                                                     "status": "Below its usual range", "side": "below", "how": None, "more": False}])
         inside = parts["inside"]["rows"]
         self.assertEqual((inside[0]["name"], inside[0]["count"], inside[0]["usual"], inside[0]["status"]), ("Disturbance", "227", "usual 187 to 253", None))
         self.assertEqual([row["more"] for row in inside], [False] * 8 + [True] * 6)     # a phone shows eight; the rest open in place
