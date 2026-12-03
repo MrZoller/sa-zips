@@ -566,6 +566,8 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
                           "rows": [kind_row(kind, place) for place, kind in enumerate(listed)],
                           "show": words.line("brief.kinds.fold.show", count=words.count(len(listed))).text if len(listed) > sentences.FOLD else None})
     calls["parts"] = parts
+    # Under the list of kinds, as under "Reported crime": the month's calls at the city, behind every count in the section.
+    calls["records"] = {"label": said["calls_records"].text, "href": calls_records_address(zip_code, month, month)} if said["calls_records"] else None
 
     # Waits over the last 12 months.
     def typical(reading) -> str:

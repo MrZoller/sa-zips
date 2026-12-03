@@ -988,7 +988,7 @@ def years(words: Words, by_year: list, city_by_year: list, line: int) -> list:
 
 
 def records(words: Words, count: int) -> Line | None:
-    """On the button that opens the month's offense records at the city. None in a month with no offenses."""
+    """On the button that opens the month's records at the city, of offenses reported or of calls. None in a month with none."""
     if not count:
         return None
     return words.line("brief.records." + ("one" if count == 1 else "other"), count=words.number(count))
@@ -1124,6 +1124,7 @@ def brief_page(words: Words, b, crime_from: str | None = None, calls_from: str |
         "split": split(words, b.split, b.city_split, PERCENT_FROM),
         "years": years(words, b.by_year, b.city_by_year, PERCENT_FROM),
         "records": records(words, b.crime.this.count),
+        "calls_records": records(words, b.calls.this.count),
         "chart_alt": chart_alt(words, b.calls, calls_from or two_years_back),
         "pair": chart_pair(words, b.calls),
         "over": over_an_hour(words, wait),

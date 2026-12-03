@@ -184,7 +184,8 @@ h2.group { margin: 0; }
 /* Buttons. One solid button a screen; the outlined one is for copying. */
 .button { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; background: var(--ink); color: var(--paper); font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; text-align: center; }
 a.button:hover { color: var(--paper); }
-.button.outline { border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.button.outline { box-sizing: border-box; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+a.button.outline:hover { color: var(--ink); }
 .box.mind { gap: 10px; }
 
 /* Look further */
