@@ -375,7 +375,7 @@ class Brief78213(unittest.TestCase):
 
     def test_calls_by_month(self):
         calls = self.page["calls"]
-        self.assertEqual((calls["heading"], calls["status"]), ("Police calls", {"side": "inside", "label": "Inside its usual range"}))
+        self.assertEqual((calls["heading"], calls["status"]), ("Police calls", {"side": "inside", "label": "Inside its usual range", "how": None}))
         self.assertEqual(calls["intro"], "Calls to San Antonio police. A call is a request for police, not a confirmed crime. The dashed lines mark the usual range.")
         self.assertEqual(calls["cells"], [{"label": "Calls in October", "value": "2,041", "note": "usual 1,993 to 2,453"},
                                           {"label": "Against last October", "value": "Down 17%", "note": "city down 5%"}])

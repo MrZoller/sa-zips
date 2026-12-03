@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
 <link rel="alternate" type="text/plain" href="{{ text_href }}">
 <link rel="stylesheet" href="{{ root }}assets/site.css">
+<noscript><style>.fold .more { display: flex !important; } .show-all { display: none; }</style></noscript>
 </head>
 <body>
 <div class="page">
@@ -48,12 +49,19 @@
 
 <section class="stack">
 <div class="group kicker"><span>{{ ui.receipt.drove }}</span><span class="rule"></span></div>
-{% if types.rows %}<div class="label">{{ types.label }}</div>
-<div class="rows">
-{% for row in types.rows %}<div class="type-row"><span>{{ row.name }}</span><span class="figures"><span class="label">{{ row.usual }}</span><span class="count">{{ row.count }}</span></span></div>
+{% if types.rows or types.officers %}<div class="label">{{ types.label }}</div>
+{% endif %}{% if types.rows %}<div class="rows{% if types.show %} fold{% endif %}" id="drove">
+{% for row in types.rows %}<div class="type-row{% if row.more is defined and row.more %} more{% endif %}"><span>{{ row.name }}</span><span class="figures"><span class="label">{{ row.usual }}</span><span class="count">{{ row.count }}</span></span></div>
 {% endfor %}</div>
-{% endif %}<p class="body">{{ types.said }}</p>
-{% if types.listed %}<p class="caption">{{ types.listed }}</p>
+{% if types.show %}<div class="show-all"><button type="button" class="text-button" data-do="show" aria-expanded="false" aria-controls="drove">{{ types.show }}</button></div>
+{% endif %}{% if types.outside %}<p class="body">{{ types.outside }}</p>
+{% endif %}{% endif %}{% if types.officers %}<div class="label">{{ types.officers.heading }}</div>
+<div class="rows">
+{% for row in types.officers.rows %}<div class="type-row"><span>{{ row.name }}</span><span class="figures"><span class="label">{{ row.usual }}</span><span class="count">{{ row.count }}</span></span></div>
+{% endfor %}</div>
+<p class="caption">{{ types.officers.note }}</p>
+{% endif %}{% if types.said %}<p class="body">{{ types.said }}</p>
+{% endif %}{% if types.listed %}<p class="caption">{{ types.listed }}</p>
 {% endif %}</section>
 
 <section class="stack">

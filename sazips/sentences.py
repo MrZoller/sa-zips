@@ -372,6 +372,25 @@ def gap(v: rules.Verdict, side: str) -> Fraction:
     return away if side == rules.LOW else -away
 
 
+def most_of(v: rules.Verdict, listed: list, unlisted: list):
+    """Which part of a flagged count may be said to hold most of its change: `listed` and `unlisted` are the verdicts
+    of the parts a receipt lists and of those it leaves out as too few to judge.
+
+    A part holds most when its own gap from its 12-month average is more than half of the whole count's. It gives the
+    listed part that holds most, or None when no part does, listed or not. When the part furthest out is one the
+    receipt does not list, and it holds most, it gives NOT_SAID: the receipt can neither name a part the rule cannot
+    judge nor say that no part holds most, so it says neither.
+    """
+    side, whole = v.status, gap(v, v.status)
+    furthest = max(listed + unlisted, key=lambda part: gap(part, side), default=None)
+    if furthest is None or not 2 * gap(furthest, side) > whole > 0:
+        return None
+    return furthest if any(furthest is part for part in listed) else NOT_SAID
+
+
+NOT_SAID = object()     # most_of: a part the receipt does not list holds most of the change
+
+
 def extreme(v: rules.Verdict, series: dict, first: str) -> bool:
     """Whether last month and this month are the two lowest (or highest) on record, counted per day."""
     per_day = lambda m: Fraction(int(series.get(m, 0)), months.days_in(m))
@@ -393,10 +412,9 @@ def drove(words: Words, v: rules.Verdict, types: list) -> list:
         return [words.line("receipt.types.none")]
     said = lambda names: capital(words.listed(words.offense(name)["said"] for name in names))
     month, last_month = words.month(v.this.month), words.month(v.last.month)
-    top_name, top = judged[0]
-    most = 2 * gap(top, side) > gap(v, side) > 0
-    lines = [words.line(f"receipt.types.most.{side}", type=words.offense(top_name)["said"]) if most
-             else words.line(f"receipt.types.most.{side}_none")]
+    most = most_of(v, [t for _, t in judged], [t for _, t in types if not t.judged])
+    lines = [] if most is NOT_SAID else [words.line(f"receipt.types.most.{side}_none")] if most is None else \
+            [words.line(f"receipt.types.most.{side}", type=words.offense(next(name for name, t in judged if t is most))["said"])]
     # One type takes "was" and "its". Two or more take "were" and "their", and so does one whose name is a plural.
     single = lambda names: len(names) == 1 and not words.offense(names[0]).get("plural")
     outside = [name for name, t in judged if t.status in toward]
@@ -453,6 +471,68 @@ def receipt(words: Words, zip_code: str, v: rules.Verdict, series: dict, first: 
     }
 
 
+def receipt_calls(words: Words, zip_code: str, v: rules.Verdict, series: dict, first: str, listed, pulled: str) -> dict:
+    """Every filled sentence on the receipt for a zip's calls, when the rule flags them. It has the lines the receipt
+    for reported crime has, under the same names, so one page draws both. `series` is the zip's calls month by month,
+    `first` the first month on record, and `listed` the brief's own judging of every kind of call (`kinds.Kinds`).
+
+    "What drove it" lists the kinds that got a verdict: those people start, then those police start, apart, as the
+    brief lists them. Within each, the kind that makes up most of the drop, or rise, comes first. Which kinds were
+    outside their usual range is said in the brief's own sentence (`outside`). That sentence is drawn from the kinds
+    people start, so the page sets it under their list and above the kinds police start, which it does not count.
+
+    Whether one kind holds most of the change is worked out over every kind, the ones too few to judge included
+    (`most_of`): when one of those holds most, the receipt says neither that a kind does nor that none does."""
+    side = v.status
+    month, last_month = words.month(v.this.month), words.month(v.last.month)
+    span = [m for m, _ in v.baseline]
+    low, high = rate(v.low_per_day), rate(v.high_per_day)
+    by_gap = lambda part: sorted(part, key=lambda kind: (-gap(kind.verdict, side), kind.name))
+    people, officers = by_gap(listed.judged), by_gap(listed.officers)
+    row = lambda kind: {"name": words.call(kind.name)["label"], "usual": usual_said(words, kind.verdict.this), "count": words.number(kind.verdict.this.count)}
+    drove = []
+    if people or officers:
+        most = most_of(v, [kind.verdict for kind in people + officers], [kind.verdict for kind in listed.few])
+        if most is None:
+            drove.append(words.line(f"receipt.calls.kinds.most.{side}_none"))
+        elif most is not NOT_SAID:
+            top = next(kind for kind in people + officers if kind.verdict is most)
+            drove.append(words.line(f"receipt.calls.kinds.most.{side}", kind=words.call(top.name)["said"]))
+            if top in officers:
+                drove.append(words.line("receipt.calls.kinds.most.officers"))
+    else:
+        drove.append(words.line("receipt.calls.kinds.none"))
+    last_day = f"{v.this.month}-{months.days_in(v.this.month):02d}"
+    mind = [words.line(f"receipt.calls.mind.{side}")]
+    if zip_code in words.raw("places"):
+        mind.append(words.line(f"places.{zip_code}"))
+    mind.append(words.line("receipt.mind.changes"))
+    return {
+        "headline": words.line("receipt.calls.headline.flagged", zip=zip_code, month=month, **usual(words, v.this)),
+        "last": words.line(f"receipt.last.{side}", last_month=last_month, **usual(words, v.last)),
+        "chart_alt": words.line("receipt.calls.chart.alt", zip=zip_code, first=words.month_year(span[0]), last=words.month_year(v.this.month),
+                                low=low, high=high, last_month=words.month_year(v.last.month), last_rate=rate(v.last.per_day),
+                                month=words.month_year(v.this.month), rate=rate(v.this.per_day)),
+        "chart_caption": words.line("receipt.calls.chart.caption", low=low, high=high, last_month=last_month, month=month),
+        "table": words.line("receipt.calls.chart.table", first=words.month_year(span[0]), last=words.month_year(span[-1])),
+        "why": words.line(f"receipt.why.{side}", last_month=last_month, month=month, average=rate(v.average_per_day)),
+        "extreme": words.line(f"receipt.why.{'lowest' if side == rules.LOW else 'highest'}", first=words.month_year(first))
+                   if extreme(v, series, first) else None,
+        "small": words.line(f"receipt.calls.small.{side}") if v.small else None,
+        "types_label": words.line("receipt.calls.kinds.label", month=month),
+        "types": [row(kind) for kind in people], "officers": [row(kind) for kind in officers],
+        "outside": kinds(words, [(kind.name, kind.verdict) for kind in listed.judged]) if people else None,
+        "listed": words.line("receipt.calls.kinds.listed") if people or officers else None,
+        "drove": drove,
+        "counted": [words.line("receipt.calls.counted.what", zip=zip_code, days=words.days(v.last.month, v.this.month)), words.line("receipt.counted.per_day"),
+                    words.line("receipt.calls.counted.officers")],
+        "source": words.line("receipt.calls.source.credit", records=dates(words, last_day, pulled)[0].text),
+        "open": words.line("receipt.source.open", count=words.number(v.last.count + v.this.count)),
+        "mind": mind,
+        "computed": words.line("receipt.foot.computed", pulled=words.day(pulled)),
+    }
+
+
 def look_further(words: Words, zip_code: str, areas: list, page: str) -> dict:
     """The words of the "Look further" block. `areas` is the one or two patrol areas the zip's row names; `page` is "receipt" or "brief"."""
     names = [words.raw("areas.names").get(area, area.title()) for area in areas]
@@ -475,9 +555,12 @@ def report_mail(words: Words, zip_code: str, month: str, claim: str, address: st
     return [words.line(f"receipt.report_mail.{key}", **told) for key in ("subject", *MAIL)]
 
 
-def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, address: str) -> str:
-    """The receipt as plain text: what its copy button copies, and the file beside the page."""
+def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, address: str, calls: bool = False) -> str:
+    """The receipt as plain text: what its copy button copies, and the file beside the page. With `calls` it is the
+    receipt for a zip's calls, which words four of its lines for calls and lists the kinds police start apart."""
     t = words.raw("receipt.text")
+    if calls:
+        t = {**t, **words.raw("receipt.calls.text")}
     span = [m for m, _ in v.baseline]
     months_line = t["months"].format(items=words.raw("lists.comma").join(
         t["month"].format(month=words.month_year(m, short=True), rate=rate(Fraction(n, months.days_in(m)))) for m, n in v.baseline))
@@ -485,9 +568,14 @@ def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, addr
              t["status"].format(status=capital(v.words)) + " " + said["headline"].text + " " + said["last"].text,
              " ".join(line.text for line in (said["why"], said["extreme"], said["small"]) if line), months_line]
     if said["types"]:
-        lines.append(t["types"].format(month=words.month(v.this.month), items="; ".join(
-            t["type"].format(name=row["name"], count=row["count"], usual=row["usual"]) for row in said["types"])))
-    lines.append(" ".join(line.text for line in said["drove"]))
+        lines.append(" ".join([t["types"].format(month=words.month(v.this.month), items="; ".join(
+            t["type"].format(name=row["name"], count=row["count"], usual=row["usual"]) for row in said["types"]))]
+            + ([said["outside"].text] if said.get("outside") else [])))
+    if said.get("officers"):
+        lines.append(t["officers"].format(items="; ".join(
+            t["type"].format(name=row["name"], count=row["count"], usual=row["usual"]) for row in said["officers"])) + " " + words.raw("ui.brief.kinds.officers_note"))
+    if said["drove"]:
+        lines.append(" ".join(line.text for line in said["drove"]))
     lines += ["", " ".join(line.text for line in said["counted"]), t["rule"],
               t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
               said["source"].text, "", t["address"].format(address=address)]
@@ -1014,7 +1102,8 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
         counted = ", ".join(t["year"].format(year=year, count=words.number(count)) for year, count in b.by_year)
         lines.append(" ".join([t[key].format(month=month, items=counted)] + [line.text for line in said["years"]] + [ui["crime"]["caveat"]]))
     lines.append("")
-    lines.append(t["calls"].format(month=month, status=status(v), **usual(words, v.this)))
+    lines.append(" ".join([t["calls"].format(month=month, status=status(v), **usual(words, v.this))]
+                          + ([t["receipt"].format(address=receipts["calls"])] if "calls" in receipts else [])))
     parts = [t["part"].format(heading=ui["kinds"][name], items="; ".join(kind(listed) for listed in part))
              for name, part in (("outside", b.kinds.outside), ("inside", b.kinds.inside), ("officers", b.kinds.officers), ("few", b.kinds.few)) if part]
     if parts:
