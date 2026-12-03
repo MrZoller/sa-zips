@@ -89,8 +89,15 @@ class Proposing(unittest.TestCase):
         self.repo, self.notes = Path(self.work.name) / "repo", Path(self.work.name) / "notes"
         (self.repo / "published").mkdir(parents=True)
         self.published("2026-10-28", "2026-09")
-        self.built = []
-        building = mock.patch.object(job, "build", lambda snapshot, month, out, latest, fonts: self.built.append(month) or (0, ""))
+        self.built, self.staged = [], {}
+
+        def build(snapshot, month, out, latest, fonts, revisions=None):
+            """Stands in for the build. It notes the month, and what the folder of revision notes held when it was built."""
+            self.built.append(month)
+            self.staged[month] = (revisions, sorted(path.name for path in Path(revisions).iterdir()) if revisions else None)
+            return 0, ""
+
+        building = mock.patch.object(job, "build", build)
         building.start()
         self.addCleanup(building.stop)
 
@@ -112,7 +119,7 @@ class Proposing(unittest.TestCase):
         self.assertEqual({key: result[key] for key in ("propose", "snapshot", "edition", "new_months", "title", "branch", "preview", "files", "editions")}, {
             "propose": True, "snapshot": "2026-11-25", "edition": "2026-10", "new_months": ["2026-10"], "title": "The October 2026 edition",
             "branch": "edition/2026-10/2026-11-25", "preview": "edition-2026-10",
-            "files": ["published/site.toml", "published/revisions/2026-11-25.json"], "editions": 33})
+            "files": ["published/site.toml", "published/revisions/2026-11-25.json", "published/revisions/2026-11-25.csv"], "editions": 33})
         self.assertEqual(result["published"], {"snapshot": "2026-10-28", "edition": "2026-09"})
         self.assertEqual(json.loads((self.notes / "proposal.json").read_text()), result)
         self.assertEqual(said[-1], "The October 2026 edition: the pull of 2026-11-25 is proposed in place of the pull of 2026-10-28.")
@@ -216,6 +223,29 @@ class Proposing(unittest.TestCase):
         self.assertTrue(any(v["zip"] == "78216" and v["month"] == "2026-09" for v in note["verdicts"]))
         self.assertIn("78216,2026-09", (self.notes / "changes.csv").read_text().replace(" | ", ","))
 
+    def test_the_full_list_is_kept_beside_the_note_and_the_preview_is_built_with_both(self):
+        # The corrections log gets one entry from the note and links to the full list, so both are in the proposal,
+        # and the preview the owner looks at before merging is built with them, as the site will be.
+        (self.repo / "published/revisions").mkdir()
+        earlier = self.repo / "published/revisions/2026-10-28.json"
+        earlier.write_text("{}\n")                      # a note the site has already published
+        self.propose("2026-11-26")
+        full = self.repo / "published/revisions/2026-11-26.csv"
+        self.assertEqual(full.read_text(), (self.notes / "changes.csv").read_text())
+        self.assertEqual(len(full.read_text().splitlines()), 2)             # the heading and the one count that differs
+        self.assertEqual(sorted(path.name for path in (self.repo / "published/revisions").iterdir()),
+                         ["2026-10-28.json", "2026-11-26.csv", "2026-11-26.json"])
+        # Every edition was built from a folder that is not the repository's and holds what the repository will.
+        folders = {folder for folder, _ in self.staged.values()}
+        self.assertEqual(len(folders), 1)
+        staged = folders.pop()
+        self.assertFalse(Path(staged).resolve().is_relative_to(self.repo.resolve()))
+        self.assertEqual(self.staged["2026-10"][1], ["2026-10-28.json", "2026-11-26.csv", "2026-11-26.json"])
+        self.assertEqual((Path(staged) / "2026-11-26.json").read_text(), (self.repo / "published/revisions/2026-11-26.json").read_text())
+        body = (self.notes / "body.md").read_text()
+        self.assertIn("The summary is in `published/revisions/2026-11-26.json` and the full list of changed counts beside it, in "
+                      "`published/revisions/2026-11-26.csv`. The corrections log gets one entry from them, and the preview shows it.", body)
+
     def test_a_pull_that_adds_no_whole_month_is_stored_and_nothing_is_proposed(self):
         # On November 3 the offenses file holds October and the calls file does not yet.
         said = []
@@ -263,7 +293,7 @@ class Proposing(unittest.TestCase):
         self.assertEqual(self.built, [])
 
     def test_nothing_is_proposed_when_an_edition_cannot_be_built(self):
-        with mock.patch.object(job, "build", lambda snapshot, month, out, latest, fonts: (1, "a fault") if month == "2025-03" else (0, "")):
+        with mock.patch.object(job, "build", lambda snapshot, month, out, latest, fonts, revisions=None: (1, "a fault") if month == "2025-03" else (0, "")):
             with self.assertRaisesRegex(monthly.MonthlyError, "1 of 33 editions could not be built from the pull of 2026-11-25: 2025-03. Nothing is proposed."):
                 self.propose("2026-11-25")
         self.assertEqual(self.record(), monthly.Published("2026-10-28", "2026-09"))

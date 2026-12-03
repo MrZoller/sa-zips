@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 
-from . import months, rules
+from . import corrections, months, rules
 from . import outcomes as outcomes_module
 from . import waits as waits_module
 from .brief import PERCENT_FROM, in_percent
@@ -317,6 +317,51 @@ def front_page(words: Words, ed: Edition) -> dict:
 
 def dates(words: Words, last_day: str, pulled: str) -> list:
     return [words.line("dates.records", last_day=words.day(last_day), pulled=words.day(pulled)), words.line("dates.changes")]
+
+
+# --------------------------------------------------------------------- the corrections log
+
+def correction(words: Words, e) -> dict:
+    """The lines of one entry of the corrections log, from a monthly pull's revision note (`corrections.Entry`): its
+    headline, the sentence under it, what the other counts are counts of, how many verdicts changed, and the label of
+    the link to the full list. A figure is one zip's count for one month, of offenses reported or of calls."""
+    pull = words.month(e.day[:7])
+    year = e.day[:4]
+    # A month is named alone when every month is in the pull's own year, as on the mockup; otherwise with its year.
+    named = (lambda m: words.month(m)) if all(m[:4] == year for m in e.months) else words.month_year
+    n = e.figures
+    if n == 0:
+        text = words.line("corrections.city.text_none", pull=pull)
+    elif len(e.months) > 3:
+        text = words.line("corrections.city.text_span", pull=pull, count=words.number(n), n=words.count(len(e.months)),
+                          first=words.month_year(e.months[0]), last=words.month_year(e.months[-1]))
+    else:
+        text = words.line("corrections.city.text_one" if n == 1 else "corrections.city.text", pull=pull, count=words.number(n),
+                          months=words.listed([named(m) for m in e.months]))
+    tables = words.raw("ui.corrections.entry.tables")
+    table = lambda name: tables[name.removesuffix(".csv").replace("-", "_")]
+    said = {
+        "headline": words.line("corrections.city.headline_none" if n == 0 else "corrections.city.headline_one" if n == 1 else "corrections.city.headline",
+                               count=words.number(n)),
+        "text": text,
+    }
+    if e.others:
+        said["others"] = words.line("corrections.city.others", tables=capital(words.listed([table(name) for name, _ in e.others])))
+    if e.verdicts:
+        said["verdicts"] = words.line("corrections.city.verdicts_one" if len(e.verdicts) == 1 else "corrections.city.verdicts",
+                                      count=capital(words.count(len(e.verdicts))))
+    if e.data and e.total:
+        said["data"] = words.line("corrections.city.data_one" if e.total == 1 else "corrections.city.data", count=words.number(e.total))
+    return said
+
+
+def moved_verdict(words: Words, v) -> Line:
+    """Which verdict an entry's line is about (`corrections.Moved`): the measure by the name the site gives it, and the
+    edition. "Reported crime, August 2026", and for a type of offense or a kind of call its plain name."""
+    section = words.raw("ui.brief")
+    measure = {corrections.CRIME: section["crime"]["heading"], corrections.CALLED: section["calls"]["heading"]}.get(v.measure) \
+        or (words.offense(v.name) if v.measure == corrections.TYPE else words.call(v.name))["label"]
+    return words.line("corrections.city.verdict", measure=measure, month=words.month_year(v.month))
 
 
 # --------------------------------------------------------------------- receipt

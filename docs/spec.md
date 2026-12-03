@@ -219,6 +219,8 @@ Decided November 26, 2026: if the site limits what it presents, it must be able 
 | The front page's count of zips covers those judged on reported crime: the 51 that average 30 a month, and any smaller zip called out that month | Too few to judge | The list of all zips, and a brief for every one. On the page's map each is outlined, and the legend says why |
 | On the list of every zip, a zip too few to judge has no bar | Too few to judge: the bar sets the month's mark against the usual range, and that is the comparison the rule does not make for a count this small | Its count and its usual range are given in words with no label, as for a kind of call too few to judge on a brief |
 | On the list of every zip, a zip with no offense on file that month has no link to the city's records | There is nothing to open: the city's service would answer with no record | Its count, 0, and its usual range |
+| A corrections-log entry's headline counts only a zip's monthly counts of offenses reported and of calls, and adds every other count that differs into one row | Not what the headline is about: one late call moves six counts and one offense four, and a headline that counted them all would be large and hard to picture. The owner's choice of December 2, 2026 | The row names what those counts are counts of, and the file the entry links to lists each one |
+| A corrections-log entry names up to three months, and gives more as the first and the last | Room | The file the entry links to gives each count's month |
 | On the front page's map, a zip too few to judge that runs past the frame of the 51 is cut at the edge: 78260, 78261, 78264 and 78266 | No room on a phone: drawn whole they make the map a quarter taller and the city smaller | Each one's brief, with a map of its own |
 | Three controls only, and fixed links only under "Look further" | A dashboard is a non-goal, and the figures cannot say why | Non-goals, and Look further |
 | Records start in January 2023 | The city's files start there | Nothing earlier is published |
@@ -295,7 +297,7 @@ A brief leaves an hour of the day blank when it has too few timed calls for a ty
 
 ## Screens and controls
 
-Every screen of the first version is mocked up but the not-found page and the list of every zip, which were built without one. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections. That means every page, with no exceptions: the owner settled it on November 28, 2026, when the methods page and the questions page were built from mockups that had none. Both carry it at the foot, under "How current this is", as the not-found page does, and About and Corrections get it when they are built.
+Every screen of the first version is mocked up but the not-found page and the list of every zip, which were built without one. Compare waits for version 1.1. Every page carries the dates line set out under Trust and corrections. That means every page, with no exceptions: the owner settled it on November 28, 2026, when the methods page and the questions page were built from mockups that had none. Both carry it at the foot, under "How current this is", as the not-found page, About and the corrections log do.
 
 | Screen | What it holds | Status |
 | --- | --- | --- |
@@ -306,7 +308,7 @@ Every screen of the first version is mocked up but the not-found page and the li
 | Methods | Every rule, mapping and known limit on one page | Mocked up and built, with every plain name |
 | FAQ | Plain questions, eight to start, with short answers that link to the methods page, the About page or a receipt | Mocked up and built |
 | About | Who makes it, what the site is and is not, how to get in touch, what happens when a number looks wrong | Mocked up, and built December 1, 2026 with the project's address. The link to the code waits until the code can be read |
-| Corrections log | Corrections, city revisions and rule changes, newest first, each with what was published and what stands now | Mocked up with sample entries |
+| Corrections log | Corrections, city revisions and rule changes, newest first, each with what was published and what stands now | Built December 2, 2026 (How it runs, "The corrections log"). The mockup has sample entries |
 | Not found | One sentence that there is no page at the address, and a button to the front page | Built December 1, 2026, with no mockup (How it runs, "The not-found page") |
 | List of every zip | Every zip with offenses on file for one month, under the reading the rule gave it: its count, its usual range, and links to its brief, to its receipt if it is flagged, and to the city's records | Built December 1, 2026, with no mockup (How it runs, "The list of every zip") |
 
@@ -519,9 +521,9 @@ And one thing for the month picker: an older edition's front page listed the mon
 
 Each verdict that differs gets its own line, with the count and the usual range before and after. A flag that came or went is listed first.
 
-**What it writes.** It prints the summary as plain lines, for the monthly pull request. With `--out`, the full list of changed counts goes to `changes.csv` and the summary to `revision.json`. These are step 4's revision note, and the corrections log will be written from them once that page is built.
+**What it writes.** It prints the summary as plain lines, for the monthly pull request. With `--out`, the full list of changed counts goes to `changes.csv` and the summary to `revision.json`. These are step 4's revision note, and the corrections log is written from them ("The corrections log").
 
-**What it does not do.** It words no page and publishes nothing. It does not say which sentences changed: a figure that is neither a count nor a verdict, such as a typical wait or a percent, is worked out from the counts, so the count behind it is listed and the figure is not. What the corrections log counts as "a figure that moved" is settled with that page.
+**What it does not do.** It words no page and publishes nothing. It does not say which sentences changed: a figure that is neither a count nor a verdict, such as a typical wait or a percent, is worked out from the counts, so the count behind it is listed and the figure is not. What the corrections log counts as "a figure that moved" was settled with that page, on December 2, 2026 ("The corrections log").
 
 **How it was tried.** Nothing the city has published has changed since the first snapshot, so there is no real revision to compare yet. The first comes with the city's next refresh. Until then:
 
@@ -563,7 +565,7 @@ A second run, on December 1, 2026, was given the day of the first. It fetched th
 
 Built December 1, 2026: the job that runs on its own, and the rebuild that follows a merge. This is steps 1 to 7 at the top of this part. What is still to come is named at the end.
 
-**The record.** `published/site.toml` names the pull the site is built from: the day it was pulled, which is its folder in the bucket, and the newest edition it builds. Only a pull request the owner merges changes that file. It began as the pull of November 30, 2026, the first one stored. Beside it, `published/revisions/` gets one revision note for each pull after the first: the comparison of that pull with the one before it, as data.
+**The record.** `published/site.toml` names the pull the site is built from: the day it was pulled, which is its folder in the bucket, and the newest edition it builds. Only a pull request the owner merges changes that file. It began as the pull of November 30, 2026, the first one stored. Beside it, `published/revisions/` gets one revision note for each pull after the first: the comparison of that pull with the one before it, as data, and with it the full list of the counts that differ. The corrections log is written from them ("The corrections log").
 
 **The job** is `.github/workflows/edition.yml`. What it decides and writes is `sazips/monthly.py`, and whether it has anything to do is `sazips/published.py`.
 
@@ -571,8 +573,8 @@ Built December 1, 2026: the job that runs on its own, and the rebuild that follo
 2. It first asks whether a month is due, from the watch's own record of its checks. A month is due when the newest reading of each of the city's files runs to the last day of a month after the site's newest edition. Most evenings none is, and the job ends there in a few seconds, having installed nothing and asked the city nothing.
 3. When a month is due, it still does nothing if a pull request for that month is already open, or if an issue says an earlier run failed.
 4. Otherwise it runs the tests, then gets the day's snapshot through the bucket, so the pull is stored before anything else. If the pull itself does not hold the month whole, it stops there.
-5. It fetches the published pull from the bucket and sets the two beside each other ("Comparing two pulls"), and builds every edition from the new pull. Then it works the newest edition's flags out again straight from the city's service ("Each flag, worked out again"). It uploads the site as a preview under the name `edition-` and the month.
-6. It commits two files on a branch of its own, the record's change and the revision note, and opens a pull request assigned to the owner.
+5. It fetches the published pull from the bucket and sets the two beside each other ("Comparing two pulls"), and builds every edition from the new pull, with the corrections log's entry for this pull in it. Then it works the newest edition's flags out again straight from the city's service ("Each flag, worked out again"). It uploads the site as a preview under the name `edition-` and the month.
+6. It commits three files on a branch of its own, the record's change, the revision note and the full list beside it, and opens a pull request assigned to the owner.
 
 **The question is asked again every evening,** which is why it is a question and not a signal. A month stays due until a pull request for it is merged, so an evening the job fails, or a day the city's files are caught half loaded, is made up the next. A month that arrives in parts is due on the day it is whole. If the owner closes a proposal without merging it, the next evening proposes the month again from that day's pull: a proposal being looked at is left open.
 
@@ -593,7 +595,6 @@ Built December 1, 2026: the job that runs on its own, and the rebuild that follo
 **Not built.**
 
 - A reviewer that reads the built pages.
-- The corrections log, which will be written from the revision notes (step 3 of the road to Version 1).
 
 **What its first run found.** The rebuild first ran on December 1, 2026, when the pull request that added it was merged, because that one added the record. It took 14 minutes and every step was done: the published pull was fetched from the bucket, all 33 editions were built and the site was uploaded under `staging`. The front page, a brief, a receipt, the methods page, the questions page and an older edition were opened there, and each was the page it should be. The run showed one fault, in the site and not in the job: an address the site has no page for was answered with the front page ("The not-found page"). As of December 1 the evening job has not run: its first evening is December 2.
 
@@ -1141,7 +1142,7 @@ What the answers say that the built site does not do yet. None is a decision. Ea
 | Answer | It says | Today |
 | --- | --- | --- |
 | 1 and 8 | A link to "About this site", and "the address on the About page" | True since December 1, 2026: the About page is built and carries contact@sazips.com |
-| 3 | "the corrections log records it", with a link | The corrections log is not built |
+| 3 | "the corrections log records it", with a link | True since December 2, 2026 for what a monthly pull changes: the log is built (How it runs, "The corrections log") |
 | 5 | "Every zip where San Antonio police have recorded offenses has a brief" | 61 of the 67 zips with offenses on file have one, since nine maps were drawn on November 29, 2026. The Census draws no shape for the other six, so no map can be drawn and they get no brief: the answer is the owner's to reword |
 | 7 | "Every claim has a 'How we know' link" | Only the front page has the link, on each flagged zip. A brief links no receipt, and calls have none |
 | 8 | "use the 'Report a problem' link on any receipt" | A receipt's link reads "Report a problem with this receipt" and, since December 1, 2026, starts a letter to the project's address with the zip, the month and the claim |
@@ -1169,7 +1170,7 @@ What the page says that the site does not do yet. None is a decision. Each must 
 | It says | Today |
 | --- | --- |
 | "The rules and the code are public, so anyone can rerun the numbers" | The rules are on the methods page. The repository is private, and the page has no link to the code |
-| "Every fix goes in a public corrections log", with a link | The corrections log is not built. The link opens the not-found page |
+| "Every fix goes in a public corrections log", with a link | The log is built, since December 2, 2026, and the link opens it. A fix of the site's own is written by hand, and there is nowhere to write one yet (How it runs, "The corrections log") |
 | "Use the 'Report a problem' link on the number's receipt" | Only a flagged zip's reported crime has a receipt. A brief links none, and calls have none |
 
 ### The not-found page
@@ -1218,6 +1219,34 @@ Not decided here:
 - **The Spanish copy.** The Español link opens the not-found page until the Spanish pages are built, as on every page.
 
 It adds 33 files to the site, 1.9 MB in all.
+
+### The corrections log
+
+Built December 2, 2026: the third of the missing pages (step 3 of the road to Version 1). It is the site's page, not a month's, at /corrections, written with the newest edition. The dates line of every page points to it.
+
+- **Its fixed parts are the mockup's,** word for word, and a test holds that: what the log is, the three kinds of entry, and how the log works, with the dates line every page carries.
+- **An entry for each monthly pull.** A pull that replaces a published one leaves a revision note under `published/revisions/` ("The month's edition"). `sazips/corrections.py` reads the notes and words nothing, and the log gets one entry a note, newest first under the month of each. A pull that changed nothing gets an entry too, which says so.
+- **What an entry counts.** The owner chose this on December 2, 2026, from three: every count the comparison checks; only each zip's monthly totals; or the monthly totals as the headline and the rest in a line of its own. He chose the third. A **figure** is one zip's count for one month, of offenses reported or of calls, and the headline counts the figures that differ: "38 published figures changed". Under it, a row for offenses reported, a row for calls, and a row for every other count that differs, with what those are counts of: types of offense, police reports, kinds of call, waits and so on. One late call moves six counts (the zip's calls, the kind, the patrol area, the wait, how it ended and who started it) and one offense four, so counting every count in the headline would make it large and hard to picture. Counting only the totals would leave out a record the city moves from one type to another, which changes a receipt and no total. This way the headline is readable and nothing the site shows can change unseen.
+- **A verdict that changed gets its own lines:** the zip, or the city; the measure and the edition, "Reported crime, September 2026"; and what was published beside what stands now, each with its count, its reading with the mark a brief gives it, and its usual range. A flag that came or went is listed first, as the comparison orders them. A type of offense or a kind of call goes by the site's plain name.
+- **The full list is a file beside the page.** Each entry links to it: every count that differs, with the table, the month, the row, and the number before and after. The proposal now keeps that list beside its note, as `published/revisions/<day>.csv`, so the site can serve it. It holds counts by zip, never a record.
+- **The proposal's preview shows the entry.** The note is written under `published/` only after the editions are built and the flags are worked out again. So the proposal stages the notes the site has published and its own in a folder of the job's, and the preview is built from that.
+- **A note the log cannot read whole is refused,** and the site is not built: a table or a measure it has no name for, or a note that is not named for the day of its pull. A count it could not name would be counted nowhere a reader could see.
+- **With no entry the log says so:** "No entries yet. Nothing published here has changed." No pull has replaced another yet, so that is how it stands. The mockup asks for the line and does not word it.
+
+**Words that are new,** each approved by the owner in the pull request that added the page: the line for an empty log; a sentence added to "After each monthly pull" that says what a figure is; the headline for one figure and for none, and the sentence for one, for none and for more than three months; the three rows' labels and the name of each table; "The city"; the heading for more than one verdict; and the label of the link to a list of one.
+
+**What the mockup's sample had and the page does not.** "Most moved by one or two": a note does not record how far a count moved. And a sentence that explained why a verdict changed, written by hand for the sample. A sentence can only say what its figures say, so the page gives each verdict's count, reading and usual range, before and after, and no account of why. The mockup's sample now shows the entry as the page draws it, and a test holds the two to each other.
+
+**How it was tried.** No real pull has replaced another, so there is no real note. The tests make one with the comparison itself, from two pulls of a made-up city, and others by hand for what that city does not reach. The page was drawn at 320, 360 and 390 px wide from the snapshot of November 29, 2026, empty and with the mockup's sample as a note: nothing runs past the side of the screen and every link is at least 44 px tall. The first real entry comes with the first monthly proposal, and it is the owner's to read on the preview.
+
+What the page says that the site does not do yet. Each must be true before launch:
+
+| What the page says | What is so today |
+| --- | --- |
+| "Three kinds of entry": a correction, a city revision and a rule change | Only a city revision can be entered, by the monthly pull. A correction or a rule change is written by hand, and there is nowhere to write one yet. The first one needs it |
+| "Entries are not edited or removed" | A note changes only through a pull request the owner merges. Nothing checks that a merged note is left alone |
+
+Every limit, and its reason, is in "Every limit, and its reason".
 
 ### Built with
 
@@ -1351,7 +1380,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | --- | --- | --- |
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
 | 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. The check that works each flag out again from the city's service was built on December 1 too ("Each flag, worked out again") | The quiet period starts with the first edition published this way |
-| 3. The missing pages | About and the list of every zip, both built December 1, 2026 (How it runs, "The About page" and "The list of every zip"); the corrections log, receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log needs step 2's notes |
+| 3. The missing pages | About and the list of every zip, both built December 1, 2026, and the corrections log, built December 2 (How it runs, "The About page", "The list of every zip" and "The corrections log"); receipts for a brief's own claims, and the two methods entries that wait for the owner's words | Alongside the quiet period. The corrections log's first entry comes with the first monthly proposal |
 | 4. Copies | A text copy and a data file for every page, then Spanish | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. Then share, through the channels above | Last |
 

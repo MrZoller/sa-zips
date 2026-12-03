@@ -27,6 +27,7 @@ from markupsafe import Markup, escape
 
 from .. import areas as areas_module
 from .. import brief as brief_module
+from .. import corrections as corrections_module
 from .. import counts as counts_module
 from .. import coverage as coverage_module
 from .. import edition, months, outcomes, rules, sentences, starts, waits
@@ -72,6 +73,9 @@ LOOKUP = "https://gis.sanantonio.gov/mycouncilmember/default.html"
 DASHBOARD = "https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Police-Response-Dashboard"
 # The page the host serves, with "not found", for an address the site has no page for. Cloudflare Pages looks for
 # this name at the top of the site, and without it answers every wrong address with the first page.
+CORRECTIONS = "corrections"     # the corrections log, and beside it the file each entry links to
+# The revision notes the log is written from: the checkout's own record, which only a merged pull request changes.
+REVISIONS = REPOSITORY / "published" / "revisions"
 NOT_FOUND = "404.html"
 TOP = "/"           # the top of the site, for a page that can be served at any address
 
@@ -726,23 +730,53 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
     }
 
 
-def corrections_context(counts, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../", log=()) -> dict:
-    """What the corrections log shows: its fixed words, its entries, newest first, and the footer every page carries,
-    dated by `month`, the newest edition. With no entry it says so. Its link to a receipt opens the one the front page
-    leads into, and in a month with no flagged zip the list of every zip, in the front page's words."""
+def log_entry(words: sentences.Words, e: corrections_module.Entry, root: str) -> dict:
+    """One entry of the corrections log, from a monthly pull's revision note: what the template draws."""
+    ui = words.raw("ui")
+    fixed, status = ui["corrections"]["entry"], ui["brief"]["status"]
+    said = sentences.correction(words, e)
+    marks = {rules.HIGH: "high", rules.LOW: "low", rules.FEW: "ring"}     # the four marks a reading carries, as on a brief
+
+    def side(label: str, r: corrections_module.Reading) -> dict:
+        return {"label": label, "count": words.number(r.count), "mark": marks.get(r.status, "ink"), "status": status[r.status],
+                "usual": sentences.usual_said(words, r)}
+
+    rows = [{"label": fixed["offenses"], "count": words.number(e.offenses)}, {"label": fixed["calls"], "count": words.number(e.calls)}] if e.figures else []
+    if e.detail:
+        rows.append({"label": fixed["others"], "count": words.number(e.detail)})
+    return {
+        "day": words.day(e.day), "kind": ui["corrections"]["kinds"]["city"]["term"], "headline": said["headline"].text, "text": said["text"].text,
+        "rows": rows, "others": said["others"].text if "others" in said else None,
+        "verdicts_heading": said["verdicts"].text if "verdicts" in said else None,
+        "verdicts": [{"who": v.zip_code or fixed["city"], "what": sentences.moved_verdict(words, v).text,
+                      "sides": [side(fixed["published"], v.before), side(fixed["now"], v.after)]} for v in e.verdicts],
+        "data": {"href": f"{root}{CORRECTIONS}/{e.data}", "label": said["data"].text} if "data" in said else None,
+    }
+
+
+def corrections_context(counts, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../", entries=()) -> dict:
+    """What the corrections log shows: its fixed words, its entries, newest first under the month of each, and the footer
+    every page carries, dated by `month`, the newest edition. With no entry it says so. Its link to a receipt opens the
+    one the front page leads into, and in a month with no flagged zip the list of every zip, in the front page's words."""
     ui = words.raw("ui")
     page = ui["corrections"]
     ed = edition.build(counts, month)
     lead = featured(ed)
     receipt = {"href": root + receipt_address(lead, month), "label": page["works"]["receipt"]} if lead else all_zips_link(words, len(ed.judged), month, root)
     last_day = f"{month}-{months.days_in(month):02d}"
+    log = []
+    for e in sorted(entries, key=lambda e: e.day, reverse=True):
+        name = words.month_year(e.day[:7])
+        if not log or log[-1]["month"] != name:
+            log.append({"month": name, "entries": []})
+        log[-1]["entries"].append(log_entry(words, e, root))
     return {
         **shared(words, root), "title": page["title"], "home": root, "page": page, "postmark": plain_postmark(logo),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/corrections"},
+        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{CORRECTIONS}"},
         "kinds": [page["kinds"][key] for key in ("correction", "city", "rule")],
         "works": [page["works"][key] for key in ("pull", "verdict", "erased", "problem")],
         "links": [receipt, {"href": root + "methods", "label": page["works"]["methods"]}],
-        "log": list(log), "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+        "log": log, "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
     }
 
 
@@ -835,11 +869,13 @@ def render_front(context: dict) -> str:
 
 
 def build_front(counts_path, areas_path, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO,
-                fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None, briefed=None, editions=None) -> list:
+                fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None, briefed=None, editions=None,
+                revisions=None) -> list:
     """Write a month's front page, its map and the site's shared files under `out`. Returns the files written.
 
     With a table of counts by type, a receipt is written for each flagged zip as well. `briefed` names every zip the site
-    has a brief for, when that is not every zip: a row opens a brief only for one of them.
+    has a brief for, when that is not every zip: a row opens a brief only for one of them. `revisions` is the folder of
+    revision notes the corrections log is written from, when it is not the checkout's own.
     """
     out = Path(out)
     counts, areas, words = counts_module.load(counts_path), areas_module.load(areas_path), sentences.Words.load(language)
@@ -870,8 +906,15 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         write(out / NOT_FOUND, render_not_found(not_found_context(month, pulled, words, logo)))
         # The About page is the site's too, and needs no table: every page's footer links to it.
         write(out / "about" / "index.html", render_about(about_context(month, pulled, words, logo)))
-        # And the corrections log, which the dates line of every page points to.
-        write(out / "corrections" / "index.html", render_corrections(corrections_context(counts, month, pulled, words, logo)))
+        # And the corrections log, which the dates line of every page points to: one entry for each revision note, and
+        # beside the page the file each entry links to, which lists every count that differed.
+        notes = Path(revisions) if revisions else REVISIONS
+        entries = corrections_module.read(notes)
+        write(out / CORRECTIONS / "index.html", render_corrections(corrections_context(counts, month, pulled, words, logo, entries=entries)))
+        for e in entries:
+            if e.data:
+                shutil.copy(notes / e.data, out / CORRECTIONS / e.data)
+                written.append(out / CORRECTIONS / e.data)
     for name in ("site.css", "site.js"):
         write(out / "assets" / name, (HERE / "static" / name).read_text(encoding="utf-8"))
     for name in ICONS:
@@ -937,6 +980,7 @@ def main(argv=None) -> int:
     parser.add_argument("--has-brief", nargs="*", metavar="ZIP", help="every zip the site has a brief for: on a brief's map a bordering zip, and "
                                                                       "on the front page a zip's row, is a link only when it has one. "
                                                                       "Needed when --waits does not hold every zip")
+    parser.add_argument("--revisions", help="folder of revision notes the corrections log is written from (default: published/revisions)")
     parser.add_argument("--editions", nargs="*", metavar="MONTH", help="every edition the site has, YYYY-MM: the month picker lists them. "
                                                                         "Needed when the counts stop at this month (default: every "
                                                                         "month in the counts that the rule can judge)")
@@ -948,7 +992,7 @@ def main(argv=None) -> int:
         written = build_front(args.counts, args.areas, args.month, args.pulled, args.out, logo=Path(args.logo),
                               fonts=Path(args.fonts) if args.fonts else None, latest=args.latest,
                               types_path=args.types, reports_path=args.reports, briefed=args.has_brief or args.briefs or None,
-                              editions=args.editions or None)
+                              editions=args.editions or None, revisions=args.revisions)
         if given:
             tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
                                  args.city_types, args.city_waits)
@@ -958,7 +1002,7 @@ def main(argv=None) -> int:
                 briefed = args.has_brief or args.briefs or sorted({key[0] for key in tables.waits.cells})
                 written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo), briefed=briefed)
                 written += build_questions(tables, args.month, args.pulled, args.out, briefed, logo=Path(args.logo))
-    except (rules.NotEnoughHistory, brief_module.NoBrief, FileNotFoundError, ValueError) as error:
+    except (rules.NotEnoughHistory, brief_module.NoBrief, corrections_module.LogError, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2
     print(f"{len(written)} files written under {args.out}")

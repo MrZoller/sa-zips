@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -97,8 +98,9 @@ def body(before: Published, new: Snapshot, added: list, comparison: compare.Comp
         *the_month(new, month, words), "",
         "## What the city changed in months already published", "",
         "```text", compare.report(comparison).rstrip("\n"), "```", "",
-        f"The summary is in `{(REVISIONS / (new.pulled + '.json')).as_posix()}`. The full list of changed counts can be made again from the two pulls, "
-        "which the bucket keeps: `python -m sazips.compare`.", "",
+        f"The summary is in `{(REVISIONS / (new.pulled + '.json')).as_posix()}` and the full list of changed counts beside it, in "
+        f"`{(REVISIONS / (new.pulled + '.csv')).as_posix()}`. The corrections log gets one entry from them, and the preview shows it. "
+        "Both can be made again from the two pulls, which the bucket keeps: `python -m sazips.compare`.", "",
         "## Each flag, worked out again", "",
         f"After the edition was built, the city's service was asked again for the counts behind what {name} says, one zip at a time, "
         "and the same rule was run on its answers.", "",
@@ -120,7 +122,7 @@ def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, force
             words: sentences.Words | None = None) -> dict:
     """Get the day's snapshot and propose it if it holds a month the site does not have. Returns what `proposal.json` says.
 
-    `repo` is the repository's working tree: the record is read from it, and a proposal's two files are written in it.
+    `repo` is the repository's working tree: the record is read from it, and a proposal's three files are written in it.
     `forced` proposes a pull that adds no month, which the automatic run never does.
     """
     repo, notes = Path(repo), Path(notes)
@@ -151,7 +153,18 @@ def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, force
 
     older = Snapshot.load(store.fetch(bucket, before.snapshot, folder, say))
     comparison = compare.compare(older, new)
-    failed = job.build_each(new, new.editions, out, fonts, say)
+    compare.write(comparison, notes)       # the full list of changed counts, beside a copy of the summary
+    # The corrections log gets an entry for this pull. The preview is built with it: from the notes the site has
+    # published and this pull's, staged beside the job's other notes. Nothing under published/ is written yet.
+    staged = notes / "revisions"
+    if staged.exists():
+        shutil.rmtree(staged)
+    if (repo / REVISIONS).is_dir():
+        shutil.copytree(repo / REVISIONS, staged)
+    staged.mkdir(parents=True, exist_ok=True)
+    shutil.copy(notes / "revision.json", staged / f"{new.pulled}.json")
+    shutil.copy(notes / "changes.csv", staged / f"{new.pulled}.csv")
+    failed = job.build_each(new, new.editions, out, fonts, say, revisions=staged)
     if failed:
         raise MonthlyError(f"{len(failed)} of {len(new.editions)} editions could not be built from the pull of {new.pulled}: {', '.join(failed)}. Nothing is proposed.")
 
@@ -162,20 +175,20 @@ def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, force
         raise MonthlyError(f"the {month} edition could not be worked out again from the city's service: {error}. Nothing is proposed.") from None
     name = f"{words.month(month)} {months.split(month)[0]}"
     title = f"The {name} edition" if added else f"{name}, rebuilt from the pull of {words.day(new.pulled)}"
-    note = REVISIONS / f"{new.pulled}.json"
+    note, full = REVISIONS / f"{new.pulled}.json", REVISIONS / f"{new.pulled}.csv"
     (repo / RECORD).write_text(after.text(), encoding="utf-8")
     (repo / note).parent.mkdir(parents=True, exist_ok=True)
     (repo / note).write_text(json.dumps(compare.summary(comparison), indent=2) + "\n", encoding="utf-8")
-    compare.write(comparison, notes)       # the full list of changed counts, beside a copy of the summary
+    shutil.copy(notes / "changes.csv", repo / full)      # the full list, which the log's entry links to
     (notes / "body.md").write_text(body(before, new, added, comparison, len(new.editions), words, checked), encoding="utf-8")
     (notes / "recheck.txt").write_text(recheck.report(checked), encoding="utf-8")
     (notes / "commit.txt").write_text(
         f"{title}\n\nBuild the site from the city's files as pulled on {new.pulled}, in place of the pull of {before.snapshot}.\n"
-        f"The revision note is {note.as_posix()}.\n", encoding="utf-8")
+        f"The revision note is {note.as_posix()}, with the full list of changed counts in {full.as_posix()}.\n", encoding="utf-8")
     return decided({
         "propose": True, "published": {"snapshot": before.snapshot, "edition": before.edition}, "snapshot": new.pulled, "edition": month,
         "new_months": added, "title": title, "branch": branch(month, new.pulled), "preview": preview(month),
-        "files": [RECORD.as_posix(), note.as_posix()], "editions": len(new.editions),
+        "files": [RECORD.as_posix(), note.as_posix(), full.as_posix()], "editions": len(new.editions),
         "counts_changed": sum(len(table.changed) for table in comparison.tables), "verdicts_changed": len(comparison.moved),
         "rechecked": recheck.summary(checked),
         "why": f"{title}: the pull of {new.pulled} is proposed in place of the pull of {before.snapshot}.",

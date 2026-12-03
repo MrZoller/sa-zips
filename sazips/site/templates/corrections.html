@@ -33,7 +33,30 @@
 
 {% if not log %}<p class="body log-empty">{{ page.empty }}</p>
 
-{% endif %}<section class="section">
+{% endif %}{% for group in log %}<section class="log-month">
+<h2 class="group kicker"><span>{{ group.month }}</span><span class="rule"></span><span>{{ group.entries | length }}</span></h2>
+{% for e in group.entries %}<article class="log-entry">
+<div class="log-top"><span class="label">{{ e.day }}</span><span class="kicker">{{ e.kind }}</span></div>
+<h3>{{ e.headline }}</h3>
+<p class="body">{{ e.text }}</p>
+{% if e.rows %}<div class="log-rows">
+{% for row in e.rows %}<div class="log-row"><span class="label">{{ row.label }}</span><span class="count">{{ row.count }}</span></div>
+{% endfor %}{% if e.others %}<div class="label">{{ e.others }}</div>
+{% endif %}</div>
+{% endif %}{% if e.verdicts %}<div class="verdicts">
+<div class="label">{{ e.verdicts_heading }}</div>
+{% for v in e.verdicts %}<div class="verdict">
+<div class="verdict-head"><span class="term">{{ v.who }}</span><span class="verdict-what">{{ v.what }}</span></div>
+<div class="before-after">
+{% for side in v.sides %}<div><span class="label">{{ side.label }}</span><span class="figure">{{ side.count }}</span><span class="label reading"><span class="swatch {{ side.mark }}" aria-hidden="true"></span>{{ side.status }}</span><span class="label">{{ side.usual }}</span></div>
+{% endfor %}</div>
+</div>
+{% endfor %}</div>
+{% endif %}{% if e.data %}<a class="text-link start" href="{{ e.data.href }}">{{ e.data.label }}</a>
+{% endif %}</article>
+{% endfor %}</section>
+
+{% endfor %}<section class="section">
 <h2>{{ page.works.heading }}</h2>
 <div class="entries">
 {% for row in works %}<div class="entry"><span class="term">{{ row.term }}</span><span class="body">{{ row.text }}</span></div>

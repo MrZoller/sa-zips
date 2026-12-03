@@ -1640,6 +1640,31 @@ records = "The city's records"
 # The front page's own line without its credit for the map's shapes: this page draws no map.
 source = "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Independent, not affiliated with the City of San Antonio."
 
+# ---------------------------------------------------------------- the corrections log: an entry
+# One entry for each monthly pull, filled from its revision note (sazips/corrections.py). A figure is one zip's count
+# for one month, of offenses reported or of calls: the owner's choice of December 2, 2026. Every other count that
+# differs is counted in a row of its own. A new or changed sentence is the owner's to approve.
+
+[corrections.city]
+# The headline. The first is the mockup's.
+headline = "{count} published figures changed"
+headline_one = "1 published figure changed"
+headline_none = "No published figure changed"
+# The sentence under it. The first is the mockup's. With more than three months, the first and the last are given.
+text = "The {pull} pull differs from {count} figures published here, for {months}."
+text_one = "The {pull} pull differs from 1 figure published here, for {months}."
+text_span = "The {pull} pull differs from {count} figures published here, in {n} months from {first} to {last}."
+text_none = "The {pull} pull matches every figure published here."
+# What the other counts are counts of, for the tables that changed: "Types of offense, kinds of call and waits."
+others = "{tables}."
+# A verdict that changed: how many, and which measure in which edition.
+verdicts = "{count} verdicts changed"
+verdicts_one = "One verdict changed"
+verdict = "{measure}, {month}"
+# The link to the file that lists every count that differs.
+data = "All {count} changes, as a data file"
+data_one = "The 1 change, as a data file"
+
 # ---------------------------------------------------------------- the corrections log
 # The site's page, not a month's. Every word is the mockup's but the line an empty log carries, which the mockup asks
 # for and does not word, and the heading over the dates. A new or changed one is the owner's to approve.
@@ -1651,6 +1676,27 @@ headline = "What changed after it was published."
 lead = "Newest first. No published number changes without a line here."
 # The log before its first entry.
 empty = "No entries yet. Nothing published here has changed."
+
+[ui.corrections.entry]
+# The rows of an entry from a monthly pull, and the two sides of a verdict that changed. "Published" and "Now" are the mockup's.
+offenses = "Monthly counts of offenses reported"
+calls = "Monthly counts of calls"
+others = "Other counts"
+city = "The city"
+published = "Published"
+now = "Now"
+
+# What the other counts are counts of: one name for each table an edition is read from, beside the two that hold a
+# zip's count for a month. An entry lists the ones that changed.
+[ui.corrections.entry.tables]
+offense_types = "types of offense"
+reports = "police reports"
+offense_groups = "the city's class for a type of offense"
+call_kinds = "kinds of call"
+areas = "patrol areas"
+waits = "waits"
+outcomes = "how calls ended"
+starts = "who started a call"
 
 [ui.corrections.rechecked]
 heading = "Every month is rechecked"
@@ -1664,7 +1710,7 @@ rule = { term = "Rule change", text = "A rule on the methods page changed." }
 
 [ui.corrections.works]
 heading = "How this log works"
-pull = { term = "After each monthly pull", text = "SA Zips compares the city's files with its last dated copy, for every month it has published. Each pull gets one entry that counts the figures that moved, with the full list in a data file." }
+pull = { term = "After each monthly pull", text = "SA Zips compares the city's files with its last dated copy, for every month it has published. Each pull gets one entry that counts the figures that moved, with the full list in a data file. A figure is one zip's count for one month, of offenses reported or of calls." }
 verdict = { term = "When a verdict changes", text = "It gets its own line, with the number before and after." }
 erased = { term = "Nothing is erased", text = "Entries are not edited or removed. If an entry is wrong, a new entry corrects it." }
 problem = { term = "If you spot a problem", text = "Use the \"Report a problem\" link on any receipt. If the city's records are wrong, the receipt points you to the city, which keeps them." }
