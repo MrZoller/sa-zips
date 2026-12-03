@@ -982,8 +982,10 @@ def brief_page(words: Words, b, crime_from: str | None = None, calls_from: str |
     }
 
 
-def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled: str) -> str:
-    """The brief as plain text: what its copy button copies, and the file beside the page. Every list is whole here."""
+def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled: str, receipts=None) -> str:
+    """The brief as plain text: what its copy button copies, and the file beside the page. Every list is whole here.
+    `receipts` gives the address of the receipt for each flagged measure, which goes with that measure's line."""
+    receipts = receipts or {}
     t, ui = words.raw("brief.text"), words.raw("ui.brief")
     month, v = words.month(b.month), b.calls
     status = lambda verdict: ui["status"][verdict.status]
@@ -1001,7 +1003,8 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
     crime = b.crime
     offenses = words.raw("brief.reported.offenses." + ("one" if crime.this.count == 1 else "other")).format(count=words.number(crime.this.count))
     lines.append(" ".join([t["crime_none" if flat(crime.this) == "none" else "crime"].format(month=month, offenses=offenses, status=status(crime), low=words.number(crime.this.usual_low),
-                                             high=words.number(crime.this.usual_high))] + [line.text for line in said["reported_note"]]))
+                                             high=words.number(crime.this.usual_high))] + [line.text for line in said["reported_note"]]
+                          + ([t["receipt"].format(address=receipts["crime"])] if "crime" in receipts else [])))
     if b.types:
         listed = "; ".join((t["type_alone"] if kind.before is None else t["type"]).format(
             name=words.offense(kind.name)["label"], now=words.number(kind.now), before=words.number(kind.before or 0)) for kind in b.types)

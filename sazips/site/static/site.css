@@ -142,6 +142,9 @@ h2.group { margin: 0; }
 .strip .home svg { display: block; flex: none; }
 .strip .links { display: flex; align-items: center; gap: 16px; }
 .status { display: flex; align-items: center; gap: 8px; }
+/* A flagged reading's status line carries the link to its receipt. The link is a full tap high and takes no more room than the line. */
+.status-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.status-line .text-link { flex: none; margin: -15px 0; }
 .status::before { content: ""; width: 11px; height: 11px; }
 .status.low { color: var(--navy); }
 .status.low::before { background: var(--navy); }
@@ -404,7 +407,7 @@ a.button:hover { color: var(--paper); }
 
 /* On paper: no buttons and no navigation; the dates, the source and the page's address stay. */
 @media print {
-  .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report, .show-all, .entry-links { display: none; }
+  .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report, .show-all, .entry-links, .status-line .text-link { display: none; }
   .zip-entry .zip-row { padding-bottom: 12px; }
   .fold .more { display: flex !important; }
   .pairs.fold .more { display: grid !important; }
