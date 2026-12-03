@@ -509,6 +509,8 @@ kinds = "Kinds of call in {month}, each against its own usual range."
 part = "{heading}: {items}."
 kind = "{name} {count} ({usual})"
 kind_out = "{name} {count} ({usual}, {status})"
+# A kind that is unusually high or low: the address of its receipt goes with it.
+kind_flagged = "{name} {count} ({usual}, {status}; how we know: {address})"
 waits = "Waits over the last 12 months, non-emergency: half within {half} minutes, 3 in 4 within {three}, 9 in 10 within {nine}, from {timed} timed calls."
 waits_few = "Waits over the last 12 months, non-emergency: {timed} timed calls, too few to give a typical wait."
 emergency = "Emergency: a typical {minutes} minutes, from {timed} timed calls."
@@ -715,6 +717,63 @@ months = "The 12 months before, in calls a day: {items}."
 types = "By kind in {month}: {items}."
 officers = "Started by officers: {items}."
 rule = "The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A zip, or a kind of call within it, that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000."
+
+# ---------------------------------------------------------------- the receipt for one kind of call in a zip
+# Each kind of call the rule calls unusually high or low in a zip has a receipt, linked from its row on the brief.
+# It is the receipt's page with no "What drove it": a kind has no parts. These are the lines that speak of one kind.
+# Every other line is the receipt's, or the one for a zip's calls.
+
+# The claim. {counted} is a count of the kind as a sentence says it: "20 shots fired or heard calls".
+# `flat` is a usual range of one number, and `none` one with no call in it.
+[receipt.kind.headline]
+range = "{zip} had {counted} in {month}. The usual range is {low} to {high}."
+flat = "{zip} had {counted} in {month}. The usual count is {low}."
+none = "{zip} had {counted} in {month}. There are usually none."
+
+# The month before, where its usual range has one number in it or none. A range of two is said in the receipt's own words.
+[receipt.kind.last.low]
+flat = "{last_month} was below it too, with {count} against a usual {low}."
+
+[receipt.kind.last.high]
+flat = "{last_month} was above it too, with {count} against a usual {low}."
+none = "{last_month} was above it too, with {count} where there are usually none."
+
+[receipt.kind.chart]
+alt = "Calls of this kind a day in {zip}, each month from {first} to {last}. The first twelve months ranged from {low} to {high} a day. {last_month} was {last_rate} and {month} was {rate}."
+alt_none = "Calls of this kind a day in {zip}, each month from {first} to {last}. The first twelve months had none. {last_month} was {last_rate} and {month} was {rate}."
+caption_none = "Calls a day, by month. The 12 months before had none. The last two bars are {last_month} and {month}."
+
+[receipt.kind.why]
+lowest = "They are also the two lowest months for this kind of call here since the city's records begin, in {first}."
+highest = "They are also the two highest months for this kind of call here since the city's records begin, in {first}."
+# The zip's first call of the kind came inside the 14 months the receipt shows, so part of its usual range is from
+# before the zip had any: a kind the city has only lately begun to use reads as a rise.
+first = "No call of this kind is on record here before {month}."
+
+# Added for a kind that averages under 30 a month in the zip: the chance check it also had to clear.
+[receipt.kind.why.small]
+low = "This kind of call averages under 30 a month here, where luck alone moves the count a long way. So each month also had to be lower than luck could explain: fewer than 1 time in 1,000."
+high = "This kind of call averages under 30 a month here, where luck alone moves the count a long way. So each month also had to be higher than luck could explain: fewer than 1 time in 1,000."
+
+# {city} is the city's own name for the kind, as its file has it: what a reader will see in the records.
+[receipt.kind.counted]
+what = "Calls to San Antonio police that the city files as \"{city}\", located in zip {zip}, dated {days}."
+officers = "Police mostly start this kind themselves: work an officer starts, such as a traffic stop or a patrol past an address, is logged as a call."
+
+[receipt.kind.mind]
+call = "A call is a request for police, not a confirmed crime."
+low = "Fewer calls of one kind can mean less of it happening, fewer people calling, or the city filing such calls under another kind. These figures cannot tell which."
+high = "More calls of one kind can mean more of it happening, more people calling, or the city filing more calls under this kind. These figures cannot tell which."
+
+# A kind police mostly start themselves.
+[receipt.kind.mind.officers]
+low = "Fewer of these calls can mean officers doing less of this work, or the city filing it under another kind. These figures cannot tell which."
+high = "More of these calls can mean officers doing more of this work, or the city filing more of it under this kind. These figures cannot tell which."
+
+# The receipt as plain text, where it differs from the one for a zip's calls.
+[receipt.kind.text]
+title = "SA Zips receipt · police calls · {kind} · zip {zip} · {month}"
+rule = "The rule: a kind of call in a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A kind that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000."
 
 # The receipt as plain text: what the copy button copies, and the file beside the page.
 [receipt.text]
@@ -1263,6 +1322,7 @@ source = "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map
 [ui.receipt]
 title = "{zip}, {month} {year}: how we know | SA Zips"
 title_calls = "{zip}, {month} {year}: police calls, how we know | SA Zips"
+title_kind = "{zip}, {month} {year}: {kind}, how we know | SA Zips"
 strip = "SA Zips · How we know"
 close = "Close"
 high = "Unusually high"

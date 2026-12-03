@@ -533,6 +533,68 @@ def receipt_calls(words: Words, zip_code: str, v: rules.Verdict, series: dict, f
     }
 
 
+def places_for(v: rules.Verdict) -> int:
+    """How many decimals a receipt's per-day figures take for one kind of call: one, as on every receipt, or more where
+    one would blur what the receipt shows. A kind can run to a handful of calls a month, a tenth of a call a day.
+
+    It takes the fewest, up to three, at which each of the two months reads apart from the edge of the usual range it
+    is past, the range's two edges read apart, and neither edge nor the average reads as nothing when it is something."""
+    edge = v.low_per_day if v.status == rules.LOW else v.high_per_day
+    for places in (1, 2):
+        said = lambda value: rate(value, places)
+        apart = all(said(r.per_day) != said(edge) for r in (v.this, v.last)) and (v.low_per_day == v.high_per_day or said(v.low_per_day) != said(v.high_per_day))
+        if apart and all(not value or said(value) != said(0) for value in (v.low_per_day, v.high_per_day, v.average_per_day)):
+            return places
+    return 3
+
+
+def receipt_kind(words: Words, zip_code: str, city_name: str, v: rules.Verdict, series: dict, first: str, by_officers: bool, pulled: str) -> dict:
+    """Every filled sentence on the receipt for one kind of call in a zip, when the rule flags it. It has the lines the
+    receipt for a zip's calls has, under the same names, but for "What drove it": a kind has no parts to list.
+
+    `city_name` is the city's own name for the kind, `series` the zip's calls of that kind month by month, `first` the
+    first month on record, and `by_officers` whether police mostly start the kind themselves. The per-day figures take
+    as many decimals as `places_for` says, and the receipt gives that number as `places` for the page's own figures."""
+    side, places = v.status, places_for(v)
+    said = lambda value: rate(value, places)
+    month, last_month = words.month(v.this.month), words.month(v.last.month)
+    span = [m for m, _ in v.baseline]
+    low, high = said(v.low_per_day), said(v.high_per_day)
+    none = not v.high_per_day       # not one call in the 12 months of the usual range
+    headline = words.line(f"receipt.kind.headline.{flat(v.this) or 'range'}", zip=zip_code, month=month, counted=counted(words, city_name, v.this.count),
+                          low=words.number(v.this.usual_low), high=words.number(v.this.usual_high))
+    last = words.line(f"receipt.kind.last.{side}.{flat(v.last)}" if flat(v.last) else f"receipt.last.{side}", last_month=last_month, **usual(words, v.last))
+    charted = dict(zip=zip_code, first=words.month_year(span[0]), last=words.month_year(v.this.month), low=low, high=high,
+                   last_month=words.month_year(v.last.month), last_rate=said(v.last.per_day), month=words.month_year(v.this.month), rate=said(v.this.per_day))
+    began = min((m for m, n in series.items() if int(n)), default=None)
+    last_day = f"{v.this.month}-{months.days_in(v.this.month):02d}"
+    mind = [words.line(f"receipt.kind.mind.officers.{side}")] if by_officers else [words.line("receipt.kind.mind.call"), words.line(f"receipt.kind.mind.{side}")]
+    if zip_code in words.raw("places"):
+        mind.append(words.line(f"places.{zip_code}"))
+    mind.append(words.line("receipt.mind.changes"))
+    return {
+        "places": places,
+        "headline": headline, "last": last,
+        "chart_alt": words.line("receipt.kind.chart.alt_none" if none else "receipt.kind.chart.alt", **charted),
+        "chart_caption": words.line("receipt.kind.chart.caption_none", last_month=last_month, month=month) if none else
+                         words.line("receipt.calls.chart.caption", low=low, high=high, last_month=last_month, month=month),
+        "table": words.line("receipt.calls.chart.table", first=words.month_year(span[0]), last=words.month_year(span[-1])),
+        "why": words.line(f"receipt.why.{side}", last_month=last_month, month=month, average=said(v.average_per_day)),
+        "extreme": words.line(f"receipt.kind.why.{'lowest' if side == rules.LOW else 'highest'}", first=words.month_year(first))
+                   if extreme(v, series, first) else None,
+        # The zip's first call of the kind falls inside the 14 months the receipt shows: part of the usual range is from
+        # before the zip had any. Said, because a kind the city has only lately begun to use reads as a rise.
+        "began": words.line("receipt.kind.why.first", month=words.month_year(began)) if began and span[0] <= began and began > first else None,
+        "small": words.line(f"receipt.kind.why.small.{side}") if v.small else None,
+        "counted": [words.line("receipt.kind.counted.what", city=city_name, zip=zip_code, days=words.days(v.last.month, v.this.month)), words.line("receipt.counted.per_day")]
+                   + ([words.line("receipt.kind.counted.officers")] if by_officers else []),
+        "source": words.line("receipt.calls.source.credit", records=dates(words, last_day, pulled)[0].text),
+        "open": words.line("receipt.source.open", count=words.number(v.last.count + v.this.count)),
+        "mind": mind,
+        "computed": words.line("receipt.foot.computed", pulled=words.day(pulled)),
+    }
+
+
 def look_further(words: Words, zip_code: str, areas: list, page: str) -> dict:
     """The words of the "Look further" block. `areas` is the one or two patrol areas the zip's row names; `page` is "receipt" or "brief"."""
     names = [words.raw("areas.names").get(area, area.title()) for area in areas]
@@ -555,26 +617,30 @@ def report_mail(words: Words, zip_code: str, month: str, claim: str, address: st
     return [words.line(f"receipt.report_mail.{key}", **told) for key in ("subject", *MAIL)]
 
 
-def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, address: str, calls: bool = False) -> str:
+def receipt_text(words: Words, zip_code: str, v: rules.Verdict, said: dict, address: str, calls: bool = False, kind: str | None = None) -> str:
     """The receipt as plain text: what its copy button copies, and the file beside the page. With `calls` it is the
-    receipt for a zip's calls, which words four of its lines for calls and lists the kinds police start apart."""
+    receipt for a zip's calls, which words four of its lines for calls and lists the kinds police start apart. With
+    `kind`, the site's name for one kind of call, it is that kind's receipt: the one for calls, with its own first line
+    and rule, no list, and its per-day figures to the decimals the receipt says (`said["places"]`)."""
     t = words.raw("receipt.text")
-    if calls:
+    if calls or kind:
         t = {**t, **words.raw("receipt.calls.text")}
-    span = [m for m, _ in v.baseline]
+    if kind:
+        t = {**t, **words.raw("receipt.kind.text")}
+    places = said.get("places", 1)
     months_line = t["months"].format(items=words.raw("lists.comma").join(
-        t["month"].format(month=words.month_year(m, short=True), rate=rate(Fraction(n, months.days_in(m)))) for m, n in v.baseline))
-    lines = [t["title"].format(zip=zip_code, month=words.month_year(v.this.month)), "",
+        t["month"].format(month=words.month_year(m, short=True), rate=rate(Fraction(n, months.days_in(m)), places)) for m, n in v.baseline))
+    lines = [t["title"].format(zip=zip_code, month=words.month_year(v.this.month), kind=kind), "",
              t["status"].format(status=capital(v.words)) + " " + said["headline"].text + " " + said["last"].text,
-             " ".join(line.text for line in (said["why"], said["extreme"], said["small"]) if line), months_line]
-    if said["types"]:
+             " ".join(line.text for line in (said["why"], said["extreme"], said.get("began"), said["small"]) if line), months_line]
+    if said.get("types"):
         lines.append(" ".join([t["types"].format(month=words.month(v.this.month), items="; ".join(
             t["type"].format(name=row["name"], count=row["count"], usual=row["usual"]) for row in said["types"]))]
             + ([said["outside"].text] if said.get("outside") else [])))
     if said.get("officers"):
         lines.append(t["officers"].format(items="; ".join(
             t["type"].format(name=row["name"], count=row["count"], usual=row["usual"]) for row in said["officers"])) + " " + words.raw("ui.brief.kinds.officers_note"))
-    if said["drove"]:
+    if said.get("drove"):
         lines.append(" ".join(line.text for line in said["drove"]))
     lines += ["", " ".join(line.text for line in said["counted"]), t["rule"],
               t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
@@ -1072,7 +1138,8 @@ def brief_page(words: Words, b, crime_from: str | None = None, calls_from: str |
 
 def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled: str, receipts=None) -> str:
     """The brief as plain text: what its copy button copies, and the file beside the page. Every list is whole here.
-    `receipts` gives the address of the receipt for each flagged measure, which goes with that measure's line."""
+    `receipts` gives the address of the receipt for each flagged measure, which goes with that measure's line: under
+    "crime" and "calls" the zip's two, and under "kinds" one for each flagged kind of call, by the city's name for it."""
     receipts = receipts or {}
     t, ui = words.raw("brief.text"), words.raw("ui.brief")
     month, v = words.month(b.month), b.calls
@@ -1082,6 +1149,8 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
     def kind(listed) -> str:
         r = listed.verdict.this
         fields = dict(name=words.call(listed.name)["label"], count=words.number(r.count), usual=usual_said(words, r))
+        if listed.name in receipts.get("kinds", {}):       # unusually high or low: its receipt's address goes with it
+            return t["kind_flagged"].format(**fields, status=lower(status(listed.verdict)), address=receipts["kinds"][listed.name])
         return t["kind_out" if listed.verdict.status in OUTSIDE else "kind"].format(**fields, status=lower(status(listed.verdict)))
 
     lines = [t["title"].format(zip=b.zip_code, month=words.month_year(b.month)), "", " ".join(line.text for line in said["lead"]),

@@ -164,6 +164,7 @@ h2.group { margin: 0; }
 .chart .usual { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--ink); border-bottom: 1px dashed var(--ink); box-sizing: border-box; }
 .axis { display: flex; justify-content: space-between; }
 .year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; }
+.year.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .year div { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding: 7px 0; border-bottom: 1px solid var(--hairline); }
 .year .m { font-family: var(--label); font-size: 11px; font-weight: 600; color: var(--ink-soft); }
 .year .v { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1; }
@@ -289,6 +290,9 @@ a.button:hover { color: var(--paper); }
 .kind .mark::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
 .kind .mark.high::before { background: var(--red); }
 .kind .mark.low::before { border-radius: 0; background: var(--navy); }
+/* A kind that is unusually high or low opens its receipt. The link keeps its 44 px to tap and takes less room:
+   it reaches up over the mark's line and down into the row's own padding, where nothing else can be tapped. */
+.kind .named .text-link { align-self: flex-start; margin: -11px 0 -14px; }
 .kind .figures { display: flex; align-items: baseline; gap: 10px; }
 .kind .figures .label { white-space: nowrap; }
 .kind .n { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1; min-width: 30px; text-align: right; }
@@ -407,7 +411,7 @@ a.button:hover { color: var(--paper); }
 
 /* On paper: no buttons and no navigation; the dates, the source and the page's address stay. */
 @media print {
-  .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report, .show-all, .entry-links, .status-line .text-link { display: none; }
+  .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report, .show-all, .entry-links, .status-line .text-link, .kind .text-link { display: none; }
   .zip-entry .zip-row { padding-bottom: 12px; }
   .fold .more { display: flex !important; }
   .pairs.fold .more { display: grid !important; }

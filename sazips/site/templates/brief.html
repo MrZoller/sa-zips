@@ -92,7 +92,7 @@
 {% endif %}
 {% for part in calls.parts %}<h3{% if part.ring %} class="ring"{% endif %}>{{ part.heading }}</h3>
 <div class="kinds fold" id="kinds-{{ part.key }}">
-{% for row in part.rows %}<div class="kind{% if row.more %} more{% endif %}">{% if row.status %}<span class="named"><span class="name">{{ row.name }}</span><span class="label mark {{ row.side }}">{{ row.status }}</span></span>{% else %}<span class="name">{{ row.name }}</span>{% endif %}<span class="figures"><span class="label">{{ row.usual }}</span><span class="n">{{ row.count }}</span></span></div>
+{% for row in part.rows %}<div class="kind{% if row.more %} more{% endif %}">{% if row.status %}<span class="named"><span class="name">{{ row.name }}</span><span class="label mark {{ row.side }}">{{ row.status }}</span>{% if row.how %}<a class="text-link" href="{{ row.how.href }}">{{ row.how.label }}</a>{% endif %}</span>{% else %}<span class="name">{{ row.name }}</span>{% endif %}<span class="figures"><span class="label">{{ row.usual }}</span><span class="n">{{ row.count }}</span></span></div>
 {% endfor %}</div>
 {% if part.show %}<div class="show-all"><button type="button" class="text-button" data-do="show" aria-expanded="false" aria-controls="kinds-{{ part.key }}">{{ part.show }}</button></div>
 {% endif %}{% if part.note %}<p class="caption">{{ part.note }}</p>

@@ -34,7 +34,7 @@
 <div class="axis label"><span>{{ chart.first }}</span><span>{{ chart.last }}</span></div>
 <p class="caption">{{ chart.caption }}</p>
 <div class="label">{{ table.label }}</div>
-<div class="year">
+<div class="year{% if table.wide %} wide{% endif %}">
 {% for cell in table.cells %}<div><span class="m">{{ cell.month }}</span><span class="v">{{ cell.rate }}</span></div>
 {% endfor %}</div>
 <div class="rows">
@@ -47,7 +47,7 @@
 {% for line in why %}<p class="body">{{ line }}</p>
 {% endfor %}</section>
 
-<section class="stack">
+{% if types %}<section class="stack">
 <div class="group kicker"><span>{{ ui.receipt.drove }}</span><span class="rule"></span></div>
 {% if types.rows or types.officers %}<div class="label">{{ types.label }}</div>
 {% endif %}{% if types.rows %}<div class="rows{% if types.show %} fold{% endif %}" id="drove">
@@ -63,7 +63,7 @@
 {% endif %}{% if types.said %}<p class="body">{{ types.said }}</p>
 {% endif %}{% if types.listed %}<p class="caption">{{ types.listed }}</p>
 {% endif %}</section>
-
+{% endif %}
 <section class="stack">
 <div class="group kicker"><span>{{ ui.receipt.counted }}</span><span class="rule"></span></div>
 {% for line in counted %}<p class="body">{{ line }}</p>
