@@ -101,6 +101,11 @@ def calls_receipt_address(zip_code: str, month: str) -> str:
     return f"{zip_code}/{month}/calls"
 
 
+def city_receipt_address(month: str) -> str:
+    """The receipt for the whole city's reported crime, in a month when the rule flags its total: beside the month's front page."""
+    return f"{month}/offenses"
+
+
 def kind_slug(city_name: str) -> str:
     """One kind of call as part of an address: the city's own name for it, in lower case, with a hyphen for whatever is
     not a letter or a digit. "Shot Fired/Heard" is shot-fired-heard. The city's name, not the site's plain one: a plain
@@ -196,6 +201,26 @@ def calls_records_address(zip_code: str, first: str, last: str) -> str:
     sql = (f"SELECT * FROM \"{CALLS_RESOURCE}\" WHERE \"Postal_Code\"='{zip_code}' AND \"Response_Date\">='{first}-01' "
            f"AND \"Response_Date\"<'{months.shift(last, 1)}-01'")
     return QUERY + urllib.parse.quote(sql, safe="*")
+
+
+def city_records_address(first: str, last: str) -> str:
+    """The city's own query for every offense record from the first day of one month to the last day of another, in any zip or none."""
+    sql = f"SELECT * FROM \"{OFFENSES_RESOURCE}\" WHERE \"Report_Date\">='{first}-01' AND \"Report_Date\"<'{months.shift(last, 1)}-01'"
+    return QUERY + urllib.parse.quote(sql, safe="*")
+
+
+ROWS_MAX = 32_000   # the most records the city's service gives one question; past that it cuts the answer off and the page it shows does not say so
+
+
+def openable(count: int) -> int:
+    """The number of records a button says it opens, refused when the city's service would not give them all.
+
+    Tried December 3, 2026: asked for three months of the whole city's offenses, 41,845 records, the service gave 32,000.
+    The most any button on the site opens is the city's two months, about 21,000 to 25,000. A button that promised more
+    than the service gives would be a claim the reader cannot check, so the site is not built with one."""
+    if count > ROWS_MAX:
+        raise ValueError(f"a button would open {count:,} records at the city, and its service gives at most {ROWS_MAX:,} to one question")
+    return count
 
 
 def kind_records_address(zip_code: str, city_name: str, first: str, last: str) -> str:
@@ -294,6 +319,8 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         "months": [{"href": root + front_address(m), "selected": m == month,
                     "label": ui["site"]["edition"].format(month=words.month(m), year=months.split(m)[0])} for m in reversed(editions)],
         "headline": said["headline"].text, "city": said["city"].text, "with_city": said["with_city"].text if said["with_city"] else None,
+        # Every flag gets a receipt, and the city's own total can be one: the sentence that says so opens it.
+        "city_how": {"href": root + city_receipt_address(month), "label": ui["front"]["how_we_know"]} if ed.city.flagged else None,
         "map": {"src": map_src, "alt": said["map_alt"].text, "width": shapes["width"], "height": shapes["height"],
                 "svg": maps.front_map({z: ed.zips[z].status for z in ed.flagged}, [] if ed.flagged else ed.outside, shapes, few=few)},
         "legend": legend + ([{"swatch": "few", "label": ui["front"]["legend_few"]}] if few else []), "groups": groups, "bar_caption": ui["front"]["bar_caption"].format(month=name),
@@ -327,11 +354,13 @@ WIDE_FIGURE = 5     # characters in a per-day figure with more than one decimal,
 def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series: dict, said: dict, areas: dict, month: str, logo: Path, root: str,
                  at: str, title: str, close: str, count: str, records: str, dataset: str, text: str, officers: dict | None = None,
                  fold: bool = False) -> dict:
-    """What the receipt's template is given, for a zip's reported crime, for its calls or for one kind of call in it.
-    `said` is the receipt's filled sentences, `at` its address on the site, `count` the strings that say a month's
-    count, and `officers` the kinds of call police start, which the receipt for calls lists apart. A receipt for one
-    kind has no "What drove it", and its per-day figures take the decimals its sentences were filled with."""
+    """What the receipt's template is given, for a zip's reported crime, for its calls or for one kind of call in it,
+    or for the whole city's reported crime, which has no zip. `said` is the receipt's filled sentences, `at` its
+    address on the site, `count` the strings that say a month's count, and `officers` the kinds of call police start,
+    which the receipt for calls lists apart. A receipt for one kind has no "What drove it", and its per-day figures
+    take the decimals its sentences were filled with."""
     ui, places = words.raw("ui"), said.get("places", 1)
+    openable(v.last.count + v.this.count)       # the two months its button opens
     named = areas_module.named(areas[zip_code]) if areas.get(zip_code) else []
     linked = [area for area in named if area in SUBSTATIONS]
     look = sentences.look_further(words, zip_code, linked, "receipt")
@@ -385,6 +414,29 @@ def receipt_context(counts, areas: dict, types: dict, reports: dict, zip_code: s
         title=ui["receipt"]["title"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0]),
         close=root + front_address(month), count="receipt.count", records=records_address(zip_code, v.last.month, month), dataset=DATASET,
         text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}"))
+
+
+def city_receipt_context(counts, city_types: dict, month: str, pulled: str, words: sentences.Words,
+                         logo: Path = LOGO, root: str = "../../") -> dict:
+    """Everything the receipt's template is given, for the whole city's reported crime in a month when the rule flags
+    its total. Every flag gets a receipt, and the city's is the first a reader meets: the front page says it once, under
+    its headline. `city_types` is the city's offenses by type and month. It closes to the front page, where its link is.
+
+    It does not say how many police reports the month's offenses came from, as a zip's does. The snapshot counts reports
+    zip by zip, and a report that lists offenses in two zips is in both counts: added up, November 2024 gives 10,320
+    where the city's service, asked for the whole city, gives 10,309."""
+    v = rules.judge(counts.city, month, counts.first)
+    if not v.flagged:
+        raise ValueError(f"the city's total is not flagged in {month}: only a flag has a receipt")
+    ui = words.raw("ui")
+    judged_types = [(name, rules.judge(series, month, counts.first)) for name, series in sorted(city_types.items())]
+    said = sentences.receipt_city(words, v, counts.city, counts.first, judged_types, pulled)
+    at = city_receipt_address(month)
+    return receipt_page(
+        words, None, v, counts.city, said, {}, month, logo, root, at,
+        title=ui["receipt"]["title_city"].format(month=words.month(month), year=months.split(month)[0]),
+        close=root + front_address(month), count="receipt.count", records=city_records_address(v.last.month, month), dataset=DATASET,
+        text=sentences.receipt_text(words, None, v, said, f"{SITE}/{at}"))
 
 
 def calls_receipt_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dict, pulled: str, words: sentences.Words,
@@ -983,12 +1035,14 @@ def render_front(context: dict) -> str:
 
 def build_front(counts_path, areas_path, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO,
                 fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None, briefed=None, editions=None,
-                revisions=None) -> list:
+                revisions=None, city_types_path=None) -> list:
     """Write a month's front page, its map and the site's shared files under `out`. Returns the files written.
 
-    With a table of counts by type, a receipt is written for each flagged zip as well. `briefed` names every zip the site
-    has a brief for, when that is not every zip: a row opens a brief only for one of them. `revisions` is the folder of
-    revision notes the corrections log is written from, when it is not the checkout's own.
+    With a table of counts by type, a receipt is written for each flagged zip as well, and one for the whole city in a
+    month when its own total is flagged. That one reads the city's offenses by type from `city_types_path`, or adds them
+    up from the table by type when it holds every zip. `briefed` names every zip the site has a brief for, when that is
+    not every zip: a row opens a brief only for one of them. `revisions` is the folder of revision notes the corrections
+    log is written from, when it is not the checkout's own.
     """
     out = Path(out)
     counts, areas, words = counts_module.load(counts_path), areas_module.load(areas_path), sentences.Words.load(language)
@@ -1007,10 +1061,16 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
     if types_path:   # a receipt, and its copy as plain text, for each zip the month flags
         types = counts_module.load_types(types_path, "offenses")
         reports = counts_module.load_reports(reports_path) if reports_path else {}
-        for zip_code in edition.build(counts, month).flagged:
+        ed = edition.build(counts, month)
+        for zip_code in ed.flagged:
             receipt = receipt_context(counts, areas, types, reports, zip_code, month, pulled, words, logo)
             write(out / zip_code / month / "offenses" / "index.html", render_receipt(receipt))
             write(out / zip_code / month / "offenses.txt", receipt["text"])
+        if ed.city.flagged:      # and one for the whole city, in a month when its own total is flagged
+            by_type = counts_module.load_city_types(city_types_path) if city_types_path else counts_module.city_types(types)
+            receipt = city_receipt_context(counts, by_type, month, pulled, words, logo)
+            write(out / city_receipt_address(month) / "index.html", render_receipt(receipt))
+            write(out / f"{city_receipt_address(month)}.txt", receipt["text"])
     if latest:   # the newest edition is also the site's first page
         write(out / "index.html", render_front(front_context(counts, areas, month, pulled, words, logo, root="", map_src=f"{month}/map.svg",
                                                              briefed=briefed, editions=editions)))
@@ -1114,7 +1174,7 @@ def main(argv=None) -> int:
         written = build_front(args.counts, args.areas, args.month, args.pulled, args.out, logo=Path(args.logo),
                               fonts=Path(args.fonts) if args.fonts else None, latest=args.latest,
                               types_path=args.types, reports_path=args.reports, briefed=args.has_brief or args.briefs or None,
-                              editions=args.editions or None, revisions=args.revisions)
+                              editions=args.editions or None, revisions=args.revisions, city_types_path=args.city_types)
         if given:
             tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
                                  args.city_types, args.city_waits)
