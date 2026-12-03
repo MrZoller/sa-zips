@@ -198,6 +198,27 @@ class MostOfTheChange(unittest.TestCase):
             self.assertIsNone(sentences.most_of(self.ZIP[side], [self.STEADY, self.SOME[side]], []))
             self.assertIs(sentences.most_of(self.ZIP[side], [self.STEADY, self.STOPS[side]], [self.SOME[side]]), self.STOPS[side])
 
+    def test_nothing_said_leaves_no_gap_in_the_copy_as_text(self):
+        listed = kinds.Kinds(outside=[kinds.Kind("Burglary Alarm", self.SOME["high"])], inside=[kinds.Kind("Disturbance", self.STEADY)], officers=[],
+                             few=[kinds.Kind("Traffic Related", self.STOPS["high"])])
+        said = sentences.receipt_calls(WORDS, "78213", self.ZIP["high"], series(self.USUAL), "2025-09", listed, PULLED)
+        text = sentences.receipt_text(WORDS, "78213", self.ZIP["high"], said, "https://sazips.com/78213/2026-10/calls", calls=True).splitlines()
+        at = next(place for place, line in enumerate(text) if line.startswith("By kind in October:"))
+        self.assertEqual(text[at + 1], "")
+        self.assertTrue(text[at + 2].startswith("Calls to San Antonio police, located in zip 78213"))
+
+    def test_the_briefs_sentence_counts_the_kinds_people_start_and_no_others(self):
+        # A kind police start that is outside its range is in their list, with its count and usual range. The sentence
+        # is the brief's, and on the brief it does not count that kind either.
+        people = [kinds.Kind("Burglary Alarm", self.SOME["low"])]
+        listed = kinds.Kinds(outside=people, inside=[kinds.Kind("Disturbance", self.STEADY)], officers=[kinds.Kind("Traffic Related", self.STOPS["low"])], few=[])
+        self.assertIn(self.STOPS["low"].status, sentences.OUTSIDE)
+        said = sentences.receipt_calls(WORDS, "78213", self.ZIP["low"], series(self.USUAL), "2025-09", listed, PULLED)
+        self.assertTrue(said["outside"].text.startswith("One kind of call was outside its usual range: 300 burglar alarm calls, unusually low, a second month below the usual "))
+        self.assertNotIn("traffic related", said["outside"].text)
+        self.assertEqual(said["outside"].text, sentences.kinds(WORDS, [(kind.name, kind.verdict) for kind in listed.judged]).text)
+        self.assertEqual([row["name"] for row in said["officers"]], ["Traffic related"])
+
     def test_the_receipt_for_reported_crime_goes_by_the_same(self):
         # Its sentence was worked out over the types it lists alone. No receipt in the site's 33 months changes.
         for side, word in (("low", "drop"), ("high", "rise")):
@@ -303,6 +324,14 @@ class ThePage(unittest.TestCase):
         page = copy_of(PAGE["78213"])
         page["types"]["said"] = ""
         self.assertNotIn('<p class="body"></p>', build.render_receipt(page))
+
+    def test_a_list_of_only_the_kinds_police_start_keeps_its_label(self):
+        # 78264 in February 2025: two kinds police start can be judged, and none that people start.
+        page = copy_of(PAGE["78213"])
+        page["types"].update(rows=[], show=None, outside=None)
+        html = build.render_receipt(page)
+        self.assertNotIn('id="drove"', html)
+        self.assertLess(html.index('<div class="label">August, by kind of call</div>'), html.index('<div class="label">Started by officers</div>'))
 
     def test_the_receipt_for_reported_crime_is_as_it_was(self):
         # One template draws both. A receipt for reported crime has no fold, no part for officers and no sentence from the brief.
