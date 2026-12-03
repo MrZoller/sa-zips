@@ -183,6 +183,25 @@ class AnEdition(unittest.TestCase):
             for address in ("/", "/assets/site.css", "/favicon.ico", "/questions", "/methods", "/corrections", "/about"):
                 self.assertIn(address, found)
 
+    def test_the_corrections_log_is_built_from_the_folder_of_notes_the_job_is_told(self):
+        from tests.test_corrections import note
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as out, tempfile.TemporaryDirectory() as notes:
+            snapshot = pinned(folder)
+            # Told nothing, the builder reads the checkout's own notes, and the job names no folder.
+            self.assertNotIn("--revisions", job.arguments(job.cut(snapshot, "2026-10", folder + "/cut"), "2026-10", snapshot.pulled, out, True, []))
+            (Path(notes) / "2026-12-08.json").write_text(json.dumps(note(tables={"offenses.csv": (3, ["2026-09"])})))
+            (Path(notes) / "2026-12-08.csv").write_text("table,month,row,before,after\n")
+            self.assertEqual(job.build(snapshot, "2026-10", out, latest=True, revisions=notes), (0, ""))
+            page = (Path(out) / "corrections" / "index.html").read_text()
+            self.assertIn("3 published figures changed", page)
+            self.assertIn("The December pull differs from 3 figures published here, for September.", page)
+            self.assertTrue((Path(out) / "corrections" / "2026-12-08.csv").is_file())
+            # A note the log cannot read stops the build, and says which note.
+            (Path(notes) / "2026-12-09.json").write_text("{}")
+            code, said = job.build(snapshot, "2026-10", out, latest=True, revisions=notes)
+            self.assertEqual(code, 2)            # the builder knows why it cannot build, and says so
+            self.assertIn("2026-12-09.json: the note does not hold what a revision note holds", said)
+
     def test_the_site_has_the_list_of_every_zip_and_its_links_open_what_the_site_has(self):
         with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as out:
             self.assertEqual(job.build(pinned(folder), "2026-10", out, latest=True), (0, ""))
