@@ -592,7 +592,9 @@ class ThePages(unittest.TestCase):
         self.assertEqual(page.count('<a class="button outline" href="https://data.sanantonio.gov/'), 1)
         calls = page[page.index("<h2>Police calls</h2>"):page.index("<h2>How long is the wait?</h2>")]
         self.assertTrue(calls.rstrip().endswith('">Open these 2,041 records at the city</a>\n<p class="caption">This opens the city&#39;s raw data, as text. '
-                                                'The city&#39;s own table cannot be set to a month of calls.</p>\n</section>\n\n<section class="section">'))
+                                                'The city&#39;s own table cannot be set to a month of calls.</p>\n'
+                                                '<p class="caption">The city shows its records as they are today. This page counts them as they were on '
+                                                'November 24, 2026, so the two counts can differ.</p>\n</section>\n\n<section class="section">'))
         self.assertNotIn("Open these 171 records", calls)
         # As a link the outlined button was 50 px tall where the mockup's is 48: its 1 px edge went on top of its height.
         # And a link's hover would turn its words the color of the page.

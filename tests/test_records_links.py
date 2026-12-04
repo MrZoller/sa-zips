@@ -4,15 +4,21 @@ The owner's choice of December 3, 2026: a button that opens reported crime's rec
 them, set to the zip and the month, and the city's query, whose answer is raw data, is the link under it. The city's
 table cannot be set to a month of calls, so a calls button still opens the query, and a line under it says what opens.
 A copy as text and a data file give the query, which a program can read.
+
+His choice of December 4, 2026: under whatever opens the city's records a line says the city shows them as they are
+that day and the page counts them as they were on the day of its pull. He had pressed a button that said 798 and the
+city showed 795: it had changed three of the records four days after the pull.
 """
 
+import copy
+import json
 import re
 import sys
 import unittest
 import urllib.parse
 from pathlib import Path
 
-from sazips import months
+from sazips import months, sentences
 from sazips.site import build
 from tests import test_brief, test_calls_receipt, test_city_receipt, test_copies, test_data, test_kind_receipt, test_site
 
@@ -25,6 +31,8 @@ RAW_LINK = re.compile(r'<a class="text-link start raw" href="([^"]+)">The same r
 CALLS_LINE = '<p class="caption">This opens the city&#39;s raw data, as text. The city&#39;s own table cannot be set to a month of calls.</p>'
 SOLID = re.compile(r'<a class="button" href="([^"]+)">')
 OUTLINED = re.compile(r'<a class="button outline" href="([^"]+)">')
+TODAY = "The city shows its records as they are today. This page counts them as they were on {day}, so the two counts can differ."
+PULLED = re.compile(r"as pulled from the city(?:&#39;|')s files on ([A-Z][a-z]+ \d{1,2}, \d{4})\.")
 
 
 def parts(address: str) -> list:
@@ -166,6 +174,103 @@ class OnTheListOfEveryZip(unittest.TestCase):
         self.assertTrue(all(address.startswith(build.QUERY) for address in re.findall(r"The city's records: (\S+)", copy)))
         held = [row["records_at_the_city"] for rows in context["data"]["zips"].values() for row in rows if row["records_at_the_city"]]
         self.assertEqual(sorted(held), sorted(row["records"] for row in with_records))
+
+
+class WhatTheCityShowsToday(unittest.TestCase):
+    """The line under whatever opens the city's records."""
+
+    def line(self, page: str) -> str:
+        """The line as the page should show it: with the day the page itself says its records were pulled."""
+        days = set(PULLED.findall(page))
+        self.assertEqual(len(days), 1, days)
+        return f'<p class="caption">{TODAY.format(day=days.pop())}</p>'
+
+    def test_its_words_are_these(self):
+        # The owner's words. It says the two counts can differ, and neither which is right nor why the city changed one.
+        self.assertEqual(WORDS.raw("dates.today"), TODAY.replace("{day}", "{pulled}"))
+        self.assertEqual(sentences.today(WORDS, "2026-11-30").text, TODAY.format(day="November 30, 2026"))
+        # One wording for every page: it names no count, so it reads the same under a button that opens one record.
+        self.assertNotRegex(WORDS.raw("dates.today"), r"\{(?!pulled\})")
+        self.assertEqual(WORDS.raw("brief.records.one"), "Open this record at the city")
+
+    def test_a_receipt_for_reported_crime_says_it_between_its_button_and_the_raw_data(self):
+        for name, receipt in (("a zip's", test_site.receipt("78216")), ("the city's", test_city_receipt.PAGE["2024-11"])):
+            page = build.render_receipt(receipt)
+            line = self.line(page)
+            self.assertEqual(page.count(line), 1, name)
+            self.assertRegex(page, r'<a class="button" href="[^"]+">[^<]+</a>\n' + re.escape(line) + r'\n<a class="text-link start raw" ', name)
+            self.assertIn(receipt["today"], line, name)
+
+    def test_a_receipt_for_calls_says_it_after_the_line_that_says_what_opens(self):
+        for name, receipt in (("calls", test_calls_receipt.PAGE["78213"]), ("kind", test_kind_receipt.SHOTS), ("kind, by officers", test_kind_receipt.PLAN)):
+            page = build.render_receipt(receipt)
+            line = self.line(page)
+            self.assertEqual(page.count(line), 1, name)
+            self.assertRegex(page, r'<a class="button" href="[^"]+">[^<]+</a>\n' + re.escape(CALLS_LINE + "\n" + line + "\n"), name)
+
+    def test_a_brief_says_it_under_each_of_its_two_buttons(self):
+        for zip_code in ("78213", "78239"):
+            page = build.render_brief(test_brief.PAGES[zip_code])
+            line = self.line(page)
+            crime = page[page.index("<h2>Reported crime</h2>"):page.index("<h2>Police calls</h2>")]
+            calls = page[page.index("<h2>Police calls</h2>"):page.index("<h2>How long is the wait?</h2>")]
+            self.assertEqual((page.count(line), crime.count(line), calls.count(line)), (2, 1, 1), zip_code)
+            self.assertRegex(crime, r'<a class="button" href="[^"]+">[^<]+</a>\n' + re.escape(line) + r'\n<a class="text-link start raw" ', zip_code)
+            self.assertRegex(calls, r'<a class="button outline" href="[^"]+">[^<]+</a>\n' + re.escape(CALLS_LINE + "\n" + line + "\n"), zip_code)
+
+    def test_a_count_with_nothing_to_open_has_no_line(self):
+        # A month with no offense on file has no button, and the line is about what a button opens.
+        context = copy.deepcopy(test_brief.PAGES["78239"])
+        line = self.line(build.render_brief(context))
+        context["crime"]["records"] = None
+        page = build.render_brief(context)
+        crime = page[page.index("<h2>Reported crime</h2>"):page.index("<h2>Police calls</h2>")]
+        self.assertEqual((page.count(line), crime.count(line), crime.count('class="button"')), (1, 0, 0))
+        context["calls"]["records"] = None
+        self.assertEqual(build.render_brief(context).count(line), 0)
+
+    def test_the_list_of_every_zip_says_it_once_for_every_rows_link(self):
+        context = test_copies.every_zip()
+        page = build.render_zips(context)
+        line = self.line(page)
+        header = page[page.index("<header"):page.index("</header>")]
+        self.assertEqual((page.count(line), header.count(line)), (1, 1))
+        # After the sentence that promises the links, and before the caption for the bars, which sits on the rows.
+        self.assertLess(header.index(context["lead"].replace("'", "&#39;")), header.index(line))
+        self.assertIn(line + '\n<p class="caption">' + context["bar_caption"].replace("'", "&#39;") + "</p>", header)
+        self.assertGreater(page.count(">The city&#39;s records</a>"), 60)
+
+    def test_each_copy_as_text_says_it_after_the_line_that_dates_the_records(self):
+        said = TODAY.format(day="November 24, 2026")
+        receipts = (test_site.receipt("78216"), test_city_receipt.PAGE["2024-11"], test_calls_receipt.PAGE["78213"], test_kind_receipt.SHOTS, test_kind_receipt.PLAN)
+        for receipt in receipts:
+            dated = [line for line in receipt["text"].splitlines() if said in line]
+            self.assertEqual((receipt["text"].count(said), len(dated)), (1, 1), receipt["title"])
+            self.assertRegex(dated[0], r"License CC BY\. Records through [A-Z][a-z]+ \d+, \d{4}, as pulled from the city's files on November 24, 2026\. "
+                             + re.escape(said) + "$", receipt["title"])
+        for zip_code in ("78213", "78239"):
+            text = test_brief.PAGES[zip_code]["text"]
+            self.assertEqual(text.count(said), 1, zip_code)
+            self.assertIn("as pulled from the city's files on November 24, 2026. If the city later changes a number shown here, "
+                          "the corrections log says so. " + said + "\n", text, zip_code)
+        # The list's copy gives every zip's records at the city, and says it once before them.
+        for name in ("zips", "zips, a quiet month"):
+            blocks = test_copies.COPIES[name].split("\n\n")
+            self.assertEqual((test_copies.COPIES[name].count(said), blocks[1].splitlines()[-1]), (1, said), name)
+            self.assertLess(test_copies.COPIES[name].index(said), test_copies.COPIES[name].index("The city's records: "), name)
+
+    def test_a_page_that_opens_no_records_does_not_say_it(self):
+        # The front page, the methods page, the questions page, the About page and the corrections log link no records.
+        for name, text in test_copies.COPIES.items():
+            if not name.startswith("zips"):
+                self.assertNotIn("as they are today", text, name)
+
+    def test_a_data_file_gives_the_day_of_the_pull_and_not_the_sentence(self):
+        # A program compares dates: the file already gives the day of the pull, and its shape is the owner's choice.
+        files = (test_data.BIG, test_site.receipt("78216")["data"], test_kind_receipt.SHOTS["data"], test_copies.every_zip()["data"])
+        for held in files:
+            self.assertNotIn("as they are today", json.dumps(held), held["file"])
+            self.assertEqual(held["source"]["pulled"], "2026-11-24", held["file"])
 
 
 if __name__ == "__main__":

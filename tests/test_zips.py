@@ -145,8 +145,10 @@ class October2026(unittest.TestCase):
     def test_the_page_opens_with_the_front_pages_sentence_and_is_dated(self):
         front = build.front_context(OFFENSES, AREAS, MONTH, PULLED, WORDS)
         said = read(self.page)
-        self.assertEqual(said[:7], ["SA Zips", "October 2026", "Español", "Every zip, October 2026", front["headline"],
+        self.assertEqual(said[:8], ["SA Zips", "October 2026", "Español", "Every zip, October 2026", front["headline"],
                                     "Every zip's October count, its usual range and its reading are in one list, each with a link to the city's records.",
+                                    # Those links open the city's records as they are that day: said once, for every row.
+                                    "The city shows its records as they are today. This page counts them as they were on November 24, 2026, so the two counts can differ.",
                                     "The dark band on each bar is the zip's usual range. The mark is October."])
         self.assertEqual(front["headline"], "48 of 51 zip codes had a normal October. Three didn't.")
         self.assertIn("<title>Every zip, October 2026 | SA Zips</title>", self.page)
@@ -167,7 +169,7 @@ class October2026(unittest.TestCase):
         # Everything else a reader sees is a zip, a patrol area, a count, a row's sentence or words another page already carries.
         ui, rows = WORDS.raw("ui"), self.rows.values()
         known = {ui["site"]["name"], "October 2026", ui["site"]["other_language"], self.context["kicker"], self.context["headline"], self.context["lead"],
-                 self.context["bar_caption"], ui["front"]["how_we_know"], ui["zips"]["records"], ui["front"]["read"], *ui["front"]["read_lines"],
+                 self.context["today"], self.context["bar_caption"], ui["front"]["how_we_know"], ui["zips"]["records"], ui["front"]["read"], *ui["front"]["read_lines"],
                  ui["front"]["current"], *self.context["dates"], ui["zips"]["source"], *(link["label"] for link in self.context["nav"]),
                  "A project by", "Chris Zoller", ".", *(group["label"] for group in self.context["groups"]),
                  *(group["note"] for group in self.context["groups"] if group["note"]), *(str(len(group["rows"])) for group in self.context["groups"]),

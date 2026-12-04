@@ -324,6 +324,13 @@ def dates(words: Words, last_day: str, pulled: str) -> list:
     return [words.line("dates.records", last_day=words.day(last_day), pulled=words.day(pulled)), words.line("dates.changes")]
 
 
+def today(words: Words, pulled: str) -> Line:
+    """The line under whatever opens the city's records. The city shows them as they are that day, and a page counts
+    them as they were on the day of its pull, so a reader can meet two counts. It says no more than that: not which
+    count is right, and not why the city changed a record."""
+    return words.line("dates.today", pulled=words.day(pulled))
+
+
 # --------------------------------------------------------------------- the corrections log
 
 def correction(words: Words, e) -> dict:
@@ -471,6 +478,7 @@ def receipt(words: Words, zip_code: str, v: rules.Verdict, series: dict, first: 
         "drove": drove(words, v, types),
         "counted": counted,
         "source": words.line("receipt.source.credit", records=dates(words, last_day, pulled)[0].text),
+        "today": today(words, pulled),
         "open": words.line("receipt.source.open", count=words.number(v.last.count + v.this.count)),
         "mind": mind,
         "computed": words.line("receipt.foot.computed", pulled=words.day(pulled)),
@@ -559,6 +567,7 @@ def receipt_calls(words: Words, zip_code: str, v: rules.Verdict, series: dict, f
         "counted": [words.line("receipt.calls.counted.what", zip=zip_code, days=words.days(v.last.month, v.this.month)), words.line("receipt.counted.per_day"),
                     words.line("receipt.calls.counted.officers")],
         "source": words.line("receipt.calls.source.credit", records=dates(words, last_day, pulled)[0].text),
+        "today": today(words, pulled),
         "open": words.line("receipt.source.open", count=words.number(v.last.count + v.this.count)),
         "mind": mind,
         "computed": words.line("receipt.foot.computed", pulled=words.day(pulled)),
@@ -621,6 +630,7 @@ def receipt_kind(words: Words, zip_code: str, city_name: str, v: rules.Verdict, 
         "counted": [words.line("receipt.kind.counted.what", city=city_name, zip=zip_code, days=words.days(v.last.month, v.this.month)), words.line("receipt.counted.per_day")]
                    + ([words.line("receipt.kind.counted.officers")] if by_officers else []),
         "source": words.line("receipt.calls.source.credit", records=dates(words, last_day, pulled)[0].text),
+        "today": today(words, pulled),
         "open": words.line("receipt.source.open", count=words.number(v.last.count + v.this.count)),
         "mind": mind,
         "computed": words.line("receipt.foot.computed", pulled=words.day(pulled)),
@@ -706,7 +716,7 @@ def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dic
         lines.append(" ".join(line.text for line in said["drove"]))
     lines += ["", " ".join(line.text for line in said["counted"]), t["rule"],
               t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
-              said["source"].text, "",
+              said["source"].text + " " + said["today"].text, "",
               cited(words, cite(words, f"receipt.{receipt_place(zip_code, calls, kind)}", address, v.this.month, zip_code, kind)),
               t["address"].format(address=address)]
     return "\n".join(lines) + "\n"
@@ -1283,7 +1293,7 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
         city_wait=ui["city"]["few"] if b.city_wait.median is None else clock(b.city_wait.median)) + " " + said["city"].text)
     mind = keep_in_mind(words, said)
     lines += ["", words.raw("receipt.text.rule"), t["mind"].format(lines=" ".join(mind)) + " " + words.raw("receipt.text.ranking"),
-              t["source"].format(records=" ".join(line.text for line in dates(words, last_day, pulled))), "",
+              t["source"].format(records=" ".join(line.text for line in dates(words, last_day, pulled))) + " " + today(words, pulled).text, "",
               cited(words, cite(words, "brief", address, b.month, b.zip_code)), t["address"].format(address=address)]
     return "\n".join(lines) + "\n"
 
