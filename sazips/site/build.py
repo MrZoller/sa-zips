@@ -42,6 +42,9 @@ LOGO = REPOSITORY / "design" / "logo"
 FONTS = ("fraunces/files/fraunces-latin-opsz-normal.woff2", "newsreader/files/newsreader-latin-opsz-normal.woff2",
          "newsreader/files/newsreader-latin-opsz-italic.woff2", "libre-franklin/files/libre-franklin-latin-wght-normal.woff2")
 ICONS = ("favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png")
+# The one picture every shared link's card shows, at the top of the site: the mark, the name and the site's line
+# (scripts/mkshare.py). A picture for each page is a later version.
+SHARE = "share.png"
 SITE = "https://sazips.com"
 SCALE = 80     # on a range bar, the larger of this month's count and the top of the usual range sits at 80%
 TALL = 56      # the small chart's tallest month, in px
@@ -371,6 +374,10 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{month}.txt",
         "cite": sentences.cite(words, "front", f"{SITE}/{front_address(month).rstrip('/')}", month),      # how to cite it, in both copies
+        # A shared link's card: the month and the headline, then the line on the city. The site's first page is the
+        # newest month's front page, drawn from the top of the site, and its card gives the site's own address.
+        "card": card(words, sentences.card_front(words, month, said["headline"].text).text, f'{said["city"].text} {sentences.ranking(words)}',
+                     f"{SITE}/" if root == "" else f"{SITE}/{front_address(month).rstrip('/')}"),
         # The data file beside the page: the same zips in the same groups, as numbers (sazips/site/data.py).
         "data": data_module.front(words, ed, said, {
             "unusually_high": [counted(z) for z in ed.flagged if ed.zips[z].status == rules.HIGH],
@@ -393,6 +400,13 @@ def credit(words: sentences.Words, root: str, linked: bool = True) -> Markup:
     site = words.raw("ui.site")
     name = Markup('<a href="{}">{}</a>').format(root + ABOUT, site["maker"]) if linked else site["maker"]
     return Markup(escape(site["credit"])).format(maker=name)
+
+
+def card(words: sentences.Words, title: str, description: str, address: str) -> dict:
+    """What a page's head says for a shared link's preview card: the title an app shows, the line under it, the
+    page's own address and the picture. An app reads these from the page and draws the card itself. The address and
+    the picture's are given in full, because an app does not read them from where the page sits."""
+    return {"title": title, "description": description, "url": address, "image": f"{SITE}/{SHARE}", "picture": sentences.card_picture(words)}
 
 
 def shared(words: sentences.Words, root: str) -> dict:
@@ -436,6 +450,8 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
     cells = [{"month": words.raw("months.short.names")[months.split(m)[1] - 1], "rate": sentences.rate(Fraction(n, months.days_in(m)), places)} for m, n in v.baseline]
     return {
         **shared(words, root), "side": v.status, "address": address, "title": title,
+        "card": card(words, sentences.card_receipt(words, zip_code, v, calls=of == "police_calls", kind=kind).text,
+                     f'{said["last"].text} {sentences.ranking(words, city=zip_code is None)}', address),
         "postmark": plain_postmark(logo),
         "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{at}"},
         "close": close,
@@ -758,6 +774,8 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     whole_kinds = {kind_name: f"{SITE}/{at}" for kind_name, at in kind_receipts.items()}
     return {
         **shared(words, root), "address": address, "zip": zip_code, "small": b.small,
+        # A shared link's card: the zip's reported crime in one line, then its calls as the copy as text gives them.
+        "card": card(words, sentences.card_brief(words, zip_code, b.crime).text, f"{sentences.calls_line(words, b.calls)} {sentences.ranking(words)}", address),
         "title": page["title"].format(zip=zip_code, month=name, year=year), "description": " ".join(lead[:2]),
         "postmark": plain_postmark(logo), "home": root + front_address(month),
         "edition": ui["site"]["edition"].format(month=name, year=year),
@@ -900,6 +918,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
         "credit": credit(words, root),
         "text_href": f"{root}{METHODS}.txt",
         "cite": sentences.cite(words, "methods", f"{SITE}/{METHODS}", month),       # the page is written with the newest edition
+        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{SITE}/{METHODS}"),
     }
 
 
@@ -988,6 +1007,7 @@ def questions_context(tables: brief_module.Tables, month: str, pulled: str, word
         "credit": credit(words, root),
         "text_href": f"{root}{QUESTIONS}.txt",
         "cite": sentences.cite(words, "questions", f"{SITE}/{QUESTIONS}", month),       # the page is written with the newest edition
+        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{SITE}/{QUESTIONS}"),
     }
 
 
@@ -1036,6 +1056,7 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{ABOUT}.txt",
         "cite": sentences.cite(words, "about", f"{SITE}/{ABOUT}", month),       # the page is written with the newest edition
+        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{SITE}/{ABOUT}"),
     }
 
 
@@ -1106,6 +1127,7 @@ def corrections_context(counts, month: str, pulled: str, words: sentences.Words,
         "log": log, "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{CORRECTIONS}.txt",
         "cite": sentences.cite(words, "corrections", f"{SITE}/{CORRECTIONS}", month),       # the page is written with the newest edition
+        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{SITE}/{CORRECTIONS}"),
     }
 
 
@@ -1177,6 +1199,8 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
         "today": sentences.today(words, pulled).text,       # once, for every row's link to the city's records
         "text_href": f"{root}{all_zips_address(month)}.txt",
         "cite": sentences.cite(words, "zips", f"{SITE}/{all_zips_address(month)}", month),
+        "card": card(words, ui["zips"]["title"].format(month=name, year=year), f'{said["headline"].text} {front["box_all_text"].format(month=name)} {sentences.ranking(words)}',
+                     f"{SITE}/{all_zips_address(month)}"),
         "data": data_module.every_zip(words, said, data_rows, {name: note for name, (_, _, note) in zip(named, parts) if note},
                                       {**site_addresses(all_zips_address(month)), "offenses_file": DATASET}, month, last_day, pulled),
         "data_href": f"{root}{all_zips_address(month)}.json",
@@ -1291,7 +1315,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
                 written.append(out / CORRECTIONS / e.data)
     for name in ("site.css", "site.js"):
         write(out / "assets" / name, (HERE / "static" / name).read_text(encoding="utf-8"))
-    for name in ICONS:
+    for name in (*ICONS, SHARE):        # and the picture a shared link's card shows
         if (Path(logo) / name).exists():
             shutil.copy(Path(logo) / name, out / name)
             written.append(out / name)
