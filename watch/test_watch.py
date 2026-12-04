@@ -193,5 +193,147 @@ class Record(unittest.TestCase):
         self.assertIn("2026-12-02", body)
 
 
+def service(answer):
+    """A stand-in for the city's service that gives one answer, or raises it, and keeps what it was asked."""
+    asked = []
+
+    def caller(action, payload):
+        asked.append((action, payload))
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    caller.asked = asked
+    return caller
+
+
+OFFENSES = watch.FILES["offenses"]["resource"]
+THERE = {"id": watch.TABLE["view"], "resource_id": OFFENSES, "title": "Data Table", "view_type": "og_datatables_view"}
+GONE = watch.Table("gone", "the city's service has no table by that id")
+
+
+class TheCitysTable(unittest.TestCase):
+    """The site's buttons for reported crime's records open the city's own table of the offenses file, by the city's
+    id for it. The watch asks for the table by that id once a day and tells the owner when it is gone."""
+
+    def test_it_asks_for_the_table_by_the_id_the_site_uses(self):
+        caller = service(THERE)
+        self.assertEqual(watch.check_table(caller), watch.Table("ok"))
+        self.assertEqual(caller.asked, [("resource_view_show", {"id": "86d6f03f-939a-447b-885b-1899e54ac16b"})])
+        self.assertEqual(watch.TABLE["file"], "offenses")           # the calls file has no table the site links
+
+    def test_gone_when_the_city_has_no_table_by_that_id(self):
+        found = watch.check_table(service(WatchError("resource_view_show: HTTP 404.", code=404)))
+        self.assertEqual(found, GONE)
+
+    def test_gone_when_the_id_names_a_table_of_another_file(self):
+        calls = watch.FILES["calls"]["resource"]
+        found = watch.check_table(service({**THERE, "resource_id": calls}))
+        self.assertEqual((found.result, found.note), ("gone", f"that id now names a table of another file, {calls}"))
+        self.assertEqual(watch.check_table(service({"id": watch.TABLE["view"]})).result, "gone")     # and of no file at all
+
+    def test_a_refusal_or_a_failure_of_the_service_is_not_gone(self):
+        # The owner is told the links are broken only on a plain answer that the table is not there.
+        for error in (WatchError("resource_view_show: HTTP 403. The city's firewall refuses some query wording.", code=403),
+                      WatchError("resource_view_show: HTTP 502 after 3 tries"), WatchError("resource_view_show: URLError after 3 tries"),
+                      WatchError("resource_view_show: the city's service reported an error")):
+            found = watch.check_table(service(error))
+            self.assertEqual((found.result, found.note), ("unknown", str(error)))
+            self.assertIsNone(watch.table_notice(found, "2026-12-04T23:17:00Z"))
+
+    def test_a_refused_request_carries_its_status(self):
+        import io
+        import urllib.error
+        from unittest import mock
+        refuse = lambda code: mock.patch("urllib.request.urlopen", side_effect=urllib.error.HTTPError("u", code, "no", {}, io.BytesIO(b"")))
+        with refuse(404):
+            with self.assertRaises(WatchError) as raised:
+                watch.call("resource_view_show", {"id": "x"})
+        self.assertEqual(raised.exception.code, 404)
+        with refuse(404):
+            self.assertEqual(watch.check_table(), GONE)                 # through the real caller
+        with refuse(403):
+            self.assertEqual(watch.check_table().result, "unknown")
+        with refuse(503):                                               # the service is down: asked again, then given up
+            with self.assertRaises(WatchError) as raised:
+                watch.call("resource_view_show", {"id": "x"}, tries=2, pause=0)
+        self.assertIsNone(raised.exception.code)
+        self.assertEqual(str(raised.exception), "resource_view_show: HTTP 503 after 2 tries")
+
+    def test_one_sentence_about_it(self):
+        self.assertEqual(watch.describe_table(watch.Table("ok")), "The city's table of SAPD Offenses: where the site's links point.")
+        self.assertEqual(watch.describe_table(GONE),
+                         "The city's table of SAPD Offenses: not where the site's links point. The city's service has no table by that id.")
+        self.assertEqual(watch.describe_table(watch.Table("unknown", "resource_view_show: HTTP 502 after 3 tries")),
+                         "The city's table of SAPD Offenses: could not be checked. resource_view_show: HTTP 502 after 3 tries")
+
+    def test_the_owner_is_told_what_broke_and_how_to_mend_it(self):
+        self.assertIsNone(watch.table_notice(watch.Table("ok"), "2026-12-04T23:17:00Z"))
+        title, body = watch.table_notice(GONE, "2026-12-04T23:17:00Z")
+        self.assertEqual(title, "The table of offenses at the city has moved and the links to it are broken")
+        self.assertNotRegex(title, r"[':\"]")                          # the workflow searches open issues for it
+        self.assertIn("on 2026-12-04 (UTC) the city's service has no table by that id.", body)
+        self.assertIn("- The id the site uses: `86d6f03f-939a-447b-885b-1899e54ac16b`", body)
+        self.assertIn(f"https://data.sanantonio.gov/api/3/action/resource_view_list?id={OFFENSES}", body)
+        self.assertIn("`sazips/site/build.py` (`OFFENSES_TABLE`) and in `watch/watch.py` (`TABLE`)", body)
+        self.assertIn('"The same records as raw data", still works', body)
+
+    def test_a_note_is_left_for_the_workflow_only_when_the_table_is_gone(self):
+        quiet = watch.check_file("offenses", OCTOBER, reader=readings(reading(OCTOBER)))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for table in (None, watch.Table("ok"), watch.Table("unknown", "HTTP 502 after 3 tries")):
+                watch.write_notices(folder, [quiet], "2026-12-04T23:17:00Z", table)
+                self.assertEqual(sorted(path.name for path in folder.iterdir()), ["commit.txt"])
+            watch.write_notices(folder, [quiet], "2026-12-04T23:17:00Z", GONE)
+            self.assertEqual(sorted(path.name for path in folder.iterdir()), ["commit.txt", "table-body.md", "table-title.txt"])
+            self.assertEqual((folder / "table-title.txt").read_text(), watch.TABLE_TITLE + "\n")
+            self.assertEqual((folder / "table-body.md").read_text(), watch.table_notice(GONE, "2026-12-04T23:17:00Z")[1])
+            # The record's commit message is about the files' counts and says nothing of the table.
+            self.assertNotIn("table", (folder / "commit.txt").read_text())
+
+    def run_main(self, tmp, files, table):
+        from unittest import mock
+        import contextlib
+        import io
+        out = io.StringIO()
+        with mock.patch.object(watch, "check_file", side_effect=lambda name, stored, **more: files[name]), \
+                mock.patch.object(watch, "check_table", return_value=table), mock.patch.dict("os.environ", {}, clear=False), \
+                contextlib.redirect_stdout(out):
+            import os
+            os.environ.pop("GITHUB_STEP_SUMMARY", None)
+            code = watch.main([str(Path(tmp) / "record"), "--notices", str(Path(tmp) / "notices")])
+        return code, out.getvalue()
+
+    def test_a_table_that_is_gone_does_not_fail_the_watch_and_nothing_is_recorded_for_it(self):
+        ok = lambda name: watch.Outcome(name, "ok", reading(OCTOBER))
+        with tempfile.TemporaryDirectory() as tmp:
+            code, said = self.run_main(tmp, {"offenses": ok("offenses"), "calls": ok("calls")}, GONE)
+            # The files were read and recorded: the watch did its work, so its own failure issue is not opened.
+            self.assertEqual(code, 0)
+            self.assertEqual(said.splitlines()[-1], watch.describe_table(GONE))
+            self.assertTrue((Path(tmp) / "notices" / "table-title.txt").is_file())
+            with (Path(tmp) / "record" / "checks.csv").open(newline="") as handle:
+                self.assertEqual([row["file"] for row in csv.DictReader(handle)], ["offenses", "calls"])     # no line for the table
+            self.assertEqual(sorted(path.name for path in (Path(tmp) / "record").iterdir()), ["README.md", "checks.csv"])
+        with tempfile.TemporaryDirectory() as tmp:
+            code, said = self.run_main(tmp, {"offenses": ok("offenses"), "calls": ok("calls")}, watch.Table("ok"))
+            self.assertEqual((code, (Path(tmp) / "notices" / "table-title.txt").exists()), (0, False))
+        with tempfile.TemporaryDirectory() as tmp:                      # a file that fails still fails the watch
+            failed = watch.Outcome("calls", "failed", note="HTTP 403.")
+            code, said = self.run_main(tmp, {"offenses": ok("offenses"), "calls": failed}, watch.Table("ok"))
+            self.assertEqual(code, 1)
+
+    def test_the_workflow_opens_one_issue_and_none_on_a_dry_run(self):
+        text = (Path(__file__).parent.parent / ".github" / "workflows" / "data-watch.yml").read_text()
+        start = text.index("- name: Tell the owner the city's table has moved")
+        step = text[start:text.index("- name: Tell the owner the watch is failing")]
+        self.assertIn("if: ${{ !cancelled() && steps.check.conclusion != 'skipped' && env.DRY_RUN != 'true' }}", step)
+        self.assertIn('if [ -s "$RUNNER_TEMP/notices/table-title.txt" ]; then', step)
+        self.assertIn('--search "in:title \\"$title\\""', step)
+        self.assertLess(step.index('if [ "$open" != "0" ]; then'), step.index("gh issue create"))     # asked before one is opened
+        self.assertIn('--body-file "$body" --assignee "$OWNER"', step)
+
+
 if __name__ == "__main__":
     unittest.main()

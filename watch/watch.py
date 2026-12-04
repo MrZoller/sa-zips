@@ -14,6 +14,10 @@ The city's "last modified" stamp is recorded but never trusted. On
 November 25, 2026 the stamp on the offenses file had moved since the day
 before while every count in the file was the same.
 
+It also asks one thing that is not a count: whether the city's own table of
+the offenses file is still where the site's links to it point. Nothing is
+recorded for that. The owner is told when the table is gone.
+
 Usage, from the repository root:
 
     python watch/watch.py <record folder>            # check and record
@@ -69,6 +73,13 @@ FILES = {
     },
 }
 
+# The city's own table of the offenses file. The site's buttons for reported
+# crime's records open it, set to a zip and to days (sazips/site/build.py,
+# OFFENSES_TABLE). The city names the table by this id. If the city rebuilds
+# the table the id changes and those buttons open nothing, so the watch asks
+# for it by the id once a day. A test holds this id to the site's.
+TABLE = {"file": "offenses", "view": "86d6f03f-939a-447b-885b-1899e54ac16b"}
+
 COUNTS_HEADER = ["zip", "month", "count"]
 CHANGES_HEADER = ["seen_at", "file", "zip", "month", "before", "after"]
 CHECKS_HEADER = [
@@ -109,7 +120,14 @@ Antonio or the San Antonio Police Department.
 
 
 class WatchError(Exception):
-    """The check could not be completed. Nothing is recorded for the file."""
+    """The check could not be completed. Nothing is recorded for the file.
+
+    `code` is the HTTP status when the city's service refused the request.
+    """
+
+    def __init__(self, message: str, code: int | None = None):
+        super().__init__(message)
+        self.code = code
 
 
 @dataclass
@@ -163,7 +181,7 @@ def call(action: str, payload: dict, tries: int = 3, pause: float = 20.0) -> dic
                 if error.code == 403:
                     hint = (" The city's firewall refuses some query wording"
                             " and may refuse some networks.")
-                raise WatchError(f"{action}: HTTP {error.code}.{hint}") from error
+                raise WatchError(f"{action}: HTTP {error.code}.{hint}", code=error.code) from error
             problem = f"HTTP {error.code}"
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
             problem = type(error).__name__
@@ -217,6 +235,41 @@ def read_file(name: str) -> Reading:
         city_last_modified=modified,
         stamp_in_file=stamp,
     )
+
+
+# --- The city's own table ----------------------------------------------------
+
+
+@dataclass
+class Table:
+    """Whether the city's table is where the site's links point.
+
+    `result` is "ok", "gone" when the city has no such table of the file, or
+    "unknown" when the city's service could not be asked.
+    """
+
+    result: str
+    note: str = ""
+
+
+def check_table(caller=call) -> Table:
+    """Ask the city's service for its table of the offenses file by the id the site uses.
+
+    Only a plain answer that the table is not there counts as gone: the
+    service has no table by that id, or the id now names a table of another
+    file. A refusal or a failure of the service is "unknown", and the owner
+    is not told the links are broken on the strength of it.
+    """
+    resource = FILES[TABLE["file"]]["resource"]
+    try:
+        found = caller("resource_view_show", {"id": TABLE["view"]})
+    except WatchError as error:
+        if error.code == 404:
+            return Table("gone", "the city's service has no table by that id")
+        return Table("unknown", str(error))
+    if found.get("resource_id") != resource:
+        return Table("gone", f"that id now names a table of another file, {found.get('resource_id') or 'unnamed'}")
+    return Table("ok")
 
 
 # --- Comparing -------------------------------------------------------------
@@ -416,7 +469,50 @@ def notice(outcomes: list, now: str):
     return title, "\n".join(lines) + "\n"
 
 
-def write_notices(folder: Path, outcomes: list, now: str) -> None:
+def describe_table(table: Table) -> str:
+    """One plain sentence about the city's table."""
+    title = f"The city's table of {FILES[TABLE['file']]['title']}"
+    if table.result == "ok":
+        return f"{title}: where the site's links point."
+    if table.result == "gone":
+        return f"{title}: not where the site's links point. {table.note[0].upper()}{table.note[1:]}."
+    return f"{title}: could not be checked. {table.note}"
+
+
+# No apostrophe and no colon: the workflow searches open issues for this title.
+TABLE_TITLE = "The table of offenses at the city has moved and the links to it are broken"
+
+
+def table_notice(table: Table, now: str):
+    """Title and body for a note to the owner when the city's table is gone."""
+    if table.result != "gone":
+        return None
+    resource = FILES[TABLE["file"]]["resource"]
+    lines = [
+        "The site's buttons for reported crime's records open the city's own table of its offenses file."
+        f" The city names that table by an id, and on {now[:10]} (UTC) {table.note}.",
+        "",
+        f"- The id the site uses: `{TABLE['view']}`",
+        f"- The file: `{resource}`",
+        "",
+        "Until the id is changed, those buttons open nothing. The link under each button,"
+        " \"The same records as raw data\", still works: it does not depend on the table.",
+        "",
+        "To fix it:",
+        "",
+        f"1. Ask the city's service which tables the file has now: {API}resource_view_list?id={resource}",
+        "2. Put the new table's id in `sazips/site/build.py` (`OFFENSES_TABLE`) and in `watch/watch.py` (`TABLE`)."
+        " A test holds the two to the same id.",
+        "3. Open one of the new links and see that the table shows the zip and the month, then rebuild the site.",
+        "",
+        "If the file has no table any more, the buttons should open the city's query again.",
+        "",
+        "Close this issue once the links open.",
+    ]
+    return TABLE_TITLE, "\n".join(lines) + "\n"
+
+
+def write_notices(folder: Path, outcomes: list, now: str, table: Table | None = None) -> None:
     """Leave files for the workflow: a commit message, and an issue if needed."""
     folder.mkdir(parents=True, exist_ok=True)
     summary = [f"Check of {now[:10]}", ""] + [describe(o) for o in outcomes]
@@ -425,6 +521,10 @@ def write_notices(folder: Path, outcomes: list, now: str) -> None:
     if found:
         (folder / "issue-title.txt").write_text(found[0] + "\n")
         (folder / "issue-body.md").write_text(found[1])
+    moved = table_notice(table, now) if table else None
+    if moved:
+        (folder / "table-title.txt").write_text(moved[0] + "\n")
+        (folder / "table-body.md").write_text(moved[1])
 
 
 def main(argv=None) -> int:
@@ -449,16 +549,22 @@ def main(argv=None) -> int:
         outcomes.append(outcome)
         print(describe(outcome), flush=True)
 
+    # Not a count, and nothing is recorded for it: is the city's table still
+    # where the site's links to reported crime's records point?
+    table = check_table()
+    print(describe_table(table), flush=True)
+
     if not args.dry_run:
         record(args.record, now, outcomes)
     if args.notices:
-        write_notices(args.notices, outcomes, now)
+        write_notices(args.notices, outcomes, now, table)
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a") as handle:
             handle.write(f"### Data watch, {now}\n\n")
             handle.writelines(f"- {describe(o)}\n" for o in outcomes)
+            handle.write(f"- {describe_table(table)}\n")
             if args.dry_run:
                 handle.write("\nDry run: nothing was recorded.\n")
 

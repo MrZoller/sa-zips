@@ -7,12 +7,17 @@ A copy as text and a data file give the query, which a program can read.
 """
 
 import re
+import sys
 import unittest
 import urllib.parse
+from pathlib import Path
 
 from sazips import months
 from sazips.site import build
 from tests import test_brief, test_calls_receipt, test_city_receipt, test_copies, test_data, test_kind_receipt, test_site
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "watch"))
+import watch  # noqa: E402
 
 WORDS, MONTH = test_copies.WORDS, test_copies.MONTH
 TABLE = "https://data.sanantonio.gov/dataset/sapd-offenses/resource/f36bb931-8fb4-481c-83d9-a3589108bb20/view/86d6f03f-939a-447b-885b-1899e54ac16b?filters="
@@ -42,6 +47,12 @@ class TheCitysTable(unittest.TestCase):
         # The table is a view of the offenses file, and the city names both by an id. A change here is the city's change.
         self.assertEqual((build.OFFENSES_RESOURCE, build.OFFENSES_TABLE), ("f36bb931-8fb4-481c-83d9-a3589108bb20", "86d6f03f-939a-447b-885b-1899e54ac16b"))
         self.assertEqual(build.DATASET, "https://data.sanantonio.gov/dataset/sapd-offenses")
+
+    def test_the_daily_watch_asks_for_the_same_table(self):
+        # The watch asks the city for the table by its id once a day and tells the owner when it is gone
+        # (watch/watch.py, `check_table`). It keeps its own copy of the id, because it runs with nothing installed.
+        self.assertEqual(watch.TABLE["view"], build.OFFENSES_TABLE)
+        self.assertEqual(watch.FILES[watch.TABLE["file"]]["resource"], build.OFFENSES_RESOURCE)
 
     def test_a_receipts_two_months_and_a_month_of_any_length(self):
         two = parts(build.table_address("78216", "2026-09", "2026-10"))

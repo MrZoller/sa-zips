@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write # to add to the watch-data branch
-      issues: write # to tell the owner about a new month or a failing watch
+      issues: write # to tell the owner about a new month, a table that has moved or a failing watch
     env:
       DRY_RUN: ${{ github.event_name == 'pull_request' }}
       OWNER: ${{ github.repository_owner }}
@@ -84,6 +84,27 @@ jobs:
             title="$(cat "$RUNNER_TEMP/notices/issue-title.txt")"
             body="$RUNNER_TEMP/notices/issue-body.md"
             # Assigned to the owner, so it reaches them even if they stop watching the repository.
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body" --assignee "$OWNER" \
+              || gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+          fi
+
+      # The site's buttons for reported crime's records open the city's own
+      # table of the file, by the city's id for it. One open issue at a time,
+      # so a table that stays gone does not open a new issue every day.
+      - name: Tell the owner the city's table has moved
+        if: ${{ !cancelled() && steps.check.conclusion != 'skipped' && env.DRY_RUN != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s "$RUNNER_TEMP/notices/table-title.txt" ]; then
+            title="$(cat "$RUNNER_TEMP/notices/table-title.txt")"
+            body="$RUNNER_TEMP/notices/table-body.md"
+            open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+              --search "in:title \"$title\"" --json number --jq length)
+            if [ "$open" != "0" ]; then
+              echo "An issue is already open."
+              exit 0
+            fi
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body" --assignee "$OWNER" \
               || gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
           fi
