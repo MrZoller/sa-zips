@@ -628,7 +628,7 @@ Built December 1, 2026: the job that runs on its own, and the rebuild that follo
 
 **By hand only,** a pull that adds no month can be proposed: the box "even without a new month". That is for a test, or to rebuild from a newer pull. The evening run never does it, because the site is a monthly edition and what the city changes in between goes in the next edition's revision note. A run started by hand skips the evening's questions and goes straight to the pull.
 
-**What merging does.** `.github/workflows/publish.yml` runs when `published/site.toml` changes on main. It fetches the pull that file names, builds every edition and uploads the site. Until launch the upload is a preview, under the name `staging`, and not the address sazips.com will serve: the owner chose that on December 1, 2026, because the site is not finished. He chose the same day that the job starts on its own and does not wait to be started by hand, since nothing it does publishes. Launch changes it in a pull request of its own.
+**What merging does.** `.github/workflows/publish.yml` runs when `published/site.toml` changes on main, and since December 4, 2026 when an entry of the corrections log that was written by hand is merged under `published/entries/` ("The corrections log"). It fetches the pull that file names, builds every edition and uploads the site. Until launch the upload is a preview, under the name `staging`, and not the address sazips.com will serve: the owner chose that on December 1, 2026, because the site is not finished. He chose the same day that the job starts on its own and does not wait to be started by hand, since nothing it does publishes. Launch changes it in a pull request of its own.
 
 **Three previews, three names.** `preview` is the job started by hand. `edition-` and a month is a proposal waiting for the owner. `staging` is the site as rebuilt from the published pull. None is the branch the project's own address serves, and the upload script refuses that one.
 
@@ -1334,7 +1334,7 @@ What the page says that the site does not do yet. None is a decision. Each must 
 | It says | Today |
 | --- | --- |
 | "The rules and the code are public, so anyone can rerun the numbers" | The rules are on the methods page. The repository is private, and the page has no link to the code |
-| "Every fix goes in a public corrections log", with a link | The log is built, since December 2, 2026, and the link opens it. A fix of the site's own is written by hand, and there is nowhere to write one yet (How it runs, "The corrections log") |
+| "Every fix goes in a public corrections log", with a link | True since December 4, 2026. The log is built, since December 2, and the link opens it. A fix of the site's own is an entry written by hand (How it runs, "The corrections log") |
 | "Use the 'Report a problem' link on the number's receipt" | Every flag has a receipt since December 2, 2026: a zip's reported crime, its calls, and each kind of call, each linked from the brief (How it runs, "Which claims get a receipt") |
 
 ### The not-found page
@@ -1405,11 +1405,28 @@ Built December 2, 2026: the third of the missing pages (step 3 of the road to Ve
 
 **No test counts on the log being empty.** A proposal adds a note under `published/`, and the tests run before the site is rebuilt, so a test that held the site's notes to none would stop the first proposal's own publication. The reviewer found one on the pull request, and the catalogue of sentences had the same fault. The tests now read whatever the site has published and hold that each note can be read and drawn, which was tried with a note put in a scratch copy. The catalogue takes its examples from notes pinned beside the pinned tables: none yet, so it lists an entry's sentences as not needed yet. Pin the first real note when it comes.
 
+**Entries written by hand.** Built December 4, 2026. The log names three kinds of entry and could enter one of them, the city revision a monthly pull leaves. A correction, when the site got something wrong and fixed it, and a rule change, when a rule on the methods page changed, are written by hand, and until now had nowhere to go.
+
+- **One file an entry,** under `published/entries/`, named for its day and a few words: `2026-10-20-one-zip-too-many.toml`. Only a pull request the owner merges puts one there, as with everything under `published/`.
+- **Its words are its own.** A pull's entry is filled in from the comparison, by templates. A correction is about one mistake, and no template knows it. So the file holds the entry's headline and its sentences, written for that one entry, and the owner approves them by merging. Nothing words one when the site is built, and no model does. It speaks of the site, its mistake or its rule, and never of why a count moved.
+- **What a file holds:** the kind, `correction` or `rule`; the day; and for each language the site is built in, a headline and the entry's words. Where it has them it also holds two things set side by side, who found it, and links to pages of the site. The two sides are figures with what they count, "52 zip codes" beside "51 zip codes", or a sentence each.
+- **What the page adds:** the day, the kind's name, and the label over each side. A correction's sides are "Published" and "Now". A rule change's are "Before" and "Now". "Before" is the one new fixed word, and it is the mockup's.
+- **It is drawn as the mockup draws its two samples,** word for word: the rule change of November 24 and the correction of October 20. Those two are pinned beside the tests as files, and a test holds the page's log with all three kinds of entry to the mockup's. At 390 px wide that page is 3,245 px tall and the mockup 3,247. At 320 nothing runs past the edge, and each link is 44 px tall.
+- **A file that is not what an entry is, is refused,** and the site is not built: another kind, a day that is not one, a name that is not for its day, a key the log does not know, no headline, one side with no other, a figure beside a sentence, a link that is not a page of the site, or no words in the language being built. A mistyped key would otherwise drop a line the owner approved, and nobody would see it go. A day is held to the calendar and not only to its shape: the reviewer found on the pull request that February 31 got through, and a revision note's day is now held the same way.
+- **Newest first, among the pulls' entries.** On a day with both, the pull's comes first, and two written by hand keep the order of their files' names.
+- **In the copy as text,** in the page's order, with each link's address in full.
+- **Merging one rebuilds the site.** The rebuild that follows a change to the record runs for a change under `published/entries/` too ("The month's edition"). Until launch it uploads the preview.
+- **A link is not checked against the built site.** It is written as a page's address from the top of the site, and nothing more is asked of it. A receipt is there only while its flag is, so a link to one stops opening if the city's revisions take the flag away. That is the owner's to weigh when one is written.
+- **Spanish.** A file carries its words once for each language, and a site is not built in a language an entry has no words in.
+- **None is written.** The site has published nothing yet. The first is the owner's to write, or to approve.
+- **Held by tests.** Sixteen new tests. Thirty-eight ways of breaking it were tried in a scratch clone. Three got through at first and were closed: a headline with no words at all, the order on a day with both kinds, and the builder's option that names the folder. A test now catches each of the 38, and each of three more for the day.
+- **One test counted on the site's own log being empty,** against "No test counts on the log being empty", above: the one that holds every page to linking its copy, added with the copies as text. With a note put under `published/revisions/` in a scratch copy it failed. The rebuild runs the tests before it builds, so the rebuild that follows the first monthly proposal would have stopped there, and the month would not have gone up. It now builds its site from an empty folder. With a note and an entry put under `published/` in a scratch copy, all 956 tests pass.
+
 What the page says that the site does not do yet. Each must be true before launch:
 
 | What the page says | What is so today |
 | --- | --- |
-| "Three kinds of entry": a correction, a city revision and a rule change | Only a city revision can be entered, by the monthly pull. A correction or a rule change is written by hand, and there is nowhere to write one yet. The first one needs it |
+| "Three kinds of entry": a correction, a city revision and a rule change | True since December 4, 2026: a correction or a rule change is a file written by hand under `published/entries/` ("Entries written by hand", above). None is written yet |
 | "Entries are not edited or removed" | A note changes only through a pull request the owner merges. Nothing checks that a merged note is left alone |
 
 Every limit, and its reason, is in "Every limit, and its reason".

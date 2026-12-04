@@ -34,13 +34,22 @@
 
 {% if not log %}<p class="body log-empty">{{ page.empty }}</p>
 
-{% endif %}{% for group in log %}<section class="log-month">
+{% endif %}{% for group in log %}<section class="log-month{% if loop.last %} last{% endif %}">
 <h2 class="group kicker"><span>{{ group.month }}</span><span class="rule"></span><span>{{ group.entries | length }}</span></h2>
 {% for e in group.entries %}<article class="log-entry">
 <div class="log-top"><span class="label">{{ e.day }}</span><span class="kicker">{{ e.kind }}</span></div>
 <h3>{{ e.headline }}</h3>
-<p class="body">{{ e.text }}</p>
-{% if e.rows %}<div class="log-rows">
+{% if e.by_hand %}{% if e.sides %}{% if e.sides[0].said %}<div class="said-sides">
+{% for side in e.sides %}<div><span class="label">{{ side.label }}</span><span class="body">{{ side.said }}</span></div>
+{% endfor %}</div>
+{% else %}<div class="before-after">
+{% for side in e.sides %}<div><span class="label">{{ side.label }}</span><span class="figure">{{ side.figure }}</span><span class="label unit">{{ side.unit }}</span></div>
+{% endfor %}</div>
+{% endif %}{% endif %}<p class="body">{{ e.text }}</p>
+{% if e.credit %}<p class="label found-by">{{ e.credit }}</p>
+{% endif %}{% if e.links %}<div class="link-row">{% for link in e.links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</div>
+{% endif %}{% else %}<p class="body">{{ e.text }}</p>
+{% endif %}{% if e.rows %}<div class="log-rows">
 {% for row in e.rows %}<div class="log-row"><span class="label">{{ row.label }}</span><span class="count">{{ row.count }}</span></div>
 {% endfor %}{% if e.others %}<div class="label">{{ e.others }}</div>
 {% endif %}</div>

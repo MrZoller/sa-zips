@@ -79,6 +79,8 @@ CORRECTIONS = "corrections"     # the corrections log, and beside it the file ea
 METHODS, QUESTIONS, ABOUT = "methods", "questions", "about"     # the site's other pages: each has its copy as text at <name>.txt
 # The revision notes the log is written from: the checkout's own record, which only a merged pull request changes.
 REVISIONS = REPOSITORY / "published" / "revisions"
+# The log's entries written by hand, a correction or a rule change: one file each, merged by the owner.
+ENTRIES = REPOSITORY / "published" / "entries"
 NOT_FOUND = "404.html"
 TOP = "/"           # the top of the site, for a page that can be served at any address
 INDEX = "llms.txt"  # the index for agents, at the top of the site: the name is a convention, and nothing depends on it
@@ -1037,8 +1039,24 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
     }
 
 
-def log_entry(words: sentences.Words, e: corrections_module.Entry, root: str) -> dict:
-    """One entry of the corrections log, from a monthly pull's revision note: what the template draws."""
+def written_entry(words: sentences.Words, e: corrections_module.Written, root: str) -> dict:
+    """One entry of the corrections log that was written by hand, a correction or a rule change: what the template
+    draws. Its words are the entry's own. The page adds the day, the kind and the label over each of its two sides:
+    what was published and what stands now for a correction, and the rule before and now for a rule change."""
+    page = words.raw("ui.corrections")
+    first = page["entry"]["published" if e.kind == corrections_module.CORRECTION else "before"]
+    return {
+        "day": words.day(e.day), "kind": page["kinds"][e.kind]["term"], "headline": e.headline, "text": e.text, "by_hand": True,
+        "sides": [{"label": label, "figure": side.figure, "unit": side.unit, "said": side.said} for label, side in zip((first, page["entry"]["now"]), e.sides)],
+        "credit": e.credit or None, "links": [{"label": link.label, "href": root + link.page} for link in e.links],
+        "rows": [], "others": None, "verdicts_heading": None, "verdicts": [], "data": None,
+    }
+
+
+def log_entry(words: sentences.Words, e, root: str) -> dict:
+    """One entry of the corrections log: what the template draws. From a monthly pull's revision note, or written by hand."""
+    if isinstance(e, corrections_module.Written):
+        return written_entry(words, e, root)
     ui = words.raw("ui")
     fixed, status = ui["corrections"]["entry"], ui["brief"]["status"]
     said = sentences.correction(words, e)
@@ -1058,6 +1076,7 @@ def log_entry(words: sentences.Words, e: corrections_module.Entry, root: str) ->
         "verdicts": [{"who": v.zip_code or fixed["city"], "what": sentences.moved_verdict(words, v).text,
                       "sides": [side(fixed["published"], v.before), side(fixed["now"], v.after)]} for v in e.verdicts],
         "data": {"href": f"{root}{CORRECTIONS}/{e.data}", "label": said["data"].text} if "data" in said else None,
+        "by_hand": False, "sides": [], "credit": None, "links": [],
     }
 
 
@@ -1072,7 +1091,8 @@ def corrections_context(counts, month: str, pulled: str, words: sentences.Words,
     receipt = {"href": root + receipt_address(lead, month), "label": page["works"]["receipt"]} if lead else all_zips_link(words, len(ed.judged), month, root)
     last_day = f"{month}-{months.days_in(month):02d}"
     log = []
-    for e in sorted(entries, key=lambda e: e.day, reverse=True):
+    # Newest first. On a day with both, a pull's entry comes before one written by hand, in whatever order they were handed in.
+    for e in sorted(entries, key=lambda e: (e.day, not isinstance(e, corrections_module.Written)), reverse=True):
         name = words.month_year(e.day[:7])
         if not log or log[-1]["month"] != name:
             log.append({"month": name, "entries": []})
@@ -1202,14 +1222,14 @@ def render_front(context: dict) -> str:
 
 def build_front(counts_path, areas_path, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO,
                 fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None, briefed=None, editions=None,
-                revisions=None, city_types_path=None) -> list:
+                revisions=None, city_types_path=None, by_hand=None) -> list:
     """Write a month's front page, its map and the site's shared files under `out`. Returns the files written.
 
     With a table of counts by type, a receipt is written for each flagged zip as well, and one for the whole city in a
     month when its own total is flagged. That one reads the city's offenses by type from `city_types_path`, or adds them
     up from the table by type when it holds every zip. `briefed` names every zip the site has a brief for, when that is
     not every zip: a row opens a brief only for one of them. `revisions` is the folder of revision notes the corrections
-    log is written from, when it is not the checkout's own.
+    log is written from, and `by_hand` the folder of its entries written by hand, when they are not the checkout's own.
     """
     out = Path(out)
     counts, areas, words = counts_module.load(counts_path), areas_module.load(areas_path), sentences.Words.load(language)
@@ -1260,7 +1280,9 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         # beside the page the file each entry links to, which lists every count that differed.
         notes = Path(revisions) if revisions else REVISIONS
         entries = corrections_module.read(notes)
-        log = corrections_context(counts, month, pulled, words, logo, entries=entries)
+        # And one for each correction or rule change, which is written by hand: a pull's entry first on a day with both.
+        hand = corrections_module.written(Path(by_hand) if by_hand else ENTRIES, language)
+        log = corrections_context(counts, month, pulled, words, logo, entries=[*entries, *hand])
         write(out / CORRECTIONS / "index.html", render_corrections(log))
         write(out / f"{CORRECTIONS}.txt", copies.corrections(log, SITE, CORRECTIONS))
         for e in entries:
@@ -1345,6 +1367,7 @@ def main(argv=None) -> int:
                                                                       "on the front page a zip's row, is a link only when it has one. "
                                                                       "Needed when --waits does not hold every zip")
     parser.add_argument("--revisions", help="folder of revision notes the corrections log is written from (default: published/revisions)")
+    parser.add_argument("--entries", help="folder of the corrections log's entries written by hand (default: published/entries)")
     parser.add_argument("--editions", nargs="*", metavar="MONTH", help="every edition the site has, YYYY-MM: the month picker lists them. "
                                                                         "Needed when the counts stop at this month (default: every "
                                                                         "month in the counts that the rule can judge)")
@@ -1356,7 +1379,8 @@ def main(argv=None) -> int:
         written = build_front(args.counts, args.areas, args.month, args.pulled, args.out, logo=Path(args.logo),
                               fonts=Path(args.fonts) if args.fonts else None, latest=args.latest,
                               types_path=args.types, reports_path=args.reports, briefed=args.has_brief or args.briefs or None,
-                              editions=args.editions or None, revisions=args.revisions, city_types_path=args.city_types)
+                              editions=args.editions or None, revisions=args.revisions, city_types_path=args.city_types,
+                              by_hand=args.entries)
         if given:
             tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
                                  args.city_types, args.city_waits)

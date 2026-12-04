@@ -34,6 +34,8 @@ SAMPLE = note(pulled="2026-11-12", tables={
     verdicts=[verdict("2026-09", corrections.CRIME, "78217", "", True, ("low", 221, 234, 303), ("below", 221, 234, 303)),
               verdict("2026-08", corrections.CRIME, "78217", "", False, ("below", 233, 234, 303), ("inside", 234, 234, 303))])
 ENTRIES = [corrections.entry(SAMPLE, "2026-11-12.csv"), corrections.entry(note(pulled="2026-12-08"))]
+# And the mockup's samples of the two kinds written by hand, a rule change and a correction, beside that city revision.
+BY_HAND = [ENTRIES[0], *corrections.written(Path(__file__).parent / "fixtures" / "entries")]
 
 
 def front(month=MONTH, **given) -> dict:
@@ -56,6 +58,7 @@ PAGES = {
     "about": (build.about_context(MONTH, PULLED, WORDS), build.render_about, copies.about, "about"),
     "corrections": (build.corrections_context(OFFENSES, MONTH, PULLED, WORDS), build.render_corrections, copies.corrections, "corrections"),
     "corrections, two entries": (build.corrections_context(OFFENSES, MONTH, PULLED, WORDS, entries=ENTRIES), build.render_corrections, copies.corrections, "corrections"),
+    "corrections, all three kinds": (build.corrections_context(OFFENSES, MONTH, PULLED, WORDS, entries=BY_HAND), build.render_corrections, copies.corrections, "corrections"),
 }
 COPIES = {name: make(context, SITE, at) for name, (context, _, make, at) in PAGES.items()}
 
@@ -94,7 +97,7 @@ class EveryCopy(unittest.TestCase):
                   "front, the city flagged": "SA Zips front page · November 2024", "zips": "SA Zips list of every zip · October 2026",
                   "zips, a quiet month": "SA Zips list of every zip · August 2026", "methods": "SA Zips methods",
                   "questions": "SA Zips questions and answers", "about": "About SA Zips", "corrections": "SA Zips corrections log",
-                  "corrections, two entries": "SA Zips corrections log"}
+                  "corrections, two entries": "SA Zips corrections log", "corrections, all three kinds": "SA Zips corrections log"}
         for name, copy in COPIES.items():
             lines = copy.split("\n")
             self.assertEqual((lines[0], lines[1]), (titles[name], ""), name)
@@ -377,11 +380,12 @@ class TheSite(unittest.TestCase):
     LINK = re.compile(r'<link rel="alternate" type="text/plain" href="([^"]+)">')
 
     def test_each_page_links_its_copy_and_the_link_opens_it(self):
-        with tempfile.TemporaryDirectory() as folder:
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as none:
             out = Path(folder)
             written = build.build_front(OFFENSES_PATH, AREAS_PATH, QUIET, PULLED, out)
             self.assertFalse((out / "about.txt").exists())          # the site's own pages come with the newest edition only
-            written += build.build_front(OFFENSES_PATH, AREAS_PATH, MONTH, PULLED, out, latest=True)
+            # The log is built from an empty folder, not the site's own notes and entries: those are the owner's to fill.
+            written += build.build_front(OFFENSES_PATH, AREAS_PATH, MONTH, PULLED, out, latest=True, revisions=none, by_hand=none)
             written += build.build_methods(TABLES, MONTH, PULLED, out)
             written += build.build_questions(TABLES, MONTH, PULLED, out, BRIEFED)
             self.assertIn(out / build.INDEX, written)        # the index for agents is written with the methods page: tests/test_index.py
@@ -395,7 +399,7 @@ class TheSite(unittest.TestCase):
             # The site's first page is the newest month's front page, and links that month's copy.
             self.assertEqual(self.LINK.findall((out / "index.html").read_text()), ["2026-10.txt"])
             self.assertEqual((out / "2026-10.txt").read_text(), copies.front(front(), SITE, MONTH))
-            # The log's copy is the empty log's: these tests' site has no revision note.
+            # The log's copy is the empty log's: this test's site is built with no note and no entry.
             self.assertIn("\nNo entries yet. Nothing published here has changed.\n", (out / "corrections.txt").read_text())
             # The page that answers a wrong address has no address of its own, and no copy.
             self.assertEqual(self.LINK.findall((out / build.NOT_FOUND).read_text()), [])
@@ -407,7 +411,7 @@ class TheSite(unittest.TestCase):
             notes.mkdir()
             (notes / "2026-11-12.json").write_text(json.dumps(SAMPLE))
             (notes / "2026-11-12.csv").write_text("table,zip,month,before,after\n")
-            build.build_front(OFFENSES_PATH, AREAS_PATH, MONTH, PULLED, out, latest=True, revisions=notes)
+            build.build_front(OFFENSES_PATH, AREAS_PATH, MONTH, PULLED, out, latest=True, revisions=notes, by_hand=notes)
             copy = (out / "corrections.txt").read_text()
             self.assertIn("\nNovember 12, 2026: City revision\n38 published figures changed: ", copy)
             self.assertIn("\nAll 190 changes, as a data file: https://sazips.com/corrections/2026-11-12.csv\n", copy)

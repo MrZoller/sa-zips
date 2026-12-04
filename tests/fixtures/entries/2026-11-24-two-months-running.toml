@@ -1,0 +1,14 @@
+# The mockup's sample of a rule change, as an entry written by hand (design/mockups/AlmanacCorrections.dc.html).
+# A sample for the tests. It is not on the site: the site's own entries are under published/entries/.
+kind = "rule"
+day = "2026-11-24"
+
+[en]
+headline = "Unusual now takes two months running"
+before = { said = "A zip was called unusual when one month fell outside its usual range by a wide margin." }
+now = { said = "That month and the month before must both do so. Months are also compared per day." }
+text = "A test over 22 months showed the old rule flagged about as many zips as chance alone would. October's front page went from five unusual zips to three."
+links = [
+    { label = "The rule", page = "methods" },
+    { label = "A receipt under it, 78216", page = "78216/2026-10/offenses" },
+]
