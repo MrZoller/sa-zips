@@ -64,8 +64,9 @@ class EveryFile(unittest.TestCase):
     def test_every_sentence_in_it_is_in_the_pages_copy_as_text(self):
         for name, held in self.FILES.items():
             for line in said_in(held):
-                if line != held["cite"]:
-                    self.assertIn(line, self.TEXTS[name], f"{name}: {line[:70]}")
+                self.assertIn(line, self.TEXTS[name], f"{name}: {line[:70]}")
+            # The line that says how to cite the page is the copy's too, set before its last line, the page's address.
+            self.assertEqual(self.TEXTS[name].rstrip("\n").split("\n")[-2], f"How to cite: {held['cite']}", name)
 
     def test_its_source_is_the_pages_line_then_the_same_as_values(self):
         for name, held in self.FILES.items():

@@ -81,6 +81,7 @@ METHODS, QUESTIONS, ABOUT = "methods", "questions", "about"     # the site's oth
 REVISIONS = REPOSITORY / "published" / "revisions"
 NOT_FOUND = "404.html"
 TOP = "/"           # the top of the site, for a page that can be served at any address
+INDEX = "llms.txt"  # the index for agents, at the top of the site: the name is a convention, and nothing depends on it
 
 
 # ------------------------------------------------------------------ addresses
@@ -350,6 +351,7 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         "all_zips": all_zips_link(words, len(ed.judged), month, root) if lead else None,
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{month}.txt",
+        "cite": sentences.cite(words, "front", f"{SITE}/{front_address(month).rstrip('/')}", month),      # how to cite it, in both copies
         # The data file beside the page: the same zips in the same groups, as numbers (sazips/site/data.py).
         "data": data_module.front(words, ed, said, {
             "unusually_high": [counted(z) for z in ed.flagged if ed.zips[z].status == rules.HIGH],
@@ -868,6 +870,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
         "credit": credit(words, root),
         "text_href": f"{root}{METHODS}.txt",
+        "cite": sentences.cite(words, "methods", f"{SITE}/{METHODS}", month),       # the page is written with the newest edition
     }
 
 
@@ -875,15 +878,56 @@ def render_methods(context: dict) -> str:
     return environment().get_template("methods.html").render(**context)
 
 
-def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO, briefed=None) -> list:
-    """Write the methods page under `out`, from the tables for the newest edition. Returns the files written.
-    The page is the site's, not a month's: write it only when the newest edition is built."""
-    path, text = Path(out) / METHODS / "index.html", Path(out) / f"{METHODS}.txt"
+def index_context(words: sentences.Words, methods: dict, month: str, editions: list) -> dict:
+    """What the index for agents holds beside the methods page's own entries: the lines to read the site's figures by,
+    each kind of page's address, and each link's title and address. `editions` is every edition the site has, and
+    `month` the newest of them.
+
+    An address is written by the function that writes it for the site, with {month}, {zip} and {kind} standing for
+    its parts, so the index cannot fall behind the site. A link opens a page's copy as text and is named by that
+    copy's own title."""
+    ui = words.raw("ui")
+    t, title = ui["index"], ui["copy"]["title"]
+    said = lambda m: ui["site"]["edition"].format(month=words.month(m), year=months.split(m)[0])
+    m, z, kind = "{month}", "{zip}", "{kind}"
+    patterns = {"front": front_address(m).rstrip("/"), "zips": all_zips_address(m), "brief": brief_address(z, m),
+                "receipt": receipt_address(z, m), "calls": calls_receipt_address(z, m), "kind": f"{calls_receipt_address(z, m)}/{kind}",
+                "city": city_receipt_address(m)}
+    copy = lambda at: f"{SITE}/{at}.txt"
+    front = lambda edition: {"title": title["front"].format(month=said(edition)), "address": copy(front_address(edition).rstrip("/"))}
+    return {
+        "source": ui["questions"]["foot"]["source"],
+        # What goes with a figure wherever it is taken: the front page's lines, what a call is, that nothing here
+        # ranks zips, and how many zips San Antonio police cover only in part.
+        "read": [*ui["front"]["read_lines"], ui["brief"]["read"]["call"], words.raw("receipt.text.ranking"), methods["notcovered"]["zips"]],
+        "where": [t["copies"], t["parts"].format(month=m, zip=z, kind=kind, example=month, said=said(month)),
+                  t["span"].format(first=said(editions[0]), newest=said(editions[-1])), t["receipts"], t["briefs"]],
+        "patterns": [{"address": f"{SITE}/{address}", "what": t["page"][name]} for name, address in patterns.items()],
+        "newest": [front(month), {"title": title["zips"].format(month=said(month)), "address": copy(all_zips_address(month))}],
+        "site": [{"title": title[name], "address": copy(name)} for name in (METHODS, QUESTIONS, ABOUT, CORRECTIONS)],
+        "months": [front(edition) for edition in reversed(editions)],
+    }
+
+
+def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO, briefed=None,
+                  editions=None) -> list:
+    """Write the methods page under `out`, from the tables for the newest edition, and the index for agents, which
+    says what a reading means in the methods page's own entries. Returns the files written. Both are the site's, not
+    a month's: write them only when the newest edition is built.
+
+    `editions` names every edition the site has, for the index's list of months. Without it the list is the months the
+    tables can judge, as the front page's month picker is."""
+    path, text, index = Path(out) / METHODS / "index.html", Path(out) / f"{METHODS}.txt", Path(out) / INDEX
     path.parent.mkdir(parents=True, exist_ok=True)
-    context = methods_context(tables, month, pulled, sentences.Words.load(language), logo, briefed=briefed)
+    words = sentences.Words.load(language)
+    context = methods_context(tables, month, pulled, words, logo, briefed=briefed)
     path.write_text(render_methods(context), encoding="utf-8")
     text.write_text(copies.methods(context, SITE, METHODS), encoding="utf-8")       # and its copy as plain text beside it
-    return [path, text]
+    editions = sorted(editions) if editions else months.span(edition.first_judgeable(tables.offenses), month)
+    if editions[-1] != month:
+        raise ValueError(f"the index for agents is written with the newest edition, and the editions named run to {editions[-1]}, not {month}")
+    index.write_text(copies.index(context, SITE, index_context(words, context, month, editions)), encoding="utf-8")
+    return [path, text, index]
 
 
 def questions_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, briefed, logo: Path = LOGO, root: str = "../") -> dict:
@@ -914,6 +958,7 @@ def questions_context(tables: brief_module.Tables, month: str, pulled: str, word
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
         "credit": credit(words, root),
         "text_href": f"{root}{QUESTIONS}.txt",
+        "cite": sentences.cite(words, "questions", f"{SITE}/{QUESTIONS}", month),       # the page is written with the newest edition
     }
 
 
@@ -961,6 +1006,7 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
         "corrections": root + "corrections",
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{ABOUT}.txt",
+        "cite": sentences.cite(words, "about", f"{SITE}/{ABOUT}", month),       # the page is written with the newest edition
     }
 
 
@@ -1012,6 +1058,7 @@ def corrections_context(counts, month: str, pulled: str, words: sentences.Words,
         "links": [receipt, {"href": root + "methods", "label": page["works"]["methods"]}],
         "log": log, "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{CORRECTIONS}.txt",
+        "cite": sentences.cite(words, "corrections", f"{SITE}/{CORRECTIONS}", month),       # the page is written with the newest edition
     }
 
 
@@ -1079,6 +1126,7 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
         "groups": [group for group in groups if group["rows"]], "bar_caption": front["bar_caption"].format(month=name),
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)], "source": ui["zips"]["source"],
         "text_href": f"{root}{all_zips_address(month)}.txt",
+        "cite": sentences.cite(words, "zips", f"{SITE}/{all_zips_address(month)}", month),
         "data": data_module.every_zip(words, said, data_rows, {name: note for name, (_, _, note) in zip(named, parts) if note},
                                       {**site_addresses(all_zips_address(month)), "offenses_file": DATASET}, month, last_day, pulled),
         "data_href": f"{root}{all_zips_address(month)}.json",
@@ -1286,7 +1334,8 @@ def main(argv=None) -> int:
                                     briefed=args.has_brief)
             if args.latest:     # pages that are the site's, not a month's: rebuilding an older month must not put its figures there
                 briefed = args.has_brief or args.briefs or sorted({key[0] for key in tables.waits.cells})
-                written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo), briefed=briefed)
+                written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo), briefed=briefed,
+                                         editions=args.editions or None)
                 written += build_questions(tables, args.month, args.pulled, args.out, briefed, logo=Path(args.logo))
     except (rules.NotEnoughHistory, brief_module.NoBrief, corrections_module.LogError, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)

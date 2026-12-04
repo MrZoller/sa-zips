@@ -372,6 +372,8 @@ class TheCopyAsText(unittest.TestCase):
             "and the corrections log says so. This is not a ranking. Each zip is compared only with its own past.",
             "SAPD Calls for Service, Open Data SA, City of San Antonio. License CC BY. Records through September 30, 2026, as pulled from the city's files on November 24, 2026.",
             "",
+            "How to cite: SA Zips, zip 78213, police calls, Shots fired or heard, September 2026, https://sazips.com/78213/2026-09/calls/shot-fired-heard. "
+            "Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.",
             "This receipt: https://sazips.com/78213/2026-09/calls/shot-fired-heard"])
 
     def test_the_rule_is_worded_for_a_kind(self):

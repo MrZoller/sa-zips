@@ -651,6 +651,24 @@ def report_mail(words: Words, zip_code: str | None, month: str, claim: str, addr
     return [words.line(f"receipt.city.report_mail.{key}" if key in city else f"receipt.report_mail.{key}", **told) for key in ("subject", *MAIL)]
 
 
+def cite(words: Words, page: str, address: str, month: str, zip_code: str | None = None, kind: str | None = None) -> str:
+    """The line that says how to cite a page, in its data file and in its copy as text. `page` names the line under
+    `data.cite`: "brief", "front", "zips", "methods", or "receipt.zip" for a receipt of a zip's reported crime. `month`
+    is the page's month, or for a page that is the site's and not a month's, the newest edition."""
+    return words.raw(f"data.cite.{page}").format(zip=zip_code, month=words.month_year(month), address=address, kind=kind)
+
+
+def receipt_place(zip_code: str | None, calls: bool = False, kind: str | None = None) -> str:
+    """Which of the four receipts one is, as its cite line is named: the whole city's, one kind of call's, a zip's
+    calls' or a zip's reported crime's."""
+    return "city" if zip_code is None else "kind" if kind else "calls" if calls else "zip"
+
+
+def cited(words: Words, line: str) -> str:
+    """A cite line as a copy as text carries it, under its label."""
+    return words.raw("ui.copy.cite").format(cite=line)
+
+
 def receipt_words(words: Words, zip_code: str | None, calls: bool = False, kind: str | None = None) -> dict:
     """The fixed words of a receipt's two copies, its copy as text and its data file: the receipt's for reported crime,
     with the lines worded for calls, for one kind of call, and for the whole city, which has no zip, laid over them."""
@@ -688,7 +706,9 @@ def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dic
         lines.append(" ".join(line.text for line in said["drove"]))
     lines += ["", " ".join(line.text for line in said["counted"]), t["rule"],
               t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
-              said["source"].text, "", t["address"].format(address=address)]
+              said["source"].text, "",
+              cited(words, cite(words, f"receipt.{receipt_place(zip_code, calls, kind)}", address, v.this.month, zip_code, kind)),
+              t["address"].format(address=address)]
     return "\n".join(lines) + "\n"
 
 
@@ -1263,7 +1283,8 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
         city_wait=ui["city"]["few"] if b.city_wait.median is None else clock(b.city_wait.median)) + " " + said["city"].text)
     mind = keep_in_mind(words, said)
     lines += ["", words.raw("receipt.text.rule"), t["mind"].format(lines=" ".join(mind)) + " " + words.raw("receipt.text.ranking"),
-              t["source"].format(records=" ".join(line.text for line in dates(words, last_day, pulled))), "", t["address"].format(address=address)]
+              t["source"].format(records=" ".join(line.text for line in dates(words, last_day, pulled))), "",
+              cited(words, cite(words, "brief", address, b.month, b.zip_code)), t["address"].format(address=address)]
     return "\n".join(lines) + "\n"
 
 

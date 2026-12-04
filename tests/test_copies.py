@@ -75,9 +75,9 @@ def shown(page: str) -> str:
 
 
 def runs(copy: str) -> list:
-    """The runs of words in a copy that should be the page's: the copy without its own two lines, its addresses and
+    """The runs of words in a copy that should be the page's: the copy without its own three lines, its addresses and
     its name for a zip's brief, cut wherever the copy's punctuation sets a label before what it labels."""
-    lines = copy.rstrip("\n").split("\n")[1:-1]
+    lines = copy.rstrip("\n").split("\n")[1:-2]
     brief = OWN["brief"].format(address="").strip()
     found = []
     for line in lines:
@@ -98,19 +98,40 @@ class EveryCopy(unittest.TestCase):
         for name, copy in COPIES.items():
             lines = copy.split("\n")
             self.assertEqual((lines[0], lines[1]), (titles[name], ""), name)
-            self.assertEqual(lines[-3:], ["", f"This page: {SITE}/{PAGES[name][3]}", ""], name)
+            self.assertEqual(lines[-2:], [f"This page: {SITE}/{PAGES[name][3]}", ""], name)
+            self.assertEqual((lines[-4], lines[-3][:13]), ("", "How to cite: "), name)        # how to cite it, then where it is
+
+    def test_it_says_how_to_cite_the_page(self):
+        # The spec asks it of every copy ("Agent access"). A front page's and a list's are their data files' own lines.
+        both = "Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY."
+        offenses = "Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY."
+        cites = {name: copy.split("\n")[-3].removeprefix("How to cite: ") for name, copy in COPIES.items()}
+        self.assertEqual(cites["front"], f"SA Zips, October 2026, https://sazips.com/2026-10. {offenses}")
+        self.assertEqual(cites["front, a quiet month"], f"SA Zips, August 2026, https://sazips.com/2026-08. {offenses}")
+        self.assertEqual(cites["zips"], f"SA Zips, every zip, October 2026, https://sazips.com/2026-10/zips. {offenses}")
+        # The site's four pages are written with the newest edition, and are cited by its month.
+        self.assertEqual(cites["methods"], f"SA Zips, methods, October 2026, https://sazips.com/methods. {both}")
+        self.assertEqual(cites["questions"], f"SA Zips, questions and answers, October 2026, https://sazips.com/questions. {both}")
+        self.assertEqual(cites["corrections"], f"SA Zips, corrections log, October 2026, https://sazips.com/corrections. {both}")
+        self.assertEqual(cites["about"], "SA Zips, About, October 2026, https://sazips.com/about.")      # it states no figure
+        for name, (context, _, _, at) in PAGES.items():
+            self.assertEqual(cites[name], context["cite"], name)
+            self.assertIn(f", {SITE}/{at}.", cites[name], name)                # the address it cites is the copy's last line
+            self.assertNotRegex(cites[name], r"[{}]|None", name)
+            if name.split(",")[0] in ("front", "zips"):
+                self.assertEqual(cites[name], context["data"]["cite"], name)
 
     def test_it_is_dated_and_names_its_source_before_its_address(self):
         # Every page is dated, and so is every copy: the last day its records cover, the day they were pulled, then the source.
         ui = WORDS.raw("ui")
         for name, (context, _, _, _) in PAGES.items():
-            dated, source, blank = COPIES[name].split("\n")[-5:-2]
+            dated, source, blank = COPIES[name].split("\n")[-6:-3]
             self.assertEqual(dated, " ".join(context["dates"]), name)
             self.assertRegex(dated, r"^Records through \w+ \d+, \d{4}, as pulled from the city's files on November 24, 2026\. If the city later changes", name)
             page = name.split(",")[0]
             self.assertEqual(source, ui["zips"]["source"] if page in ("front", "zips") else ui[page]["foot"]["source"], name)
             self.assertEqual(blank, "", name)
-        self.assertEqual(COPIES["zips"].split("\n")[-5], "Records through October 31, 2026, as pulled from the city's files on November 24, 2026. "
+        self.assertEqual(COPIES["zips"].split("\n")[-6], "Records through October 31, 2026, as pulled from the city's files on November 24, 2026. "
                                                           "If the city later changes a number shown here, the corrections log says so.")
 
     def test_nothing_is_left_unfilled_and_no_markup_comes_through(self):
@@ -126,7 +147,10 @@ class EveryCopy(unittest.TestCase):
         theirs = ("https://data.sanantonio.gov/", "https://www.sa.gov/")
         for name, copy in COPIES.items():
             self.assertNotIn("../", copy, name)
-            for address in ADDRESS.findall(copy):
+            lines = copy.split("\n")
+            # The line that says how to cite the page sets a full stop after the page's address, which is the last line's.
+            self.assertEqual(ADDRESS.findall(lines[-3]), ADDRESS.findall(lines[-2] + "."), name)
+            for address in ADDRESS.findall("\n".join(lines[:-3] + lines[-2:])):
                 self.assertTrue(ours.match(address) or address.startswith(theirs), f"{name}: {address}")
 
     def test_every_word_but_its_own_is_on_the_page(self):
@@ -136,10 +160,11 @@ class EveryCopy(unittest.TestCase):
                 self.assertIn(tokens(run), page, f"{name}: the copy says {run!r} and the page does not")
 
     def test_its_own_words_are_these(self):
-        # A title, the page's address and a zip's brief. Everything else under `ui.copy` is punctuation.
+        # A title, how to cite the page, the page's address and a zip's brief. Everything else under `ui.copy` is punctuation.
         said = lambda value: re.sub(r"\{[a-z_]+\}", "", value)
         words_in = {key: re.findall(r"[A-Za-z]+", said(value)) for key, value in OWN.items() if isinstance(value, str)}
-        self.assertEqual({key: found for key, found in words_in.items() if found}, {"address": ["This", "page"], "brief": ["Its", "brief"]})
+        self.assertEqual({key: found for key, found in words_in.items() if found},
+                         {"address": ["This", "page"], "cite": ["How", "to", "cite"], "brief": ["Its", "brief"]})
         self.assertEqual(OWN["title"], {"front": "SA Zips front page · {month}", "zips": "SA Zips list of every zip · {month}", "methods": "SA Zips methods",
                                         "questions": "SA Zips questions and answers", "about": "About SA Zips", "corrections": "SA Zips corrections log"})
 
@@ -267,6 +292,7 @@ class TheFrontPage(unittest.TestCase):
             "Counts are offenses reported to San Antonio police. Months are compared per day.",
             "Records through October 31, 2026, as pulled from the city's files on November 24, 2026. If the city later changes a number shown here, the corrections log says so.",
             "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Independent, not affiliated with the City of San Antonio.", "",
+            "How to cite: SA Zips, October 2026, https://sazips.com/2026-10. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.",
             "This page: https://sazips.com/2026-10", ""])
 
     def test_a_quiet_month_lists_the_zips_outside_their_range_and_its_box_opens_the_list(self):
@@ -358,7 +384,8 @@ class TheSite(unittest.TestCase):
             written += build.build_front(OFFENSES_PATH, AREAS_PATH, MONTH, PULLED, out, latest=True)
             written += build.build_methods(TABLES, MONTH, PULLED, out)
             written += build.build_questions(TABLES, MONTH, PULLED, out, BRIEFED)
-            texts = sorted(path.relative_to(out).as_posix() for path in written if path.suffix == ".txt")
+            self.assertIn(out / build.INDEX, written)        # the index for agents is written with the methods page: tests/test_index.py
+            texts = sorted(path.relative_to(out).as_posix() for path in written if path.suffix == ".txt" and path.name != build.INDEX)
             self.assertEqual(texts, ["2026-08.txt", "2026-08/zips.txt", "2026-10.txt", "2026-10/zips.txt", "about.txt", "corrections.txt", "methods.txt", "questions.txt"])
             for page in ("2026-08", "2026-08/zips", "2026-10", "2026-10/zips", "about", "corrections", "methods", "questions"):
                 link = self.LINK.findall((out / page / "index.html").read_text())
