@@ -1172,6 +1172,14 @@ def brief_page(words: Words, b, crime_from: str | None = None, calls_from: str |
     }
 
 
+def keep_in_mind(words: Words, said: dict) -> list:
+    """What goes with a brief's figures wherever they are taken, in its copy as text and in its data file: what a call
+    is, whether or not the page's foot says it, then each line of the page's "How to read this"."""
+    call = words.raw("ui.brief.read.call")
+    read = [" ".join(line.text for line in group) for group in said["read"]]
+    return [call] + [line for line in read if line != call]
+
+
 def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled: str, receipts=None) -> str:
     """The brief as plain text: what its copy button copies, and the file beside the page. Every list is whole here.
     `receipts` gives the address of the receipt for each flagged measure, which goes with that measure's line: under
@@ -1243,9 +1251,7 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
         here_year=beside(*b.calls_year), city_year=beside(*b.city_calls_year),
         wait=ui["city"]["few"] if wait.median is None else clock(wait.median),
         city_wait=ui["city"]["few"] if b.city_wait.median is None else clock(b.city_wait.median)) + " " + said["city"].text)
-    # What a call is goes with the figures wherever they are pasted, whether or not the page's foot says it.
-    read = [" ".join(line.text for line in group) for group in said["read"]]
-    mind = [ui["read"]["call"]] + [line for line in read if line != ui["read"]["call"]]
+    mind = keep_in_mind(words, said)
     lines += ["", words.raw("receipt.text.rule"), t["mind"].format(lines=" ".join(mind)) + " " + words.raw("receipt.text.ranking"),
               t["source"].format(records=" ".join(line.text for line in dates(words, last_day, pulled))), "", t["address"].format(address=address)]
     return "\n".join(lines) + "\n"

@@ -678,8 +678,8 @@ class ThePages(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             written = build.build_briefs(TABLES, AREAS_PATH, MONTH, PULLED, folder)
             self.assertEqual(sorted(str(path.relative_to(folder)) for path in written),
-                             ["78213/2026-10.txt", "78213/2026-10/index.html", "78213/map.svg",
-                              "78239/2026-10.txt", "78239/2026-10/index.html", "78239/map.svg"])
+                             ["78213/2026-10.json", "78213/2026-10.txt", "78213/2026-10/index.html", "78213/map.svg",
+                              "78239/2026-10.json", "78239/2026-10.txt", "78239/2026-10/index.html", "78239/map.svg"])
             self.assertEqual((Path(folder) / "78239" / "2026-10.txt").read_text(), PAGES["78239"]["text"])
 
     def test_the_command_wants_every_call_table_or_none(self):

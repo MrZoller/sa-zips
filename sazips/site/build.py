@@ -34,6 +34,7 @@ from .. import edition, months, outcomes, rules, sentences, starts, waits
 from .. import methods as methods_module
 from .. import questions as questions_module
 from . import copies, maps
+from . import data as data_module
 
 HERE = Path(__file__).parent
 REPOSITORY = HERE.parent.parent
@@ -59,6 +60,7 @@ QUERY = "https://data.sanantonio.gov/api/3/action/datastore_search_sql?sql="
 DATASET = "https://data.sanantonio.gov/dataset/sapd-offenses"
 CALLS_DATASET = "https://data.sanantonio.gov/dataset/sapd-calls-for-service"
 OPEN_DATA = "https://data.sanantonio.gov/"
+LICENSE = "CC BY"     # the city's license for both files, as every page's source line says: a data file gives it by itself too
 CONTACT = "contact@sazips.com"      # the project's address: the only one on the site, and never a person's own
 CODE = None        # where the code can be read. The repository is private, so the methods page has no link to it yet
 TOGETHER = 25      # on a methods example, two marks closer than this share of the bar are labelled together
@@ -679,6 +681,9 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
 
     named = areas_module.named(areas[zip_code]) if areas.get(zip_code) else []
     look = sentences.look_further(words, zip_code, [area for area in named if area in SUBSTATIONS], "brief")
+    # Each receipt's address in full, for the two copies beside the page: by measure, and by the city's name for a kind.
+    whole = {measure: f"{SITE}/{at}" for measure, at in receipts.items()}
+    whole_kinds = {kind_name: f"{SITE}/{at}" for kind_name, at in kind_receipts.items()}
     return {
         **shared(words, root), "address": address, "zip": zip_code, "small": b.small,
         "title": page["title"].format(zip=zip_code, month=name, year=year), "description": " ".join(lead[:2]),
@@ -694,10 +699,15 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "marks": [{"swatch": "high", "label": page["status"]["high"]}, {"swatch": "low", "label": page["status"]["low"]},
                   {"swatch": "ink", "label": page["marks"]["other"]}, {"swatch": "ring", "label": page["status"]["few"]}],
         "read": [" ".join(line.text for line in group) for group in said["read"]], "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
-        "text": sentences.brief_text(words, b, said, address, last_day, pulled,
-                                     {**{measure: f"{SITE}/{at}" for measure, at in receipts.items()},
-                                      "kinds": {name: f"{SITE}/{at}" for name, at in kind_receipts.items()}}),
+        "text": sentences.brief_text(words, b, said, address, last_day, pulled, {**whole, "kinds": whole_kinds}),
         "text_href": f"../{month}.txt",
+        # The data file beside the page: the same figures as numbers, for a program (sazips/site/data.py).
+        "data": data_module.brief(words, b, tables, said, {
+            "page": address, "text": f"{address}.txt", "license": LICENSE, "offenses_file": DATASET, "calls_file": CALLS_DATASET,
+            "corrections": f"{SITE}/{CORRECTIONS}", "receipts": {**whole, "kinds": whole_kinds},
+            "records": {"crime": crime["records"]["href"] if crime["records"] else None, "calls": calls["records"]["href"] if calls["records"] else None},
+        }, last_day, pulled, words.area(named) if named else None, crime_from=max(tables.offenses.first, back), calls_from=max(tables.calls.first, back)),
+        "data_href": f"../{month}.json",
     }
 
 
@@ -1145,6 +1155,7 @@ def build_briefs(tables: brief_module.Tables, areas_path, month: str, pulled: st
         locator = maps.load_locator(zip_code, locators)
         context = brief_context(b, tables, areas, pulled, words, logo, locator=locator, briefed=briefed)
         pages = [(out / zip_code / month / "index.html", render_brief(context)), (out / zip_code / f"{month}.txt", context["text"]),
+                 (out / zip_code / f"{month}.json", data_module.dumps(context["data"])),
                  (out / locator_address(zip_code), locator.picture.read_text(encoding="utf-8"))]
         if b.calls.flagged:     # every flag gets a receipt: the one for the zip's calls, and its copy as plain text
             receipt = calls_receipt_context(b, tables, areas, pulled, words, logo)

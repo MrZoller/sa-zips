@@ -2304,6 +2304,7 @@ Parts that the sentences above are filled with.
 - `brief.text.source`: SAPD Calls for Service and SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. {records}
 - `brief.text.address`: This brief: {address}
 - `brief.text.receipt`: How we know: {address}
+- `brief.data.cite`: SA Zips, zip {zip}, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.
 - `receipt.count.one`: 1 offense
 - `receipt.count.other`: {count} offenses
 - `receipt.calls.count.one`: 1 call
