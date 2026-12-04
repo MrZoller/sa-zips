@@ -30,7 +30,8 @@ REVISIONS = FIXTURES / "revisions"
 BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.span", "change.", "city_change.", "fractions.", "things.", "lists.",
           "brief.kinds.item.", "brief.kinds.counted.", "brief.kinds.flagged.", "brief.kinds.rest.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.", "receipt.calls.text.", "receipt.calls.count.", "receipt.kind.text.", "receipt.city.text.",
           "names.", "places.", "look.who.saffe", "brief.text.", "data.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.", "brief.reported.offenses.",
-          "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before", "brief.map.rest.")
+          "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before", "brief.map.rest.",
+          "card.counted.", "card.reading.", "card.title.city", "card.picture")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
 CALL_TABLES = FIXTURES / "calls-2026-11-25"
 AREAS = FIXTURES / "areas-2026-11-25" / "areas.csv"
@@ -85,6 +86,7 @@ SECTIONS = [
     ("methods.", "Methods page: the lines with a figure in them"),
     ("questions.", "Questions page: the answers with a figure or a zip in them"),
     ("dates.", "Every page: the dates line"),
+    ("card.title.", "A shared link's preview card: its title"),
 ]
 
 SIDE = {"high": "unusually high", "low": "unusually low"}
@@ -165,6 +167,9 @@ WHEN = {
     "dates.records": "On every page.",
     "dates.changes": "On every page, after the line above.",
     "dates.today": "Under each button that opens the city's records, on a brief and a receipt, and once at the top of the list of every zip.",
+    "card.title.brief": "The title of the card a shared link to a brief shows: the zip's reported crime that month.",
+    "card.title.receipt": "The title of the card a shared link to a receipt shows: what was flagged. The whole city's names the city.",
+    "card.title.front": "The title of the card a shared link to a month's front page shows: the month, then the page's headline.",
 }
 WHEN.update({
     "receipt.headline.flagged": "At the top of every receipt.",
@@ -484,6 +489,7 @@ def examples(words: sentences.Words) -> dict:
                     keep(line, f"{zip_code}, {label}")
             else:
                 keep(value, label)
+        keep(sentences.card_front(words, month, sentences.front_page(words, crime)["headline"].text), label)
         for zip_code, verdict in sorted(crime.zips.items()):   # the list of every zip: its row for a zip inside its range
             if verdict.status == rules.INSIDE:
                 keep(sentences.inside_row(words, verdict), f"{zip_code}, {label}")
@@ -506,6 +512,7 @@ def examples(words: sentences.Words) -> dict:
                 said = sentences.receipt(words, zip_code, verdict, offenses.by_zip[zip_code], offenses.first, mine,
                                          reports.get((zip_code, month)), PULLED)
                 letter = sentences.report_mail(words, zip_code, month, said["headline"].text, f"https://sazips.com/{zip_code}/{month}/offenses")
+                keep(sentences.card_receipt(words, zip_code, verdict), f"{zip_code}, {months.name(month)}")
                 for value in [*said.values(), letter]:
                     for line in value if isinstance(value, list) else [value]:
                         if isinstance(line, sentences.Line):
@@ -579,6 +586,7 @@ def examples(words: sentences.Words) -> dict:
         for zip_code, verdict in sorted(crime.zips.items()):
             where = f"{zip_code}, {months.name(month)}"
             keep(sentences.reported_alt(words, verdict, max(offenses.first, months.shift(month, -24))), where)
+            keep(sentences.card_brief(words, zip_code, verdict), where)
             keep(sentences.reported_caption(words, verdict), where)
             keep(sentences.records(words, verdict.this.count), where)
             if verdict.judged:

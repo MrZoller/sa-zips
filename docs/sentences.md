@@ -7,7 +7,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
 - The receipt for a zip's calls, and the one for each flagged kind of call, are run for those two zips as well. Other zips need sentences of theirs that these two do not: the spec says how often ("The receipt for a zip's calls", "The receipt for a kind of call").
-- 246 of the 348 sentences have been needed so far. The rest are marked "not needed yet".
+- 249 of the 351 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -2195,6 +2195,26 @@ October 2026: If the city later changes a number shown here, the corrections log
 
 October 2026: The city shows its records as they are today. This page counts them as they were on November 25, 2026, so the two counts can differ.
 
+## A shared link's preview card: its title
+
+**The title of the card a shared link to a brief shows: the zip's reported crime that month.** `card.title.brief`
+
+> {zip} in {month}: {counted}, {reading}
+
+78288, October 2026: 78288 in October 2026: 3 offenses reported, too few to judge
+
+**The title of the card a shared link to a receipt shows: what was flagged. The whole city's names the city.** `card.title.receipt`
+
+> {who}: {counted} in {month}, {reading}
+
+78240, October 2026: 78240: 247 offenses reported in October 2026, below its usual 269 to 334 for a second month
+
+**The title of the card a shared link to a month's front page shows: the month, then the page's headline.** `card.title.front`
+
+> {month}: {headline}
+
+October 2026: October 2026: 48 of 51 zip codes had a normal October. Three didn't.
+
 ## Building blocks
 
 Parts that the sentences above are filled with.
@@ -2356,6 +2376,25 @@ Parts that the sentences above are filled with.
 - `areas.names.PRUE`: Northwest
 - `areas.names.SOUTH`: South
 - `areas.names.WEST`: West
+- `card.picture`: {name}. {tagline}.
+- `card.title.city`: San Antonio
+- `card.counted.none`: no offenses reported
+- `card.counted.one`: 1 offense reported
+- `card.counted.other`: {count} offenses reported
+- `card.counted.call`: 1 police call
+- `card.counted.calls`: {count} police calls
+- `card.reading.inside`: inside its usual {low} to {high}
+- `card.reading.above`: above its usual {low} to {high}
+- `card.reading.below`: below its usual {low} to {high}
+- `card.reading.high`: above its usual {low} to {high} for a second month
+- `card.reading.low`: below its usual {low} to {high} for a second month
+- `card.reading.few`: too few to judge
+- `card.reading.flat.above`: above its usual {low}
+- `card.reading.flat.below`: below its usual {low}
+- `card.reading.flat.high`: above its usual {low} for a second month
+- `card.reading.flat.low`: below its usual {low} for a second month
+- `card.reading.none.above`: where there are usually none
+- `card.reading.none.high`: a second month where there are usually none
 
 - Fixed text: 408 labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file.
 - Plain names for the city's offense groups, so far: Theft for Larceny/Theft Offenses; Assault for Assault Offenses; Vandalism for Destruction/Damage/Vandalism of Property; Vehicle theft for Motor Vehicle Theft; Fraud for Fraud Offenses; Drugs for Drug/Narcotics Offenses; Burglary for Breaking & Entering; Forcible sex offenses for Sex Offenses, Forcible; Weapons violations for Weapon Law Violations; Robbery for Robbery; Forgery and counterfeiting for Counterfeiting/Forgery; Pornography or obscene material for Pornography/Obscene Material; Stolen property for Stolen Property Offenses; Embezzlement for Embezzlement; Extortion or blackmail for Extortion/Blackmail; Animal cruelty for Animal Cruelty; Homicide for Homicide Offenses; Kidnapping or abduction for Kidnapping/Abduction; Arson for Arson; Prostitution for Prostitution Offenses; Human trafficking for Human Trafficking; Bribery for Bribery; Gambling for Gambling Offenses; Nonforcible sex offenses for Sex Offenses, Nonforcible.

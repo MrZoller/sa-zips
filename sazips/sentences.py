@@ -192,6 +192,59 @@ def counted(words: Words, city_name: str, count: int) -> str:
     return forms["one" if count == 1 else "many"].format(count=words.number(count), name=named["said"])
 
 
+# --------------------------------------------------------------------- a shared link's preview card
+
+def calls_line(words: Words, v: rules.Verdict) -> str:
+    """A brief's line on the month's calls, as its copy as text gives it: the count, the usual range and the reading."""
+    return words.raw("brief.text.calls").format(month=words.month(v.this.month), status=words.raw("ui.brief.status")[v.status], **usual(words, v.this))
+
+
+def card_reading(words: Words, v: rules.Verdict) -> str:
+    """How a card's title says a reading: which side of its usual range the count is on, with the range, "for a second
+    month" when the rule flags it, and "too few to judge", with no range, when the rule does not judge it."""
+    if v.status == rules.FEW:
+        return words.raw("card.reading.few")
+    shape = flat(v.this)
+    return words.raw(f"card.reading.{shape}.{v.status}" if shape else f"card.reading.{v.status}").format(**usual(words, v.this))
+
+
+def card_counted(words: Words, count: int, calls: bool = False, kind: str | None = None) -> str:
+    """What a card's title counts: offenses reported, a zip's police calls, or one kind of call by the city's name for it."""
+    if kind:
+        return counted(words, kind, count)
+    key = ("call" if count == 1 else "calls") if calls else "none" if count == 0 else "one" if count == 1 else "other"
+    return words.raw(f"card.counted.{key}").format(count=words.number(count))
+
+
+def card_brief(words: Words, zip_code: str, v: rules.Verdict) -> Line:
+    """The title of a brief's card: the zip's reported crime that month, in one line."""
+    return words.line("card.title.brief", zip=zip_code, month=words.month_year(v.this.month),
+                      counted=card_counted(words, v.this.count), reading=card_reading(words, v))
+
+
+def card_receipt(words: Words, zip_code: str | None, v: rules.Verdict, calls: bool = False, kind: str | None = None) -> Line:
+    """The title of a receipt's card: what was flagged, in one line. With no zip it is the whole city's. `kind` is the
+    city's name for one kind of call."""
+    return words.line("card.title.receipt", who=zip_code or words.raw("card.title.city"), month=words.month_year(v.this.month),
+                      counted=card_counted(words, v.this.count, calls, kind), reading=card_reading(words, v))
+
+
+def card_front(words: Words, month: str, headline: str) -> Line:
+    """The title of a front page's card: the month, then the page's own headline."""
+    return words.line("card.title.front", month=words.month_year(month), headline=headline)
+
+
+def card_picture(words: Words) -> str:
+    """What the card's picture is, in words: the site's name and its line."""
+    site = words.raw("ui.site")
+    return words.raw("card.picture").format(name=site["name"], tagline=site["tagline"])
+
+
+def ranking(words: Words, city: bool = False) -> str:
+    """The line that closes a card's description, and a receipt's "Keep in mind" in its copy as text: this is not a ranking."""
+    return words.raw("receipt.city.text.ranking" if city else "receipt.text.ranking")
+
+
 def direction(v: rules.Verdict) -> str | None:
     """Against the same month a year earlier: "up", "down", "level", or None with nothing to compare."""
     if not v.year_ago:
@@ -1255,7 +1308,7 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
         counted = ", ".join(t["year"].format(year=year, count=words.number(count)) for year, count in b.by_year)
         lines.append(" ".join([t[key].format(month=month, items=counted)] + [line.text for line in said["years"]] + [ui["crime"]["caveat"]]))
     lines.append("")
-    lines.append(" ".join([t["calls"].format(month=month, status=status(v), **usual(words, v.this))]
+    lines.append(" ".join([calls_line(words, v)]
                           + ([t["receipt"].format(address=receipts["calls"])] if "calls" in receipts else [])))
     parts = [t["part"].format(heading=ui["kinds"][name], items="; ".join(kind(listed) for listed in part))
              for name, part in (("outside", b.kinds.outside), ("inside", b.kinds.inside), ("officers", b.kinds.officers), ("few", b.kinds.few)) if part]

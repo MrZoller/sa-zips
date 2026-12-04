@@ -1975,6 +1975,55 @@ source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY.
 raw = "The same records as raw data"
 calls = "This opens the city's raw data, as text. The city's own table cannot be set to a month of calls."
 
+# ---------------------------------------------------------------- a shared link's preview card
+# What an app draws when a link to a page is pasted into a message: a title, a line under it and a picture. The
+# title is the page's finding in one line, with its count and its usual range, as the spec and the two mockups word
+# it. The year is added: a card stands alone, and the site holds the same month of three years. The line under the
+# title is made of sentences the page already says, and the picture is one plain image for every page. Each title
+# here is the owner's to approve.
+[card]
+# What the picture is, for a reader who cannot see it: the site's name and its own line.
+picture = "{name}. {tagline}."
+
+[card.title]
+# A brief: "78213 in October 2026: 171 offenses reported, below its usual 197 to 265".
+brief = "{zip} in {month}: {counted}, {reading}"
+# A receipt: "78216: 411 offenses reported in October 2026, below its usual 443 to 583 for a second month". The
+# whole city's has no zip and names the city.
+receipt = "{who}: {counted} in {month}, {reading}"
+city = "San Antonio"
+# A month's front page, with the page's own headline: "October 2026: 48 of 51 zip codes had a normal October. Three didn't."
+front = "{month}: {headline}"
+
+# What a title counts. A kind of call is counted in the site's own words for it: "32 shots fired or heard calls".
+[card.counted]
+none = "no offenses reported"
+one = "1 offense reported"
+other = "{count} offenses reported"
+call = "1 police call"
+calls = "{count} police calls"
+
+# How a title says the reading. A flag is two months running, so it says so. A measure too few to judge gives no range.
+[card.reading]
+inside = "inside its usual {low} to {high}"
+above = "above its usual {low} to {high}"
+below = "below its usual {low} to {high}"
+high = "above its usual {low} to {high} for a second month"
+low = "below its usual {low} to {high} for a second month"
+few = "too few to judge"
+
+# When all 12 months of the usual range had the same count, the range is said as the one number.
+[card.reading.flat]
+above = "above its usual {low}"
+below = "below its usual {low}"
+high = "above its usual {low} for a second month"
+low = "below its usual {low} for a second month"
+
+# And when none of the 12 had any. A count cannot be below none.
+[card.reading.none]
+above = "where there are usually none"
+high = "a second month where there are usually none"
+
 # ---------------------------------------------------------------- the index for agents
 # One file at the top of the site, llms.txt (sazips/site/copies.py): what the site is, how its figures are read, what
 # its words mean, where each kind of page is, and a link to the copy as text of every month's front page. What its
