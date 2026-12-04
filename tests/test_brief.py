@@ -370,9 +370,13 @@ class Brief78213(unittest.TestCase):
         self.assertEqual(crime["years"], [{"year": 2023, "count": "3,342"}, {"year": 2024, "count": "3,013"}, {"year": 2025, "count": "2,271"}, {"year": 2026, "count": "2,077"}])
         self.assertEqual(crime["years_said"], "Down 38% since 2023. Citywide the drop is 18%.")
         self.assertEqual(crime["records"]["label"], "Open these 171 records at the city")
-        self.assertIn("%2778213%27", crime["records"]["href"])
-        self.assertIn("%272026-10-01%27", crime["records"]["href"])
-        self.assertIn("%272026-11-01%27", crime["records"]["href"])       # October's records and no others
+        # The button opens the city's own table of October's records, and the link under it the query behind the count
+        # (tests/test_records_links.py).
+        self.assertEqual(crime["records"]["href"], build.table_address("78213", MONTH, MONTH))
+        self.assertEqual(crime["records"]["raw"], build.records_address("78213", MONTH, MONTH))
+        self.assertIn("%2778213%27", crime["records"]["raw"])
+        self.assertIn("%272026-10-01%27", crime["records"]["raw"])
+        self.assertIn("%272026-11-01%27", crime["records"]["raw"])       # October's records and no others
 
     def test_the_months_calls_open_at_the_city_too(self):
         # Every flag has a receipt. For every other reading the brief is its own: the chart, the rule, and the records.
@@ -587,7 +591,8 @@ class ThePages(unittest.TestCase):
         # The month's calls open from the outlined form of the button, which does not count as the screen's one. It ends "Police calls".
         self.assertEqual(page.count('<a class="button outline" href="https://data.sanantonio.gov/'), 1)
         calls = page[page.index("<h2>Police calls</h2>"):page.index("<h2>How long is the wait?</h2>")]
-        self.assertTrue(calls.rstrip().endswith('">Open these 2,041 records at the city</a>\n</section>\n\n<section class="section">'))
+        self.assertTrue(calls.rstrip().endswith('">Open these 2,041 records at the city</a>\n<p class="caption">This opens the city&#39;s raw data, as text. '
+                                                'The city&#39;s own table cannot be set to a month of calls.</p>\n</section>\n\n<section class="section">'))
         self.assertNotIn("Open these 171 records", calls)
         # As a link the outlined button was 50 px tall where the mockup's is 48: its 1 px edge went on top of its height.
         # And a link's hover would turn its words the color of the page.

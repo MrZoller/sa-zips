@@ -34,7 +34,7 @@
 {% if row.bar %}<div class="range" aria-hidden="true"><div class="range-axis"></div><div class="range-band" style="left: {{ row.band_left }}%; width: {{ row.band_width }}%"></div><div class="range-mark {{ row.mark }}" style="left: calc({{ row.mark_left }}% - 6px)"></div></div>
 {% endif %}{% if row.note %}<div class="label">{{ row.note }}</div>
 {% endif %}</{% if row.href %}a{% else %}div{% endif %}>
-{% if row.how or row.records %}<div class="entry-links">{% if row.how %}<a class="text-link" href="{{ row.how }}">{{ ui.front.how_we_know }}</a>{% endif %}{% if row.records %}<a class="text-link" href="{{ row.records }}">{{ ui.zips.records }}</a>{% endif %}</div>
+{% if row.how or row.table %}<div class="entry-links">{% if row.how %}<a class="text-link" href="{{ row.how }}">{{ ui.front.how_we_know }}</a>{% endif %}{% if row.table %}<a class="text-link" href="{{ row.table }}">{{ ui.zips.records }}</a>{% endif %}</div>
 {% endif %}</div>
 {% endfor %}</section>
 {% endfor %}

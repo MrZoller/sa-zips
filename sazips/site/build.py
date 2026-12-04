@@ -218,6 +218,23 @@ def city_records_address(first: str, last: str) -> str:
     return QUERY + urllib.parse.quote(sql, safe="*")
 
 
+OFFENSES_TABLE = "86d6f03f-939a-447b-885b-1899e54ac16b"     # the city's own table of the offenses file: a view of the file, by the city's id for it
+
+
+def table_address(zip_code: str | None, first: str, last: str) -> str:
+    """The city's own table of offense records, set to one zip, or to every zip with None, from the first day of one
+    month to the last day of another: the same records as `records_address`, as rows a person can read and sort, under
+    the city's own count of them.
+
+    The table takes one value at a time and no range, so every day is named: about 950 characters for a month and
+    1,700 for two. Tried December 3, 2026 for one month and for two, for one zip and for the whole city: each time
+    the table's count was the query's. Only the offenses file can be set this way. The calls file keeps the time of
+    day in the same field as the date, so no value names a day of it."""
+    days = [f"{month}-{day:02d}" for month in months.span(first, last) for day in range(1, months.days_in(month) + 1)]
+    filters = "|".join(([f"Zip_Code:{zip_code}"] if zip_code else []) + [f"Report_Date:{day}" for day in days])
+    return f"{DATASET}/resource/{OFFENSES_RESOURCE}/view/{OFFENSES_TABLE}?filters={urllib.parse.quote(filters, safe=':')}"
+
+
 ROWS_MAX = 32_000   # the most records the city's service gives one question; past that it cuts the answer off and the page it shows does not say so
 
 
@@ -397,6 +414,7 @@ WIDE_FIGURE = 5     # characters in a per-day figure with more than one decimal,
 
 def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series: dict, said: dict, areas: dict, month: str, logo: Path, root: str,
                  at: str, title: str, close: str, count: str, records: str, dataset: str, text: str, pulled: str, officers: dict | None = None,
+                 table: str | None = None,
                  fold: bool = False, of: str = "reported_crime", kind: str | None = None, by_officers: bool = False, reports: int | None = None) -> dict:
     """What the receipt's template is given, for a zip's reported crime, for its calls or for one kind of call in it,
     or for the whole city's reported crime, which has no zip. `said` is the receipt's filled sentences, `at` its
@@ -437,7 +455,9 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
                   "said": " ".join(line.text for line in said["drove"]),
                   "listed": said["listed"].text if said["listed"] else None, "officers": officers} if "drove" in said else None,
         "counted": [said["counted"][0].text, " ".join(line.text for line in said["counted"][1:])],
-        "source": {"credit": said["source"].text, "open": said["open"].text, "records": records, "dataset": dataset},
+        # Reported crime's button opens the city's own table, and the query the count is checked by is the link under
+        # it. Calls have no table that can be set to a month: their button opens the query, and a line says what opens.
+        "source": {"credit": said["source"].text, "open": said["open"].text, "records": records, "table": table, "dataset": dataset},
         "mind": [line.text for line in said["mind"]],
         "look": {"lead": look["lead"].text, "who": look["who"].text, "ai": look["copy"].text, "lookup": LOOKUP, "dashboard": DASHBOARD,
                  "saffe": [{"href": SUBSTATION + SUBSTATIONS[area], "label": label} for area, label in look["saffe"]]},
@@ -464,6 +484,7 @@ def receipt_context(counts, areas: dict, types: dict, reports: dict, zip_code: s
         words, zip_code, v, series, said, areas, month, logo, root, at,
         title=ui["receipt"]["title"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0]),
         close=root + front_address(month), count="receipt.count", records=records_address(zip_code, v.last.month, month), dataset=DATASET,
+        table=table_address(zip_code, v.last.month, month),
         text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}"), pulled=pulled, reports=reports.get((zip_code, month)))
 
 
@@ -487,6 +508,7 @@ def city_receipt_context(counts, city_types: dict, month: str, pulled: str, word
         words, None, v, counts.city, said, {}, month, logo, root, at,
         title=ui["receipt"]["title_city"].format(month=words.month(month), year=months.split(month)[0]),
         close=root + front_address(month), count="receipt.count", records=city_records_address(v.last.month, month), dataset=DATASET,
+        table=table_address(None, v.last.month, month),
         text=sentences.receipt_text(words, None, v, said, f"{SITE}/{at}"), pulled=pulled)
 
 
@@ -643,7 +665,9 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "years_heading": page["crime"][year_key].format(month=name),
         "years": [{"year": year, "count": words.number(count)} for year, count in b.by_year],
         "years_said": " ".join(line.text for line in said["years"]) or None,
-        "records": {"label": said["records"].text, "href": records_address(zip_code, month, month)} if said["records"] else None,
+        # The button opens the city's own table of the month's records, and the link under it the query behind the count.
+        "records": {"label": said["records"].text, "href": table_address(zip_code, month, month),
+                    "raw": records_address(zip_code, month, month)} if said["records"] else None,
     }
 
     # Calls by month, laid out like "Reported crime": the month's totals, then the chart, then every kind of call.
@@ -749,7 +773,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "data": data_module.brief(words, b, tables, said, {
             "page": address, "text": f"{address}.txt", "license": LICENSE, "offenses_file": DATASET, "calls_file": CALLS_DATASET,
             "corrections": f"{SITE}/{CORRECTIONS}", "receipts": {**whole, "kinds": whole_kinds},
-            "records": {"crime": crime["records"]["href"] if crime["records"] else None, "calls": calls["records"]["href"] if calls["records"] else None},
+            "records": {"crime": crime["records"]["raw"] if crime["records"] else None, "calls": calls["records"]["href"] if calls["records"] else None},
         }, last_day, pulled, words.area(named) if named else None, crime_from=max(tables.offenses.first, back), calls_from=max(tables.calls.first, back)),
         "data_href": f"../{month}.json",
     }
@@ -1092,8 +1116,10 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
                 # Every row opens its zip's brief, where the site has one. A flagged zip's receipt is the link under it.
                 "href": root + brief_address(zip_code, month) if has_brief(zip_code) else None,
                 "how": root + receipt_address(zip_code, month) if v.flagged else None,
-                # The city's records behind the count. A month with none on file has nothing to open.
-                "records": records_address(zip_code, month, month) if v.this.count else None, **range_bar(v)}
+                # The city's records behind the count. A month with none on file has nothing to open. The page's link
+                # opens the city's own table of them, and the copy as text gives the query, which a program can read.
+                "records": records_address(zip_code, month, month) if v.this.count else None,
+                "table": table_address(zip_code, month, month) if v.this.count else None, **range_bar(v)}
 
     # The front page's own order and its own labels: flagged high, flagged low, outside and not flagged, then what the
     # front page gives no row: inside, and too few to judge. A zip above its range and one below it share a group, as
