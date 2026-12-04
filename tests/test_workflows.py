@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sazips import monthly, store
+from sazips import glossary, monthly, readback, store
 from sazips.site import build as site
 
 REPO = Path(__file__).parent.parent
@@ -130,6 +130,41 @@ case "$*" in
     echo "Deployment alias URL: https://$FAKE_ALIAS.sazips.pages.dev" ;;
 esac
 '''
+
+
+class TheReadBack(unittest.TestCase):
+    """The job that asks Google to read the Spanish back. It holds the one key that is not Cloudflare's."""
+
+    def test_it_runs_for_a_pull_request_that_touches_the_spanish_or_by_hand_and_never_for_a_fork(self):
+        body = text("read-back.yml")
+        self.assertEqual(re.findall(r"(?m)^  (\w+):", body.split("\npermissions:")[0].split("\non:\n")[1]), ["workflow_dispatch", "pull_request"])
+        paths = re.findall(r'(?m)^      - "([^"]+)"$', body)
+        self.assertEqual(sorted(paths), sorted([str(glossary.GLOSSARY.relative_to(REPO)), str(glossary.READINGS.relative_to(REPO)),
+                                                "sazips/glossary.py", "sazips/readback.py", ".github/workflows/read-back.yml"]))
+        for path in paths:
+            self.assertTrue((REPO / path).is_file(), path)
+        self.assertIn("if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}", body)
+
+    def test_the_key_reaches_one_step_and_no_other_job(self):
+        body = text("read-back.yml")
+        step = body.split("      - name: Ask Google")[1].split("      - name:")[0]
+        self.assertIn(f"{readback.ENVIRONMENT}: ${{{{ secrets.{readback.ENVIRONMENT} }}}}", step)
+        self.assertEqual(body.count("secrets."), 1)
+        self.assertIn(f"run: python3 -m sazips.readback --glossary {glossary.GLOSSARY.relative_to(REPO)} --record record "
+                      f"--held {glossary.READINGS.relative_to(REPO)}\n", step)
+        for path in WORKFLOWS.glob("*.yml"):
+            if path.name != "read-back.yml":
+                self.assertNotIn(readback.ENVIRONMENT, path.read_text(), path.name)
+
+    def test_it_may_write_one_branch_and_nothing_else(self):
+        body = text("read-back.yml")
+        self.assertIn("\npermissions:\n  contents: read\n", body)
+        self.assertEqual(re.findall(r"(?m)^      (\w[\w-]*): write", body), ["contents"])
+        self.assertEqual(re.findall(r"git push (.+)", body), ["origin HEAD:read-back"])
+        self.assertIn("        with:\n          ref: read-back\n          path: record\n", body)
+        self.assertNotIn("gh ", re.sub(r"(?m)^\s*#.*$", "", body))           # it opens no issue and no pull request
+        # The record is saved when the asking failed too, so that its status says why.
+        self.assertIn("if: ${{ !cancelled() && steps.ask.conclusion != 'skipped' }}", body)
 
 
 class TheUploadScript(unittest.TestCase):

@@ -1,0 +1,71 @@
+name: Read the Spanish back
+
+# The Spanish site's words are written by one system and read back into
+# English by another, Google's Cloud Translation, so that the owner can set
+# the English that comes back beside the English that went in. This job asks
+# Google for each Spanish text the record does not hold yet, adds the answers
+# to the read-back branch, and then fails unless the pull request's own copy
+# of the readings is the record's. It changes no word and publishes nothing.
+# See docs/spec.md, "Reading the Spanish back".
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "sazips/strings/glossary.toml"
+      - "sazips/strings/readback.json"
+      - "sazips/glossary.py"
+      - "sazips/readback.py"
+      - ".github/workflows/read-back.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: read-back
+  cancel-in-progress: false
+
+jobs:
+  read:
+    name: Google reads the Spanish back
+    # A pull request from a fork gets no secrets, so there is nothing to ask with.
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # to add to the read-back branch
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Get the record
+        uses: actions/checkout@v7
+        with:
+          ref: read-back
+          path: record
+
+      # The key is handed to this step and to no other. It goes to Google in a
+      # header and is never printed.
+      - name: Ask Google, and hold the pull request's copy to the record
+        id: ask
+        env:
+          GOOGLE_TRANSLATE_KEY: ${{ secrets.GOOGLE_TRANSLATE_KEY }}
+        run: python3 -m sazips.readback --glossary sazips/strings/glossary.toml --record record --held sazips/strings/readback.json
+
+      # Saved whether or not the step before passed: what Google read is kept,
+      # and status.json says why a run failed, for a reader who cannot see this log.
+      - name: Save the record
+        if: ${{ !cancelled() && steps.ask.conclusion != 'skipped' }}
+        working-directory: record
+        env:
+          SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to record."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "Read back for $SOURCE"
+          git push origin HEAD:read-back
