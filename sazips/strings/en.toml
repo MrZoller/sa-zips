@@ -533,7 +533,7 @@ receipt = "How we know: {address}"
 brief = "SA Zips, zip {zip}, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY."
 front = "SA Zips, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY."
 zips = "SA Zips, every zip, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY."
-# The site's four pages that are not a month's have no data file yet: these lines are in their copies as text. {month} is
+# The site's four pages that are not a month's have no data file, by the owner's choice: these lines are in their copies as text. {month} is
 # the newest edition, which each is written with. The About page states no figure, so it names no file of the city's.
 methods = "SA Zips, methods, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY."
 questions = "SA Zips, questions and answers, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY."
