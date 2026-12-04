@@ -33,7 +33,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 
 ## How it is built
 
-- Python 3.11 or later, with pages from Jinja2 templates. A page asks no third party for anything: fonts, styles and the one script are served from the site. GitHub Actions runs the jobs. Cloudflare Pages hosts the site, by direct upload of the built folder. Snapshots of the city's files go to object storage, the `sazips-snapshots` bucket. No map library: maps are static images.
+- Python 3.11 or later, with pages from Jinja2 templates. A page asks no third party for anything: fonts, styles and the one script are served from the site. GitHub Actions runs the jobs. Cloudflare Pages hosts the site, by direct upload of the built folder, on the free plan: 20,000 files a site. The Spanish site will be a second project there. Snapshots of the city's files go to object storage, the `sazips-snapshots` bucket. No map library: maps are static images.
 - The daily watch records and never publishes. It compares counts, because the city's last-modified stamp moves when nothing changed.
 - Nothing reaches `main` or the live site except through a pull request the owner merges.
 - A reviewer agent may report on a pull request. It may not change a number, a sentence or a flag, and it may not publish.
@@ -67,7 +67,7 @@ SA Zips will be a mobile-first static website that turns San Antonio's public po
 - Independent and non-commercial, by Chris Zoller. Not affiliated with the City of San Antonio or SAPD, and every page says so.
 - No employer is named anywhere. Contact goes through the project address, contact@sazips.com, never a personal one.
 - Attribute the data to Open Data SA on every page; the license requires it.
-- Spanish: every string comes from the Spanish strings file, written from a glossary of the fixed terms and checked by translating it back into English with a second system. Never translate at build time. Spanish pages are labeled as a translation.
+- Spanish: every string comes from the Spanish strings file, written from a glossary of the fixed terms and checked by translating it back into English with a second system. Never translate at build time. Spanish pages are labeled as a translation. They are a site of their own at es.sazips.com, with the English site's addresses, by the owner's choice of December 4, 2026: never put a Spanish page under `/es/`. Each site is whole and asks the other for nothing. Until the Spanish site is built the Español link still points under `/es/` and opens the not-found page: do not point it at a host that does not answer. The spec has it (Spanish, "A site of its own").
 
 ## Before changing a rule
 
