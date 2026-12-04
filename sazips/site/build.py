@@ -130,6 +130,12 @@ def all_zips_link(words: sentences.Words, judged: int, month: str, root: str) ->
     return {"href": root + all_zips_address(month), "label": words.raw("ui.front.box_all_link").format(judged=words.count(judged))}
 
 
+def site_addresses(at: str) -> dict:
+    """The addresses every page's data file gives, each in full: the page at `at`, its copy as text, and the site's
+    corrections log and methods page, with the license of the city's files."""
+    return {"page": f"{SITE}/{at}", "text": f"{SITE}/{at}.txt", "license": LICENSE, "corrections": f"{SITE}/{CORRECTIONS}", "methods": f"{SITE}/{METHODS}"}
+
+
 def locator_address(zip_code: str) -> str:
     """A zip's map is the same picture every month, so it has one address."""
     return f"{zip_code}/map.svg"
@@ -280,6 +286,13 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
                 "brief": root + brief_address(zip_code, month) if not receipt and has_brief(zip_code) else None,
                 **range_bar(v)}
 
+    def counted(zip_code: str, **more) -> dict:
+        """A zip's row in the page's data file: its count as a number, and its brief and receipt where the site has them."""
+        v = ed.zips[zip_code]
+        return data_module.zip_row(zip_code, v, words.area(areas_module.named(areas[zip_code])) if areas.get(zip_code) else None,
+                                   f"{SITE}/{brief_address(zip_code, month)}" if has_brief(zip_code) else None,
+                                   f"{SITE}/{receipt_address(zip_code, month)}" if v.flagged else None, **more)
+
     groups = []
     for status, label in ((rules.HIGH, ui["front"]["group_high"]), (rules.LOW, ui["front"]["group_low"])):
         rows = [row(z, said["flagged"][z], True) for z in ed.flagged if ed.zips[z].status == status]
@@ -337,6 +350,19 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         "all_zips": all_zips_link(words, len(ed.judged), month, root) if lead else None,
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{month}.txt",
+        # The data file beside the page: the same zips in the same groups, as numbers (sazips/site/data.py).
+        "data": data_module.front(words, ed, said, {
+            "unusually_high": [counted(z) for z in ed.flagged if ed.zips[z].status == rules.HIGH],
+            "unusually_low": [counted(z) for z in ed.flagged if ed.zips[z].status == rules.LOW],
+            "no_longer_unusual": [counted(z, reading_last_month=ed.flagged_last_month[z]) for z in said["no_longer"]],
+            # Listed on the page only in a month with no flag. The list of every zip has them every month.
+            "outside_usual_range": [counted(z) for z in sorted(said["outside"], key=lambda z: (ed.zips[z].status != rules.ABOVE, z))],
+        }, {**site_addresses(front_address(month).rstrip("/")), "offenses_file": DATASET,
+            "city_receipt": f"{SITE}/{city_receipt_address(month)}" if ed.city.flagged else None,
+            "featured_receipt": f"{SITE}/{receipt_address(lead, month)}" if lead else None,
+            "every_zip": {"page": f"{SITE}/{all_zips_address(month)}", "as_text": f"{SITE}/{all_zips_address(month)}.txt",
+                          "data": f"{SITE}/{all_zips_address(month)}.json"}}, last_day, pulled, lead),
+        "data_href": f"{root}{month}.json",
     }
 
 
@@ -368,13 +394,16 @@ WIDE_FIGURE = 5     # characters in a per-day figure with more than one decimal,
 
 
 def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series: dict, said: dict, areas: dict, month: str, logo: Path, root: str,
-                 at: str, title: str, close: str, count: str, records: str, dataset: str, text: str, officers: dict | None = None,
-                 fold: bool = False) -> dict:
+                 at: str, title: str, close: str, count: str, records: str, dataset: str, text: str, pulled: str, officers: dict | None = None,
+                 fold: bool = False, of: str = "reported_crime", kind: str | None = None, by_officers: bool = False, reports: int | None = None) -> dict:
     """What the receipt's template is given, for a zip's reported crime, for its calls or for one kind of call in it,
     or for the whole city's reported crime, which has no zip. `said` is the receipt's filled sentences, `at` its
     address on the site, `count` the strings that say a month's count, and `officers` the kinds of call police start,
     which the receipt for calls lists apart. A receipt for one kind has no "What drove it", and its per-day figures
-    take the decimals its sentences were filled with."""
+    take the decimals its sentences were filled with.
+
+    The rest is for the receipt's data file (sazips/site/data.py): the day of the pull, what was counted (`of`), the
+    city's name for the one kind and whether police mostly start it, and the police reports a zip's offenses came from."""
     ui, places = words.raw("ui"), said.get("places", 1)
     openable(v.last.count + v.this.count)       # the two months its button opens
     named = areas_module.named(areas[zip_code]) if areas.get(zip_code) else []
@@ -412,6 +441,10 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
                  "saffe": [{"href": SUBSTATION + SUBSTATIONS[area], "label": label} for area, label in look["saffe"]]},
         "report": report_address(words, zip_code, month, said["headline"].text, address), "computed": said["computed"].text,
         "text": text, "text_href": f"../{at.rsplit('/', 1)[1]}.txt",
+        "data": data_module.receipt(words, zip_code, v, said, {
+            "page": address, "text": f"{address}.txt", "license": LICENSE, "offenses_file" if of == "reported_crime" else "calls_file": dataset,
+            "corrections": f"{SITE}/{CORRECTIONS}", "records": records}, pulled, of, kind=kind, by_officers=by_officers, reports=reports),
+        "data_href": f"../{at.rsplit('/', 1)[1]}.json",
     }
 
 
@@ -429,7 +462,7 @@ def receipt_context(counts, areas: dict, types: dict, reports: dict, zip_code: s
         words, zip_code, v, series, said, areas, month, logo, root, at,
         title=ui["receipt"]["title"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0]),
         close=root + front_address(month), count="receipt.count", records=records_address(zip_code, v.last.month, month), dataset=DATASET,
-        text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}"))
+        text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}"), pulled=pulled, reports=reports.get((zip_code, month)))
 
 
 def city_receipt_context(counts, city_types: dict, month: str, pulled: str, words: sentences.Words,
@@ -452,7 +485,7 @@ def city_receipt_context(counts, city_types: dict, month: str, pulled: str, word
         words, None, v, counts.city, said, {}, month, logo, root, at,
         title=ui["receipt"]["title_city"].format(month=words.month(month), year=months.split(month)[0]),
         close=root + front_address(month), count="receipt.count", records=city_records_address(v.last.month, month), dataset=DATASET,
-        text=sentences.receipt_text(words, None, v, said, f"{SITE}/{at}"))
+        text=sentences.receipt_text(words, None, v, said, f"{SITE}/{at}"), pulled=pulled)
 
 
 def calls_receipt_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dict, pulled: str, words: sentences.Words,
@@ -471,7 +504,8 @@ def calls_receipt_context(b: brief_module.Brief, tables: brief_module.Tables, ar
         words, zip_code, v, series, said, areas, month, logo, root, at,
         title=ui["receipt"]["title_calls"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0]),
         close=root + brief_address(zip_code, month), count="receipt.calls.count", records=calls_records_address(zip_code, v.last.month, month),
-        dataset=CALLS_DATASET, text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}", calls=True), officers=officers, fold=True)
+        dataset=CALLS_DATASET, text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}", calls=True), pulled=pulled, officers=officers, fold=True,
+        of="police_calls")
 
 
 def flagged_kinds(b: brief_module.Brief) -> list:
@@ -495,7 +529,8 @@ def kind_receipt_context(b: brief_module.Brief, kind, by_officers: bool, tables:
         title=ui["receipt"]["title_kind"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0], kind=named["label"]),
         close=root + brief_address(zip_code, month), count="receipt.calls.count",
         records=kind_records_address(zip_code, kind.name, v.last.month, month), dataset=CALLS_DATASET,
-        text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}", kind=named["label"]))
+        text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}", kind=named["label"]), pulled=pulled,
+        of="kind_of_call", kind=kind.name, by_officers=by_officers)
 
 
 MAP_ORDER = ("focus", "city", "road", "zip")   # the order a brief's map names things in, for someone hearing the page
@@ -1023,6 +1058,18 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
     # Within the group outside its range, above comes before below, as on the front page: the same rows in the same order.
     groups = [{"label": label, "note": note, "rows": [row(z) for side in which for z in sorted(ed.zips) if ed.zips[z].status == side]}
               for label, which, note in parts]
+
+    def counted(zip_code: str) -> dict:
+        """A zip's row in the page's data file: its count as a number, with every address its row on the page opens."""
+        v = ed.zips[zip_code]
+        return data_module.zip_row(zip_code, v, words.area(areas_module.named(areas[zip_code])) if areas.get(zip_code) else None,
+                                   f"{SITE}/{brief_address(zip_code, month)}" if has_brief(zip_code) else None,
+                                   f"{SITE}/{receipt_address(zip_code, month)}" if v.flagged else None,
+                                   records_at_the_city=records_address(zip_code, month, month) if v.this.count else None)
+
+    # The page's five groups under the file's own names, each in the page's order.
+    named = ("unusually_high", "unusually_low", "outside_usual_range", "inside_usual_range", "too_few_to_judge")
+    data_rows = {name: [counted(z) for side in which for z in sorted(ed.zips) if ed.zips[z].status == side] for name, (_, which, _) in zip(named, parts)}
     return {
         **shared(words, root), "month": month, "title": ui["zips"]["title"].format(month=name, year=year),
         "kicker": ui["zips"]["kicker"].format(month=name, year=year), "headline": said["headline"].text,
@@ -1032,6 +1079,9 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
         "groups": [group for group in groups if group["rows"]], "bar_caption": front["bar_caption"].format(month=name),
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)], "source": ui["zips"]["source"],
         "text_href": f"{root}{all_zips_address(month)}.txt",
+        "data": data_module.every_zip(words, said, data_rows, {name: note for name, (_, _, note) in zip(named, parts) if note},
+                                      {**site_addresses(all_zips_address(month)), "offenses_file": DATASET}, month, last_day, pulled),
+        "data_href": f"{root}{all_zips_address(month)}.json",
     }
 
 
@@ -1097,10 +1147,12 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
     write(out / month / "index.html", render_front(context))
     # Each page that follows has its copy as plain text beside it, as a brief and a receipt do (sazips/site/copies.py).
     write(out / f"{month}.txt", copies.front(context, SITE, month))
+    write(out / f"{month}.json", data_module.dumps(context["data"]))      # and its data file, as a brief has
     # The list of every zip: the receipt for the page's count of zips, and in a month with no flag the only one.
     listed = zips_context(counts, areas, month, pulled, words, logo, briefed=briefed)
     write(out / all_zips_address(month) / "index.html", render_zips(listed))
     write(out / f"{all_zips_address(month)}.txt", copies.zips(listed, SITE, all_zips_address(month)))
+    write(out / f"{all_zips_address(month)}.json", data_module.dumps(listed["data"]))
     if types_path:   # a receipt, and its copy as plain text, for each zip the month flags
         types = counts_module.load_types(types_path, "offenses")
         reports = counts_module.load_reports(reports_path) if reports_path else {}
@@ -1109,11 +1161,13 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
             receipt = receipt_context(counts, areas, types, reports, zip_code, month, pulled, words, logo)
             write(out / zip_code / month / "offenses" / "index.html", render_receipt(receipt))
             write(out / zip_code / month / "offenses.txt", receipt["text"])
+            write(out / zip_code / month / "offenses.json", data_module.dumps(receipt["data"]))
         if ed.city.flagged:      # and one for the whole city, in a month when its own total is flagged
             by_type = counts_module.load_city_types(city_types_path) if city_types_path else counts_module.city_types(types)
             receipt = city_receipt_context(counts, by_type, month, pulled, words, logo)
             write(out / city_receipt_address(month) / "index.html", render_receipt(receipt))
             write(out / f"{city_receipt_address(month)}.txt", receipt["text"])
+            write(out / f"{city_receipt_address(month)}.json", data_module.dumps(receipt["data"]))
     if latest:   # the newest edition is also the site's first page
         write(out / "index.html", render_front(front_context(counts, areas, month, pulled, words, logo, root="", map_src=f"{month}/map.svg",
                                                              briefed=briefed, editions=editions)))
@@ -1168,11 +1222,13 @@ def build_briefs(tables: brief_module.Tables, areas_path, month: str, pulled: st
         if b.calls.flagged:     # every flag gets a receipt: the one for the zip's calls, and its copy as plain text
             receipt = calls_receipt_context(b, tables, areas, pulled, words, logo)
             pages += [(out / calls_receipt_address(zip_code, month) / "index.html", render_receipt(receipt)),
-                      (out / f"{calls_receipt_address(zip_code, month)}.txt", receipt["text"])]
+                      (out / f"{calls_receipt_address(zip_code, month)}.txt", receipt["text"]),
+                      (out / f"{calls_receipt_address(zip_code, month)}.json", data_module.dumps(receipt["data"]))]
         for kind, by_officers in flagged_kinds(b):      # and one for each kind of call the rule flags
             receipt = kind_receipt_context(b, kind, by_officers, tables, areas, pulled, words, logo)
             at = kind_receipt_address(zip_code, month, kind.name)
-            pages += [(out / at / "index.html", render_receipt(receipt)), (out / f"{at}.txt", receipt["text"])]
+            pages += [(out / at / "index.html", render_receipt(receipt)), (out / f"{at}.txt", receipt["text"]),
+                      (out / f"{at}.json", data_module.dumps(receipt["data"]))]
         for path, text in pages:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")

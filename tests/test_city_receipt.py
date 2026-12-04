@@ -179,7 +179,7 @@ class WhatAButtonMayOpen(unittest.TestCase):
         said = sentences.receipt_city(WORDS, v, OFFENSES.city, OFFENSES.first, [(name, rules.judge(s, "2024-11", OFFENSES.first)) for name, s in BY_TYPE.items()], PULLED)
         with self.assertRaisesRegex(ValueError, "gives at most 32,000"):
             build.receipt_page(WORDS, None, swollen, OFFENSES.city, said, {}, "2024-11", build.LOGO, "../../", "2024-11/offenses", title="t", close="c",
-                               count="receipt.count", records="r", dataset=build.DATASET, text="x")
+                               count="receipt.count", records="r", dataset=build.DATASET, text="x", pulled=PULLED)
 
 
 class TheCopyAsText(unittest.TestCase):

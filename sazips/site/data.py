@@ -1,17 +1,18 @@
-"""The data file beside a brief: the brief's figures as numbers under fixed names, for a program to read.
+"""The data file beside a page: the page's figures as numbers under fixed names, for a program to read.
 
-A brief has two copies beside it. The copy as text is for reading. This one is for code: a count is a number, a wait
-is in seconds, a share is the two counts it is taken from, and every list is whole. It holds what the brief shows and
-no more, and it gives a change as the two counts, never as a percent: the site says a percent only from 30
-(sazips/brief.py), and a program that wants one can see what it would be taken from.
+A brief, a receipt, a month's front page and its list of every zip each have two copies beside them. The copy as text
+is for reading. This one is for code: a count is a number, a wait is in seconds, a share is the two counts it is taken
+from, and every list is whole. It holds what the page shows and no more, and it gives a change as the two counts,
+never as a percent: the site says a percent only from 30 (sazips/brief.py), and a program that wants one can see what
+it would be taken from.
 
-The names in it are the file's own and are the same in every language. Its words are the page's: the opening
-sentences, what to keep in mind, the rule, the dates line, and the site's and the city's name for each type of offense
-and kind of call. Its one line of its own says how to cite the page (`brief.data.cite` in the strings file). A reading
-is one of the rule's six, as a short code, and `readings` gives the site's words for each.
+The names in a file are the file's own and are the same in every language. Its words are the page's: the sentences
+the page opens with, what to keep in mind, the rule, the line that dates the records, and the site's and the city's
+name for each type of offense and kind of call. Its one line of its own says how to cite the page (`data.cite` in the
+strings file). A reading is one of the rule's six, as a short code, and `readings` gives the site's words for each.
 
-`None` means the brief has nothing to give: no record that far back, no receipt because the reading is not a flag, or
-too few timed calls for a wait, in which case `needed` says how many it takes.
+`None` means the page has nothing to give: no record that far back, no receipt because the reading is not a flag, no
+brief because the zip has none, or too few timed calls for a wait, in which case `needed` says how many it takes.
 """
 
 from __future__ import annotations
@@ -37,12 +38,32 @@ def measured(v: rules.Verdict) -> dict:
 def over_months(v: rules.Verdict, series: dict, first: str, receipt, records) -> dict:
     """A zip's count for the month, last month's against its own range, the same month a year back, and the months
     its chart draws, from `first`."""
-    last = v.last
-    return {**measured(v),
-            "last_month": {"month": last.month, "count": last.count, "usual_low": last.usual_low, "usual_high": last.usual_high, "side": last.side},
-            "same_month_last_year": v.year_ago,
+    return {**measured(v), "last_month": last_month(v), "same_month_last_year": v.year_ago,
             "by_month": [{"month": month, "count": series.get(month, 0)} for month in months.span(first, v.this.month)],
             "receipt": receipt, "records_at_the_city": records}
+
+
+def last_month(v: rules.Verdict) -> dict:
+    """Last month's count against its own usual range. It has a side and no reading: the rule makes a reading of two months."""
+    last = v.last
+    return {"month": last.month, "count": last.count, "usual_low": last.usual_low, "usual_high": last.usual_high, "side": last.side}
+
+
+def head(file: str, at: dict, language: str, **named) -> dict:
+    """What every data file opens with: what it is, what it is of, and where its page and its copy as text are."""
+    return {"file": file, "version": VERSION, "language": language, **named, "page": at["page"], "as_text": at["text"]}
+
+
+def source(said: str, last_day: str, pulled: str, at: dict) -> dict:
+    """Where the figures come from: the page's own line, then the same as values. A file read from one of the city's
+    two files gives nothing for the other."""
+    return {"said": said, "records_through": last_day, "pulled": pulled, "license": at["license"],
+            "offenses_file": at.get("offenses_file"), "calls_file": at.get("calls_file"), "corrections": at["corrections"]}
+
+
+def readings(words: sentences.Words) -> dict:
+    status = words.raw("ui.brief.status")
+    return {code: status[code] for code in READINGS}
 
 
 def wait(reading, fine: bool = True) -> dict:
@@ -63,7 +84,6 @@ def brief(words: sentences.Words, b, tables, said: dict, at: dict, last_day: str
     address the file gives, each in full: the page, its copy as text, the two files at the city, the corrections log,
     the receipts by measure and by kind, and the month's records at the city by measure. `area` is where the zip
     sits, in the site's words. `crime_from` and `calls_from` are the first months the page's two charts draw."""
-    status = words.raw("ui.brief.status")
     zip_code, month = b.zip_code, b.month
 
     def kind(listed) -> dict:
@@ -81,20 +101,16 @@ def brief(words: sentences.Words, b, tables, said: dict, at: dict, last_day: str
     by_year = lambda years: [{"year": int(year), "count": count} for year, count in years]
     covered, listing, waited = b.coverage, b.listing, b.waited
     return {
-        "file": "brief", "version": VERSION, "language": language, "zip": zip_code, "month": month,
-        "page": at["page"], "as_text": at["text"],
+        **head("brief", at, language, zip=zip_code, month=month),
         "summary": [line.text for line in said["lead"]],
-        "cite": words.raw("brief.data.cite").format(zip=zip_code, month=words.month_year(month), address=at["page"]),
-        "source": {
-            "said": words.raw("brief.text.source").format(records=" ".join(line.text for line in sentences.dates(words, last_day, pulled))),
-            "records_through": last_day, "pulled": pulled, "license": at["license"],
-            "offenses_file": at["offenses_file"], "calls_file": at["calls_file"], "corrections": at["corrections"],
-        },
+        "cite": words.raw("data.cite.brief").format(zip=zip_code, month=words.month_year(month), address=at["page"]),
+        "source": source(words.raw("brief.text.source").format(records=" ".join(line.text for line in sentences.dates(words, last_day, pulled))),
+                         last_day, pulled, at),
         # What a call is and what an offense report is go with the figures wherever they are taken, then the page's
         # "How to read this", then the line every copy ends on.
         "keep_in_mind": [*sentences.keep_in_mind(words, said), words.raw("ui.brief.crime.caveat"), words.raw("receipt.text.ranking")],
         "rule": words.raw("receipt.text.rule"),
-        "readings": {code: status[code] for code in READINGS},
+        "readings": readings(words),
         "where": {
             "patrol_area": area,
             "inside_san_antonio_percent": round(covered.inside, 1),
@@ -135,4 +151,95 @@ def brief(words: sentences.Words, b, tables, said: dict, at: dict, last_day: str
                      "over_12_months": {"count": b.city_calls_year[0], "year_before": b.city_calls_year[1]},
                      "non_emergency_typical_seconds": b.city_wait.median},
         },
+    }
+
+
+def receipt(words: sentences.Words, zip_code: str | None, v: rules.Verdict, said: dict, at: dict, pulled: str, of: str,
+            kind: str | None = None, by_officers: bool = False, reports: int | None = None, language: str = "en") -> dict:
+    """What a receipt's data file holds, for a zip's reported crime, its calls or one kind of call in it, or for the
+    whole city's reported crime, which has no zip. `v` is the flagged verdict, `said` the receipt's sentences, and
+    `of` what was counted: "reported_crime", "police_calls" or "kind_of_call". `kind` is the city's name for the one
+    kind, `by_officers` whether police mostly start it, and `reports` the police reports a zip's offenses came from."""
+    t = sentences.receipt_words(words, zip_code, of != "reported_crime", words.call(kind)["label"] if kind else None)
+    month, counted = v.this.month, [(m, n) for m, n in v.baseline] + [(v.last.month, v.last.count), (v.this.month, v.this.count)]
+    per_day = lambda value: round(float(value), 3)
+    row = lambda named, name, verdict: {named: (words.call if named == "kind" else words.offense)(name)["label"], "city_name": name, **measured(verdict)}
+
+    drove = None
+    if "drove" in said:         # a kind of call has no parts to list
+        lines = ([said["outside"].text] if said.get("outside") else []) + [line.text for line in said["drove"]]
+        drove = ({"said": lines, "types": [row("type", name, verdict) for name, verdict in said["judged"]]} if of == "reported_crime" else
+                 {"said": lines, "kinds": [row("kind", name, verdict) for name, verdict in said["judged"]],
+                  "started_by_officers": [row("kind", name, verdict) for name, verdict in said["judged_officers"]]})
+    place = "city" if zip_code is None else "kind" if kind else "calls" if of == "police_calls" else "zip"
+    return {
+        **head("receipt", at, language, zip=zip_code, month=month, of=of,
+               kind_of_call={"kind": words.call(kind)["label"], "city_name": kind, "started_by_officers": by_officers} if kind else None),
+        "summary": [line.text for line in (said["headline"], said["last"], said["why"], said["extreme"], said.get("began"), said["small"]) if line],
+        "cite": words.raw(f"data.cite.receipt.{place}").format(zip=zip_code, month=words.month_year(month), address=at["page"],
+                                                               kind=words.call(kind)["label"] if kind else None),
+        "source": source(said["source"].text, f"{month}-{months.days_in(month):02d}", pulled, at),
+        "what_was_counted": [line.text for line in said["counted"]],
+        "keep_in_mind": [*[line.text for line in said["mind"]], t["ranking"]],
+        "rule": t["rule"],
+        "readings": readings(words),
+        **measured(v), "last_month": last_month(v),
+        # The 14 months the receipt draws: the 12 of the usual range, last month and this one. The rule compares
+        # months per day, so each has its days.
+        "by_month": [{"month": m, "count": n, "days": months.days_in(m)} for m, n in counted],
+        "per_day": {"usual_low": per_day(v.low_per_day), "usual_high": per_day(v.high_per_day), "average": per_day(v.average_per_day)},
+        "what_drove_it": drove,
+        "police_reports": reports,
+        "records_at_the_city": at["records"],
+    }
+
+
+def zip_row(zip_code: str, v: rules.Verdict, area: str | None, brief: str | None, receipt: str | None, **more) -> dict:
+    """One zip of a front page or of the list of every zip: where it is, its count against its own usual range, last
+    month's, and where its brief and its receipt are."""
+    return {"zip": zip_code, "patrol_area": area, **measured(v), "last_month": last_month(v), **more, "brief": brief, "receipt": receipt}
+
+
+def front(words: sentences.Words, ed, said: dict, rows: dict, at: dict, last_day: str, pulled: str, featured: str | None,
+          language: str = "en") -> dict:
+    """What a month's front page's data file holds. `ed` is the edition (sazips/edition.py), `said` the page's
+    sentences, and `rows` the zips the page lists, by the page's four groups, each a row made by `zip_row`. `featured`
+    is the flagged zip the page's box leads into, in a month with one."""
+    page, month = words.raw("ui.front"), ed.month
+    return {
+        **head("front_page", at, language, month=month),
+        "summary": [line.text for line in (said["headline"], said["city"], said["with_city"], said["rest"]) if line],
+        "cite": words.raw("data.cite.front").format(month=words.month_year(month), address=at["page"]),
+        "source": source(" ".join([words.raw("ui.zips.source"), *[line.text for line in sentences.dates(words, last_day, pulled)]]), last_day, pulled, at),
+        "keep_in_mind": [page["map_caption"], *page["read_lines"]],
+        "readings": readings(words),
+        "methods": at["methods"],
+        # What the page counts: the zips judged on reported crime, those it flags, and those outside their range that it does not.
+        "zips_judged": len(ed.judged), "zips_flagged": len(ed.flagged), "zips_outside_not_flagged": len(ed.outside),
+        # The city's own reading, which this page says once. Its receipt is there in a month when the rule flags it.
+        "city": {**measured(ed.city), "same_month_last_year": ed.city.year_ago, "receipt": at["city_receipt"]},
+        "featured": {"zip": featured, "said": said["teaser"][featured].text, "receipt": at["featured_receipt"]} if featured else None,
+        "zips": rows,
+        # The line the page sets over a group, by the group it is over: it speaks of "these", so it stays with them.
+        "notes": {"outside_usual_range": said["outside_note"].text} if said["outside_note"] else {},
+        "every_zip": at["every_zip"],
+    }
+
+
+def every_zip(words: sentences.Words, said: dict, rows: dict, notes: dict, at: dict, month: str, last_day: str, pulled: str,
+              language: str = "en") -> dict:
+    """What the data file of a month's list of every zip holds: each zip with an offense on file, under its reading,
+    as the page lists them. `rows` is those zips by the page's five groups, and `notes` the line the page sets over
+    a group, by the group it is over. A group with no zip in it keeps no line: the page does not draw that group."""
+    page = words.raw("ui.front")
+    return {
+        **head("every_zip", at, language, month=month),
+        "summary": [said["headline"].text, page["box_all_text"].format(month=words.month(month))],
+        "cite": words.raw("data.cite.zips").format(month=words.month_year(month), address=at["page"]),
+        "source": source(" ".join([words.raw("ui.zips.source"), *[line.text for line in sentences.dates(words, last_day, pulled)]]), last_day, pulled, at),
+        "keep_in_mind": list(page["read_lines"]),
+        "readings": readings(words),
+        "methods": at["methods"],
+        "zips": rows,
+        "notes": {name: note for name, note in notes.items() if rows[name]},
     }
