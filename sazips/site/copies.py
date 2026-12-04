@@ -90,7 +90,7 @@ def front(c: dict, site: str, at: str) -> str:
 def zips(c: dict, site: str, at: str) -> str:
     """The list of every zip for a month."""
     k, page = Copy(c, site, at), c["ui"]["front"]
-    k.add(f'{c["headline"]} {c["lead"]}')
+    k.add(f'{c["headline"]} {c["lead"]}', c["today"])
     for group in c["groups"]:
         k.group(group["label"], group["rows"], group["note"])
     return k.text(k.t["title"]["zips"].format(month=c["edition"]),

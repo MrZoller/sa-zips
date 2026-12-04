@@ -164,6 +164,7 @@ WHEN = {
     "small.calls.few": "Calls average under 30 a month too.",
     "dates.records": "On every page.",
     "dates.changes": "On every page, after the line above.",
+    "dates.today": "Under each button that opens the city's records, on a brief and a receipt, and once at the top of the list of every zip.",
 }
 WHEN.update({
     "receipt.headline.flagged": "At the top of every receipt.",
@@ -615,6 +616,7 @@ def examples(words: sentences.Words) -> dict:
         keep(line, months.name(offenses.last))
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
+    keep(sentences.today(words, PULLED), months.name(offenses.last))
     # The corrections log: one entry for each revision note pinned beside the tables. None is pinned yet, because no
     # pull has replaced another, so its sentences are listed as not needed yet. Pin the first real one when it comes.
     for entry in reversed(corrections.read(REVISIONS)):

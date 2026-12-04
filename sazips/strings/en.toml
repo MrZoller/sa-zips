@@ -34,6 +34,10 @@ span_year = "{first_month} {first_day} to {last_month} {last_day}, {year}"
 span = "{first} to {last}"
 records = "Records through {last_day}, as pulled from the city's files on {pulled}."
 changes = "If the city later changes a number shown here, the corrections log says so."
+# Under whatever opens the city's records: a button on a brief or a receipt, and the links on the list of every zip.
+# The city shows its records as they are that day, and a page counts them as they were on the day of its pull. The
+# owner's words of December 4, 2026, after a button that said 798 opened 795: the city had changed three records.
+today = "The city shows its records as they are today. This page counts them as they were on {pulled}, so the two counts can differ."
 
 # Against the same month a year earlier.
 [change]

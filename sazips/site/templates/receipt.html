@@ -74,8 +74,10 @@
 <div class="group kicker"><span>{{ ui.receipt.source }}</span><span class="rule"></span></div>
 <p class="body">{{ source.credit }}</p>
 <a class="button" href="{{ source.table or source.records }}">{{ source.open }}</a>
-{% if source.table %}<a class="text-link start raw" href="{{ source.records }}">{{ ui.records.raw }}</a>
+{% if source.table %}<p class="caption">{{ today }}</p>
+<a class="text-link start raw" href="{{ source.records }}">{{ ui.records.raw }}</a>
 {% else %}<p class="caption">{{ ui.records.calls }}</p>
+<p class="caption">{{ today }}</p>
 {% endif %}<a class="text-link" href="{{ source.dataset }}">{{ ui.receipt.dataset }}</a>
 </section>
 

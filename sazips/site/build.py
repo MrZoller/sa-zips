@@ -458,6 +458,8 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
         # Reported crime's button opens the city's own table, and the query the count is checked by is the link under
         # it. Calls have no table that can be set to a month: their button opens the query, and a line says what opens.
         "source": {"credit": said["source"].text, "open": said["open"].text, "records": records, "table": table, "dataset": dataset},
+        # What opens is the city's records as they are that day, and the page says so under the button.
+        "today": said["today"].text,
         "mind": [line.text for line in said["mind"]],
         "look": {"lead": look["lead"].text, "who": look["who"].text, "ai": look["copy"].text, "lookup": LOOKUP, "dashboard": DASHBOARD,
                  "saffe": [{"href": SUBSTATION + SUBSTATIONS[area], "label": label} for area, label in look["saffe"]]},
@@ -767,6 +769,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         "marks": [{"swatch": "high", "label": page["status"]["high"]}, {"swatch": "low", "label": page["status"]["low"]},
                   {"swatch": "ink", "label": page["marks"]["other"]}, {"swatch": "ring", "label": page["status"]["few"]}],
         "read": [" ".join(line.text for line in group) for group in said["read"]], "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+        "today": sentences.today(words, pulled).text,       # under each of the two buttons that open the city's records
         "text": sentences.brief_text(words, b, said, address, last_day, pulled, {**whole, "kinds": whole_kinds}),
         "text_href": f"../{month}.txt",
         # The data file beside the page: the same figures as numbers, for a program (sazips/site/data.py).
@@ -1151,6 +1154,7 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
         "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{all_zips_address(month)}"},
         "groups": [group for group in groups if group["rows"]], "bar_caption": front["bar_caption"].format(month=name),
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)], "source": ui["zips"]["source"],
+        "today": sentences.today(words, pulled).text,       # once, for every row's link to the city's records
         "text_href": f"{root}{all_zips_address(month)}.txt",
         "cite": sentences.cite(words, "zips", f"{SITE}/{all_zips_address(month)}", month),
         "data": data_module.every_zip(words, said, data_rows, {name: note for name, (_, _, note) in zip(named, parts) if note},

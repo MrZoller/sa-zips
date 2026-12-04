@@ -7,7 +7,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
 - The receipt for a zip's calls, and the one for each flagged kind of call, are run for those two zips as well. Other zips need sentences of theirs that these two do not: the spec says how often ("The receipt for a zip's calls", "The receipt for a kind of call").
-- 245 of the 347 sentences have been needed so far. The rest are marked "not needed yet".
+- 246 of the 348 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -2188,6 +2188,12 @@ October 2026: Records through October 31, 2026, as pulled from the city's files 
 > If the city later changes a number shown here, the corrections log says so.
 
 October 2026: If the city later changes a number shown here, the corrections log says so.
+
+**Under each button that opens the city's records, on a brief and a receipt, and once at the top of the list of every zip.** `dates.today`
+
+> The city shows its records as they are today. This page counts them as they were on {pulled}, so the two counts can differ.
+
+October 2026: The city shows its records as they are today. This page counts them as they were on November 25, 2026, so the two counts can differ.
 
 ## Building blocks
 

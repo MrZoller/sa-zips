@@ -74,6 +74,7 @@
 {% if crime.years_said %}<p class="body">{{ crime.years_said }}</p>
 {% endif %}<p class="caption">{{ ui.brief.crime.caveat }}</p>
 {% if crime.records %}<a class="button" href="{{ crime.records.href }}">{{ crime.records.label }}</a>
+<p class="caption">{{ today }}</p>
 <a class="text-link start raw" href="{{ crime.records.raw }}">{{ ui.records.raw }}</a>
 {% endif %}</section>
 
@@ -100,6 +101,7 @@
 {% endif %}{% if part.note %}<p class="caption">{{ part.note }}</p>
 {% endif %}{% endfor %}{% if calls.records %}<a class="button outline" href="{{ calls.records.href }}">{{ calls.records.label }}</a>
 <p class="caption">{{ ui.records.calls }}</p>
+<p class="caption">{{ today }}</p>
 {% endif %}</section>
 
 <section class="section">

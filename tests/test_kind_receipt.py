@@ -370,7 +370,8 @@ class TheCopyAsText(unittest.TestCase):
             "Keep in mind: A call is a request for police, not a confirmed crime. Fewer calls of one kind can mean less of it happening, fewer people calling, "
             "or the city filing such calls under another kind. These figures cannot tell which. If the city later changes these records, this receipt changes with them, "
             "and the corrections log says so. This is not a ranking. Each zip is compared only with its own past.",
-            "SAPD Calls for Service, Open Data SA, City of San Antonio. License CC BY. Records through September 30, 2026, as pulled from the city's files on November 24, 2026.",
+            "SAPD Calls for Service, Open Data SA, City of San Antonio. License CC BY. Records through September 30, 2026, as pulled from the city's files on November 24, 2026. "
+            "The city shows its records as they are today. This page counts them as they were on November 24, 2026, so the two counts can differ.",
             "",
             "How to cite: SA Zips, zip 78213, police calls, Shots fired or heard, September 2026, https://sazips.com/78213/2026-09/calls/shot-fired-heard. "
             "Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.",

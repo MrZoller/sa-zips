@@ -449,6 +449,8 @@ The same three steps apply to every string added later. This is not a native rea
 - Layouts leave slack, because Spanish runs longer than English.
 - Numbers keep U.S. formatting in both languages.
 
+This relies on templated summary sentences, which were chosen on November 25, 2026. The check above runs once for each string, not every month.
+
 ### A site of its own
 
 Chosen December 4, 2026. Until then this section put the Spanish pages under /es/ on the one site.
@@ -474,8 +476,6 @@ The owner chose the first: it costs nothing and moves nothing that is built. Its
 - **Room.** The Spanish site holds what the English one does, so each is 9,287 files at 33 editions and gains about 279 a month: about three years before either reaches 20,000. What to do then is the owner's choice then: a paid plan, fewer files, or the move to Workers.
 
 **Not built, and not settled.** The Español link on every page still points under `/es/` on the English site, where it opens the not-found page. It changes when the Spanish site is built and not before, so that no page links a host that does not answer. How a preview of one site finds the preview of the other, which has a different address at the host, is settled when the Spanish site is built. Pointing es.sazips.com at the Spanish project is the owner's, as the domain's other records were.
-
-This relies on templated summary sentences, which were chosen on November 25, 2026. The check above runs once for each string, not every month.
 
 ## Agent access
 
@@ -839,7 +839,7 @@ Built December 3, 2026. A page's link to the city's records opened the city's qu
 - **A copy as text and a data file give the query,** for both files. A program can read the query's answer. The table is drawn by a script on the city's page.
 - **The table's address names every day,** because the table takes one value at a time and no range: about 950 characters for a month and 1,700 for two (`build.table_address`).
 - **Tried against the city's site on December 3, 2026.** One month and two, for one zip and for the whole city: the table's count was the query's each time, 409, 795 and 20,922. Then four links were followed from pages built that day, a brief's, a receipt's and two rows of the list: 170, 795, 81 and 3, and the query counted the same each time.
-- **The table shows the city's count as it is that day.** The page's count is from its pull. On December 3 the city's table held 170 offenses for 78213 in October, and the brief, pulled November 29, says 171. The dates line on every page says which pull its figures are from, and the next pull brings the page in line.
+- **The table shows the city's count as it is that day.** The page's count is from its pull. On December 3 the city's table held 170 offenses for 78213 in October, and the brief, pulled November 29, says 171. The dates line on every page says which pull its figures are from, and the next pull brings the page in line. Since December 4, 2026 a line under the button says so ("The city's count today", below).
 - **One more thing that can break.** The table is a view of the file, and the city names it by an id (`build.OFFENSES_TABLE`). If the city rebuilds the view, these links open nothing until the id is changed here. The query is the city's documented service and does not depend on it. Since December 4, 2026 the daily watch asks the city's service for the table by that id, once a day, and opens an issue for the owner when the city has no table by it or the id names a table of another file (`watch/README.md`, "The city's table"). A refusal or a failure of the service is not taken for a missing table. Nothing is recorded for the check: the watch's record holds counts and nothing else. The watch keeps its own copy of the id, and a test holds the two together.
 - **New words:** the link and the line, under `ui.records`. Each was the owner's to approve, with the pull request that added them.
 - **Held by tests.** Twelve new tests hold the table's address to the days the query asks for, and each page's links. Thirty ways of breaking the code were tried in a scratch clone, and a test caught each.
@@ -847,6 +847,21 @@ Built December 3, 2026. A page's link to the city's records opened the city's qu
 - **The mockups and screens were changed with it:** both briefs and the receipt. The built pages are the same height as their mockups, 8,469, 7,664 and 3,431 px at 390 px wide, and nothing scrolls sideways at 320.
 
 **The viewer, not built.** The city's service lets a page on another site read its answers, checked the same day, so a page of the site's own could ask for the records in the reader's browser and draw them as a table, for calls as well. It would change three things, and each is the owner's to decide: the site would show single offenses and calls, where it shows counts today; a page would ask a third party, which no page does; and the site's code would stand between the reader and the records. It is a larger build than any since the receipts. He may take it up later.
+
+**The city's count today.** Added December 4, 2026. That day the owner pressed the button on 78216's receipt on the preview. It said "Open these 798 records at the city", and the city's table showed 795.
+
+- **Both counts were right.** The preview was built from the pull of November 30, when the city held 387 offenses for 78216 in September and 411 in October, and the daily watch's record held those two counts through December 2. On December 3 the city posted November's offenses and changed earlier months with them (The road to Version 1, "The first refresh"): 78216 lost one offense in September and two in October. The table shows the city's records as they are that day.
+- **Nothing at the button said so.** The line that dates the records sits above the button on a receipt, and "Keep in mind" says the city can change them, but a reader who met two counts had to work out why. On December 4, 40 of the 61 October briefs opened a count other than the one on their button.
+- **Three ways were set out, and he chose the first:** a line that gives both days; a line that says what a difference means; or no line, and no count on the button. The second reads oddly under a calls button, where the raw data shows no count. The third leaves a reader who counts with a difference and no reason for it.
+- **The line:** "The city shows its records as they are today. This page counts them as they were on November 30, 2026, so the two counts can differ." It says no more than that: not which count is right, and not why the city changed a record. It names no count, so one wording serves every page, the 50 buttons that open a single record among them.
+- **Where.** Under each button that opens the city's records. Under reported crime's it comes before the link to the raw data. Under a calls button it comes after the line that says what opens. A brief has it under each of its two buttons, and every receipt under its one. The list of every zip says it once, at the top, for every row's link. A count with nothing to open has no button and no line.
+- **In each copy as text,** after the line that dates the records: a brief's, a receipt's and the list's. An agent that asks the city for the records itself meets the same two counts.
+- **Not in a data file.** The file gives the day of the pull as a date, under `pulled`, which a program can compare. Its shape is as the owner chose it.
+- **Not on the front page, the methods page, the questions page, the About page or the corrections log.** None opens the city's records.
+- **New words:** the line, `dates.today` in the strings file, in the owner's choice of wording.
+- **Held by tests.** Nine new tests hold the line to each page and each copy, with the day the page itself gives for its pull. Seventeen ways of breaking it were tried in a scratch clone, and a test caught each.
+- **Read over every edition.** A script read every page, copy and data file of a full build. All 4,936 buttons that open the city's records have the line under them, in its place: 3,958 on the 2,013 briefs and 978 on the receipts, 1,989 of them under a button that opens the table and 2,947 under one that opens the query. Fifty are under a button for one record. The 68 briefs with no offense that month have no button for reported crime and no line for it. Each of the 33 lists says it once. The 3,024 copies as text of those pages say it once, the other 38 text files do not, and no data file does. Then 157 pages were opened at 320, 360 and 390 px wide: the line takes three or four lines of type, sits 12 to 14 px from what is above and below it, and nowhere runs past the edge. It adds no file: the site is 9,287 files and 263 MB.
+- **The mockups and screens were changed with it:** both briefs and the receipt. The built pages are the same height as their mockups, 8,623, 7,818 and 3,506 px at 390 px wide, and nothing scrolls sideways at 320.
 
 ### The call tables
 
@@ -1626,6 +1641,13 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 The owner's along the way: sending the note to the city; which zips get a brief; the 988 question; and pointing es.sazips.com at the Spanish site once it is built. The Cloudflare account, its storage, the domain's records and the mailbox for contact@sazips.com were the owner's too, and he set them up on November 30, 2026. The About page is small and can be built at any point. Per-resident rates and the named sides of town stay in later versions.
 
 **What the quiet period is for, and what a replay cannot show.** The site can go live as soon as step 2 is done: the quiet period only holds back sharing it widely. It tests one thing, whether a flag the site publishes still holds after the city revises the month. Replaying past months tests the build, and step 1 does that. It cannot test revisions, because only today's copy of the city's files exists: nobody kept what they said three months ago. The daily watch has kept that record since November 25, 2026. In its first four days no count moved in either file. The calls file was last changed on November 4 and the offenses file is stamped November 1 inside, so the city seems to refresh both early in the month. The first evidence comes when November is posted: whether October and the months before it change with it. Two or three such refreshes are what the quiet period waits for, and how many is the owner's call once the first one is in.
+
+**The first refresh.** The city posted November's offenses on December 3, 2026, and the daily watch recorded what moved with them in the months already on file: 82 counts in 48 zips, 73 of them down and 9 up, 131 fewer offenses in all. Half were October's, 41 zips and 97 fewer offenses, and the rest reach back to April 2023. The largest was ten: 78201 in October, from 336 to 326. Every edition was judged again from the watch's counts of December 2 and of December 3. Of the 33 editions' readings, two move:
+
+- **January 2026, 78250: from below its usual range to unusually low.** Its January count did not change. Its December 2025 count went from 165 to 164, and the rule's line for well below that zip's average is 164.04. At 165 December was outside its range and short of that line. At 164 it is past it, which makes two months running. One record, a year old, adds a flag to January's edition.
+- **October 2026, 78229: from inside its usual range to below it,** at 304 against a usual 308 to 343, down from 311. Not a flag.
+
+October's three flags hold, 78216, 78235 and 78240, each with a count one to three lower, and the city's total goes from 10,593 to 10,496 and stays inside its usual range. No flag the site has shown stops being one. The calls file had not been refreshed by December 4. The site's pages keep the counts of their pull until the next pull is merged, and the corrections log lists the change then, 78250's new flag first. How many such refreshes the quiet period waits for is still the owner's call.
 
 ## Open questions
 
