@@ -149,7 +149,8 @@ class ThePage(unittest.TestCase):
     def test_the_build_writes_it_beside_the_briefs(self):
         with tempfile.TemporaryDirectory() as out:
             written = build.build_questions(TABLES, MONTH, PULLED, out, BRIEFED)
-            self.assertEqual([path.relative_to(out).as_posix() for path in written], ["questions/index.html"])
+            # The page, and its copy as plain text beside it (tests/test_copies.py).
+            self.assertEqual([path.relative_to(out).as_posix() for path in written], ["questions/index.html", "questions.txt"])
             self.assertEqual(written[0].read_text(), build.render_questions(PAGE))
 
 

@@ -1940,6 +1940,39 @@ text = "The page points you to the city, which keeps the records."
 current = "How current this is"
 source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau."
 
+# ---------------------------------------------------------------- the copy as plain text of a page
+# Beside every page that is not a brief or a receipt sits its copy as plain text (sazips/site/copies.py): the page's
+# own words in the page's own order, every list whole, each link's address after its label. These are the only words
+# a copy adds: its title, its last line, and what names a zip's brief in a row of a list. The rest is the punctuation
+# that sets a label before what it labels, kept here so that another language can set its own.
+[ui.copy]
+address = "This page: {address}"
+brief = "Its brief: {address}"
+link = "{label}: {address}"
+entry = "{term}: {text}"
+# A row of a list of zips: "78235, South patrol area: 82 offenses. Usual range 22 to 62." A zip too few to judge has
+# its usual range in place of a sentence: "78288, Northwest patrol area: 3 offenses (usual 1 to 9)."
+where = "{zip}, {area}"
+counted = "{offenses}. {note}"
+counted_few = "{offenses} ({note})."
+# A row of a table of names, under the table's own two headings: "Theft | Larceny/Theft Offenses".
+pair = "{says} | {city}"
+# What a worked example on the methods page is headed: "78216, Unusually low".
+example = "{zip}, {status}"
+question = "{number}. {question}"
+# A reading that changed, in the corrections log: "78201: Reported crime, October 2026. Published 336, Inside its
+# usual range, usual 290 to 360. Now 326, ..."
+verdict = "{who}: {what}. {published}. {now}."
+side = "{label} {count}, {status}, {usual}"
+
+[ui.copy.title]
+front = "SA Zips front page · {month}"
+zips = "SA Zips list of every zip · {month}"
+methods = "SA Zips methods"
+questions = "SA Zips questions and answers"
+about = "About SA Zips"
+corrections = "SA Zips corrections log"
+
 # ---------------------------------------------------------------- the not-found page
 # What a reader sees at an address the site has no page for: a mistyped address, a zip with no brief typed into the
 # front page's box, a month the site does not have. The page cannot know which, so it says no more than that, and it
