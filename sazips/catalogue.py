@@ -31,7 +31,7 @@ BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.sp
           "brief.kinds.item.", "brief.kinds.counted.", "brief.kinds.flagged.", "brief.kinds.rest.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.", "receipt.calls.text.", "receipt.calls.count.", "receipt.kind.text.", "receipt.city.text.",
           "names.", "places.", "look.who.saffe", "brief.text.", "data.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.", "brief.reported.offenses.",
           "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before", "brief.map.rest.",
-          "card.counted.", "card.reading.", "card.title.city", "card.picture")
+          "card.counted.", "card.reading.", "card.title.city", "card.picture", "front.zip.list")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
 CALL_TABLES = FIXTURES / "calls-2026-11-25"
 AREAS = FIXTURES / "areas-2026-11-25" / "areas.csv"
@@ -48,6 +48,7 @@ SECTIONS = [
     ("front.row.inside.", "The list of every zip: a zip inside its range"),
     ("front.outside.", "Front page: the note over those zips"),
     ("front.rest.", "Front page: everything else"),
+    ("front.zip.", "Front page: the zip box, for a zip with no brief"),
     ("front.map.", "Front page: the map, in words"),
     ("front.bars.", "Front page: the small chart, in words"),
     ("receipt.city.", "Receipt for the whole city: the lines that speak of the city"),
@@ -167,6 +168,9 @@ WHEN = {
     "dates.records": "On every page.",
     "dates.changes": "On every page, after the line above.",
     "dates.today": "Under each button that opens the city's records, on a brief and a receipt, and once at the top of the list of every zip.",
+    "front.zip.no_map": "Under the zip box, when the zip typed has an offense on file and no map, so no brief. The last words link the month's list of every zip.",
+    "front.zip.calls_only": "Under the zip box, when the zip typed has calls on file and no offense.",
+    "front.zip.nothing": "Under the zip box, when the city's files hold nothing for the zip typed.",
     "card.title.brief": "The title of the card a shared link to a brief shows: the zip's reported crime that month.",
     "card.title.receipt": "The title of the card a shared link to a receipt shows: what was flagged. The whole city's names the city.",
     "card.title.front": "The title of the card a shared link to a month's front page shows: the month, then the page's headline.",
@@ -490,6 +494,13 @@ def examples(words: sentences.Words) -> dict:
             else:
                 keep(value, label)
         keep(sentences.card_front(words, month, sentences.front_page(words, crime)["headline"].text), label)
+        # The zip box's three answers, for a zip of each kind: the first with offenses and no map, the first with only
+        # calls, and one the city's files hold nothing for.
+        mapped = set(maps.load_shapes()["zips"])
+        for why, zips in ((sentences.NO_MAP, sorted(set(crime.zips) - mapped)), (sentences.CALLS_ONLY, sorted(set(called.zips) - set(crime.zips) - mapped)),
+                          (sentences.NOTHING, ["78148"])):
+            if zips:
+                keep(sentences.zip_answer(words, why, zips[0]), f"a reader types {zips[0]}, {label}")
         for zip_code, verdict in sorted(crime.zips.items()):   # the list of every zip: its row for a zip inside its range
             if verdict.status == rules.INSIDE:
                 keep(sentences.inside_row(words, verdict), f"{zip_code}, {label}")

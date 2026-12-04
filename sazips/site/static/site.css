@@ -62,6 +62,10 @@ input::placeholder { color: var(--ink-soft); opacity: 1; }
 /* The month picker needs 119px for "September 2026", the longest it shows, and beside the zip box it has that only from
    390px wide. On a narrower phone the two stack, each the full width, so no month is cut short. */
 @media (max-width: 389px) { .controls { grid-template-columns: minmax(0, 1fr); } }
+/* What the zip box says to a reader who types a zip with no brief: under both controls, in the caption's voice. */
+.zip-answer { margin: 0; }
+/* Its link sits in a line of words: room to tap it is added above and below, and taken back from the line. */
+.zip-answer a { text-decoration: underline; display: inline-block; padding: 12px 0; margin: -12px 0; }
 
 /* Map */
 .map { margin: 0; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--ink); padding-top: 14px; }

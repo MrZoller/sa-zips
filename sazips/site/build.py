@@ -15,6 +15,7 @@ and this module lays them out with a template. It needs Jinja2.
 from __future__ import annotations
 
 import argparse
+import html
 import re
 import shutil
 import sys
@@ -279,7 +280,7 @@ def postmark(month: str, logo: Path) -> str:
 
 
 def front_context(counts, areas: dict, month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../",
-                  map_src: str = "map.svg", briefed=None, editions=None) -> dict:
+                  map_src: str = "map.svg", briefed=None, editions=None, called=None) -> dict:
     """Everything the front page's template is given. `root` is the way from the page to the top of the site.
 
     `editions` names every edition the site has, for the month picker. Without it the picker lists the months the counts
@@ -289,6 +290,9 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
     `briefed` names every zip the site has a brief for, when that is not every zip: a row that would open a brief is a
     link only for one of them, as a bordering zip's name is on a brief's map. A flagged zip's row opens its receipt,
     which every flagged zip has.
+
+    The page answers a reader who types a zip that has no brief (`no_brief`). `called` names every zip with a call on
+    file, which it needs to tell a zip with calls and no offenses from one the city's files hold nothing for.
     """
     ed = edition.build(counts, month)
     said = sentences.front_page(words, ed)
@@ -371,6 +375,8 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         # The list of every zip. In a month with no flag the box above is the link to it. In a month with a flag the
         # box opens a receipt, so the link goes under "Everything else", in the same words.
         "all_zips": all_zips_link(words, len(ed.judged), month, root) if lead else None,
+        # The zip box: what it says, without leaving the page, to a reader who types a zip that has no brief.
+        "no_brief": no_brief(words, ed, month, root, shapes["zips"], briefed, called),
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{month}.txt",
         "cite": sentences.cite(words, "front", f"{SITE}/{front_address(month).rstrip('/')}", month),      # how to cite it, in both copies
@@ -400,6 +406,31 @@ def credit(words: sentences.Words, root: str, linked: bool = True) -> Markup:
     site = words.raw("ui.site")
     name = Markup('<a href="{}">{}</a>').format(root + ABOUT, site["maker"]) if linked else site["maker"]
     return Markup(escape(site["credit"])).format(maker=name)
+
+
+def no_brief(words: sentences.Words, ed, month: str, root: str, mapped, briefed, called) -> dict:
+    """What the front page's zip box needs to answer a reader who types a zip with no brief: the zips it sends on to
+    a brief, the zips it answers in place, and the answers, each a sentence with a gap for what was typed.
+
+    A zip gets a brief when the site has a map of it (`mapped`), so every such zip is sent on, with any other the site
+    was told has a brief (`briefed`). Why another has none goes by what the city's files hold. With an offense on file
+    it has a row in the list of every zip, and no brief because no map of it can be drawn. With calls on file and no
+    offense, a brief would have nothing to say of reported crime. With neither, San Antonio police have nothing on file
+    there. `called` names every zip with a call on file: not told it, the box answers only the first kind and sends
+    the rest on, as it always did, because it cannot say the files hold nothing."""
+    on = set(mapped) | set(briefed or ())
+    listed = sorted(set(ed.zips) - on)                                   # an offense on file: a row in the list of every zip
+    only_calls = None if called is None else sorted(set(called) - set(ed.zips) - on)
+    gap = '<span class="typed"></span>'                                  # the script writes the zip the reader typed here
+    link = f'<a href="{html.escape(root + all_zips_address(month))}">{html.escape(words.raw("front.zip.list"))}</a>'
+
+    def said(why: str) -> str:
+        line = html.escape(sentences.zip_answer(words, why, "\x00", "\x01").text)
+        return line.replace("\x00", gap).replace("\x01", link)
+
+    answers = [sentences.NO_MAP] + ([sentences.CALLS_ONLY, sentences.NOTHING] if only_calls is not None else [])
+    return {"briefs": " ".join(sorted(on)), "offenses": " ".join(listed), "calls": None if only_calls is None else " ".join(only_calls),
+            "answers": [{"why": why.replace("_", "-"), "said": said(why)} for why in answers]}
 
 
 def card(words: sentences.Words, title: str, description: str, address: str) -> dict:
@@ -1246,7 +1277,7 @@ def render_front(context: dict) -> str:
 
 def build_front(counts_path, areas_path, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO,
                 fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None, briefed=None, editions=None,
-                revisions=None, city_types_path=None, by_hand=None) -> list:
+                revisions=None, city_types_path=None, by_hand=None, calls_path=None) -> list:
     """Write a month's front page, its map and the site's shared files under `out`. Returns the files written.
 
     With a table of counts by type, a receipt is written for each flagged zip as well, and one for the whole city in a
@@ -1254,9 +1285,14 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
     up from the table by type when it holds every zip. `briefed` names every zip the site has a brief for, when that is
     not every zip: a row opens a brief only for one of them. `revisions` is the folder of revision notes the corrections
     log is written from, and `by_hand` the folder of its entries written by hand, when they are not the checkout's own.
+    `calls_path` is the table of calls by zip and month: with it the zip box can tell a zip with calls and no offenses
+    from one the city's files hold nothing for.
     """
     out = Path(out)
     counts, areas, words = counts_module.load(counts_path), areas_module.load(areas_path), sentences.Words.load(language)
+    # Every zip with a call on file up to this edition's month, for the zip box.
+    called = None if calls_path is None else {zip_code for zip_code, series in counts_module.load(calls_path).by_zip.items()
+                                              if any(count and m <= month for m, count in series.items())}
     written = []
 
     def write(path: Path, text: str):
@@ -1264,7 +1300,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         path.write_text(text, encoding="utf-8")
         written.append(path)
 
-    context = front_context(counts, areas, month, pulled, words, logo, briefed=briefed, editions=editions)
+    context = front_context(counts, areas, month, pulled, words, logo, briefed=briefed, editions=editions, called=called)
     write(out / month / "map.svg", context["map"]["svg"])
     write(out / month / "index.html", render_front(context))
     # Each page that follows has its copy as plain text beside it, as a brief and a receipt do (sazips/site/copies.py).
@@ -1292,7 +1328,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
             write(out / f"{city_receipt_address(month)}.json", data_module.dumps(receipt["data"]))
     if latest:   # the newest edition is also the site's first page
         write(out / "index.html", render_front(front_context(counts, areas, month, pulled, words, logo, root="", map_src=f"{month}/map.svg",
-                                                             briefed=briefed, editions=editions)))
+                                                             briefed=briefed, editions=editions, called=called)))
         # And the site gets its not-found page with it. A site uploaded without one has every wrong address answered
         # with the first page, as if the address were right.
         write(out / NOT_FOUND, render_not_found(not_found_context(month, pulled, words, logo)))
@@ -1404,7 +1440,7 @@ def main(argv=None) -> int:
                               fonts=Path(args.fonts) if args.fonts else None, latest=args.latest,
                               types_path=args.types, reports_path=args.reports, briefed=args.has_brief or args.briefs or None,
                               editions=args.editions or None, revisions=args.revisions, city_types_path=args.city_types,
-                              by_hand=args.entries)
+                              by_hand=args.entries, calls_path=args.calls)
         if given:
             tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
                                  args.city_types, args.city_waits)

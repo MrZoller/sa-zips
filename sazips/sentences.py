@@ -192,6 +192,17 @@ def counted(words: Words, city_name: str, count: int) -> str:
     return forms["one" if count == 1 else "many"].format(count=words.number(count), name=named["said"])
 
 
+# --------------------------------------------------------------------- the zip box, for a zip with no brief
+
+NO_MAP, CALLS_ONLY, NOTHING = "no_map", "calls_only", "nothing"      # why a zip has no brief, by what the city's files hold
+
+
+def zip_answer(words: Words, why: str, zip_code: str, listed: str | None = None) -> Line:
+    """What the front page says under its zip box for a zip with no brief. `zip_code` is what the reader typed, and
+    `listed` what stands for the link to the list of every zip: its own words, when nothing else is handed in."""
+    return words.line(f"front.zip.{why}", zip=zip_code, list=words.raw("front.zip.list") if listed is None else listed)
+
+
 # --------------------------------------------------------------------- a shared link's preview card
 
 def calls_line(words: Words, v: rules.Verdict) -> str:
