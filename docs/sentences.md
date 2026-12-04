@@ -2304,7 +2304,13 @@ Parts that the sentences above are filled with.
 - `brief.text.source`: SAPD Calls for Service and SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. {records}
 - `brief.text.address`: This brief: {address}
 - `brief.text.receipt`: How we know: {address}
-- `brief.data.cite`: SA Zips, zip {zip}, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.
+- `data.cite.brief`: SA Zips, zip {zip}, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.
+- `data.cite.front`: SA Zips, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.
+- `data.cite.zips`: SA Zips, every zip, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.
+- `data.cite.receipt.zip`: SA Zips, zip {zip}, reported crime, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.
+- `data.cite.receipt.calls`: SA Zips, zip {zip}, police calls, {month}, {address}. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.
+- `data.cite.receipt.kind`: SA Zips, zip {zip}, police calls, {kind}, {month}, {address}. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.
+- `data.cite.receipt.city`: SA Zips, the whole city, reported crime, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.
 - `receipt.count.one`: 1 offense
 - `receipt.count.other`: {count} offenses
 - `receipt.calls.count.one`: 1 call

@@ -466,6 +466,7 @@ def receipt(words: Words, zip_code: str, v: rules.Verdict, series: dict, first: 
         "types_label": words.line("receipt.types.label", month=month),
         "types": [{"name": words.offense(name)["label"], "usual": usual_said(words, t.this),
                    "count": words.number(t.this.count)} for name, t in judged],
+        "judged": judged,       # the same types in the same order, each by the city's name with its verdict: for the data file
         "listed": words.line("receipt.types.listed") if judged else None,
         "drove": drove(words, v, types),
         "counted": counted,
@@ -550,6 +551,8 @@ def receipt_calls(words: Words, zip_code: str, v: rules.Verdict, series: dict, f
         "small": words.line(f"receipt.calls.small.{side}") if v.small else None,
         "types_label": words.line("receipt.calls.kinds.label", month=month),
         "types": [row(kind) for kind in people], "officers": [row(kind) for kind in officers],
+        # The same kinds in the same order, each by the city's name with its verdict: for the data file.
+        "judged": [(kind.name, kind.verdict) for kind in people], "judged_officers": [(kind.name, kind.verdict) for kind in officers],
         "outside": kinds(words, [(kind.name, kind.verdict) for kind in listed.judged]) if people else None,
         "listed": words.line("receipt.calls.kinds.listed") if people or officers else None,
         "drove": drove,
@@ -648,12 +651,9 @@ def report_mail(words: Words, zip_code: str | None, month: str, claim: str, addr
     return [words.line(f"receipt.city.report_mail.{key}" if key in city else f"receipt.report_mail.{key}", **told) for key in ("subject", *MAIL)]
 
 
-def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dict, address: str, calls: bool = False, kind: str | None = None) -> str:
-    """The receipt as plain text: what its copy button copies, and the file beside the page. With `calls` it is the
-    receipt for a zip's calls, which words four of its lines for calls and lists the kinds police start apart. With
-    `kind`, the site's name for one kind of call, it is that kind's receipt: the one for calls, with its own first line
-    and rule, no list, and its per-day figures to the decimals the receipt says (`said["places"]`). With no zip it is
-    the whole city's: its own first line and rule, and its own word on rankings."""
+def receipt_words(words: Words, zip_code: str | None, calls: bool = False, kind: str | None = None) -> dict:
+    """The fixed words of a receipt's two copies, its copy as text and its data file: the receipt's for reported crime,
+    with the lines worded for calls, for one kind of call, and for the whole city, which has no zip, laid over them."""
     t = words.raw("receipt.text")
     if calls or kind:
         t = {**t, **words.raw("receipt.calls.text")}
@@ -661,6 +661,16 @@ def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dic
         t = {**t, **words.raw("receipt.kind.text")}
     if zip_code is None:
         t = {**t, **words.raw("receipt.city.text")}
+    return t
+
+
+def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dict, address: str, calls: bool = False, kind: str | None = None) -> str:
+    """The receipt as plain text: what its copy button copies, and the file beside the page. With `calls` it is the
+    receipt for a zip's calls, which words four of its lines for calls and lists the kinds police start apart. With
+    `kind`, the site's name for one kind of call, it is that kind's receipt: the one for calls, with its own first line
+    and rule, no list, and its per-day figures to the decimals the receipt says (`said["places"]`). With no zip it is
+    the whole city's: its own first line and rule, and its own word on rankings."""
+    t = receipt_words(words, zip_code, calls, kind)
     places = said.get("places", 1)
     months_line = t["months"].format(items=words.raw("lists.comma").join(
         t["month"].format(month=words.month_year(m, short=True), rate=rate(Fraction(n, months.days_in(m)), places)) for m, n in v.baseline))
