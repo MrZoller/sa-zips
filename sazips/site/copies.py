@@ -64,8 +64,9 @@ class Copy:
         self.add(self.entry(label, len(rows)), note, *[self.zip_row(row) for row in rows])
 
     def text(self, title: str, *foot) -> str:
-        """The whole copy: the title, the sections, the lines every page ends on, and the page's address."""
-        blocks = [[title], *self.sections, [line for line in foot if line], [self.t["address"].format(address=f"{self.site}/{self.at}")]]
+        """The whole copy: the title, the sections, the lines every page ends on, how to cite the page, and its address."""
+        blocks = [[title], *self.sections, [line for line in foot if line],
+                  [self.t["cite"].format(cite=self.c["cite"]), self.t["address"].format(address=f"{self.site}/{self.at}")]]
         return "\n\n".join("\n".join(str(line) for line in block) for block in blocks if block) + "\n"
 
 
@@ -96,6 +97,15 @@ def zips(c: dict, site: str, at: str) -> str:
                   k.entry(page["read"], " ".join(page["read_lines"])), " ".join(c["dates"]), c["source"])
 
 
+def readings(k: Copy, c: dict) -> list:
+    """What each reading means, in the methods page's own entries: its copy has them, and so has the index for agents."""
+    page, judged = c["page"]["judged"], c["judged"]
+    return [*k.entries([judged["range"], judged["inside"]]), k.entry(page["outside"], judged["outside"]),
+            # On the page the two labels share one line of words. Here each label carries it.
+            k.entry(page["high"], page["flagged"]), k.entry(page["low"], page["flagged"]),
+            k.entry(page["few"], f'{judged["few"]} {page["each"]}')]
+
+
 def methods(c: dict, site: str, at: str) -> str:
     """The methods page, with every name in its two tables."""
     k, page, judged = Copy(c, site, at), c["page"], c["judged"]
@@ -103,11 +113,7 @@ def methods(c: dict, site: str, at: str) -> str:
     k.add(f'{page["headline"]} {page["lead"]}')
     k.add(page["data"]["heading"], page["data"]["intro"], *k.entries(c["data"]["entries"]), page["data"]["after"], *[k.link(link) for link in c["data"]["links"]])
     k.add(page["counted"]["heading"], *k.entries(c["counted"]))
-    k.add(page["judged"]["heading"], page["judged"]["intro"], *k.entries([judged["range"], judged["inside"]]),
-          k.entry(page["judged"]["outside"], judged["outside"]),
-          # On the page the two labels share one line of words. Here each label carries it.
-          k.entry(page["judged"]["high"], page["judged"]["flagged"]), k.entry(page["judged"]["low"], page["judged"]["flagged"]),
-          k.entry(page["judged"]["few"], f'{judged["few"]} {page["judged"]["each"]}'))
+    k.add(page["judged"]["heading"], page["judged"]["intro"], *readings(k, c))
     if judged["examples"]:
         k.add(judged["examples_heading"], *[" ".join([k.entry(k.t["example"].format(zip=example["zip"], status=example["status"]["label"]), example["said"]),
                                                       *([k.link(example["link"])] if example["link"] else [])]) for example in judged["examples"]])
@@ -166,3 +172,31 @@ def corrections(c: dict, site: str, at: str) -> str:
                   k.link(e["data"]) if e["data"] else None)
     k.add(page["works"]["heading"], *k.entries(c["works"]), *[k.link(link) for link in c["links"]])
     return k.text(k.t["title"]["corrections"], " ".join(c["dates"]), page["foot"]["source"])
+
+
+def index(c: dict, site: str, listed: dict) -> str:
+    """The index for agents: llms.txt at the top of the site, in the form that name asks for. A title, one line on what
+    the site is, then how its figures are read, what a reading means, what is counted and where each kind of page is,
+    and under three headings a link to the copy as text of the newest month's two pages, of the site's four, and of
+    every month's front page.
+
+    `c` is what the methods page's template is given: what a reading means and what is counted are that page's own
+    entries. `listed` is the rest (`build.index_context`): the lines to read the figures by, each kind of page's
+    address, and each link's title and address. The index words nothing but `ui.index`."""
+    k, t, page, ui = Copy(c, site, ""), c["ui"]["index"], c["page"], c["ui"]
+    item = lambda text: t["item"].format(text=text)
+    links = lambda rows: [t["link"].format(title=row["title"], address=row["address"]) for row in rows]
+    blocks = [
+        [f'# {ui["site"]["name"]}'],
+        [f'> {t["summary"]}'],
+        [" ".join(c["dates"]), listed["source"]],
+        [f'### {ui["front"]["read"]}', "", *[item(line) for line in listed["read"]]],
+        [f'### {page["judged"]["heading"]}', "", page["judged"]["intro"], "", *[item(line) for line in readings(k, c)]],
+        [f'### {page["counted"]["heading"]}', "", *[item(line) for line in k.entries(c["counted"])]],
+        [f'### {t["addresses"]}', "", *listed["where"], "",
+         *[t["pattern"].format(address=row["address"], what=row["what"]) for row in listed["patterns"]]],
+        [f'## {t["newest"]}', "", *links(listed["newest"])],
+        [f'## {t["site"]}', "", *links(listed["site"])],
+        [f'## {t["every"]}', "", *links(listed["months"])],
+    ]
+    return "\n\n".join("\n".join(block) for block in blocks) + "\n"

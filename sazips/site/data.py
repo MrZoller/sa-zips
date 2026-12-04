@@ -103,7 +103,7 @@ def brief(words: sentences.Words, b, tables, said: dict, at: dict, last_day: str
     return {
         **head("brief", at, language, zip=zip_code, month=month),
         "summary": [line.text for line in said["lead"]],
-        "cite": words.raw("data.cite.brief").format(zip=zip_code, month=words.month_year(month), address=at["page"]),
+        "cite": sentences.cite(words, "brief", at["page"], month, zip_code),
         "source": source(words.raw("brief.text.source").format(records=" ".join(line.text for line in sentences.dates(words, last_day, pulled))),
                          last_day, pulled, at),
         # What a call is and what an offense report is go with the figures wherever they are taken, then the page's
@@ -171,13 +171,12 @@ def receipt(words: sentences.Words, zip_code: str | None, v: rules.Verdict, said
         drove = ({"said": lines, "types": [row("type", name, verdict) for name, verdict in said["judged"]]} if of == "reported_crime" else
                  {"said": lines, "kinds": [row("kind", name, verdict) for name, verdict in said["judged"]],
                   "started_by_officers": [row("kind", name, verdict) for name, verdict in said["judged_officers"]]})
-    place = "city" if zip_code is None else "kind" if kind else "calls" if of == "police_calls" else "zip"
+    place = sentences.receipt_place(zip_code, of == "police_calls", kind)
     return {
         **head("receipt", at, language, zip=zip_code, month=month, of=of,
                kind_of_call={"kind": words.call(kind)["label"], "city_name": kind, "started_by_officers": by_officers} if kind else None),
         "summary": [line.text for line in (said["headline"], said["last"], said["why"], said["extreme"], said.get("began"), said["small"]) if line],
-        "cite": words.raw(f"data.cite.receipt.{place}").format(zip=zip_code, month=words.month_year(month), address=at["page"],
-                                                               kind=words.call(kind)["label"] if kind else None),
+        "cite": sentences.cite(words, f"receipt.{place}", at["page"], month, zip_code, words.call(kind)["label"] if kind else None),
         "source": source(said["source"].text, f"{month}-{months.days_in(month):02d}", pulled, at),
         "what_was_counted": [line.text for line in said["counted"]],
         "keep_in_mind": [*[line.text for line in said["mind"]], t["ranking"]],
@@ -209,7 +208,7 @@ def front(words: sentences.Words, ed, said: dict, rows: dict, at: dict, last_day
     return {
         **head("front_page", at, language, month=month),
         "summary": [line.text for line in (said["headline"], said["city"], said["with_city"], said["rest"]) if line],
-        "cite": words.raw("data.cite.front").format(month=words.month_year(month), address=at["page"]),
+        "cite": sentences.cite(words, "front", at["page"], month),
         "source": source(" ".join([words.raw("ui.zips.source"), *[line.text for line in sentences.dates(words, last_day, pulled)]]), last_day, pulled, at),
         "keep_in_mind": [page["map_caption"], *page["read_lines"]],
         "readings": readings(words),
@@ -235,7 +234,7 @@ def every_zip(words: sentences.Words, said: dict, rows: dict, notes: dict, at: d
     return {
         **head("every_zip", at, language, month=month),
         "summary": [said["headline"].text, page["box_all_text"].format(month=words.month(month))],
-        "cite": words.raw("data.cite.zips").format(month=words.month_year(month), address=at["page"]),
+        "cite": sentences.cite(words, "zips", at["page"], month),
         "source": source(" ".join([words.raw("ui.zips.source"), *[line.text for line in sentences.dates(words, last_day, pulled)]]), last_day, pulled, at),
         "keep_in_mind": list(page["read_lines"]),
         "readings": readings(words),

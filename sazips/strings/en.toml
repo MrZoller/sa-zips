@@ -527,11 +527,18 @@ address = "This brief: {address}"
 receipt = "How we know: {address}"
 
 # The data file beside a page (sazips/site/data.py) holds the page's figures as numbers, and its words are the page's.
-# This is each file's one line of its own: how to cite the page. The owner's words, December 3, 2026.
+# This is each file's one line of its own: how to cite the page. The brief's is the owner's words, December 3, 2026,
+# and the rest follow it. The page's copy as text carries the same line, under `ui.copy.cite`.
 [data.cite]
 brief = "SA Zips, zip {zip}, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY."
 front = "SA Zips, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY."
 zips = "SA Zips, every zip, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY."
+# The site's four pages that are not a month's have no data file yet: these lines are in their copies as text. {month} is
+# the newest edition, which each is written with. The About page states no figure, so it names no file of the city's.
+methods = "SA Zips, methods, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY."
+questions = "SA Zips, questions and answers, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY."
+about = "SA Zips, About, {month}, {address}."
+corrections = "SA Zips, corrections log, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY."
 
 [data.cite.receipt]
 zip = "SA Zips, zip {zip}, reported crime, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY."
@@ -1953,6 +1960,38 @@ text = "The page points you to the city, which keeps the records."
 current = "How current this is"
 source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau."
 
+# ---------------------------------------------------------------- the index for agents
+# One file at the top of the site, llms.txt (sazips/site/copies.py): what the site is, how its figures are read, what
+# its words mean, where each kind of page is, and a link to the copy as text of every month's front page. What its
+# figures are read by and what its words mean are the front page's, a brief's and the methods page's own lines, and
+# each link is named by its copy's own title. These are the only words the index adds, and each is the owner's to
+# approve. {month}, {zip} and {kind} in `parts` are filled with themselves: they stand for the parts of an address.
+[ui.index]
+summary = "SA Zips turns San Antonio's public police data into a plain monthly brief for every zip code."
+addresses = "Addresses"
+copies = "Every page has a copy as plain text at its address ending .txt. A front page, a list of every zip, a brief and a receipt each have a data file too, at the address ending .json."
+parts = "In an address, {month} is a year and a month, as in {example} for {said}. {zip} is a zip code's five digits. {kind} is the city's name for a kind of call, in lower case with hyphens."
+span = "The first month is {first} and the newest is {newest}."
+receipts = "A receipt is written only for a reading that is unusually high or unusually low. A brief's data file gives the address of each receipt it has."
+briefs = "A month's list of every zip gives the address of each zip's brief."
+newest = "The newest month"
+site = "The site's pages"
+every = "Every month"
+# The marks that make a line of the file a list item, a pattern or a link: punctuation, kept here with the words.
+item = "- {text}"
+pattern = "- `{address}`: {what}"
+link = "- [{title}]({address})"
+
+# What is at each kind of address.
+[ui.index.page]
+front = "A month's front page"
+zips = "A month's list of every zip"
+brief = "A zip's brief for a month"
+receipt = "The receipt for a zip's reported crime"
+calls = "The receipt for a zip's police calls"
+kind = "The receipt for one kind of call in a zip"
+city = "The receipt for the whole city's reported crime"
+
 # ---------------------------------------------------------------- the copy as plain text of a page
 # Beside every page that is not a brief or a receipt sits its copy as plain text (sazips/site/copies.py): the page's
 # own words in the page's own order, every list whole, each link's address after its label. These are the only words
@@ -1960,6 +1999,9 @@ source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY.
 # that sets a label before what it labels, kept here so that another language can set its own.
 [ui.copy]
 address = "This page: {address}"
+# The line before a copy's last: how to cite the page. {cite} is the page's line under `data.cite`. A brief's and a
+# receipt's copies carry it too.
+cite = "How to cite: {cite}"
 brief = "Its brief: {address}"
 link = "{label}: {address}"
 entry = "{term}: {text}"

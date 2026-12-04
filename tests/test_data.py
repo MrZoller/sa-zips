@@ -113,6 +113,10 @@ class ItsWordsAreThePages(unittest.TestCase):
         self.assertEqual(BIG["cite"], "SA Zips, zip 78213, October 2026, https://sazips.com/78213/2026-10. "
                                       "Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.")
         self.assertIn("zip 78239, October 2026, https://sazips.com/78239/2026-10.", SMALL["cite"])
+        # The brief's copy as text says the same, on the line before its last, which is the brief's address.
+        for zip_code, held in (("78213", BIG), ("78239", SMALL)):
+            self.assertEqual(PAGES[zip_code]["text"].rstrip("\n").split("\n")[-3:],
+                             ["", f"How to cite: {held['cite']}", f"This brief: https://sazips.com/{zip_code}/2026-10"], zip_code)
 
     def test_the_source_is_dated_and_gives_each_file_and_the_license(self):
         source = BIG["source"]
