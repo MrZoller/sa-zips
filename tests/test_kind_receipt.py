@@ -429,7 +429,7 @@ class WhatIsWritten(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(build.brief_module, "build", lambda tables, zip_code, month: SHOTS_BRIEF):
             written = build.build_briefs(TABLES, test_brief.AREAS_PATH, "2026-09", PULLED, folder, zips=["78213"])
             self.assertEqual(sorted(str(path.relative_to(folder)) for path in written),
-                             ["78213/2026-09.txt", "78213/2026-09/calls/shot-fired-heard.txt", "78213/2026-09/calls/shot-fired-heard/index.html",
+                             ["78213/2026-09.json", "78213/2026-09.txt", "78213/2026-09/calls/shot-fired-heard.txt", "78213/2026-09/calls/shot-fired-heard/index.html",
                               "78213/2026-09/index.html", "78213/map.svg"])
             self.assertEqual((Path(folder) / "78213/2026-09/calls/shot-fired-heard.txt").read_text(encoding="utf-8"), SHOTS["text"])
             self.assertEqual((Path(folder) / "78213/2026-09/calls/shot-fired-heard/index.html").read_text(encoding="utf-8"), build.render_receipt(SHOTS))

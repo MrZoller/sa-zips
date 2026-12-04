@@ -526,6 +526,11 @@ address = "This brief: {address}"
 # After a flagged measure's line: where its receipt is.
 receipt = "How we know: {address}"
 
+# The data file beside a brief (sazips/site/data.py) holds the brief's figures as numbers, and its words are the
+# page's. This is its one line of its own: how to cite the page. The owner's words, December 3, 2026.
+[brief.data]
+cite = "SA Zips, zip {zip}, {month}, {address}. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY."
+
 [small.count]
 none = "San Antonio police recorded no offenses here in {month}."
 one = "San Antonio police recorded one offense here in {month}."
