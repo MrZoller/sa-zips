@@ -319,6 +319,12 @@ class WhatAnEntrySays(unittest.TestCase):
             (Path(folder) / "2026-12-09.json").write_text(json.dumps(note()))
             with self.assertRaisesRegex(corrections.LogError, "is named for 2026-12-09 and records the pull of 2026-12-08"):
                 corrections.read(folder)
+            # A note for a day the calendar does not have is refused too, though its name matches.
+            (Path(folder) / "2026-12-09.json").unlink()
+            (Path(folder) / "2026-02-31.json").write_text(json.dumps(note(pulled="2026-02-31")))
+            with self.assertRaisesRegex(corrections.LogError, "is named for 2026-02-31 and records the pull of 2026-02-31"):
+                corrections.read(folder)
+            (Path(folder) / "2026-02-31.json").unlink()
             (Path(folder) / "2026-12-09.json").write_text("not a note")
             with self.assertRaisesRegex(corrections.LogError, "cannot be read as a revision note"):
                 corrections.read(folder)
@@ -482,7 +488,11 @@ class AnEntryWrittenByHand(unittest.TestCase):
             "not toml": ("kind = ", "cannot be read as an entry"),
             "another kind": (CORRECTED.replace('"correction"', '"city"'), '`kind` must be "correction" or "rule"'),
             "no kind": (CORRECTED.replace('kind = "correction"\n', ""), "`kind` must be"),
-            "a day that is not one": (CORRECTED.replace("2026-12-05", "December 5"), "`day` must be a day, written YYYY-MM-DD"),
+            "a day that is not written as one": (CORRECTED.replace("2026-12-05", "December 5"), "`day` must be a day of the calendar, written YYYY-MM-DD"),
+            "a day the calendar does not have": (CORRECTED.replace("2026-12-05", "2026-02-31"), "`day` must be a day of the calendar"),
+            "a thirteenth month": (CORRECTED.replace("2026-12-05", "2026-13-05"), "`day` must be a day of the calendar"),
+            "a month of none": (CORRECTED.replace("2026-12-05", "2026-00-05"), "`day` must be a day of the calendar"),
+            "a day that is a date and not words": (CORRECTED.replace('"2026-12-05"', "2026-12-05"), "`day` must be a day of the calendar"),
             "a key at the top it should not have": (CORRECTED.replace("day =", 'note = "x"\nday ='), "the file has a key the log does not know: note"),
             "a word mistyped": (CORRECTED.replace("headline =", "headlin ="), r"\[en\] has a key the log does not know: headlin"),
             "no headline": (CORRECTED.replace('headline = "A brief gave the wrong patrol area"\n', ""), r"\[en\] has no `headline`"),

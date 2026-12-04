@@ -19,6 +19,7 @@ when the site is built. It speaks of the site, its mistake or its rule, and neve
 The standard library only.
 """
 
+import datetime
 import json
 import re
 import tomllib
@@ -39,6 +40,18 @@ NAMED = re.compile(r"(\d{4}-\d{2}-\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*")
 # A page of the site an entry links, as its address from the top of the site: "methods", "78216/2026-10/offenses".
 PAGE = re.compile(r"[a-z0-9]+(?:[/-][a-z0-9]+)*")
 LANGUAGE = re.compile(r"[a-z]{2}")
+
+
+def is_day(text) -> bool:
+    """Whether `text` is a day of the calendar, written YYYY-MM-DD. The shape alone lets through February 31 and a
+    thirteenth month: the page would print the first as written and stop on the second."""
+    if not isinstance(text, str) or not DAY.fullmatch(text):
+        return False
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
 
 
 class LogError(Exception):
@@ -150,8 +163,8 @@ def written_entry(note: dict, language: str = "en") -> Written:
     kind, day = note.get("kind"), note.get("day")
     if kind not in (CORRECTION, RULE):
         raise LogError(f'`kind` must be "{CORRECTION}" or "{RULE}"')
-    if not isinstance(day, str) or not DAY.fullmatch(day):
-        raise LogError("`day` must be a day, written YYYY-MM-DD")
+    if not is_day(day):
+        raise LogError("`day` must be a day of the calendar, written YYYY-MM-DD")
     if language not in languages:
         raise LogError(f"the entry has no words in this language: [{language}]")
     said = only(note[language], {"headline", "text", "credit", "before", "now", "links"}, f"[{language}]")
@@ -235,7 +248,7 @@ def read(folder) -> list:
             made = entry(note, path.with_suffix(".csv").name if path.with_suffix(".csv").is_file() else None)
         except LogError as error:
             raise LogError(f"{path}: {error}") from None
-        if not DAY.fullmatch(made.day) or path.stem != made.day:
+        if not is_day(made.day) or path.stem != made.day:
             raise LogError(f"{path} is named for {path.stem} and records the pull of {made.day}: a note is named for the day of its pull")
         entries.append(made)
     return sorted(entries, key=lambda e: e.day, reverse=True)
