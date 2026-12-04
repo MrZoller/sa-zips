@@ -1960,6 +1960,14 @@ text = "The page points you to the city, which keeps the records."
 current = "How current this is"
 source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau."
 
+# ---------------------------------------------------------------- the city's records
+# A button that opens reported crime's records opens the city's own table of them, set to the zip and the month. The
+# city's query, whose answer is raw data, is the link under it. The city's table cannot be set to a month of calls, so
+# a calls button opens the query and a line under it says what will open. Each is the owner's to approve.
+[ui.records]
+raw = "The same records as raw data"
+calls = "This opens the city's raw data, as text. The city's own table cannot be set to a month of calls."
+
 # ---------------------------------------------------------------- the index for agents
 # One file at the top of the site, llms.txt (sazips/site/copies.py): what the site is, how its figures are read, what
 # its words mean, where each kind of page is, and a link to the copy as text of every month's front page. What its

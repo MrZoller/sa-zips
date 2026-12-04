@@ -290,7 +290,8 @@ class WhatNothingMeans(unittest.TestCase):
     def test_each_count_opens_its_months_records_at_the_city(self):
         self.assertEqual(BIG["reported_crime"]["records_at_the_city"], build.records_address("78213", MONTH, MONTH))
         self.assertEqual(BIG["police_calls"]["records_at_the_city"], build.calls_records_address("78213", MONTH, MONTH))
-        self.assertEqual(BIG["reported_crime"]["records_at_the_city"], PAGES["78213"]["crime"]["records"]["href"])
+        # The file gives the query, which a program can read. The page's button opens the city's table of the same records.
+        self.assertEqual(BIG["reported_crime"]["records_at_the_city"], PAGES["78213"]["crime"]["records"]["raw"])
 
 
 class TheSite(unittest.TestCase):
