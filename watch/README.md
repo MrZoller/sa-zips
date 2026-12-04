@@ -43,9 +43,22 @@ Everything goes through GitHub's own notifications, so there is nothing else to 
 
 - **A new month.** The first time a month appears in either file, the job opens an issue that says so.
 - **A failing watch.** When the job fails, it opens one issue and leaves it open until someone closes it.
+- **The city's table has moved.** See "The city's table" below. One issue, left open until someone closes it.
 - **A weekly summary.** Every Monday morning a second job, in [`data-watch-weekly.yml`](../.github/workflows/data-watch-weekly.yml), reads the record and adds a comment to one standing issue: which posted months the city changed and by how much, any new month, and whether the check ran every day. Without it, a change to a posted month would be written down and never mentioned.
 
 All three are assigned to the repository's owner, so they arrive even if the owner stops watching the repository.
+
+## The city's table
+
+The site's buttons for reported crime's records open the city's own table of its offenses file, set to a zip and to days. The city names that table by an id, and the site's links carry it (`OFFENSES_TABLE` in `sazips/site/build.py`). If the city rebuilds the table, the id changes and those buttons open nothing.
+
+So once a day, after the counts, the watch asks the city's service for the table by that id. It is one request, and nothing is recorded for it: the record holds counts and nothing else.
+
+- **The table is there:** the check says so and that is all.
+- **The table is gone:** the city's service has no table by that id, or the id now names a table of another file. The job opens an issue that says what broke and how to mend it. The watch itself has not failed, so its own failure issue is not opened.
+- **The service could not be asked:** a refusal or a failure of the service is not taken for a missing table. The check says it could not be made, and tries again the next day.
+
+The watch keeps its own copy of the id (`TABLE` in `watch/watch.py`), because it runs with nothing installed. A test holds the two to the same id.
 
 ## What it does not do
 
