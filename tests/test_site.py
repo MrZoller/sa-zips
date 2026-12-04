@@ -169,7 +169,7 @@ class October2026(unittest.TestCase):
 
     def test_the_foot(self):
         self.assertEqual(self.page["dates"][0], "Records through October 31, 2026, as pulled from the city's files on November 24, 2026.")
-        self.assertEqual(str(self.page["credit"]), 'A project by <a href="https://zoller.ai">Chris Zoller</a>.')
+        self.assertEqual(str(self.page["credit"]), 'A project by <a href="../about">Chris Zoller</a>.')      # the About page says who he is
 
 
 class July2026(unittest.TestCase):

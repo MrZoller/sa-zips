@@ -410,6 +410,14 @@ a.button.outline:hover { color: var(--ink); }
 .asked h2 span:first-child { min-width: 18px; }
 .asked .body, .asked .text-link { margin-left: 30px; }
 
+/* A wide screen. The column stays 480px at most, because every chart, map and line of text is sized for a phone. From
+   720px the page is drawn as a sheet with a hairline edge on a ground of `fill`, so the narrow column reads as
+   chosen. An upright phone is never this wide. The sheet is 562px: the column, 40px each side, and its two edges. */
+@media screen and (min-width: 720px) {
+  body { background: var(--fill); }
+  .page { max-width: 562px; min-height: 100vh; margin: 0 auto; padding-left: 40px; padding-right: 40px; border-left: 1px solid var(--hairline); border-right: 1px solid var(--hairline); }
+}
+
 /* On paper: no buttons and no navigation; the dates, the source and the page's address stay. */
 @media print {
   .strip .links, .actions, .controls, .site-nav, .look .part:last-child, .text-link.report, .show-all, .entry-links, .status-line .text-link, .kind .text-link { display: none; }

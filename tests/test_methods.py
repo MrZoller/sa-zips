@@ -276,8 +276,8 @@ class ThePage(unittest.TestCase):
         self.assertNotRegex(page, r"\{\{|\}\}|\{%|None|Undefined")
         self.assertEqual((page.count("<h1"), page.count('<section class="section"')), (1, 9))
         self.assertEqual(len(re.findall(r'<div class="row more">', page)), (24 - 8) + (149 - 8))
-        # Nothing is loaded from a third party: the only addresses off the site are links to the city and to the maker.
-        self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!data\.sanantonio\.gov|zoller\.ai)')
+        # Nothing is loaded from a third party: the only addresses off the site are links to the city.
+        self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!data\.sanantonio\.gov)')
         self.assertNotRegex(page, r'src="(https?:)?//')
 
     def test_the_page_is_dated_like_every_other(self):

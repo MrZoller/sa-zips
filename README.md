@@ -141,7 +141,7 @@ The phases are set out in the [spec](docs/spec.md#phases). In short:
 
 ## About
 
-SA Zips is an independent, non-commercial project by [Chris Zoller](https://zoller.ai). It is not affiliated with the City of San Antonio or the San Antonio Police Department.
+SA Zips is an independent, non-commercial project by Chris Zoller. It is not affiliated with the City of San Antonio or the San Antonio Police Department.
 
 ## License
 

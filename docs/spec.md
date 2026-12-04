@@ -325,6 +325,7 @@ Controls:
 - **Where:** tap the map or type a zip.
 - **When:** any month from February 2024, the first the rule can judge. The city's files start in January 2023, and the rule needs 13 months behind a month. Settled November 29, 2026.
 - **Compare:** add up to two more zips or groups.
+- **Links:** every link opens in the tab it is in, the links to the city's records included. Settled December 3, 2026, when the owner asked whether links off the site should open a new tab. In the same tab the Back button brings a reader back to the page, and a reader who wants a new tab can ask the browser for one. A new tab takes that choice away, and on a phone it is easy to lose the page behind it. A test holds that no page sets where a link opens.
 - **Share:** one Share link on each brief and each receipt. It opens the phone's share sheet, or copies the link on a desktop. No social logos and no third-party scripts.
 - **Print:** one "Print this brief" or "Print this receipt" link beside Share. It opens the browser's print dialog, where a reader can also save a PDF. A print stylesheet drops the buttons and the navigation, and keeps the dates line, the source credit and the page's address, so a printout says how current it is and where it came from. The site makes no PDF files: that would add a file for every brief and receipt each month, and a saved file goes stale when the city changes a number. Decided November 25, 2026.
 
@@ -388,6 +389,7 @@ Principles:
 - Shape as well as color. High is a circle and low is a square, so a flag never depends on color alone.
 - Rules and space, not cards. No shadows, gradients, rounded cards, pill badges, emoji or decorative icons.
 - Phone first. One column, 480 px at most, touch targets at least 44 px. One exception, with its reason under "Every limit": a bordering zip's name on a brief's map, where another name sits nearer than that.
+- On a wide screen the page is a sheet. From 720 px wide the page is drawn 562 px wide, with a hairline edge at each side, on a ground of `fill`. The column inside it stays 480 px, because every chart, map and line of text is sized for a phone: stretched to a desktop's width they would be worse. The owner chose it on December 3, 2026, after asking whether the site looked odd on a desktop. He saw the front page and a brief at 1,440 px three ways: bare paper from edge to edge, as it was; the sheet on a darker ground; and the two edges alone. Bare, the page was one narrow column in a field of empty paper. The ground makes the narrow column look chosen, and suits a printed almanac. An upright phone is never 720 px wide, so no phone's page changes. A tablet and a phone on its side get the sheet. A printout has no ground.
 
 Colors, on a paper background of #F3F0E8:
 
@@ -399,8 +401,8 @@ Colors, on a paper background of #F3F0E8:
 | red-text | #B32A14 | Kickers and link hover | 5.7 to 1 |
 | navy | #1E3A5F | Unusually low only: marker and flagged bar | 10.1 to 1 |
 | bar | #857F71 | Earlier-month bars, chart axes | 3.5 to 1 |
-| hairline | #BDB7A8 | Row dividers, decorative only | 1.8 to 1 |
-| fill | #E7E1D3 | Normal zips on the map | 1.1 to 1 |
+| hairline | #BDB7A8 | Row dividers and the sheet's two edges on a wide screen, decorative only | 1.8 to 1 |
+| fill | #E7E1D3 | Normal zips on the map, and the ground outside the sheet on a wide screen | 1.1 to 1 |
 
 Text needs 4.5 to 1 and chart marks need 3 to 1. The bar color was darkened from the first mockup's #9A9486, which reached only 2.7 to 1.
 
@@ -1257,6 +1259,7 @@ Built December 1, 2026, from its mockup: the first of the missing pages (step 3 
 - **It is dated like every page.** The mockup had no dates line. The page and the mockup now carry it at the foot, under "How current this is".
 - **"Report a problem" starts a letter.** The page says the link on a receipt "fills in the zip, the month and the claim for you". That link had opened the About page, which sent a reader in a circle. It now starts a letter to the project's address. Its subject is "A problem with a receipt: 78216, October 2026". It says "Zip: 78216", "Month: October 2026", "The receipt says:" with the receipt's own headline, and "Page:" with its address, then leaves "What looks wrong:" for the reader to finish. The words are in the strings file under `receipt.report_mail`, and the owner approved them in the pull request that added them. Nothing is sent by the site: the letter opens in the reader's own mail, and the reader sends it or does not.
 - **The built page matches its mockup:** the same height at 390 px, and the same words but for the link to the code. Checked at 320 and 360 px as well.
+- **His name opens no other site,** by the owner's choice of December 3, 2026. The mockup linked it to zoller.ai, here and in every page's credit. He asked whether the name should start a letter instead, to the project's address or to a new one of his own. Of the ways offered he chose that the name in each credit opens the About page, which says who he is, and the site keeps its one address. On the About page itself the name is plain words, in its opening line and in its credit, because the page it would open is the one being read. The page's copy as text no longer gives an address after his name. The mockups and the About screen were changed with it, and a test holds that no page names zoller.ai.
 
 What the page says that the site does not do yet. None is a decision. Each must be true before launch, or its line changes:
 
@@ -1448,7 +1451,7 @@ The site names its maker, takes mail through a project address, and treats corre
 
 About page:
 
-- The maker's name, Chris Zoller, with one line on who he is by trade and why he built the site. The name links to zoller.ai.
+- The maker's name, Chris Zoller, with one line on who he is by trade and why he built the site. The name is plain words there. In every other page's credit it opens the About page. Until December 3, 2026 it linked to zoller.ai, and the owner took that link off: that site is a landing page with nothing on it about this one. No page links a site of his own, and the project's address is the one way to reach him.
 - A plain statement that the site is independent and non-commercial, with no ads and nothing for sale.
 - Links to the open code and the methods page.
 - No employer named. Everything runs on personal accounts.

@@ -27,8 +27,8 @@ One theme, paper. Everything is ink on paper, and color is used only where it ca
 | `red-text` | Red words: the kicker over a headline and link hover. |
 | `navy` | Unusually low, only: the square marker and a flagged bar. |
 | `bar` | Earlier months in a bar chart, chart axes, a third chart segment. Marks, not text. |
-| `hairline` | Dividers between rows. Decorative. |
-| `fill` | Normal zips on the map and the second segment of a split bar, always edged in `ink`. A zip too few to judge is left `paper` inside its `ink` edge, on the map and in its legend. |
+| `hairline` | Dividers between rows, and the sheet's two edges on a wide screen. Decorative. |
+| `fill` | Normal zips on the map and the second segment of a split bar, always edged in `ink`. Also the ground outside the sheet on a wide screen. A zip too few to judge is left `paper` inside its `ink` edge, on the map and in its legend. |
 
 - High is a circle and low is a square, so a flag never rests on color alone. A solid `ink` circle means not flagged, and a hollow `ink` ring means too few to judge.
 - Text is `ink`, `ink-soft` or `red-text` on `paper`.
@@ -66,6 +66,7 @@ Font link for a mockup:
 ## Layout
 
 - One column, 480px at most, with `space-page` at the sides on a phone.
+- On a screen 720px wide or wider the page is a sheet: `paper`, 562px wide, with a 1px `hairline` edge at each side and 40px between each edge and the column, on a ground of `fill`. The column stays 480px, and nothing inside the sheet changes with the screen's width. A printout has no ground.
 - Sections are separated by a 1px `ink` rule and `space-4`. The masthead ends in a 4px double rule.
 - Rows are separated by a 1px `hairline`.
 - No cards, rounded corners or shadows. A box is a 1px `ink` border, used sparingly: the "How we know" teaser and one note per screen.

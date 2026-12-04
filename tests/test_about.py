@@ -48,8 +48,14 @@ class TheAboutPage(unittest.TestCase):
         self.assertIsNone(re.search(r"\(?\d{3}\)?[ -]\d{3}-\d{4}", PAGE))             # no phone number
 
     def test_the_maker_is_named_and_no_employer_is(self):
-        self.assertIn('SA Zips is made by <a href="https://zoller.ai">Chris Zoller</a>, a software developer in San Antonio.', PAGE)
-        self.assertEqual(sorted(set(re.findall(r'href="(https?://[^"]+)"', PAGE))), ["https://zoller.ai"])
+        self.assertIn('<p class="body">SA Zips is made by Chris Zoller, a software developer in San Antonio.</p>', PAGE)
+
+    def test_his_name_is_plain_words_here_and_no_link_leaves_the_site(self):
+        # Every other page's credit opens this page for his name. Here it has nowhere to go: the project's address is
+        # the one way to reach him, and the page links no other site.
+        self.assertIn('<div class="credit">A project by Chris Zoller.</div>', PAGE)
+        self.assertEqual(PAGE.count("Chris Zoller"), 2)
+        self.assertEqual(re.findall(r'href="(https?:)?//[^"]*"', PAGE), [])
 
     def test_it_says_what_the_site_is_and_whose_it_is_not(self):
         for words in ("Not affiliated with the City of San Antonio or the San Antonio Police Department.", "No ads, and nothing for sale.",
@@ -107,6 +113,72 @@ class ReportAProblem(unittest.TestCase):
         page = build.render_receipt(receipt)
         self.assertIn('<a class="text-link start report" href="mailto:contact@sazips.com?subject=A%20problem%20with%20a%20receipt', page)
         self.assertIn(">Report a problem with this receipt</a>", page)
+
+
+class TheCreditOnEveryOtherPage(unittest.TestCase):
+    """The owner's choice of December 3, 2026: his name in a page's credit opens the About page, and no page links a
+    site of his own."""
+
+    CREDIT = re.compile(r'A project by <a href="([^"]+)">Chris Zoller</a>\.')
+    ABOUT = re.compile(r'<nav class="site-nav"[^>]*>.*?<a href="([^"]+)">About</a>', re.S)
+
+    @classmethod
+    def setUpClass(cls):
+        from tests import test_brief, test_calls_receipt, test_copies, test_kind_receipt, test_not_found, test_site
+        cls.pages = {name: render(context) for name, (context, render, _, _) in test_copies.PAGES.items() if name != "about"}
+        cls.pages["brief"] = build.render_brief(test_brief.PAGES["78213"])
+        cls.pages["receipt"] = build.render_receipt(test_site.receipt("78216"))
+        cls.pages["receipt, calls"] = build.render_receipt(test_calls_receipt.PAGE["78213"])
+        cls.pages["receipt, kind"] = build.render_receipt(test_kind_receipt.SHOTS)
+        cls.pages["not found"] = test_not_found.PAGE
+
+    def test_his_name_opens_the_about_page_from_wherever_the_page_sits(self):
+        self.assertGreaterEqual(len(self.pages), 12)
+        for name, page in self.pages.items():
+            # The footer's own link to the About page is written from where the page sits. The credit's is the same one.
+            self.assertEqual(self.CREDIT.findall(page), self.ABOUT.findall(page), name)
+            self.assertEqual(len(self.CREDIT.findall(page)), 1, name)
+
+    def test_no_page_links_a_site_of_his_own(self):
+        for name, page in {**self.pages, "about": PAGE}.items():
+            self.assertNotIn("zoller.ai", page, name)
+            for address in re.findall(r'href="(?:https?:)?//([^"/]+)', page):
+                self.assertIn(address, ("data.sanantonio.gov", "www.sa.gov", "gis.sanantonio.gov", "www.sanantonio.gov", "webapp3.sanantonio.gov"), name)
+        self.assertFalse(hasattr(build, "MAKER"))
+
+    def test_no_link_opens_a_new_tab(self):
+        # The owner's choice of December 3, 2026: every link opens in the tab it is in, the city's records included,
+        # so the Back button brings a reader back to the page.
+        for name, page in {**self.pages, "about": PAGE}.items():
+            self.assertNotRegex(page, r"<a\b[^>]*\btarget=", name)
+            self.assertNotRegex(page, r"<base\b", name)
+        self.assertNotIn("window.open", (build.HERE / "static" / "site.js").read_text())
+
+
+class OnAWideScreen(unittest.TestCase):
+    """The owner's choice of December 3, 2026: from 720 px wide the page is a sheet on a ground of `fill`, and the
+    column inside it is as wide as it ever was."""
+
+    CSS = (build.HERE / "static" / "site.css").read_text()
+
+    def test_the_page_is_a_sheet_and_the_column_stays_a_phones(self):
+        rules = re.findall(r"@media ([^{]*\(min-width: (\d+)px\)[^{]*)\{(.*?\})\s*\}", self.CSS, flags=re.S)
+        self.assertEqual([(query.strip(), int(width)) for query, width, _ in rules], [("screen and (min-width: 720px)", 720)])    # never on paper
+        inside = rules[0][2]
+        self.assertRegex(inside, r"body \{ background: var\(--fill\); \}")
+        sheet = re.search(r"\.page \{([^}]*)\}", inside).group(1)
+        size = lambda name: int(re.search(rf"{name}: (\d+)px", sheet).group(1))
+        column = int(re.search(r"\.column \{ max-width: (\d+)px", self.CSS).group(1))
+        self.assertEqual(column, 480)
+        # The sheet holds the column, the space at each side of it and its two edges, and no more: the column is not
+        # squeezed by the edges and does not grow.
+        self.assertRegex(self.CSS, r"\.page \{[^}]*box-sizing: border-box")
+        self.assertEqual(size("max-width"), column + size("padding-left") + size("padding-right") + 2 * size("border-left"))
+        self.assertEqual(re.findall(r"border-(?:left|right): 1px solid var\(--(\w+)\)", sheet), ["hairline", "hairline"])
+        self.assertIn("margin: 0 auto", sheet)
+        self.assertIn("min-height: 100vh", sheet)           # a short page's sheet still reaches the foot of the screen
+        # Nothing else in the stylesheet changes with a wide screen: every other rule by width is for a narrow phone.
+        self.assertEqual(len(re.findall(r"min-width: \d+px\)", self.CSS)), 1)
 
 
 if __name__ == "__main__":

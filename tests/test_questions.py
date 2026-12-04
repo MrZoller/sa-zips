@@ -114,10 +114,10 @@ class ThePage(unittest.TestCase):
         self.assertEqual((page.count("<h1"), page.count("<li>"), page.count('class="text-link start"')), (1, 8, 8))
         self.assertEqual(re.findall(r'<h2><span aria-hidden="true">(\d+)</span>', page), [str(place) for place in range(1, 9)])
         # Nothing is loaded from a third party: the page has no script, and the only addresses off the site are links
-        # to the city and to the maker.
+        # to the city.
         self.assertNotIn("<script", page)
         self.assertNotRegex(page, r'src="(https?:)?//')
-        self.assertNotRegex(page, r'href="(https?:)?//(?!data\.sanantonio\.gov|www\.sa\.gov|zoller\.ai)')
+        self.assertNotRegex(page, r'href="(https?:)?//(?!data\.sanantonio\.gov|www\.sa\.gov)')
 
     def test_the_page_is_dated_as_its_third_answer_says_every_page_is(self):
         self.assertIn("Every page gives the day its records were pulled.", PAGE["asked"][2]["answer"])
