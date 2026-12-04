@@ -180,6 +180,11 @@ def usual_said(words: Words, reading: rules.Reading) -> str:
     return words.raw(f"usual.{flat(reading) or 'range'}").format(**usual(words, reading))
 
 
+def offenses(words: Words, count: int) -> str:
+    """A count of offenses with its noun: "1 offense", "82 offenses"."""
+    return words.raw("brief.reported.offenses." + ("one" if count == 1 else "other")).format(count=words.number(count))
+
+
 def counted(words: Words, city_name: str, count: int) -> str:
     """A count of one kind of call as a sentence says it: "29 assist the public calls", "1 fight call", "328 hang-up calls to 911"."""
     named = words.call(city_name)

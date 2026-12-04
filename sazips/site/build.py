@@ -33,7 +33,7 @@ from .. import coverage as coverage_module
 from .. import edition, months, outcomes, rules, sentences, starts, waits
 from .. import methods as methods_module
 from .. import questions as questions_module
-from . import maps
+from . import copies, maps
 
 HERE = Path(__file__).parent
 REPOSITORY = HERE.parent.parent
@@ -75,6 +75,7 @@ DASHBOARD = "https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Dat
 # The page the host serves, with "not found", for an address the site has no page for. Cloudflare Pages looks for
 # this name at the top of the site, and without it answers every wrong address with the first page.
 CORRECTIONS = "corrections"     # the corrections log, and beside it the file each entry links to
+METHODS, QUESTIONS, ABOUT = "methods", "questions", "about"     # the site's other pages: each has its copy as text at <name>.txt
 # The revision notes the log is written from: the checkout's own record, which only a merged pull request changes.
 REVISIONS = REPOSITORY / "published" / "revisions"
 NOT_FOUND = "404.html"
@@ -271,6 +272,11 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         return {"zip": zip_code, "area": words.area(areas_module.named(areas[zip_code])) if areas.get(zip_code) else "",
                 "count": words.number(v.this.count), "note": line.text, "how": receipt,
                 "href": root + (receipt_address(zip_code, month) if receipt else brief_address(zip_code, month)) if receipt or has_brief(zip_code) else None,
+                # For the copy as text, which says the count with its noun and gives each link's address: a flagged
+                # row opens its receipt and any other its brief, as the row itself does.
+                "offenses": sentences.offenses(words, v.this.count), "few": False,
+                "receipt": root + receipt_address(zip_code, month) if receipt else None,
+                "brief": root + brief_address(zip_code, month) if not receipt and has_brief(zip_code) else None,
                 **range_bar(v)}
 
     groups = []
@@ -329,6 +335,7 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         # box opens a receipt, so the link goes under "Everything else", in the same words.
         "all_zips": all_zips_link(words, len(ed.judged), month, root) if lead else None,
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+        "text_href": f"{root}{month}.txt",
     }
 
 
@@ -808,6 +815,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
         "credit": Markup(escape(ui["site"]["credit"])).format(maker=Markup('<a href="{}">{}</a>').format(MAKER, ui["site"]["maker"])),
+        "text_href": f"{root}{METHODS}.txt",
     }
 
 
@@ -818,10 +826,12 @@ def render_methods(context: dict) -> str:
 def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO, briefed=None) -> list:
     """Write the methods page under `out`, from the tables for the newest edition. Returns the files written.
     The page is the site's, not a month's: write it only when the newest edition is built."""
-    path = Path(out) / "methods" / "index.html"
+    path, text = Path(out) / METHODS / "index.html", Path(out) / f"{METHODS}.txt"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_methods(methods_context(tables, month, pulled, sentences.Words.load(language), logo, briefed=briefed)), encoding="utf-8")
-    return [path]
+    context = methods_context(tables, month, pulled, sentences.Words.load(language), logo, briefed=briefed)
+    path.write_text(render_methods(context), encoding="utf-8")
+    text.write_text(copies.methods(context, SITE, METHODS), encoding="utf-8")       # and its copy as plain text beside it
+    return [path, text]
 
 
 def questions_context(tables: brief_module.Tables, month: str, pulled: str, words: sentences.Words, briefed, logo: Path = LOGO, root: str = "../") -> dict:
@@ -851,6 +861,7 @@ def questions_context(tables: brief_module.Tables, month: str, pulled: str, word
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
         "credit": Markup(escape(ui["site"]["credit"])).format(maker=Markup('<a href="{}">{}</a>').format(MAKER, ui["site"]["maker"])),
+        "text_href": f"{root}{QUESTIONS}.txt",
     }
 
 
@@ -861,10 +872,12 @@ def render_questions(context: dict) -> str:
 def build_questions(tables: brief_module.Tables, month: str, pulled: str, out, briefed, language: str = "en", logo: Path = LOGO) -> list:
     """Write the questions page under `out`, from the tables for the newest edition. Returns the files written.
     Like the methods page it is the site's, not a month's: write it only when the newest edition is built."""
-    path = Path(out) / "questions" / "index.html"
+    path, text = Path(out) / QUESTIONS / "index.html", Path(out) / f"{QUESTIONS}.txt"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_questions(questions_context(tables, month, pulled, sentences.Words.load(language), briefed, logo)), encoding="utf-8")
-    return [path]
+    context = questions_context(tables, month, pulled, sentences.Words.load(language), briefed, logo)
+    path.write_text(render_questions(context), encoding="utf-8")
+    text.write_text(copies.questions(context, SITE, QUESTIONS), encoding="utf-8")   # and its copy as plain text beside it
+    return [path, text]
 
 
 def report_address(words: sentences.Words, zip_code: str, month: str, claim: str, address: str) -> str:
@@ -887,12 +900,14 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
         **shared(words, root), "title": page["title"], "home": root, "page": page, "postmark": plain_postmark(logo),
         "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/about"},
         "made": Markup(escape(page["who"]["made"])).format(maker=link(MAKER, ui["site"]["maker"])),
+        "maker": {"href": MAKER, "label": ui["site"]["maker"]},        # the copy as text gives the link's address after the line
         "what": [page["what"][key] for key in ("independent", "noncommercial", "ranking", "open")],
         "links": [{"href": root + "methods", "label": page["what"]["methods"]}, *([{"href": CODE, "label": page["what"]["code"]}] if CODE else [])],
         "write": Markup(escape(page["touch"]["write"])).format(address=link("mailto:" + CONTACT, CONTACT)),
         "wrong": [page["wrong"][key] for key in ("math", "city")],
         "corrections": root + "corrections",
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+        "text_href": f"{root}{ABOUT}.txt",
     }
 
 
@@ -943,6 +958,7 @@ def corrections_context(counts, month: str, pulled: str, words: sentences.Words,
         "works": [page["works"][key] for key in ("pull", "verdict", "erased", "problem")],
         "links": [receipt, {"href": root + "methods", "label": page["works"]["methods"]}],
         "log": log, "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
+        "text_href": f"{root}{CORRECTIONS}.txt",
     }
 
 
@@ -970,6 +986,9 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
             else sentences.inside_row(words, v).text if v.judged else sentences.usual_said(words, v.this)
         return {"zip": zip_code, "area": words.area(areas_module.named(areas[zip_code])) if areas.get(zip_code) else "",
                 "count": words.number(v.this.count), "note": note, "bar": v.judged,
+                "offenses": sentences.offenses(words, v.this.count), "few": not v.judged,       # for the copy as text
+                "brief": root + brief_address(zip_code, month) if has_brief(zip_code) else None,
+                "receipt": root + receipt_address(zip_code, month) if v.flagged else None,
                 # Every row opens its zip's brief, where the site has one. A flagged zip's receipt is the link under it.
                 "href": root + brief_address(zip_code, month) if has_brief(zip_code) else None,
                 "how": root + receipt_address(zip_code, month) if v.flagged else None,
@@ -994,6 +1013,7 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
         "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{all_zips_address(month)}"},
         "groups": [group for group in groups if group["rows"]], "bar_caption": front["bar_caption"].format(month=name),
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)], "source": ui["zips"]["source"],
+        "text_href": f"{root}{all_zips_address(month)}.txt",
     }
 
 
@@ -1057,8 +1077,12 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
     context = front_context(counts, areas, month, pulled, words, logo, briefed=briefed, editions=editions)
     write(out / month / "map.svg", context["map"]["svg"])
     write(out / month / "index.html", render_front(context))
+    # Each page that follows has its copy as plain text beside it, as a brief and a receipt do (sazips/site/copies.py).
+    write(out / f"{month}.txt", copies.front(context, SITE, month))
     # The list of every zip: the receipt for the page's count of zips, and in a month with no flag the only one.
-    write(out / all_zips_address(month) / "index.html", render_zips(zips_context(counts, areas, month, pulled, words, logo, briefed=briefed)))
+    listed = zips_context(counts, areas, month, pulled, words, logo, briefed=briefed)
+    write(out / all_zips_address(month) / "index.html", render_zips(listed))
+    write(out / f"{all_zips_address(month)}.txt", copies.zips(listed, SITE, all_zips_address(month)))
     if types_path:   # a receipt, and its copy as plain text, for each zip the month flags
         types = counts_module.load_types(types_path, "offenses")
         reports = counts_module.load_reports(reports_path) if reports_path else {}
@@ -1079,12 +1103,16 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         # with the first page, as if the address were right.
         write(out / NOT_FOUND, render_not_found(not_found_context(month, pulled, words, logo)))
         # The About page is the site's too, and needs no table: every page's footer links to it.
-        write(out / "about" / "index.html", render_about(about_context(month, pulled, words, logo)))
+        about = about_context(month, pulled, words, logo)
+        write(out / ABOUT / "index.html", render_about(about))
+        write(out / f"{ABOUT}.txt", copies.about(about, SITE, ABOUT))
         # And the corrections log, which the dates line of every page points to: one entry for each revision note, and
         # beside the page the file each entry links to, which lists every count that differed.
         notes = Path(revisions) if revisions else REVISIONS
         entries = corrections_module.read(notes)
-        write(out / CORRECTIONS / "index.html", render_corrections(corrections_context(counts, month, pulled, words, logo, entries=entries)))
+        log = corrections_context(counts, month, pulled, words, logo, entries=entries)
+        write(out / CORRECTIONS / "index.html", render_corrections(log))
+        write(out / f"{CORRECTIONS}.txt", copies.corrections(log, SITE, CORRECTIONS))
         for e in entries:
             if e.data:
                 shutil.copy(notes / e.data, out / CORRECTIONS / e.data)
