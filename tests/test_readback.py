@@ -217,10 +217,18 @@ class WhenGoogleRefuses(unittest.TestCase):
                 if self.requests:
                     raise refusal(429, {"error": {"status": "RESOURCE_EXHAUSTED"}})
                 return super().__call__(request, timeout)
-        record = {}
+        record, sent = {}, {}
         with mock.patch.object(readback, "SEGMENTS", 2), self.assertRaisesRegex(readback.Refused, "429 RESOURCE_EXHAUSTED"):
-            readback.read(["uno", "dos", "tres"], record, KEY, "2026-12-05", Once())
+            readback.read(["uno", "dos", "tres"], record, KEY, "2026-12-05", Once(), sent=sent)
         self.assertEqual(sorted(record), ["dos", "uno"])
+        self.assertEqual(sent, {"asked": 2, "characters": 6})        # and the run still says what it used
+        # The status of such a run counts what Google read before it refused, so the record of use is not short.
+        run = Run(self)
+        with mock.patch.object(readback, "SEGMENTS", 4):
+            self.assertEqual(run(google=Once()), 1)
+        self.assertEqual(sorted(run.recorded()), sorted(TEXTS[:4]))
+        self.assertEqual((run.status()["ok"], run.status()["asked"], run.status()["characters"]), (False, 4, sum(map(len, TEXTS[:4]))))
+        self.assertEqual(run.status()["why"], "Google refused: 429 RESOURCE_EXHAUSTED")
 
 
 class ThePullRequestsCopy(unittest.TestCase):

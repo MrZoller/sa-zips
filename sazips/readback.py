@@ -98,9 +98,13 @@ def ask(batch: list[str], key: str, opener=urllib.request.urlopen) -> list[str]:
 
 
 def read(texts: list[str], record: dict, key: str | None, today: str, opener=urllib.request.urlopen,
-         budget: int = BUDGET) -> tuple[int, int]:
-    """Adds to the record Google's reading of every text it does not hold. Gives how many texts were sent and how many
-    characters. Nothing is sent when there is no key or the texts are over the budget: the run is refused whole."""
+         budget: int = BUDGET, sent: dict | None = None) -> tuple[int, int]:
+    """Adds to the record Google's reading of every text it does not hold. Gives how many texts Google read and how
+    many characters they were, and keeps the same two counts in `sent` as each request is answered, so that a run
+    refused part of the way still says what it used. Nothing is sent when there is no key or the texts are over the
+    budget: the run is refused whole."""
+    sent = sent if sent is not None else {}
+    sent.update(asked=0, characters=0)
     new = [text for text in dict.fromkeys(texts) if text not in record]
     characters = sum(len(text) for text in new)
     if not new:
@@ -112,7 +116,9 @@ def read(texts: list[str], record: dict, key: str | None, today: str, opener=url
     for batch in batches(new):
         for text, english in zip(batch, ask(batch, key, opener)):
             record[text] = {"en": english, "read": today}
-    return len(new), characters
+        sent["asked"] += len(batch)
+        sent["characters"] += sum(len(text) for text in batch)
+    return sent["asked"], sent["characters"]
 
 
 def compare(texts: list[str], record: dict, held: dict) -> tuple[list[str], list[str]]:
@@ -176,7 +182,7 @@ def main(argv=None, opener=urllib.request.urlopen, today: str | None = None) -> 
 
     status = {"day": today, "by": BY, "texts": len(dict.fromkeys(texts)), "asked": 0, "characters": 0}
     try:
-        status["asked"], status["characters"] = read(texts, record, key, today, opener)
+        read(texts, record, key, today, opener, sent=status)
     except Refused as refused:
         status.update(ok=False, why=str(refused))
         save(args.record / RECORD, record)          # what was read before the refusal is kept
