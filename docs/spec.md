@@ -513,6 +513,7 @@ Cloud Translation is not claimed to give word for word what Google Translate's p
 - **A reading reaches a pull request as a copy,** `sazips/strings/readback.json`, taken from the record with `--take`, which asks Google nothing and needs no key. The job then holds the copy to the record: a Spanish text with no reading in the copy, or with a reading or a day that is not the record's, fails the run. So a pull request cannot carry a reading Google did not give.
 - **The job** is `.github/workflows/read-back.yml`. It runs for a pull request that touches the glossary, the copy, the two modules or the job itself, and by hand. It never runs for a fork. It may write the `read-back` branch and nothing else: no issue, no pull request, no page.
 - **The key** is one secret of the repository, `GOOGLE_TRANSLATE_KEY`, handed to the one step that asks. It goes to Google in a header, never in an address, and it is never printed or written. A refusal is recorded as its number and Google's own codes for it, never as Google's sentence, so the record shows why a run failed without the log.
+- **The status counts what Google read,** texts and characters, on a run that fails as on one that passes, so the record of what was used is whole.
 - **A run sends at most 100,000 characters,** and refuses whole when it would send more, so a mistake cannot run up a bill. One request holds at most 100 texts and 4,500 characters: Google takes 128 texts and recommends at most 5,000 characters, by its documentation as read on December 4, 2026.
 - **What is read back for the glossary** is every Spanish text in it: each word proposed, each other way, and each sentence that uses one. 109 texts.
 
@@ -520,7 +521,9 @@ Cloud Translation is not claimed to give word for word what Google Translate's p
 
 **Not built.** The site's Spanish strings do not exist yet. A sentence will be read back filled with real figures, as a reader meets it, and a test will hold every Spanish string to its reading. As this is written no text has been read back: the key had not been made.
 
-**What was checked.** 24 tests for the command and the glossary, and three for the job, with a stand-in for Google that keeps what it was sent. Broken 56 ways in a scratch copy, each was noticed by a test, once a check was added that a text given twice is sent once. One of the tests searches everything a run prints or writes for the key, with Google refusing and with Google saying the key back.
+**What was checked.** 24 tests for the command and the glossary, and three for the job, with a stand-in for Google that keeps what it was sent. Broken 59 ways in a scratch copy, each was noticed by a test, once a check was added that a text given twice is sent once. One of the tests searches everything a run prints or writes for the key, with Google refusing and with Google saying the key back. The job's first run, with no key, wrote "no key" to the record's status, which showed that its checkout, its one permission and its push work.
+
+The reviewer found one fault: when Google answered one request and refused the next, the run's status said it had sent nothing, though the readings it was given were kept. The counts are now kept as each request is answered, and a test refuses the second request to hold it.
 
 ## Agent access
 
