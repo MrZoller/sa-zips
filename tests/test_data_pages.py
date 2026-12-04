@@ -394,6 +394,16 @@ class TheSite(unittest.TestCase):
                 at = out / address.removeprefix(SITE + "/")
                 self.assertTrue(at.is_file() or (at / "index.html").is_file(), address)
 
+    def test_the_sites_four_pages_link_a_copy_as_text_and_no_data_file(self):
+        # The owner's choice of December 4, 2026. A data file holds a page's readings as numbers, and the methods page,
+        # the questions page, the About page and the corrections log state none.
+        for name in ("methods", "questions", "about", "corrections"):
+            context, render, _, at = test_copies.PAGES[name]
+            page = render(context)
+            self.assertEqual(re.findall(r'<link rel="alternate" type="([^"]+)" href="([^"]+)">', page), [("text/plain", f"../{at}.txt")], name)
+            self.assertNotIn("data_href", context, name)
+            self.assertNotIn(".json", page, name)
+
     def test_a_month_with_the_city_flagged_writes_the_citys_file_too(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
