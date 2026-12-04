@@ -166,6 +166,11 @@ def corrections(c: dict, site: str, at: str) -> str:
     for group in c["log"]:
         k.add(k.entry(group["month"], len(group["entries"])))
         for e in group["entries"]:
+            if e["by_hand"]:        # a correction or a rule change, in the page's order: its two sides, its words, where it points
+                k.add(k.entry(e["day"], e["kind"]), e["headline"],
+                      *[k.entry(s["label"], s["said"] or f'{s["figure"]} {s["unit"]}') for s in e["sides"]],
+                      e["text"], e["credit"], *[k.link(link) for link in e["links"]])
+                continue
             k.add(k.entry(e["day"], e["kind"]), k.entry(e["headline"], e["text"]),
                   *[k.entry(row["label"], row["count"]) for row in e["rows"]], e["others"], e["verdicts_heading"],
                   *[k.t["verdict"].format(who=v["who"], what=v["what"], published=side(v["sides"][0]), now=side(v["sides"][1])) for v in e["verdicts"]],

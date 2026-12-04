@@ -109,7 +109,9 @@ class TheWorkflows(unittest.TestCase):
 
     def test_the_rebuild_runs_when_the_record_changes_on_main_and_may_write_nothing(self):
         body = text("publish.yml")
-        self.assertIn('  push:\n    branches: [main]\n    paths:\n      - "published/site.toml"\n  workflow_dispatch:\n', body)
+        # It runs when the record changes on main, and when an entry of the corrections log written by hand is merged:
+        # a correction is on the site only once the site is built again. Nothing else starts it but the owner, by hand.
+        self.assertIn('  push:\n    branches: [main]\n    paths:\n      - "published/site.toml"\n      - "published/entries/**"\n  workflow_dispatch:\n', body)
         self.assertNotIn(": write", body)
         self.assertIn('day="$(python3 -m sazips.published snapshot)"', body)
         self.assertIn('--bucket "$BUCKET" --day "$day" --all', body)

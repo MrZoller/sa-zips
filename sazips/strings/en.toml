@@ -1865,6 +1865,9 @@ others = "Other counts"
 city = "The city"
 published = "Published"
 now = "Now"
+# Over the first side of a rule change, which sets the rule as it was beside the rule as it is. The mockup's. A
+# correction's two sides are "Published" and "Now". Every other word of an entry written by hand is the entry's own.
+before = "Before"
 
 # What the other counts are counts of: one name for each table an edition is read from, beside the two that hold a
 # zip's count for a month. An entry lists the ones that changed.

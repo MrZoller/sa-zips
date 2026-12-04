@@ -1,0 +1,11 @@
+# The mockup's sample of a correction, as an entry written by hand (design/mockups/AlmanacCorrections.dc.html).
+# A sample for the tests. It is not on the site: the site's own entries are under published/entries/.
+kind = "correction"
+day = "2026-10-20"
+
+[en]
+headline = "The front page counted one zip too many"
+before = { figure = "52", unit = "zip codes" }
+now = { figure = "51", unit = "zip codes" }
+text = "One of the 52 was the city's \"Out of Jurisdiction\" bucket, which is not a zip code."
+credit = "Reported by a reader."

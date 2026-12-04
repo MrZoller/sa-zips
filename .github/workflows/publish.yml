@@ -5,6 +5,10 @@ name: Rebuild the site from the published pull
 # that file names from the project's bucket, builds every edition from it and
 # uploads the site.
 #
+# It runs too when an entry of the corrections log that was written by hand is
+# merged, under published/entries/: a correction or a rule change is on the
+# site only once the site is built again.
+#
 # Until launch the upload is a preview, under the name "staging", and not the
 # address sazips.com will serve: the site is not finished. Launch changes
 # that, in a pull request of its own. See docs/spec.md, "The month's edition".
@@ -14,6 +18,7 @@ on:
     branches: [main]
     paths:
       - "published/site.toml"
+      - "published/entries/**"
   workflow_dispatch:
 
 permissions:

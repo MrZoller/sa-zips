@@ -8,12 +8,18 @@ calls, and every other count that differs is counted in a row of its own.
 
 No real pull has replaced another yet, so the notes here are made: by the comparison itself, from two pulls of the
 made-up city the comparison's own tests use (tests/test_compare.py), and by hand for the cases that city does not reach.
+
+The log's two other kinds of entry are written by hand, a correction and a rule change: one file each under
+published/entries/, with words of its own. The mockup's sample of each is pinned under tests/fixtures/entries/.
 """
 
+import contextlib
 import html
+import io
 import json
 import re
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -28,6 +34,7 @@ OFFENSES = counts.load(OFFENSES_PATH)
 WORDS = sentences.Words.load("en")
 MONTH, QUIET, PULLED = "2026-10", "2026-07", "2026-11-24"
 MOCKUP = Path(__file__).parent.parent / "design" / "mockups" / "AlmanacCorrections.dc.html"
+SAMPLES = FIXTURES / "entries"        # the mockup's sample of a rule change and of a correction, as entries written by hand
 
 
 def read(page: str) -> list:
@@ -86,9 +93,12 @@ class TheEmptyLog(unittest.TestCase):
         self.assertEqual([e.day for e in entries], sorted((e.day for e in entries), reverse=True))
         for e in entries:
             self.assertTrue((build.REVISIONS / f"{e.day}.csv").is_file(), f"the note of {e.day} has no list beside it")
-        page = build.render_corrections(log(entries))
-        self.assertEqual(page.count("<article"), len(entries))
-        self.assertEqual("No entries yet." in page, not entries)
+        # And every entry written by hand: none today, and one with each correction or rule change the owner merges.
+        by_hand = corrections.written(build.ENTRIES)
+        self.assertEqual(build.ENTRIES, build.REVISIONS.parent / "entries")
+        page = build.render_corrections(log([*entries, *by_hand]))
+        self.assertEqual(page.count("<article"), len(entries) + len(by_hand))
+        self.assertEqual("No entries yet." in page, not entries and not by_hand)
 
     def test_every_fixed_word_is_the_mockups(self):
         mockup = MOCKUP.read_text()
@@ -111,9 +121,9 @@ class TheEmptyLog(unittest.TestCase):
 
     def test_the_newest_edition_writes_it_and_an_older_one_does_not(self):
         with tempfile.TemporaryDirectory() as out, tempfile.TemporaryDirectory() as notes:
-            build.build_front(OFFENSES_PATH, AREAS_PATH, QUIET, PULLED, out, revisions=notes)
+            build.build_front(OFFENSES_PATH, AREAS_PATH, QUIET, PULLED, out, revisions=notes, by_hand=notes)
             self.assertFalse((Path(out) / "corrections").exists())
-            written = build.build_front(OFFENSES_PATH, AREAS_PATH, MONTH, PULLED, out, latest=True, revisions=notes)
+            written = build.build_front(OFFENSES_PATH, AREAS_PATH, MONTH, PULLED, out, latest=True, revisions=notes, by_hand=notes)
             self.assertIn(Path(out) / "corrections" / "index.html", written)
             self.assertIn("No entries yet.", (Path(out) / "corrections" / "index.html").read_text())
 
@@ -324,9 +334,226 @@ class WhatAnEntrySays(unittest.TestCase):
             "data": "All {count} changes, as a data file", "data_one": "The 1 change, as a data file"})
         self.assertEqual(WORDS.raw("ui.corrections.entry"), {
             "offenses": "Monthly counts of offenses reported", "calls": "Monthly counts of calls", "others": "Other counts", "city": "The city",
-            "published": "Published", "now": "Now",
+            "published": "Published", "now": "Now", "before": "Before",
             "tables": {"offense_types": "types of offense", "reports": "police reports", "offense_groups": "the city's class for a type of offense",
                        "call_kinds": "kinds of call", "areas": "patrol areas", "waits": "waits", "outcomes": "how calls ended", "starts": "who started a call"}})
+
+
+def article(page: str, headline: str) -> list:
+    """The runs of words in the entry that carries `headline`, on a page or in the mockup."""
+    start = page.rindex("<article", 0, page.index(headline))
+    return [html.unescape(w).strip() for w in re.findall(r">([^<]+)<", page[start:page.index("</article>", start)]) if w.strip()]
+
+
+def by_hand(text: str, name: str = "2026-12-05-a-sample.toml", language: str = "en") -> list:
+    """What the log reads from one file written by hand."""
+    with tempfile.TemporaryDirectory() as folder:
+        (Path(folder) / name).write_text(text, encoding="utf-8")
+        return corrections.written(folder, language)
+
+
+CORRECTED = """kind = "correction"
+day = "2026-12-05"
+
+[en]
+headline = "A brief gave the wrong patrol area"
+text = "78266 was listed under the North patrol area. It is in the East patrol area."
+"""
+
+
+class AnEntryWrittenByHand(unittest.TestCase):
+    """A correction or a rule change: one file, with words of its own, that only a merge by the owner puts on the site."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.entries = corrections.written(SAMPLES)
+        cls.rule, cls.correction = cls.entries
+        cls.context = log(cls.entries)
+        cls.page = build.render_corrections(cls.context)
+
+    def test_the_two_samples_are_read_whole(self):
+        self.assertEqual([(e.day, e.kind) for e in self.entries], [("2026-11-24", corrections.RULE), ("2026-10-20", corrections.CORRECTION)])
+        self.assertEqual(self.correction, corrections.Written(
+            day="2026-10-20", kind="correction", headline="The front page counted one zip too many",
+            sides=(corrections.Side("52", "zip codes", ""), corrections.Side("51", "zip codes", "")),
+            text='One of the 52 was the city\'s "Out of Jurisdiction" bucket, which is not a zip code.', credit="Reported by a reader.", links=()))
+        self.assertEqual(self.rule.sides, (corrections.Side("", "", "A zip was called unusual when one month fell outside its usual range by a wide margin."),
+                                           corrections.Side("", "", "That month and the month before must both do so. Months are also compared per day.")))
+        self.assertEqual(self.rule.links, (corrections.Link("The rule", "methods"), corrections.Link("A receipt under it, 78216", "78216/2026-10/offenses")))
+        self.assertEqual(self.rule.credit, "")
+
+    def test_the_mockups_sample_of_each_is_what_the_page_draws(self):
+        mockup = MOCKUP.read_text()
+        for headline in ("Unusual now takes two months running", "The front page counted one zip too many"):
+            self.assertEqual(article(self.page, headline), article(mockup, headline), headline)
+        self.assertEqual(article(self.page, "The front page counted one zip too many"), [
+            "October 20, 2026", "Correction", "The front page counted one zip too many", "Published", "52", "zip codes", "Now", "51", "zip codes",
+            'One of the 52 was the city\'s "Out of Jurisdiction" bucket, which is not a zip code.', "Reported by a reader."])
+        self.assertEqual(article(self.page, "Unusual now takes two months running")[:4],
+                         ["November 24, 2026", "Rule change", "Unusual now takes two months running", "Before"])
+
+    def test_the_log_with_all_three_kinds_reads_as_the_mockups(self):
+        # The mockup's three samples: a rule change and a city revision in November, and a correction in October.
+        from tests.test_copies import SAMPLE
+        page = build.render_corrections(log([corrections.entry(SAMPLE, "2026-11-12.csv"), *self.entries]))
+        mockup = MOCKUP.read_text()
+        cut = lambda text: text[text.index("<article"):text.rindex("</article>")]
+        words_in = lambda text: [html.unescape(w).strip() for w in re.findall(r">([^<]+)<", text) if w.strip()]
+        self.assertEqual(words_in(cut(page)), words_in(cut(mockup)))
+        self.assertEqual(re.findall(r'<h2 class="group kicker"><span>([^<]+)</span><span class="rule"></span><span>(\d+)</span>', page),
+                         [("November 2026", "2"), ("October 2026", "1")])
+        self.assertEqual(re.findall(r'<span class="kicker">([^<]+)</span></div>\n<h3>', page), ["Rule change", "City revision", "Correction"])
+        # The log's last entry takes no space under it, as in the mockup: the section after it sets the gap.
+        self.assertEqual(re.findall(r'<section class="log-month( last)?">', page), ["", " last"])
+
+    def test_the_page_names_the_kind_and_labels_the_two_sides_by_it(self):
+        rule, correction = (entry for group in self.context["log"] for entry in group["entries"])
+        kinds = WORDS.raw("ui.corrections.kinds")
+        self.assertEqual((rule["kind"], correction["kind"]), (kinds["rule"]["term"], kinds["correction"]["term"]))
+        # A correction sets what was published beside what stands now. A rule change sets the rule before beside the rule now.
+        self.assertEqual([side["label"] for side in correction["sides"]], ["Published", "Now"])
+        self.assertEqual([side["label"] for side in rule["sides"]], ["Before", "Now"])
+        self.assertTrue(rule["by_hand"] and correction["by_hand"])
+        self.assertEqual((rule["day"], correction["day"]), ("November 24, 2026", "October 20, 2026"))
+
+    def test_figures_sit_side_by_side_and_sentences_one_over_the_other(self):
+        self.assertIn('<div class="before-after">\n<div><span class="label">Published</span><span class="figure">52</span><span class="label unit">zip codes</span></div>\n'
+                      '<div><span class="label">Now</span><span class="figure">51</span><span class="label unit">zip codes</span></div>\n</div>', self.page)
+        self.assertIn('<div class="said-sides">\n<div><span class="label">Before</span><span class="body">A zip was called unusual when', self.page)
+        self.assertEqual((self.page.count('class="before-after"'), self.page.count('class="said-sides"')), (1, 1))
+        # In the page's order: the two sides, the entry's words, who found it, where it points.
+        entry = self.page[self.page.index("The front page counted one zip too many"):]
+        self.assertLess(entry.index("before-after"), entry.index("One of the 52"))
+        self.assertLess(entry.index("One of the 52"), entry.index('<p class="label found-by">Reported by a reader.</p>'))
+        rule = self.page[self.page.index("Unusual now takes two months running"):self.page.index("The front page counted one zip too many")]
+        self.assertLess(rule.index("said-sides"), rule.index("A test over 22 months"))
+        self.assertLess(rule.index("A test over 22 months"), rule.index('<div class="link-row">'))
+
+    def test_a_link_opens_a_page_of_the_site_from_where_the_log_sits(self):
+        self.assertIn('<div class="link-row"><a href="../methods">The rule</a><a href="../78216/2026-10/offenses">A receipt under it, 78216</a></div>', self.page)
+        self.assertNotIn("link-row", article_html(self.page, "The front page counted one zip too many"))       # an entry with no link has no row of them
+
+    def test_an_entry_needs_only_its_headline_and_its_words(self):
+        made, = by_hand(CORRECTED)
+        self.assertEqual((made.sides, made.credit, made.links), ((), "", ()))
+        page = build.render_corrections(log([made]))
+        self.assertEqual(article(page, made.headline), ["December 5, 2026", "Correction", made.headline, made.text])
+        self.assertNotIn("before-after", article_html(page, made.headline))
+
+    def test_its_copy_as_text_gives_it_in_the_pages_order(self):
+        from sazips.site import copies
+        copy = copies.corrections(self.context, "https://sazips.com", "corrections")
+        self.assertIn("\nNovember 2026: 1\n\nNovember 24, 2026: Rule change\nUnusual now takes two months running\n"
+                      "Before: A zip was called unusual when one month fell outside its usual range by a wide margin.\n"
+                      "Now: That month and the month before must both do so. Months are also compared per day.\n"
+                      "A test over 22 months showed the old rule flagged about as many zips as chance alone would. October's front page went from five unusual zips to three.\n"
+                      "The rule: https://sazips.com/methods\nA receipt under it, 78216: https://sazips.com/78216/2026-10/offenses\n\n", copy)
+        self.assertIn("\nOctober 20, 2026: Correction\nThe front page counted one zip too many\nPublished: 52 zip codes\nNow: 51 zip codes\n"
+                      'One of the 52 was the city\'s "Out of Jurisdiction" bucket, which is not a zip code.\nReported by a reader.\n\n', copy)
+
+    def test_entries_of_every_kind_are_newest_first_and_a_pulls_comes_first_on_its_day(self):
+        pull = corrections.entry(note(pulled="2026-11-24"))
+        older = corrections.entry(note(pulled="2026-10-02"))
+        expected = [("November 2026", [("November 24, 2026", "City revision"), ("November 24, 2026", "Rule change")]),
+                    ("October 2026", [("October 20, 2026", "Correction"), ("October 2, 2026", "City revision")])]
+        for handed in ([older, pull, *self.entries], [*self.entries, pull, older], [self.correction, pull, self.rule, older]):
+            shown = log(handed)["log"]
+            self.assertEqual([(group["month"], [(e["day"], e["kind"]) for e in group["entries"]]) for group in shown], expected)
+        # Two written by hand on one day keep the order of their files' names.
+        first, second = by_hand(CORRECTED, "2026-12-05-a.toml")[0], by_hand(CORRECTED.replace("A brief gave", "Another brief gave"), "2026-12-05-b.toml")[0]
+        self.assertEqual([e["headline"] for e in log([first, second])["log"][0]["entries"]], [first.headline, second.headline])
+
+    def test_no_folder_or_an_empty_one_has_no_entry(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(corrections.written(folder), [])
+            self.assertEqual(corrections.written(Path(folder) / "no-such-folder"), [])
+            (Path(folder) / "notes.txt").write_text("not an entry")            # only a .toml file is one
+            self.assertEqual(corrections.written(folder), [])
+
+    def test_a_file_is_named_for_its_day_and_a_few_words(self):
+        self.assertEqual(len(by_hand(CORRECTED, "2026-12-05-patrol-area.toml")), 1)
+        for name in ("2026-12-06-patrol-area.toml", "patrol-area.toml", "2026-12-05.toml", "2026-12-05-Patrol Area.toml"):
+            with self.assertRaisesRegex(corrections.LogError, "an entry's file is named for its day and a few words", msg=name):
+                by_hand(CORRECTED, name)
+
+    def test_a_file_that_is_not_what_an_entry_is_is_refused_and_says_why(self):
+        sides = 'before = { figure = "52", unit = "zip codes" }\nnow = { figure = "51", unit = "zip codes" }\n'
+        cases = {
+            "not toml": ("kind = ", "cannot be read as an entry"),
+            "another kind": (CORRECTED.replace('"correction"', '"city"'), '`kind` must be "correction" or "rule"'),
+            "no kind": (CORRECTED.replace('kind = "correction"\n', ""), "`kind` must be"),
+            "a day that is not one": (CORRECTED.replace("2026-12-05", "December 5"), "`day` must be a day, written YYYY-MM-DD"),
+            "a key at the top it should not have": (CORRECTED.replace("day =", 'note = "x"\nday ='), "the file has a key the log does not know: note"),
+            "a word mistyped": (CORRECTED.replace("headline =", "headlin ="), r"\[en\] has a key the log does not know: headlin"),
+            "no headline": (CORRECTED.replace('headline = "A brief gave the wrong patrol area"\n', ""), r"\[en\] has no `headline`"),
+            "no words": (CORRECTED.replace('text = "78266 was listed under the North patrol area. It is in the East patrol area."\n', ""), r"\[en\] has no `text`"),
+            "blank words": (CORRECTED.replace('"A brief gave the wrong patrol area"', '" "'), r"\[en\].headline must be words on one line"),
+            "no words at all": (CORRECTED.replace('"A brief gave the wrong patrol area"', '""'), r"\[en\].headline must be words on one line"),
+            "a space after the words": (CORRECTED.replace('wrong patrol area"', 'wrong patrol area "'), r"\[en\].headline must be words on one line"),
+            "words over two lines": (CORRECTED.replace("North patrol area. It", "North patrol area.\\nIt"), r"\[en\].text must be words on one line"),
+            "words that are a number": (CORRECTED.replace('"A brief gave the wrong patrol area"', "52"), r"\[en\].headline must be words on one line"),
+            "one side alone": (CORRECTED + 'before = { figure = "52", unit = "zip codes" }\n', "`before` and `now` go together"),
+            "a figure beside a sentence": (CORRECTED + 'before = { figure = "52", unit = "zip codes" }\nnow = { said = "Fifty-one." }\n', "`before` and `now` take one form"),
+            "a figure with no unit": (CORRECTED + 'before = { figure = "52" }\nnow = { figure = "51", unit = "zip codes" }\n', r"\[en\].before must be a figure with its unit, or a sentence under `said`"),
+            "a figure and a sentence in one side": (CORRECTED + 'before = { figure = "52", unit = "zips", said = "x" }\nnow = { said = "y" }\n', r"\[en\].before must be a figure with its unit"),
+            "a figure that is a number": (CORRECTED + sides.replace('"52"', "52"), r"\[en\].before.figure must be words on one line"),
+            "a link to another site": (CORRECTED + 'links = [{ label = "The city", page = "https://data.sanantonio.gov" }]\n', "`page` must be a page's address from the top of the site"),
+            "a link that starts with a stroke": (CORRECTED + 'links = [{ label = "The rule", page = "/methods" }]\n', "`page` must be a page's address from the top of the site"),
+            "a link with no label": (CORRECTED + 'links = [{ page = "methods" }]\n', "link 1 needs a `label` and a `page`"),
+            "a link with a key too many": (CORRECTED + 'links = [{ label = "The rule", page = "methods", href = "x" }]\n', "link 1 has a key the log does not know: href"),
+            "links that are not a list": (CORRECTED + 'links = "methods"\n', r"\[en\].links must be a list"),
+        }
+        for name, (text, why) in cases.items():
+            with self.assertRaisesRegex(corrections.LogError, why, msg=name):
+                by_hand(text)
+        # What refuses says which file.
+        with self.assertRaisesRegex(corrections.LogError, r"2026-12-05-a-sample\.toml: \[en\] has no `headline`"):
+            by_hand(CORRECTED.replace('headline = "A brief gave the wrong patrol area"\n', ""))
+
+    def test_an_entry_is_read_in_the_language_the_site_is_built_in(self):
+        both = CORRECTED + '\n[es]\nheadline = "Un informe dio el área de patrulla equivocada"\ntext = "78266 figuraba en el área de patrulla Norte. Está en el área de patrulla Este."\n'
+        english, = by_hand(both)
+        spanish, = by_hand(both, language="es")
+        self.assertEqual((english.headline, spanish.headline), ("A brief gave the wrong patrol area", "Un informe dio el área de patrulla equivocada"))
+        self.assertEqual((english.day, english.kind), (spanish.day, spanish.kind))
+        # An entry with no words in a language stops that language's site: the log must not be one entry short in Spanish.
+        with self.assertRaisesRegex(corrections.LogError, r"the entry has no words in this language: \[es\]"):
+            by_hand(CORRECTED, language="es")
+        # A mistake in the other language's words is that site's to refuse.
+        self.assertEqual(len(by_hand(CORRECTED + '\n[es]\nheadlin = "x"\n')), 1)
+
+    def test_the_site_is_built_with_the_entries_under_the_folder_it_is_told(self):
+        with tempfile.TemporaryDirectory() as out, tempfile.TemporaryDirectory() as notes:
+            build.build_front(OFFENSES_PATH, AREAS_PATH, MONTH, PULLED, out, latest=True, revisions=notes, by_hand=SAMPLES)
+            page = (Path(out) / "corrections" / "index.html").read_text()
+            self.assertEqual(page, build.render_corrections(self.context))
+            copy = (Path(out) / "corrections.txt").read_text()
+            self.assertIn("\nOctober 20, 2026: Correction\nThe front page counted one zip too many\n", copy)
+            self.assertNotIn("No entries yet", page + copy)
+            # A file the log cannot read stops the build, and says which file.
+            (Path(notes) / "2026-12-05-broken.toml").write_text('kind = "rule"\nday = "2026-12-05"\n')
+            with self.assertRaisesRegex(corrections.LogError, r"2026-12-05-broken\.toml: the entry has no words in this language: \[en\]"):
+                build.build_front(OFFENSES_PATH, AREAS_PATH, MONTH, PULLED, out, latest=True, revisions=notes, by_hand=notes)
+
+    def test_the_builder_is_told_the_folder_by_name(self):
+        with tempfile.TemporaryDirectory() as out, tempfile.TemporaryDirectory() as notes:
+            told = [str(OFFENSES_PATH), str(AREAS_PATH), MONTH, "--pulled", PULLED, "--out", out, "--latest", "--revisions", notes]
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(build.main([*told, "--entries", str(SAMPLES)]), 0)
+            page = (Path(out) / "corrections" / "index.html").read_text()
+            self.assertEqual(re.findall(r'<span class="kicker">([^<]+)</span></div>\n<h3>', page), ["Rule change", "Correction"])
+
+    def test_the_samples_are_the_tests_own_and_not_the_sites(self):
+        # The site's entries are the owner's to merge, under published/entries. The mockup's samples are pinned with the tests.
+        self.assertEqual(sorted(path.name for path in SAMPLES.glob("*.toml")), ["2026-10-20-one-zip-too-many.toml", "2026-11-24-two-months-running.toml"])
+        self.assertNotEqual(SAMPLES.resolve(), build.ENTRIES.resolve())
+        for path in SAMPLES.glob("*.toml"):
+            self.assertEqual(set(tomllib.loads(path.read_text(encoding="utf-8"))), {"kind", "day", "en"}, path.name)
+
+
+def article_html(page: str, headline: str) -> str:
+    start = page.rindex("<article", 0, page.index(headline))
+    return page[start:page.index("</article>", start)]
 
 
 if __name__ == "__main__":
