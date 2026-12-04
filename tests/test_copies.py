@@ -123,7 +123,7 @@ class EveryCopy(unittest.TestCase):
     def test_every_address_is_whole(self):
         # A page writes a link from where it sits, "../methods". A copy is read anywhere, so each address names its site.
         ours = re.compile(r"https://sazips\.com/(\d{4}-\d{2}(/zips|/offenses)?|\d{5}/\d{4}-\d{2}(/offenses)?|methods|about|questions|corrections(/[\d-]+\.csv)?)$")
-        theirs = ("https://data.sanantonio.gov/", "https://www.sa.gov/", "https://zoller.ai")
+        theirs = ("https://data.sanantonio.gov/", "https://www.sa.gov/")
         for name, copy in COPIES.items():
             self.assertNotIn("../", copy, name)
             for address in ADDRESS.findall(copy):
@@ -221,10 +221,10 @@ class EveryFixedWordAPageShows(unittest.TestCase):
         self.assertIn("\nSee a receipt: 78216: https://sazips.com/78216/2026-10/offenses\n", copy)
         self.assertIn("\nSee an example: 78239: https://sazips.com/78239/2026-10\n", copy)
 
-    def test_the_about_copy_gives_the_makers_address_and_the_projects(self):
+    def test_the_about_copy_names_the_maker_and_gives_the_projects_address(self):
         copy = COPIES["about"]
         self.assertIn("\nSA Zips is made by Chris Zoller, a software developer in San Antonio. He built it because", copy)
-        self.assertIn("\nChris Zoller: https://zoller.ai\n", copy)
+        self.assertEqual(copy.count("Chris Zoller"), 1)       # his name, and no address of his own after it
         self.assertIn("\nWrite to contact@sazips.com. Ideas for making this more useful are welcome.", copy)
         self.assertEqual(re.findall(r"[\w.]+@[\w.]+\w", copy), ["contact@sazips.com"])     # the project's address and no other
 

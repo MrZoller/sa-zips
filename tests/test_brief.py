@@ -575,8 +575,8 @@ class ThePages(unittest.TestCase):
             self.assertNotRegex(page, r"\{\{|\}\}|\{%|None|Undefined", zip_code)
             self.assertEqual(page.count("<h1"), 1)
             self.assertIn('<link rel="alternate" type="text/plain" href="../2026-10.txt">', page)
-            # Nothing is loaded from a third party: the only addresses off the site are links to the city and to the maker.
-            self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!www\.sa\.gov|gis\.sanantonio\.gov|data\.sanantonio\.gov|zoller\.ai)', zip_code)
+            # Nothing is loaded from a third party: the only addresses off the site are links to the city.
+            self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!www\.sa\.gov|gis\.sanantonio\.gov|data\.sanantonio\.gov)', zip_code)
             self.assertNotRegex(page, r'src="(https?:)?//', zip_code)
         page = build.render_brief(PAGES["78213"])
         self.assertEqual(len(re.findall(r'<div class="kind( more)?">', page)), 122)

@@ -42,7 +42,6 @@ LOGO = REPOSITORY / "design" / "logo"
 FONTS = ("fraunces/files/fraunces-latin-opsz-normal.woff2", "newsreader/files/newsreader-latin-opsz-normal.woff2",
          "newsreader/files/newsreader-latin-opsz-italic.woff2", "libre-franklin/files/libre-franklin-latin-wght-normal.woff2")
 ICONS = ("favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png")
-MAKER = "https://zoller.ai"
 SITE = "https://sazips.com"
 SCALE = 80     # on a range bar, the larger of this month's count and the top of the usual range sits at 80%
 TALL = 56      # the small chart's tallest month, in px
@@ -367,13 +366,21 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
     }
 
 
+def credit(words: sentences.Words, root: str, linked: bool = True) -> Markup:
+    """The credit in every page's footer. The maker's name opens the About page, which says who he is, and is plain
+    words on the About page itself. It opens no other site: the project's address is the one way to reach him."""
+    site = words.raw("ui.site")
+    name = Markup('<a href="{}">{}</a>').format(root + ABOUT, site["maker"]) if linked else site["maker"]
+    return Markup(escape(site["credit"])).format(maker=name)
+
+
 def shared(words: sentences.Words, root: str) -> dict:
     """What every page carries: the footer's links and the credit."""
     ui = words.raw("ui")
     return {
         "lang": "en", "root": root, "ui": ui,
         "nav": [{"href": root + page, "label": ui["site"][page]} for page in ("questions", "about", "methods", "corrections")],
-        "credit": Markup(escape(ui["site"]["credit"])).format(maker=Markup('<a href="{}">{}</a>').format(MAKER, ui["site"]["maker"])),
+        "credit": credit(words, root),
     }
 
 
@@ -859,7 +866,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
                   *([{"href": CODE, "label": page["check"]["code"]}] if CODE else []), {"href": f"{root}corrections", "label": page["check"]["corrections"]}],
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
-        "credit": Markup(escape(ui["site"]["credit"])).format(maker=Markup('<a href="{}">{}</a>').format(MAKER, ui["site"]["maker"])),
+        "credit": credit(words, root),
         "text_href": f"{root}{METHODS}.txt",
     }
 
@@ -905,7 +912,7 @@ def questions_context(tables: brief_module.Tables, month: str, pulled: str, word
         "asked": [asked(key) for key in sentences.QUESTIONS],
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
-        "credit": Markup(escape(ui["site"]["credit"])).format(maker=Markup('<a href="{}">{}</a>').format(MAKER, ui["site"]["maker"])),
+        "credit": credit(words, root),
         "text_href": f"{root}{QUESTIONS}.txt",
     }
 
@@ -935,8 +942,9 @@ def report_address(words: sentences.Words, zip_code: str, month: str, claim: str
 
 
 def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = LOGO, root: str = "../") -> dict:
-    """What the About page shows: fixed words, the maker's name and the project's address as links, and the footer every
-    page carries, dated by `month`, the newest edition. The link to the code is there once the code can be read."""
+    """What the About page shows: fixed words, the maker's name, the project's address as a link for mail, and the
+    footer every page carries, dated by `month`, the newest edition. The maker's name is plain words here: every other
+    page's credit opens this page for it. The link to the code is there once the code can be read."""
     ui = words.raw("ui")
     page = ui["about"]
     last_day = f"{month}-{months.days_in(month):02d}"
@@ -944,8 +952,8 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
     return {
         **shared(words, root), "title": page["title"], "home": root, "page": page, "postmark": plain_postmark(logo),
         "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/about"},
-        "made": Markup(escape(page["who"]["made"])).format(maker=link(MAKER, ui["site"]["maker"])),
-        "maker": {"href": MAKER, "label": ui["site"]["maker"]},        # the copy as text gives the link's address after the line
+        "made": Markup(escape(page["who"]["made"])).format(maker=ui["site"]["maker"]),
+        "credit": credit(words, root, linked=False),
         "what": [page["what"][key] for key in ("independent", "noncommercial", "ranking", "open")],
         "links": [{"href": root + "methods", "label": page["what"]["methods"]}, *([{"href": CODE, "label": page["what"]["code"]}] if CODE else [])],
         "write": Markup(escape(page["touch"]["write"])).format(address=link("mailto:" + CONTACT, CONTACT)),

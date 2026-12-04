@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import re
 
-OUTSIDE = re.compile(r"[a-z][a-z0-9+.-]*:")      # an address that already names its site: the city's, the maker's
+OUTSIDE = re.compile(r"[a-z][a-z0-9+.-]*:")      # an address that already names its site: the city's
 
 
 class Copy:
@@ -136,11 +136,11 @@ def questions(c: dict, site: str, at: str) -> str:
 
 
 def about(c: dict, site: str, at: str) -> str:
-    """The About page. Two of its lines hold a link on the page: the copy gives the words, and the maker's address after them."""
+    """The About page. One of its lines holds a link on the page, the project's address for mail: the copy gives the words."""
     k, page = Copy(c, site, at), c["page"]
     plain = lambda marked: str(marked.striptags())
     k.add(f'{page["headline"]} {page["lead"]}')
-    k.add(page["who"]["heading"], " ".join([plain(c["made"]), page["who"]["why"], page["who"]["own"]]), k.link(c["maker"]))
+    k.add(page["who"]["heading"], " ".join([plain(c["made"]), page["who"]["why"], page["who"]["own"]]))
     k.add(page["what"]["heading"], *k.entries(c["what"]), *[k.link(link) for link in c["links"]])
     k.add(page["touch"]["heading"], " ".join([plain(c["write"]), page["touch"]["ideas"], page["touch"]["reply"]]))
     k.add(page["wrong"]["heading"], page["wrong"]["use"], *k.entries(c["wrong"]), page["wrong"]["log"],

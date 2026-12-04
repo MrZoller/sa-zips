@@ -60,7 +60,7 @@ class TheNotFoundPage(unittest.TestCase):
         found = links(PAGE)
         self.assertGreater(len(found), 8)
         for address in found:
-            self.assertTrue(address.startswith("/") and not address.startswith("//") or address == build.MAKER, address)
+            self.assertTrue(address.startswith("/") and not address.startswith("//"), address)
         self.assertIn('<link rel="stylesheet" href="/assets/site.css">', PAGE)
         self.assertIn('<link rel="icon" href="/favicon.ico" sizes="32x32">', PAGE)
 
@@ -82,7 +82,8 @@ class TheNotFoundPage(unittest.TestCase):
 
     def test_it_asks_no_third_party_for_anything(self):
         self.assertNotIn("<script", PAGE)
-        self.assertEqual([address for address in links(PAGE) if "//" in address], [build.MAKER])
+        self.assertEqual([address for address in links(PAGE) if "//" in address], [])
+        self.assertIn('<div class="credit">A project by <a href="/about">Chris Zoller</a>.</div>', PAGE)
 
     def test_the_newest_edition_writes_it_at_the_top_of_the_site_and_no_other_does(self):
         with tempfile.TemporaryDirectory() as out:

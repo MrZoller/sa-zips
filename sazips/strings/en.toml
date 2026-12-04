@@ -1893,7 +1893,7 @@ source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY.
 
 # ---------------------------------------------------------------- the about page
 # Every word is the mockup's, which the owner approved. A new or changed word here is the owner's to approve.
-# {maker} is the maker's name, linked. {address} is the project's address, linked for mail.
+# {maker} is the maker's name, plain words on this page. {address} is the project's address, linked for mail.
 
 [ui.about]
 title = "About | SA Zips"
