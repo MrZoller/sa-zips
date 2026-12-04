@@ -1517,6 +1517,9 @@ examples = "Two examples from {month}"
 one_example = "One example from {month}"
 # {months} is 150 divided by the zips judged, spelled out: luck alone flags a zip in about 1 month in 150 (methods.FLAGGED_BY_CHANCE).
 why = "One month outside the range happens often by chance. Two in a row rarely does: about one zip every {months} months."
+# {line} is the count a percent is taken from (sazips/brief.py). The table beside the city keeps the city's own figure and says
+# "too few" for the zip, so the sentence says the change is not compared, not that the city's is left off.
+percent = "A change is given as a percent only when the earlier count was {line} or more. From fewer, a few reports would swing it, so the earlier count is given instead. The change is then not compared with the city's, because there is no percent to set beside it."
 front = "The front page counts only the zips judged on reported crime, {judged} today. Any page calls out at most {callouts} things."
 dates = "Every page gives the last day its records cover and the day they were pulled. The city's files start in {first}, so {first_judged} is the first month that can be judged."
 
@@ -1588,6 +1591,11 @@ text = "One police report can list several offenses. SA Zips counts each offense
 term = "Calls are not crimes"
 text = "A call for service is not a crime. Many calls are hang-ups, alarms or welfare checks. Calls and reported crime are kept apart on every page."
 
+# What a count of a kind named for a crime means ("11 calls reporting a rape"). The owner's words, December 3, 2026.
+[ui.methods.counted.reporting]
+term = "Calls reporting"
+text = "Some kinds of call carry the name of a crime. They are still calls: \"calls reporting a rape\" counts calls, not rapes."
+
 [ui.methods.counted.areas]
 term = "Patrol areas"
 text = "The words after a zip name the police patrol area on most of its records in the last 12 months, and a second area when it is on a fifth or more. The city's files call these service areas, and call Northwest \"Prue\"."
@@ -1623,6 +1631,10 @@ text = "A measure of how much the 12 months vary. SA Zips uses the sample form, 
 [ui.methods.judged.city]
 term = "The city goes first"
 text = "The city total is tested by the same rule before any zip. If the city is outside its usual range, the front page says so once. Zip flags do not change."
+
+# Why a brief gives a count where another gives a percent. Its sentence is `methods.judged.percent`.
+[ui.methods.judged.percent]
+term = "Percent changes"
 
 [ui.methods.judged.front]
 term = "The front page and callouts"

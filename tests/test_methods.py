@@ -10,8 +10,9 @@ import re
 import unittest
 from fractions import Fraction
 from pathlib import Path
+from unittest import mock
 
-from sazips import edition, methods, months, rules, sentences
+from sazips import brief, edition, methods, months, rules, sentences
 from sazips.site import build
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -290,6 +291,63 @@ class ThePage(unittest.TestCase):
         self.assertIsNone(build.CODE)
         self.assertEqual([link["label"] for link in PAGE["check"]], ["See a receipt", "Corrections log"])
         self.assertNotIn("github.com", build.render_methods(PAGE))
+
+
+class TheTwoEntriesOfDecember3(unittest.TestCase):
+    """Two entries the mockup did not have at first: why a brief gives a count where another gives a percent, and what
+    "calls reporting" counts. The owner's words of December 3, 2026 (docs/spec.md, "The methods page")."""
+
+    PERCENT = ("A change is given as a percent only when the earlier count was 30 or more. From fewer, a few reports would swing it, so the "
+               "earlier count is given instead. The change is then not compared with the city's, because there is no percent to set beside it.")
+    REPORTING = 'Some kinds of call carry the name of a crime. They are still calls: "calls reporting a rape" counts calls, not rapes.'
+
+    def test_percent_changes_is_in_the_fine_print_after_the_city(self):
+        fine = PAGE["judged"]["fine"]
+        self.assertEqual([row["term"] for row in fine], ["Why two months", "Standard deviation", "The city goes first", "Percent changes",
+                                                         "The front page and callouts", "Dates and the first month"])
+        self.assertEqual(fine[3]["text"], self.PERCENT)
+
+    def test_its_30_is_the_line_a_brief_takes_a_percent_from(self):
+        self.assertEqual(brief.PERCENT_FROM, 30)
+        self.assertNotIn("30", WORDS.raw("methods.judged.percent"))                 # filled in, never typed
+        with mock.patch.object(sentences, "PERCENT_FROM", 40):
+            self.assertIn("the earlier count was 40 or more", sentences.methods(WORDS, FACTS)["percent"].text)
+
+    def test_what_it_says_is_what_a_brief_does(self):
+        ed = edition.build(TABLES.offenses, MONTH)
+        here, city = ed.zips["78252"], ed.city                                      # 30 offenses, against 25 last October
+        # "The earlier count is given instead": in the opening, as the figure, and beside a type of offense.
+        self.assertEqual(sentences.change(WORDS, here), "up from 25 last October")
+        self.assertEqual(build.against_last_year(WORDS, here, city), {"label": "Last October", "value": "25", "note": "too few for a percent"})
+        self.assertEqual(sentences.type_change(WORDS, brief.Type("Burglary/Breaking & Entering", 24, 6)), "6 the year before")
+        # "Not compared with the city's": the opening and the figure leave the city's change out. The table beside the city says
+        # "too few" for the zip and keeps the city's own figure, so the entry does not say the city's change is left off.
+        self.assertEqual(sentences.city_change(WORDS, here, city), "")
+        table = WORDS.raw("ui.brief.city")
+        self.assertEqual((sentences.beside_city(table, here.this.count, here.year_ago), sentences.beside_city(table, city.this.count, city.year_ago)),
+                         ("too few", "down 9%"))
+
+    def test_calls_reporting_sits_under_calls_are_not_crimes(self):
+        counted = PAGE["counted"]
+        self.assertEqual([row["term"] for row in counted], ["A month", "Offenses, not reports", "Calls are not crimes", "Calls reporting",
+                                                            "Zip codes only", "Patrol areas"])
+        self.assertEqual(counted[3]["text"], self.REPORTING)
+
+    def test_the_words_it_quotes_are_the_ones_a_brief_says(self):
+        # If the plain name for the city's "Rape" changes, the entry that quotes it must change with it.
+        self.assertEqual(sentences.counted(WORDS, "Rape", 11), "11 calls reporting a rape")
+        self.assertIn('"calls reporting a rape"', self.REPORTING)
+
+    def test_both_are_on_the_page_and_on_its_mockup(self):
+        page = build.render_methods(PAGE)
+        mockup = (Path(__file__).parent.parent / "design" / "mockups" / "AlmanacMethods.dc.html").read_text()
+        for term, text in (("Percent changes", self.PERCENT), ("Calls reporting", self.REPORTING)):
+            self.assertEqual(mockup.count(f"{term}</span>"), 1, term)
+            self.assertEqual(mockup.count(text), 1, term)
+            self.assertEqual(page.count(f">{term}</span>"), 1, term)
+        # The page escapes a quote and an apostrophe; the words are the same.
+        self.assertIn("counts calls, not rapes.", page)
+        self.assertIn("because there is no percent to set beside it.", page)
 
 
 if __name__ == "__main__":

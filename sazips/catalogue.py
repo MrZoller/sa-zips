@@ -404,6 +404,7 @@ WHEN.update({
     "methods.judged.why": "Under \"Why two months\": how often luck alone flags one of the zips judged, 150 divided by their number.",
     "methods.judged.examples": "The heading over the two worked examples, with the month of the newest edition.",
     "methods.judged.one_example": "The same heading in a month that has one example: no flagged zip, or no zip a month outside its range and past its flag line.",
+    "methods.judged.percent": "The fine print: a change is a percent only from the site's line of 30, and a zip with no percent is not compared with the city.",
     "methods.judged.front": "The fine print: how many zips the front page counts, and how many things a page calls out.",
     "methods.judged.dates": "The fine print: the first month on file, and the first month that can be judged.",
     "methods.example.line": "On an example's bar: the flag line, two standard deviations from the average on the side the month fell.",

@@ -782,7 +782,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
         "data": {"entries": [{"term": page["data"]["offenses"], "text": text("offenses")}, {"term": page["data"]["calls"], "text": text("calls")}],
                  "links": [{"href": DATASET, "label": page["data"]["offenses_link"]}, {"href": CALLS_DATASET, "label": page["data"]["calls_link"]}]},
         "counted": [entry(page["counted"]["month"]), entry(page["counted"]["offenses"]), entry(page["counted"]["calls"]),
-                    {"term": page["counted"]["zip"], "text": text("zip")}, entry(page["counted"]["areas"])],
+                    entry(page["counted"]["reporting"]), {"term": page["counted"]["zip"], "text": text("zip")}, entry(page["counted"]["areas"])],
         "judged": {"range": entry(judged["range"]), "inside": entry(judged["inside"]), "outside": text("outside"), "few": text("few"),
                    # A flagged zip's example opens its receipt. The other opens its brief: a zip that is not flagged has no receipt.
                    "examples_heading": text("examples") if f.examples else None,
@@ -790,6 +790,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
                                         else {"href": f"{root}{brief_address(shown.zip_code, month)}", "label": judged["brief"]}
                                         if briefed is None or shown.zip_code in set(briefed) else None) for shown in f.examples],
                    "fine": [{"term": judged["why"]["term"], "text": text("why")}, entry(judged["deviation"]), entry(judged["city"]),
+                            {"term": judged["percent"]["term"], "text": text("percent")},
                             {"term": judged["front"]["term"], "text": text("front")}, {"term": judged["dates"]["term"], "text": text("dates")}]},
         "waits": [entry(page["waits"]["typical"]), entry(page["waits"]["emergency"]), {"term": page["waits"]["left"], "text": text("left")}],
         "outcomes": {"rows": [{"says": page["outcomes"]["endings"][key], "city": page["outcomes"]["city"][key]} for key in ("report", "none", "cancelled")],
