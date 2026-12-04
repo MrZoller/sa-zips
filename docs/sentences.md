@@ -7,7 +7,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
 - The receipt for a zip's calls, and the one for each flagged kind of call, are run for those two zips as well. Other zips need sentences of theirs that these two do not: the spec says how often ("The receipt for a zip's calls", "The receipt for a kind of call").
-- 249 of the 351 sentences have been needed so far. The rest are marked "not needed yet".
+- 252 of the 354 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -276,6 +276,26 @@ Not needed yet.
 > The other {inside} zip codes were inside their usual range.
 
 August 2026: The other 45 zip codes were inside their usual range.
+
+## Front page: the zip box, for a zip with no brief
+
+**Under the zip box, when the zip typed has an offense on file and no map, so no brief. The last words link the month's list of every zip.** `front.zip.no_map`
+
+> {zip} has no brief. It is a zip with no area on the Census's maps, so there is no map of it to draw. Its count of offenses is in {list}.
+
+a reader types 78206, October 2026: 78206 has no brief. It is a zip with no area on the Census's maps, so there is no map of it to draw. Its count of offenses is in the list of every zip.
+
+**Under the zip box, when the zip typed has calls on file and no offense.** `front.zip.calls_only`
+
+> {zip} has no brief. San Antonio police have calls on file there and no offenses reported. A brief needs both.
+
+a reader types 78006, October 2026: 78006 has no brief. San Antonio police have calls on file there and no offenses reported. A brief needs both.
+
+**Under the zip box, when the city's files hold nothing for the zip typed.** `front.zip.nothing`
+
+> {zip} has no brief. San Antonio police have no records on file there. They do not cover the other cities or the county land around San Antonio.
+
+a reader types 78148, October 2026: 78148 has no brief. San Antonio police have no records on file there. They do not cover the other cities or the county land around San Antonio.
 
 ## Front page: the map, in words
 
@@ -2256,6 +2276,7 @@ Parts that the sentences above are filled with.
 - `usual.none`: usually none
 - `front.map.alt_high`: Unusually high: {zips}.
 - `front.map.alt_low`: Unusually low: {zips}.
+- `front.zip.list`: the list of every zip
 - `brief.kinds.flagged.one_high`: One was unusually high: {items}.
 - `brief.kinds.flagged.one_low`: One was unusually low: {items}.
 - `brief.kinds.flagged.many_high`: {Flagged} were unusually high: {items}.

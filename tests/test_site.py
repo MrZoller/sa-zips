@@ -30,6 +30,12 @@ REPORTS = counts.load_reports(REPORTS_PATH)
 PULLED = "2026-11-24"
 
 
+def shown(text: str) -> str:
+    """A front page as a reader meets it: without the zip box's answers, which the page holds unshown until a reader
+    types a zip that has no brief (tests/test_zip_box.py). One of them links the list of every zip."""
+    return re.sub(r"<template\b.*?</template>\n?", "", text, flags=re.S)
+
+
 def receipt(zip_code, month="2026-10"):
     return build.receipt_context(OFFENSES, AREAS, TYPES, REPORTS, zip_code, month, PULLED, WORDS)
 
@@ -165,7 +171,7 @@ class October2026(unittest.TestCase):
         closing = text[text.index(">Everything else<"):text.index("<footer")]
         self.assertEqual(re.findall(r'<a class="text-link start" href="([^"]+)">([^<]+)</a>', closing), [("../2026-10/zips", "See all 51 zips")])
         self.assertLess(closing.index("Pick a zip to see its full brief."), closing.index("See all 51 zips"))    # the section's last line
-        self.assertEqual(text.count("/zips\""), 1)                                # and the page links the list once
+        self.assertEqual(shown(text).count("/zips\""), 1)                         # and the page links the list once
 
     def test_the_foot(self):
         self.assertEqual(self.page["dates"][0], "Records through October 31, 2026, as pulled from the city's files on November 24, 2026.")
@@ -197,7 +203,7 @@ class July2026(unittest.TestCase):
         # The box is this month's link to the list, so "Everything else" does not carry a second one.
         self.assertIsNone(self.page["all_zips"])
         text = build.render_front(self.page)
-        self.assertEqual((text.count("See all 51 zips"), text.count("/zips\"")), (1, 1))
+        self.assertEqual((text.count("See all 51 zips"), shown(text).count("/zips\"")), (1, 1))
 
 
 class January2026(unittest.TestCase):
@@ -349,7 +355,7 @@ class TheFiles(unittest.TestCase):
             self.assertIn("</html>", text)
             # Every month's front page links that month's list of every zip, once: from the box in a month with no
             # flagged zip, and under "Everything else" in a month with one.
-            self.assertEqual(re.findall(r'href="\.\./([^"]+/zips)"', text), [f"{month}/zips"], month)
+            self.assertEqual(re.findall(r'href="\.\./([^"]+/zips)"', shown(text)), [f"{month}/zips"], month)
             self.assertEqual(context["all_zips"] is None, context["box"]["href"].endswith("/zips"), month)
 
     def test_a_row_opens_a_brief_only_when_the_site_has_it(self):

@@ -22,7 +22,7 @@
 <div class="double-rule"></div>
 </header>
 
-<form class="controls" data-root="{{ root }}" data-month="{{ month }}">
+<form class="controls" data-root="{{ root }}" data-month="{{ month }}" data-briefs="{{ no_brief.briefs }}" data-offenses="{{ no_brief.offenses }}"{% if no_brief.calls is not none %} data-calls="{{ no_brief.calls }}"{% endif %}>
 <div class="control">
 <label class="kicker" for="month">{{ ui.front.month }}</label>
 <select id="month" name="month">{% for option in months %}
@@ -34,7 +34,9 @@
 <div class="go"><input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" enterkeyhint="go" placeholder="{{ ui.front.find_example }}"><button type="submit">{{ ui.front.go }}</button></div>
 </div>
 </form>
-
+<p class="caption zip-answer" role="status" hidden></p>
+{% for answer in no_brief.answers %}<template id="zip-{{ answer.why }}">{{ answer.said | safe }}</template>
+{% endfor %}
 <section class="stack">
 <div class="kicker red">{{ ui.front.kicker }}</div>
 <h1 class="headline">{{ headline }}</h1>

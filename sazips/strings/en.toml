@@ -1975,6 +1975,18 @@ source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY.
 raw = "The same records as raw data"
 calls = "This opens the city's raw data, as text. The city's own table cannot be set to a month of calls."
 
+# ---------------------------------------------------------------- the zip box, for a zip with no brief
+# What the front page says under its zip box when a reader types a zip the site has no brief for. It stays on the
+# page and says why in one of three ways, by what the city's files hold: offenses and no map, calls and no offenses,
+# or nothing. The owner chose three answers on December 4, 2026, over one answer for all and over saying more on the
+# not-found page. {zip} is what the reader typed, and {list} the words below, linked to the month's list of every
+# zip. Each sentence is the owner's to approve.
+[front.zip]
+no_map = "{zip} has no brief. It is a zip with no area on the Census's maps, so there is no map of it to draw. Its count of offenses is in {list}."
+calls_only = "{zip} has no brief. San Antonio police have calls on file there and no offenses reported. A brief needs both."
+nothing = "{zip} has no brief. San Antonio police have no records on file there. They do not cover the other cities or the county land around San Antonio."
+list = "the list of every zip"
+
 # ---------------------------------------------------------------- a shared link's preview card
 # What an app draws when a link to a page is pasted into a message: a title, a line under it and a picture. The
 # title is the page's finding in one line, with its count and its usual range, as the spec and the two mockups word

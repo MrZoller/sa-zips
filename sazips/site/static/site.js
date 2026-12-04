@@ -1,5 +1,6 @@
 // SA Zips. The only script on the site, and none of it comes from anyone else.
-// It makes the month picker and the zip box go to a page, runs the share, print
+// It makes the month picker and the zip box go to a page, answers a zip that has
+// no brief, runs the share, print
 // and copy buttons, and opens a long list. Without it every page still reads the
 // same, and a long list is shown whole.
 (function () {
@@ -13,10 +14,32 @@
     window.addEventListener("pageshow", function () {
       for (var i = 0; i < month.options.length; i++) if (month.options[i].defaultSelected) month.selectedIndex = i;
     });
+    // A zip with no brief is answered in place, under the box. The page says which zips have a brief, which have
+    // offenses on file and no brief, and which have only calls. Any other zip has nothing on file. A page that was
+    // not told which zips have calls sends the rest on, and a zip with no brief then meets the not-found page.
+    var answer = document.querySelector(".zip-answer");
+    var among = function (list, value) { return (" " + list + " ").indexOf(" " + value + " ") >= 0; };
+    var why = function (value) {
+      var known = form.dataset;
+      if (!answer || known.briefs === undefined || among(known.briefs, value)) return null;
+      if (among(known.offenses, value)) return "no-map";
+      if (known.calls === undefined) return null;
+      return among(known.calls, value) ? "calls-only" : "nothing";
+    };
+    zip.addEventListener("input", function () { if (answer) answer.hidden = true; });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var value = zip.value.trim();
-      if (/^[0-9]{5}$/.test(value)) window.location.href = form.dataset.root + value + "/" + form.dataset.month;
+      if (!/^[0-9]{5}$/.test(value)) return;
+      var reason = why(value);
+      var said = reason && document.getElementById("zip-" + reason);
+      if (!said) { window.location.href = form.dataset.root + value + "/" + form.dataset.month; return; }
+      var words = said.content.cloneNode(true);
+      var typed = words.querySelectorAll(".typed");
+      for (var i = 0; i < typed.length; i++) typed[i].textContent = value;      // five digits, checked above
+      answer.textContent = "";
+      answer.appendChild(words);
+      answer.hidden = false;
     });
   }
 
