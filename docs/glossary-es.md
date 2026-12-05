@@ -6,7 +6,7 @@
 
 **Added since, and not approved:** 6 marked "proposed" below. Each is the owner's to approve.
 
-**Read back.** 234 of the 312 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 307 of the 315 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -222,9 +222,9 @@ The glossary said "por segundo mes", approved on December 4, 2026. After a range
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | se señala | not read yet | Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. | not read yet |
-| Other | se destaca | not read yet | Un tipo tan pequeño se destaca solo cuando su cambio es más de lo que el azar podría explicar. | not read yet |
-| Other | se menciona | not read yet | Un tipo tan pequeño se menciona solo cuando su cambio es más de lo que el azar podría explicar. | not read yet |
+| Proposed | se señala | "it is noted" | Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. | "Such a small type is only noted when its change is more than chance could explain." |
+| Other | se destaca | "it stands out" | Un tipo tan pequeño se destaca solo cuando su cambio es más de lo que el azar podría explicar. | "Such a small guy only stands out when his change is more than chance could explain." |
+| Other | se menciona | "it is mentioned" | Un tipo tan pequeño se menciona solo cuando su cambio es más de lo que el azar podría explicar. | "Such a small type is only mentioned when its change is more than chance could explain." |
 
 "Señalar" is to point at something, which is what the page does. "Destacar" is to make something stand out, and the site never says a place stood out. "Mencionar" is only to mention, which is weaker than the English.
 
@@ -232,17 +232,17 @@ The glossary said "por segundo mes", approved on December 4, 2026. After a range
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | llamadas con espera registrada | not read yet | La otra hora tiene menos de 50 llamadas con espera registrada, demasiado pocas para dar una espera típica. | not read yet |
-| Other | llamadas cronometradas | not read yet | La otra hora tiene menos de 50 llamadas cronometradas, demasiado pocas para dar una espera típica. | not read yet |
+| Proposed | llamadas con una espera registrada | not read yet | La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica. | not read yet |
+| Other | llamadas cronometradas | "timed calls" | La otra hora tiene menos de 50 llamadas cronometradas, demasiado pocas para dar una espera típica. | "The other hour has fewer than 50 timed calls, too few to give a typical wait time." |
 
-The English is two words and the Spanish is four, because "llamadas cronometradas" is a stopwatch's word: it says someone timed the call, where the city only recorded when an officer arrived.
+"Llamadas con una espera registrada" says what the city has: a call whose wait is on record. "Llamadas cronometradas" is a stopwatch's word, shorter, and the one that came back as "timed calls" every time. Without "una", the longer form came back three times as "recorded calls on hold".
 
 ### 24. council member (proposed)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | concejal | not read yet | La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección. | not read yet |
-| Other | miembro del concejo municipal | not read yet | La búsqueda de direcciones de la ciudad dice quién es el miembro del concejo municipal y cuál es la asociación de vecinos de una dirección. | not read yet |
+| Proposed | concejal | "councilor" | La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección. | "The city address search tells you who the councilor is and what the residents' association is for a given address." |
+| Other | miembro del concejo municipal | "member of the city council" | La búsqueda de direcciones de la ciudad dice quién es el miembro del concejo municipal y cuál es la asociación de vecinos de una dirección. | "The city address search tells you who the city council member is and what the residents' association is for an address." |
 
 "Concejal" is one plain word. "Miembro del concejo municipal" is what a city's own notices tend to say, and is longer.
 
@@ -250,8 +250,8 @@ The English is two words and the Spanish is four, because "llamadas cronometrada
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | El mes en cinco oraciones | not read yet | El mes en cinco oraciones | not read yet |
-| Other | El mes en cinco frases | not read yet | El mes en cinco frases | not read yet |
+| Proposed | El mes en cinco oraciones | "The month in five sentences" | El mes en cinco oraciones | "The month in five sentences" |
+| Other | El mes en cinco frases | "The month in five sentences" | El mes en cinco frases | "The month in five sentences" |
 
 "Oración" is the grammar word for a sentence, and also a prayer. "Frase" is the everyday word, and is looser: a phrase as well as a sentence.
 
@@ -259,8 +259,8 @@ The English is two words and the Spanish is four, because "llamadas cronometrada
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | Demasiado pocos para evaluar | "Too few to evaluate" | Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocos para evaluar. | not read yet |
-| Other | Demasiado pocas para evaluar | not read yet | Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocas para evaluar. | not read yet |
+| Proposed | Demasiado pocos para evaluar | "Too few to evaluate" | Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocos para evaluar. | "Police calls in October: 1. Usual range 0 to 3. Too few to assess." |
+| Other | Demasiado pocas para evaluar | "Too few to evaluate" | Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocas para evaluar. | "Police calls in October: 1. Usual range 0 to 3. Too few to assess." |
 
 Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamadas policiales aquí son demasiado pocas para evaluar." The label that names the reading is another matter. The site lists each of the rule's six readings once, in one form, so under police calls the label still reads "Demasiado pocos para evaluar". A second label for calls would be better Spanish. It would also change the data file's list of readings, which holds one form for each, and that shape is settled.
 
@@ -410,44 +410,44 @@ Added with the front page's sentences. Each is said one way wherever a sentence 
 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |
-| called out | se señala | is pointed out | not read yet |  |  |
-| timed calls | llamadas con espera registrada | calls with a recorded wait | not read yet |  |  |
-| council member | concejal | councilor | not read yet |  |  |
-| The month in five sentences | El mes en cinco oraciones | The month in five sentences | not read yet |  |  |
+| called out | se señala | is pointed out | "it is noted" |  |  |
+| timed calls | llamadas con una espera registrada | calls with a recorded wait | not read yet | Ninguna hora del día tiene las 50 llamadas con una espera registrada que se necesitan para dar una espera típica. | not read yet |
+| council member | concejal | councilor | "councilor" |  |  |
+| The month in five sentences | El mes en cinco oraciones | The month in five sentences | "The month in five sentences" |  |  |
 | too few to judge, as a label | Demasiado pocos para evaluar | Too few to evaluate | "Too few to evaluate" |  |  |
-| are too few to judge, said of calls in a sentence | son demasiado pocas para evaluar | are too few, of calls, to evaluate | not read yet | Las llamadas policiales aquí también son demasiado pocas para evaluar. | not read yet |
-| enough calls to judge | suficientes llamadas para evaluar | enough calls to evaluate | not read yet | Ningún tipo de llamada tiene aquí suficientes llamadas para evaluar. | not read yet |
-| furthest out of its range | más alejado de su rango | furthest from its range | not read yet | Los tres más alejados de su rango: 12 llamadas sobre pelea, por encima del rango habitual de 3 a 9. | not read yet |
-| does not count as unusual | no cuenta como inusual | does not count as unusual | not read yet | Un solo mes bajo no cuenta como inusual. | not read yet |
-| is counted, of what a page's figures take in | entra en el conteo | enters the count | not read yet | Lo que pasa allí no entra en el conteo de esta página. | not read yet |
-| the same test applies | se aplica la misma prueba | the same test is applied | not read yet | En septiembre también estuvieron por debajo, y se aplica la misma prueba. | not read yet |
-| October, as the subject of a sentence | el mes de octubre | the month of October | not read yet | El mes de octubre quedó por debajo del rango habitual. | not read yet |
-| report written | reporte escrito | written report | not read yet | Dos de cada tres llamadas terminaron con un reporte escrito. | not read yet |
-| No report | Sin reporte | Without report | not read yet |  |  |
-| cancelled | cancelada | cancelled | not read yet | Dos de cada tres llamadas fueron canceladas. | not read yet |
-| share, of calls | proporción | proportion | not read yet | Proporción de llamadas que terminaron en un reporte escrito. | not read yet |
-| percent, as a noun | porcentaje | percentage | not read yet | Un cambio se da como porcentaje a partir de 30 delitos el año anterior. | not read yet |
-| a jump, a drop | un salto, una caída | a jump, a fall | not read yet | Un reporte más se leería como un salto del 13%. | not read yet |
-| median | mediana | median | not read yet | "Típica" significa la mediana. | not read yet |
-| row, of a table | fila | row | not read yet | Cada tipo con 50 llamadas tiene una fila. | not read yet |
-| dashed lines | líneas punteadas | dotted lines | not read yet | Las líneas punteadas indican el rango habitual. | not read yet |
-| hatched | rayada | striped | not read yet | La parte rayada es Windcrest, que tiene su propia policía. | not read yet |
-| inset, on a map | recuadro | box | not read yet | El recuadro muestra toda la ciudad. | not read yet |
-| navy, the color | azul marino | navy blue | not read yet | Las dos barras azul marino son septiembre y octubre. | not read yet |
-| property crimes | delitos contra la propiedad | crimes against property | not read yet |  |  |
-| crimes against people | delitos contra personas | crimes against persons | not read yet |  |  |
-| drug, weapon and similar offenses | delitos de drogas, de armas y similares | offenses of drugs, of weapons and similar | not read yet |  |  |
-| conviction | condena | conviction | not read yet | No es una condena, y los totales difieren de los conteos oficiales del FBI. | not read yet |
-| request for police | solicitud de policía | request for police | not read yet | Una llamada es una solicitud de policía, no un delito confirmado. | not read yet |
-| neighborhood association | asociación de vecinos | association of neighbors | not read yet |  |  |
-| substation | subestación | substation | not read yet | Oficiales SAFFE, subestación Norte | not read yet |
-| dashboard | tablero | board | not read yet | Abrir el tablero de la ciudad | not read yet |
-| raw data | datos sin procesar | unprocessed data | not read yet | Los mismos registros como datos sin procesar | not read yet |
-| open data | datos abiertos | open data | not read yet |  |  |
-| arrest reports | reportes de arrestos | reports of arrests | not read yet |  |  |
-| AI assistant | asistente de IA | AI assistant | not read yet | Para un asistente de IA | not read yet |
-| label | etiqueta | label | not read yet | Reciben un número y un rango habitual, y ninguna etiqueta. | not read yet |
-| at the city, of where a link opens | en el sitio de la ciudad | on the city's site | not read yet | Abrir este registro en el sitio de la ciudad | not read yet |
+| are too few to judge, said of calls in a sentence | son demasiado pocas para evaluar | are too few, of calls, to evaluate | "There are too few to evaluate" | Las llamadas policiales aquí también son demasiado pocas para evaluar. | "Police calls here are also too few to assess." |
+| enough calls to judge | suficientes llamadas para evaluar | enough calls to evaluate | "enough calls to evaluate" | Ningún tipo de llamada tiene aquí suficientes llamadas para evaluar. | "No type of call has enough calls here to be evaluated." |
+| furthest out of its range | más alejado de su rango | furthest from its range | "further from its range" | Los tres más alejados de su rango: 12 llamadas sobre pelea, por encima del rango habitual de 3 a 9. | "The three furthest from their range: 12 calls about fighting, above the usual range of 3 to 9." |
+| does not count as unusual | no cuenta como inusual | does not count as unusual | "does not count as unusual" | Un solo mes bajo no cuenta como inusual. | "A single low month does not count as unusual." |
+| is counted, of what a page's figures take in | entra en el conteo | enters the count | "enter the count" | Lo que pasa allí no entra en el conteo de esta página. | "What happens there is not included in this page's count." |
+| the same test applies | se aplica la misma prueba | the same test is applied | "the same test is applied" | En septiembre también estuvieron por debajo del rango, y se aplica la misma prueba. | not read yet |
+| October, as the subject of a sentence | el mes de octubre | the month of October | "the month of October" | El mes de octubre quedó por debajo del rango habitual. | "October fell below the usual range." |
+| report written | reporte escrito | written report | "written report" | Dos de cada tres llamadas terminaron con un reporte escrito. | "Two out of every three calls ended with a written report." |
+| No report | Sin reporte | Without report | "No report" |  |  |
+| cancelled | cancelada | cancelled | "cancelled" | Dos de cada tres llamadas fueron canceladas. | "Two out of every three calls were cancelled." |
+| share, of calls | proporción | proportion | "proportion" | Proporción de llamadas que terminaron en un reporte escrito. | "Proportion of calls that ended in a written report." |
+| percent, as a noun | porcentaje | percentage | "percentage" | Un cambio se da como porcentaje cuando hubo 30 delitos o más el año anterior. | not read yet |
+| a jump, a drop | un salto, una caída | a jump, a fall | "a jump, a fall" | Un reporte más se leería como un salto del 13%. | "One more report would read as a 13% jump." |
+| median | mediana | median | "median" | "Típica" significa la mediana. | ""Typical" means the median." |
+| row, of a table | fila | row | "row" | Cada tipo con 50 llamadas tiene una fila. | "Each type with 50 calls has one row." |
+| dashed lines | líneas punteadas | dotted lines | "dotted lines" | Las líneas punteadas indican el rango habitual. | "The dotted lines indicate the usual range." |
+| hatched | rayada | striped | "striped" | La parte rayada es Windcrest, que tiene su propia policía. | "The striped part is Windcrest, which has its own police force." |
+| inset, on a map | recuadro | box | "box" | El recuadro muestra toda la ciudad. | "The box shows the entire city." |
+| navy, the color | azul marino | navy blue | "navy blue" | Las dos barras azul marino son septiembre y octubre. | "The two navy blue bars are September and October." |
+| property crimes | delitos contra la propiedad | crimes against property | "crimes against property" |  |  |
+| crimes against people | delitos contra personas | crimes against persons | "crimes against persons" |  |  |
+| drug, weapon and similar offenses | delitos de drogas, de armas y similares | offenses of drugs, of weapons and similar | "drug, weapons and similar offenses" |  |  |
+| conviction | condena | conviction | "conviction" | No es una condena, y los totales difieren de los conteos oficiales del FBI. | "It is not a conviction, and the totals differ from the official FBI counts." |
+| request for police | solicitud de policía | request for police | "police request" | Una llamada es una solicitud de policía, no un delito confirmado. | "A call is a request for police assistance, not a confirmed crime." |
+| neighborhood association | asociación de vecinos | association of neighbors | "residents' association" |  |  |
+| substation | subestación | substation | "substation" | Oficiales SAFFE, subestación Norte | "SAFFE officers, North substation" |
+| dashboard | tablero de datos | data board | not read yet | Abrir el tablero de datos de la ciudad | not read yet |
+| raw data | datos sin procesar | unprocessed data | "raw data" | Los mismos registros como datos sin procesar | "The same records as raw data" |
+| open data | datos abiertos | open data | "open data" |  |  |
+| arrest reports | reportes de arrestos | reports of arrests | "arrest reports" |  |  |
+| AI assistant | asistente de IA | AI assistant | "AI assistant" | Para un asistente de IA | "For an AI assistant" |
+| label | etiqueta | label | "label" | Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta. | not read yet |
+| at the city, of where a link opens | en el sitio de la ciudad | on the city's site | "on the city site" | Abrir estos 3 registros en el sitio de la ciudad | "Open these 3 records on the city website" |
 
 Added with the brief's sentences. Each is said one way wherever a sentence needs it.
 
@@ -465,6 +465,8 @@ A word that did not come back meaning the same thing was changed. What was tried
 | a call about | 11 llamadas por pelea | "11 calls per fight" | llamada sobre | "call about" |
 | about, before a number | cerca de | "nearly" | alrededor de | "around" |
 | U.S. Census Bureau | Oficina del Censo de EE. UU. | "U.S. Census Bureau" | Oficina del Censo de los Estados Unidos | "United States Census Bureau" |
+| timed calls | llamadas con espera registrada | "calls with recorded waiting" | llamadas con una espera registrada | not read yet |
+| dashboard | tablero | "board" | tablero de datos | not read yet |
 
 ## What the Spanish sentences must carry
 

@@ -316,9 +316,9 @@ use = "Un tipo tan pequeño se menciona solo cuando su cambio es más de lo que 
 open = true
 en = "timed calls: calls with a recorded wait"
 term = "timed calls"
-es = "llamadas con espera registrada"
-use = "La otra hora tiene menos de 50 llamadas con espera registrada, demasiado pocas para dar una espera típica."
-differs = "The English is two words and the Spanish is four, because \"llamadas cronometradas\" is a stopwatch's word: it says someone timed the call, where the city only recorded when an officer arrived."
+es = "llamadas con una espera registrada"
+use = "La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica."
+differs = "\"Llamadas con una espera registrada\" says what the city has: a call whose wait is on record. \"Llamadas cronometradas\" is a stopwatch's word, shorter, and the one that came back as \"timed calls\" every time. Without \"una\", the longer form came back three times as \"recorded calls on hold\"."
 [[choice.other]]
 es = "llamadas cronometradas"
 use = "La otra hora tiene menos de 50 llamadas cronometradas, demasiado pocas para dar una espera típica."
@@ -974,8 +974,10 @@ gloss = "is pointed out"
 
 [[group.term]]
 en = "timed calls"
-es = "llamadas con espera registrada"
+es = "llamadas con una espera registrada"
 gloss = "calls with a recorded wait"
+use = "Ninguna hora del día tiene las 50 llamadas con una espera registrada que se necesitan para dar una espera típica."
+tried = ["llamadas con espera registrada"]
 
 [[group.term]]
 en = "council member"
@@ -1026,7 +1028,7 @@ use = "Lo que pasa allí no entra en el conteo de esta página."
 en = "the same test applies"
 es = "se aplica la misma prueba"
 gloss = "the same test is applied"
-use = "En septiembre también estuvieron por debajo, y se aplica la misma prueba."
+use = "En septiembre también estuvieron por debajo del rango, y se aplica la misma prueba."
 
 [[group.term]]
 en = "October, as the subject of a sentence"
@@ -1061,7 +1063,7 @@ use = "Proporción de llamadas que terminaron en un reporte escrito."
 en = "percent, as a noun"
 es = "porcentaje"
 gloss = "percentage"
-use = "Un cambio se da como porcentaje a partir de 30 delitos el año anterior."
+use = "Un cambio se da como porcentaje cuando hubo 30 delitos o más el año anterior."
 
 [[group.term]]
 en = "a jump, a drop"
@@ -1145,9 +1147,10 @@ use = "Oficiales SAFFE, subestación Norte"
 
 [[group.term]]
 en = "dashboard"
-es = "tablero"
-gloss = "board"
-use = "Abrir el tablero de la ciudad"
+es = "tablero de datos"
+gloss = "data board"
+use = "Abrir el tablero de datos de la ciudad"
+tried = ["tablero"]
 
 [[group.term]]
 en = "raw data"
@@ -1175,10 +1178,10 @@ use = "Para un asistente de IA"
 en = "label"
 es = "etiqueta"
 gloss = "label"
-use = "Reciben un número y un rango habitual, y ninguna etiqueta."
+use = "Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta."
 
 [[group.term]]
 en = "at the city, of where a link opens"
 es = "en el sitio de la ciudad"
 gloss = "on the city's site"
-use = "Abrir este registro en el sitio de la ciudad"
+use = "Abrir estos 3 registros en el sitio de la ciudad"
