@@ -2,7 +2,7 @@
 
 **A draft, not approved.** Every Spanish name here is a proposal, and each is the owner's to approve.
 
-24 types of offense and 149 kinds of call. Each is read back into English by Google's Cloud Translation three ways: alone, as a count of one, and inside a sentence. 500 of the 505 Spanish texts here have been read back.
+24 types of offense and 149 kinds of call. Each is read back into English by Google's Cloud Translation three ways: alone, as a count of one, and inside a sentence. 505 of the 505 Spanish texts here have been read back.
 
 "Read back" is Google's English for the Spanish, word for word as it gave it. This page is written by `python -m sazips.names` from `sazips/strings/es.toml`, `sazips/strings/en.toml` and `sazips/strings/readback.json`. To change a name, change the first and run that.
 
@@ -11,7 +11,7 @@
 | English | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
 | Theft | Hurto | "Theft" | Los hurtos estuvieron por encima de su rango habitual en octubre. | "Thefts were above their usual range in October." |
-| Assault | Agresión | "Assault" | Los delitos de agresión estuvieron por encima de su rango habitual en octubre. | not read yet |
+| Assault | Agresión | "Assault" | Los delitos de agresión estuvieron por encima de su rango habitual en octubre. | "Assault crimes were above their usual range in October." |
 | Vandalism | Vandalismo | "Vandalism" | El vandalismo estuvo por encima de su rango habitual en octubre. | "Vandalism was above its usual range in October." |
 | Vehicle theft | Robo de vehículo | "Vehicle theft" | Los robos de vehículo estuvieron por encima de su rango habitual en octubre. | "Vehicle thefts were above their usual range in October." |
 | Fraud | Fraude | "Fraud" | El fraude estuvo por encima de su rango habitual en octubre. | "Fraud was above its usual range in October." |
@@ -141,8 +141,8 @@
 | Found property | Propiedad encontrada | "Property found" | 1 llamada sobre propiedad encontrada | "1 call about found property" | El código postal 78216 tuvo 11 llamadas sobre propiedad encontrada en octubre. | "Zip code 78216 had 11 calls about found property in October." |
 | Lost property | Propiedad perdida | "Lost property" | 1 llamada sobre propiedad perdida | "1 call about lost property" | El código postal 78216 tuvo 11 llamadas sobre propiedad perdida en octubre. | "Zip code 78216 had 11 calls about lost property in October." |
 | Prowler | Merodeador | "Prowler" | 1 llamada sobre merodeador | "1 call about a prowler" | El código postal 78216 tuvo 11 llamadas sobre merodeador en octubre. | "Zip code 78216 had 11 calls about a loitering person in October." |
-| Rape | Violación | "Rape" | 1 llamada que reporta la violación de una persona | not read yet | El código postal 78216 tuvo 11 llamadas que reportan la violación de una persona en octubre. | not read yet |
-| Rape in progress | Violación en curso | "Rape in progress" | 1 llamada que reporta la violación de una persona en curso | not read yet | El código postal 78216 tuvo 11 llamadas que reportan la violación de una persona en curso en octubre. | not read yet |
+| Rape | Violación | "Rape" | 1 llamada que reporta la violación de una persona | "1 call reporting the rape of a person" | El código postal 78216 tuvo 11 llamadas que reportan la violación de una persona en octubre. | "Zip code 78216 had 11 calls reporting the rape of a person in October." |
+| Rape in progress | Violación en curso | "Rape in progress" | 1 llamada que reporta la violación de una persona en curso | "1 call reporting the rape of a person in progress" | El código postal 78216 tuvo 11 llamadas que reportan la violación de una persona en curso en octubre. | "Zip code 78216 had 11 calls reporting an ongoing rape in October." |
 | Recovered stolen property | Propiedad robada recuperada | "Stolen property recovered" | 1 llamada sobre propiedad robada recuperada | "1 call about recovered stolen property" | El código postal 78216 tuvo 11 llamadas sobre propiedad robada recuperada en octubre. | "Zip code 78216 had 11 calls about stolen property recovered in October." |
 | Robbery | Robo con violencia | "Robbery with violence" | 1 llamada sobre robo con violencia | "1 call about robbery with violence" | El código postal 78216 tuvo 11 llamadas sobre robo con violencia en octubre. | "Zip code 78216 had 11 calls about robbery with violence in October." |
 | Robbery in progress | Robo con violencia en curso | "Robbery with violence in progress" | 1 llamada sobre robo con violencia en curso | "1 call about robbery with violence in progress" | El código postal 78216 tuvo 11 llamadas sobre robo con violencia en curso en octubre. | "Zip code 78216 had 11 calls about robbery in progress in October." |
