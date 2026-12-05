@@ -595,6 +595,582 @@
   "en": "1 call reporting an ongoing violation",
   "read": "2026-12-05"
  },
+ "1 llamada que reporta una violación sexual": {
+  "en": "1 call reporting a sexual assault",
+  "read": "2026-12-05"
+ },
+ "1 llamada que reporta una violación sexual en curso": {
+  "en": "1 call reporting an ongoing sexual assault",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre DWI": {
+  "en": "1 call over DWI",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre SWAT": {
+  "en": "1 call about SWAT",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre actividad en el lugar": {
+  "en": "1 call about activity on site",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre agresión": {
+  "en": "1 call about assault",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre agresión en curso": {
+  "en": "1 call about ongoing assault",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre ahogamiento": {
+  "en": "1 drowning call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre alarma": {
+  "en": "1 alarm call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre alarma antirrobo": {
+  "en": "1 call regarding an anti-theft alarm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre alarma de atraco en casa en curso": {
+  "en": "1 call regarding an ongoing home robbery alarm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre alarma de atraco en curso": {
+  "en": "1 call regarding an ongoing robbery alarm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre alarma de incendio": {
+  "en": "1 fire alarm call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre alarma en punto de control": {
+  "en": "1 alarm call at checkpoint",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre alerta automática de choque": {
+  "en": "1 call regarding automatic crash alert",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre amenaza de bomba": {
+  "en": "1 bomb threat call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre amenaza de bomba con un artefacto": {
+  "en": "1 call about a bomb threat with a device",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre amenaza de bomba en curso": {
+  "en": "1 call regarding an ongoing bomb threat",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre amenazas": {
+  "en": "1 call about threats",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre apuñalamiento o cortadura": {
+  "en": "1 call about a stabbing or cutting",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre apuñalamiento o cortadura en curso": {
+  "en": "1 call about a stabbing or cutting in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre armas": {
+  "en": "1 call about weapons",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre asuntos de animales": {
+  "en": "1 call regarding animal issues",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre asuntos de personas sin hogar": {
+  "en": "1 call regarding homelessness issues",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre asuntos de tránsito": {
+  "en": "1 call regarding traffic issues",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre asuntos del clima": {
+  "en": "1 call regarding climate issues",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre asuntos varios": {
+  "en": "1 call about miscellaneous matters",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre ayuda a EMS": {
+  "en": "1 call regarding EMS assistance",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre ayuda a fuerzas del orden": {
+  "en": "1 call regarding assistance to law enforcement",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre ayuda a una agencia externa": {
+  "en": "1 call for help to an external agency",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre ayuda al público": {
+  "en": "1 call about public assistance",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre barrido con K-9": {
+  "en": "1 call regarding K-9 sweep",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre brecha de seguridad": {
+  "en": "1 call regarding a security breach",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre campamento de personas sin hogar": {
+  "en": "1 call about homeless encampment",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre choque vehicular en propiedad privada": {
+  "en": "1 call regarding a vehicle collision on private property",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre choque vehicular grave": {
+  "en": "1 call about a serious vehicle crash",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre choque vehicular grave con un oficial involucrado": {
+  "en": "1 call about a serious vehicle crash with an officer involved",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre choque vehicular leve": {
+  "en": "1 call about a minor vehicle collision",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre choque vehicular leve con un oficial involucrado": {
+  "en": "1 call about a minor vehicle collision with an officer involved",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre conducta lasciva": {
+  "en": "1 call regarding lewd behavior",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre conductor en sentido contrario": {
+  "en": "1 call about a driver going the wrong way",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre daños en propiedad ajena": {
+  "en": "1 call regarding damage to someone else's property",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre daños en propiedad ajena en curso": {
+  "en": "1 call regarding ongoing damage to someone else's property",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre depredador en internet": {
+  "en": "1 call about an internet predator",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre detención de tránsito": {
+  "en": "1 call regarding traffic stop",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disparos hechos o escuchados": {
+  "en": "1 call about shots fired or heard",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disparos recién ocurridos": {
+  "en": "1 call about recent gunshots",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio": {
+  "en": "1 call about disturbance",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio con arma de fuego": {
+  "en": "1 call about a disturbance involving a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio con cuchillo": {
+  "en": "1 call about a knife disturbance",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio de Servicios de Protección al Menor": {
+  "en": "1 call regarding a disturbance to Child Protective Services",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio de salud mental": {
+  "en": "1 call regarding mental health disturbance",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio entre vecinos": {
+  "en": "1 call about a disturbance between neighbors",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio entre vecinos con arma de fuego": {
+  "en": "1 call about a disturbance between neighbors involving a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio entre vecinos con cuchillo": {
+  "en": "1 call about a disturbance between neighbors involving a knife",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio familiar": {
+  "en": "1 call about family disturbance",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio familiar con arma de fuego": {
+  "en": "1 call about a domestic disturbance involving a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre disturbio familiar con cuchillo": {
+  "en": "1 call about a family disturbance involving a knife",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre drogas": {
+  "en": "1 drug call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre falsificación": {
+  "en": "1 call regarding counterfeiting",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre falsificación en curso": {
+  "en": "1 call regarding ongoing counterfeiting",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre fuegos artificiales": {
+  "en": "1 call about fireworks",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre grafiti en curso": {
+  "en": "1 call about ongoing graffiti",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre hurto": {
+  "en": "1 call about theft",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre hurto en curso": {
+  "en": "1 call about theft in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre hurto en tienda": {
+  "en": "1 call about shoplifting",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre hurto en tienda en curso": {
+  "en": "1 call about shoplifting in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre incendio": {
+  "en": "1 fire call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre incendio de pasto": {
+  "en": "1 call about a grass fire",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre incumplimiento de una orden de protección": {
+  "en": "1 call regarding non-compliance with a protection order",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre incumplimiento del régimen de visitas": {
+  "en": "1 call regarding non-compliance with the visitation schedule",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre infracción de la ley de alcohol": {
+  "en": "1 call regarding alcohol law violation",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre infracción de ordenanza": {
+  "en": "1 call regarding ordinance violation",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre infracción de ordenanza C": {
+  "en": "1 call regarding violation of ordinance C",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre infracción de seguridad": {
+  "en": "1 call regarding a security breach",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre infracción de tránsito": {
+  "en": "1 call regarding a traffic violation",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre infracción del registro de delincuentes sexuales": {
+  "en": "1 call regarding a sex offender register violation",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre inspección aleatoria de identificación": {
+  "en": "1 call regarding random identification inspection",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre inspección de estacionamiento": {
+  "en": "1 call regarding parking inspection",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre inspección de la terminal": {
+  "en": "1 call regarding terminal inspection",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre inspección del perímetro": {
+  "en": "1 call regarding perimeter inspection",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre inspección del portón principal": {
+  "en": "1 call regarding inspection of the main gate",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre inspección del área de operaciones aéreas": {
+  "en": "1 call regarding inspection of the air operations area",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre inundación": {
+  "en": "1 call about flooding",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre mendicidad": {
+  "en": "1 call about begging",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre merodeador": {
+  "en": "1 call about a prowler",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre mordedura de animal": {
+  "en": "1 call about an animal bite",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre mordedura de animal en curso": {
+  "en": "1 call about an animal bite in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre muerte": {
+  "en": "1 call about death",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre música a alto volumen": {
+  "en": "1 call about loud music",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre niño encerrado en un vehículo": {
+  "en": "1 call about a child locked in a vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre oficial en problemas en curso": {
+  "en": "1 call about an officer in trouble.",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre oficial o EMS en problemas en curso": {
+  "en": "1 call about an officer or EMS in ongoing trouble",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre pelea": {
+  "en": "1 call about a fight",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre pelea con arma de fuego": {
+  "en": "1 call about a fight involving a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre pelea con cuchillo": {
+  "en": "1 call about a knife fight",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre perro ladrando": {
+  "en": "1 call about a barking dog",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre persona buscada": {
+  "en": "1 call about a missing person",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre persona desaparecida en peligro": {
+  "en": "1 call about a missing person in danger",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre persona desaparecida o fugada de casa": {
+  "en": "1 call about a missing or runaway person",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre persona ebria": {
+  "en": "1 call about a drunk person",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre persona herida o enferma": {
+  "en": "1 call about an injured or sick person",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre persona sospechosa": {
+  "en": "1 call about a suspicious person",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre persona sospechosa con arma de fuego": {
+  "en": "1 call about a suspicious person with a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre persona sospechosa con cuchillo": {
+  "en": "1 call about a suspicious person with a knife",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre plan contra el crimen de alta visibilidad": {
+  "en": "1 call about high-visibility anti-crime plan",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre plan contra el crimen proactivo": {
+  "en": "1 call about proactive crime prevention plan",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre propiedad encontrada": {
+  "en": "1 call about found property",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre propiedad perdida": {
+  "en": "1 call about lost property",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre propiedad robada recuperada": {
+  "en": "1 call about recovered stolen property",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre rescate en inundación": {
+  "en": "1 call about flood rescue",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre respuesta a incendio provocado": {
+  "en": "1 call regarding arson response",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo al interior de un vehículo": {
+  "en": "1 call about theft from inside a vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo al interior de un vehículo en curso": {
+  "en": "1 call about theft from inside a vehicle in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo con allanamiento": {
+  "en": "1 call about burglary",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo con allanamiento en curso": {
+  "en": "1 call about robbery with break-in in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo con violencia": {
+  "en": "1 call about robbery with violence",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo con violencia a una persona": {
+  "en": "1 call about robbery with violence against a person",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo con violencia a una persona en curso": {
+  "en": "1 call about robbery with violence against a person in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo con violencia en curso": {
+  "en": "1 call about robbery with violence in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo de identidad": {
+  "en": "1 call about identity theft",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre robo de vehículo en curso": {
+  "en": "1 call about vehicle theft in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre ronda de patrulla": {
+  "en": "1 call about patrol round",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre salud mental de rutina": {
+  "en": "1 routine mental health call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre salud mental en curso": {
+  "en": "1 ongoing mental health call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre seguimiento del Equipo de Respuesta a Crisis": {
+  "en": "1 call regarding follow-up from the Crisis Response Team",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre sobredosis": {
+  "en": "1 overdose call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre sobredosis en curso": {
+  "en": "1 call regarding an ongoing overdose",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre suicidio": {
+  "en": "1 suicide call",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre suicidio en curso": {
+  "en": "1 call about ongoing suicide",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre tiroteo": {
+  "en": "1 call about a shooting",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre tiroteo en curso": {
+  "en": "1 call about ongoing shooting",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre traslado a otro lugar": {
+  "en": "1 call about moving to another location",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre traslado de preso": {
+  "en": "1 call regarding prisoner transfer",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre vehículo abandonado": {
+  "en": "1 call about an abandoned vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre vehículo robado": {
+  "en": "1 call about stolen vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre vehículo sospechoso": {
+  "en": "1 call about a suspicious vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre vehículo sospechoso con arma de fuego": {
+  "en": "1 call about a suspicious vehicle with a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre verificación de bienestar": {
+  "en": "1 call regarding well-being verification",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre verificación de bienestar de una persona sin hogar": {
+  "en": "1 call regarding a homeless person's welfare check",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre vicio": {
+  "en": "1 call about vice",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre violencia familiar": {
+  "en": "1 call about domestic violence",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre violencia familiar con arma de fuego": {
+  "en": "1 call about domestic violence involving a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre violencia familiar con cuchillo": {
+  "en": "1 call about domestic violence with a knife",
+  "read": "2026-12-05"
+ },
  "11 llamadas por pelea": {
   "en": "11 calls per fight",
   "read": "2026-12-05"
@@ -613,6 +1189,34 @@
  },
  "11 llamadas que reportan una violación": {
   "en": "11 calls reporting a violation",
+  "read": "2026-12-05"
+ },
+ "11 llamadas que reportan una violación sexual": {
+  "en": "11 calls reporting sexual assault",
+  "read": "2026-12-05"
+ },
+ "11 llamadas sobre altercado familiar": {
+  "en": "11 calls about a family altercation",
+  "read": "2026-12-05"
+ },
+ "11 llamadas sobre disturbio familiar": {
+  "en": "11 calls about family disturbance",
+  "read": "2026-12-05"
+ },
+ "11 llamadas sobre pelea": {
+  "en": "11 calls about a fight",
+  "read": "2026-12-05"
+ },
+ "11 llamadas sobre violencia doméstica": {
+  "en": "11 calls about domestic violence",
+  "read": "2026-12-05"
+ },
+ "11 llamadas sobre violencia familiar": {
+  "en": "11 calls about domestic violence",
+  "read": "2026-12-05"
+ },
+ "11 llamadas sobre violencia intrafamiliar": {
+  "en": "11 calls about domestic violence",
   "read": "2026-12-05"
  },
  "48 de 51 códigos postales tuvieron un octubre normal.": {
@@ -739,6 +1343,22 @@
   "en": "Miscellaneous matters",
   "read": "2026-12-05"
  },
+ "Ayuda a EMS": {
+  "en": "EMS Help",
+  "read": "2026-12-05"
+ },
+ "Ayuda a fuerzas del orden": {
+  "en": "Aid to law enforcement",
+  "read": "2026-12-05"
+ },
+ "Ayuda a una agencia externa": {
+  "en": "Help an external agency",
+  "read": "2026-12-05"
+ },
+ "Ayuda al público": {
+  "en": "Public assistance",
+  "read": "2026-12-05"
+ },
  "Barrido con K-9": {
   "en": "K-9 sweep",
   "read": "2026-12-05"
@@ -777,6 +1397,26 @@
  },
  "Choque leve con un oficial involucrado": {
   "en": "Minor collision with an officer involved",
+  "read": "2026-12-05"
+ },
+ "Choque vehicular en propiedad privada": {
+  "en": "Vehicle collision on private property",
+  "read": "2026-12-05"
+ },
+ "Choque vehicular grave": {
+  "en": "Serious vehicle collision",
+  "read": "2026-12-05"
+ },
+ "Choque vehicular grave con un oficial involucrado": {
+  "en": "Serious vehicle collision involving an officer",
+  "read": "2026-12-05"
+ },
+ "Choque vehicular leve": {
+  "en": "Minor vehicle collision",
+  "read": "2026-12-05"
+ },
+ "Choque vehicular leve con un oficial involucrado": {
+  "en": "Minor vehicle collision involving an officer",
   "read": "2026-12-05"
  },
  "Compartir": {
@@ -873,6 +1513,10 @@
  },
  "Desfalco": {
   "en": "Embezzlement",
+  "read": "2026-12-05"
+ },
+ "Detención de tránsito": {
+  "en": "Traffic stop",
   "read": "2026-12-05"
  },
  "Disparos hechos o escuchados": {
@@ -1527,6 +2171,622 @@
   "en": "The 78216 number had 11 calls reporting a violation in October.",
   "read": "2026-12-05"
  },
+ "El código postal 78216 tuvo 11 llamadas colgadas al 911 en octubre.": {
+  "en": "Zip code 78216 had 11 hung-up calls to 911 in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas de SAPD que no son de emergencia en octubre.": {
+  "en": "Zip code 78216 had 11 non-emergency SAPD calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas de emergencia de SAPD en octubre.": {
+  "en": "Zip code 78216 had 11 SAPD emergency calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas de información en octubre.": {
+  "en": "Zip code 78216 had 11 information calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas que reportan un delito sexual contra un menor en octubre.": {
+  "en": "Zip code 78216 had 11 calls reporting a sexual offense against a minor in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas que reportan una violación sexual en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls reporting an ongoing sexual assault in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas que reportan una violación sexual en octubre.": {
+  "en": "Zip code 78216 had 11 calls reporting sexual assault in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre DWI en octubre.": {
+  "en": "Zip code 78216 had 11 calls about DWI in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre SWAT en octubre.": {
+  "en": "Zip code 78216 had 11 calls about SWAT in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre actividad en el lugar en octubre.": {
+  "en": "Zip code 78216 had 11 calls about activity at the location in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre agresión en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing assault in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre agresión en octubre.": {
+  "en": "Zip code 78216 had 11 assault calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre ahogamiento en octubre.": {
+  "en": "Zip code 78216 had 11 drowning calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre alarma antirrobo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about burglar alarms in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre alarma de atraco en casa en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing home robbery alarms in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre alarma de atraco en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about robbery alarms in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre alarma de incendio en octubre.": {
+  "en": "Zip code 78216 had 11 fire alarm calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre alarma en octubre.": {
+  "en": "Zip code 78216 had 11 alarm calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre alarma en punto de control en octubre.": {
+  "en": "Zip code 78216 had 11 checkpoint alarm calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre alerta automática de choque en octubre.": {
+  "en": "Zip code 78216 had 11 calls about automatic crash alert in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre amenaza de bomba con un artefacto en octubre.": {
+  "en": "Zip code 78216 had 11 bomb threat calls involving an explosive device in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre amenaza de bomba en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing bomb threats in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre amenaza de bomba en octubre.": {
+  "en": "Zip code 78216 had 11 bomb threat calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre amenazas en octubre.": {
+  "en": "Zip code 78216 had 11 calls about threats in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre apuñalamiento o cortadura en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing stabbing or cutting in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre apuñalamiento o cortadura en octubre.": {
+  "en": "Zip code 78216 had 11 calls about stabbing or cutting in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre armas en octubre.": {
+  "en": "Zip code 78216 had 11 calls about guns in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre asuntos de animales en octubre.": {
+  "en": "Zip code 78216 had 11 calls about animal issues in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre asuntos de personas sin hogar en octubre.": {
+  "en": "Zip code 78216 had 11 calls about homelessness issues in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre asuntos de tránsito en octubre.": {
+  "en": "Zip code 78216 had 11 calls about traffic issues in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre asuntos del clima en octubre.": {
+  "en": "Zip code 78216 had 11 calls about weather issues in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre asuntos varios en octubre.": {
+  "en": "Zip code 78216 had 11 miscellaneous calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre ayuda a EMS en octubre.": {
+  "en": "Zip code 78216 had 11 calls about EMS assistance in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre ayuda a fuerzas del orden en octubre.": {
+  "en": "Zip code 78216 had 11 calls about law enforcement assistance in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre ayuda a una agencia externa en octubre.": {
+  "en": "Zip code 78216 had 11 calls about help to an outside agency in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre ayuda al público en octubre.": {
+  "en": "Zip code 78216 had 11 calls about public assistance in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre barrido con K-9 en octubre.": {
+  "en": "Zip code 78216 had 11 calls about K-9 sweeps in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre brecha de seguridad en octubre.": {
+  "en": "Zip code 78216 had 11 calls about a security breach in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre campamento de personas sin hogar en octubre.": {
+  "en": "Zip code 78216 had 11 calls about homeless encampments in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre choque vehicular en propiedad privada en octubre.": {
+  "en": "Zip code 78216 had 11 calls about vehicle crashes on private property in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre choque vehicular grave con un oficial involucrado en octubre.": {
+  "en": "Zip code 78216 had 11 calls about serious vehicle crashes with an officer involved in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre choque vehicular grave en octubre.": {
+  "en": "Zip code 78216 had 11 calls about serious vehicle crashes in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre choque vehicular leve con un oficial involucrado en octubre.": {
+  "en": "Zip code 78216 had 11 calls about minor vehicle collisions with an officer involved in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre choque vehicular leve en octubre.": {
+  "en": "Zip code 78216 had 11 calls about minor vehicle collisions in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre conducta lasciva en octubre.": {
+  "en": "Zip code 78216 had 11 calls about lewd conduct in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre conductor en sentido contrario en octubre.": {
+  "en": "Zip code 78216 had 11 calls about wrong-way driving in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre daños en propiedad ajena en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing property damage in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre daños en propiedad ajena en octubre.": {
+  "en": "Zip code 78216 had 11 calls about damage to other people's property in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre depredador en internet en octubre.": {
+  "en": "Zip code 78216 had 11 calls about internet predators in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre detención de tránsito en octubre.": {
+  "en": "Zip code 78216 had 11 traffic stop calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disparos hechos o escuchados en octubre.": {
+  "en": "Zip code 78216 had 11 calls about gunshots made or heard in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disparos recién ocurridos en octubre.": {
+  "en": "Zip code 78216 had 11 calls about recent shootings in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio con arma de fuego en octubre.": {
+  "en": "Zip code 78216 had 11 calls about gun disturbances in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio con cuchillo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about knife disturbances in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio de Servicios de Protección al Menor en octubre.": {
+  "en": "Zip code 78216 had 11 Child Protective Services disturbance calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio de salud mental en octubre.": {
+  "en": "Zip code 78216 had 11 calls about mental health disturbance in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio en octubre.": {
+  "en": "Zip code 78216 had 11 disturbance calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio entre vecinos con arma de fuego en octubre.": {
+  "en": "Zip code 78216 had 11 calls about neighbor disturbances involving firearms in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio entre vecinos con cuchillo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about neighbor disturbances involving knives in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio entre vecinos en octubre.": {
+  "en": "Zip code 78216 had 11 calls about neighbor disturbances in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio familiar con arma de fuego en octubre.": {
+  "en": "Zip code 78216 had 11 calls about domestic disturbances involving firearms in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio familiar con cuchillo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about family disturbances involving knives in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre disturbio familiar en octubre.": {
+  "en": "Zip code 78216 had 11 calls about family disturbance in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre drogas en octubre.": {
+  "en": "Zip code 78216 had 11 drug-related calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre falsificación en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing counterfeiting in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre falsificación en octubre.": {
+  "en": "Zip code 78216 had 11 calls about counterfeiting in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre fuegos artificiales en octubre.": {
+  "en": "Zip code 78216 had 11 calls about fireworks in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre grafiti en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing graffiti in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre hurto en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about theft in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre hurto en octubre.": {
+  "en": "Zip code 78216 had 11 calls about theft in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre hurto en tienda en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about shoplifting in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre hurto en tienda en octubre.": {
+  "en": "Zip code 78216 had 11 calls about shoplifting in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre incendio de pasto en octubre.": {
+  "en": "Zip code 78216 had 11 calls about grass fires in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre incendio en octubre.": {
+  "en": "Zip code 78216 had 11 fire calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre incumplimiento de una orden de protección en octubre.": {
+  "en": "Zip code 78216 had 11 calls about violation of a protection order in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre incumplimiento del régimen de visitas en octubre.": {
+  "en": "Zip code 78216 had 11 calls regarding violations of visitation rights in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre infracción de la ley de alcohol en octubre.": {
+  "en": "Zip code 78216 had 11 calls about alcohol law violations in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre infracción de ordenanza C en octubre.": {
+  "en": "Zip code 78216 had 11 calls regarding ordinance C violations in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre infracción de ordenanza en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ordinance violations in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre infracción de seguridad en octubre.": {
+  "en": "Zip code 78216 had 11 security violation calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre infracción de tránsito en octubre.": {
+  "en": "Zip code 78216 had 11 calls about traffic violations in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre infracción del registro de delincuentes sexuales en octubre.": {
+  "en": "Zip code 78216 had 11 calls about sex offender registry violations in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre inspección aleatoria de identificación en octubre.": {
+  "en": "Zip code 78216 had 11 calls about random ID inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre inspección de estacionamiento en octubre.": {
+  "en": "Zip code 78216 had 11 calls about parking inspections in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre inspección de la terminal en octubre.": {
+  "en": "Zip code 78216 had 11 calls about terminal inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre inspección del perímetro en octubre.": {
+  "en": "Zip code 78216 had 11 calls about perimeter inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre inspección del portón principal en octubre.": {
+  "en": "Zip code 78216 had 11 calls about front gate inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre inspección del área de operaciones aéreas en octubre.": {
+  "en": "Zip code 78216 had 11 calls regarding air operations area inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre inundación en octubre.": {
+  "en": "Zip code 78216 had 11 calls about flooding in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre mendicidad en octubre.": {
+  "en": "Zip code 78216 had 11 calls about begging in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre merodeador en octubre.": {
+  "en": "Zip code 78216 had 11 calls about a loitering person in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre mordedura de animal en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing animal bites in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre mordedura de animal en octubre.": {
+  "en": "Zip code 78216 had 11 calls about animal bites in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre muerte en octubre.": {
+  "en": "Zip code 78216 had 11 calls about death in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre música a alto volumen en octubre.": {
+  "en": "Zip code 78216 had 11 calls about loud music in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre niño encerrado en un vehículo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about a child locked in a vehicle in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre oficial en problemas en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about officers in trouble in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre oficial o EMS en problemas en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about officer or EMS in ongoing problems in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre pelea con arma de fuego en octubre.": {
+  "en": "Zip code 78216 had 11 calls about gun fights in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre pelea con cuchillo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about knife fights in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre pelea en octubre.": {
+  "en": "Zip code 78216 had 11 calls about fighting in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre perro ladrando en octubre.": {
+  "en": "Zip code 78216 had 11 calls about a barking dog in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona buscada en octubre.": {
+  "en": "Zip code 78216 had 11 calls about wanted persons in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona desaparecida en peligro en octubre.": {
+  "en": "Zip code 78216 had 11 calls about missing persons in danger in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona desaparecida o fugada de casa en octubre.": {
+  "en": "Zip code 78216 had 11 calls about missing or runaway persons in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona ebria en octubre.": {
+  "en": "Zip code 78216 had 11 calls about an intoxicated person in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona herida o enferma en octubre.": {
+  "en": "Zip code 78216 had 11 calls about injured or sick people in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona sospechosa con arma de fuego en octubre.": {
+  "en": "Zip code 78216 had 11 calls about a suspicious person with a firearm in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona sospechosa con cuchillo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about a suspicious person with a knife in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona sospechosa en octubre.": {
+  "en": "Zip code 78216 had 11 calls about suspicious persons in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre plan contra el crimen de alta visibilidad en octubre.": {
+  "en": "Zip code 78216 had 11 calls about high-visibility crime plan in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre plan contra el crimen proactivo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about proactive crime prevention in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre propiedad encontrada en octubre.": {
+  "en": "Zip code 78216 had 11 calls about found property in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre propiedad perdida en octubre.": {
+  "en": "Zip code 78216 had 11 calls about lost property in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre propiedad robada recuperada en octubre.": {
+  "en": "Zip code 78216 had 11 calls about stolen property recovered in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre rescate en inundación en octubre.": {
+  "en": "Zip code 78216 had 11 flood rescue calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre respuesta a incendio provocado en octubre.": {
+  "en": "Zip code 78216 had 11 arson response calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo al interior de un vehículo en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about theft from inside a vehicle in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo al interior de un vehículo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about theft from inside a vehicle in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo con allanamiento en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about burglary in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo con allanamiento en octubre.": {
+  "en": "Zip code 78216 had 11 burglary calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo con violencia a una persona en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about robbery with violence against a person in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo con violencia a una persona en octubre.": {
+  "en": "Zip code 78216 had 11 calls about robbery with violence against a person in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo con violencia en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about robbery in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo con violencia en octubre.": {
+  "en": "Zip code 78216 had 11 calls about robbery with violence in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo de identidad en octubre.": {
+  "en": "Zip code 78216 had 11 calls about identity theft in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre robo de vehículo en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about vehicle theft in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre ronda de patrulla en octubre.": {
+  "en": "Zip code 78216 had 11 calls about patrol rounds in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre salud mental de rutina en octubre.": {
+  "en": "Zip code 78216 had 11 routine mental health calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre salud mental en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing mental health in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre seguimiento del Equipo de Respuesta a Crisis en octubre.": {
+  "en": "Zip code 78216 had 11 calls regarding Crisis Response Team follow-up in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre sobredosis en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing overdoses in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre sobredosis en octubre.": {
+  "en": "Zip code 78216 had 11 overdose calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre suicidio en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing suicide in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre suicidio en octubre.": {
+  "en": "Zip code 78216 had 11 suicide-related calls in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre tiroteo en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about ongoing shootings in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre tiroteo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about shootings in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre traslado a otro lugar en octubre.": {
+  "en": "Zip code 78216 had 11 calls about moving to another location in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre traslado de preso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about prisoner transfer in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre vehículo abandonado en octubre.": {
+  "en": "Zip code 78216 had 11 calls about abandoned vehicles in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre vehículo robado en octubre.": {
+  "en": "Zip code 78216 had 11 calls about stolen vehicles in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre vehículo sospechoso con arma de fuego en octubre.": {
+  "en": "Zip code 78216 had 11 calls about a suspicious vehicle with a firearm in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre vehículo sospechoso en octubre.": {
+  "en": "Zip code 78216 had 11 calls about suspicious vehicles in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre verificación de bienestar de una persona sin hogar en octubre.": {
+  "en": "Zip code 78216 had 11 calls regarding welfare checks for homeless individuals in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre verificación de bienestar en octubre.": {
+  "en": "Zip code 78216 had 11 calls regarding welfare checks in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre vicio en octubre.": {
+  "en": "Zip code 78216 had 11 calls about vice in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre violencia familiar con arma de fuego en octubre.": {
+  "en": "Zip code 78216 had 11 calls about domestic violence involving a firearm in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre violencia familiar con cuchillo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about domestic knife violence in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre violencia familiar en octubre.": {
+  "en": "Zip code 78216 had 11 calls about domestic violence in October.",
+  "read": "2026-12-05"
+ },
+ "El desfalco estuvo por encima de su rango habitual en octubre.": {
+  "en": "The embezzlement was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El fraude estuvo por encima de su rango habitual en octubre.": {
+  "en": "Fraud was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El homicidio estuvo por encima de su rango habitual en octubre.": {
+  "en": "Homicides were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El hurto estuvo por encima de su rango habitual en octubre.": {
+  "en": "Theft was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El incendio provocado estuvo por encima de su rango habitual en octubre.": {
+  "en": "The arson was above its usual range in October.",
+  "read": "2026-12-05"
+ },
  "El mes de un vistazo": {
   "en": "The month at a glance",
   "read": "2026-12-05"
@@ -1537,6 +2797,30 @@
  },
  "El número de delitos reportados fue inusualmente bajo.": {
   "en": "The number of reported crimes was unusually low.",
+  "read": "2026-12-05"
+ },
+ "El robo con allanamiento estuvo por encima de su rango habitual en octubre.": {
+  "en": "Burglaries were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El robo con violencia estuvo por encima de su rango habitual en octubre.": {
+  "en": "Robbery with violence was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El robo de vehículo estuvo por encima de su rango habitual en octubre.": {
+  "en": "Vehicle theft was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El secuestro o rapto estuvo por encima de su rango habitual en octubre.": {
+  "en": "Kidnappings were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El soborno estuvo por encima de su rango habitual en octubre.": {
+  "en": "The bribe was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El vandalismo estuvo por encima de su rango habitual en octubre.": {
+  "en": "Vandalism was above its usual range in October.",
   "read": "2026-12-05"
  },
  "En octubre hubo 1,234 llamadas a la policía.": {
@@ -1755,6 +3039,22 @@
   "en": "Gambling",
   "read": "2026-12-05"
  },
+ "La agresión estuvo por encima de su rango habitual en octubre.": {
+  "en": "The aggression was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La crueldad contra animales estuvo por encima de su rango habitual en octubre.": {
+  "en": "Animal cruelty was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La extorsión o chantaje estuvo por encima de su rango habitual en octubre.": {
+  "en": "Extortion or blackmail was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La falsificación estuvo por encima de su rango habitual en octubre.": {
+  "en": "Counterfeiting was above its usual range in October.",
+  "read": "2026-12-05"
+ },
  "La mayor parte del aumento corresponde a agresión.": {
   "en": "Most of the increase is due to aggression.",
   "read": "2026-12-05"
@@ -1851,6 +3151,22 @@
   "en": "Most of the increase is due to vandalism.",
   "read": "2026-12-05"
  },
+ "La pornografía o material obsceno estuvo por encima de su rango habitual en octubre.": {
+  "en": "Pornography or obscene material was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La prostitución estuvo por encima de su rango habitual en octubre.": {
+  "en": "Prostitution was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La trata de personas estuvo por encima de su rango habitual en octubre.": {
+  "en": "Human trafficking was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Las infracciones de armas estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Weapons violations were above their usual range in October.",
+  "read": "2026-12-05"
+ },
  "Llamada colgada al 911": {
   "en": "911 call hung up",
   "read": "2026-12-05"
@@ -1873,6 +3189,26 @@
  },
  "Llamadas que no son de emergencia": {
   "en": "Non-emergency calls",
+  "read": "2026-12-05"
+ },
+ "Los delitos de drogas estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Drug offenses were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los delitos de propiedad robada estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Stolen property crimes were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los delitos sexuales con fuerza estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Sexual offenses involving force were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los delitos sexuales sin fuerza estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Sexual offenses without force were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los juegos de azar estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Gambling was above its usual range in October.",
   "read": "2026-12-05"
  },
  "Mendicidad": {
@@ -1911,8 +3247,16 @@
   "en": "Officer in danger ongoing",
   "read": "2026-12-05"
  },
+ "Oficial en problemas en curso": {
+  "en": "Officer in trouble",
+  "read": "2026-12-05"
+ },
  "Oficial o EMS en peligro en curso": {
   "en": "Officer or EMS in danger",
+  "read": "2026-12-05"
+ },
+ "Oficial o EMS en problemas en curso": {
+  "en": "Officer or EMS in ongoing trouble",
   "read": "2026-12-05"
  },
  "Para saber más": {
@@ -2103,6 +3447,10 @@
   "en": "Vehicle theft in progress",
   "read": "2026-12-05"
  },
+ "Ronda de patrulla": {
+  "en": "Patrol round",
+  "read": "2026-12-05"
+ },
  "SWAT": {
   "en": "SWAT",
   "read": "2026-12-05"
@@ -2215,6 +3563,14 @@
   "en": "Rape in progress",
   "read": "2026-12-05"
  },
+ "Violación sexual": {
+  "en": "Sexual assault",
+  "read": "2026-12-05"
+ },
+ "Violación sexual en curso": {
+  "en": "Sexual assault in progress",
+  "read": "2026-12-05"
+ },
  "Violencia familiar": {
   "en": "Domestic violence",
   "read": "2026-12-05"
@@ -2233,6 +3589,10 @@
  },
  "allanamiento de morada": {
   "en": "breaking and entering",
+  "read": "2026-12-05"
+ },
+ "altercado": {
+  "en": "altercation",
   "read": "2026-12-05"
  },
  "archivo de datos": {
@@ -2261,6 +3621,10 @@
  },
  "choque": {
   "en": "shock",
+  "read": "2026-12-05"
+ },
+ "choque vehicular": {
+  "en": "vehicle collision",
   "read": "2026-12-05"
  },
  "cifras": {
@@ -2389,6 +3753,10 @@
  },
  "llamada que reporta": {
   "en": "call that reports",
+  "read": "2026-12-05"
+ },
+ "llamada sobre": {
+  "en": "call about",
   "read": "2026-12-05"
  },
  "llamadas": {
@@ -2549,6 +3917,10 @@
  },
  "violación": {
   "en": "rape",
+  "read": "2026-12-05"
+ },
+ "violación sexual": {
+  "en": "sexual assault",
   "read": "2026-12-05"
  },
  "violencia doméstica": {
