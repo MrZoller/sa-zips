@@ -4,7 +4,7 @@ The Spanish strings file is written a part at a time, and each part is the owner
 
 - **The front page and the words every page shares:** proposed, not approved. 180 strings.
 
-**Read back.** 319 of the 320 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
+**Read back.** 320 of the 320 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -363,7 +363,7 @@ How to read a row:
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
-| `no_map`, example: a reader types 78206, October 2026 | 78206 has no brief. It is a zip with no area on the Census's maps, so there is no map of it to draw. Its count of offenses is in the list of every zip. | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal se puede ver en la lista de todos los códigos postales. | not read yet |
+| `no_map`, example: a reader types 78206, October 2026 | 78206 has no brief. It is a zip with no area on the Census's maps, so there is no map of it to draw. Its count of offenses is in the list of every zip. | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal se puede ver en la lista de todos los códigos postales. | "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. The number of crimes reported in that ZIP code can be seen in the list of all ZIP codes." |
 | `calls_only`, example: a reader types 78006, October 2026 | 78006 has no brief. San Antonio police have calls on file there and no offenses reported. A brief needs both. | 78006 no tiene resumen. La policía de San Antonio tiene llamadas registradas allí y ningún delito reportado. Un resumen necesita ambas cosas. | "78006 has no summary. San Antonio police have calls logged there but no reported crimes. A summary requires both." |
 | `nothing`, example: a reader types 78148, October 2026 | 78148 has no brief. San Antonio police have no records on file there. They do not cover the other cities or the county land around San Antonio. | 78148 no tiene resumen. La policía de San Antonio no tiene registros allí. No cubre las otras ciudades ni el terreno del condado alrededor de San Antonio. | "78148 has no summary. The San Antonio Police Department has no records there. It does not cover the other cities or the county land around San Antonio." |
 | `list`, as it is | the list of every zip | la lista de todos los códigos postales | "the list of all postal codes" |
