@@ -639,12 +639,13 @@ Google has now been sent 1,016 texts in all, 45,832 characters, the glossary's i
 
 ### The site's sentences in Spanish
 
-The Spanish strings file is written a part at a time, and each part is the owner's to approve. Part 1 was written on December 5, 2026, and **approved by the owner that day**: he took the way proposed for each of the six choices below, and merging the part approved the rest as written. Part 2, the brief, was written the same day and **approved by the owner that day** too, with five choices of its own: it has its own section below ("Part 2: the brief"). A new or changed sentence is his to approve.
+The Spanish strings file is written a part at a time, and each part is the owner's to approve. Part 1 was written on December 5, 2026, and **approved by the owner that day**: he took the way proposed for each of the six choices below, and merging the part approved the rest as written. Part 2, the brief, was written the same day and **approved by the owner that day** too, with five choices of its own: it has its own section below ("Part 2: the brief"). Part 3, the receipts, was written and **approved by the owner that day** as well, with three choices ("Part 3: the receipts"). A new or changed sentence is his to approve.
 
 - **What a part is.** A part names the tables of the English strings file it holds (`[[part]]` in `sazips/strings/es.toml`) and holds every string of them, under the English key and with the English fields. A file that leaves a string out, adds one, drops or adds a field, or shortens a list is refused. So is a part that is neither open nor dated: it carries `open = true` until the owner approves it, and then the day, `approved_on`.
 - **Part 1 is the front page and the words every page shares:** 248 strings under 17 tables. They are the front page's sentences and labels, the words that are the list of every zip's own, the not-found page, the title of a shared link's card, and the parts every page's sentences are filled with: numbers as words, months, hours, dates, a change against last year, a share, a usual range beside a count, lists and patrol areas.
 - **Part 2 is the brief:** 350 strings under 65 tables. They are the brief's opening sentences, reported crime, police calls, the kinds of call, the waits, how calls end, the comparison with the city, the map's words, "How to read this", a zip whose crime is too few to judge, the "Look further" block and the brief's copy as text.
-- **Not written yet,** so no page can be built: the receipts, the methods, questions, About and corrections pages, the other copies as text and the index for agents. A brief's copy as text also takes three lines from the receipts and the line that says how to cite it, which come with parts 3 and 4. The line that says a page is a translation is not written.
+- **Part 3 is the receipts:** 149 strings under 46 tables. They are the receipt for a flagged zip, for a zip's calls, for one kind of call and for the city's own total, the letter that "Report a problem" starts, and the receipt's copy as text.
+- **Not written yet,** so no page can be built: the methods, questions, About and corrections pages, the other copies as text and the index for agents. A brief's and a receipt's copy as text also take the line that says how to cite the page, which comes with part 4. The line that says a page is a translation is not written.
 - **The page.** `python -m sazips.spanish` writes `docs/sentences-es.md`, which sets each string beside its English and beside what Google read it back as. A test keeps the page in step with the two strings files and the readings.
 
 **How a string is read back.** Filled, as a reader meets it, by the site's own code.
@@ -803,7 +804,68 @@ Written on December 5, 2026, and **approved by the owner that day**: he took the
 
 **What was checked.** 43 tests for the sentences. The rules that hold the sentences themselves now cover the brief: "too few to judge" is "demasiado pocos" or "demasiado pocas" and nothing else, a second month is "por segundo mes seguido", and a string that opens with "¿" opens with a capital after it. Broken 117 ways in a scratch copy, 22 of them new for the brief, each is noticed by a test. Two of the older ways no longer matched the code they break and were written again. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
 
-Google has now been sent 1,935 texts in all, 121,481 characters.
+Google had by then been sent 1,935 texts in all, 121,481 characters.
+
+#### Part 3: the receipts
+
+Written on December 5, 2026, and **approved by the owner that day**: he took the way proposed for each of the three choices below, and merging the part approved the rest as written. The part, the three choices and the group of words the receipts lean on in the glossary each give the day.
+
+**How it is read back.** As parts 1 and 2 are.
+
+- **67 of its 101 sentences have a real use** over the pinned counts. 24 have not been needed and are filled with made-up figures, and 10 take no figure.
+- **A made-up receipt is a flag.** A zip has 247 offenses against a usual 269 to 334, or 351 where the string says high. A kind of call has 2 against 3 to 9, a usual count of one number, or none before. The side is the nearest word in the string's own key that names one. A kind the zip had none of is a tenth of a call a day, not eight.
+- **A type of offense is read with its article,** alone and as the subject of the sentence that names a type, once for each gender and number a name can have: "el vandalismo", "los hurtos", "la falsificación", "las infracciones de armas".
+- That makes 153 texts for part 3, and 8 more that were tried and dropped. With parts 1 and 2 there are 891.
+
+**What the readings found.** Two readings on December 5, 2026. 25 of the 151 texts with English beside them came back as the site's own English, word for word, and most of the rest in other words that mean the same. Eight strings did not:
+
+| English | Tried | Read back as | Now | Read back as |
+| --- | --- | --- | --- | --- |
+| What drove it | Qué lo movió | "What moved him" | Qué movió el número | "What moved the number" |
+| fewer stops and patrols by police | la policía hace menos detenciones y patrullajes | "the police are making fewer arrests and patrolling less" | la policía hace menos detenciones de tránsito y patrullajes | "the police are making fewer traffic stops and patrols" |
+| So each month also had to be lower than luck could explain | Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar | "each month's crime rate also had to be lower than what chance alone could explain" | Por eso el conteo de cada mes también tuvo que ser más bajo de lo que el azar podría explicar | "the count for each month also had to be lower than what chance alone could explain" |
+| Most of the drop is in one kind of call: disturbance. | La mayor parte de la baja está en un tipo de llamada: disturbio. | "Most of the low call volume is in one type of call: disturbance." | La mayor parte de la baja está en un solo tipo de llamada: disturbio. | "Most of the downturn is in a single type of call: disturbance." |
+| For: the whole city | Para: toda la ciudad | "To: the entire city" | Sobre: toda la ciudad | "About: the entire city" |
+| SA Zips receipt · zip 78216 · October 2026 | SA Zips · comprobante del código postal 78216 · octubre de 2026 | "SA Zips · proof of postal code 78216 · October 2026" | SA Zips · comprobante · código postal 78216 · octubre de 2026 | "SA Zips · receipt · postal code 78216 · October 2026" |
+
+- **A bare "detención" is an arrest.** "Detención de tránsito" is the approved name for a traffic stop and came back as one. Alone, in the plural, it came back as arrests, which a stop is not. The sentence now says "detenciones de tránsito".
+- **"Lo" alone is a man.** "Qué lo movió" and "Qué lo impulsó" came back as "What moved him" and "What prompted him". The heading now names what moved.
+- **"Crime rate" again.** "Cada mes tuvo que ser más bajo" came back as "each month's crime rate". The site gives no rate, and the sentence now says "el conteo de cada mes". The same words for calls and for one kind of call had not come back as a rate, and were changed with it so that the three read alike.
+- **In a letter, "Para:" is who it is to.** The line that says a receipt is the whole city's is now "Sobre: toda la ciudad".
+- **"Comprobante del código postal" is proof of a postal code.** The four titles of a receipt's copy as text now set their parts apart with dots, as the English does.
+
+**Where the Spanish does not follow the English word for word, and why.**
+
+- **A type of offense takes its article when a sentence names it:** "Los hurtos estuvieron por debajo de su rango habitual en octubre." The names were approved that way, each read back with its article. English names a type bare.
+- **"Most of the drop is theft" is "La mayor parte de la baja está en los hurtos".** "En" does not run into the article after it, as "de el" and "a el" would.
+- **"Both" and "all three" are "los dos tipos" and "los tres tipos".** A type is a "tipo", so the words agree whatever the gender of the names before them.
+- **"It was" and "they were" have no word of their own:** "También estuvo por debajo de su rango habitual en septiembre."
+- **A month does not open a label:** "October, by type of offense" is "Por tipo de delito en octubre".
+- **"Went the other way" is "fue en sentido contrario".**
+- **"Files as" is "clasifica como".** The city's own name for a kind stays in English, in quotes, because it is what a reader will see in the records.
+- **"Finding" is "Lectura",** the owner's word of December 5 for what the rule found. It was one of the choices below.
+
+**Two changes to the code,** neither of which changes an English page:
+
+- **A type of offense has a named form,** `receipt.types.named`, four strings for the genders and numbers a name can have. English writes all four as the bare name, and a test holds it to that. `Words.named` picks one, and the sentences under "What drove it" ask for it.
+- **A receipt's copy as text says its reading in the receipt's own words,** `ui.receipt.high` and `ui.receipt.low`. It had taken them from the rule, which has them in English only. In English the two are the same words, and a test holds them together.
+
+**Three choices were the owner's,** each in the glossary with the other ways to say it and what Google read each way back as. On December 5, 2026 he took the way proposed for all three:
+
+| English | Chosen | Not chosen | What bore on it |
+| --- | --- | --- | --- |
+| What drove it, the heading over the month by type | Qué movió el número | De dónde vino el cambio; Qué lo movió; Qué lo impulsó | The first two came back as what they say. The last two came back as "What moved him" and "What prompted him", and "impulsó" is nearer to a cause than the list under it can show |
+| Finding, the label before the reading in a receipt's copy as text | Lectura | Hallazgo; Resultado | "Lectura" is the word already chosen for what the rule found. "Hallazgo" reads as a discovery. "Resultado" was set aside for "reading" on December 5 |
+| chance check | prueba de azar | prueba de probabilidad; verificación de azar | "Prueba de azar" keeps the glossary's word for luck and came back as "chance test" in the rule. Alone it came back as "random test". "Prueba de probabilidad" is a statistician's word |
+
+**Left for the build of the Spanish site,** besides what parts 1 and 2 left:
+
+- The label over a receipt, "Inusualmente alto" or "Inusualmente bajo", keeps one form on a receipt for calls, as the reading's label does on a brief.
+- A receipt's copy as text ends with the line that says how to cite it, which is part 4's.
+
+**What was checked.** 47 tests for the sentences, 1,094 in all. A type's article is tried in "What drove it" with made-up counts, in both languages, and so is a receipt's copy as text. Broken 134 ways in a scratch copy, 17 of them new for the receipts, each is noticed by a test. One of the older ways matched the code in two places after this part and was written again. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
+
+Google has now been sent 2,130 texts in all, 140,898 characters.
 
 ## Agent access
 
@@ -2031,7 +2093,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
 | 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. The check that works each flag out again from the city's service was built on December 1 too ("Each flag, worked out again") | The quiet period starts with the first edition published this way |
 | 3. The missing pages | About and the list of every zip, both built December 1, 2026, and the corrections log, built December 2 (How it runs, "The About page", "The list of every zip" and "The corrections log"); receipts for a brief's flags, built December 2, 2026: a zip's calls and each kind of call (How it runs, "Which claims get a receipt"); and the button on every brief that opens the month's calls at the city, a receipt for the whole city when its own total is flagged, answer 7 in the owner's words, and the two methods entries in his words ("The methods page"), all built December 3; and what the zip box says of a zip with no brief, built December 4 ("The zip box, for a zip with no brief") | Alongside the quiet period. The corrections log's first entry comes with the first monthly proposal |
-| 4. Copies | A text copy for every page and a data file for every page that states a reading, then Spanish. Every page has had its text copy since December 3, 2026 (How it runs, "The copies as text"), and every brief, receipt, front page and list of every zip its data file ("The data file beside a brief" and the section after it). Every copy as text says how to cite its page, and the index for agents is written, since the same day ("How to cite a page, and the index for agents"). The site's four other pages state no reading, and the owner left the data file off them on December 4, 2026. Spanish is left, and it is a site of its own at es.sazips.com, by the owner's choice of the same day (Spanish, "A site of its own"). Its glossary and its plain names are written and approved, and the first two of four parts of its sentences, the front page and the brief, are written and approved (Spanish, "The site's sentences in Spanish") | Once the pages stop changing, so each is done once |
+| 4. Copies | A text copy for every page and a data file for every page that states a reading, then Spanish. Every page has had its text copy since December 3, 2026 (How it runs, "The copies as text"), and every brief, receipt, front page and list of every zip its data file ("The data file beside a brief" and the section after it). Every copy as text says how to cite its page, and the index for agents is written, since the same day ("How to cite a page, and the index for agents"). The site's four other pages state no reading, and the owner left the data file off them on December 4, 2026. Spanish is left, and it is a site of its own at es.sazips.com, by the owner's choice of the same day (Spanish, "A site of its own"). Its glossary and its plain names are written and approved, and the first three of four parts of its sentences, the front page, the brief and the receipts, are written and approved (Spanish, "The site's sentences in Spanish") | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. A link pasted into a message shows its card, picture and all, which cannot be seen until sazips.com serves the site (How it runs, "The card a shared link shows"). Then share, through the channels above | Last |
 
 The owner's along the way: sending the note to the city; which zips get a brief; the 988 question; and pointing es.sazips.com at the Spanish site once it is built. The Cloudflare account, its storage, the domain's records and the mailbox for contact@sazips.com were the owner's too, and he set them up on November 30, 2026. The About page is small and can be built at any point. Per-resident rates and the named sides of town stay in later versions.

@@ -4,7 +4,7 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Read back.** 315 of the 315 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 365 of the 365 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -262,6 +262,37 @@ The glossary said "por segundo mes", approved on December 4, 2026. After a range
 
 Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamadas policiales aquí son demasiado pocas para evaluar." The label that names the reading is another matter. The site lists each of the rule's six readings once, in one form, so under police calls the label still reads "Demasiado pocos para evaluar". A second label for calls would be better Spanish. It would also change the data file's list of readings, which holds one form for each, and that shape is settled.
 
+### 27. What drove it: the heading over a receipt's month by type of offense (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | Qué movió el número | "What moved the number" | Qué movió el número | "What moved the number" |
+| Not chosen | De dónde vino el cambio | "Where did the change come from?" | De dónde vino el cambio | "Where did the change come from?" |
+| Not chosen | Qué lo movió | "What moved him" | Qué lo movió | "What moved him" |
+| Not chosen | Qué lo impulsó | "What prompted him" | Qué lo impulsó | "What prompted him" |
+
+"Qué movió el número" is what moved the number: the site's own verb for a count, with the thing it moves named. "De dónde vino el cambio" is where the change came from, a little longer, and came back as that. "Qué lo movió" came back as "What moved him": alone, "lo" is also a man. "Qué lo impulsó" is what pushed it, came back as "What prompted him", and is nearer to a cause than the list under it can show.
+
+### 28. Finding: the label before the reading in a receipt's copy as text (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | Lectura | "Reading" | Lectura: Inusualmente bajo. | "Reading: Unusually low." |
+| Not chosen | Hallazgo | "Find" | Hallazgo: Inusualmente bajo. | "Finding: Unusually low." |
+| Not chosen | Resultado | "Result" | Resultado: Inusualmente bajo. | "Result: Unusually low." |
+
+"Lectura" is the word you chose on December 5 for what the rule found for a zip, so the label and the thing are one word. "Hallazgo" is the dictionary's word for a finding, and reads as a discovery. "Resultado" is a result, which you set aside for "reading".
+
+### 29. chance check: the test a measure under 30 a month must also clear (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | prueba de azar | "random test" | Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de azar. | "A type of crime that averages less than 30 per month must also pass a randomness test." |
+| Not chosen | prueba de probabilidad | "probability test" | Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de probabilidad. | "A type of crime that averages less than 30 per month must also pass a probability test." |
+| Not chosen | verificación de azar | "random verification" | Un tipo de delito que promedia menos de 30 al mes también debe pasar una verificación de azar. | "A type of crime that averages less than 30 per month must also pass a random check." |
+
+"Prueba de azar" keeps "el azar", the glossary's word for luck. "Prueba de probabilidad" is a probability test, a statistician's word. "Verificación de azar" is nearer to "check" and is not something Spanish says.
+
 One more follows from the second choice: where the city has a Spanish word, the site uses it. That gives "oficiales" for officers, not "agentes", which in the city's own papers means federal agents, and "reporte policial" for a police report.
 
 ## The fixed terms
@@ -449,6 +480,37 @@ Added with the front page's sentences. Each is said one way wherever a sentence 
 
 Added with the brief's sentences. Each is said one way wherever a sentence needs it.
 
+## Words the receipts lean on (approved 2026-12-05)
+
+| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- | --- |
+| What drove it | Qué movió el número | What moved the number | "What moved the number" |  |  |
+| Finding, as a label | Lectura | Reading | "Reading" |  |  |
+| chance check | prueba de azar | test of chance | "random test" |  |  |
+| standard deviations | desviaciones estándar | standard deviations | "standard deviations" | Cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. | "Each one is at least two standard deviations away from the 12-month average." |
+| the drop, the rise | la baja, el aumento | the drop, the increase | "the decrease, the increase" | La mayor parte de la baja está en los hurtos. | "Most of the decrease is in thefts." |
+| accounts for most of | representa la mayor parte de | represents the greater part of | "represents the majority of" | Ningún tipo representa por sí solo la mayor parte de la baja. | "No single type accounts for the majority of the decline." |
+| went the other way | fue en sentido contrario | went in the opposite direction | "it went in the opposite direction" | El vandalismo fue en sentido contrario en octubre, por encima de su rango habitual. | "Vandalism went in the opposite direction in October, exceeding its usual range." |
+| broken out, of a type shown on its own | se muestra por separado | is shown separately | "is shown separately" | Ninguno cambió más de lo que el azar podría explicar, así que ninguno se muestra por separado. | "None of them changed more than chance could explain, so none are shown separately." |
+| to be flagged takes | para quedar marcado se necesita | to end up flagged it takes | "to get marked you need" | Para quedar marcado se necesita todo eso, dos meses seguidos. | "To get marked, you need all of that, two months straight." |
+| since the city's records begin | desde que comienzan los registros de la ciudad | since the city's records begin | "since the city records began" | También son los dos meses más bajos de este código postal desde que comienzan los registros de la ciudad, en enero de 2023. | "These are also the two lowest months for this zip code since the city began keeping records in January 2023." |
+| located in a zip | ubicados en el código postal | located in the postal code | "located in the postal code" |  |  |
+| dated, of records | fechados | dated | "dated" | Delitos reportados a la policía de San Antonio, ubicados en el código postal 78216, fechados del 1 de septiembre al 31 de octubre de 2026. | "Crimes reported to the San Antonio Police Department, located in zip code 78216, dated September 1 to October 31, 2026." |
+| the city files a call as | la ciudad clasifica como | the city classes as | "the city is classified as" | Llamadas a la policía de San Antonio que la ciudad clasifica como "Fight". | "Calls to the San Antonio police that the city classifies as "Fight"." |
+| Computed on a day | Calculado el | Calculated on | "Calculated the" | Calculado el 29 de noviembre de 2026. | "Calculated on November 29, 2026." |
+| dataset | conjunto de datos | set of data | "data set" | Acerca de este conjunto de datos | "About this dataset" |
+| License | Licencia | License | "License" |  |  |
+| The numbers | Los números | The numbers | "The numbers" |  |  |
+| Close | Cerrar | Close | "Close" |  |  |
+| Copied | Copiado | Copied | "Copied" |  |  |
+| What looks wrong | Qué se ve mal | What looks bad | "What looks bad" |  |  |
+| its own past | su propio pasado | its own past | "his own past" | Cada código postal se compara solo con su propio pasado. | "Each postal code is only comparable to its own past." |
+| cannot tell which | no pueden decir cuál | cannot say which | "they can't say which one" | Estas cifras no pueden decir cuál. | "These figures cannot tell which one." |
+| the rule | la regla | the rule | "the rule" |  |  |
+| on the same side | del mismo lado | on the same side | "on the same side" |  |  |
+
+Added with the receipts' sentences. Each is said one way wherever a sentence needs it.
+
 ## Reworked after reading back
 
 A word that did not come back meaning the same thing was changed. What was tried is kept here, with what it read back as.
@@ -465,6 +527,7 @@ A word that did not come back meaning the same thing was changed. What was tried
 | U.S. Census Bureau | Oficina del Censo de EE. UU. | "U.S. Census Bureau" | Oficina del Censo de los Estados Unidos | "United States Census Bureau" |
 | timed calls | llamadas con espera registrada | "calls with recorded waiting" | llamadas con una espera registrada | "calls with a recorded wait time" |
 | dashboard | tablero | "board" | tablero de datos | "data dashboard" |
+| What drove it | Qué lo movió | "What moved him" | Qué movió el número | "What moved the number" |
 
 ## What the Spanish sentences must carry
 

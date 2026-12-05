@@ -184,6 +184,18 @@ def numbers(key: str) -> dict:
     side = 0 if "below" in named or "low" in named else 1 if "inside" in named else 2
     if key.startswith("front.city."):
         return {"count": (10409, 11500, 12410)[side], "low": 11022, "high": 12093}
+    if key.startswith("receipt."):              # a flag: the side is the nearest word in the key that names one
+        words_of = [word for part in reversed(key.split(".")) for word in part.split("_")]
+        low = next((word in ("below", "low", "lowest") for word in words_of if word in ("below", "low", "lowest", "above", "high", "highest")), True)
+        if "none" in words_of:
+            return {"count": 2, "low": 0, "high": 0}
+        if "flat" in words_of:
+            return {"count": 2 if low else 6, "low": 4, "high": 4}
+        if key.startswith("receipt.kind."):
+            return {"count": 2 if low else 12, "low": 3, "high": 9}
+        if key.startswith("receipt.city."):
+            return {"count": 10409 if low else 12410, "low": 11022, "high": 12093}
+        return {"count": 247 if low else 351, "low": 269, "high": 334}
     if key.startswith(("card.reading.none.", "usual.none")) or ".none." in key:
         return {"count": 2, "low": 0, "high": 0}
     if key.startswith(("card.reading.flat.", "usual.flat")) or ".flat." in key:
@@ -225,6 +237,8 @@ def figures(w: sentences.Words, key: str = "") -> dict:
     made["a"], made["b"], made["c"] = (sentences.counted(w, kind, count) for kind, count in (("Fight", 11), ("Disturbance", 3), ("Theft", 1)))
     if key.startswith(BRIEF):
         made.update(of_a_brief(w, key, made))
+    if key.startswith(RECEIPT):
+        made.update(of_a_receipt(w, key, made))
     return made
 
 
@@ -313,6 +327,63 @@ def of_a_brief(w: sentences.Words, key: str, made: dict) -> dict:
     return more
 
 
+RECEIPT = ("receipt.", "ui.receipt.")       # the tables whose made-up figures are a receipt's
+NAMED = {"one": "Destruction/Damage/Vandalism of Property", "plural": "Larceny/Theft Offenses", "feminine": "Counterfeiting/Forgery",
+         "feminine_plural": "Weapon Law Violations"}       # a type of offense of each gender and number a name can have
+
+
+def of_a_receipt(w: sentences.Words, key: str, made: dict) -> dict:
+    """The made-up figures of a receipt's strings, each said by the words the receipt itself would fill it with."""
+    count = numbers(key)["count"]
+    last = key.rpartition(".")[2]
+    theft, vandalism, assault = "Larceny/Theft Offenses", "Destruction/Damage/Vandalism of Property", "Assault Offenses"
+    types = lambda names: sentences.capital(w.listed(w.named(name) for name in names))
+    text, per_day = w.raw("receipt.text"), ("8.7", "10.8")
+    more = {"first": w.month_year("2025-09"), "last": w.month_year(THIS), "last_rate": "8.1", "rate": "8.0", "average": "9.8",
+            "days": w.days(LAST, THIS), "reports": w.number(231), "address": "https://sazips.com/78216/2026-10/offenses",
+            "records": w.raw("dates.records").format(last_day=w.day("2026-10-31"), pulled=w.day("2026-11-29")),
+            "claim": w.raw("receipt.headline.flagged").format(zip="78216", count=w.number(247), month=w.month(THIS), low=w.number(269), high=w.number(334)),
+            "kind": w.call("Fight")["label"], "city": "Fight", "counted": sentences.counted(w, "Fight", count), "status": w.raw("ui.receipt.low"),
+            "type": w.named(theft), "Types": types([vandalism]) if last in ("one", "it") else types([theft, assault]), "count": w.number(count),
+            "lines": w.raw("receipt.mind.low"), "name": w.offense(theft)["label"], "usual": w.raw("usual.range").format(low=w.number(61), high=w.number(98)),
+            "said": w.offense(NAMED.get(last, theft))["said"]}
+    if key.startswith(("receipt.chart.", "receipt.calls.chart.", "receipt.kind.chart.", "receipt.city.chart")):     # a chart counts by the day
+        more["low"], more["high"] = per_day
+    if key.startswith("receipt.kind.chart."):                   # a kind the zip had none of, and then a few
+        more["last_rate"], more["rate"] = "0.1", "0.2"
+    if key.endswith(".table"):                                  # the 12 months before last month
+        more["first"], more["last"] = w.month_year("2025-09"), w.month_year("2026-08")
+    if last in ("lowest", "highest"):                           # since the city's records begin
+        more["first"] = w.month_year("2023-01")
+    if key.startswith("receipt.types.before.") and last == "all":
+        more["count"] = w.count(3)
+    if key == "receipt.source.open":
+        more["count"] = w.number(498)
+    if key == "receipt.calls.kinds.most.low" or key == "receipt.calls.kinds.most.high":      # a kind inside a sentence
+        more["kind"] = w.call("Disturbance")["said"]
+    if key == "receipt.kind.why.first":
+        more["month"] = w.month_year("2026-01")
+    if key in ("receipt.text.month",):                          # a month of the list, as a chart's axis writes it
+        more["month"], more["rate"] = w.month_year("2025-09", short=True), "9.4"
+    if key.startswith(("receipt.text.title", "receipt.calls.text.title", "receipt.kind.text.title", "receipt.city.text.title")):
+        more["month"] = w.month_year(THIS)
+    if key.endswith("text.months"):
+        more["items"] = w.raw("lists.comma").join(text["month"].format(month=w.month_year(month, short=True), rate=rate)
+                                                  for month, rate in (("2025-09", "9.4"), ("2025-10", "10.1"), ("2025-11", "8.9")))
+    if key.endswith(("text.types", "text.officers")):
+        rows = (("Larceny/Theft Offenses", 71, 61, 98), ("Assault Offenses", 44, 38, 57)) if key == "receipt.text.types" else None
+        calls = (("Traffic Stop", 96, 110, 187), ("Patrol By", 31, 36, 64)) if key.endswith("officers") else \
+            (("Disturbance", 213, 223, 278), ("Suspicious Vehicle", 34, 39, 77))
+        named = [(w.offense(name)["label"], *rest) for name, *rest in rows] if rows else [(w.call(name)["label"], *rest) for name, *rest in calls]
+        more["items"] = "; ".join(text["type"].format(name=name, count=w.number(n), usual=w.raw("usual.range").format(low=w.number(low), high=w.number(high)))
+                                  for name, n, low, high in named)
+    if key == "receipt.text.type":
+        more["count"] = w.number(71)
+    if key.startswith("receipt.report_mail.") or key.startswith("receipt.city.report_mail."):
+        more["month"] = w.month_year(THIS)
+    return more
+
+
 # A string a figure is not simply set into: the site says it through its own code, so it is read back as that says it.
 SAID = {
     "dates.day": lambda w: w.day("2026-10-31"),
@@ -378,6 +449,9 @@ def framed(w: sentences.Words, key: str, text: str) -> str | None:
         return w.raw("brief.city.longer").format(minutes=text)
     if key.startswith("brief.map.rest."):
         return w.raw("brief.map.caption.part").format(zip="78213", percent=70, rest=text)
+    if key.startswith("receipt.types.named."):          # as the subject of the sentence that names a type
+        several = w.offense(NAMED[key.rpartition(".")[2]]).get("plural")
+        return w.raw("receipt.types.outside.low." + ("other" if several else "one")).format(Types=sentences.capital(text), month=w.month(THIS))
     try:
         frames = w.raw("readback")
     except KeyError:

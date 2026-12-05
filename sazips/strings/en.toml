@@ -627,6 +627,14 @@ label = "{month}, by type of offense"
 none = "No type of offense averages 30 a month in this zip, and none changed by more than luck could explain, so none is broken out."
 listed = "Types that average 30 or more a month here are listed. A smaller type is listed only when its change is more than luck could explain."
 
+# A type of offense as a sentence names it: "Theft was below its usual range". English names it bare. A language
+# whose nouns take an article gives it one here, by the name's gender and number: Spanish says "los hurtos".
+[receipt.types.named]
+one = "{said}"
+plural = "{said}"
+feminine = "{said}"
+feminine_plural = "{said}"
+
 # The type that accounts for more than half of the gap between this month and the 12-month average.
 [receipt.types.most]
 low = "Most of the drop is {type}."
