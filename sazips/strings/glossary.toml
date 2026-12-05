@@ -8,6 +8,7 @@
 # es      the Spanish proposed
 # gloss   the writer's own English for the Spanish, word for word. It is not an independent reading
 # use     a sentence that uses the Spanish, so that it is read back in its place and not only alone
+# tried   Spanish forms that were tried and dropped because they did not come back meaning the same thing
 # other   another way to say it, with its own `use`: read back too, so the two can be set side by side
 
 approved = false
@@ -288,14 +289,15 @@ gloss = "records"
 
 [[group.term]]
 en = "the city's files"
-es = "los archivos de la ciudad"
-gloss = "the city's files"
+es = "los archivos de datos de la ciudad"
+gloss = "the city's data files"
+tried = ["los archivos de la ciudad"]
 
 [[group.term]]
 en = "pulled on a day"
 es = "obtenidos el"
 gloss = "obtained on"
-use = "Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de la ciudad el 29 de noviembre de 2026."
+use = "Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 29 de noviembre de 2026."
 
 [[group.term]]
 en = "count, of offenses or of calls"
@@ -440,8 +442,9 @@ gloss = "to keep in mind"
 
 [[group.term]]
 en = "What was counted"
-es = "Qué se contó"
-gloss = "what was counted"
+es = "Qué se incluyó en el conteo"
+gloss = "what was included in the count"
+tried = ["Qué se contó"]
 
 [[group.term]]
 en = "Why it was flagged"

@@ -344,6 +344,15 @@ class TheGlossary(unittest.TestCase):
             self.assertIn("**Read back.** 2 of the 6 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05 to 2026-12-06).", page)
             self.assertIn("**A draft, not approved.**", page)
             self.assertIn("**Not read back yet.** None of the 6 Spanish texts", glossary.page(words, {}))
+            self.assertNotIn("Reworked", page)
+            # A form that was tried and dropped is still read back, and the page says what it read as.
+            path.write_text(GLOSSARY + 'tried = ["rango usual", "rango normal"]\n', encoding="utf-8")
+            words = glossary.load(path)
+            self.assertEqual(glossary.spanish(words), TEXTS + ["rango usual", "rango normal"])
+            page = glossary.page(words, {**read, "rango usual": {"en": "usual rank", "read": "2026-12-06"}})
+            self.assertIn("## Reworked after reading back", page)
+            self.assertIn('| usual range | rango usual | "usual rank" | rango habitual | "usual range" |', page)
+            self.assertIn('| usual range | rango normal | not read yet | rango habitual | "usual range" |', page)
             self.assertIn("Every Spanish word here is approved by the owner.", glossary.page({**words, "approved": True}, read))
             self.assertNotIn("draft", glossary.page({**words, "approved": True}, read))
 
@@ -354,7 +363,8 @@ class TheGlossary(unittest.TestCase):
                            GLOSSARY.replace('differs = "They differ."\n', ""), GLOSSARY.replace('en = "usual range"', 'en = "receipt"'),
                            GLOSSARY.replace('term = "receipt"', 'term = "a term not listed"'),
                            GLOSSARY.replace('[[choice.other]]\nes = "recibo"\nuse = "Ver el recibo completo"\n', ""),
-                           GLOSSARY.replace('es = "rango habitual"', 'es = "  "')):
+                           GLOSSARY.replace('es = "rango habitual"', 'es = "  "'), GLOSSARY + 'tried = "rango usual"\n',
+                           GLOSSARY + 'tried = ["rango usual", ""]\n', GLOSSARY + 'tried = ["rango habitual"]\n'):
                 self.assertNotEqual(broken, GLOSSARY)
                 path.write_text(broken, encoding="utf-8")
                 with self.assertRaises(ValueError):
