@@ -583,6 +583,14 @@
   "en": "1 call regarding domestic violence involving a knife",
   "read": "2026-12-05"
  },
+ "1 llamada que reporta la violación de una persona": {
+  "en": "1 call reporting the rape of a person",
+  "read": "2026-12-05"
+ },
+ "1 llamada que reporta la violación de una persona en curso": {
+  "en": "1 call reporting the rape of a person in progress",
+  "read": "2026-12-05"
+ },
  "1 llamada que reporta un delito sexual contra un menor": {
   "en": "1 call reporting a sexual offense against a minor",
   "read": "2026-12-05"
@@ -2219,6 +2227,14 @@
   "en": "Zip code 78216 had 11 information calls in October.",
   "read": "2026-12-05"
  },
+ "El código postal 78216 tuvo 11 llamadas que reportan la violación de una persona en curso en octubre.": {
+  "en": "Zip code 78216 had 11 calls reporting an ongoing rape in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas que reportan la violación de una persona en octubre.": {
+  "en": "Zip code 78216 had 11 calls reporting the rape of a person in October.",
+  "read": "2026-12-05"
+ },
  "El código postal 78216 tuvo 11 llamadas que reportan un delito sexual contra un menor en octubre.": {
   "en": "Zip code 78216 had 11 calls reporting a sexual offense against a minor in October.",
   "read": "2026-12-05"
@@ -3237,6 +3253,10 @@
  },
  "Llamadas que no son de emergencia": {
   "en": "Non-emergency calls",
+  "read": "2026-12-05"
+ },
+ "Los delitos de agresión estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Assault crimes were above their usual range in October.",
   "read": "2026-12-05"
  },
  "Los delitos de drogas estuvieron por encima de su rango habitual en octubre.": {
