@@ -296,10 +296,10 @@ use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango 
 es = "por segundo mes consecutivo"
 use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes consecutivo"
 
-# Added with the brief's sentences, December 5, 2026. Open until the owner approves them.
+# Added with the brief's sentences, December 5, 2026. The owner took the way proposed for all five that day.
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "called out: named on a page because it is outside its range"
 term = "called out"
 es = "se señala"
@@ -313,7 +313,7 @@ es = "se menciona"
 use = "Un tipo tan pequeño se menciona solo cuando su cambio es más de lo que el azar podría explicar."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "timed calls: calls with a recorded wait"
 term = "timed calls"
 es = "llamadas con una espera registrada"
@@ -324,7 +324,7 @@ es = "llamadas cronometradas"
 use = "La otra hora tiene menos de 50 llamadas cronometradas, demasiado pocas para dar una espera típica."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "council member"
 term = "council member"
 es = "concejal"
@@ -335,7 +335,7 @@ es = "miembro del concejo municipal"
 use = "La búsqueda de direcciones de la ciudad dice quién es el miembro del concejo municipal y cuál es la asociación de vecinos de una dirección."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "The month in five sentences"
 term = "The month in five sentences"
 es = "El mes en cinco oraciones"
@@ -346,7 +346,7 @@ es = "El mes en cinco frases"
 use = "El mes en cinco frases"
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "too few to judge, as the label under police calls"
 term = "too few to judge, as a label"
 es = "Demasiado pocos para evaluar"
@@ -963,7 +963,7 @@ gloss = "a few reports"
 use = "Los códigos postales pequeños pueden dar un salto con unos pocos reportes."
 
 [[group]]
-open = true
+approved_on = "2026-12-05"
 name = "Words the brief leans on"
 note = "Added with the brief's sentences. Each is said one way wherever a sentence needs it."
 

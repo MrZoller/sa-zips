@@ -3,7 +3,7 @@
 The Spanish strings file is written a part at a time, and each part is the owner's to approve.
 
 - **The front page and the words every page shares:** approved by the owner, 2026-12-05. 248 strings.
-- **The brief:** proposed, not approved. 350 strings.
+- **The brief:** approved by the owner, 2026-12-05. 350 strings.
 
 **Read back.** 738 of the 738 Spanish texts here have been read back into English by Google's Cloud Translation. 153 came back as the site's own English, word for word.
 
@@ -558,7 +558,7 @@ How to read a row:
 | `current`, as it is | How current this is | Qué tan actual es esto | "How current is this?" |
 | `source`, as it is | Independent, and not a ranking. Not affiliated with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. | Independiente, y no es un ranking. Sin afiliación con la Ciudad de San Antonio. Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. | "Independent, and not a ranking. No affiliation with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY." |
 
-## The brief (proposed)
+## The brief
 
 ### `brief.kinds`
 

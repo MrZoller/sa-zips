@@ -4,8 +4,6 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Added since, and not approved:** 6 marked "proposed" below. Each is the owner's to approve.
-
 **Read back.** 315 of the 315 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
@@ -218,49 +216,49 @@ English says "usually none" of offenses and of calls alike. In Spanish "ninguno"
 
 The glossary said "por segundo mes", approved on December 4, 2026. After a range of numbers it read back as "per second month", as "llamadas por" read back as "calls per". "Seguido" is the glossary's own word in "dos meses seguidos", two months running. "Consecutivo" says the same in a longer word.
 
-### 22. called out: named on a page because it is outside its range (proposed)
+### 22. called out: named on a page because it is outside its range (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | se señala | "it is noted" | Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. | "Such a small type is only noted when its change is more than chance could explain." |
-| Other | se destaca | "it stands out" | Un tipo tan pequeño se destaca solo cuando su cambio es más de lo que el azar podría explicar. | "Such a small guy only stands out when his change is more than chance could explain." |
-| Other | se menciona | "it is mentioned" | Un tipo tan pequeño se menciona solo cuando su cambio es más de lo que el azar podría explicar. | "Such a small type is only mentioned when its change is more than chance could explain." |
+| Chosen | se señala | "it is noted" | Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. | "Such a small type is only noted when its change is more than chance could explain." |
+| Not chosen | se destaca | "it stands out" | Un tipo tan pequeño se destaca solo cuando su cambio es más de lo que el azar podría explicar. | "Such a small guy only stands out when his change is more than chance could explain." |
+| Not chosen | se menciona | "it is mentioned" | Un tipo tan pequeño se menciona solo cuando su cambio es más de lo que el azar podría explicar. | "Such a small type is only mentioned when its change is more than chance could explain." |
 
 "Señalar" is to point at something, which is what the page does. "Destacar" is to make something stand out, and the site never says a place stood out. "Mencionar" is only to mention, which is weaker than the English.
 
-### 23. timed calls: calls with a recorded wait (proposed)
+### 23. timed calls: calls with a recorded wait (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | llamadas con una espera registrada | "calls with a recorded wait time" | La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica. | "The other hour has fewer than 50 calls with a recorded wait, too few to give a typical wait time." |
-| Other | llamadas cronometradas | "timed calls" | La otra hora tiene menos de 50 llamadas cronometradas, demasiado pocas para dar una espera típica. | "The other hour has fewer than 50 timed calls, too few to give a typical wait time." |
+| Chosen | llamadas con una espera registrada | "calls with a recorded wait time" | La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica. | "The other hour has fewer than 50 calls with a recorded wait, too few to give a typical wait time." |
+| Not chosen | llamadas cronometradas | "timed calls" | La otra hora tiene menos de 50 llamadas cronometradas, demasiado pocas para dar una espera típica. | "The other hour has fewer than 50 timed calls, too few to give a typical wait time." |
 
 "Llamadas con una espera registrada" says what the city has: a call whose wait is on record. "Llamadas cronometradas" is a stopwatch's word, shorter, and the one that came back as "timed calls" every time. Without "una", the longer form came back three times as "recorded calls on hold".
 
-### 24. council member (proposed)
+### 24. council member (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | concejal | "councilor" | La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección. | "The city address search tells you who the councilor is and what the residents' association is for a given address." |
-| Other | miembro del concejo municipal | "member of the city council" | La búsqueda de direcciones de la ciudad dice quién es el miembro del concejo municipal y cuál es la asociación de vecinos de una dirección. | "The city address search tells you who the city council member is and what the residents' association is for an address." |
+| Chosen | concejal | "councilor" | La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección. | "The city address search tells you who the councilor is and what the residents' association is for a given address." |
+| Not chosen | miembro del concejo municipal | "member of the city council" | La búsqueda de direcciones de la ciudad dice quién es el miembro del concejo municipal y cuál es la asociación de vecinos de una dirección. | "The city address search tells you who the city council member is and what the residents' association is for an address." |
 
 "Concejal" is one plain word. "Miembro del concejo municipal" is what a city's own notices tend to say, and is longer.
 
-### 25. The month in five sentences (proposed)
+### 25. The month in five sentences (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | El mes en cinco oraciones | "The month in five sentences" | El mes en cinco oraciones | "The month in five sentences" |
-| Other | El mes en cinco frases | "The month in five sentences" | El mes en cinco frases | "The month in five sentences" |
+| Chosen | El mes en cinco oraciones | "The month in five sentences" | El mes en cinco oraciones | "The month in five sentences" |
+| Not chosen | El mes en cinco frases | "The month in five sentences" | El mes en cinco frases | "The month in five sentences" |
 
 "Oración" is the grammar word for a sentence, and also a prayer. "Frase" is the everyday word, and is looser: a phrase as well as a sentence.
 
-### 26. too few to judge, as the label under police calls (proposed)
+### 26. too few to judge, as the label under police calls (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | Demasiado pocos para evaluar | "Too few to evaluate" | Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocos para evaluar. | "Police calls in October: 1. Usual range 0 to 3. Too few to assess." |
-| Other | Demasiado pocas para evaluar | "Too few to evaluate" | Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocas para evaluar. | "Police calls in October: 1. Usual range 0 to 3. Too few to assess." |
+| Chosen | Demasiado pocos para evaluar | "Too few to evaluate" | Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocos para evaluar. | "Police calls in October: 1. Usual range 0 to 3. Too few to assess." |
+| Not chosen | Demasiado pocas para evaluar | "Too few to evaluate" | Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocas para evaluar. | "Police calls in October: 1. Usual range 0 to 3. Too few to assess." |
 
 Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamadas policiales aquí son demasiado pocas para evaluar." The label that names the reading is another matter. The site lists each of the rule's six readings once, in one form, so under police calls the label still reads "Demasiado pocos para evaluar". A second label for calls would be better Spanish. It would also change the data file's list of readings, which holds one form for each, and that shape is settled.
 
@@ -406,7 +404,7 @@ Rape is "violación", and a count says "la violación de una persona": "una viol
 
 Added with the front page's sentences. Each is said one way wherever a sentence needs it.
 
-## Words the brief leans on (proposed)
+## Words the brief leans on (approved 2026-12-05)
 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |
