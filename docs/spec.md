@@ -483,7 +483,7 @@ The owner chose the first: it costs nothing and moves nothing that is built. Its
 Drafted December 4, 2026. **Not approved:** every Spanish word in it is a proposal, and each is the owner's to approve.
 
 - **Where it is.** The words are in `sazips/strings/glossary.toml`, and `python -m sazips.glossary` writes the page that lists them, `docs/glossary-es.md`, with what Google read each one back as. A test keeps the page in step with both.
-- **What it holds.** 67 terms in three groups: the fixed terms, the words every page leans on, and page names and labels. Each has the English, one Spanish form and the writer's own English for the Spanish, which is not an independent reading. Some have a sentence that uses the word, so that it is read back in its place and not only alone. A file that lists a term twice, or leaves a part out, is refused.
+- **What it holds.** 67 terms in three groups: the fixed terms, the words every page leans on, and page names and labels. Each has the English, one Spanish form and the writer's own English for the Spanish, which is not an independent reading. Some have a sentence that uses the word, so that it is read back in its place and not only alone. A term whose Spanish was changed after it was read back keeps the form that was tried, and the page lists it with what it read as. A file that lists a term twice, or leaves a part out, is refused.
 - **Eight choices are the owner's,** each with the other ways to say it and what differs: how the reader is addressed ("usted" or "tú"), offenses reported, police calls, brief, receipt, too few to judge, flagged, and zip code. Until he chooses, the glossary says `approved = false` and its page says it is a draft.
 - **How the words were picked.** Plain words a neighbor would use, as in English. The city's own Spanish where it has a word, because a reader meets the same words on the city's pages: its Spanish companion to its Police Response dashboard for January to April 2025 says "llamadas de servicio", "delitos reportados" and "reporte policial", and a city memo in Spanish of April 1, 2026 says "oficiales de SAPD" and uses "agentes" for federal agents. Each was read in part on December 4, 2026. No word that judges a place or alarms, and a test holds the proposed words to that.
 - **Not in it.** The 247 plain names for kinds of call and types of offense come next, and each is the owner's to approve as the English names were. So are the sentences, and the line that says a page is a translation.
@@ -515,13 +515,32 @@ Cloud Translation is not claimed to give word for word what Google Translate's p
 - **The key** is one secret of the repository, `GOOGLE_TRANSLATE_KEY`, handed to the one step that asks. It goes to Google in a header, never in an address, and it is never printed or written. A refusal is recorded as its number and Google's own codes for it, never as Google's sentence, so the record shows why a run failed without the log.
 - **The status counts what Google read,** texts and characters, on a run that fails as on one that passes, so the record of what was used is whole.
 - **A run sends at most 100,000 characters,** and refuses whole when it would send more, so a mistake cannot run up a bill. One request holds at most 100 texts and 4,500 characters: Google takes 128 texts and recommends at most 5,000 characters, by its documentation as read on December 4, 2026.
-- **What is read back for the glossary** is every Spanish text in it: each word proposed, each other way, and each sentence that uses one. 109 texts.
+- **What is read back for the glossary** is every Spanish text in it: each word proposed, each other way, each sentence that uses one, and each form that was tried and dropped. 111 texts.
 
 **What reading back shows, and what it cannot.** It shows a Spanish text whose meaning has moved: the owner sets the English that came back beside the English that went in, and reads no Spanish. It cannot show Spanish grammar, such as a word that should change with "delitos" or "llamadas". It cannot show tone: "usted" and "tú" read back as the same "you". It is not a native reader's review, which is why every Spanish page says it is a translation.
 
-**Not built.** The site's Spanish strings do not exist yet. A sentence will be read back filled with real figures, as a reader meets it, and a test will hold every Spanish string to its reading. As this is written no text has been read back: the key had not been made.
+**The first reading.** The owner made the key on the evening of December 4, 2026, and Google read all 109 Spanish texts of the glossary, 2,393 characters. The record dates them December 5, because the job's clock is UTC. Google took the key in the header.
 
-**What was checked.** 24 tests for the command and the glossary, and three for the job, with a stand-in for Google that keeps what it was sent. Broken 59 ways in a scratch copy, each was noticed by a test, once a check was added that a text given twice is sent once. One of the tests searches everything a run prints or writes for the key, with Google refusing and with Google saying the key back. The job's first run, with no key, wrote "no key" to the record's status, which showed that its checkout, its one permission and its push work.
+Two words did not come back meaning the same thing, and each was reworked and read again, 191 characters more:
+
+| English | Tried | Read back as | Now | Read back as |
+| --- | --- | --- | --- | --- |
+| What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | "What was included in the count" |
+| the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | "the city's data files" |
+
+"Contar" is both to count and to tell, which the writer had not seen. That is the kind of fault this step is for.
+
+What else it showed:
+
+- **Most words came back as the English or a word that means the same:** "usual range", "unusually high", "above its usual range", "police calls", "too few to assess", "two months in a row".
+- **"Delitos" comes back as "crimes".** Spanish has one plain word where English has "offenses" and "crime", so "offenses reported" and the heading "Reported crime" are both "delitos reportados".
+- **A word alone and in a sentence can read differently.** "Comprobante" alone came back "voucher", and "Ver el comprobante completo" came back "View full receipt". "Rango habitual" alone came back "usual range", and in a sentence once as "Typical range". A sentence is the better test, which is why each is read back filled in.
+- **"Usted" and "tú" came back the same,** word for word, as expected.
+- **No word for "flagged" comes back as "flagged".** "Marcado" came back "marked", and "señalado" came back "indicated" alone and "listed" in a sentence.
+
+**Not built.** The site's Spanish strings do not exist yet. A sentence will be read back filled with real figures, as a reader meets it, and a test will hold every Spanish string to its reading.
+
+**What was checked.** 24 tests for the command and the glossary, and three for the job, with a stand-in for Google that keeps what it was sent. Broken 59 ways in a scratch copy, each was noticed by a test, once a check was added that a text given twice is sent once. One of the tests searches everything a run prints or writes for the key, with Google refusing and with Google saying the key back. The job's first run, with no key, wrote "no key" to the record's status, which showed that its checkout, its one permission and its push work. With the key it failed twice more, as it should: once with every reading missing from the pull request's copy, and once with the three new ones missing. It passed when the copy held all 111.
 
 The reviewer found one fault: when Google answered one request and refused the next, the run's status said it had sent nothing, though the readings it was given were kept. The counts are now kept as each request is answered, and a test refuses the second request to hold it.
 
