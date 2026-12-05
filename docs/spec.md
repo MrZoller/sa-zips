@@ -639,11 +639,12 @@ Google has now been sent 1,016 texts in all, 45,832 characters, the glossary's i
 
 ### The site's sentences in Spanish
 
-The Spanish strings file is written a part at a time, and each part is the owner's to approve. Part 1 was written on December 5, 2026, and **approved by the owner that day**: he took the way proposed for each of the six choices below, and merging the part approved the rest as written. A new or changed sentence is his to approve.
+The Spanish strings file is written a part at a time, and each part is the owner's to approve. Part 1 was written on December 5, 2026, and **approved by the owner that day**: he took the way proposed for each of the six choices below, and merging the part approved the rest as written. Part 2, the brief, was written the same day and is **proposed, not approved**: it has its own section below ("Part 2: the brief"). A new or changed sentence is his to approve.
 
 - **What a part is.** A part names the tables of the English strings file it holds (`[[part]]` in `sazips/strings/es.toml`) and holds every string of them, under the English key and with the English fields. A file that leaves a string out, adds one, drops or adds a field, or shortens a list is refused. So is a part that is neither open nor dated: it carries `open = true` until the owner approves it, and then the day, `approved_on`.
 - **Part 1 is the front page and the words every page shares:** 248 strings under 17 tables. They are the front page's sentences and labels, the words that are the list of every zip's own, the not-found page, the title of a shared link's card, and the parts every page's sentences are filled with: numbers as words, months, hours, dates, a change against last year, a share, a usual range beside a count, lists and patrol areas.
-- **Not in it,** so no page can be built yet: the brief, the receipts, the methods, questions, About and corrections pages, the copies as text and the index for agents. The list of every zip takes six of its words from the brief, and they come with the brief. The line that says a page is a translation is not written.
+- **Part 2 is the brief:** 350 strings under 65 tables. They are the brief's opening sentences, reported crime, police calls, the kinds of call, the waits, how calls end, the comparison with the city, the map's words, "How to read this", a zip whose crime is too few to judge, the "Look further" block and the brief's copy as text.
+- **Not written yet,** so no page can be built: the receipts, the methods, questions, About and corrections pages, the other copies as text and the index for agents. A brief's copy as text also takes three lines from the receipts and the line that says how to cite it, which come with parts 3 and 4. The line that says a page is a translation is not written.
 - **The page.** `python -m sazips.spanish` writes `docs/sentences-es.md`, which sets each string beside its English and beside what Google read it back as. A test keeps the page in step with the two strings files and the readings.
 
 **How a string is read back.** Filled, as a reader meets it, by the site's own code.
@@ -720,7 +721,89 @@ The last one changes a word he approved on December 4, 2026. The glossary's term
 
 **What was checked.** 38 tests for the sentences, with a stand-in for Google. Eight of them hold the sentences themselves to rules: a fixed term is said the glossary's way wherever the English has it, nothing is left in English but a name or a code, no sentence opens with a small letter where the English opens with a capital, the reader is never "tú", and no count stands before "de" and a month. Broken 95 ways in a scratch copy, each is noticed by a test. On the first run two were not, a part that names the plain names and a string no part holds, and each got a test. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
 
-Google has now been sent 1,399 texts in all, 66,727 characters.
+Google had by then been sent 1,399 texts in all, 66,727 characters.
+
+#### Part 2: the brief
+
+Written on December 5, 2026. **Proposed, not approved:** the part carries `open = true`, and so do the five choices below and the group of words the brief leans on in the glossary.
+
+**How it is read back.** The same way as part 1, with more of it real.
+
+- **118 of its 157 sentences have a real use** over the pinned counts and are read as the site last said them. 24 have not been needed in any month on record and are filled with made-up figures that add up. 15 take no figure and are read as they are.
+- **A made-up count sits on the side its sentence names.** A kind of call is 12 against a usual 3 to 9, or 2 where the sentence says below. A zip too few to judge has 3 offenses against 2 to 9. A test holds every string that states a range to it, 31 below, 31 above and 10 inside.
+- **A part of a sentence stands in the brief's own sentence.** One kind of call in the list of kinds outside their range. A count in the words read aloud in place of a chart. Seconds and minutes in the comparison with the city. What a zip is besides San Antonio in the map's caption. A type's change, "9% menos", stands in a line that is in the Spanish file only to read it back.
+- **Each hour is read alone and inside a sentence,** all 24 of them, because Spanish says "la 1 p.m." and "las 2 p.m.".
+- **A line of the copy as text** is read with a brief's own smaller lines in it, as the copy writes them.
+- That makes 416 texts for part 2, and 33 more that were tried and dropped. With part 1 there are 738.
+
+**What the readings found.** Three readings on December 5, 2026. 51 of the 406 texts with English beside them came back as the site's own English, word for word, and most of the rest in other words that mean the same. 31 strings did not, and each was reworked and read again. What was tried is kept in the file and listed on the page with its reading. The ones that taught something:
+
+| English | Tried | Read back as | Now | Read back as |
+| --- | --- | --- | --- | --- |
+| so each has its own row | así que cada uno tiene su propia fila | "so each one has its own queue" | así que cada uno tiene su propia fila en la tabla | "so each one has its own row in the table" |
+| a patrol past an address | una ronda de patrulla por una dirección | "a patrol round in a given direction" | un patrullaje frente a un domicilio | "a patrol outside a residence" |
+| Open this record at the city | Abrir este registro en el sitio de la ciudad | "Open this registration on the city website" | Abrir 1 registro en el sitio de la ciudad | "Open 1 record on the city website" |
+| no record | sin registro | "without registration" | sin registros | "no records" |
+| Open the city's dashboard | Abrir el tablero de la ciudad | "Open the city board" | Abrir el tablero de datos de la ciudad | "Open the city data dashboard" |
+| What people call about, and how it ends | Por qué llama la gente, y cómo termina | "Why do people call, and how does it end?" | De qué tratan las llamadas, y cómo terminan | "What the calls are about, and how they end" |
+| No bar: under 50 timed calls | Sin barra: menos de 50 llamadas con espera registrada | "No bar: fewer than 50 recorded calls on hold" | Sin barra: menos de 50 llamadas con una espera registrada | "No bar: fewer than 50 calls with a recorded wait" |
+| September was below it too. | En septiembre también estuvieron por debajo. | "September was also below average." | En septiembre también estuvieron por debajo del rango. | "September was also below the range." |
+| the usual range, the lowest and highest of the 12 months before September | el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre | "the usual, lowest, and highest ranges for the 12 months prior to September" | el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre | "the typical range, from the lowest to the highest month of the 12 months prior to September" |
+| a percent from 30 offenses the year before | como porcentaje a partir de 30 delitos el año anterior | "based on a number of crimes exceeding 30 in the previous year" | como porcentaje cuando hubo 30 delitos o más el año anterior | "when there were 30 or more crimes in the previous year" |
+| Two hours have enough calls to judge. | Dos horas tienen suficientes llamadas para evaluar. | "Two hours is enough time for calls to be evaluated." | Dos horas del día tienen suficientes llamadas para evaluar. | "Two hours of the day provide enough calls for evaluation." |
+| Waits cover the 59% of calls with a recorded arrival. | Las esperas abarcan el 59% de las llamadas que tienen una llegada registrada. | "Waiting accounts for 59% of calls with a recorded arrival." | Las esperas se calculan con el 59% de las llamadas, las que tienen una llegada registrada. | "Waiting times are calculated using 59% of calls, those with a recorded arrival." |
+| So crime here is called out only when a change is more than luck could explain. | Por eso aquí los delitos se señalan solo cuando un cambio es más de lo que el azar podría explicar. | "That's why crimes are only reported here when a change is more than chance could explain." | Por eso esta página señala un cambio en los delitos de aquí solo cuando es más de lo que el azar podría explicar. | "That's why this page only points to a change in crime here when it's more than chance could explain." |
+| These average fewer than 30 calls a month here. | Estos promedian menos de 30 llamadas al mes aquí. | "These callers average fewer than 30 calls per month here." | Estos tipos de llamada promedian menos de 30 llamadas al mes aquí. | "These types of calls average fewer than 30 calls per month here." |
+| the zip averages fewer than 30 a month of that measure | el código postal promedia menos de 30 al mes en esa medida | "the zip code averages fewer than 30 changes per month in that metric" | el código postal tiene en promedio menos de 30 al mes de lo que se cuenta | "the postal code has, on average, fewer than 30 cases per month being counted" |
+| land outside any city | terreno fuera de toda ciudad | "outside the city limits" | terreno que no pertenece a ninguna ciudad | "land that doesn't belong to any city" |
+
+- **A word with two senses takes the wrong one beside calls.** "Fila" is a row and a queue, "dirección" an address and a direction, "tablero" a dashboard and a board. Each now says which: a row "en la tabla", an address as "un domicilio", "tablero de datos".
+- **One "registro" is a registration.** The plural came back as "records" every time, as the glossary has it. The button for one record now gives the count, "Abrir 1 registro", and an empty cell says "sin registros".
+- **"Por qué llama la gente" is "why people call".** It is good Spanish for what people call about, and the site never says why. The heading now asks what the calls are about.
+- **"Llamadas con espera registrada" came back three times as calls on hold,** because "llamada en espera" is one. With "una" before "espera", none of the eleven sentences that have it came back that way. It is one of the owner's choices below.
+- **"Por debajo" alone drifts.** It came back as "below average" and as "lower". The sentence now says "por debajo del rango".
+- **Three things after a comma are read as a list.** "El rango habitual, el más bajo y el más alto" came back as three ranges.
+- **"A partir de 30" came back as "exceeding 30",** which leaves 30 out. It is now "30 delitos o más".
+- **A verb with no noun finds one.** "Estos promedian" came back as "these callers average", and "promedia menos de 30 al mes" as "fewer than 30 changes per month", twice. Each now names what is counted.
+- **"Se señalan", said of crimes, came back as "are reported".** The page is now the one that points: "esta página señala un cambio".
+- **One reading is still loose.** In a map's caption for a zip whose rest is only land, "terreno que no pertenece a ninguna ciudad" came back as "land outside the city limits". Alone, and in the four other sentences that have it, it came back as "land that does not belong to any city". The wording is kept, as "San Antonio" was in part 1.
+
+**Where the Spanish does not follow the English word for word, and why.**
+
+- **A word agrees with what is counted.** Offenses are masculine and calls are feminine: "los delitos reportados fueron bajos", "las llamadas policiales fueron bajas", "las llamadas policiales aquí son demasiado pocas para evaluar". A kind of call is a "tipo", so "uno estuvo inusualmente alto".
+- **A kind in a list is "un número inusualmente alto":** "12 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9". It agrees with one call and with many alike.
+- **A month that is the subject of a sentence is "el mes de octubre",** so that no sentence opens with a small letter: "El mes de octubre quedó por debajo del rango habitual."
+- **A count stands after the month:** "October's 96 were inside their usual range" is "en octubre hubo 96, dentro de su rango habitual".
+- **An hour takes its article in a sentence:** "alrededor de la 1 p.m.", "alrededor de las 4 p.m.". On a chart's axis it takes none.
+- **A wait is named again where the English leaves it out:** "Other hours ran 11 to 39" is "En las otras horas fue de 11 a 39".
+- **"Is counted" is "entra en el conteo",** because "contar" is also to tell, as part 1 found.
+- **"Your council member" has no "su":** the city's lookup "dice quién es el concejal y cuál es la asociación de vecinos de una dirección".
+- **A change beside a type of offense is "9% menos", "9% más", "al mismo nivel"** and "25 el año anterior".
+- **"Look further" is "Para saber más",** and the heading over the waits is a question, "¿Cuánto dura la espera?".
+
+**Two changes to the code,** neither of which changes an English page:
+
+- **An hour inside a sentence has a form of its own,** `brief.hours.said`, 24 words in each language. English writes them as a chart's axis does, and a test holds its two lists to being the same. `Words.hour(hour, said=True)` reads them, and the sentences under "Typical wait by hour of the call" ask for them.
+- **The Spanish file's reader takes a part that holds a table with the plain names' own strings in it.** How a count of a kind of call is said sits under `brief.`, was approved with the names, and is no part's.
+
+**Five choices are the owner's,** each in the glossary with the other ways to say it and what Google read each way back as. Proposed, not chosen:
+
+| English | Proposed | Other ways | What bears on it |
+| --- | --- | --- | --- |
+| called out: named on a page because it is outside its range | se señala | se destaca; se menciona | "Se destaca" came back as "stands out", which the site never says of a place. "Se menciona" is only to mention |
+| timed calls | llamadas con una espera registrada | llamadas cronometradas | The first says what the city has, a wait on record. The second is shorter and came back as "timed calls" every time. It is a stopwatch's word |
+| council member | concejal | miembro del concejo municipal | One plain word against a city notice's four |
+| The month in five sentences | El mes en cinco oraciones | El mes en cinco frases | Both came back the same. "Oración" is the grammar word and also a prayer. "Frase" is also a phrase |
+| the reading "too few to judge", as the label under police calls | Demasiado pocos para evaluar, one form for every count | a second form for calls, Demasiado pocas para evaluar | Calls are feminine, so the second is better Spanish. The data file lists each of the rule's six readings once, with one form of the site's words for each, and a second form would change that settled shape |
+
+**Left for the build of the Spanish site,** besides what part 1 left:
+
+- The slowest hour is set in bold on a brief, and in Spanish the bold takes in the article: "alrededor de **la 1 p.m.**".
+- Several labels are longer than the English: "Demasiado pocos para evaluar", "3 de cada 4 en", "Espera típica según la hora de la llamada". Each needs a look at 320 px.
+
+**What was checked.** 43 tests for the sentences. The rules that hold the sentences themselves now cover the brief: "too few to judge" is "demasiado pocos" or "demasiado pocas" and nothing else, a second month is "por segundo mes seguido", and a string that opens with "¿" opens with a capital after it.
+
+Google has now been sent 1,935 texts in all, 121,481 characters.
 
 ## Agent access
 
@@ -1948,7 +2031,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
 | 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. The check that works each flag out again from the city's service was built on December 1 too ("Each flag, worked out again") | The quiet period starts with the first edition published this way |
 | 3. The missing pages | About and the list of every zip, both built December 1, 2026, and the corrections log, built December 2 (How it runs, "The About page", "The list of every zip" and "The corrections log"); receipts for a brief's flags, built December 2, 2026: a zip's calls and each kind of call (How it runs, "Which claims get a receipt"); and the button on every brief that opens the month's calls at the city, a receipt for the whole city when its own total is flagged, answer 7 in the owner's words, and the two methods entries in his words ("The methods page"), all built December 3; and what the zip box says of a zip with no brief, built December 4 ("The zip box, for a zip with no brief") | Alongside the quiet period. The corrections log's first entry comes with the first monthly proposal |
-| 4. Copies | A text copy for every page and a data file for every page that states a reading, then Spanish. Every page has had its text copy since December 3, 2026 (How it runs, "The copies as text"), and every brief, receipt, front page and list of every zip its data file ("The data file beside a brief" and the section after it). Every copy as text says how to cite its page, and the index for agents is written, since the same day ("How to cite a page, and the index for agents"). The site's four other pages state no reading, and the owner left the data file off them on December 4, 2026. Spanish is left, and it is a site of its own at es.sazips.com, by the owner's choice of the same day (Spanish, "A site of its own"). Its glossary and its plain names are written and approved, and the first of four parts of its sentences is written and approved (Spanish, "The site's sentences in Spanish") | Once the pages stop changing, so each is done once |
+| 4. Copies | A text copy for every page and a data file for every page that states a reading, then Spanish. Every page has had its text copy since December 3, 2026 (How it runs, "The copies as text"), and every brief, receipt, front page and list of every zip its data file ("The data file beside a brief" and the section after it). Every copy as text says how to cite its page, and the index for agents is written, since the same day ("How to cite a page, and the index for agents"). The site's four other pages state no reading, and the owner left the data file off them on December 4, 2026. Spanish is left, and it is a site of its own at es.sazips.com, by the owner's choice of the same day (Spanish, "A site of its own"). Its glossary and its plain names are written and approved, the first of four parts of its sentences is written and approved, and the second, the brief, is written and waits on the owner (Spanish, "The site's sentences in Spanish") | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. A link pasted into a message shows its card, picture and all, which cannot be seen until sazips.com serves the site (How it runs, "The card a shared link shows"). Then share, through the channels above | Last |
 
 The owner's along the way: sending the note to the city; which zips get a brief; the 988 question; and pointing es.sazips.com at the Spanish site once it is built. The Cloudflare account, its storage, the domain's records and the mailbox for contact@sazips.com were the owner's too, and he set them up on November 30, 2026. The About page is small and can be built at any point. Per-resident rates and the named sides of town stay in later versions.

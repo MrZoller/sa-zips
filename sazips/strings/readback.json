@@ -3,6 +3,10 @@
   "en": "\"Too few to evaluate\" means that the zip code averages fewer than 30 changes per month in that metric, so chance alone significantly influences its numbers. It is only noted when a change is more than chance could explain.",
   "read": "2026-12-05"
  },
+ "\"Demasiado pocos para evaluar\" significa que el código postal tiene en promedio menos de 30 al mes de lo que se cuenta, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar.": {
+  "en": "\"Too few to assess\" means that the postal code has, on average, fewer than 30 cases per month being counted, so chance alone significantly influences the numbers. It is only noted when a change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
  "\"Demasiado pocos para evaluar\" significa que, en esa medida, el promedio del código postal es de menos de 30 al mes, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar.": {
   "en": "\"Too few to evaluate\" means that, by that measure, the average change per zip code is less than 30 per month, so chance alone significantly influences the numbers. It is only noted when a change is more than chance could explain.",
   "read": "2026-12-05"
@@ -1119,10 +1123,6 @@
   "en": "Open 1 record on the city website",
   "read": "2026-12-05"
  },
- "Abrir el dashboard de la ciudad": {
-  "en": "Open the city dashboard",
-  "read": "2026-12-05"
- },
  "Abrir el tablero de datos de la ciudad": {
   "en": "Open the city data dashboard",
   "read": "2026-12-05"
@@ -1697,10 +1697,6 @@
  },
  "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras rojas son septiembre y octubre.": {
   "en": "Crimes per day, month by month. The dotted lines indicate the typical range, from the lowest to the highest month of the 12 months prior to September. The two red bars represent September and October.",
-  "read": "2026-12-05"
- },
- "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual: el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras negras son septiembre y octubre.": {
-  "en": "Crimes per day, month by month. The dotted lines indicate the typical range: the lowest and highest of the 12 months prior to September. The two black bars represent September and October.",
   "read": "2026-12-05"
  },
  "Delitos por tipo en los últimos 12 meses, con los 12 meses anteriores entre paréntesis: Hurto 82 (75); Agresión 40 (38).": {
@@ -3015,10 +3011,6 @@
   "en": "Waiting times in the last 12 months, non-emergency calls: half in 17 minutes or less, 3 out of 4 in 31 or less, 9 out of 10 in 68 or less, out of 2,310 calls with a recorded wait.",
   "read": "2026-12-05"
  },
- "Esperas en los últimos 12 meses, llamadas que no son de emergencia: la mitad en 17 minutos o menos, 3 de cada 4 en 31 o menos, 9 de cada 10 en 68 o menos, de 2,310 llamadas cronometradas.": {
-  "en": "Waiting times in the last 12 months, non-emergency calls: half in 17 minutes or less, 3 out of 4 in 31 or less, 9 out of 10 in 68 or less, out of 2,310 timed calls.",
-  "read": "2026-12-05"
- },
  "Estas cifras muestran qué cambió. No pueden decir por qué. Aquí está adónde llevar la pregunta.": {
   "en": "These figures show what changed. They can't say why. Here's where to take the question.",
   "read": "2026-12-05"
@@ -3647,10 +3639,6 @@
   "en": "The other four hours each have fewer than 50 recorded calls with waiting time, too few to give a typical waiting time.",
   "read": "2026-12-05"
  },
- "Las otras cuatro horas tienen menos de 50 llamadas cronometradas cada una, demasiado pocas para dar una espera típica.": {
-  "en": "The other four hours have fewer than 50 timed calls each, too few to give a typical wait time.",
-  "read": "2026-12-05"
- },
  "Llamada colgada al 911": {
   "en": "911 call hung up",
   "read": "2026-12-05"
@@ -4059,10 +4047,6 @@
   "en": "No time of day has the 50 calls with a recorded wait time needed to provide a typical wait time.",
   "read": "2026-12-05"
  },
- "Ninguna hora del día tiene las 50 llamadas cronometradas que se necesitan para dar una espera típica.": {
-  "en": "No time of day has the 50 timed calls needed to provide a typical wait.",
-  "read": "2026-12-05"
- },
  "Ninguna llamada que no es de emergencia esperó más de una hora.": {
   "en": "No non-emergency call waited more than an hour.",
   "read": "2026-12-05"
@@ -4281,10 +4265,6 @@
  },
  "Por eso esta página señala un cambio en los delitos de aquí solo cuando es más de lo que el azar podría explicar.": {
   "en": "That's why this page only points to a change in crime here when it's more than chance could explain.",
-  "read": "2026-12-05"
- },
- "Por eso los delitos de aquí se señalan en esta página solo cuando un cambio es más de lo que el azar podría explicar.": {
-  "en": "That is why crimes here are noted on this page only when a change is more than chance could explain.",
   "read": "2026-12-05"
  },
  "Por qué llama la gente, y cómo termina": {
@@ -4543,20 +4523,12 @@
   "en": "No bar: fewer than 50 calls with a recorded wait",
   "read": "2026-12-05"
  },
- "Sin barra: menos de 50 llamadas cronometradas": {
-  "en": "Without a bar: fewer than 50 timed calls",
-  "read": "2026-12-05"
- },
  "Sin reporte": {
   "en": "No report",
   "read": "2026-12-05"
  },
  "Soborno": {
   "en": "Bribery",
-  "read": "2026-12-05"
- },
- "Sobre qué llama la gente, y cómo termina": {
-  "en": "About what people call, and how it ends",
   "read": "2026-12-05"
  },
  "Sobredosis": {
@@ -5641,10 +5613,6 @@
  },
  "ningún delito reportado": {
   "en": "no crime reported",
-  "read": "2026-12-05"
- },
- "ningún registro": {
-  "en": "no record",
   "read": "2026-12-05"
  },
  "no cuenta como inusual": {
