@@ -1903,6 +1903,10 @@
   "en": "Damage to third-party property in progress",
   "read": "2026-12-05"
  },
+ "De los tres códigos postales marcados, uno estuvo bajo junto con la ciudad.": {
+  "en": "Of the three postal codes marked, one was under the city code.",
+  "read": "2026-12-05"
+ },
  "Delito sexual contra un menor": {
   "en": "Sexual offense against a minor",
   "read": "2026-12-05"
@@ -4651,8 +4655,20 @@
   "en": "One of the three marked postal codes was high along with the city.",
   "read": "2026-12-05"
  },
+ "Uno de los tres códigos postales marcados estuvo alto, junto con la ciudad.": {
+  "en": "One of the three marked postal codes was high, along with the city.",
+  "read": "2026-12-05"
+ },
  "Uno de los tres códigos postales marcados estuvo bajo junto con la ciudad.": {
   "en": "One of the three marked postal codes was located along with the city.",
+  "read": "2026-12-05"
+ },
+ "Uno de los tres códigos postales marcados estuvo bajo, junto con la ciudad.": {
+  "en": "One of the three marked postal codes was low, along with the city.",
+  "read": "2026-12-05"
+ },
+ "Uno de los tres códigos postales marcados también estuvo bajo, como la ciudad.": {
+  "en": "One of the three marked postal codes was also low, as was the city.",
   "read": "2026-12-05"
  },
  "Vandalismo": {
