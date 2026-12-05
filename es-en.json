@@ -1447,6 +1447,10 @@
   "en": "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. The number of crimes reported in that ZIP code is listed for all ZIP codes.",
   "read": "2026-12-05"
  },
+ "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal se puede ver en la lista de todos los códigos postales.": {
+  "en": "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. The number of crimes reported in that ZIP code can be seen in the list of all ZIP codes.",
+  "read": "2026-12-05"
+ },
  "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos está en la lista de todos los códigos postales.": {
   "en": "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. Its crime rate is listed for all ZIP codes.",
   "read": "2026-12-05"
