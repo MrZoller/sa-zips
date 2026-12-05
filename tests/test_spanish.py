@@ -375,7 +375,7 @@ class ThePage(unittest.TestCase):
         approved["part"][0]["approved_on"] = "2026-12-06"
         name = es["part"][0]["name"]
         page = spanish.page(proposed, en, {}, FOUND)
-        self.assertIn(f"- **{name}:** proposed, not approved. ", page)
+        self.assertIn(f"- **{name}:** proposed, not approved. 246 strings.", page)          # a list's words are counted one by one
         self.assertIn(f"## {name} (proposed)\n", page)
         page = spanish.page(approved, en, {}, FOUND)
         self.assertIn(f"- **{name}:** approved by the owner, 2026-12-06. ", page)

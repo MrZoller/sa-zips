@@ -2,7 +2,7 @@
 
 The Spanish strings file is written a part at a time, and each part is the owner's to approve.
 
-- **The front page and the words every page shares:** proposed, not approved. 180 strings.
+- **The front page and the words every page shares:** approved by the owner, 2026-12-05. 246 strings.
 
 **Read back.** 320 of the 320 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
 
@@ -13,7 +13,7 @@ How to read a row:
 - "in its place" is a part of a sentence set inside one, because a word alone can come back as another sense of itself. Where the English is a dash, the sentence stands only in the Spanish file, to read the part back, and no page shows it.
 - This page is written by `python -m sazips.spanish` from `sazips/strings/es.toml`, `sazips/strings/en.toml` and `sazips/strings/readback.json`. To change a sentence, change the first and run that.
 
-## The front page and the words every page shares (proposed)
+## The front page and the words every page shares
 
 ### `numbers.words`
 

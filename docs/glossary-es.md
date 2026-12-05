@@ -4,8 +4,6 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Added since, and not approved:** 7 marked "proposed" below. Each is the owner's to approve.
-
 **Read back.** 233 of the 233 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
@@ -160,61 +158,61 @@ The Texas courts' glossary gives "violencia intrafamiliar". "Violencia familiar"
 
 "Disturbio" is the word Spanish-language news in the United States uses for a disturbance call. Alone it can also mean unrest in the street, and it read back as "riot". "Altercado" is a quarrel between people, which is narrower: it leaves out noise.
 
-### 16. ranking (proposed)
+### 16. ranking (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | ranking | "ranking" | Esto no es un ranking. | "This is not a ranking." |
-| Other | clasificación | "classification" | Esto no es una clasificación. | "This is not a ranking." |
-| Other | lista de posiciones | "list of positions" | Esto no es una lista de posiciones. | "This is not a list of positions." |
+| Chosen | ranking | "ranking" | Esto no es un ranking. | "This is not a ranking." |
+| Not chosen | clasificación | "classification" | Esto no es una clasificación. | "This is not a ranking." |
+| Not chosen | lista de posiciones | "list of positions" | Esto no es una lista de posiciones. | "This is not a list of positions." |
 
 Every page says the site is not a ranking, so this word is on all of them. "Ranking" is the word Spanish-language news uses. "Clasificación" is the dictionary's word, and in the sentence it read back as "ranking" too. Alone it is "classification": it also means sorting into classes, which the site does do when it sorts zips by their reading.
 
-### 17. a reading: what the rule found for a zip (proposed)
+### 17. a reading: what the rule found for a zip (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | lectura | "reading" | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista. | "The October number for each postal code, its usual range, and its reading are all in one list." |
-| Other | evaluación | "assessment" | El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista. | "The October number for each postal code, its usual range, and its rating are all in one list." |
-| Other | resultado | "result" | El número de octubre de cada código postal, su rango habitual y su resultado están en una sola lista. | "The October number for each postal code, its usual range, and its result are all in one list." |
+| Chosen | lectura | "reading" | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista. | "The October number for each postal code, its usual range, and its reading are all in one list." |
+| Not chosen | evaluación | "assessment" | El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista. | "The October number for each postal code, its usual range, and its rating are all in one list." |
+| Not chosen | resultado | "result" | El número de octubre de cada código postal, su rango habitual y su resultado están en una sola lista. | "The October number for each postal code, its usual range, and its result are all in one list." |
 
 "Lectura" is the literal word, and it read back as "reading". "Evaluación" follows from "evaluar", the glossary's word for judging, and was the first pick: in the sentence it read back as "its rating", and a rating is what the site does not give. "Resultado" is plain, and says less: a count is a result too.
 
-### 18. The site's line under its name: Police data, zip by zip (proposed)
+### 18. The site's line under its name: Police data, zip by zip (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | Datos policiales por código postal | "Police data by postcode" | SA Zips. Datos policiales por código postal. | "SA Zips. Police data by postal code." |
-| Other | Datos policiales, código postal por código postal | "Police data, postal code by postal code" | SA Zips. Datos policiales, código postal por código postal. | "SA Zips. Police data, postal code by postal code." |
+| Chosen | Datos policiales por código postal | "Police data by postcode" | SA Zips. Datos policiales por código postal. | "SA Zips. Police data by postal code." |
+| Not chosen | Datos policiales, código postal por código postal | "Police data, postal code by postal code" | SA Zips. Datos policiales, código postal por código postal. | "SA Zips. Police data, postal code by postal code." |
 
 "Código postal" is four times as long as "zip", and the line sits under the name in the masthead and on the picture of a shared link. "By zip code" keeps it to one line there. Said twice, as the English says "zip by zip", it runs to 49 letters.
 
-### 19. Downtown, the patrol area (proposed)
+### 19. Downtown, the patrol area (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | Downtown | "Downtown" | Dónde está el código postal 78205: zona de patrullaje Downtown. | "Where is zip code 78205: Downtown patrol zone." |
-| Other | Centro | "Center" | Dónde está el código postal 78205: zona de patrullaje Centro. | "Where is zip code 78205: patrol zone Center." |
+| Chosen | Downtown | "Downtown" | Dónde está el código postal 78205: zona de patrullaje Downtown. | "Where is zip code 78205: Downtown patrol zone." |
+| Not chosen | Centro | "Center" | Dónde está el código postal 78205: zona de patrullaje Centro. | "Where is zip code 78205: patrol zone Center." |
 
 The other areas are compass points and are translated: Norte, Sur, Este, Oeste, Noroeste. Downtown would be "Centro", one letter from "Central", which is another patrol area. Keeping the city's own name keeps the two apart.
 
-### 20. usually none, beside a count in a list (proposed)
+### 20. usually none, beside a count in a list (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | habitualmente cero | "usually zero" | Este mes hubo 2, habitualmente cero. | "This month there were 2, usually zero." |
-| Other | habitualmente ninguno | "usually none" | Este mes hubo 2, habitualmente ninguno. | "There were 2 this month, usually none." |
-| Other | habitualmente no hay | "There usually isn't" | Este mes hubo 2, habitualmente no hay. | "There were 2 this month, usually there aren't." |
+| Chosen | habitualmente cero | "usually zero" | Este mes hubo 2, habitualmente cero. | "This month there were 2, usually zero." |
+| Not chosen | habitualmente ninguno | "usually none" | Este mes hubo 2, habitualmente ninguno. | "There were 2 this month, usually none." |
+| Not chosen | habitualmente no hay | "There usually isn't" | Este mes hubo 2, habitualmente no hay. | "There were 2 this month, usually there aren't." |
 
 English says "usually none" of offenses and of calls alike. In Spanish "ninguno" must agree with what is counted: "ninguno" for delitos, "ninguna" for llamadas. The same line serves both lists, so it needs a word that agrees with neither. "Cero" does. "No hay" does too, and is what a shared link's title says ("donde habitualmente no hay"), but it reads cut short at the end of a row.
 
-### 21. a second month (proposed)
+### 21. a second month (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | por segundo mes seguido | "for the second month in a row" | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 for the second month in a row" |
-| Other | por segundo mes | "for the second month" | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 per second month" |
-| Other | por segundo mes consecutivo | "for the second consecutive month" | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes consecutivo | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 for the second consecutive month" |
+| Chosen | por segundo mes seguido | "for the second month in a row" | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 for the second month in a row" |
+| Not chosen | por segundo mes | "for the second month" | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 per second month" |
+| Not chosen | por segundo mes consecutivo | "for the second consecutive month" | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes consecutivo | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 for the second consecutive month" |
 
 The glossary said "por segundo mes", approved on December 4, 2026. After a range of numbers it read back as "per second month", as "llamadas por" read back as "calls per". "Seguido" is the glossary's own word in "dos meses seguidos", two months running. "Consecutivo" says the same in a longer word.
 
@@ -333,7 +331,7 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 
 Rape is "violación", and a count says "la violación de una persona": "una violación" alone read back as "a violation". A law or an order that is broken is an "infracción" or an "incumplimiento", never a "violación", so that no name can be read two ways.
 
-## Words the front page leans on (proposed)
+## Words the front page leans on (approved 2026-12-05)
 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |

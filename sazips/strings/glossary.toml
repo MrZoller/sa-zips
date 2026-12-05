@@ -216,10 +216,10 @@ differs = "\"Disturbio\" is the word Spanish-language news in the United States 
 es = "altercado"
 use = "11 llamadas sobre altercado familiar"
 
-# Added with the front page's sentences, December 5, 2026. Open until the owner approves them.
+# Added with the front page's sentences, and chosen by the owner, on December 5, 2026.
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "ranking"
 term = "ranking"
 es = "ranking"
@@ -233,7 +233,7 @@ es = "lista de posiciones"
 use = "Esto no es una lista de posiciones."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "a reading: what the rule found for a zip"
 term = "reading"
 es = "lectura"
@@ -247,7 +247,7 @@ es = "resultado"
 use = "El número de octubre de cada código postal, su rango habitual y su resultado están en una sola lista."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "The site's line under its name: Police data, zip by zip"
 term = "Police data, zip by zip"
 es = "Datos policiales por código postal"
@@ -258,7 +258,7 @@ es = "Datos policiales, código postal por código postal"
 use = "SA Zips. Datos policiales, código postal por código postal."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "Downtown, the patrol area"
 term = "Downtown, the patrol area's name"
 es = "Downtown"
@@ -269,7 +269,7 @@ es = "Centro"
 use = "Dónde está el código postal 78205: zona de patrullaje Centro."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "usually none, beside a count in a list"
 term = "usually none"
 es = "habitualmente cero"
@@ -283,7 +283,7 @@ es = "habitualmente no hay"
 use = "Este mes hubo 2, habitualmente no hay."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "a second month"
 term = "a second month"
 es = "por segundo mes seguido"
@@ -781,7 +781,7 @@ gloss = "matters of"
 use = "Asuntos de animales"
 
 [[group]]
-open = true
+approved_on = "2026-12-05"
 name = "Words the front page leans on"
 note = "Added with the front page's sentences. Each is said one way wherever a sentence needs it."
 

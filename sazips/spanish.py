@@ -372,7 +372,8 @@ def page(spanish: dict, english: dict, read: dict, found: tuple | None = None) -
     lines += ["The Spanish strings file is written a part at a time, and each part is the owner's to approve.", ""]
     for part in parts:
         state = f"approved by the owner, {part['approved_on']}" if "approved_on" in part else "proposed, not approved"
-        count = sum(1 for key, _ in strings(spanish) if key.startswith(tuple(part["holds"])) and not key.startswith(APART))
+        count = sum(len(value) if isinstance(value, list) else 1 for key, value in strings(spanish)      # a list's words are counted one by one
+                    if key.startswith(tuple(part["holds"])) and not key.startswith(APART))
         lines += [f"- **{part['name']}:** {state}. {count} strings."]
     lines += ["", f"**Read back.** {len(done)} of the {len(every)} Spanish texts here have been read back into English by Google's Cloud Translation. "
               f"{sum(1 for text in done if same(text, read))} came back as the site's own English, word for word."
