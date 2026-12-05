@@ -149,7 +149,7 @@ low = "En toda la ciudad hubo {count} delitos reportados, un número inusualment
 one = "El único código postal marcado estuvo bajo junto con la ciudad."
 both = "Los dos códigos postales marcados estuvieron bajos junto con la ciudad."
 all = "Los {flagged} códigos postales marcados estuvieron bajos junto con la ciudad."
-one_of = "Uno de los {flagged} códigos postales marcados estuvo bajo junto con la ciudad."
+one_of = "Uno de los {flagged} códigos postales marcados estuvo bajo, junto con la ciudad."
 some = "{With} de los {flagged} códigos postales marcados estuvieron bajos junto con la ciudad."
 none = "Ninguno de los códigos postales marcados estuvo bajo junto con la ciudad."
 
@@ -157,7 +157,7 @@ none = "Ninguno de los códigos postales marcados estuvo bajo junto con la ciuda
 one = "El único código postal marcado estuvo alto junto con la ciudad."
 both = "Los dos códigos postales marcados estuvieron altos junto con la ciudad."
 all = "Los {flagged} códigos postales marcados estuvieron altos junto con la ciudad."
-one_of = "Uno de los {flagged} códigos postales marcados estuvo alto junto con la ciudad."
+one_of = "Uno de los {flagged} códigos postales marcados estuvo alto, junto con la ciudad."
 some = "{With} de los {flagged} códigos postales marcados estuvieron altos junto con la ciudad."
 none = "Ninguno de los códigos postales marcados estuvo alto junto con la ciudad."
 
@@ -364,6 +364,9 @@ source = "Independiente, y no es un ranking. Sin afiliación con la Ciudad de Sa
                       "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en la lista de todos los códigos postales.",
                       "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal está en la lista de todos los códigos postales."]
 "card.title.receipt" = ["78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes"]
+"front.with_city.low.one_of" = ["Uno de los tres códigos postales marcados estuvo bajo junto con la ciudad.",
+                              "De los tres códigos postales marcados, uno estuvo bajo junto con la ciudad.",
+                              "Uno de los tres códigos postales marcados también estuvo bajo, como la ciudad."]
 "ui.front.bar_caption" = ["La franja oscura de cada barra es el rango habitual del código postal. El símbolo es octubre."]
 "ui.front.box_all_text" = ["El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista, cada uno con un enlace a los registros de la ciudad."]
 "ui.front.pick" = ["Elija un código postal para ver su resumen completo."]
