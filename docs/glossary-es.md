@@ -2,7 +2,7 @@
 
 **A draft, not approved.** Every Spanish word here is a proposal, and each is the owner's to approve.
 
-**Read back.** 108 of the 111 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 111 of the 111 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -131,8 +131,8 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | the city | la ciudad | the city | "the city" |  |  |
 | citywide | en toda la ciudad | in the whole city | "throughout the city" | En toda la ciudad se reportaron 10,593 delitos. | "A total of 10,593 crimes were reported across the city." |
 | records | registros | records | "records" |  |  |
-| the city's files | los archivos de datos de la ciudad | the city's data files | not read yet |  |  |
-| pulled on a day | obtenidos el | obtained on | "obtained the" | Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 29 de noviembre de 2026. | not read yet |
+| the city's files | los archivos de datos de la ciudad | the city's data files | "the city's data files" |  |  |
+| pulled on a day | obtenidos el | obtained on | "obtained the" | Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 29 de noviembre de 2026. | "Records up to October 31, 2026, as obtained from the city's data files on November 29, 2026." |
 | count, of offenses or of calls | número | number | "number" |  |  |
 | figures | cifras | figures | "figures" |  |  |
 | wait | espera | wait | "wait" |  |  |
@@ -167,7 +167,7 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | Look further | Para saber más | to know more | "To learn more" |  |  |
 | Who to ask | A quién preguntar | whom to ask | "Who to ask" |  |  |
 | Keep in mind | A tener en cuenta | to keep in mind | "Things to keep in mind" |  |  |
-| What was counted | Qué se incluyó en el conteo | what was included in the count | not read yet |  |  |
+| What was counted | Qué se incluyó en el conteo | what was included in the count | "What was included in the count" |  |  |
 | Why it was flagged | Por qué se marcó | why it was marked | "Why was it marked" |  |  |
 | The month at a glance | El mes de un vistazo | the month at a glance | "The month at a glance" |  |  |
 | Find a zip | Buscar un código postal | search for a postal code | "Search for a postal code" |  |  |
@@ -183,8 +183,8 @@ A word that did not come back meaning the same thing was changed. What was tried
 
 | English | Tried | Read back | Now | Read back |
 | --- | --- | --- | --- | --- |
-| the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | not read yet |
-| What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | not read yet |
+| the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | "the city's data files" |
+| What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | "What was included in the count" |
 
 ## What the Spanish sentences must carry
 
