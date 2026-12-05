@@ -149,6 +149,7 @@ low = "En toda la ciudad hubo {count} delitos reportados, un número inusualment
 one = "El único código postal marcado estuvo bajo junto con la ciudad."
 both = "Los dos códigos postales marcados estuvieron bajos junto con la ciudad."
 all = "Los {flagged} códigos postales marcados estuvieron bajos junto con la ciudad."
+one_of = "Uno de los {flagged} códigos postales marcados estuvo bajo junto con la ciudad."
 some = "{With} de los {flagged} códigos postales marcados estuvieron bajos junto con la ciudad."
 none = "Ninguno de los códigos postales marcados estuvo bajo junto con la ciudad."
 
@@ -156,6 +157,7 @@ none = "Ninguno de los códigos postales marcados estuvo bajo junto con la ciuda
 one = "El único código postal marcado estuvo alto junto con la ciudad."
 both = "Los dos códigos postales marcados estuvieron altos junto con la ciudad."
 all = "Los {flagged} códigos postales marcados estuvieron altos junto con la ciudad."
+one_of = "Uno de los {flagged} códigos postales marcados estuvo alto junto con la ciudad."
 some = "{With} de los {flagged} códigos postales marcados estuvieron altos junto con la ciudad."
 none = "Ninguno de los códigos postales marcados estuvo alto junto con la ciudad."
 

@@ -309,12 +309,13 @@ def city_line(words: Words, ed: Edition) -> Line:
 
 
 def with_city(words: Words, ed: Edition) -> Line | None:
-    """The one sentence that says the flagged zips moved with the city. None when there is nothing to say."""
+    """The one sentence that says the flagged zips moved with the city. None when there is nothing to say. Exactly
+    one of several has a form of its own: "one of the three was", where two of the three "were"."""
     if not (ed.city_outside and ed.flagged):
         return None
     side = "low" if ed.city.this.side == rules.BELOW else "high"
     flagged, moved = len(ed.flagged), len(ed.flagged_with_city)
-    key = "none" if moved == 0 else "some" if moved < flagged else "one" if flagged == 1 else "both" if flagged == 2 else "all"
+    key = "none" if moved == 0 else ("one_of" if moved == 1 else "some") if moved < flagged else "one" if flagged == 1 else "both" if flagged == 2 else "all"
     return words.line(f"front.with_city.{side}.{key}", flagged=words.count(flagged), With=capital(words.count(moved)))
 
 

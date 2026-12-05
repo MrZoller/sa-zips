@@ -2,9 +2,9 @@
 
 The Spanish strings file is written a part at a time, and each part is the owner's to approve.
 
-- **The front page and the words every page shares:** approved by the owner, 2026-12-05. 246 strings.
+- **The front page and the words every page shares:** approved by the owner, 2026-12-05. 248 strings.
 
-**Read back.** 320 of the 320 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
+**Read back.** 320 of the 322 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -260,6 +260,7 @@ How to read a row:
 | `one`, example: January 2025 | The one flagged zip was low along with the city. | El único código postal marcado estuvo bajo junto con la ciudad. | "The only postal code marked was low, along with the city." |
 | `both`, example: November 2025 | Both flagged zips were low along with the city. | Los dos códigos postales marcados estuvieron bajos junto con la ciudad. | "The two marked postal codes were low along with the city." |
 | `all`, example: January 2026 | All five flagged zips were low along with the city. | Los cinco códigos postales marcados estuvieron bajos junto con la ciudad. | "The five marked postal codes were low along with the city." |
+| `one_of`, made up | One of the three flagged zips was low along with the city. | Uno de los tres códigos postales marcados estuvo bajo junto con la ciudad. | not read yet |
 | `some`, made up | Two of the three flagged zips were low along with the city. | Dos de los tres códigos postales marcados estuvieron bajos junto con la ciudad. | "Two of the three marked postal codes were low along with the city." |
 | `none`, as it is | None of the flagged zips was low along with the city. | Ninguno de los códigos postales marcados estuvo bajo junto con la ciudad. | "None of the marked postal codes were low along with the city." |
 
@@ -270,6 +271,7 @@ How to read a row:
 | `one`, as it is | The one flagged zip was high along with the city. | El único código postal marcado estuvo alto junto con la ciudad. | "The only marked postal code was high along with the city." |
 | `both`, as it is | Both flagged zips were high along with the city. | Los dos códigos postales marcados estuvieron altos junto con la ciudad. | "The two marked postal codes were high along with the city." |
 | `all`, made up | All three flagged zips were high along with the city. | Los tres códigos postales marcados estuvieron altos junto con la ciudad. | "The three marked postal codes were high along with the city." |
+| `one_of`, made up | One of the three flagged zips was high along with the city. | Uno de los tres códigos postales marcados estuvo alto junto con la ciudad. | not read yet |
 | `some`, made up | Two of the three flagged zips were high along with the city. | Dos de los tres códigos postales marcados estuvieron altos junto con la ciudad. | "Two of the three marked postal codes were high along with the city." |
 | `none`, as it is | None of the flagged zips was high along with the city. | Ninguno de los códigos postales marcados estuvo alto junto con la ciudad. | "None of the marked postal codes were high along with the city." |
 

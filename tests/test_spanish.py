@@ -10,9 +10,10 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
-from sazips import glossary, names, readback, sentences, spanish
+from sazips import glossary, names, readback, rules, sentences, spanish
 
 REPO = Path(__file__).parent.parent
 
@@ -262,6 +263,19 @@ class WhatIsReadBack(unittest.TestCase):
         (one,) = of("front.map.alt_quiet_one")
         self.assertTrue(one.spanish.endswith("Uno estuvo fuera de su rango habitual en octubre: 78209."))
 
+    def test_one_of_several_flagged_zips_has_a_form_of_its_own(self):
+        """ "Uno de los tres ... estuvo", where two of the three "estuvieron". No month on record has needed it."""
+        for side, word in (("low", "bajo"), ("high", "alto")):
+            (one,), (some,) = of(f"front.with_city.{side}.one_of"), of(f"front.with_city.{side}.some")
+            self.assertEqual((one.how, one.spanish), (spanish.MADE_UP, f"Uno de los tres códigos postales marcados estuvo {word} junto con la ciudad."))
+            self.assertEqual(one.english, f"One of the three flagged zips was {side} along with the city.")
+            self.assertEqual(some.spanish, f"Dos de los tres códigos postales marcados estuvieron {word}s junto con la ciudad.")
+        w = spanish.words(*real())
+        ed = lambda flagged, moved: SimpleNamespace(city_outside=True, flagged=["78201"] * flagged, flagged_with_city=["78201"] * moved,
+                                                    city=SimpleNamespace(this=SimpleNamespace(side=rules.BELOW)))
+        self.assertEqual(sentences.with_city(w, ed(3, 1)).text, "Uno de los tres códigos postales marcados estuvo bajo junto con la ciudad.")
+        self.assertEqual(sentences.with_city(w, ed(3, 2)).text, "Dos de los tres códigos postales marcados estuvieron bajos junto con la ciudad.")
+
     def test_a_part_of_a_sentence_is_read_alone_and_in_its_place(self):
         alone, inside = of("change.down")
         self.assertEqual((alone.how, alone.spanish, alone.english), (spanish.MADE_UP, "un 9% menos que en octubre del año pasado", "down 9% from last October"))
@@ -375,7 +389,7 @@ class ThePage(unittest.TestCase):
         approved["part"][0]["approved_on"] = "2026-12-06"
         name = es["part"][0]["name"]
         page = spanish.page(proposed, en, {}, FOUND)
-        self.assertIn(f"- **{name}:** proposed, not approved. 246 strings.", page)          # a list's words are counted one by one
+        self.assertIn(f"- **{name}:** proposed, not approved. 248 strings.", page)          # a list's words are counted one by one
         self.assertIn(f"## {name} (proposed)\n", page)
         page = spanish.page(approved, en, {}, FOUND)
         self.assertIn(f"- **{name}:** approved by the owner, 2026-12-06. ", page)
