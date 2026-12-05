@@ -655,6 +655,10 @@
   "en": "1 call regarding automatic crash alert",
   "read": "2026-12-05"
  },
+ "1 llamada sobre alerta automática de choque vehicular": {
+  "en": "1 call regarding automatic vehicle collision alert",
+  "read": "2026-12-05"
+ },
  "1 llamada sobre amenaza de bomba": {
   "en": "1 bomb threat call",
   "read": "2026-12-05"
@@ -1277,6 +1281,10 @@
  },
  "Alerta automática de choque": {
   "en": "Automatic crash alert",
+  "read": "2026-12-05"
+ },
+ "Alerta automática de choque vehicular": {
+  "en": "Automatic vehicle collision alert",
   "read": "2026-12-05"
  },
  "Amenaza de bomba": {
@@ -2249,6 +2257,10 @@
  },
  "El código postal 78216 tuvo 11 llamadas sobre alerta automática de choque en octubre.": {
   "en": "Zip code 78216 had 11 calls about automatic crash alert in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre alerta automática de choque vehicular en octubre.": {
+  "en": "Zip code 78216 had 11 calls about automatic vehicle crash alert in October.",
   "read": "2026-12-05"
  },
  "El código postal 78216 tuvo 11 llamadas sobre amenaza de bomba con un artefacto en octubre.": {
