@@ -863,7 +863,7 @@ Written on December 5, 2026. **Proposed, not approved:** the part carries `open 
 - The label over a receipt, "Inusualmente alto" or "Inusualmente bajo", keeps one form on a receipt for calls, as the reading's label does on a brief.
 - A receipt's copy as text ends with the line that says how to cite it, which is part 4's.
 
-**What was checked.** 47 tests for the sentences, 1,094 in all. A type's article is tried in "What drove it" with made-up counts, in both languages, and so is a receipt's copy as text.
+**What was checked.** 47 tests for the sentences, 1,094 in all. A type's article is tried in "What drove it" with made-up counts, in both languages, and so is a receipt's copy as text. Broken 134 ways in a scratch copy, 17 of them new for the receipts, each is noticed by a test. One of the older ways matched the code in two places after this part and was written again. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
 
 Google has now been sent 2,130 texts in all, 140,898 characters.
 
