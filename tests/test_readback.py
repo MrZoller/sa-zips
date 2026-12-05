@@ -363,7 +363,7 @@ class TheGlossary(unittest.TestCase):
                            GLOSSARY.replace('differs = "They differ."\n', ""), GLOSSARY.replace('en = "usual range"', 'en = "receipt"'),
                            GLOSSARY.replace('term = "receipt"', 'term = "a term not listed"'),
                            GLOSSARY.replace('[[choice.other]]\nes = "recibo"\nuse = "Ver el recibo completo"\n', ""),
-                           GLOSSARY.replace('es = "rango habitual"', 'es = "  "'), GLOSSARY + 'tried = "rango usual"\n',
+                           GLOSSARY.replace('es = "rango habitual"', 'es = "  "'), GLOSSARY + 'tried = "rango usual"\n', GLOSSARY + 'tried = "habitual"\n',
                            GLOSSARY + 'tried = ["rango usual", ""]\n', GLOSSARY + 'tried = ["rango habitual"]\n'):
                 self.assertNotEqual(broken, GLOSSARY)
                 path.write_text(broken, encoding="utf-8")
