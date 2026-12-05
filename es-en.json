@@ -3,6 +3,14 @@
   "en": "\"Too few to evaluate\" means that the zip code averages fewer than 30 changes per month in that metric, so chance alone significantly influences its numbers. It is only noted when a change is more than chance could explain.",
   "read": "2026-12-05"
  },
+ "\"Demasiado pocos para evaluar\" significa que el código postal tiene en promedio menos de 30 al mes de lo que se cuenta, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar.": {
+  "en": "\"Too few to assess\" means that the postal code has, on average, fewer than 30 cases per month being counted, so chance alone significantly influences the numbers. It is only noted when a change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "\"Demasiado pocos para evaluar\" significa que ese número promedia menos de 30 al mes en el código postal, así que el azar por sí solo lo mueve mucho. Se señala solo cuando un cambio es más de lo que el azar podría explicar.": {
+  "en": "\"Too few to evaluate\" means that the number averages less than 30 per month in the zip code, so chance alone is a major factor. It's only noted when a change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
  "\"Demasiado pocos para evaluar\" significa que, en esa medida, el promedio del código postal es de menos de 30 al mes, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar.": {
   "en": "\"Too few to evaluate\" means that, by that measure, the average change per zip code is less than 30 per month, so chance alone significantly influences the numbers. It is only noted when a change is more than chance could explain.",
   "read": "2026-12-05"
