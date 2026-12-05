@@ -267,13 +267,13 @@ class WhatIsReadBack(unittest.TestCase):
         """ "Uno de los tres ... estuvo", where two of the three "estuvieron". No month on record has needed it."""
         for side, word in (("low", "bajo"), ("high", "alto")):
             (one,), (some,) = of(f"front.with_city.{side}.one_of"), of(f"front.with_city.{side}.some")
-            self.assertEqual((one.how, one.spanish), (spanish.MADE_UP, f"Uno de los tres códigos postales marcados estuvo {word} junto con la ciudad."))
+            self.assertEqual((one.how, one.spanish), (spanish.MADE_UP, f"Uno de los tres códigos postales marcados estuvo {word}, junto con la ciudad."))
             self.assertEqual(one.english, f"One of the three flagged zips was {side} along with the city.")
             self.assertEqual(some.spanish, f"Dos de los tres códigos postales marcados estuvieron {word}s junto con la ciudad.")
         w = spanish.words(*real())
         ed = lambda flagged, moved: SimpleNamespace(city_outside=True, flagged=["78201"] * flagged, flagged_with_city=["78201"] * moved,
                                                     city=SimpleNamespace(this=SimpleNamespace(side=rules.BELOW)))
-        self.assertEqual(sentences.with_city(w, ed(3, 1)).text, "Uno de los tres códigos postales marcados estuvo bajo junto con la ciudad.")
+        self.assertEqual(sentences.with_city(w, ed(3, 1)).text, "Uno de los tres códigos postales marcados estuvo bajo, junto con la ciudad.")
         self.assertEqual(sentences.with_city(w, ed(3, 2)).text, "Dos de los tres códigos postales marcados estuvieron bajos junto con la ciudad.")
 
     def test_a_part_of_a_sentence_is_read_alone_and_in_its_place(self):
