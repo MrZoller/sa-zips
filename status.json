@@ -1,11 +1,11 @@
 {
  "day": "2026-12-05",
  "by": "Google Cloud Translation, Basic, Spanish to English",
- "texts": 1009,
- "asked": 343,
- "characters": 16671,
+ "texts": 1025,
+ "asked": 32,
+ "characters": 3329,
  "ok": false,
- "missing": 343,
+ "missing": 32,
  "differ": 0,
  "why": "the pull request's copy of the readings is not the record's"
 }

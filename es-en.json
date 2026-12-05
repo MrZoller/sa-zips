@@ -1447,6 +1447,10 @@
   "en": "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. Its crime rate is listed for all ZIP codes.",
   "read": "2026-12-05"
  },
+ "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en la lista de todos los códigos postales.": {
+  "en": "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. Its crime rate is listed for all ZIP codes.",
+  "read": "2026-12-05"
+ },
  "78209, 78231 y 78259": {
   "en": "78209, 78231 and 78259",
   "read": "2026-12-05"
@@ -1475,8 +1479,16 @@
   "en": "78216 in October 2026: 2 crimes reported, below its usual number of 4 per second month",
   "read": "2026-12-05"
  },
+ "78216 en octubre de 2026: 2 delitos reportados, por debajo de su número habitual de 4 por segundo mes seguido": {
+  "en": "78216 in October 2026: 2 crimes reported, below its usual number of 4 for the second month in a row",
+  "read": "2026-12-05"
+ },
  "78216 en octubre de 2026: 2 delitos reportados, por segundo mes donde habitualmente no hay": {
   "en": "78216 in October 2026: 2 crimes reported, for the second month where there are usually none",
+  "read": "2026-12-05"
+ },
+ "78216 en octubre de 2026: 2 delitos reportados, por segundo mes seguido donde habitualmente no hay": {
+  "en": "78216 in October 2026: 2 crimes reported, for the second month in a row where there are usually none",
   "read": "2026-12-05"
  },
  "78216 en octubre de 2026: 289 delitos reportados, por debajo de su rango habitual de 310 a 398": {
@@ -1485,6 +1497,10 @@
  },
  "78216 en octubre de 2026: 289 delitos reportados, por debajo de su rango habitual de 310 a 398 por segundo mes": {
   "en": "78216 in October 2026: 289 crimes reported, below its usual range of 310 to 398 per second month",
+  "read": "2026-12-05"
+ },
+ "78216 en octubre de 2026: 289 delitos reportados, por debajo de su rango habitual de 310 a 398 por segundo mes seguido": {
+  "en": "78216 in October 2026: 289 crimes reported, below its usual range of 310 to 398 for the second month in a row",
   "read": "2026-12-05"
  },
  "78216 en octubre de 2026: 3 delitos reportados, demasiado pocos para evaluar": {
@@ -1503,6 +1519,10 @@
   "en": "78216 in October 2026: 409 crimes reported, above its usual range of 310 to 398 per second month",
   "read": "2026-12-05"
  },
+ "78216 en octubre de 2026: 409 delitos reportados, por encima de su rango habitual de 310 a 398 por segundo mes seguido": {
+  "en": "78216 in October 2026: 409 crimes reported, above its usual range of 310 to 398 for the second month in a row",
+  "read": "2026-12-05"
+ },
  "78216 en octubre de 2026: 409 llamadas policiales, por encima de su rango habitual de 310 a 398": {
   "en": "78216 in October 2026: 409 police calls, above their usual range of 310 to 398",
   "read": "2026-12-05"
@@ -1515,6 +1535,10 @@
   "en": "78216 in October 2026: 6 crimes reported, above its usual number of 4 per second month",
   "read": "2026-12-05"
  },
+ "78216 en octubre de 2026: 6 delitos reportados, por encima de su número habitual de 4 por segundo mes seguido": {
+  "en": "78216 in October 2026: 6 crimes reported, above its usual number of 4 for the second month in a row",
+  "read": "2026-12-05"
+ },
  "78216 en octubre de 2026: ningún delito reportado, dentro de su rango habitual de 0 a 3": {
   "en": "78216 in October 2026: no reported crime, within its usual range of 0 to 3",
   "read": "2026-12-05"
@@ -1525,6 +1549,14 @@
  },
  "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes": {
   "en": "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 per second month",
+  "read": "2026-12-05"
+ },
+ "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes consecutivo": {
+  "en": "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 for the second consecutive month",
+  "read": "2026-12-05"
+ },
+ "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido": {
+  "en": "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 for the second month in a row",
   "read": "2026-12-05"
  },
  "78288 en octubre de 2026: 3 delitos reportados, demasiado pocos para evaluar": {
@@ -1605,6 +1637,14 @@
  },
  "Alerta automática de choque vehicular": {
   "en": "Automatic vehicle collision alert",
+  "read": "2026-12-05"
+ },
+ "Alrededor de dos de cada tres llamadas terminaron sin un reporte escrito.": {
+  "en": "About two out of every three calls ended without a written report.",
+  "read": "2026-12-05"
+ },
+ "Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar.": {
+  "en": "Around eight postal codes fall outside their usual range in any given month by chance.",
   "read": "2026-12-05"
  },
  "Amenaza de bomba": {
@@ -1865,6 +1905,14 @@
  },
  "Delitos por día en 78240 durante catorce meses. Los dos últimos, septiembre y octubre, son los más bajos.": {
   "en": "Crimes per day totaled 78,240 over fourteen months. The last two, September and October, were the lowest.",
+  "read": "2026-12-05"
+ },
+ "Delitos por día en el código postal 78235 durante catorce meses. Los dos últimos, septiembre y octubre, son los más altos.": {
+  "en": "Crimes per day in zip code 78235 over fourteen months. The last two, September and October, are the highest.",
+  "read": "2026-12-05"
+ },
+ "Delitos por día en el código postal 78240 durante catorce meses. Los dos últimos, septiembre y octubre, son los más bajos.": {
+  "en": "Crimes per day in zip code 78240 over fourteen months. The last two, September and October, are the lowest.",
   "read": "2026-12-05"
  },
  "Delitos reportados": {
@@ -3315,6 +3363,10 @@
   "en": "The October number for each postal code, its usual range, and its rating are all in one list.",
   "read": "2026-12-05"
  },
+ "El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista, cada uno con un enlace a los registros de la ciudad.": {
+  "en": "The October number for each postal code, its usual range, and its reading are in a single list, each with a link to the city records.",
+  "read": "2026-12-05"
+ },
  "El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista.": {
   "en": "The October number for each postal code, its usual range, and its reading are all in one list.",
   "read": "2026-12-05"
@@ -3355,8 +3407,16 @@
   "en": "The only postal code marked was low, along with the city.",
   "read": "2026-12-05"
  },
+ "Elija un código postal para ver el resumen completo.": {
+  "en": "Choose a postal code to see the full summary.",
+  "read": "2026-12-05"
+ },
  "Elija un código postal para ver su resumen completo.": {
   "en": "Choose a postal code to see your full summary.",
+  "read": "2026-12-05"
+ },
+ "En cada barra, la franja oscura es el rango habitual de ese código postal. El símbolo es octubre.": {
+  "en": "In each bar, the dark band represents the typical range for that postal code. The symbol is October.",
   "read": "2026-12-05"
  },
  "En octubre hubo 1,234 llamadas a la policía.": {
@@ -3495,6 +3555,10 @@
   "en": "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map shapes: Independent U.S. Census Bureau, no affiliation with the City of San Antonio.",
   "read": "2026-12-05"
  },
+ "Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de los Estados Unidos. Independiente, sin afiliación con la Ciudad de San Antonio.": {
+  "en": "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map shapes: United States Census Bureau. Independent, no affiliation with the City of San Antonio.",
+  "read": "2026-12-05"
+ },
  "Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Independiente, sin afiliación con la Ciudad de San Antonio.": {
   "en": "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Independent, with no affiliation to the City of San Antonio.",
   "read": "2026-12-05"
@@ -3521,6 +3585,10 @@
  },
  "Formas del mapa: Oficina del Censo de EE. UU.": {
   "en": "Map shapes: U.S. Census Bureau",
+  "read": "2026-12-05"
+ },
+ "Formas del mapa: Oficina del Censo de los Estados Unidos.": {
+  "en": "Map shapes: United States Census Bureau.",
   "read": "2026-12-05"
  },
  "Fraude": {
@@ -3705,6 +3773,10 @@
  },
  "La agresión estuvo por encima de su rango habitual en octubre.": {
   "en": "The aggression was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La ciudad muestra sus registros tal como están hoy. Esta página hizo su conteo con los registros tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos.": {
+  "en": "The city displays its records as they stand today. This page compiled its count using records as they stood on November 25, 2026, so the two numbers may differ.",
   "read": "2026-12-05"
  },
  "La ciudad muestra sus registros tal como están hoy. Esta página los cuenta tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos.": {
@@ -3939,8 +4011,16 @@
   "en": "The other 48 postal codes were within their usual range.",
   "read": "2026-12-05"
  },
+ "Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar.": {
+  "en": "The other 48 postal codes were not unusual. Nine of them were outside their usual range in October without being marked. Around eight of them fall outside their range in any given month, by chance.",
+  "read": "2026-12-05"
+ },
  "Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Cerca de ocho lo están en cualquier mes, por azar.": {
   "en": "The other 48 postal codes were not unusual. Nine of them were outside their usual range in October without being marked. About eight of them are marked in any given month, by chance.",
+  "read": "2026-12-05"
+ },
+ "Los otros 48 códigos postales no fueron inusuales. Uno de ellos estuvo fuera de su rango habitual en octubre sin quedar marcado. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar.": {
+  "en": "The other 48 postal codes were not unusual. One of them was outside its usual range in October without being marked. Around eight of them fall outside their range in any given month, by chance.",
   "read": "2026-12-05"
  },
  "Los otros 48 códigos postales no fueron inusuales. Uno de ellos estuvo fuera de su rango habitual en octubre sin quedar marcado. Cerca de ocho lo están en cualquier mes, por azar.": {
@@ -4067,6 +4147,10 @@
   "en": "Loud music",
   "read": "2026-12-05"
  },
+ "Ninguno de estos está marcado. Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos.": {
+  "en": "None of these are marked. Around eight postal codes fall outside their usual range in any given month by chance. A postal code is only marked when it is significantly outside its range for two consecutive months.",
+  "read": "2026-12-05"
+ },
  "Ninguno de estos está marcado. Cerca de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos.": {
   "en": "None of these are marked. Approximately eight postal codes fall outside their usual range in any given month by chance. A postal code is only marked when it is significantly outside its range for two consecutive months.",
   "read": "2026-12-05"
@@ -4121,6 +4205,10 @@
  },
  "Oficina del Censo de EE. UU.": {
   "en": "U.S. Census Bureau",
+  "read": "2026-12-05"
+ },
+ "Oficina del Censo de los Estados Unidos": {
+  "en": "United States Census Bureau",
   "read": "2026-12-05"
  },
  "Para saber más": {
@@ -4411,6 +4499,10 @@
   "en": "Saint Anthony",
   "read": "2026-12-05"
  },
+ "San Antonio: 10,409 delitos reportados en octubre de 2026, por debajo de su rango habitual de 11,022 a 12,093 por segundo mes seguido": {
+  "en": "San Antonio: 10,409 crimes reported in October 2026, below its usual range of 11,022 to 12,093 for the second month in a row",
+  "read": "2026-12-05"
+ },
  "Secuestro o rapto": {
   "en": "Kidnapping or abduction",
   "read": "2026-12-05"
@@ -4649,6 +4741,14 @@
  },
  "allanamiento de morada": {
   "en": "breaking and entering",
+  "read": "2026-12-05"
+ },
+ "alrededor de": {
+  "en": "around",
+  "read": "2026-12-05"
+ },
+ "alrededor de dos de cada tres llamadas": {
+  "en": "about two out of every three calls",
   "read": "2026-12-05"
  },
  "altercado": {
@@ -5143,6 +5243,10 @@
   "en": "below its usual number of 4 per second month",
   "read": "2026-12-05"
  },
+ "por debajo de su número habitual de 4 por segundo mes seguido": {
+  "en": "below its usual number of 4 for the second month in a row",
+  "read": "2026-12-05"
+ },
  "por debajo de su rango habitual": {
   "en": "below its usual range",
   "read": "2026-12-05"
@@ -5153,6 +5257,10 @@
  },
  "por debajo de su rango habitual de 310 a 398 por segundo mes": {
   "en": "below its usual range of 310 to 398 per second month",
+  "read": "2026-12-05"
+ },
+ "por debajo de su rango habitual de 310 a 398 por segundo mes seguido": {
+  "en": "below its usual range of 310 to 398 for the second month in a row",
   "read": "2026-12-05"
  },
  "por día": {
@@ -5167,6 +5275,10 @@
   "en": "above its usual number of 4 per second month",
   "read": "2026-12-05"
  },
+ "por encima de su número habitual de 4 por segundo mes seguido": {
+  "en": "above its usual number of 4 for the second month in a row",
+  "read": "2026-12-05"
+ },
  "por encima de su rango habitual": {
   "en": "above its usual range",
   "read": "2026-12-05"
@@ -5179,12 +5291,28 @@
   "en": "above its usual range of 310 to 398 per second month",
   "read": "2026-12-05"
  },
+ "por encima de su rango habitual de 310 a 398 por segundo mes seguido": {
+  "en": "above its usual range of 310 to 398 for the second month in a row",
+  "read": "2026-12-05"
+ },
  "por segundo mes": {
   "en": "for the second month",
   "read": "2026-12-05"
  },
+ "por segundo mes consecutivo": {
+  "en": "for the second consecutive month",
+  "read": "2026-12-05"
+ },
  "por segundo mes donde habitualmente no hay": {
   "en": "for the second month in a place where there usually isn't",
+  "read": "2026-12-05"
+ },
+ "por segundo mes seguido": {
+  "en": "for the second month in a row",
+  "read": "2026-12-05"
+ },
+ "por segundo mes seguido donde habitualmente no hay": {
+  "en": "for the second month in a row where there usually are no",
   "read": "2026-12-05"
  },
  "por un margen amplio": {
