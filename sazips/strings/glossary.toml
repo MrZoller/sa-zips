@@ -423,15 +423,15 @@ use = "La extracción de diciembre difiere de 12 cifras publicadas aquí, de sep
 open = true
 en = "flag line: two standard deviations from the average, which a month must be past to count toward a flag"
 term = "flag line"
+es = "límite para marcar"
+use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo del límite para marcar de 7.9."
+differs = "\"Límite para marcar\" is the limit for flagging: it says what the line does, and came back as \"threshold for marking\". \"Línea de marca\" is nearer the English and came back as \"brand line\", because \"marca\" is also a brand. \"Línea de marcado\" came back as \"marking line\" and \"target line\"."
+[[choice.other]]
 es = "línea de marca"
 use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marca de 7.9."
-differs = "\"Línea de marca\" is the line of the flag, from \"marcado\". \"Marca\" is also a brand. \"Línea de marcado\" is the line of flagging, a little longer. \"Límite para marcar\" is the limit for flagging, and says what the line does."
 [[choice.other]]
 es = "línea de marcado"
 use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9."
-[[choice.other]]
-es = "límite para marcar"
-use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá del límite para marcar de 7.9."
 
 [[choice]]
 open = true
@@ -1437,8 +1437,9 @@ gloss = "download"
 
 [[group.term]]
 en = "flag line"
-es = "línea de marca"
-gloss = "line of the flag"
+es = "límite para marcar"
+gloss = "limit for flagging"
+tried = ["línea de marca"]
 
 [[group.term]]
 en = "a verdict, in the corrections log"
@@ -1514,12 +1515,13 @@ use = "Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienes
 en = "an entry, of the corrections log"
 es = "entrada"
 gloss = "entry"
-use = "Cada descarga recibe una entrada que dice cuántas cifras se movieron."
+use = "Las entradas no se editan ni se quitan."
 
 [[group.term]]
 en = "Correction, City revision, Rule change"
-es = "Corrección, Revisión de la ciudad, Cambio de regla"
-gloss = "Correction, Revision by the city, Change of rule"
+es = "Corrección, Cambio de la ciudad, Cambio de regla"
+gloss = "Correction, Change by the city, Change of rule"
+tried = ["Corrección, Revisión de la ciudad, Cambio de regla"]
 
 [[group.term]]
 en = "Published, Now, Before"
@@ -1545,8 +1547,8 @@ gloss = "software developer"
 
 [[group.term]]
 en = "Get in touch"
-es = "Para comunicarse"
-gloss = "To get in contact"
+es = "Contacto"
+gloss = "Contact"
 
 [[group.term]]
 en = "reuse with credit"

@@ -400,6 +400,54 @@ class WhatIsReadBack(unittest.TestCase):
         self.assertEqual(ways("receipt.types.named.feminine_plural")[1][1:], ("Las infracciones de armas estuvieron por debajo de su rango habitual en octubre.",
                                                                               "Weapons violations were below their usual range in October."))
 
+    def test_a_line_of_the_corrections_log_is_said_by_the_sites_own_code_of_a_made_up_pull(self):
+        """No pull is pinned yet, so each line is said of a made-up one. The made-up pull must be one the log says that line of."""
+        english = sentences.Words.load("en")
+        lines = [key for key, _ in spanish.strings(real()[1]) if key.startswith("corrections.city.") and key != "corrections.city.verdict"]
+        self.assertEqual(len(lines), 12)
+        for key in lines:
+            said = sentences.correction(english, spanish.a_pull(key))
+            self.assertEqual(said[key.rpartition(".")[2].partition("_")[0]].key, key)
+        ways = lambda key: [(text.how, text.spanish, text.english) for text in of(key)]
+        self.assertEqual(ways("corrections.city.text"), [(spanish.MADE_UP, "La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre.",
+                                                         "The December pull differs from 12 figures published here, for September and October.")])
+        self.assertEqual(ways("corrections.city.text_span")[0][1:], ("La descarga de diciembre difiere de 12 cifras publicadas aquí, en cinco meses de junio de 2026 a "
+                                                                     "octubre de 2026.",
+                                                                     "The December pull differs from 12 figures published here, in five months from June 2026 to "
+                                                                     "October 2026."))
+        self.assertEqual(ways("corrections.city.headline_none"), [(spanish.ALONE, "Ninguna cifra publicada cambió", "No published figure changed")])
+        self.assertEqual(ways("corrections.city.others")[0][1:], ("Tipos de delito, tipos de llamada y esperas.", "Types of offense, kinds of call and waits."))
+        self.assertEqual(ways("corrections.city.verdicts")[0][1:], ("Dos lecturas cambiaron", "Two verdicts changed"))     # the count opens the line: the code gives it a capital
+        self.assertEqual(ways("corrections.city.verdict")[0][1:], ("Delitos reportados, agosto de 2026", "Reported crime, August 2026"))
+        self.assertEqual(ways("corrections.city.data_one")[0][1:], ("El único cambio, como archivo de datos", "The 1 change, as a data file"))
+        with mock.patch.object(spanish, "a_pull", return_value=spanish.a_pull("corrections.city.text_none")), self.assertRaisesRegex(ValueError, "is said as"):
+            spanish.of_the_log(english, "corrections.city.text")       # a made-up pull the log says another line of is refused
+
+    def test_how_to_cite_a_page_is_said_by_the_sites_own_code(self):
+        english = real()[1]
+        self.assertEqual(sorted(spanish.CITED), sorted(key.removeprefix("data.cite.") for key, _ in spanish.strings(english) if key.startswith("data.cite.")))
+        (kind,) = of("data.cite.receipt.kind")
+        self.assertEqual(kind.spanish, "SA Zips, código postal 78216, llamadas policiales, Pelea, octubre de 2026, https://sazips.com/78216/2026-10/calls/fight. "
+                                       "Datos: SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY.")
+        self.assertEqual(kind.english, "SA Zips, zip 78216, police calls, Fight, October 2026, https://sazips.com/78216/2026-10/calls/fight. Data: SAPD Calls for "
+                                       "Service, Open Data SA, City of San Antonio, CC BY.")
+        (about,) = of("data.cite.about")
+        self.assertEqual(about.spanish, "SA Zips, Acerca de, octubre de 2026, https://sazips.com/about.")
+        (cite,) = of("ui.copy.cite")                            # and under its label, as a copy as text carries it
+        self.assertTrue(cite.spanish.startswith("Cómo citar: SA Zips, métodos, octubre de 2026, https://sazips.com/methods. Datos: "))
+
+    def test_a_copys_marks_are_read_with_a_pages_own_lines_between_them(self):
+        only = lambda key: of(key)[0].spanish
+        self.assertEqual(only("ui.copy.verdict"), "78201: Delitos reportados, agosto de 2026. Publicado 336, Dentro de su rango habitual, habitual de 290 a 360. "
+                                                  "Ahora 286, Por debajo de su rango habitual, habitual de 290 a 360.")
+        self.assertEqual(only("ui.copy.counted"), "82 delitos. Rango habitual de 22 a 62.")
+        self.assertEqual(only("ui.copy.counted_few"), "3 delitos (habitual de 1 a 9).")
+        self.assertEqual(only("ui.copy.where"), "78235, zona de patrullaje Sur")
+        self.assertEqual(only("ui.copy.question"), "1. ¿Es este un sitio oficial de la ciudad o de la policía?")
+        self.assertEqual(only("ui.index.pattern"), "- `{month}/zips`: La lista de todos los códigos postales de un mes")
+        self.assertTrue(only("ui.index.parts").startswith("En una dirección, {month} es un año y un mes, como 2026-10 para octubre de 2026. {zip} son"))
+        self.assertEqual(only("ui.about.touch.write"), "Escriba a contact@sazips.com.")
+
     def test_an_hour_is_read_as_an_axis_writes_it_and_as_a_sentence_says_it(self):
         self.assertEqual([(text.spanish, text.english) for text in of("hours.names[13]")], [("1 p.m.", "1 pm")])
         alone, inside = of("brief.hours.said[13]")

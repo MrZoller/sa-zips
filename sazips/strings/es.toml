@@ -1127,15 +1127,15 @@ copied = "Copiado"
 # English log says "verdict": the front page says a flag is "no un veredicto", and the log must not say it is one.
 
 [methods.data]
-offenses = "El archivo SAPD Offenses de la ciudad. Una fila es un delito listado en un reporte policial. Contiene {offenses} delitos desde {first}."
-calls = "El archivo SAPD Calls for Service de la ciudad. Una fila es una llamada. Contiene {calls} millones de llamadas desde {first}."
+offenses = "El archivo SAPD Offenses de la ciudad. Una fila es un delito listado en un reporte policial. Contiene {offenses} delitos, de {first} en adelante."
+calls = "El archivo SAPD Calls for Service de la ciudad. Una fila es una llamada. Contiene {calls} millones de llamadas, de {first} en adelante."
 
 [methods.counted]
 zip = "El código postal es la única ubicación en los archivos de datos de la ciudad. En este sitio no hay direcciones, ni nada sobre ninguna persona. Alrededor de {no_zip} de cada 100 llamadas no indican un código postal, y solo entran en el total de la ciudad."
 
 [methods.judged]
 outside = "Fuera del rango este mes, pero no por un margen amplio dos meses seguidos. No está marcado. Alrededor de {by_chance} de {judged} códigos postales quedan aquí cada mes por azar."
-few = "El código postal tiene en promedio menos de {minimum} al mes de lo que se cuenta, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes así de lejos menos de 1 vez en {chance}. Si no, el resumen muestra el total y el rango habitual, sin etiqueta."
+few = "El código postal tiene en promedio menos de {minimum} al mes de lo que se cuenta, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en {chance}. Si no, el resumen muestra el total y el rango habitual, sin etiqueta."
 examples = "Dos ejemplos de {month}"
 one_example = "Un ejemplo de {month}"
 why = "Un mes fuera del rango pasa a menudo por azar. Dos seguidos, rara vez: alrededor de un código postal cada {months} meses."
@@ -1143,16 +1143,17 @@ percent = "Un cambio se da como porcentaje solo cuando el número anterior fue d
 front = "La portada toma en cuenta solo los códigos postales que se evalúan por sus delitos reportados, {judged} hoy. Cualquier página señala como máximo {callouts} cosas."
 dates = "Cada página da el último día que cubren sus registros y el día en que se obtuvieron. Los archivos de datos de la ciudad comienzan en {first}, así que {first_judged} es el primer mes que se puede evaluar."
 
-# The line a month must be past to count toward a flag: two standard deviations from the average.
+# The limit a month must be past to count toward a flag: two standard deviations from the average. "Línea de marca"
+# came back as "brand line".
 [methods.example]
-line = "Línea de marca, {line}"
+line = "Límite para marcar, {line}"
 usual = "Rango habitual, de {low} a {high}"
 both = "{last_month} {last}, {month} {this}"
 one = "{month} {rate}"
-low = "Los 12 meses anteriores a {last_month} fueron de {low} a {high} delitos por día, con un promedio de {average}. Dos desviaciones estándar por debajo de ese promedio es {line}. En {last_month} hubo {last} por día y en {month}, {this}. Los dos pasan la línea, así que el código postal queda marcado."
-below = "En {month} hubo {this} delitos por día, por debajo del rango habitual de {low} a {high} y más allá de la línea de marca de {line}. En {last_month} hubo {last}, dentro del rango. Eso es un mes, no dos, así que no queda marcado."
-high = "Los 12 meses anteriores a {last_month} fueron de {low} a {high} delitos por día, con un promedio de {average}. Dos desviaciones estándar por encima de ese promedio es {line}. En {last_month} hubo {last} por día y en {month}, {this}. Los dos pasan la línea, así que el código postal queda marcado."
-above = "En {month} hubo {this} delitos por día, por encima del rango habitual de {low} a {high} y más allá de la línea de marca de {line}. En {last_month} hubo {last}, dentro del rango. Eso es un mes, no dos, así que no queda marcado."
+low = "Los 12 meses anteriores a {last_month} fueron de {low} a {high} delitos por día, con un promedio de {average}. Dos desviaciones estándar por debajo de ese promedio es {line}. En {last_month} hubo {last} por día y en {month}, {this}. Los dos pasan el límite, así que el código postal queda marcado."
+below = "En {month} hubo {this} delitos por día, por debajo del rango habitual de {low} a {high} y también por debajo del límite para marcar de {line}. En {last_month} hubo {last}, dentro del rango. Eso es un mes, no dos, así que no queda marcado."
+high = "Los 12 meses anteriores a {last_month} fueron de {low} a {high} delitos por día, con un promedio de {average}. Dos desviaciones estándar por encima de ese promedio es {line}. En {last_month} hubo {last} por día y en {month}, {this}. Los dos pasan el límite, así que el código postal queda marcado."
+above = "En {month} hubo {this} delitos por día, por encima del rango habitual de {low} a {high} y también por encima del límite para marcar de {line}. En {last_month} hubo {last}, dentro del rango. Eso es un mes, no dos, así que no queda marcado."
 
 [methods.waits]
 left = "Las llamadas sin una llegada registrada, alrededor de 1 de cada {no_arrival}, no tienen una espera que medir. Las esperas de menos de cuatro segundos, alrededor de {by_officer} de cada 10, son llamadas que inició un oficial, y la ciudad también las deja fuera. Cada resumen dice cuántas llamadas tienen una espera registrada. Las esperas aparecen cuando un código postal tiene {needed} llamadas con una espera registrada en los últimos 12 meses, y para una hora del día cuando tiene {hourly}."
@@ -1207,7 +1208,7 @@ city = "SA Zips, toda la ciudad, delitos reportados, {month}, {address}. Datos: 
 [ui.methods]
 title = "Métodos | SA Zips"
 kicker = "Métodos"
-headline = "Cómo cuenta, compara y marca SA Zips."
+headline = "Cómo SA Zips cuenta, compara y decide qué marcar."
 lead = "Las mismas reglas se aplican a cada código postal, cada mes. Aquí están completas."
 on_this_page = "En esta página"
 says = "SA Zips dice"
@@ -1246,7 +1247,7 @@ text = "Un reporte policial puede listar varios delitos. En el conteo de SA Zips
 
 [ui.methods.counted.calls]
 term = "Las llamadas no son delitos"
-text = "Una llamada de servicio no es un delito. Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar. Las llamadas y los delitos reportados se mantienen separados en cada página."
+text = "Una llamada de servicio no es un delito. Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar. Los delitos reportados y las llamadas se mantienen separados en cada página."
 
 # The words in quotes are a brief's own count of the city's "Rape": the name's approved form.
 [ui.methods.counted.reporting]
@@ -1309,7 +1310,7 @@ text = "La mediana. La mitad de las llamadas esperó menos, y la mitad esperó m
 
 [ui.methods.waits.emergency]
 term = "Llamadas de emergencia"
-text = "El archivo de la ciudad clasifica cada llamada como de emergencia o no de emergencia. Las llamadas de emergencia son poco frecuentes en un solo código postal, así que reciben una espera típica y un conteo, y nada más detallado. La cifra de la ciudad sale de todas sus llamadas con una espera registrada juntas, no de promediar los códigos postales."
+text = "El archivo de la ciudad clasifica cada llamada como de emergencia o no de emergencia. Las llamadas de emergencia son poco frecuentes en un solo código postal, así que reciben una espera típica y un conteo, y nada más detallado. La espera típica de la ciudad se calcula con todas las llamadas de la ciudad que tienen una espera registrada, no promediando las de los códigos postales."
 
 [ui.methods.outcomes]
 heading = "Cómo terminan las llamadas"
@@ -1345,7 +1346,7 @@ text = "La policía de los campus y fuerzas similares llevan sus propios registr
 heading = "Límites conocidos"
 
 [ui.methods.limits.reported]
-term = "Reportado, no probado"
+term = "Reportado, no demostrado"
 text = "Un reporte de delito registra un posible delito tal como se escribió por primera vez. No es una condena, y el delito que nadie reporta no entra en el conteo."
 
 [ui.methods.limits.fbi]
@@ -1353,12 +1354,12 @@ term = "No son los totales del FBI"
 text = "Estos totales difieren de los conteos oficiales que la policía de San Antonio envía al FBI."
 
 [ui.methods.limits.change]
-term = "Los meses recientes cambian"
+term = "Los meses recientes pueden cambiar"
 text = "La ciudad puede cambiar cualquier mes en cualquier momento. Cuando cambia una cifra ya publicada aquí, el cambio va al historial de correcciones."
 
 [ui.methods.limits.places]
 term = "Hospitales y subestaciones"
-text = "Muchos reportes se toman en hospitales y subestaciones de policía. Un código postal que tiene uno puede mostrar reportes de cosas que pasaron en otro lugar."
+text = "Muchos reportes se toman en hospitales y subestaciones de policía. Un código postal donde hay un hospital o una subestación puede mostrar reportes de cosas que pasaron en otro lugar."
 
 [ui.methods.names]
 heading = "Nombres sencillos"
@@ -1368,7 +1369,7 @@ calls = "Llamadas"
 
 [ui.methods.check]
 heading = "Compruébelo usted mismo"
-text = "Cada número marcado tiene un comprobante. Muestra los meses detrás del número, la regla que lo marcó y un enlace a los mismos registros en el sitio de la ciudad."
+text = "Cada número marcado tiene un comprobante. Muestra los meses de los que sale el número, la regla que lo marcó y un enlace a los mismos registros en el sitio de la ciudad."
 receipt = "Ver un comprobante"
 code = "El código"
 corrections = "Historial de correcciones"
@@ -1414,11 +1415,11 @@ link = "Métodos"
 
 [ui.questions.check]
 question = "¿Cómo puedo comprobar un número por mi cuenta?"
-answer = "Cada número que es inusualmente alto o bajo tiene un enlace \"Cómo lo sabemos\". Abre un comprobante con los meses detrás del número, qué se incluyó en el conteo y un enlace a los mismos registros en el sitio de la ciudad. Para los demás, la página de cada código postal tiene botones que abren los registros del mes en el sitio de la ciudad."
+answer = "Cada número que es inusualmente alto o bajo tiene un enlace \"Cómo lo sabemos\". Abre un comprobante con los meses de los que sale el número, qué se incluyó en el conteo y un enlace a los mismos registros en el sitio de la ciudad. Para los demás, la página de cada código postal tiene botones que abren los registros del mes en el sitio de la ciudad."
 
 [ui.questions.more]
 question = "¿Dónde puedo obtener más detalle, reportar un error o sugerir algo?"
-answer = "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página indica cómo llegar a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio."
+answer = "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página remite a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio."
 link = "Police Response Dashboard"
 
 [ui.questions.foot]
@@ -1431,7 +1432,7 @@ source = "Independiente, y no es un ranking. Sin afiliación con la Ciudad de Sa
 title = "Correcciones | SA Zips"
 kicker = "Correcciones"
 headline = "Lo que cambió después de publicarse."
-lead = "Lo más nuevo primero. Ningún número publicado cambia sin una línea aquí."
+lead = "Lo más nuevo primero. Ninguna cifra publicada cambia sin una línea aquí."
 empty = "Todavía no hay entradas. Nada de lo publicado aquí ha cambiado."
 
 [ui.corrections.entry]
@@ -1449,26 +1450,26 @@ reports = "reportes policiales"
 offense_groups = "la clase que la ciudad da a un tipo de delito"
 call_kinds = "tipos de llamada"
 areas = "zonas de patrullaje"
-waits = "esperas"
+waits = "tiempos de espera"
 outcomes = "cómo terminaron las llamadas"
 starts = "quién inició una llamada"
 
 [ui.corrections.rechecked]
-heading = "Cada mes se vuelve a revisar"
+heading = "Todos los meses publicados se vuelven a revisar"
 text = "Cada descarga mensual se compara con todas las cifras publicadas aquí, tanto de los meses anteriores como de los nuevos. Se lista todo lo que cambió."
 
 [ui.corrections.kinds]
 heading = "Tres tipos de entrada"
 correction = { term = "Corrección", text = "SA Zips se equivocó en algo y lo corrigió." }
-city = { term = "Revisión de la ciudad", text = "La ciudad cambió sus registros después de que SA Zips los publicó." }
-rule = { term = "Cambio de regla", text = "Cambió una regla de la página de métodos." }
+city = { term = "Cambio de la ciudad", text = "La ciudad cambió sus registros después de que SA Zips los publicó." }
+rule = { term = "Cambio de regla", text = "Una regla de la página de métodos cambió." }
 
 [ui.corrections.works]
 heading = "Cómo funciona este historial"
 pull = { term = "Después de cada descarga mensual", text = "SA Zips compara los archivos de datos de la ciudad con su última copia fechada, para cada mes que ha publicado. Cada descarga recibe una entrada que dice cuántas cifras se movieron, con la lista completa en un archivo de datos. Una cifra es el conteo de un código postal en un mes, de delitos reportados o de llamadas." }
 verdict = { term = "Cuando cambia una lectura", text = "Recibe su propia línea, con el número de antes y el de después." }
 erased = { term = "Nada se borra", text = "Las entradas no se editan ni se quitan. Si una entrada está mal, una entrada nueva la corrige." }
-problem = { term = "Si usted ve un problema", text = "Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante indica cómo llegar a la ciudad, que es la que los lleva." }
+problem = { term = "Si usted ve un problema", text = "Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante remite a la ciudad, que es la que lleva esos registros." }
 receipt = "Ver un comprobante"
 methods = "Métodos"
 
@@ -1512,15 +1513,15 @@ term = "Abierto"
 text = "Las reglas y el código son públicos, así que cualquiera puede volver a calcular los números."
 
 [ui.about.touch]
-heading = "Para comunicarse"
+heading = "Contacto"
 write = "Escriba a {address}."
 ideas = "Las ideas para hacer esto más útil son bienvenidas. Hay tres cosas que no se agregarán: rankings de códigos postales, direcciones de calles y mapas de incidentes individuales."
 reply = "Una respuesta puede tardar. Este es el proyecto de una sola persona."
 
 [ui.about.wrong]
 heading = "Si un número parece estar mal"
-use = "Use el enlace \"Reportar un problema\" del comprobante de ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice."
-log = "Cada corrección va a un historial de correcciones público, junto a las notas sobre las cifras que la ciudad ha revisado."
+use = "Use el enlace \"Reportar un problema\" del comprobante de esa cifra. Ya trae escritos el código postal, el mes y lo que el comprobante dice."
+log = "Cada corrección va a un historial de correcciones público, junto a las notas sobre las cifras que la ciudad ha cambiado."
 link = "Historial de correcciones"
 
 [ui.about.wrong.math]
@@ -1529,7 +1530,7 @@ text = "Se corrigen, y la corrección queda registrada."
 
 [ui.about.wrong.city]
 term = "Si los datos de la ciudad están mal"
-text = "La página indica cómo llegar a la ciudad, que es la que lleva los registros."
+text = "La página remite a la ciudad, que es la que lleva los registros."
 
 [ui.about.foot]
 current = "Qué tan actual es esto"
@@ -1539,7 +1540,7 @@ source = "Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. F
 
 [ui.index]
 summary = "SA Zips convierte los datos policiales públicos de San Antonio en un resumen mensual sencillo para cada código postal."
-addresses = "Direcciones"
+addresses = "Direcciones de las páginas"
 copies = "Cada página tiene una copia en texto en su dirección terminada en .txt. Una portada, una lista de todos los códigos postales, un resumen y un comprobante tienen además un archivo de datos, en la dirección terminada en .json."
 parts = "En una dirección, {month} es un año y un mes, como {example} para {said}. {zip} son los cinco dígitos de un código postal. {kind} es el nombre que la ciudad da a un tipo de llamada, en minúsculas y con guiones."
 span = "El primer mes es {first} y el más nuevo es {newest}."
@@ -1556,10 +1557,10 @@ link = "- [{title}]({address})"
 front = "La portada de un mes"
 zips = "La lista de todos los códigos postales de un mes"
 brief = "El resumen de un código postal en un mes"
-receipt = "El comprobante de los delitos reportados de un código postal"
-calls = "El comprobante de las llamadas policiales de un código postal"
-kind = "El comprobante de un tipo de llamada en un código postal"
-city = "El comprobante de los delitos reportados de toda la ciudad"
+receipt = "El comprobante sobre los delitos reportados de un código postal"
+calls = "El comprobante sobre las llamadas policiales de un código postal"
+kind = "El comprobante sobre un tipo de llamada en un código postal"
+city = "El comprobante sobre los delitos reportados de toda la ciudad"
 
 # ---------------------------------------------------------------- the copy as plain text of a page
 
@@ -1644,6 +1645,36 @@ corrections = "SA Zips · historial de correcciones"
 "receipt.calls.mind.high" = ["Más llamadas pueden significar que pasan más cosas, que más gente llama, o que la policía hace más detenciones y patrullajes. Estas cifras no pueden decir cuál."]
 "receipt.city.report_mail.zip" = ["Para: toda la ciudad"]
 "receipt.text.title" = ["SA Zips · comprobante del código postal 78216 · octubre de 2026"]
+"ui.methods.headline" = ["Cómo cuenta, compara y marca SA Zips.",
+    "Cómo SA Zips cuenta, compara y marca un código postal."]
+"ui.methods.counted.calls.text" = ["Una llamada de servicio no es un delito. Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar. Las llamadas y los delitos reportados se mantienen separados en cada página."]
+"ui.methods.waits.emergency.text" = ["El archivo de la ciudad clasifica cada llamada como de emergencia o no de emergencia. Las llamadas de emergencia son poco frecuentes en un solo código postal, así que reciben una espera típica y un conteo, y nada más detallado. La cifra de la ciudad sale de todas sus llamadas con una espera registrada juntas, no de promediar los códigos postales."]
+"ui.methods.limits.reported.term" = ["Reportado, no probado",
+    "Reportado, no comprobado"]
+"ui.methods.limits.change.term" = ["Los meses recientes cambian"]
+"ui.methods.limits.places.text" = ["Muchos reportes se toman en hospitales y subestaciones de policía. Un código postal que tiene uno puede mostrar reportes de cosas que pasaron en otro lugar."]
+"ui.methods.check.text" = ["Cada número marcado tiene un comprobante. Muestra los meses detrás del número, la regla que lo marcó y un enlace a los mismos registros en el sitio de la ciudad."]
+"ui.questions.check.answer" = ["Cada número que es inusualmente alto o bajo tiene un enlace \"Cómo lo sabemos\". Abre un comprobante con los meses detrás del número, qué se incluyó en el conteo y un enlace a los mismos registros en el sitio de la ciudad. Para los demás, la página de cada código postal tiene botones que abren los registros del mes en el sitio de la ciudad."]
+"ui.corrections.lead" = ["Lo más nuevo primero. Ningún número publicado cambia sin una línea aquí."]
+"ui.corrections.entry.tables.waits" = ["esperas"]
+"ui.corrections.rechecked.heading" = ["Cada mes se vuelve a revisar"]
+"ui.corrections.kinds.city.term" = ["Revisión de la ciudad"]
+"ui.about.wrong.log" = ["Cada corrección va a un historial de correcciones público, junto a las notas sobre las cifras que la ciudad ha revisado."]
+"ui.corrections.kinds.rule.text" = ["Cambió una regla de la página de métodos."]
+"ui.corrections.works.problem.text" = ["Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante indica cómo llegar a la ciudad, que es la que los lleva."]
+"ui.questions.more.answer" = ["La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página indica cómo llegar a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio."]
+"ui.about.wrong.city.text" = ["La página indica cómo llegar a la ciudad, que es la que lleva los registros."]
+"ui.about.wrong.use" = ["Use el enlace \"Reportar un problema\" del comprobante de ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice."]
+"ui.index.addresses" = ["Direcciones"]
+"ui.index.page.receipt" = ["El comprobante de los delitos reportados de un código postal"]
+"ui.index.page.calls" = ["El comprobante de las llamadas policiales de un código postal"]
+"ui.index.page.kind" = ["El comprobante de un tipo de llamada en un código postal"]
+"ui.index.page.city" = ["El comprobante de los delitos reportados de toda la ciudad"]
+"methods.data.offenses" = ["El archivo SAPD Offenses de la ciudad. Una fila es un delito listado en un reporte policial. Contiene 559,843 delitos desde enero de 2023."]
+"methods.judged.few" = ["El código postal tiene en promedio menos de 30 al mes de lo que se cuenta, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes así de lejos menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta."]
+"methods.example.line" = ["Línea de marca, 9.9"]
+"methods.example.below" = ["En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y más allá de la línea de marca de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado."]
+"methods.example.above" = ["En abril hubo 10.6 delitos por día, por encima del rango habitual de 8.0 a 9.8 y más allá de la línea de marca de 9.9. En marzo hubo 9.6, dentro del rango. Eso es un mes, no dos, así que no queda marcado."]
 
 
 # Types of offense. `said` is the name inside a sentence, where it is not the label in lower case: an offense that can
