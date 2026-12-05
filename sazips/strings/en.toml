@@ -110,11 +110,13 @@ high = "Citywide there were {count} offenses reported, unusually high against a 
 low = "Citywide there were {count} offenses reported, unusually low against a usual {low} to {high}."
 
 # Said once, after the city line, when the city is outside its usual range and
-# at least one zip is flagged. It changes no zip's flag.
+# at least one zip is flagged. It changes no zip's flag. When exactly one of several moved with the city it has a
+# form of its own, because "One of the three flagged zips were low" is not English. Added December 5, 2026.
 [front.with_city.low]
 one = "The one flagged zip was low along with the city."
 both = "Both flagged zips were low along with the city."
 all = "All {flagged} flagged zips were low along with the city."
+one_of = "One of the {flagged} flagged zips was low along with the city."
 some = "{With} of the {flagged} flagged zips were low along with the city."
 none = "None of the flagged zips was low along with the city."
 
@@ -122,6 +124,7 @@ none = "None of the flagged zips was low along with the city."
 one = "The one flagged zip was high along with the city."
 both = "Both flagged zips were high along with the city."
 all = "All {flagged} flagged zips were high along with the city."
+one_of = "One of the {flagged} flagged zips was high along with the city."
 some = "{With} of the {flagged} flagged zips were high along with the city."
 none = "None of the flagged zips was high along with the city."
 

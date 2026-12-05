@@ -7,7 +7,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
 - The receipt for a zip's calls, and the one for each flagged kind of call, are run for those two zips as well. Other zips need sentences of theirs that these two do not: the spec says how often ("The receipt for a zip's calls", "The receipt for a kind of call").
-- 252 of the 354 sentences have been needed so far. The rest are marked "not needed yet".
+- 252 of the 356 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -83,7 +83,13 @@ November 2025: Both flagged zips were low along with the city.
 
 January 2026: All five flagged zips were low along with the city.
 
-**The city is on the low side of its range, and some of the flagged zips are unusually low, not all.** `front.with_city.low.some`
+**The city is on the low side of its range, and exactly one of several flagged zips is unusually low too.** `front.with_city.low.one_of`
+
+> One of the {flagged} flagged zips was low along with the city.
+
+Not needed yet.
+
+**The city is on the low side of its range, and two or more of the flagged zips are unusually low, not all.** `front.with_city.low.some`
 
 > {With} of the {flagged} flagged zips were low along with the city.
 
@@ -113,7 +119,13 @@ Not needed yet.
 
 Not needed yet.
 
-**The city is on the high side of its range, and some of the flagged zips are unusually high, not all.** `front.with_city.high.some`
+**The city is on the high side of its range, and exactly one of several flagged zips is unusually high too.** `front.with_city.high.one_of`
+
+> One of the {flagged} flagged zips was high along with the city.
+
+Not needed yet.
+
+**The city is on the high side of its range, and two or more of the flagged zips are unusually high, not all.** `front.with_city.high.some`
 
 > {With} of the {flagged} flagged zips were high along with the city.
 

@@ -2,9 +2,9 @@
 
 The Spanish strings file is written a part at a time, and each part is the owner's to approve.
 
-- **The front page and the words every page shares:** approved by the owner, 2026-12-05. 246 strings.
+- **The front page and the words every page shares:** approved by the owner, 2026-12-05. 248 strings.
 
-**Read back.** 320 of the 320 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
+**Read back.** 322 of the 322 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -260,6 +260,7 @@ How to read a row:
 | `one`, example: January 2025 | The one flagged zip was low along with the city. | El único código postal marcado estuvo bajo junto con la ciudad. | "The only postal code marked was low, along with the city." |
 | `both`, example: November 2025 | Both flagged zips were low along with the city. | Los dos códigos postales marcados estuvieron bajos junto con la ciudad. | "The two marked postal codes were low along with the city." |
 | `all`, example: January 2026 | All five flagged zips were low along with the city. | Los cinco códigos postales marcados estuvieron bajos junto con la ciudad. | "The five marked postal codes were low along with the city." |
+| `one_of`, made up | One of the three flagged zips was low along with the city. | Uno de los tres códigos postales marcados estuvo bajo, junto con la ciudad. | "One of the three marked postal codes was low, along with the city." |
 | `some`, made up | Two of the three flagged zips were low along with the city. | Dos de los tres códigos postales marcados estuvieron bajos junto con la ciudad. | "Two of the three marked postal codes were low along with the city." |
 | `none`, as it is | None of the flagged zips was low along with the city. | Ninguno de los códigos postales marcados estuvo bajo junto con la ciudad. | "None of the marked postal codes were low along with the city." |
 
@@ -270,6 +271,7 @@ How to read a row:
 | `one`, as it is | The one flagged zip was high along with the city. | El único código postal marcado estuvo alto junto con la ciudad. | "The only marked postal code was high along with the city." |
 | `both`, as it is | Both flagged zips were high along with the city. | Los dos códigos postales marcados estuvieron altos junto con la ciudad. | "The two marked postal codes were high along with the city." |
 | `all`, made up | All three flagged zips were high along with the city. | Los tres códigos postales marcados estuvieron altos junto con la ciudad. | "The three marked postal codes were high along with the city." |
+| `one_of`, made up | One of the three flagged zips was high along with the city. | Uno de los tres códigos postales marcados estuvo alto, junto con la ciudad. | "One of the three marked postal codes was high, along with the city." |
 | `some`, made up | Two of the three flagged zips were high along with the city. | Dos de los tres códigos postales marcados estuvieron altos junto con la ciudad. | "Two of the three marked postal codes were high along with the city." |
 | `none`, as it is | None of the flagged zips was high along with the city. | Ninguno de los códigos postales marcados estuvo alto junto con la ciudad. | "None of the marked postal codes were high along with the city." |
 
@@ -569,6 +571,8 @@ A sentence that did not come back meaning the same thing was changed. What was t
 | `front.zip.no_map` | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en la lista de todos los códigos postales. | "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. Its crime rate is listed for all ZIP codes." | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal se puede ver en la lista de todos los códigos postales. |
 | `front.zip.no_map` | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal está en la lista de todos los códigos postales. | "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. The number of crimes reported in that ZIP code is listed for all ZIP codes." | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal se puede ver en la lista de todos los códigos postales. |
 | `card.title.receipt` | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 per second month" | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido |
+| `front.with_city.low.one_of` | Uno de los tres códigos postales marcados estuvo bajo junto con la ciudad. | "One of the three marked postal codes was located along with the city." | Uno de los tres códigos postales marcados estuvo bajo, junto con la ciudad. |
+| `front.with_city.low.one_of` | De los tres códigos postales marcados, uno estuvo bajo junto con la ciudad. | "Of the three postal codes marked, one was under the city code." | Uno de los tres códigos postales marcados estuvo bajo, junto con la ciudad. |
 | `ui.front.bar_caption` | La franja oscura de cada barra es el rango habitual del código postal. El símbolo es octubre. | "The dark band on each bar represents the standard postal code range. The symbol is October." | En cada barra, la franja oscura es el rango habitual de ese código postal. El símbolo es octubre. |
 | `ui.front.box_all_text` | El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista, cada uno con un enlace a los registros de la ciudad. | "The October number for each postal code, its usual range, and its rating are all in one list, each with a link to the city records." | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista, cada uno con un enlace a los registros de la ciudad. |
 | `ui.front.pick` | Elija un código postal para ver su resumen completo. | "Choose a postal code to see your full summary." | Elija un código postal para ver el resumen completo. |

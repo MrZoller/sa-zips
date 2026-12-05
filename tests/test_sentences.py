@@ -8,6 +8,7 @@ fails, either a string changed or the rule did. Say which.
 import unittest
 from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 
 from sazips import catalogue, counts, edition, months, outcomes, rules, sentences, waits
 
@@ -111,6 +112,28 @@ class WhenTheCityMoves(unittest.TestCase):
 
     def test_january_2025_one_flagged_zip(self):
         self.assertEqual(self.page("2025-01")["with_city"].text, "The one flagged zip was low along with the city.")
+
+    def test_how_many_flagged_zips_moved_with_the_city_picks_the_sentence(self):
+        """One of several has a form of its own. No month on record has needed it, so it is tried with a stand-in for an edition."""
+        def said(flagged, moved, side=rules.BELOW, outside=True):
+            ed = SimpleNamespace(city_outside=outside, flagged=[f"7820{n}" for n in range(flagged)], flagged_with_city=[f"7820{n}" for n in range(moved)],
+                                 city=SimpleNamespace(this=SimpleNamespace(side=side)))
+            line = sentences.with_city(WORDS, ed)
+            return line and (line.key, line.text)
+
+        self.assertEqual(said(3, 1), ("front.with_city.low.one_of", "One of the three flagged zips was low along with the city."))
+        self.assertEqual(said(2, 1), ("front.with_city.low.one_of", "One of the two flagged zips was low along with the city."))
+        self.assertEqual(said(3, 2), ("front.with_city.low.some", "Two of the three flagged zips were low along with the city."))
+        self.assertEqual(said(12, 11), ("front.with_city.low.some", "11 of the 12 flagged zips were low along with the city."))
+        self.assertEqual(said(3, 0), ("front.with_city.low.none", "None of the flagged zips was low along with the city."))
+        self.assertEqual(said(1, 1), ("front.with_city.low.one", "The one flagged zip was low along with the city."))
+        self.assertEqual(said(1, 0), ("front.with_city.low.none", "None of the flagged zips was low along with the city."))
+        self.assertEqual(said(2, 2), ("front.with_city.low.both", "Both flagged zips were low along with the city."))
+        self.assertEqual(said(3, 3), ("front.with_city.low.all", "All three flagged zips were low along with the city."))
+        self.assertEqual(said(3, 1, rules.ABOVE), ("front.with_city.high.one_of", "One of the three flagged zips was high along with the city."))
+        self.assertEqual(said(3, 2, rules.ABOVE), ("front.with_city.high.some", "Two of the three flagged zips were high along with the city."))
+        self.assertIsNone(said(3, 1, outside=False))            # the city is inside its range: nothing is said
+        self.assertIsNone(said(0, 0))                           # no zip is flagged: nothing is said
 
 
 class Brief78213(unittest.TestCase):
