@@ -6,7 +6,7 @@
 
 **Added since, and not approved:** 6 marked "proposed" below. Each is the owner's to approve.
 
-**Read back.** 307 of the 315 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 315 of the 315 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -232,7 +232,7 @@ The glossary said "por segundo mes", approved on December 4, 2026. After a range
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | llamadas con una espera registrada | not read yet | La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica. | not read yet |
+| Proposed | llamadas con una espera registrada | "calls with a recorded wait time" | La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica. | "The other hour has fewer than 50 calls with a recorded wait, too few to give a typical wait time." |
 | Other | llamadas cronometradas | "timed calls" | La otra hora tiene menos de 50 llamadas cronometradas, demasiado pocas para dar una espera típica. | "The other hour has fewer than 50 timed calls, too few to give a typical wait time." |
 
 "Llamadas con una espera registrada" says what the city has: a call whose wait is on record. "Llamadas cronometradas" is a stopwatch's word, shorter, and the one that came back as "timed calls" every time. Without "una", the longer form came back three times as "recorded calls on hold".
@@ -411,7 +411,7 @@ Added with the front page's sentences. Each is said one way wherever a sentence 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |
 | called out | se señala | is pointed out | "it is noted" |  |  |
-| timed calls | llamadas con una espera registrada | calls with a recorded wait | not read yet | Ninguna hora del día tiene las 50 llamadas con una espera registrada que se necesitan para dar una espera típica. | not read yet |
+| timed calls | llamadas con una espera registrada | calls with a recorded wait | "calls with a recorded wait time" | Ninguna hora del día tiene las 50 llamadas con una espera registrada que se necesitan para dar una espera típica. | "No time of day has the 50 calls with a recorded wait time needed to provide a typical wait time." |
 | council member | concejal | councilor | "councilor" |  |  |
 | The month in five sentences | El mes en cinco oraciones | The month in five sentences | "The month in five sentences" |  |  |
 | too few to judge, as a label | Demasiado pocos para evaluar | Too few to evaluate | "Too few to evaluate" |  |  |
@@ -420,13 +420,13 @@ Added with the front page's sentences. Each is said one way wherever a sentence 
 | furthest out of its range | más alejado de su rango | furthest from its range | "further from its range" | Los tres más alejados de su rango: 12 llamadas sobre pelea, por encima del rango habitual de 3 a 9. | "The three furthest from their range: 12 calls about fighting, above the usual range of 3 to 9." |
 | does not count as unusual | no cuenta como inusual | does not count as unusual | "does not count as unusual" | Un solo mes bajo no cuenta como inusual. | "A single low month does not count as unusual." |
 | is counted, of what a page's figures take in | entra en el conteo | enters the count | "enter the count" | Lo que pasa allí no entra en el conteo de esta página. | "What happens there is not included in this page's count." |
-| the same test applies | se aplica la misma prueba | the same test is applied | "the same test is applied" | En septiembre también estuvieron por debajo del rango, y se aplica la misma prueba. | not read yet |
+| the same test applies | se aplica la misma prueba | the same test is applied | "the same test is applied" | En septiembre también estuvieron por debajo del rango, y se aplica la misma prueba. | "In September they were also below the range, and the same test is applied." |
 | October, as the subject of a sentence | el mes de octubre | the month of October | "the month of October" | El mes de octubre quedó por debajo del rango habitual. | "October fell below the usual range." |
 | report written | reporte escrito | written report | "written report" | Dos de cada tres llamadas terminaron con un reporte escrito. | "Two out of every three calls ended with a written report." |
 | No report | Sin reporte | Without report | "No report" |  |  |
 | cancelled | cancelada | cancelled | "cancelled" | Dos de cada tres llamadas fueron canceladas. | "Two out of every three calls were cancelled." |
 | share, of calls | proporción | proportion | "proportion" | Proporción de llamadas que terminaron en un reporte escrito. | "Proportion of calls that ended in a written report." |
-| percent, as a noun | porcentaje | percentage | "percentage" | Un cambio se da como porcentaje cuando hubo 30 delitos o más el año anterior. | not read yet |
+| percent, as a noun | porcentaje | percentage | "percentage" | Un cambio se da como porcentaje cuando hubo 30 delitos o más el año anterior. | "A change is given as a percentage when there were 30 or more crimes in the previous year." |
 | a jump, a drop | un salto, una caída | a jump, a fall | "a jump, a fall" | Un reporte más se leería como un salto del 13%. | "One more report would read as a 13% jump." |
 | median | mediana | median | "median" | "Típica" significa la mediana. | ""Typical" means the median." |
 | row, of a table | fila | row | "row" | Cada tipo con 50 llamadas tiene una fila. | "Each type with 50 calls has one row." |
@@ -441,12 +441,12 @@ Added with the front page's sentences. Each is said one way wherever a sentence 
 | request for police | solicitud de policía | request for police | "police request" | Una llamada es una solicitud de policía, no un delito confirmado. | "A call is a request for police assistance, not a confirmed crime." |
 | neighborhood association | asociación de vecinos | association of neighbors | "residents' association" |  |  |
 | substation | subestación | substation | "substation" | Oficiales SAFFE, subestación Norte | "SAFFE officers, North substation" |
-| dashboard | tablero de datos | data board | not read yet | Abrir el tablero de datos de la ciudad | not read yet |
+| dashboard | tablero de datos | data board | "data dashboard" | Abrir el tablero de datos de la ciudad | "Open the city data dashboard" |
 | raw data | datos sin procesar | unprocessed data | "raw data" | Los mismos registros como datos sin procesar | "The same records as raw data" |
 | open data | datos abiertos | open data | "open data" |  |  |
 | arrest reports | reportes de arrestos | reports of arrests | "arrest reports" |  |  |
 | AI assistant | asistente de IA | AI assistant | "AI assistant" | Para un asistente de IA | "For an AI assistant" |
-| label | etiqueta | label | "label" | Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta. | not read yet |
+| label | etiqueta | label | "label" | Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta. | "For each one, the number of calls and the usual range are given, without a label." |
 | at the city, of where a link opens | en el sitio de la ciudad | on the city's site | "on the city site" | Abrir estos 3 registros en el sitio de la ciudad | "Open these 3 records on the city website" |
 
 Added with the brief's sentences. Each is said one way wherever a sentence needs it.
@@ -465,8 +465,8 @@ A word that did not come back meaning the same thing was changed. What was tried
 | a call about | 11 llamadas por pelea | "11 calls per fight" | llamada sobre | "call about" |
 | about, before a number | cerca de | "nearly" | alrededor de | "around" |
 | U.S. Census Bureau | Oficina del Censo de EE. UU. | "U.S. Census Bureau" | Oficina del Censo de los Estados Unidos | "United States Census Bureau" |
-| timed calls | llamadas con espera registrada | "calls with recorded waiting" | llamadas con una espera registrada | not read yet |
-| dashboard | tablero | "board" | tablero de datos | not read yet |
+| timed calls | llamadas con espera registrada | "calls with recorded waiting" | llamadas con una espera registrada | "calls with a recorded wait time" |
+| dashboard | tablero | "board" | tablero de datos | "data dashboard" |
 
 ## What the Spanish sentences must carry
 

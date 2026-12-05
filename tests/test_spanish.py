@@ -338,11 +338,11 @@ class WhatIsReadBack(unittest.TestCase):
 
     def test_a_briefs_sentence_not_needed_yet_is_filled_as_a_brief_fills_it(self):
         (two,) = of("brief.hours.two")
-        self.assertEqual((two.how, two.spanish), (spanish.MADE_UP, "Dos horas tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. "
-                                                                   "tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11."))
+        self.assertEqual((two.how, two.spanish), (spanish.MADE_UP, "Dos horas del día tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 "
+                                                                   "p.m. tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11."))
         self.assertEqual(two.english, "Two hours have enough calls to judge. Calls placed around 1 pm waited a typical 55 minutes, and around 4 pm 11.")
         (few,) = of("brief.hours.few.one")
-        self.assertEqual(few.spanish, "La otra hora tiene menos de 50 llamadas con espera registrada, demasiado pocas para dar una espera típica.")
+        self.assertEqual(few.spanish, "La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica.")
         (line,) = of("brief.text.type")                         # a line of the copy as text, which is fields and marks
         self.assertEqual((line.spanish, line.english), ("Hurto 82 (75)", "Theft 82 (75)"))
         (saffe,) = of("look.who.saffe")
@@ -372,8 +372,8 @@ class WhatIsReadBack(unittest.TestCase):
         self.assertEqual([(text.spanish, text.english) for text in of("hours.names[13]")], [("1 p.m.", "1 pm")])
         alone, inside = of("brief.hours.said[13]")
         self.assertEqual((alone.how, alone.spanish, alone.english), (spanish.ALONE, "la 1 p.m.", "1 pm"))
-        self.assertEqual((inside.how, inside.spanish), (spanish.FRAMED, "Solo las llamadas hechas alrededor de la 1 p.m. tienen suficientes llamadas con espera registrada "
-                                                                        "para evaluar. Tuvieron una espera típica de 55 minutos."))
+        self.assertEqual((inside.how, inside.spanish), (spanish.FRAMED, "Solo las llamadas hechas alrededor de la 1 p.m. tienen suficientes llamadas con una espera "
+                                                                        "registrada para evaluar. Tuvieron una espera típica de 55 minutos."))
         self.assertEqual(inside.english, "Only calls placed around 1 pm have enough timed calls to judge. They waited a typical 55 minutes.")
         self.assertEqual(of("brief.hours.said[14]")[0].spanish, "las 2 p.m.")
 
@@ -526,8 +526,8 @@ class TheSitesOwnCode(unittest.TestCase):
         self.assertEqual(sentences.hours(w, by_hour)[0].text, "Las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 55 minutos. "
                                                               "En las otras horas fue de 11 a 20.")
         two = {hour: by_hour[hour] if hour in (13, 16) else waits.Reading(calls=40, timed=30, by_officer=0, no_arrival=10, needed=50) for hour in range(24)}
-        self.assertEqual(sentences.hours(w, two)[0].text, "Dos horas tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. tuvieron una "
-                                                          "espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11.")
+        self.assertEqual(sentences.hours(w, two)[0].text, "Dos horas del día tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. "
+                                                          "tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11.")
         self.assertEqual(sentences.hours(english, two)[0].text, "Two hours have enough calls to judge. Calls placed around 1 pm waited a typical 55 minutes, and around 4 pm 11.")
 
     def test_an_offense_with_no_form_for_a_sentence_is_said_as_its_label(self):
