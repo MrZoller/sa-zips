@@ -125,6 +125,72 @@ differs = "\"Código ZIP\" is the Postal Service's own Spanish and is shorter. \
 es = "código ZIP"
 use = "Buscar un código ZIP"
 
+# Added with the plain names, December 5, 2026. Open until the owner approves them.
+
+[[choice]]
+open = true
+en = "assault"
+term = "assault"
+es = "agresión"
+use = "En octubre hubo 120 delitos de agresión."
+differs = "\"Asalto\" looks like \"assault\", and some agencies use it that way, but in the Spanish of Mexico it means a holdup. The Texas courts' glossary for interpreters gives \"agresión\"."
+[[choice.other]]
+es = "asalto"
+use = "En octubre hubo 120 delitos de asalto."
+
+[[choice]]
+open = true
+en = "robbery"
+term = "robbery"
+es = "robo con violencia"
+use = "En octubre hubo 30 delitos de robo con violencia."
+differs = "\"Robo\" alone is any stealing. \"Asalto\" is the everyday word for a holdup, and is left out because it is also used for assault. \"Atraco\" is a holdup too, and is heard less in Texas."
+[[choice.other]]
+es = "atraco"
+use = "En octubre hubo 30 delitos de atraco."
+[[choice.other]]
+es = "robo a mano armada"
+use = "En octubre hubo 30 delitos de robo a mano armada."
+
+[[choice]]
+open = true
+en = "theft"
+term = "theft"
+es = "hurto"
+use = "En octubre hubo 240 delitos de hurto."
+differs = "\"Robo\" is the everyday word, and alone it would also cover robbery and burglary, which the city counts apart. \"Hurto\" is the courts' word for taking without force: understood by all, and less everyday."
+[[choice.other]]
+es = "robo"
+use = "En octubre hubo 240 delitos de robo."
+
+[[choice]]
+open = true
+en = "burglary"
+term = "burglary"
+es = "robo con allanamiento"
+use = "En octubre hubo 45 delitos de robo con allanamiento."
+differs = "\"Allanamiento de morada\" is breaking into a home, and the city's count takes in shops and other buildings too. \"Robo a casa o negocio\" is plain, and leaves out a break-in where nothing is taken."
+[[choice.other]]
+es = "allanamiento de morada"
+use = "En octubre hubo 45 delitos de allanamiento de morada."
+[[choice.other]]
+es = "robo a casa o negocio"
+use = "En octubre hubo 45 delitos de robo a casa o negocio."
+
+[[choice]]
+open = true
+en = "family violence"
+term = "family violence"
+es = "violencia familiar"
+use = "11 llamadas por violencia familiar"
+differs = "The Texas courts' glossary gives \"violencia intrafamiliar\". \"Violencia familiar\" is shorter and says the same. \"Violencia doméstica\" is the everyday phrase, and Texas law says \"family\", not \"domestic\"."
+[[choice.other]]
+es = "violencia intrafamiliar"
+use = "11 llamadas por violencia intrafamiliar"
+[[choice.other]]
+es = "violencia doméstica"
+use = "11 llamadas por violencia doméstica"
+
 # The words, in three groups.
 
 [[group]]
@@ -487,3 +553,119 @@ gloss = "print"
 en = "Copy"
 es = "Copiar"
 gloss = "copy"
+
+[[group]]
+open = true
+name = "Words the plain names lean on"
+note = "\"Violación\" is kept for rape alone. A law or an order that is broken is an \"infracción\" or an \"incumplimiento\", never a \"violación\", so that no name can be read two ways."
+
+[[group.term]]
+en = "assault"
+es = "agresión"
+gloss = "attack on a person"
+
+[[group.term]]
+en = "robbery"
+es = "robo con violencia"
+gloss = "stealing with violence"
+
+[[group.term]]
+en = "theft"
+es = "hurto"
+gloss = "theft"
+
+[[group.term]]
+en = "burglary"
+es = "robo con allanamiento"
+gloss = "stealing with breaking in"
+
+[[group.term]]
+en = "vehicle theft"
+es = "robo de vehículo"
+gloss = "theft of a vehicle"
+
+[[group.term]]
+en = "family violence"
+es = "violencia familiar"
+gloss = "family violence"
+
+[[group.term]]
+en = "rape"
+es = "violación"
+gloss = "rape"
+use = "11 llamadas que reportan una violación"
+
+[[group.term]]
+en = "violation, of a law"
+es = "infracción"
+gloss = "infraction"
+use = "Infracción de tránsito"
+
+[[group.term]]
+en = "violation, of an order"
+es = "incumplimiento"
+gloss = "failure to comply"
+use = "Incumplimiento de una orden de protección"
+
+[[group.term]]
+en = "in progress"
+es = "en curso"
+gloss = "under way"
+use = "Robo con violencia en curso"
+
+[[group.term]]
+en = "gun"
+es = "arma de fuego"
+gloss = "firearm"
+use = "Pelea con arma de fuego"
+
+[[group.term]]
+en = "knife"
+es = "cuchillo"
+gloss = "knife"
+
+[[group.term]]
+en = "disturbance"
+es = "disturbio"
+gloss = "disturbance"
+use = "Disturbio entre vecinos"
+
+[[group.term]]
+en = "crash"
+es = "choque"
+gloss = "crash"
+use = "Choque grave"
+
+[[group.term]]
+en = "welfare check"
+es = "verificación de bienestar"
+gloss = "check of well-being"
+
+[[group.term]]
+en = "child, in the name of an offense"
+es = "menor"
+gloss = "minor"
+use = "Delito sexual contra un menor"
+
+[[group.term]]
+en = "homeless"
+es = "sin hogar"
+gloss = "without a home"
+use = "Campamento de personas sin hogar"
+
+[[group.term]]
+en = "a call about"
+es = "llamada por"
+gloss = "call for"
+use = "11 llamadas por pelea"
+
+[[group.term]]
+en = "a call reporting"
+es = "llamada que reporta"
+gloss = "call that reports"
+
+[[group.term]]
+en = "related, as in animal related"
+es = "asuntos de"
+gloss = "matters of"
+use = "Asuntos de animales"

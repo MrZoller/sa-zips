@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sazips import glossary, monthly, readback, store
+from sazips import glossary, monthly, names, readback, store
 from sazips.site import build as site
 
 REPO = Path(__file__).parent.parent
@@ -140,7 +140,8 @@ class TheReadBack(unittest.TestCase):
         self.assertEqual(re.findall(r"(?m)^  (\w+):", body.split("\npermissions:")[0].split("\non:\n")[1]), ["workflow_dispatch", "pull_request"])
         paths = re.findall(r'(?m)^      - "([^"]+)"$', body)
         self.assertEqual(sorted(paths), sorted([str(glossary.GLOSSARY.relative_to(REPO)), str(glossary.READINGS.relative_to(REPO)),
-                                                "sazips/glossary.py", "sazips/readback.py", ".github/workflows/read-back.yml"]))
+                                                str(names.SPANISH.relative_to(REPO)), "sazips/glossary.py", "sazips/names.py",
+                                                "sazips/readback.py", ".github/workflows/read-back.yml"]))
         for path in paths:
             self.assertTrue((REPO / path).is_file(), path)
         self.assertIn("if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}", body)
@@ -150,8 +151,8 @@ class TheReadBack(unittest.TestCase):
         step = body.split("      - name: Ask Google")[1].split("      - name:")[0]
         self.assertIn(f"{readback.ENVIRONMENT}: ${{{{ secrets.{readback.ENVIRONMENT} }}}}", step)
         self.assertEqual(body.count("secrets."), 1)
-        self.assertIn(f"run: python3 -m sazips.readback --glossary {glossary.GLOSSARY.relative_to(REPO)} --record record "
-                      f"--held {glossary.READINGS.relative_to(REPO)}\n", step)
+        self.assertIn(f"run: python3 -m sazips.readback --glossary {glossary.GLOSSARY.relative_to(REPO)} --names {names.SPANISH.relative_to(REPO)} "
+                      f"--record record --held {glossary.READINGS.relative_to(REPO)}\n", step)
         for path in WORKFLOWS.glob("*.yml"):
             if path.name != "read-back.yml":
                 self.assertNotIn(readback.ENVIRONMENT, path.read_text(), path.name)

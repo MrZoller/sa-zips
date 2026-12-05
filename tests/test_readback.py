@@ -362,6 +362,21 @@ class TheGlossary(unittest.TestCase):
             self.assertIn("| Not chosen | recibo |", signed)
             for word in ("draft", "Proposed", "| Other |", "Choices that are"):
                 self.assertNotIn(word, signed)
+            self.assertNotIn("proposed", signed)
+            self.assertEqual(glossary.still_open(words), [])
+            # What is added after the owner approved is marked until he approves it too.
+            later = GLOSSARY.replace('[[choice]]\nen = "receipt"', '[[choice]]\nopen = true\nen = "receipt"').replace('name = "Words"', 'name = "Words"\nopen = true')
+            path.write_text('approved = true\napproved_on = "2026-12-04"\n' + later, encoding="utf-8")
+            added = glossary.load(path)
+            self.assertEqual(glossary.still_open(added), ["receipt", "Words"])
+            marked = glossary.page(added, read)
+            self.assertIn("**Approved by the owner, 2026-12-04.**", marked)
+            self.assertIn('**Added since, and not approved:** 2 marked "proposed" below.', marked)
+            self.assertIn("### 1. receipt (proposed)", marked)
+            self.assertIn("| Proposed | comprobante |", marked)
+            self.assertIn("| Other | recibo |", marked)
+            self.assertIn("## Words (proposed)", marked)
+            self.assertNotIn("(proposed)", glossary.page({**added, "approved": False}, read))      # a draft marks nothing: all of it is proposed
 
     def test_an_entry_missing_a_part_or_listed_twice_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:
