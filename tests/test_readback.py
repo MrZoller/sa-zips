@@ -274,9 +274,11 @@ class ThePullRequestsCopy(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run()
 
-    def test_the_repositorys_own_copy_holds_nothing_the_glossary_does_not_say(self):
-        held, texts = readback.load(glossary.READINGS), set(glossary.spanish(glossary.load()))
-        self.assertLessEqual(set(held), texts)
+    def test_the_repositorys_own_copy_holds_nothing_the_glossary_and_the_names_do_not_say(self):
+        from sazips import names
+        held = readback.load(glossary.READINGS)
+        texts = set(glossary.spanish(glossary.load())) | set(names.spanish_texts(names.load()))
+        self.assertEqual(sorted(set(held) - texts)[:5], [])
 
 
 class TheCheck(unittest.TestCase):
@@ -362,6 +364,39 @@ class TheGlossary(unittest.TestCase):
             self.assertIn("| Not chosen | recibo |", signed)
             for word in ("draft", "Proposed", "| Other |", "Choices that are"):
                 self.assertNotIn(word, signed)
+            self.assertNotIn("proposed", signed)
+            self.assertEqual(glossary.still_open(words), [])
+            # What is added after the owner approved is marked until he approves it too.
+            later = GLOSSARY.replace('[[choice]]\nen = "receipt"', '[[choice]]\nopen = true\nen = "receipt"').replace('name = "Words"', 'name = "Words"\nopen = true')
+            path.write_text('approved = true\napproved_on = "2026-12-04"\n' + later, encoding="utf-8")
+            added = glossary.load(path)
+            self.assertEqual(glossary.still_open(added), ["receipt", "Words"])
+            marked = glossary.page(added, read)
+            self.assertIn("**Approved by the owner, 2026-12-04.**", marked)
+            self.assertIn('**Added since, and not approved:** 2 marked "proposed" below.', marked)
+            self.assertIn("### 1. receipt (proposed)", marked)
+            self.assertIn("| Proposed | comprobante |", marked)
+            self.assertIn("| Other | recibo |", marked)
+            self.assertIn("## Words (proposed)", marked)
+            self.assertNotIn("(proposed)", glossary.page({**added, "approved": False}, read))      # a draft marks nothing: all of it is proposed
+            # Once he has approved what was added, it gives the day in place of the mark.
+            path.write_text('approved = true\napproved_on = "2026-12-04"\n' + later.replace("open = true", 'approved_on = "2026-12-05"'), encoding="utf-8")
+            chosen = glossary.load(path)
+            self.assertEqual(glossary.still_open(chosen), [])
+            dated = glossary.page(chosen, read)
+            self.assertIn("**Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).", dated)
+            self.assertIn("### 1. receipt (chosen 2026-12-05)", dated)
+            self.assertIn("| Chosen | comprobante |", dated)
+            self.assertIn("| Not chosen | recibo |", dated)
+            self.assertIn("## Words (approved 2026-12-05)", dated)
+            self.assertNotIn("proposed", dated)
+            for wrong in (later.replace("open = true", 'open = true\napproved_on = "2026-12-05"'), later.replace("open = true", 'approved_on = "soon"')):
+                path.write_text('approved = true\napproved_on = "2026-12-04"\n' + wrong, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    glossary.load(path)
+            path.write_text(later.replace("open = true", 'approved_on = "2026-12-05"'), encoding="utf-8")     # a draft approves nothing
+            with self.assertRaises(ValueError):
+                glossary.load(path)
 
     def test_an_entry_missing_a_part_or_listed_twice_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:

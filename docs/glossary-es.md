@@ -2,7 +2,9 @@
 
 **Approved by the owner, 2026-12-04.** He chose among the ways listed under "The owner's choices" and approved the rest as written. A new or changed word is his to approve.
 
-**Read back.** 111 of the 111 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
+
+**Read back.** 173 of the 173 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -88,6 +90,73 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 | Not chosen | código ZIP | "ZIP code" | Buscar un código ZIP | "Search for a ZIP code" |
 
 "Código ZIP" is the Postal Service's own Spanish and is shorter. "Código postal" is understood by every reader, wherever they learned Spanish. The site's name stays SA Zips.
+
+### 9. assault (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | agresión | "assault" | En octubre hubo 120 delitos de agresión. | "In October there were 120 assault crimes." |
+| Not chosen | asalto | "assault" | En octubre hubo 120 delitos de asalto. | "In October there were 120 assault crimes." |
+
+"Asalto" looks like "assault", and some agencies use it that way, but in the Spanish of Mexico it means a holdup. The Texas courts' glossary for interpreters gives "agresión".
+
+### 10. robbery (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | robo con violencia | "robbery with violence" | En octubre hubo 30 delitos de robo con violencia. | "In October there were 30 violent robbery crimes." |
+| Not chosen | atraco | "holdup" | En octubre hubo 30 delitos de atraco. | "In October there were 30 robbery crimes." |
+| Not chosen | robo a mano armada | "armed robbery" | En octubre hubo 30 delitos de robo a mano armada. | "In October there were 30 armed robbery crimes." |
+
+"Robo" alone is any stealing. "Asalto" is the everyday word for a holdup, and is left out because it is also used for assault. "Atraco" is a holdup too, and is heard less in Texas.
+
+### 11. theft (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | hurto | "theft" | En octubre hubo 240 delitos de hurto. | "In October there were 240 theft crimes." |
+| Not chosen | robo | "heist" | En octubre hubo 240 delitos de robo. | "In October there were 240 robbery crimes." |
+
+"Robo" is the everyday word, and alone it would also cover robbery and burglary, which the city counts apart. "Hurto" is the courts' word for taking without force: understood by all, and less everyday.
+
+### 12. burglary (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | robo con allanamiento | "burglary" | En octubre hubo 45 delitos de robo con allanamiento. | "In October there were 45 robbery crimes involving breaking and entering." |
+| Not chosen | allanamiento de morada | "breaking and entering" | En octubre hubo 45 delitos de allanamiento de morada. | "In October there were 45 home invasion crimes." |
+| Not chosen | robo a casa o negocio | "burglary at home or business" | En octubre hubo 45 delitos de robo a casa o negocio. | "In October there were 45 crimes of burglary of homes or businesses." |
+
+"Allanamiento de morada" is breaking into a home, and the city's count takes in shops and other buildings too. "Robo a casa o negocio" is plain, and leaves out a break-in where nothing is taken.
+
+### 13. family violence (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | violencia familiar | "domestic violence" | 11 llamadas sobre violencia familiar | "11 calls about domestic violence" |
+| Not chosen | violencia intrafamiliar | "domestic violence" | 11 llamadas sobre violencia intrafamiliar | "11 calls about domestic violence" |
+| Not chosen | violencia doméstica | "domestic violence" | 11 llamadas sobre violencia doméstica | "11 calls about domestic violence" |
+
+The Texas courts' glossary gives "violencia intrafamiliar". "Violencia familiar" is shorter and says the same. "Violencia doméstica" is the everyday phrase, and Texas law says "family", not "domestic".
+
+### 14. rape (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | violación | "rape" | 11 llamadas que reportan la violación de una persona | "11 calls reporting the rape of a person" |
+| Not chosen | violación sexual | "sexual assault" | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" |
+| Not chosen | caso de violación | "rape case" | 11 llamadas que reportan un caso de violación | "11 calls reporting a rape case" |
+
+"Violación" is the everyday word for rape, and it is also the word for breaking a rule: "11 llamadas que reportan una violación" read back as "reporting a violation". With "de una persona" it cannot be read that way, and it read back as rape. "Violación sexual" cannot be misread either, and it read back as "sexual assault", which in English is a wider and softer word.
+
+### 15. disturbance (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | disturbio | "riot" | 11 llamadas sobre disturbio familiar | "11 calls about family disturbance" |
+| Not chosen | altercado | "altercation" | 11 llamadas sobre altercado familiar | "11 calls about a family altercation" |
+
+"Disturbio" is the word Spanish-language news in the United States uses for a disturbance call. Alone it can also mean unrest in the street, and it read back as "riot". "Altercado" is a quarrel between people, which is narrower: it leaves out noise.
 
 One more follows from the second choice: where the city has a Spanish word, the site uses it. That gives "oficiales" for officers, not "agentes", which in the city's own papers means federal agents, and "reporte policial" for a police report.
 
@@ -177,6 +246,33 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | Print | Imprimir | print | "Print" |  |  |
 | Copy | Copiar | copy | "Copy" |  |  |
 
+## Words the plain names lean on (approved 2026-12-05)
+
+| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- | --- |
+| assault | agresión | attack on a person | "assault" |  |  |
+| robbery | robo con violencia | stealing with violence | "robbery with violence" |  |  |
+| theft | hurto | theft | "theft" |  |  |
+| burglary | robo con allanamiento | stealing with breaking in | "burglary" |  |  |
+| vehicle theft | robo de vehículo | theft of a vehicle | "vehicle theft" |  |  |
+| family violence | violencia familiar | family violence | "domestic violence" |  |  |
+| rape | violación | rape | "rape" | 11 llamadas que reportan la violación de una persona | "11 calls reporting the rape of a person" |
+| violation, of a law | infracción | infraction | "infringement" | Infracción de tránsito | "Traffic violation" |
+| violation, of an order | incumplimiento | failure to comply | "breach" | Incumplimiento de una orden de protección | "Violation of a protection order" |
+| in progress | en curso | under way | "in progress" | Robo con violencia en curso | "Robbery with violence in progress" |
+| gun | arma de fuego | firearm | "firearm" | Pelea con arma de fuego | "Fight with a firearm" |
+| knife | cuchillo | knife | "knife" |  |  |
+| disturbance | disturbio | disturbance | "riot" | Disturbio entre vecinos | "Disturbance between neighbors" |
+| crash | choque vehicular | vehicle crash | "vehicle collision" | Choque vehicular grave | "Serious vehicle collision" |
+| welfare check | verificación de bienestar | check of well-being | "welfare verification" |  |  |
+| child, in the name of an offense | menor | minor | "minor" | Delito sexual contra un menor | "Sexual offense against a minor" |
+| homeless | sin hogar | without a home | "homeless" | Campamento de personas sin hogar | "Homeless people camp" |
+| a call about | llamada sobre | call about | "call about" | 11 llamadas sobre pelea | "11 calls about a fight" |
+| a call reporting | llamada que reporta | call that reports | "call that reports" |  |  |
+| related, as in animal related | asuntos de | matters of | "matters of" | Asuntos de animales | "Animal issues" |
+
+Rape is "violación", and a count says "la violación de una persona": "una violación" alone read back as "a violation". A law or an order that is broken is an "infracción" or an "incumplimiento", never a "violación", so that no name can be read two ways.
+
 ## Reworked after reading back
 
 A word that did not come back meaning the same thing was changed. What was tried is kept here, with what it read back as.
@@ -185,6 +281,9 @@ A word that did not come back meaning the same thing was changed. What was tried
 | --- | --- | --- | --- | --- |
 | the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | "the city's data files" |
 | What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | "What was included in the count" |
+| rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | violación | "rape" |
+| crash | Choque grave | "Severe shock" | choque vehicular | "vehicle collision" |
+| a call about | 11 llamadas por pelea | "11 calls per fight" | llamada sobre | "call about" |
 
 ## What the Spanish sentences must carry
 

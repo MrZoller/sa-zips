@@ -1,0 +1,208 @@
+# The Spanish site's words. So far: the plain names for types of offense and kinds of call, and how a count
+# of a kind of call is said. The rest of the site's sentences are not written yet, so no page is built from this file.
+#
+# Every word here is written from the glossary (glossary.toml) and read back into English by Google's Cloud
+# Translation (sazips.readback). Each name is the owner's to approve, as each English name was: `approved` says
+# whether he has, and `approved_on` the day. A new or changed name is his to approve again. docs/names-es.md lists them beside the English and beside what Google read each one back as, and is
+# written by `python -m sazips.names > docs/names-es.md`.
+#
+# A name keeps the city's own name as its key, as in en.toml. The city's names with no row there have none here.
+# A sensitive word is never softened. Rape is "violación", and a count says "la violación de una persona": "una
+# violación" alone was read back as "a violation", and "violación sexual" as "sexual assault". A law or an order that
+# is broken is an "infracción" or an "incumplimiento", never a "violación".
+# `tried` on a name is Spanish that was tried and dropped after it was read back; the page lists it with its reading.
+
+approved = true
+approved_on = "2026-12-05"
+
+[brief.kinds.counted]
+# How a count of a kind of call is said, for a name with no forms of its own: "11 llamadas sobre pelea".
+# Not "por": "11 llamadas por persona sospechosa" also reads as 11 calls for each suspicious person.
+one = "{count} llamada sobre {name}"
+many = "{count} llamadas sobre {name}"
+
+[readback]
+# Sentences that only put a name in its place so that it is read back there. No page shows them.
+offense = { one = "{The} {said} estuvo por encima de su rango habitual en octubre.", other = "{The} {said} estuvieron por encima de su rango habitual en octubre." }
+call = "El código postal 78216 tuvo {counted} en octubre."
+
+# Types of offense. `said` is the name inside a sentence, where it is not the label in lower case: an offense that can
+# be counted is said in the plural there, "los sobornos", because "el soborno" reads as one bribe. `feminine` and
+# `plural` say how a word beside `said` must agree with it.
+[names.offenses]
+"Larceny/Theft Offenses" = { label = "Hurto", said = "hurtos", plural = true }
+"Assault Offenses" = { label = "Agresión", said = "delitos de agresión", plural = true, tried = ["La agresión estuvo por encima de su rango habitual en octubre.", "Las agresiones estuvieron por encima de su rango habitual en octubre."] }
+"Destruction/Damage/Vandalism of Property" = { label = "Vandalismo" }
+"Motor Vehicle Theft" = { label = "Robo de vehículo", said = "robos de vehículo", plural = true }
+"Fraud Offenses" = { label = "Fraude" }
+"Drug/Narcotics Offenses" = { label = "Drogas", said = "delitos de drogas", plural = true }
+"Breaking & Entering" = { label = "Robo con allanamiento", said = "robos con allanamiento", plural = true }
+"Sex Offenses, Forcible" = { label = "Delitos sexuales con fuerza", plural = true }
+"Weapon Law Violations" = { label = "Infracciones de armas", feminine = true, plural = true }
+"Robbery" = { label = "Robo con violencia", said = "robos con violencia", plural = true }
+"Counterfeiting/Forgery" = { label = "Falsificación", feminine = true }
+"Pornography/Obscene Material" = { label = "Pornografía o material obsceno", feminine = true }
+"Stolen Property Offenses" = { label = "Propiedad robada", said = "delitos de propiedad robada", plural = true }
+"Embezzlement" = { label = "Desfalco", said = "desfalcos", plural = true }
+"Extortion/Blackmail" = { label = "Extorsión o chantaje", feminine = true }
+"Animal Cruelty" = { label = "Crueldad contra animales", feminine = true }
+"Homicide Offenses" = { label = "Homicidio", said = "homicidios", plural = true }
+"Kidnapping/Abduction" = { label = "Secuestro o rapto", said = "secuestros o raptos", plural = true }
+"Arson" = { label = "Incendio provocado", said = "incendios provocados", plural = true, tried = ["El incendio provocado estuvo por encima de su rango habitual en octubre."] }
+"Prostitution Offenses" = { label = "Prostitución", feminine = true }
+"Human Trafficking" = { label = "Trata de personas", feminine = true }
+"Bribery" = { label = "Soborno", said = "sobornos", plural = true, tried = ["El soborno estuvo por encima de su rango habitual en octubre."] }
+"Gambling Offenses" = { label = "Juegos de azar", plural = true }
+"Sex Offenses, Nonforcible" = { label = "Delitos sexuales sin fuerza", plural = true }
+
+# Kinds of call. `counted` is how a count reads where "llamadas sobre" and the name would not.
+[names.calls]
+"911 Hang Up" = { label = "Llamada colgada al 911", counted = { one = "{count} llamada colgada al 911", many = "{count} llamadas colgadas al 911" } }
+"ALARMS" = { label = "Alarma" }
+"ALARMS CHECKPOINT" = { label = "Alarma en punto de control" }
+"ALARMS FIRE" = { label = "Alarma de incendio" }
+"AOA INSPECTION" = { label = "Inspección del área de operaciones aéreas" }
+"ARSON RESPONSE" = { label = "Respuesta a incendio provocado" }
+"ASSIST EMS" = { label = "Ayuda a EMS" }
+"ASSIST LEO" = { label = "Ayuda a fuerzas del orden" }
+"ASSIST OUTSIDE AGENCY" = { label = "Ayuda a una agencia externa", tried = ["El 78216 tuvo 11 llamadas por asistencia a una agencia externa en octubre."] }
+"Abandoned Vehicle" = { label = "Vehículo abandonado" }
+"Accident Major" = { label = "Choque vehicular grave", tried = ["Choque grave"] }
+"Accident Major Officer" = { label = "Choque vehicular grave con un oficial involucrado" }
+"Accident Minor" = { label = "Choque vehicular leve", tried = ["Choque leve"] }
+"Accident Minor Officer" = { label = "Choque vehicular leve con un oficial involucrado" }
+"Accident Private Property" = { label = "Choque vehicular en propiedad privada", tried = ["Choque en propiedad privada"] }
+"Animal Bite" = { label = "Mordedura de animal" }
+"Animal Bite in Progress" = { label = "Mordedura de animal en curso" }
+"Animal Related" = { label = "Asuntos de animales" }
+"Assault" = { label = "Agresión" }
+"Assault In Progress" = { label = "Agresión en curso" }
+"Assist the Public" = { label = "Ayuda al público", tried = ["Asistencia al público"] }
+"Automatic Crash Alert" = { label = "Alerta automática de choque vehicular" }
+"Burglary" = { label = "Robo con allanamiento" }
+"Burglary (In Progress)" = { label = "Robo con allanamiento en curso" }
+"Burglary Alarm" = { label = "Alarma antirrobo" }
+"Burglary Vehicle" = { label = "Robo al interior de un vehículo" }
+"Burglary Vehicle In Progress" = { label = "Robo al interior de un vehículo en curso" }
+"C-Ordinance Viol" = { label = "Infracción de ordenanza C" }
+"CRT Follow Up" = { label = "Seguimiento del Equipo de Respuesta a Crisis" }
+"Child Locked in Vehicle" = { label = "Niño encerrado en un vehículo" }
+"Crime Plan - High Visibility" = { label = "Plan contra el crimen, alta visibilidad", said = "plan contra el crimen de alta visibilidad" }
+"Crime Plan - Proactive" = { label = "Plan contra el crimen, proactivo", said = "plan contra el crimen proactivo" }
+"Criminal Mischief" = { label = "Daños en propiedad ajena" }
+"Criminal Mischief In Progres" = { label = "Daños en propiedad ajena en curso" }
+"Cutting" = { label = "Apuñalamiento o cortadura" }
+"Cutting In Progress" = { label = "Apuñalamiento o cortadura en curso" }
+"DOA" = { label = "Muerte" }
+"DWI" = { label = "DWI", said = "DWI" }
+"Disturbance" = { label = "Disturbio" }
+"Disturbance (Gun Involved)" = { label = "Disturbio con arma de fuego" }
+"Disturbance (Knife Involved)" = { label = "Disturbio con cuchillo" }
+"Disturbance Barking Dog" = { label = "Perro ladrando" }
+"Disturbance Child Protect Serv" = { label = "Disturbio, Servicios de Protección al Menor", said = "disturbio de Servicios de Protección al Menor" }
+"Disturbance Family" = { label = "Disturbio familiar" }
+"Disturbance Family Gun Inv" = { label = "Disturbio familiar con arma de fuego" }
+"Disturbance Family Knife Inv" = { label = "Disturbio familiar con cuchillo" }
+"Disturbance Fireworks" = { label = "Fuegos artificiales" }
+"Disturbance Loud Music" = { label = "Música a alto volumen" }
+"Disturbance Neighbor" = { label = "Disturbio entre vecinos" }
+"Disturbance Neighbor Gun Inv" = { label = "Disturbio entre vecinos con arma de fuego" }
+"Disturbance Neighbor Knife In" = { label = "Disturbio entre vecinos con cuchillo" }
+"Drowning" = { label = "Ahogamiento" }
+"Drunk" = { label = "Persona ebria" }
+"Family Violence" = { label = "Violencia familiar" }
+"Family Violence Gun Inv" = { label = "Violencia familiar con arma de fuego" }
+"Family Violence Knife Inv" = { label = "Violencia familiar con cuchillo" }
+"Fight" = { label = "Pelea" }
+"Fight Gun Involved" = { label = "Pelea con arma de fuego" }
+"Fight Knife Involved" = { label = "Pelea con cuchillo" }
+"Fire" = { label = "Incendio" }
+"Fire Only-Grass" = { label = "Incendio de pasto" }
+"Forgery" = { label = "Falsificación" }
+"Forgery In Progress" = { label = "Falsificación en curso" }
+"Graffiti In Progress" = { label = "Grafiti en curso" }
+"High Water" = { label = "Inundación" }
+"High Water Rescue" = { label = "Rescate en inundación" }
+"Holdup Alarm In Progress" = { label = "Alarma de atraco en curso" }
+"Holdup Alarm Res In Progress" = { label = "Alarma de atraco en casa en curso" }
+"Homeless Camp" = { label = "Campamento de personas sin hogar" }
+"Homeless Related" = { label = "Asuntos de personas sin hogar" }
+"Homeless Welfare Check" = { label = "Verificación de bienestar de una persona sin hogar" }
+"ID Theft" = { label = "Robo de identidad" }
+"INSPECTION PERIMETER" = { label = "Inspección del perímetro" }
+"INSPECTION PRIM GATE" = { label = "Inspección del portón principal" }
+"INSPECTION RANDOM ID" = { label = "Inspección aleatoria de identificación" }
+"Information" = { label = "Información", counted = { one = "{count} llamada de información", many = "{count} llamadas de información" } }
+"Injured/Sick Person" = { label = "Persona herida o enferma" }
+"Internet Predator" = { label = "Depredador en internet" }
+"K9 SWEEP" = { label = "Barrido con K-9", said = "barrido con K-9" }
+"Lewd Conduct" = { label = "Conducta lasciva" }
+"Liquor Law Violation" = { label = "Infracción de la ley de alcohol" }
+"Mental Health Disturbance" = { label = "Disturbio de salud mental" }
+"Mental Health In Progress" = { label = "Salud mental, en curso", said = "salud mental en curso" }
+"Mental Health Routine" = { label = "Salud mental, de rutina", said = "salud mental de rutina" }
+"Miscellaneous" = { label = "Asuntos varios" }
+"Missing Person - Endangered" = { label = "Persona desaparecida, en peligro", said = "persona desaparecida en peligro" }
+"Missing Person/Runaway" = { label = "Persona desaparecida o fugada de casa" }
+"Move to Another Location" = { label = "Traslado a otro lugar" }
+"Narcotic Laws" = { label = "Drogas" }
+"Officer EMS In Trouble in Pro" = { label = "Oficial o EMS en problemas en curso" }
+"Officer In Trouble In Progres" = { label = "Oficial en problemas en curso", tried = ["Oficial en peligro en curso"] }
+"On Site Activity" = { label = "Actividad en el lugar" }
+"Ordinance Violation" = { label = "Infracción de ordenanza" }
+"Overdose" = { label = "Sobredosis" }
+"Overdose In Progress" = { label = "Sobredosis en curso" }
+"PARKING INSPECTION" = { label = "Inspección de estacionamiento" }
+"Panhandler" = { label = "Mendicidad" }
+"Patrol By" = { label = "Ronda de patrulla", tried = ["Paso de patrulla"] }
+"Prisoner Transport" = { label = "Traslado de preso" }
+"Property Found" = { label = "Propiedad encontrada" }
+"Property Lost" = { label = "Propiedad perdida" }
+"Prowler" = { label = "Merodeador" }
+"Rape" = { label = "Violación", counted = { one = "{count} llamada que reporta la violación de una persona", many = "{count} llamadas que reportan la violación de una persona" }, tried = ["11 llamadas que reportan una violación", "11 llamadas que reportan una violación sexual"] }
+"Rape In Progress" = { label = "Violación en curso", counted = { one = "{count} llamada que reporta la violación de una persona en curso", many = "{count} llamadas que reportan la violación de una persona en curso" } }
+"Recovered Stolen Property" = { label = "Propiedad robada recuperada" }
+"Robbery" = { label = "Robo con violencia" }
+"Robbery In Progress" = { label = "Robo con violencia en curso" }
+"Robbery of Individual" = { label = "Robo con violencia a una persona" }
+"Robbery of Individual Progres" = { label = "Robo con violencia a una persona en curso" }
+"SAPD Call - Emerg" = { label = "Llamada de emergencia de SAPD", said = "llamada de emergencia de SAPD", counted = { one = "{count} llamada de emergencia de SAPD", many = "{count} llamadas de emergencia de SAPD" } }
+"SAPD Call - NonEmerg" = { label = "Llamada de SAPD que no es de emergencia", said = "llamada de SAPD que no es de emergencia", counted = { one = "{count} llamada de SAPD que no es de emergencia", many = "{count} llamadas de SAPD que no son de emergencia" } }
+"SECURITY BREACH" = { label = "Brecha de seguridad" }
+"SECURITY VIOLATION" = { label = "Infracción de seguridad" }
+"SWAT" = { label = "SWAT", said = "SWAT" }
+"Sexual Offense-Child" = { label = "Delito sexual contra un menor", counted = { one = "{count} llamada que reporta un delito sexual contra un menor", many = "{count} llamadas que reportan un delito sexual contra un menor" } }
+"Shooting" = { label = "Tiroteo" }
+"Shooting In Progress" = { label = "Tiroteo en curso" }
+"Shoplifting" = { label = "Hurto en tienda" }
+"Shoplifting In Progress" = { label = "Hurto en tienda en curso" }
+"Shot Fired/Heard" = { label = "Disparos hechos o escuchados" }
+"Shots Fired Just Occurred" = { label = "Disparos, recién ocurridos", said = "disparos recién ocurridos" }
+"Suicide" = { label = "Suicidio" }
+"Suicide In Progress" = { label = "Suicidio en curso" }
+"Suspicious Person" = { label = "Persona sospechosa" }
+"Suspicious Person with Gun" = { label = "Persona sospechosa con arma de fuego" }
+"Suspicious Person with Knife" = { label = "Persona sospechosa con cuchillo" }
+"Suspicious Vehicle" = { label = "Vehículo sospechoso" }
+"Suspicious Vehicle with Gun" = { label = "Vehículo sospechoso con arma de fuego" }
+"TERMINAL INSPECTION" = { label = "Inspección de la terminal" }
+"Theft" = { label = "Hurto" }
+"Theft In Progress" = { label = "Hurto en curso" }
+"Theft of Vehicle" = { label = "Vehículo robado" }
+"Theft of Vehicle In Progress" = { label = "Robo de vehículo en curso" }
+"Threat - Bomb with Device" = { label = "Amenaza de bomba con un artefacto" }
+"Threats" = { label = "Amenazas" }
+"Threats Bomb" = { label = "Amenaza de bomba" }
+"Threats Bomb In Progress" = { label = "Amenaza de bomba en curso" }
+"Traffic Related" = { label = "Asuntos de tránsito" }
+"Traffic Stop" = { label = "Detención de tránsito", tried = ["Parada de tránsito"] }
+"Traffic Violation" = { label = "Infracción de tránsito" }
+"Vice" = { label = "Vicio" }
+"Violation Sex Off Reg" = { label = "Infracción del registro de delincuentes sexuales" }
+"Violation of Protective Order" = { label = "Incumplimiento de una orden de protección" }
+"Visitation Violation" = { label = "Incumplimiento del régimen de visitas" }
+"WEATHER RELATED" = { label = "Asuntos del estado del tiempo", tried = ["Asuntos del clima"] }
+"Wanted Person" = { label = "Persona buscada por la policía", tried = ["1 llamada sobre persona buscada"] }
+"Weapons" = { label = "Armas" }
+"Welfare Check" = { label = "Verificación de bienestar" }
+"Wrong Way Driver" = { label = "Conductor en sentido contrario" }

@@ -483,7 +483,7 @@ The owner chose the first: it costs nothing and moves nothing that is built. Its
 Written and approved on December 4, 2026. The owner chose among the ways offered for eight of its words, and approved the rest as written by merging it. A new or changed word is his to approve.
 
 - **Where it is.** The words are in `sazips/strings/glossary.toml`, and `python -m sazips.glossary` writes the page that lists them, `docs/glossary-es.md`, with what Google read each one back as. A test keeps the page in step with both.
-- **What it holds.** 67 terms in three groups: the fixed terms, the words every page leans on, and page names and labels. Each has the English, one Spanish form and the writer's own English for the Spanish, which is not an independent reading. Some have a sentence that uses the word, so that it is read back in its place and not only alone. A term whose Spanish was changed after it was read back keeps the form that was tried, and the page lists it with what it read as. A file that lists a term twice, or leaves a part out, is refused.
+- **What it holds.** 87 terms in four groups: the fixed terms, the words every page leans on, page names and labels, and, since December 5, 2026, the words the plain names lean on ("The plain names in Spanish", below). The first three, 67 terms, are the ones approved on December 4. Each has the English, one Spanish form and the writer's own English for the Spanish, which is not an independent reading. Some have a sentence that uses the word, so that it is read back in its place and not only alone. A term whose Spanish was changed after it was read back keeps the form that was tried, and the page lists it with what it read as. A file that lists a term twice, or leaves a part out, is refused.
 - **Eight choices were the owner's,** each offered with the other ways to say it, what differs, and what Google read each way back as. He took the way proposed for all eight:
 
   | English | Chosen | Read back as | Not chosen |
@@ -498,9 +498,9 @@ Written and approved on December 4, 2026. The owner chose among the ways offered
   | zip code | código postal | "zip code" | código ZIP |
 
   The closest was "receipt". "Recibo" read back as "receipt" alone and in a sentence, where "comprobante" alone read back as "voucher". He kept "comprobante": it is a paper that proves something, and "recibo" is what a store hands over, or a bill.
-- **The glossary says whether it is approved,** and the day (`approved`, `approved_on`), and its page says so in its first line. A draft says it is a draft.
+- **The glossary says whether it is approved,** and the day (`approved`, `approved_on`), and its page says so in its first line. A draft says it is a draft. A choice or a group added after that day carries `open = true` until the owner has approved it too, and the page marks it as proposed and counts what is waiting. Once he has, it carries the day instead (`approved_on`), and the page gives the day beside it. A day on something still open, or in a draft, is refused.
 - **How the words were picked.** Plain words a neighbor would use, as in English. The city's own Spanish where it has a word, because a reader meets the same words on the city's pages: its Spanish companion to its Police Response dashboard for January to April 2025 says "llamadas de servicio", "delitos reportados" and "reporte policial", and a city memo in Spanish of April 1, 2026 says "oficiales de SAPD" and uses "agentes" for federal agents. Each was read in part on December 4, 2026. No word that judges a place or alarms, and a test holds the proposed words to that.
-- **Not in it.** The 247 plain names for kinds of call and types of offense come next, and each is the owner's to approve as the English names were. So are the sentences, and the line that says a page is a translation.
+- **Not in it.** The plain names for kinds of call and types of offense, 173 of them, which came next ("The plain names in Spanish", below). Nor the sentences, nor the line that says a page is a translation. Each is the owner's to approve.
 
 ### Reading the Spanish back
 
@@ -522,10 +522,10 @@ Cloud Translation is not claimed to give word for word what Google Translate's p
 
 **How it works.**
 
-- **One command,** `python -m sazips.readback`, with the standard library only. It asks Google for every Spanish text the record does not hold, from Spanish to English, as plain text.
+- **One command,** `python -m sazips.readback`, with the standard library only. It asks Google for every Spanish text the record does not hold, from Spanish to English, as plain text. It reads the glossary (`--glossary`) and, since December 5, 2026, the plain names (`--names`).
 - **The record** is the `read-back` branch: `es-en.json` holds each Spanish text, Google's English for it and the day it was asked, and `status.json` says how the last run ended. A text is sent once. Its reading is never asked for again or changed, so the record also shows what a word read as on the day it was chosen.
 - **A reading reaches a pull request as a copy,** `sazips/strings/readback.json`, taken from the record with `--take`, which asks Google nothing and needs no key. The job then holds the copy to the record: a Spanish text with no reading in the copy, or with a reading or a day that is not the record's, fails the run. So a pull request cannot carry a reading Google did not give.
-- **The job** is `.github/workflows/read-back.yml`. It runs for a pull request that touches the glossary, the copy, the two modules or the job itself, and by hand. It never runs for a fork. It may write the `read-back` branch and nothing else: no issue, no pull request, no page.
+- **The job** is `.github/workflows/read-back.yml`. It runs for a pull request that touches the glossary, the Spanish strings file, the copy, the three modules or the job itself, and by hand. It never runs for a fork. It may write the `read-back` branch and nothing else: no issue, no pull request, no page.
 - **The key** is one secret of the repository, `GOOGLE_TRANSLATE_KEY`, handed to the one step that asks. It goes to Google in a header, never in an address, and it is never printed or written. A refusal is recorded as its number and Google's own codes for it, never as Google's sentence, so the record shows why a run failed without the log.
 - **The status counts what Google read,** texts and characters, on a run that fails as on one that passes, so the record of what was used is whole.
 - **A run sends at most 100,000 characters,** and refuses whole when it would send more, so a mistake cannot run up a bill. One request holds at most 100 texts and 4,500 characters: Google takes 128 texts and recommends at most 5,000 characters, by its documentation as read on December 4, 2026.
@@ -552,11 +552,90 @@ What else it showed:
 - **"Usted" and "tú" came back the same,** word for word, as expected.
 - **No word for "flagged" comes back as "flagged".** "Marcado" came back "marked", and "señalado" came back "indicated" alone and "listed" in a sentence.
 
-**Not built.** The site's Spanish strings do not exist yet. A sentence will be read back filled with real figures, as a reader meets it, and a test will hold every Spanish string to its reading.
+**Not built.** The site's Spanish sentences do not exist yet: the Spanish strings file holds the plain names and nothing else. A sentence will be read back filled with real figures, as a reader meets it, and a test will hold every Spanish string to its reading.
 
 **What was checked.** 24 tests for the command and the glossary, and three for the job, with a stand-in for Google that keeps what it was sent. Broken 70 ways in a scratch copy, each was noticed by a test, once two checks were added: that a text given twice is sent once, and that what was tried for a term is a list and not one word. One of the tests searches everything a run prints or writes for the key, with Google refusing and with Google saying the key back. The job's first run, with no key, wrote "no key" to the record's status, which showed that its checkout, its one permission and its push work. With the key it failed twice more, as it should: once with every reading missing from the pull request's copy, and once with the three new ones missing. It passed when the copy held all 111.
 
 The reviewer found one fault: when Google answered one request and refused the next, the run's status said it had sent nothing, though the readings it was given were kept. The counts are now kept as each request is answered, and a test refuses the second request to hold it.
+
+### The plain names in Spanish
+
+Written December 5, 2026, and **approved by the owner that day**, as each English name was: he took the way proposed for each of the seven choices below, and merging the names approved the rest as written. The file says so and gives the day (`approved`, `approved_on`), its page says so in its first line, and a file that says it is approved and gives no day is refused. A new or changed name is his to approve.
+
+- **Where they are.** `sazips/strings/es.toml`, the Spanish strings file, which so far holds only the names and how a count of a kind of call is said. No page is built from it yet. `python -m sazips.names` writes `docs/names-es.md`, which sets each name beside its English and beside what Google read it back as, and a test keeps the page in step.
+- **What it holds.** 173 names: 24 types of offense and 149 kinds of call, each under the city's own name for it, as in the English file. A file that names anything the English file does not, leaves one out, or lists them in another order is refused. A kind of call with no plain English name has no Spanish one either.
+- **Each name is read back three ways,** because a word alone can come back as another sense of itself: as its label, as a count of one, and inside a sentence. A kind of call is read as "1 llamada sobre pelea" and "El código postal 78216 tuvo 11 llamadas sobre pelea en octubre." A type of offense is read with its article, "Los hurtos estuvieron por encima de su rango habitual en octubre." Those sentences are in the Spanish file and no page shows them.
+- **An offense says how a word beside it agrees:** whether it is feminine and whether it is plural, which give "el", "la", "los" or "las". Reading back cannot check those, since English has one "the". A test holds them to the ending of the name's first word.
+
+**The words the names lean on** are in the glossary, as a group of their own, so that each is said one way in every name:
+
+| English | Spanish | Why |
+| --- | --- | --- |
+| assault | agresión | The Texas courts' glossary for interpreters gives it. "Asalto" is in no name: it is read two ways, as an assault and as a holdup |
+| robbery | robo con violencia | "Robo" alone is any stealing |
+| theft | hurto | The courts' word for taking without force |
+| burglary | robo con allanamiento | The city's own name for it is "Breaking & Entering" |
+| violation, of a law or an order | infracción, incumplimiento | Never "violación", which is the word for rape |
+| rape | violación | In a count, "la violación de una persona" |
+| in progress | en curso | |
+| gun, knife | arma de fuego, cuchillo | |
+| crash | choque vehicular | "Choque" alone read back as "shock" |
+| a call about | llamada sobre | Not "llamada por" |
+
+**What the readings found.** Four readings on December 5, 2026. The first found the faults below, and each was reworked and read again. What was tried is kept in the two files, and the two pages list it with what it read back as.
+
+| English | Tried | Read back as | Now | Read back as |
+| --- | --- | --- | --- | --- |
+| a count of calls | 1 llamada por pelea | "1 call per fight" | 1 llamada sobre pelea | "1 call about a fight" |
+| calls reporting a rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | 11 llamadas que reportan la violación de una persona | "11 calls reporting the rape of a person" |
+| the same, a second try | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" | as above | |
+| Major crash | Choque grave | "Severe shock" | Choque vehicular grave | "Serious vehicle collision" |
+| Traffic stop | Parada de tránsito | "Transit stop" | Detención de tránsito | "Traffic stop" |
+| Patrol-by | Paso de patrulla | "Patrol step" | Ronda de patrulla | "Patrol round" |
+| Wanted person | 1 llamada sobre persona buscada | "1 call about a missing person" | Persona buscada por la policía | "Person wanted by police" |
+| Weather related | Asuntos del clima | "Climate issues" | Asuntos del estado del tiempo | "Weather issues" |
+| Assist an outside agency | 11 llamadas por asistencia a una agencia externa | "calls for assistance from an external agency" | Ayuda a una agencia externa | "Help an external agency" |
+| Officer in trouble in progress | Oficial en peligro en curso | "Officer in danger ongoing" | Oficial en problemas en curso | "Officer in trouble" |
+| Assault, inside a sentence | La agresión estuvo por encima de su rango habitual | "The aggression was above its usual range" | Los delitos de agresión estuvieron por encima de su rango habitual | "Assault crimes were above their usual range" |
+| Bribery, inside a sentence | El soborno estuvo por encima de su rango habitual | "The bribe was above its usual range" | Los sobornos estuvieron por encima de su rango habitual | "Bribes were above their usual range" |
+
+- **"Por" reads two ways.** "11 llamadas por persona sospechosa" is 11 calls about a suspicious person, and also 11 calls for each suspicious person. It came back as "per" for 19 names. "Sobre" came back as "per" for none.
+- **An offense that can be counted is said in the plural inside a sentence.** "El soborno" and "el incendio provocado" came back as "The bribe" and "The arson", as if there had been one. "Los sobornos" and "los incendios provocados" came back as "Bribes" and "Arson".
+- **Rape is not softened.** "Violación sexual" cannot be misread, and it came back as "sexual assault", which is a wider and softer word in English. "La violación de una persona" cannot be misread either, and came back as rape. The label is "Violación", which alone came back as "Rape". Suicide is "Suicidio", a death is "Muerte", and a sexual offense against a child is "Delito sexual contra un menor".
+
+**What came back in other words and was kept.** 82 of the 173 labels came back as the English, word for word. Most of the rest came back in another order or with a near word, as "Minor vehicle collision" for "Minor crash". These are the ones a reader of English might stop at:
+
+| English | Spanish | Read back as | Why it stands |
+| --- | --- | --- | --- |
+| High water | Inundación | "Flood" | The plain word for water over a road |
+| Vehicle break-in | Robo al interior de un vehículo | "Theft from inside a vehicle" | Kept apart from "Robo de vehículo", the theft of the vehicle |
+| Criminal mischief | Daños en propiedad ajena | "Damage to other people's property" | The Texas courts' Spanish for it |
+| Assist the public | Ayuda al público | "Public assistance" | Help to the public. "Asistencia al público" read back the same |
+| Panhandling | Mendicidad | "Begging" | |
+| Holdup alarm in progress | Alarma de atraco en curso | "Robbery alarm in progress" | |
+| Disturbance | Disturbio | "Riot" alone, "disturbance" in a sentence | One of the owner's choices |
+| Family violence | Violencia familiar | "Domestic violence" | One of the owner's choices |
+| Weapons | Armas | "Arms" alone, "weapons" in a sentence | |
+
+**Seven choices were the owner's,** added to the glossary with the other ways to say each and what Google read each way back as. On December 5, 2026 he took the way proposed for all seven:
+
+| English | Chosen | Not chosen |
+| --- | --- | --- |
+| assault | agresión | asalto |
+| robbery | robo con violencia | atraco; robo a mano armada |
+| theft | hurto | robo |
+| burglary | robo con allanamiento | allanamiento de morada; robo a casa o negocio |
+| family violence | violencia familiar | violencia intrafamiliar; violencia doméstica |
+| rape | violación, and in a count "la violación de una persona" | violación sexual; caso de violación |
+| disturbance | disturbio | altercado |
+
+The glossary gives that day on each of the seven and on the group of words the names lean on, which he approved with them.
+
+**What reading back could not show.** Whether "hurto" sounds bookish to a reader in San Antonio, whether "disturbio" sounds like unrest in the street, and whether a name's gender is right. Those rest on the writer and on the sources named in "The glossary".
+
+**What was checked.** 16 tests for the names, with a stand-in for Google. Seven of them hold the names themselves to the choices above: "violación" in a rape's name and no other, no "asalto", the glossary's word wherever the English has its term, "en curso" exactly where the English says "in progress", and "llamada" for one and "llamadas" for more. Broken 55 ways in a scratch copy, the approval's lines among them, each was noticed by a test. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
+
+Google has now been sent 1,016 texts in all, 45,832 characters, the glossary's included.
 
 ## Agent access
 
