@@ -585,6 +585,17 @@ class TheSitesOwnCode(unittest.TestCase):
             self.assertEqual(english.raw("ui.receipt")[status], sentences.capital(rules.WORDS[status]))
         self.assertEqual((w.raw("ui.receipt")[rules.LOW], w.raw("ui.receipt")[rules.HIGH]), ("Inusualmente bajo", "Inusualmente alto"))
         self.assertEqual([text.spanish for text in of("receipt.text.status")], ["Lectura: Inusualmente bajo."])
+        whole, big = [200 + 10 * n for n in range(12)], [120 + 6 * n for n in range(12)]
+        series = {**dict(zip(months.span("2025-09", "2026-08"), whole)), "2026-09": 150, "2026-10": 140}
+        v = rules.judge(series, "2026-10", "2023-01")
+        theft = rules.judge({**dict(zip(months.span("2025-09", "2026-08"), big)), "2026-09": 60, "2026-10": 50}, "2026-10", "2023-01")
+        copy_of = lambda words: sentences.receipt_text(words, "78216", v, sentences.receipt(words, "78216", v, series, "2023-01", [("Larceny/Theft Offenses", theft)],
+                                                                                           130, "2026-11-29"), "https://sazips.com/78216/2026-10/offenses").splitlines()
+        self.assertEqual(copy_of(w)[:3], ["SA Zips · comprobante · código postal 78216 · octubre de 2026", "",
+                                          "Lectura: Inusualmente bajo. El código postal 78216 tuvo 140 delitos reportados en octubre. Su rango habitual es de 207 a 310. "
+                                          "En septiembre también estuvo por debajo de su rango, con 150 frente a un rango habitual de 200 a 300."])
+        self.assertEqual(copy_of(english)[2], "Finding: Unusually low. 78216 had 140 offenses reported in October. Its usual range is 207 to 310. September was below "
+                                              "its range too, with 150 against a usual 200 to 300.")
 
     def test_an_offense_with_no_form_for_a_sentence_is_said_as_its_label(self):
         w = spanish.words(*real())

@@ -3235,12 +3235,20 @@
   "en": "This zip code averages fewer than 30 crimes per month, and with numbers like that, chance alone significantly influences the count. Therefore, each month's crime rate also had to be lower than what chance alone could explain: less than 1 in 1,000.",
   "read": "2026-12-05"
  },
- "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
-  "en": "This postal code averages fewer than 30 calls per month, and with numbers like that, chance alone significantly influences the count. Therefore, each month's call count also had to be higher than what chance could explain: less than 1 in 1,000.",
+ "Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
+  "en": "This zip code averages fewer than 30 crimes per month, and with numbers like that, chance alone significantly skews the count. Therefore, the count for each month also had to be higher than chance could explain: less than 1 in 1,000.",
   "read": "2026-12-05"
  },
- "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
-  "en": "This postal code averages fewer than 30 calls per month, and with numbers like that, chance alone significantly influences the count. Therefore, each month's call volume also had to be lower than what chance alone could explain: less than once in 1,000.",
+ "Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
+  "en": "This zip code averages fewer than 30 crimes per month, and with numbers like that, chance alone significantly skews the count. Therefore, the count for each month also had to be lower than what chance alone could explain: less than 1 in 1,000.",
+  "read": "2026-12-05"
+ },
+ "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
+  "en": "This postal code averages fewer than 30 calls per month, and with numbers like that, chance alone significantly skews the count. Therefore, the count for each month also had to be higher than chance could explain: less than 1 in 1,000.",
+  "read": "2026-12-05"
+ },
+ "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
+  "en": "This postal code averages fewer than 30 calls per month, and with numbers like that, chance alone significantly skews the count. Therefore, the count for each month also had to be lower than what chance could explain: less than 1 in 1,000.",
   "read": "2026-12-05"
  },
  "Este código postal ya no está marcado.": {
@@ -3275,12 +3283,12 @@
   "en": "This summary: https://sazips.com/78213/2026-10",
   "read": "2026-12-05"
  },
- "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
-  "en": "This type of call averages fewer than 30 per month here, and with numbers like that, chance alone significantly skews the count. Therefore, each month's occurrence also had to be higher than what chance could explain: less than 1 in 1,000.",
+ "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
+  "en": "This type of call averages fewer than 30 per month here, and with numbers like that, chance alone significantly skews the count. That's why the count for each month also had to be higher than chance could explain: less than 1 in 1,000.",
   "read": "2026-12-05"
  },
- "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
-  "en": "This type of call averages fewer than 30 per month here, and with numbers like that, chance alone significantly skews the count. Therefore, each month's occurrence also had to be lower than what chance could explain: less than 1 in 1,000.",
+ "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000.": {
+  "en": "This type of call averages fewer than 30 per month here, and with numbers like that, chance alone significantly skews the count. Therefore, the count for each month also had to be lower than what chance could explain: less than 1 in 1,000.",
   "read": "2026-12-05"
  },
  "Esto abre los datos sin procesar de la ciudad, como texto. La tabla de la propia ciudad no se puede ajustar a un mes de llamadas.": {
@@ -3679,6 +3687,10 @@
   "en": "Most of the decrease is in thefts.",
   "read": "2026-12-05"
  },
+ "La mayor parte de la baja está en un solo tipo de llamada: disturbio.": {
+  "en": "Most of the downturn is in a single type of call: disturbance.",
+  "read": "2026-12-05"
+ },
  "La mayor parte de la baja está en un tipo de llamada: disturbio.": {
   "en": "Most of the low call volume is in one type of call: disturbance.",
   "read": "2026-12-05"
@@ -3687,8 +3699,8 @@
   "en": "Most of the increase is in thefts.",
   "read": "2026-12-05"
  },
- "La mayor parte del aumento está en un tipo de llamada: disturbio.": {
-  "en": "Most of the increase is in one type of call: disturbance.",
+ "La mayor parte del aumento está en un solo tipo de llamada: disturbio.": {
+  "en": "Most of the increase is in a single type of call: disturbance.",
   "read": "2026-12-05"
  },
  "La mayoría de las llamadas que no son de emergencia esperó más de una hora.": {
@@ -4399,6 +4411,10 @@
   "en": "Fewer calls of a certain type could mean that it happens less often, fewer people are calling, or that the city is classifying those calls as a different type. These figures can't tell you which one.",
   "read": "2026-12-05"
  },
+ "Menos llamadas pueden significar que pasan menos cosas, que menos gente llama, o que la policía hace menos detenciones de tránsito y patrullajes. Estas cifras no pueden decir cuál.": {
+  "en": "Fewer calls could mean less is happening, fewer people are calling, or the police are making fewer traffic stops and patrols. These numbers can't tell you which.",
+  "read": "2026-12-05"
+ },
  "Menos llamadas pueden significar que pasan menos cosas, que menos gente llama, o que la policía hace menos detenciones y patrullajes. Estas cifras no pueden decir cuál.": {
   "en": "Fewer calls could mean less is happening, fewer people are calling, or the police are making fewer arrests and patrolling less. These figures can't tell you which.",
   "read": "2026-12-05"
@@ -4449,6 +4465,10 @@
  },
  "Más llamadas de un tipo pueden significar que eso pasa más, que más gente llama, o que la ciudad clasifica más llamadas como este tipo. Estas cifras no pueden decir cuál.": {
   "en": "More calls of a certain type could mean that it happens more often, that more people are calling, or that the city is classifying more calls as that type. These numbers can't tell you which.",
+  "read": "2026-12-05"
+ },
+ "Más llamadas pueden significar que pasan más cosas, que más gente llama, o que la policía hace más detenciones de tránsito y patrullajes. Estas cifras no pueden decir cuál.": {
+  "en": "More calls could mean more things are happening, more people are calling, or the police are making more traffic stops and patrols. These numbers can't tell you which.",
   "read": "2026-12-05"
  },
  "Más llamadas pueden significar que pasan más cosas, que más gente llama, o que la policía hace más detenciones y patrullajes. Estas cifras no pueden decir cuál.": {
@@ -4815,6 +4835,10 @@
   "en": "What moved him",
   "read": "2026-12-05"
  },
+ "Qué movió el número": {
+  "en": "What moved the number",
+  "read": "2026-12-05"
+ },
  "Qué se contó": {
   "en": "What was said",
   "read": "2026-12-05"
@@ -4975,20 +4999,24 @@
   "en": "SA Zips · How do we know?",
   "read": "2026-12-05"
  },
- "SA Zips · comprobante de llamadas policiales · Pelea · código postal 78216 · octubre de 2026": {
-  "en": "SA Zips · Police Call Record · Fight · Zip Code 78216 · October 2026",
-  "read": "2026-12-05"
- },
- "SA Zips · comprobante de llamadas policiales · código postal 78216 · octubre de 2026": {
-  "en": "SA Zips · Police Call Record · Zip Code 78216 · October 2026",
-  "read": "2026-12-05"
- },
- "SA Zips · comprobante de toda la ciudad · octubre de 2026": {
-  "en": "SA Zips · Citywide voucher · October 2026",
-  "read": "2026-12-05"
- },
  "SA Zips · comprobante del código postal 78216 · octubre de 2026": {
   "en": "SA Zips · proof of postal code 78216 · October 2026",
+  "read": "2026-12-05"
+ },
+ "SA Zips · comprobante · código postal 78216 · octubre de 2026": {
+  "en": "SA Zips · receipt · postal code 78216 · October 2026",
+  "read": "2026-12-05"
+ },
+ "SA Zips · comprobante · llamadas policiales · Pelea · código postal 78216 · octubre de 2026": {
+  "en": "SA Zips · receipt · police calls · Fight · zip code 78216 · October 2026",
+  "read": "2026-12-05"
+ },
+ "SA Zips · comprobante · llamadas policiales · código postal 78216 · octubre de 2026": {
+  "en": "SA Zips · receipt · police calls · zip code 78216 · October 2026",
+  "read": "2026-12-05"
+ },
+ "SA Zips · comprobante · toda la ciudad · octubre de 2026": {
+  "en": "SA Zips · receipt · citywide · October 2026",
   "read": "2026-12-05"
  },
  "SA Zips · resumen del código postal 78216 · octubre de 2026": {
@@ -5081,6 +5109,10 @@
  },
  "Soborno": {
   "en": "Bribery",
+  "read": "2026-12-05"
+ },
+ "Sobre: toda la ciudad": {
+  "en": "About: the entire city",
   "read": "2026-12-05"
  },
  "Sobredosis": {

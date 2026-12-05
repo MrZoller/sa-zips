@@ -6,7 +6,7 @@
 
 **Added since, and not approved:** 4 marked "proposed" below. Each is the owner's to approve.
 
-**Read back.** 364 of the 364 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 365 of the 365 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -268,11 +268,12 @@ Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamad
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | De dónde vino el cambio | "Where did the change come from?" | De dónde vino el cambio | "Where did the change come from?" |
+| Proposed | Qué movió el número | "What moved the number" | Qué movió el número | "What moved the number" |
+| Other | De dónde vino el cambio | "Where did the change come from?" | De dónde vino el cambio | "Where did the change come from?" |
 | Other | Qué lo movió | "What moved him" | Qué lo movió | "What moved him" |
 | Other | Qué lo impulsó | "What prompted him" | Qué lo impulsó | "What prompted him" |
 
-"De dónde vino el cambio" is where the change came from, and came back as that. "Qué lo movió" is what moved it, the site's own verb for a count, and came back as "What moved him": alone, "lo" is also a man. "Qué lo impulsó" is what pushed it, came back as "What prompted him", and is nearer to a cause than the list under it can show.
+"Qué movió el número" is what moved the number: the site's own verb for a count, with the thing it moves named. "De dónde vino el cambio" is where the change came from, a little longer, and came back as that. "Qué lo movió" came back as "What moved him": alone, "lo" is also a man. "Qué lo impulsó" is what pushed it, came back as "What prompted him", and is nearer to a cause than the list under it can show.
 
 ### 28. Finding: the label before the reading in a receipt's copy as text (proposed)
 
@@ -485,7 +486,7 @@ Added with the brief's sentences. Each is said one way wherever a sentence needs
 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |
-| What drove it | De dónde vino el cambio | Where the change came from | "Where did the change come from?" |  |  |
+| What drove it | Qué movió el número | What moved the number | "What moved the number" |  |  |
 | Finding, as a label | Lectura | Reading | "Reading" |  |  |
 | chance check | prueba de azar | test of chance | "random test" |  |  |
 | standard deviations | desviaciones estándar | standard deviations | "standard deviations" | Cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. | "Each one is at least two standard deviations away from the 12-month average." |
@@ -528,6 +529,7 @@ A word that did not come back meaning the same thing was changed. What was tried
 | U.S. Census Bureau | Oficina del Censo de EE. UU. | "U.S. Census Bureau" | Oficina del Censo de los Estados Unidos | "United States Census Bureau" |
 | timed calls | llamadas con espera registrada | "calls with recorded waiting" | llamadas con una espera registrada | "calls with a recorded wait time" |
 | dashboard | tablero | "board" | tablero de datos | "data dashboard" |
+| What drove it | Qué lo movió | "What moved him" | Qué movió el número | "What moved the number" |
 
 ## What the Spanish sentences must carry
 
