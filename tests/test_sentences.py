@@ -629,6 +629,12 @@ class APluralNameTakesAPluralVerb(unittest.TestCase):
         self.assertTrue(self.said((150, 140), ("Larceny/Theft Offenses", (50, 30)), ("Drug/Narcotics Offenses", (20, 18)))
                         .endswith("Drug offenses were below their usual range in September as well."))
 
+    def test_a_type_is_named_bare(self):
+        """English gives a type no article. The four forms are there for a language that does (`receipt.types.named`)."""
+        self.assertEqual(WORDS.raw("receipt.types.named"), {"one": "{said}", "plural": "{said}", "feminine": "{said}", "feminine_plural": "{said}"})
+        for name, offense in WORDS.raw("names.offenses").items():
+            self.assertEqual(WORDS.named(name), WORDS.offense(name)["said"])
+
     def test_which_names_are_plural(self):
         offenses = WORDS.raw("names.offenses")
         self.assertEqual(sorted(offense["said"] for offense in offenses.values() if offense.get("plural")),

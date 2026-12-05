@@ -31,7 +31,7 @@ BLOCKS = ("numbers.", "months.", "hours.", "dates.day", "dates.month", "dates.sp
           "brief.kinds.item.", "brief.kinds.counted.", "brief.kinds.flagged.", "brief.kinds.rest.", "usual.", "front.map.alt_high", "front.map.alt_low", "areas.", "receipt.text.", "receipt.count.", "receipt.calls.text.", "receipt.calls.count.", "receipt.kind.text.", "receipt.city.text.",
           "names.", "places.", "look.who.saffe", "brief.text.", "data.", "brief.city.seconds.", "brief.city.minutes.", "brief.chart.calls.", "brief.reported.offenses.",
           "brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before", "brief.map.rest.",
-          "card.counted.", "card.reading.", "card.title.city", "card.picture", "front.zip.list")
+          "card.counted.", "card.reading.", "card.title.city", "card.picture", "front.zip.list", "receipt.types.named.")
 REPORTS = FIXTURES / "reports-2026-11-25" / "reports.csv"
 CALL_TABLES = FIXTURES / "calls-2026-11-25"
 AREAS = FIXTURES / "areas-2026-11-25" / "areas.csv"

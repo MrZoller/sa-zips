@@ -4,7 +4,9 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Read back.** 315 of the 315 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Added since, and not approved:** 4 marked "proposed" below. Each is the owner's to approve.
+
+**Read back.** 316 of the 364 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -262,6 +264,36 @@ The glossary said "por segundo mes", approved on December 4, 2026. After a range
 
 Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamadas policiales aquí son demasiado pocas para evaluar." The label that names the reading is another matter. The site lists each of the rule's six readings once, in one form, so under police calls the label still reads "Demasiado pocos para evaluar". A second label for calls would be better Spanish. It would also change the data file's list of readings, which holds one form for each, and that shape is settled.
 
+### 27. What drove it: the heading over a receipt's month by type of offense (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | Qué lo movió | not read yet | Qué lo movió | not read yet |
+| Other | De dónde vino el cambio | not read yet | De dónde vino el cambio | not read yet |
+| Other | Qué lo impulsó | not read yet | Qué lo impulsó | not read yet |
+
+"Qué lo movió" is what moved it, the site's own verb for a count: luck "mueve" a small one. "De dónde vino el cambio" is where the change came from, which is longer and plainer. "Qué lo impulsó" is what pushed it, and is nearer to a cause than the list under it can show.
+
+### 28. Finding: the label before the reading in a receipt's copy as text (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | Lectura | not read yet | Lectura: Inusualmente bajo. | not read yet |
+| Other | Hallazgo | not read yet | Hallazgo: Inusualmente bajo. | not read yet |
+| Other | Resultado | not read yet | Resultado: Inusualmente bajo. | not read yet |
+
+"Lectura" is the word you chose on December 5 for what the rule found for a zip, so the label and the thing are one word. "Hallazgo" is the dictionary's word for a finding, and reads as a discovery. "Resultado" is a result, which you set aside for "reading".
+
+### 29. chance check: the test a measure under 30 a month must also clear (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | prueba de azar | not read yet | Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de azar. | not read yet |
+| Other | prueba de probabilidad | not read yet | Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de probabilidad. | not read yet |
+| Other | verificación de azar | not read yet | Un tipo de delito que promedia menos de 30 al mes también debe pasar una verificación de azar. | not read yet |
+
+"Prueba de azar" keeps "el azar", the glossary's word for luck. "Prueba de probabilidad" is a probability test, a statistician's word. "Verificación de azar" is nearer to "check" and is not something Spanish says.
+
 One more follows from the second choice: where the city has a Spanish word, the site uses it. That gives "oficiales" for officers, not "agentes", which in the city's own papers means federal agents, and "reporte policial" for a police report.
 
 ## The fixed terms
@@ -448,6 +480,37 @@ Added with the front page's sentences. Each is said one way wherever a sentence 
 | at the city, of where a link opens | en el sitio de la ciudad | on the city's site | "on the city site" | Abrir estos 3 registros en el sitio de la ciudad | "Open these 3 records on the city website" |
 
 Added with the brief's sentences. Each is said one way wherever a sentence needs it.
+
+## Words the receipts lean on (proposed)
+
+| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- | --- |
+| What drove it | Qué lo movió | What moved it | not read yet |  |  |
+| Finding, as a label | Lectura | Reading | not read yet |  |  |
+| chance check | prueba de azar | test of chance | not read yet |  |  |
+| standard deviations | desviaciones estándar | standard deviations | not read yet | Cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. | not read yet |
+| the drop, the rise | la baja, el aumento | the drop, the increase | not read yet | La mayor parte de la baja está en los hurtos. | not read yet |
+| accounts for most of | representa la mayor parte de | represents the greater part of | not read yet | Ningún tipo representa por sí solo la mayor parte de la baja. | not read yet |
+| went the other way | fue en sentido contrario | went in the opposite direction | not read yet | El vandalismo fue en sentido contrario en octubre, por encima de su rango habitual. | not read yet |
+| broken out, of a type shown on its own | se muestra por separado | is shown separately | not read yet | Ninguno cambió más de lo que el azar podría explicar, así que ninguno se muestra por separado. | not read yet |
+| to be flagged takes | para quedar marcado se necesita | to end up flagged it takes | not read yet | Para quedar marcado se necesita todo eso, dos meses seguidos. | not read yet |
+| since the city's records begin | desde que comienzan los registros de la ciudad | since the city's records begin | not read yet | También son los dos meses más bajos de este código postal desde que comienzan los registros de la ciudad, en enero de 2023. | not read yet |
+| located in a zip | ubicados en el código postal | located in the postal code | not read yet |  |  |
+| dated, of records | fechados | dated | not read yet | Delitos reportados a la policía de San Antonio, ubicados en el código postal 78216, fechados del 1 de septiembre al 31 de octubre de 2026. | not read yet |
+| the city files a call as | la ciudad clasifica como | the city classes as | not read yet | Llamadas a la policía de San Antonio que la ciudad clasifica como "Fight". | not read yet |
+| Computed on a day | Calculado el | Calculated on | not read yet | Calculado el 29 de noviembre de 2026. | not read yet |
+| dataset | conjunto de datos | set of data | not read yet | Acerca de este conjunto de datos | not read yet |
+| License | Licencia | License | not read yet |  |  |
+| The numbers | Los números | The numbers | not read yet |  |  |
+| Close | Cerrar | Close | not read yet |  |  |
+| Copied | Copiado | Copied | "Copied" |  |  |
+| What looks wrong | Qué se ve mal | What looks bad | not read yet |  |  |
+| its own past | su propio pasado | its own past | not read yet | Cada código postal se compara solo con su propio pasado. | not read yet |
+| cannot tell which | no pueden decir cuál | cannot say which | not read yet | Estas cifras no pueden decir cuál. | not read yet |
+| the rule | la regla | the rule | not read yet |  |  |
+| on the same side | del mismo lado | on the same side | not read yet |  |  |
+
+Added with the receipts' sentences. Each is said one way wherever a sentence needs it.
 
 ## Reworked after reading back
 

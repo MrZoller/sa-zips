@@ -2377,6 +2377,10 @@ Parts that the sentences above are filled with.
 - `data.cite.receipt.city`: SA Zips, the whole city, reported crime, {month}, {address}. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.
 - `receipt.count.one`: 1 offense
 - `receipt.count.other`: {count} offenses
+- `receipt.types.named.one`: {said}
+- `receipt.types.named.plural`: {said}
+- `receipt.types.named.feminine`: {said}
+- `receipt.types.named.feminine_plural`: {said}
 - `receipt.calls.count.one`: 1 call
 - `receipt.calls.count.other`: {count} calls
 - `receipt.calls.text.title`: SA Zips receipt · police calls · zip {zip} · {month}

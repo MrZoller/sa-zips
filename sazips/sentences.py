@@ -129,6 +129,13 @@ class Words:
             return {"label": city_name, "said": city_name}
         return {"said": named["label"][0].lower() + named["label"][1:], **named}
 
+    def named(self, city_name: str) -> str:
+        """A type of offense as a sentence names it: "theft" in English, and "los hurtos" in a language whose nouns
+        take an article, which the name's gender and number pick (`receipt.types.named`)."""
+        offense = self.offense(city_name)
+        form = "_".join(word for word in ("feminine", "plural") if offense.get(word)) or "one"
+        return self.raw("receipt.types.named")[form].format(said=offense["said"])
+
     def call(self, city_name: str) -> dict:
         """The site's plain name for one of the city's kinds of call, as a label and inside a sentence."""
         named = self.raw("names.calls").get(city_name)
@@ -493,11 +500,11 @@ def drove(words: Words, v: rules.Verdict, types: list) -> list:
     judged = sorted(((name, t) for name, t in types if t.judged), key=lambda pair: (-gap(pair[1], side), pair[0]))
     if not judged:
         return [words.line("receipt.types.none")]
-    said = lambda names: capital(words.listed(words.offense(name)["said"] for name in names))
+    said = lambda names: capital(words.listed(words.named(name) for name in names))
     month, last_month = words.month(v.this.month), words.month(v.last.month)
     most = most_of(v, [t for _, t in judged], [t for _, t in types if not t.judged])
     lines = [] if most is NOT_SAID else [words.line(f"receipt.types.most.{side}_none")] if most is None else \
-            [words.line(f"receipt.types.most.{side}", type=words.offense(next(name for name, t in judged if t is most))["said"])]
+            [words.line(f"receipt.types.most.{side}", type=words.named(next(name for name, t in judged if t is most)))]
     # One type takes "was" and "its". Two or more take "were" and "their", and so does one whose name is a plural.
     single = lambda names: len(names) == 1 and not words.offense(names[0]).get("plural")
     outside = [name for name, t in judged if t.status in toward]
@@ -774,7 +781,7 @@ def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dic
     months_line = t["months"].format(items=words.raw("lists.comma").join(
         t["month"].format(month=words.month_year(m, short=True), rate=rate(Fraction(n, months.days_in(m)), places)) for m, n in v.baseline))
     lines = [t["title"].format(zip=zip_code, month=words.month_year(v.this.month), kind=kind), "",
-             t["status"].format(status=capital(v.words)) + " " + said["headline"].text + " " + said["last"].text,
+             t["status"].format(status=words.raw("ui.receipt")[v.status]) + " " + said["headline"].text + " " + said["last"].text,
              " ".join(line.text for line in (said["why"], said["extreme"], said.get("began"), said["small"]) if line), months_line]
     if said.get("types"):
         lines.append(" ".join([t["types"].format(month=words.month(v.this.month), items="; ".join(

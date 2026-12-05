@@ -4,8 +4,9 @@ The Spanish strings file is written a part at a time, and each part is the owner
 
 - **The front page and the words every page shares:** approved by the owner, 2026-12-05. 248 strings.
 - **The brief:** approved by the owner, 2026-12-05. 350 strings.
+- **The receipts:** proposed, not approved. 149 strings.
 
-**Read back.** 738 of the 738 Spanish texts here have been read back into English by Google's Cloud Translation. 153 came back as the site's own English, word for word.
+**Read back.** 750 of the 891 Spanish texts here have been read back into English by Google's Cloud Translation. 159 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -1305,6 +1306,391 @@ How to read a row:
 | --- | --- | --- | --- |
 | `receipt`, example: 78758 | Copy this receipt as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind. | Copie este comprobante como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta. | "Copy this receipt as text and paste it into any assistant, then ask your own question. The numbers are accompanied by the rule and what to keep in mind." |
 | `brief`, example: 78758 | Copy this brief as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind. | Copie este resumen como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta. | "Copy this summary as text and paste it into any assistant, then ask your own question. The numbers are accompanied by the rule and what to keep in mind." |
+
+## The receipts (proposed)
+
+### `ui.receipt`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, made up | 78216, October 2026: how we know \| SA Zips | 78216, octubre de 2026: cómo lo sabemos \| SA Zips | not read yet |
+| `title_city`, made up | Citywide, October 2026: how we know \| SA Zips | En toda la ciudad, octubre de 2026: cómo lo sabemos \| SA Zips | not read yet |
+| `title_calls`, made up | 78216, October 2026: police calls, how we know \| SA Zips | 78216, octubre de 2026: llamadas policiales, cómo lo sabemos \| SA Zips | not read yet |
+| `title_kind`, made up | 78216, October 2026: Fight, how we know \| SA Zips | 78216, octubre de 2026: Pelea, cómo lo sabemos \| SA Zips | not read yet |
+| `strip`, as it is | SA Zips · How we know | SA Zips · Cómo lo sabemos | not read yet |
+| `close`, as it is | Close | Cerrar | not read yet |
+| `high`, as it is | Unusually high | Inusualmente alto | "Unusually high" |
+| `low`, as it is | Unusually low | Inusualmente bajo | "Unusually low" |
+| `share`, as it is | Share this receipt | Compartir este comprobante | not read yet |
+| `print`, as it is | Print this receipt | Imprimir este comprobante | not read yet |
+| `numbers`, as it is | The numbers | Los números | not read yet |
+| `why`, as it is | Why it was flagged | Por qué se marcó | "Why was it marked" |
+| `drove`, as it is | What drove it | Qué lo movió | not read yet |
+| `counted`, as it is | What was counted | Qué se incluyó en el conteo | "What was included in the count" |
+| `source`, as it is | Source | Fuente | "Fountain" |
+| `dataset`, as it is | About this dataset | Acerca de este conjunto de datos | not read yet |
+| `mind`, as it is | Keep in mind | A tener en cuenta | "Things to keep in mind" |
+| `report`, as it is | Report a problem with this receipt | Reportar un problema con este comprobante | not read yet |
+| `copy_button`, as it is | Copy this receipt as text | Copiar este comprobante como texto | not read yet |
+| `copied`, as it is | Copied | Copiado | "Copied" |
+
+### `receipt.headline`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `flagged`, example: 78240, October 2026 | 78240 had 247 offenses reported in October. Its usual range is 269 to 334. | El código postal 78240 tuvo 247 delitos reportados en octubre. Su rango habitual es de 269 a 334. | not read yet |
+
+### `receipt.last`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, example: 78240, October 2026 | September was below its range too, with 224 against a usual 261 to 323. | En septiembre también estuvo por debajo de su rango, con 224 frente a un rango habitual de 261 a 323. | not read yet |
+| `high`, example: 78235, October 2026 | September was above its range too, with 62 against a usual 22 to 60. | En septiembre también estuvo por encima de su rango, con 62 frente a un rango habitual de 22 a 60. | not read yet |
+
+### `receipt.chart`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `alt`, example: 78240, October 2026 | Offenses reported a day in 78240, each month from September 2025 to October 2026. The first twelve months ranged from 8.7 to 10.8 a day. September 2026 was 7.5 and October 2026 was 8.0. | Delitos reportados por día en el código postal 78240, mes a mes, de septiembre de 2025 a octubre de 2026. Los primeros doce meses fueron de 8.7 a 10.8 por día. En septiembre de 2026 hubo 7.5 por día y en octubre de 2026, 8.0. | not read yet |
+| `caption`, example: 78240, October 2026 | Offenses a day, by month. The dashed lines mark the usual range, 8.7 to 10.8 a day. The last two bars are September and October. | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, de 8.7 a 10.8 por día. Las dos últimas barras son septiembre y octubre. | not read yet |
+| `table`, example: 78240, October 2026 | The 12 months before, September 2025 to August 2026, in offenses a day | Los 12 meses anteriores, de septiembre de 2025 a agosto de 2026, en delitos por día | not read yet |
+
+### `receipt.count`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, as it is | 1 offense | 1 delito | "1 offense" |
+| `other`, made up | 247 offenses | 247 delitos | not read yet |
+
+### `receipt.why`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, example: 78240, October 2026 | September and October were each lower than every one of the 12 months before them, and each was well below those months' average of 9.8 a day. A flag needs all of that, two months running. | Tanto septiembre como octubre fueron más bajos que cada uno de los 12 meses anteriores, y cada uno estuvo muy por debajo del promedio de esos meses, de 9.8 por día. Para quedar marcado se necesita todo eso, dos meses seguidos. | not read yet |
+| `high`, example: 78235, October 2026 | September and October were each higher than every one of the 12 months before them, and each was well above those months' average of 1.3 a day. A flag needs all of that, two months running. | Tanto septiembre como octubre fueron más altos que cada uno de los 12 meses anteriores, y cada uno estuvo muy por encima del promedio de esos meses, de 1.3 por día. Para quedar marcado se necesita todo eso, dos meses seguidos. | not read yet |
+| `lowest`, example: 78240, October 2026 | They are also this zip's two lowest months since the city's records begin, in January 2023. | También son los dos meses más bajos de este código postal desde que comienzan los registros de la ciudad, en enero de 2023. | not read yet |
+| `highest`, example: 78235, October 2026 | They are also this zip's two highest months since the city's records begin, in January 2023. | También son los dos meses más altos de este código postal desde que comienzan los registros de la ciudad, en enero de 2023. | not read yet |
+
+### `receipt.why.small`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, as it is | This zip averages under 30 offenses a month, where luck alone moves the count a long way. So each month also had to be lower than luck could explain: fewer than 1 time in 1,000. | Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000. | not read yet |
+| `high`, as it is | This zip averages under 30 offenses a month, where luck alone moves the count a long way. So each month also had to be higher than luck could explain: fewer than 1 time in 1,000. | Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000. | not read yet |
+
+### `receipt.types`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `label`, example: the whole city, January 2026 | January, by type of offense | Por tipo de delito en enero | not read yet |
+| `none`, as it is | No type of offense averages 30 a month in this zip, and none changed by more than luck could explain, so none is broken out. | Ningún tipo de delito promedia 30 al mes en este código postal, y ninguno cambió más de lo que el azar podría explicar, así que ninguno se muestra por separado. | not read yet |
+| `listed`, example: the whole city, January 2026 | Types that average 30 or more a month here are listed. A smaller type is listed only when its change is more than luck could explain. | Se listan los tipos que promedian 30 o más al mes aquí. Un tipo más pequeño se lista solo cuando su cambio es más de lo que el azar podría explicar. | not read yet |
+
+### `receipt.types.named`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, made up | vandalism | el vandalismo | not read yet |
+| `one`, in its place | Vandalism was below its usual range in October. | El vandalismo estuvo por debajo de su rango habitual en octubre. | not read yet |
+| `plural`, made up | theft | los hurtos | not read yet |
+| `plural`, in its place | Theft was below its usual range in October. | Los hurtos estuvieron por debajo de su rango habitual en octubre. | not read yet |
+| `feminine`, made up | forgery and counterfeiting | la falsificación | not read yet |
+| `feminine`, in its place | Forgery and counterfeiting was below its usual range in October. | La falsificación estuvo por debajo de su rango habitual en octubre. | not read yet |
+| `feminine_plural`, made up | weapons violations | las infracciones de armas | not read yet |
+| `feminine_plural`, in its place | Weapons violations were below their usual range in October. | Las infracciones de armas estuvieron por debajo de su rango habitual en octubre. | not read yet |
+
+### `receipt.types.most`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, example: 78216, October 2026 | Most of the drop is theft. | La mayor parte de la baja está en los hurtos. | not read yet |
+| `high`, example: 78235, October 2026 | Most of the rise is theft. | La mayor parte del aumento está en los hurtos. | not read yet |
+| `low_none`, example: the whole city, January 2026 | No one type accounts for most of the drop. | Ningún tipo representa por sí solo la mayor parte de la baja. | not read yet |
+| `high_none`, as it is | No one type accounts for most of the rise. | Ningún tipo representa por sí solo la mayor parte del aumento. | not read yet |
+
+### `receipt.types.outside.low`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, made up | Vandalism was below its usual range in October. | El vandalismo estuvo por debajo de su rango habitual en octubre. | not read yet |
+| `other`, example: the whole city, January 2026 | Theft, vandalism, vehicle theft and weapons violations were below their usual range in January. | Los hurtos, el vandalismo, los robos de vehículo y las infracciones de armas estuvieron por debajo de su rango habitual en enero. | not read yet |
+
+### `receipt.types.outside.high`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, made up | Vandalism was above its usual range in October. | El vandalismo estuvo por encima de su rango habitual en octubre. | "Vandalism was above its usual range in October." |
+| `other`, example: 78235, October 2026 | - | Los hurtos estuvieron por encima de su rango habitual en octubre. | "Thefts were above their usual range in October." |
+
+### `receipt.types.before.low`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `it`, made up | It was below its usual range in September as well. | También estuvo por debajo de su rango habitual en septiembre. | not read yet |
+| `they`, made up | They were below their usual range in September as well. | También estuvieron por debajo de su rango habitual en septiembre. | not read yet |
+| `both`, example: 78216, October 2026 | Both were below their usual range in September as well. | Los dos tipos también estuvieron por debajo de su rango habitual en septiembre. | not read yet |
+| `all`, made up | All three were below their usual range in September as well. | Los tres tipos también estuvieron por debajo de su rango habitual en septiembre. | not read yet |
+| `one`, example: the whole city, December 2024 | Vandalism was below its usual range in November as well. | El vandalismo también estuvo por debajo de su rango habitual en noviembre. | not read yet |
+| `other`, example: the whole city, January 2026 | Theft and vehicle theft were below their usual range in December as well. | Los hurtos y los robos de vehículo también estuvieron por debajo de su rango habitual en diciembre. | not read yet |
+
+### `receipt.types.before.high`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `it`, made up | It was above its usual range in September as well. | También estuvo por encima de su rango habitual en septiembre. | not read yet |
+| `they`, made up | They were above their usual range in September as well. | También estuvieron por encima de su rango habitual en septiembre. | not read yet |
+| `both`, made up | Both were above their usual range in September as well. | Los dos tipos también estuvieron por encima de su rango habitual en septiembre. | not read yet |
+| `all`, made up | All three were above their usual range in September as well. | Los tres tipos también estuvieron por encima de su rango habitual en septiembre. | not read yet |
+| `one`, made up | Vandalism was above its usual range in September as well. | El vandalismo también estuvo por encima de su rango habitual en septiembre. | not read yet |
+| `other`, made up | Theft and assault were above their usual range in September as well. | Los hurtos y los delitos de agresión también estuvieron por encima de su rango habitual en septiembre. | not read yet |
+
+### `receipt.types.against.low`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, made up | Vandalism went the other way in October, above its usual range. | El vandalismo fue en sentido contrario en octubre, por encima de su rango habitual. | not read yet |
+| `other`, example: 78216, October 2026 | - | Los delitos de agresión fueron en sentido contrario en octubre, por encima de su rango habitual. | not read yet |
+
+### `receipt.types.against.high`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, made up | Vandalism went the other way in October, below its usual range. | El vandalismo fue en sentido contrario en octubre, por debajo de su rango habitual. | not read yet |
+| `other`, made up | Theft and assault went the other way in October, below their usual range. | Los hurtos y los delitos de agresión fueron en sentido contrario en octubre, por debajo de su rango habitual. | not read yet |
+
+### `receipt.counted`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `what`, example: 78240, October 2026 | Offenses reported to San Antonio police, located in zip 78240, dated September 1 to October 31, 2026. Every offense type the city publishes. | Delitos reportados a la policía de San Antonio, ubicados en el código postal 78240, fechados del 1 de septiembre al 31 de octubre de 2026. Todos los tipos de delito que la ciudad publica. | not read yet |
+| `per_day`, example: 78240, October 2026 | Months are compared per day, because some are longer than others. | Los meses se comparan por día, porque unos son más largos que otros. | not read yet |
+| `reports`, example: 78240, October 2026 | October's 247 offenses came from 225 reports, since one report can list several. | Los 247 delitos de octubre salieron de 225 reportes, ya que un reporte puede incluir varios. | not read yet |
+
+### `receipt.source`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `credit`, example: 78240, October 2026 | SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. Records through October 31, 2026, as pulled from the city's files on November 25, 2026. | SAPD Offenses, Open Data SA, Ciudad de San Antonio. Licencia CC BY. Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 25 de noviembre de 2026. | not read yet |
+| `open`, example: 78240, October 2026 | Open these 471 records at the city | Abrir estos 471 registros en el sitio de la ciudad | not read yet |
+
+### `receipt.mind`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, example: 78240, October 2026 | Fewer reports can mean less crime or less reporting. These figures cannot tell which. | Menos reportes pueden significar menos delitos o que se reportan menos. Estas cifras no pueden decir cuál de las dos cosas. | not read yet |
+| `high`, example: 78235, October 2026 | More reports can mean more crime or more reporting. These figures cannot tell which. | Más reportes pueden significar más delitos o que se reportan más. Estas cifras no pueden decir cuál de las dos cosas. | not read yet |
+| `changes`, example: 78240, October 2026 | If the city later changes these records, this receipt changes with them, and the corrections log says so. | Si la ciudad cambia estos registros más adelante, este comprobante cambia con ellos, y el historial de correcciones lo indica. | not read yet |
+
+### `receipt.report_mail`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `subject`, example: 78240, October 2026 | A problem with a receipt: 78240, October 2026 | Un problema con un comprobante: 78240, octubre de 2026 | not read yet |
+| `zip`, example: 78240, October 2026 | Zip: 78240 | Código postal: 78240 | not read yet |
+| `month`, example: 78240, October 2026 | Month: October 2026 | Mes: octubre de 2026 | not read yet |
+| `claim`, example: 78240, October 2026 | The receipt says: 78240 had 247 offenses reported in October. Its usual range is 269 to 334. | El comprobante dice: El código postal 78240 tuvo 247 delitos reportados en octubre. Su rango habitual es de 269 a 334. | not read yet |
+| `page`, example: 78240, October 2026 | Page: https://sazips.com/78240/2026-10/offenses | Página: https://sazips.com/78240/2026-10/offenses | not read yet |
+| `ask`, example: 78240, October 2026 | What looks wrong:  | Qué se ve mal:  | not read yet |
+
+### `receipt.foot`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `computed`, example: 78240, October 2026 | Computed November 25, 2026. Independent, not affiliated with the City of San Antonio. | Calculado el 25 de noviembre de 2026. Independiente, sin afiliación con la Ciudad de San Antonio. | not read yet |
+
+### `receipt.calls.headline`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `flagged`, example: 78213, August 2026 | 78213 had 1,993 police calls in August. Its usual range is 2,078 to 2,453. | El código postal 78213 tuvo 1,993 llamadas policiales en agosto. Su rango habitual es de 2,078 a 2,453. | not read yet |
+
+### `receipt.calls.chart`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `alt`, example: 78213, August 2026 | Police calls a day in 78213, each month from July 2025 to August 2026. The first twelve months ranged from 67.0 to 79.1 a day. July 2026 was 65.6 and August 2026 was 64.3. | Llamadas policiales por día en el código postal 78213, mes a mes, de julio de 2025 a agosto de 2026. Los primeros doce meses fueron de 67.0 a 79.1 por día. En julio de 2026 hubo 65.6 por día y en agosto de 2026, 64.3. | not read yet |
+| `caption`, example: 78213, August 2026 | Calls a day, by month. The dashed lines mark the usual range, 67.0 to 79.1 a day. The last two bars are July and August. | Llamadas por día, mes a mes. Las líneas punteadas indican el rango habitual, de 67.0 a 79.1 por día. Las dos últimas barras son julio y agosto. | not read yet |
+| `table`, example: 78213, August 2026 | The 12 months before, July 2025 to June 2026, in calls a day | Los 12 meses anteriores, de julio de 2025 a junio de 2026, en llamadas por día | not read yet |
+
+### `receipt.calls.count`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, as it is | 1 call | 1 llamada | "1 call" |
+| `other`, made up | 247 calls | 247 llamadas | not read yet |
+
+### `receipt.calls.small`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, as it is | This zip averages under 30 calls a month, where luck alone moves the count a long way. So each month also had to be lower than luck could explain: fewer than 1 time in 1,000. | Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000. | not read yet |
+| `high`, as it is | This zip averages under 30 calls a month, where luck alone moves the count a long way. So each month also had to be higher than luck could explain: fewer than 1 time in 1,000. | Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000. | not read yet |
+
+### `receipt.calls.kinds`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `label`, example: 78213, August 2026 | August, by kind of call | Por tipo de llamada en agosto | not read yet |
+| `none`, as it is | No kind of call averages 30 a month in this zip, and none changed by more than luck could explain, so none is broken out. | Ningún tipo de llamada promedia 30 al mes en este código postal, y ninguno cambió más de lo que el azar podría explicar, así que ninguno se muestra por separado. | not read yet |
+| `listed`, example: 78213, August 2026 | Kinds that average 30 or more a month here are listed. A smaller kind is listed only when its change is more than luck could explain. | Se listan los tipos que promedian 30 o más al mes aquí. Un tipo más pequeño se lista solo cuando su cambio es más de lo que el azar podría explicar. | not read yet |
+
+### `receipt.calls.kinds.most`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, made up | Most of the drop is in one kind of call: disturbance. | La mayor parte de la baja está en un tipo de llamada: disturbio. | not read yet |
+| `high`, made up | Most of the rise is in one kind of call: disturbance. | La mayor parte del aumento está en un tipo de llamada: disturbio. | not read yet |
+| `low_none`, example: 78213, August 2026 | No one kind of call accounts for most of the drop. | Ningún tipo de llamada representa por sí solo la mayor parte de la baja. | not read yet |
+| `high_none`, example: 78239, May 2026 | No one kind of call accounts for most of the rise. | Ningún tipo de llamada representa por sí solo la mayor parte del aumento. | not read yet |
+| `officers`, as it is | Police mostly start that kind themselves. | La policía inicia la mayoría de las llamadas de ese tipo por su cuenta. | not read yet |
+
+### `receipt.calls.counted`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `what`, example: 78213, August 2026 | Calls to San Antonio police, located in zip 78213, dated July 1 to August 31, 2026. Every kind of call the city publishes. | Llamadas a la policía de San Antonio, ubicadas en el código postal 78213, fechadas del 1 de julio al 31 de agosto de 2026. Todos los tipos de llamada que la ciudad publica. | not read yet |
+| `officers`, example: 78213, August 2026 | Calls that police start themselves are counted too: a traffic stop or a patrol past an address is logged as a call. | Las llamadas que la policía inicia por su cuenta también entran en el conteo: una detención de tránsito o un patrullaje frente a un domicilio se registra como una llamada. | not read yet |
+
+### `receipt.calls.source`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `credit`, example: 78213, August 2026 | SAPD Calls for Service, Open Data SA, City of San Antonio. License CC BY. Records through August 31, 2026, as pulled from the city's files on November 25, 2026. | SAPD Calls for Service, Open Data SA, Ciudad de San Antonio. Licencia CC BY. Registros hasta el 31 de agosto de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 25 de noviembre de 2026. | not read yet |
+
+### `receipt.calls.mind`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, example: 78213, August 2026 | Fewer calls can mean less happening, fewer people calling, or fewer stops and patrols by police. These figures cannot tell which. | Menos llamadas pueden significar que pasan menos cosas, que menos gente llama, o que la policía hace menos detenciones y patrullajes. Estas cifras no pueden decir cuál. | not read yet |
+| `high`, example: 78239, May 2026 | More calls can mean more happening, more people calling, or more stops and patrols by police. These figures cannot tell which. | Más llamadas pueden significar que pasan más cosas, que más gente llama, o que la policía hace más detenciones y patrullajes. Estas cifras no pueden decir cuál. | not read yet |
+
+### `receipt.calls.text`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, made up | SA Zips receipt · police calls · zip 78216 · October 2026 | SA Zips · comprobante de llamadas policiales · código postal 78216 · octubre de 2026 | not read yet |
+| `months`, made up | The 12 months before, in calls a day: Sep 2025 9.4, Oct 2025 10.1, Nov 2025 8.9. | Los 12 meses anteriores, en llamadas por día: sep 2025 9.4, oct 2025 10.1, nov 2025 8.9. | not read yet |
+| `types`, made up | By kind in October: Disturbance 213 (usual 223 to 278); Suspicious vehicle 34 (usual 39 to 77). | Por tipo en octubre: Disturbio 213 (habitual de 223 a 278); Vehículo sospechoso 34 (habitual de 39 a 77). | not read yet |
+| `officers`, made up | Started by officers: Traffic stop 96 (usual 110 to 187); Patrol-by 31 (usual 36 to 64). | Iniciadas por oficiales: Detención de tránsito 96 (habitual de 110 a 187); Ronda de patrulla 31 (habitual de 36 a 64). | not read yet |
+| `rule`, as it is | The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A zip, or a kind of call within it, that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000. | La regla: un código postal es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un código postal, o un tipo de llamada dentro de él, que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000. | not read yet |
+
+### `receipt.city`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `headline`, example: the whole city, January 2026 | Citywide there were 10,409 offenses reported in January. The usual range is 11,022 to 12,093. | En toda la ciudad hubo 10,409 delitos reportados en enero. El rango habitual es de 11,022 a 12,093. | not read yet |
+| `chart_alt`, example: the whole city, January 2026 | Offenses reported a day citywide, each month from December 2024 to January 2026. The first twelve months ranged from 355.5 to 390.1 a day. December 2025 was 345.9 and January 2026 was 335.8. | Delitos reportados por día en toda la ciudad, mes a mes, de diciembre de 2024 a enero de 2026. Los primeros doce meses fueron de 355.5 a 390.1 por día. En diciembre de 2025 hubo 345.9 por día y en enero de 2026, 335.8. | not read yet |
+| `counted`, example: the whole city, January 2026 | Offenses reported to San Antonio police, wherever in the city they were located, dated December 1, 2025 to January 31, 2026. Every offense type the city publishes. Records that list no zip are counted too. | Delitos reportados a la policía de San Antonio, sin importar en qué parte de la ciudad se ubicaron, fechados del 1 de diciembre de 2025 al 31 de enero de 2026. Todos los tipos de delito que la ciudad publica. Los registros que no indican un código postal también entran en el conteo. | not read yet |
+
+### `receipt.city.why`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `lowest`, example: the whole city, January 2026 | They are also the city's two lowest months since its records begin, in January 2023. | También son los dos meses más bajos de la ciudad desde que comienzan sus registros, en enero de 2023. | not read yet |
+| `highest`, made up | They are also the city's two highest months since its records begin, in January 2023. | También son los dos meses más altos de la ciudad desde que comienzan sus registros, en enero de 2023. | not read yet |
+
+### `receipt.city.report_mail`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `subject`, example: the whole city, January 2026 | A problem with a receipt: the whole city, January 2026 | Un problema con un comprobante: toda la ciudad, enero de 2026 | not read yet |
+| `zip`, example: the whole city, January 2026 | For: the whole city | Para: toda la ciudad | not read yet |
+
+### `receipt.city.text`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, made up | SA Zips receipt · the whole city · October 2026 | SA Zips · comprobante de toda la ciudad · octubre de 2026 | not read yet |
+| `rule`, as it is | The rule: the city's total is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A type of offense that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000. | La regla: el total de la ciudad es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000. | not read yet |
+| `ranking`, as it is | This is not a ranking. The city is compared only with its own past. | Esto no es un ranking. La ciudad se compara solo con su propio pasado. | not read yet |
+
+### `receipt.kind.headline`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `range`, example: 78213, September 2026 | 78213 had 32 shots fired or heard calls in September. The usual range is 48 to 101. | El código postal 78213 tuvo 32 llamadas sobre disparos hechos o escuchados en septiembre. El rango habitual es de 48 a 101. | not read yet |
+| `flat`, made up | 78216 had 2 fight calls in October. The usual count is 4. | El código postal 78216 tuvo 2 llamadas sobre pelea en octubre. El número habitual es 4. | not read yet |
+| `none`, made up | 78216 had 2 fight calls in October. There are usually none. | El código postal 78216 tuvo 2 llamadas sobre pelea en octubre. Habitualmente no hay. | not read yet |
+
+### `receipt.kind.last.low`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `flat`, made up | September was below it too, with 2 against a usual 4. | En septiembre también estuvo por debajo del número habitual, con 2 frente a 4. | not read yet |
+
+### `receipt.kind.last.high`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `flat`, made up | September was above it too, with 6 against a usual 4. | En septiembre también estuvo por encima del número habitual, con 6 frente a 4. | not read yet |
+| `none`, made up | September was above it too, with 2 where there are usually none. | En septiembre también hubo más de lo habitual, con 2 donde habitualmente no hay. | not read yet |
+
+### `receipt.kind.chart`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `alt`, example: 78213, September 2026 | Calls of this kind a day in 78213, each month from August 2025 to September 2026. The first twelve months ranged from 1.6 to 3.4 a day. August 2026 was 1.1 and September 2026 was 1.1. | Llamadas de este tipo por día en el código postal 78213, mes a mes, de agosto de 2025 a septiembre de 2026. Los primeros doce meses fueron de 1.6 a 3.4 por día. En agosto de 2026 hubo 1.1 por día y en septiembre de 2026, 1.1. | not read yet |
+| `alt_none`, made up | Calls of this kind a day in 78216, each month from September 2025 to October 2026. The first twelve months had none. September was 0.1 and October was 0.2. | Llamadas de este tipo por día en el código postal 78216, mes a mes, de septiembre de 2025 a octubre de 2026. En los primeros doce meses no hubo ninguna. En septiembre hubo 0.1 por día y en octubre, 0.2. | not read yet |
+| `caption_none`, made up | Calls a day, by month. The 12 months before had none. The last two bars are September and October. | Llamadas por día, mes a mes. En los 12 meses anteriores no hubo ninguna. Las dos últimas barras son septiembre y octubre. | not read yet |
+
+### `receipt.kind.why`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `lowest`, example: 78213, September 2026 | They are also the two lowest months for this kind of call here since the city's records begin, in January 2023. | También son los dos meses más bajos para este tipo de llamada aquí desde que comienzan los registros de la ciudad, en enero de 2023. | not read yet |
+| `highest`, example: 78213, May 2026 | They are also the two highest months for this kind of call here since the city's records begin, in January 2023. | También son los dos meses más altos para este tipo de llamada aquí desde que comienzan los registros de la ciudad, en enero de 2023. | not read yet |
+| `first`, example: 78213, May 2026 | No call of this kind is on record here before January 2026. | No hay ninguna llamada de este tipo registrada aquí antes de enero de 2026. | not read yet |
+
+### `receipt.kind.why.small`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, as it is | This kind of call averages under 30 a month here, where luck alone moves the count a long way. So each month also had to be lower than luck could explain: fewer than 1 time in 1,000. | Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000. | not read yet |
+| `high`, example: 78213, May 2026 | This kind of call averages under 30 a month here, where luck alone moves the count a long way. So each month also had to be higher than luck could explain: fewer than 1 time in 1,000. | Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000. | not read yet |
+
+### `receipt.kind.counted`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `what`, example: 78213, September 2026 | Calls to San Antonio police that the city files as "Shot Fired/Heard", located in zip 78213, dated August 1 to September 30, 2026. | Llamadas a la policía de San Antonio que la ciudad clasifica como "Shot Fired/Heard", ubicadas en el código postal 78213, fechadas del 1 de agosto al 30 de septiembre de 2026. | not read yet |
+| `officers`, example: 78213, February 2026 | Police mostly start this kind themselves: work an officer starts, such as a traffic stop or a patrol past an address, is logged as a call. | La policía inicia la mayoría de las llamadas de este tipo por su cuenta: el trabajo que inicia un oficial, como una detención de tránsito o un patrullaje frente a un domicilio, se registra como una llamada. | not read yet |
+
+### `receipt.kind.mind`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `call`, example: 78213, September 2026 | A call is a request for police, not a confirmed crime. | Una llamada es una solicitud de policía, no un delito confirmado. | "A call is a request for police assistance, not a confirmed crime." |
+| `low`, example: 78213, September 2026 | Fewer calls of one kind can mean less of it happening, fewer people calling, or the city filing such calls under another kind. These figures cannot tell which. | Menos llamadas de un tipo pueden significar que eso pasa menos, que menos gente llama, o que la ciudad clasifica esas llamadas como otro tipo. Estas cifras no pueden decir cuál. | not read yet |
+| `high`, example: 78213, May 2026 | More calls of one kind can mean more of it happening, more people calling, or the city filing more calls under this kind. These figures cannot tell which. | Más llamadas de un tipo pueden significar que eso pasa más, que más gente llama, o que la ciudad clasifica más llamadas como este tipo. Estas cifras no pueden decir cuál. | not read yet |
+
+### `receipt.kind.mind.officers`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `low`, as it is | Fewer of these calls can mean officers doing less of this work, or the city filing it under another kind. These figures cannot tell which. | Menos llamadas de estas pueden significar que los oficiales hacen menos de este trabajo, o que la ciudad lo clasifica como otro tipo. Estas cifras no pueden decir cuál. | not read yet |
+| `high`, example: 78213, February 2026 | More of these calls can mean officers doing more of this work, or the city filing more of it under this kind. These figures cannot tell which. | Más llamadas de estas pueden significar que los oficiales hacen más de este trabajo, o que la ciudad clasifica más de ese trabajo como este tipo. Estas cifras no pueden decir cuál. | not read yet |
+
+### `receipt.kind.text`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, made up | SA Zips receipt · police calls · Fight · zip 78216 · October 2026 | SA Zips · comprobante de llamadas policiales · Pelea · código postal 78216 · octubre de 2026 | not read yet |
+| `rule`, as it is | The rule: a kind of call in a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A kind that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000. | La regla: un tipo de llamada en un código postal es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un tipo que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000. | not read yet |
+
+### `receipt.text`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, made up | SA Zips receipt · zip 78216 · October 2026 | SA Zips · comprobante del código postal 78216 · octubre de 2026 | not read yet |
+| `status`, made up | Finding: Unusually low. | Lectura: Inusualmente bajo. | not read yet |
+| `rule`, as it is | The rule: a zip is unusually high or unusually low when this month and last month are both outside its usual range, on the same side, and each is at least two standard deviations from the 12-month average. The usual range is the lowest and highest of the 12 months before last month, counted per day. A zip, or a type within it, that averages under 30 a month must also clear a chance check: a month counts as outside only when luck alone would put it that far out fewer than 1 time in 1,000. | La regla: un código postal es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un código postal, o un tipo dentro de él, que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000. | not read yet |
+| `months`, made up | The 12 months before, in offenses a day: Sep 2025 9.4, Oct 2025 10.1, Nov 2025 8.9. | Los 12 meses anteriores, en delitos por día: sep 2025 9.4, oct 2025 10.1, nov 2025 8.9. | not read yet |
+| `month`, made up | Sep 2025 9.4 | sep 2025 9.4 | not read yet |
+| `types`, made up | By type in October: Theft 71 (usual 61 to 98); Assault 44 (usual 38 to 57). | Por tipo en octubre: Hurto 71 (habitual de 61 a 98); Agresión 44 (habitual de 38 a 57). | not read yet |
+| `type`, made up | Theft 71 (usual 61 to 98) | Hurto 71 (habitual de 61 a 98) | not read yet |
+| `mind`, made up | Keep in mind: Fewer reports can mean less crime or less reporting. These figures cannot tell which. | A tener en cuenta: Menos reportes pueden significar menos delitos o que se reportan menos. Estas cifras no pueden decir cuál de las dos cosas. | not read yet |
+| `ranking`, as it is | This is not a ranking. Each zip is compared only with its own past. | Esto no es un ranking. Cada código postal se compara solo con su propio pasado. | not read yet |
+| `address`, made up | This receipt: https://sazips.com/78216/2026-10/offenses | Este comprobante: https://sazips.com/78216/2026-10/offenses | not read yet |
 
 ## Reworked after reading back
 

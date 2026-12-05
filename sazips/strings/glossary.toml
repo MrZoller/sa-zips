@@ -356,6 +356,50 @@ differs = "Calls are feminine, so a sentence about them says \"demasiado pocas\"
 es = "Demasiado pocas para evaluar"
 use = "Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocas para evaluar."
 
+# Added with the receipts' sentences, December 5, 2026. Open until the owner approves them.
+
+[[choice]]
+open = true
+en = "What drove it: the heading over a receipt's month by type of offense"
+term = "What drove it"
+es = "Qué lo movió"
+use = "Qué lo movió"
+differs = "\"Qué lo movió\" is what moved it, the site's own verb for a count: luck \"mueve\" a small one. \"De dónde vino el cambio\" is where the change came from, which is longer and plainer. \"Qué lo impulsó\" is what pushed it, and is nearer to a cause than the list under it can show."
+[[choice.other]]
+es = "De dónde vino el cambio"
+use = "De dónde vino el cambio"
+[[choice.other]]
+es = "Qué lo impulsó"
+use = "Qué lo impulsó"
+
+[[choice]]
+open = true
+en = "Finding: the label before the reading in a receipt's copy as text"
+term = "Finding, as a label"
+es = "Lectura"
+use = "Lectura: Inusualmente bajo."
+differs = "\"Lectura\" is the word you chose on December 5 for what the rule found for a zip, so the label and the thing are one word. \"Hallazgo\" is the dictionary's word for a finding, and reads as a discovery. \"Resultado\" is a result, which you set aside for \"reading\"."
+[[choice.other]]
+es = "Hallazgo"
+use = "Hallazgo: Inusualmente bajo."
+[[choice.other]]
+es = "Resultado"
+use = "Resultado: Inusualmente bajo."
+
+[[choice]]
+open = true
+en = "chance check: the test a measure under 30 a month must also clear"
+term = "chance check"
+es = "prueba de azar"
+use = "Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de azar."
+differs = "\"Prueba de azar\" keeps \"el azar\", the glossary's word for luck. \"Prueba de probabilidad\" is a probability test, a statistician's word. \"Verificación de azar\" is nearer to \"check\" and is not something Spanish says."
+[[choice.other]]
+es = "prueba de probabilidad"
+use = "Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de probabilidad."
+[[choice.other]]
+es = "verificación de azar"
+use = "Un tipo de delito que promedia menos de 30 al mes también debe pasar una verificación de azar."
+
 # The words, in groups.
 
 [[group]]
@@ -1185,3 +1229,141 @@ en = "at the city, of where a link opens"
 es = "en el sitio de la ciudad"
 gloss = "on the city's site"
 use = "Abrir estos 3 registros en el sitio de la ciudad"
+
+[[group]]
+open = true
+name = "Words the receipts lean on"
+note = "Added with the receipts' sentences. Each is said one way wherever a sentence needs it."
+
+[[group.term]]
+en = "What drove it"
+es = "Qué lo movió"
+gloss = "What moved it"
+
+[[group.term]]
+en = "Finding, as a label"
+es = "Lectura"
+gloss = "Reading"
+
+[[group.term]]
+en = "chance check"
+es = "prueba de azar"
+gloss = "test of chance"
+
+[[group.term]]
+en = "standard deviations"
+es = "desviaciones estándar"
+gloss = "standard deviations"
+use = "Cada uno está al menos a dos desviaciones estándar del promedio de 12 meses."
+
+[[group.term]]
+en = "the drop, the rise"
+es = "la baja, el aumento"
+gloss = "the drop, the increase"
+use = "La mayor parte de la baja está en los hurtos."
+
+[[group.term]]
+en = "accounts for most of"
+es = "representa la mayor parte de"
+gloss = "represents the greater part of"
+use = "Ningún tipo representa por sí solo la mayor parte de la baja."
+
+[[group.term]]
+en = "went the other way"
+es = "fue en sentido contrario"
+gloss = "went in the opposite direction"
+use = "El vandalismo fue en sentido contrario en octubre, por encima de su rango habitual."
+
+[[group.term]]
+en = "broken out, of a type shown on its own"
+es = "se muestra por separado"
+gloss = "is shown separately"
+use = "Ninguno cambió más de lo que el azar podría explicar, así que ninguno se muestra por separado."
+
+[[group.term]]
+en = "to be flagged takes"
+es = "para quedar marcado se necesita"
+gloss = "to end up flagged it takes"
+use = "Para quedar marcado se necesita todo eso, dos meses seguidos."
+
+[[group.term]]
+en = "since the city's records begin"
+es = "desde que comienzan los registros de la ciudad"
+gloss = "since the city's records begin"
+use = "También son los dos meses más bajos de este código postal desde que comienzan los registros de la ciudad, en enero de 2023."
+
+[[group.term]]
+en = "located in a zip"
+es = "ubicados en el código postal"
+gloss = "located in the postal code"
+
+[[group.term]]
+en = "dated, of records"
+es = "fechados"
+gloss = "dated"
+use = "Delitos reportados a la policía de San Antonio, ubicados en el código postal 78216, fechados del 1 de septiembre al 31 de octubre de 2026."
+
+[[group.term]]
+en = "the city files a call as"
+es = "la ciudad clasifica como"
+gloss = "the city classes as"
+use = "Llamadas a la policía de San Antonio que la ciudad clasifica como \"Fight\"."
+
+[[group.term]]
+en = "Computed on a day"
+es = "Calculado el"
+gloss = "Calculated on"
+use = "Calculado el 29 de noviembre de 2026."
+
+[[group.term]]
+en = "dataset"
+es = "conjunto de datos"
+gloss = "set of data"
+use = "Acerca de este conjunto de datos"
+
+[[group.term]]
+en = "License"
+es = "Licencia"
+gloss = "License"
+
+[[group.term]]
+en = "The numbers"
+es = "Los números"
+gloss = "The numbers"
+
+[[group.term]]
+en = "Close"
+es = "Cerrar"
+gloss = "Close"
+
+[[group.term]]
+en = "Copied"
+es = "Copiado"
+gloss = "Copied"
+
+[[group.term]]
+en = "What looks wrong"
+es = "Qué se ve mal"
+gloss = "What looks bad"
+
+[[group.term]]
+en = "its own past"
+es = "su propio pasado"
+gloss = "its own past"
+use = "Cada código postal se compara solo con su propio pasado."
+
+[[group.term]]
+en = "cannot tell which"
+es = "no pueden decir cuál"
+gloss = "cannot say which"
+use = "Estas cifras no pueden decir cuál."
+
+[[group.term]]
+en = "the rule"
+es = "la regla"
+gloss = "the rule"
+
+[[group.term]]
+en = "on the same side"
+es = "del mismo lado"
+gloss = "on the same side"

@@ -30,6 +30,11 @@ name = "The brief"
 holds = ["brief.", "small.", "look.", "places.", "ui.brief.", "ui.look.", "ui.records."]
 approved_on = "2026-12-05"
 
+[[part]]
+name = "The receipts"
+holds = ["receipt.", "ui.receipt."]
+open = true
+
 [brief.kinds.counted]
 # How a count of a kind of call is said, for a name with no forms of its own: "11 llamadas sobre pelea".
 # Not "por": "11 llamadas por persona sospechosa" also reads as 11 calls for each suspicious person.
@@ -846,6 +851,268 @@ ai = "Para un asistente de IA"
 [ui.records]
 raw = "Los mismos registros como datos sin procesar"
 calls = "Esto abre los datos sin procesar de la ciudad, como texto. La tabla de la propia ciudad no se puede ajustar a un mes de llamadas."
+
+# ------------------------------------------------------------------ the site's sentences, part 3: the receipts
+# The receipt for a flagged zip, for its calls, for one kind of call and for the city's own total, and the receipt's
+# copy as text.
+#
+# A type of offense takes its article when a sentence names it: "Los hurtos estuvieron por debajo de su rango
+# habitual". The article is picked by the name's gender and number (`receipt.types.named`), and each name carries
+# its own, so "y" never stands before a word that would turn it into "e".
+
+[receipt.headline]
+flagged = "El código postal {zip} tuvo {count} delitos reportados en {month}. Su rango habitual es de {low} a {high}."
+
+[receipt.last]
+low = "En {last_month} también estuvo por debajo de su rango, con {count} frente a un rango habitual de {low} a {high}."
+high = "En {last_month} también estuvo por encima de su rango, con {count} frente a un rango habitual de {low} a {high}."
+
+[receipt.chart]
+alt = "Delitos reportados por día en el código postal {zip}, mes a mes, de {first} a {last}. Los primeros doce meses fueron de {low} a {high} por día. En {last_month} hubo {last_rate} por día y en {month}, {rate}."
+caption = "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, de {low} a {high} por día. Las dos últimas barras son {last_month} y {month}."
+table = "Los 12 meses anteriores, de {first} a {last}, en delitos por día"
+
+[receipt.count]
+one = "1 delito"
+other = "{count} delitos"
+
+[receipt.why]
+low = "Tanto {last_month} como {month} fueron más bajos que cada uno de los 12 meses anteriores, y cada uno estuvo muy por debajo del promedio de esos meses, de {average} por día. Para quedar marcado se necesita todo eso, dos meses seguidos."
+high = "Tanto {last_month} como {month} fueron más altos que cada uno de los 12 meses anteriores, y cada uno estuvo muy por encima del promedio de esos meses, de {average} por día. Para quedar marcado se necesita todo eso, dos meses seguidos."
+lowest = "También son los dos meses más bajos de este código postal desde que comienzan los registros de la ciudad, en {first}."
+highest = "También son los dos meses más altos de este código postal desde que comienzan los registros de la ciudad, en {first}."
+
+[receipt.why.small]
+low = "Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."
+high = "Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."
+
+# "What drove it". The month does not open the label: "Por tipo de delito en octubre".
+[receipt.types]
+label = "Por tipo de delito en {month}"
+none = "Ningún tipo de delito promedia 30 al mes en este código postal, y ninguno cambió más de lo que el azar podría explicar, así que ninguno se muestra por separado."
+listed = "Se listan los tipos que promedian 30 o más al mes aquí. Un tipo más pequeño se lista solo cuando su cambio es más de lo que el azar podría explicar."
+
+# A type of offense as a sentence names it, with its article.
+[receipt.types.named]
+one = "el {said}"
+plural = "los {said}"
+feminine = "la {said}"
+feminine_plural = "las {said}"
+
+# "Está en" and not "es de" or "corresponde a": "en" does not run into the article after it, as "de el" and "a el" do.
+[receipt.types.most]
+low = "La mayor parte de la baja está en {type}."
+high = "La mayor parte del aumento está en {type}."
+low_none = "Ningún tipo representa por sí solo la mayor parte de la baja."
+high_none = "Ningún tipo representa por sí solo la mayor parte del aumento."
+
+[receipt.types.outside.low]
+one = "{Types} estuvo por debajo de su rango habitual en {month}."
+other = "{Types} estuvieron por debajo de su rango habitual en {month}."
+
+[receipt.types.outside.high]
+one = "{Types} estuvo por encima de su rango habitual en {month}."
+other = "{Types} estuvieron por encima de su rango habitual en {month}."
+
+# "Los dos tipos" and "los {count} tipos": a type is a "tipo", so the words agree whatever the names' own gender.
+[receipt.types.before.low]
+it = "También estuvo por debajo de su rango habitual en {last_month}."
+they = "También estuvieron por debajo de su rango habitual en {last_month}."
+both = "Los dos tipos también estuvieron por debajo de su rango habitual en {last_month}."
+all = "Los {count} tipos también estuvieron por debajo de su rango habitual en {last_month}."
+one = "{Types} también estuvo por debajo de su rango habitual en {last_month}."
+other = "{Types} también estuvieron por debajo de su rango habitual en {last_month}."
+
+[receipt.types.before.high]
+it = "También estuvo por encima de su rango habitual en {last_month}."
+they = "También estuvieron por encima de su rango habitual en {last_month}."
+both = "Los dos tipos también estuvieron por encima de su rango habitual en {last_month}."
+all = "Los {count} tipos también estuvieron por encima de su rango habitual en {last_month}."
+one = "{Types} también estuvo por encima de su rango habitual en {last_month}."
+other = "{Types} también estuvieron por encima de su rango habitual en {last_month}."
+
+[receipt.types.against.low]
+one = "{Types} fue en sentido contrario en {month}, por encima de su rango habitual."
+other = "{Types} fueron en sentido contrario en {month}, por encima de su rango habitual."
+
+[receipt.types.against.high]
+one = "{Types} fue en sentido contrario en {month}, por debajo de su rango habitual."
+other = "{Types} fueron en sentido contrario en {month}, por debajo de su rango habitual."
+
+[receipt.counted]
+what = "Delitos reportados a la policía de San Antonio, ubicados en el código postal {zip}, fechados {days}. Todos los tipos de delito que la ciudad publica."
+per_day = "Los meses se comparan por día, porque unos son más largos que otros."
+reports = "Los {count} delitos de {month} salieron de {reports} reportes, ya que un reporte puede incluir varios."
+
+[receipt.source]
+credit = "SAPD Offenses, Open Data SA, Ciudad de San Antonio. Licencia CC BY. {records}"
+open = "Abrir estos {count} registros en el sitio de la ciudad"
+
+[receipt.mind]
+low = "Menos reportes pueden significar menos delitos o que se reportan menos. Estas cifras no pueden decir cuál de las dos cosas."
+high = "Más reportes pueden significar más delitos o que se reportan más. Estas cifras no pueden decir cuál de las dos cosas."
+changes = "Si la ciudad cambia estos registros más adelante, este comprobante cambia con ellos, y el historial de correcciones lo indica."
+
+# The letter that "Report a problem with this receipt" starts.
+[receipt.report_mail]
+subject = "Un problema con un comprobante: {zip}, {month}"
+zip = "Código postal: {zip}"
+month = "Mes: {month}"
+claim = "El comprobante dice: {claim}"
+page = "Página: {address}"
+ask = "Qué se ve mal: "
+
+[receipt.foot]
+computed = "Calculado el {pulled}. Independiente, sin afiliación con la Ciudad de San Antonio."
+
+# ---------------------------------------------------------------- the receipt for a zip's calls
+
+[receipt.calls.headline]
+flagged = "El código postal {zip} tuvo {count} llamadas policiales en {month}. Su rango habitual es de {low} a {high}."
+
+[receipt.calls.chart]
+alt = "Llamadas policiales por día en el código postal {zip}, mes a mes, de {first} a {last}. Los primeros doce meses fueron de {low} a {high} por día. En {last_month} hubo {last_rate} por día y en {month}, {rate}."
+caption = "Llamadas por día, mes a mes. Las líneas punteadas indican el rango habitual, de {low} a {high} por día. Las dos últimas barras son {last_month} y {month}."
+table = "Los 12 meses anteriores, de {first} a {last}, en llamadas por día"
+
+[receipt.calls.count]
+one = "1 llamada"
+other = "{count} llamadas"
+
+[receipt.calls.small]
+low = "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."
+high = "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."
+
+[receipt.calls.kinds]
+label = "Por tipo de llamada en {month}"
+none = "Ningún tipo de llamada promedia 30 al mes en este código postal, y ninguno cambió más de lo que el azar podría explicar, así que ninguno se muestra por separado."
+listed = "Se listan los tipos que promedian 30 o más al mes aquí. Un tipo más pequeño se lista solo cuando su cambio es más de lo que el azar podría explicar."
+
+[receipt.calls.kinds.most]
+low = "La mayor parte de la baja está en un tipo de llamada: {kind}."
+high = "La mayor parte del aumento está en un tipo de llamada: {kind}."
+low_none = "Ningún tipo de llamada representa por sí solo la mayor parte de la baja."
+high_none = "Ningún tipo de llamada representa por sí solo la mayor parte del aumento."
+officers = "La policía inicia la mayoría de las llamadas de ese tipo por su cuenta."
+
+[receipt.calls.counted]
+what = "Llamadas a la policía de San Antonio, ubicadas en el código postal {zip}, fechadas {days}. Todos los tipos de llamada que la ciudad publica."
+officers = "Las llamadas que la policía inicia por su cuenta también entran en el conteo: una detención de tránsito o un patrullaje frente a un domicilio se registra como una llamada."
+
+[receipt.calls.source]
+credit = "SAPD Calls for Service, Open Data SA, Ciudad de San Antonio. Licencia CC BY. {records}"
+
+[receipt.calls.mind]
+low = "Menos llamadas pueden significar que pasan menos cosas, que menos gente llama, o que la policía hace menos detenciones y patrullajes. Estas cifras no pueden decir cuál."
+high = "Más llamadas pueden significar que pasan más cosas, que más gente llama, o que la policía hace más detenciones y patrullajes. Estas cifras no pueden decir cuál."
+
+[receipt.calls.text]
+title = "SA Zips · comprobante de llamadas policiales · código postal {zip} · {month}"
+months = "Los 12 meses anteriores, en llamadas por día: {items}."
+types = "Por tipo en {month}: {items}."
+officers = "Iniciadas por oficiales: {items}."
+rule = "La regla: un código postal es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un código postal, o un tipo de llamada dentro de él, que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000."
+
+# ---------------------------------------------------------------- the receipt for the whole city
+
+[receipt.city]
+headline = "En toda la ciudad hubo {count} delitos reportados en {month}. El rango habitual es de {low} a {high}."
+chart_alt = "Delitos reportados por día en toda la ciudad, mes a mes, de {first} a {last}. Los primeros doce meses fueron de {low} a {high} por día. En {last_month} hubo {last_rate} por día y en {month}, {rate}."
+counted = "Delitos reportados a la policía de San Antonio, sin importar en qué parte de la ciudad se ubicaron, fechados {days}. Todos los tipos de delito que la ciudad publica. Los registros que no indican un código postal también entran en el conteo."
+
+[receipt.city.why]
+lowest = "También son los dos meses más bajos de la ciudad desde que comienzan sus registros, en {first}."
+highest = "También son los dos meses más altos de la ciudad desde que comienzan sus registros, en {first}."
+
+[receipt.city.report_mail]
+subject = "Un problema con un comprobante: toda la ciudad, {month}"
+zip = "Para: toda la ciudad"
+
+[receipt.city.text]
+title = "SA Zips · comprobante de toda la ciudad · {month}"
+rule = "La regla: el total de la ciudad es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000."
+ranking = "Esto no es un ranking. La ciudad se compara solo con su propio pasado."
+
+# ---------------------------------------------------------------- the receipt for one kind of call in a zip
+
+[receipt.kind.headline]
+range = "El código postal {zip} tuvo {counted} en {month}. El rango habitual es de {low} a {high}."
+flat = "El código postal {zip} tuvo {counted} en {month}. El número habitual es {low}."
+none = "El código postal {zip} tuvo {counted} en {month}. Habitualmente no hay."
+
+[receipt.kind.last.low]
+flat = "En {last_month} también estuvo por debajo del número habitual, con {count} frente a {low}."
+
+[receipt.kind.last.high]
+flat = "En {last_month} también estuvo por encima del número habitual, con {count} frente a {low}."
+none = "En {last_month} también hubo más de lo habitual, con {count} donde habitualmente no hay."
+
+[receipt.kind.chart]
+alt = "Llamadas de este tipo por día en el código postal {zip}, mes a mes, de {first} a {last}. Los primeros doce meses fueron de {low} a {high} por día. En {last_month} hubo {last_rate} por día y en {month}, {rate}."
+alt_none = "Llamadas de este tipo por día en el código postal {zip}, mes a mes, de {first} a {last}. En los primeros doce meses no hubo ninguna. En {last_month} hubo {last_rate} por día y en {month}, {rate}."
+caption_none = "Llamadas por día, mes a mes. En los 12 meses anteriores no hubo ninguna. Las dos últimas barras son {last_month} y {month}."
+
+[receipt.kind.why]
+lowest = "También son los dos meses más bajos para este tipo de llamada aquí desde que comienzan los registros de la ciudad, en {first}."
+highest = "También son los dos meses más altos para este tipo de llamada aquí desde que comienzan los registros de la ciudad, en {first}."
+first = "No hay ninguna llamada de este tipo registrada aquí antes de {month}."
+
+[receipt.kind.why.small]
+low = "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."
+high = "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."
+
+# {city} is the city's own name for the kind, in English, as its file has it.
+[receipt.kind.counted]
+what = "Llamadas a la policía de San Antonio que la ciudad clasifica como \"{city}\", ubicadas en el código postal {zip}, fechadas {days}."
+officers = "La policía inicia la mayoría de las llamadas de este tipo por su cuenta: el trabajo que inicia un oficial, como una detención de tránsito o un patrullaje frente a un domicilio, se registra como una llamada."
+
+[receipt.kind.mind]
+call = "Una llamada es una solicitud de policía, no un delito confirmado."
+low = "Menos llamadas de un tipo pueden significar que eso pasa menos, que menos gente llama, o que la ciudad clasifica esas llamadas como otro tipo. Estas cifras no pueden decir cuál."
+high = "Más llamadas de un tipo pueden significar que eso pasa más, que más gente llama, o que la ciudad clasifica más llamadas como este tipo. Estas cifras no pueden decir cuál."
+
+[receipt.kind.mind.officers]
+low = "Menos llamadas de estas pueden significar que los oficiales hacen menos de este trabajo, o que la ciudad lo clasifica como otro tipo. Estas cifras no pueden decir cuál."
+high = "Más llamadas de estas pueden significar que los oficiales hacen más de este trabajo, o que la ciudad clasifica más de ese trabajo como este tipo. Estas cifras no pueden decir cuál."
+
+[receipt.kind.text]
+title = "SA Zips · comprobante de llamadas policiales · {kind} · código postal {zip} · {month}"
+rule = "La regla: un tipo de llamada en un código postal es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un tipo que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000."
+
+# The receipt as plain text.
+[receipt.text]
+title = "SA Zips · comprobante del código postal {zip} · {month}"
+status = "Lectura: {status}."
+rule = "La regla: un código postal es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un código postal, o un tipo dentro de él, que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000."
+months = "Los 12 meses anteriores, en delitos por día: {items}."
+month = "{month} {rate}"
+types = "Por tipo en {month}: {items}."
+type = "{name} {count} ({usual})"
+mind = "A tener en cuenta: {lines}"
+ranking = "Esto no es un ranking. Cada código postal se compara solo con su propio pasado."
+address = "Este comprobante: {address}"
+
+[ui.receipt]
+title = "{zip}, {month} de {year}: cómo lo sabemos | SA Zips"
+title_city = "En toda la ciudad, {month} de {year}: cómo lo sabemos | SA Zips"
+title_calls = "{zip}, {month} de {year}: llamadas policiales, cómo lo sabemos | SA Zips"
+title_kind = "{zip}, {month} de {year}: {kind}, cómo lo sabemos | SA Zips"
+strip = "SA Zips · Cómo lo sabemos"
+close = "Cerrar"
+high = "Inusualmente alto"
+low = "Inusualmente bajo"
+share = "Compartir este comprobante"
+print = "Imprimir este comprobante"
+numbers = "Los números"
+why = "Por qué se marcó"
+drove = "Qué lo movió"
+counted = "Qué se incluyó en el conteo"
+source = "Fuente"
+dataset = "Acerca de este conjunto de datos"
+mind = "A tener en cuenta"
+report = "Reportar un problema con este comprobante"
+copy_button = "Copiar este comprobante como texto"
+copied = "Copiado"
 
 # What was tried for a sentence and dropped after it was read back, as it was read: the page lists each with what it
 # came back as.

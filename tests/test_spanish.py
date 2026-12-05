@@ -13,7 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from sazips import glossary, names, readback, rules, sentences, spanish, waits
+from sazips import glossary, months, names, readback, rules, sentences, spanish, waits
 
 REPO = Path(__file__).parent.parent
 
@@ -176,12 +176,13 @@ class TheSpanishWordsOverTheEnglish(unittest.TestCase):
         w = spanish.words(es, en)
         self.assertEqual(w.raw("front.headline.one"), es["front"]["headline"]["one"])
         self.assertEqual(w.raw("brief.crime.inside"), es["brief"]["crime"]["inside"])
-        borrowed = w.raw("receipt.count.other")                 # the receipts are another part, not written yet
-        self.assertEqual(borrowed, spanish.OPEN + en["receipt"]["count"]["other"] + spanish.CLOSE)
+        self.assertEqual(w.raw("receipt.count.other"), es["receipt"]["count"]["other"])
+        borrowed = w.raw("methods.counted.zip")                 # the methods page is another part, not written yet
+        self.assertEqual(borrowed, spanish.OPEN + en["methods"]["counted"]["zip"] + spanish.CLOSE)
         self.assertFalse(spanish.whole(borrowed))
         self.assertTrue(spanish.whole(w.raw("front.headline.one")))
         self.assertEqual(w.raw("brief.kinds.counted.many"), es["brief"]["kinds"]["counted"]["many"])
-        self.assertEqual(w.raw("ui.receipt.title_city"), spanish.OPEN + en["ui"]["receipt"]["title_city"] + spanish.CLOSE)
+        self.assertEqual(w.raw("ui.methods.title"), spanish.OPEN + en["ui"]["methods"]["title"] + spanish.CLOSE)
 
     def test_every_string_of_a_borrowed_table_or_list_is_marked(self):
         mark = lambda text: spanish.OPEN + text + spanish.CLOSE
@@ -368,6 +369,33 @@ class WhatIsReadBack(unittest.TestCase):
         self.assertEqual(inside("brief.city.seconds.other")[1][1], "La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, 12 "
                                                                    "segundos más corta.")
 
+    def test_a_receipts_made_up_figures_are_a_flags(self):
+        for key in ("receipt.last.low", "receipt.kind.last.low.flat", "receipt.types.outside.low.one", "receipt.city.why.lowest", "receipt.kind.headline.flat"):
+            made = spanish.numbers(key)
+            self.assertLess(made["count"], made["low"], key)
+        for key in ("receipt.last.high", "receipt.kind.last.high.flat", "receipt.kind.last.high.none", "receipt.city.why.highest"):
+            made = spanish.numbers(key)
+            self.assertGreater(made["count"], made["high"], key)
+        self.assertEqual({(made["low"], made["high"]) for made in map(spanish.numbers, ("receipt.kind.headline.none", "receipt.kind.last.high.none"))}, {(0, 0)})
+        self.assertEqual({(made["low"], made["high"]) for made in map(spanish.numbers, ("receipt.kind.headline.flat", "receipt.kind.last.low.flat"))}, {(4, 4)})
+        (flat,) = of("receipt.kind.last.low.flat")
+        self.assertEqual((flat.spanish, flat.english), ("En septiembre también estuvo por debajo del número habitual, con 2 frente a 4.",
+                                                        "September was below it too, with 2 against a usual 4."))
+        (officers,) = of("receipt.calls.text.officers")         # kinds police start, in the list of them
+        self.assertEqual(officers.spanish, "Iniciadas por oficiales: Detención de tránsito 96 (habitual de 110 a 187); Ronda de patrulla 31 (habitual de 36 a 64).")
+        (none,) = of("receipt.kind.chart.alt_none")             # a kind the zip had none of is not eight a day
+        self.assertTrue(none.spanish.endswith("En los primeros doce meses no hubo ninguna. En septiembre hubo 0.1 por día y en octubre, 0.2."))
+
+    def test_a_type_is_read_with_its_article_alone_and_as_a_sentences_subject(self):
+        ways = lambda key: [(text.how, text.spanish, text.english) for text in of(key)]
+        self.assertEqual(ways("receipt.types.named.plural"), [(spanish.MADE_UP, "los hurtos", "theft"),
+                                                              (spanish.FRAMED, "Los hurtos estuvieron por debajo de su rango habitual en octubre.",
+                                                               "Theft was below its usual range in October.")])
+        self.assertEqual(ways("receipt.types.named.feminine")[1][1], "La falsificación estuvo por debajo de su rango habitual en octubre.")
+        self.assertEqual(ways("receipt.types.named.one")[1][1], "El vandalismo estuvo por debajo de su rango habitual en octubre.")
+        self.assertEqual(ways("receipt.types.named.feminine_plural")[1][1:], ("Las infracciones de armas estuvieron por debajo de su rango habitual en octubre.",
+                                                                              "Weapons violations were below their usual range in October."))
+
     def test_an_hour_is_read_as_an_axis_writes_it_and_as_a_sentence_says_it(self):
         self.assertEqual([(text.spanish, text.english) for text in of("hours.names[13]")], [("1 p.m.", "1 pm")])
         alone, inside = of("brief.hours.said[13]")
@@ -530,6 +558,34 @@ class TheSitesOwnCode(unittest.TestCase):
                                                           "tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11.")
         self.assertEqual(sentences.hours(english, two)[0].text, "Two hours have enough calls to judge. Calls placed around 1 pm waited a typical 55 minutes, and around 4 pm 11.")
 
+    def test_a_type_of_offense_takes_its_article_when_a_sentence_names_it(self):
+        """ "Los hurtos estuvieron por debajo de su rango habitual": the article goes by the name's gender and number. English names a type bare."""
+        w, english = spanish.words(*real()), sentences.Words.load("en")
+        vandalism, theft, forgery, weapons = "Destruction/Damage/Vandalism of Property", "Larceny/Theft Offenses", "Counterfeiting/Forgery", "Weapon Law Violations"
+        self.assertEqual([w.named(name) for name in (vandalism, theft, forgery, weapons)], ["el vandalismo", "los hurtos", "la falsificación", "las infracciones de armas"])
+        self.assertEqual(set(english.raw("receipt.types.named").values()), {"{said}"})
+        self.assertEqual([english.named(name) for name in (vandalism, theft, weapons)], ["vandalism", "theft", "weapons violations"])
+        whole, small, big = [200 + 10 * n for n in range(12)], [40 + 2 * n for n in range(12)], [120 + 6 * n for n in range(12)]
+        made = lambda before, last, this: rules.judge({**dict(zip(months.span("2025-09", "2026-08"), before)), "2026-09": last, "2026-10": this}, "2026-10", "2023-01")
+        say = lambda words, counts, *types: " ".join(line.text for line in sentences.drove(words, made(whole, *counts), [(name, made(*rest)) for name, *rest in types]))
+        self.assertEqual(say(w, (150, 140), (theft, small, 20, 18), (forgery, small, 20, 18)),
+                         "Ningún tipo representa por sí solo la mayor parte de la baja. La falsificación y los hurtos estuvieron por debajo de su rango habitual en "
+                         "octubre. Los dos tipos también estuvieron por debajo de su rango habitual en septiembre.")
+        self.assertEqual(say(w, (150, 140), (theft, big, 60, 50), (vandalism, small, 70, 75)),
+                         "La mayor parte de la baja está en los hurtos. Los hurtos estuvieron por debajo de su rango habitual en octubre. También estuvieron por debajo "
+                         "de su rango habitual en septiembre. El vandalismo fue en sentido contrario en octubre, por encima de su rango habitual.")
+        self.assertEqual(say(english, (150, 140), (theft, big, 60, 50), (vandalism, small, 70, 75)),
+                         "Most of the drop is theft. Theft was below its usual range in October. It was below its usual range in September as well. Vandalism went the "
+                         "other way in October, above its usual range.")
+
+    def test_a_receipts_copy_says_its_reading_in_the_receipts_own_words(self):
+        """The copy as text had taken the reading's words from the rule, which has them in English only."""
+        english, w = sentences.Words.load("en"), spanish.words(*real())
+        for status in (rules.LOW, rules.HIGH):
+            self.assertEqual(english.raw("ui.receipt")[status], sentences.capital(rules.WORDS[status]))
+        self.assertEqual((w.raw("ui.receipt")[rules.LOW], w.raw("ui.receipt")[rules.HIGH]), ("Inusualmente bajo", "Inusualmente alto"))
+        self.assertEqual([text.spanish for text in of("receipt.text.status")], ["Lectura: Inusualmente bajo."])
+
     def test_an_offense_with_no_form_for_a_sentence_is_said_as_its_label(self):
         w = spanish.words(*real())
         self.assertEqual(w.offense("Weapon Law Violations")["said"], "infracciones de armas")
@@ -551,12 +607,14 @@ FIXED = [   # where the English says this, the Spanish says that: the glossary's
 SAME = {"lists.comma", "card.picture", "card.title.city", "card.title.front", "areas.names.CENTRAL", "areas.names.DOWNTOWN", "ui.site.name", "ui.site.maker",
         "ui.front.find_example", "ui.front.legend_normal", "dates.month_short",      # a name, a code, or a form both languages write alike
         "brief.text.type", "brief.text.type_alone", "brief.text.year", "brief.text.part", "brief.text.kind", "brief.text.kind_out", "brief.text.ended_item",
-        "ui.brief.waits.minutes"}                                                    # a line of the copy as text that is fields and marks, and "min"
+        "ui.brief.waits.minutes",                                                    # a line of the copy as text that is fields and marks, and "min"
+        "receipt.text.month", "receipt.text.type"}
 # A string that opens with a small letter where the English opens with a capital. A month and a patrol area are
 # written small in Spanish, and each of these stands inside a line, after other words. `ui.site.edition` does not:
 # it is a label that opens with a month, and the builder gives it its capital when the Spanish site is built.
 # An hour inside a sentence opens with its article, "la 1 p.m.", where the English opens with its digit.
-SMALL = ("months.", "dates.month", "dates.span", "areas.", "ui.site.edition", "brief.hours.said")
+# A month in the copy's list of twelve stands after other words, as a chart's axis writes it: "sep 2025 9.4".
+SMALL = ("months.", "dates.month", "dates.span", "areas.", "ui.site.edition", "brief.hours.said", "receipt.text.month")
 
 
 class TheSentencesThemselves(unittest.TestCase):
