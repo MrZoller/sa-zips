@@ -5,8 +5,9 @@ The Spanish strings file is written a part at a time, and each part is the owner
 - **The front page and the words every page shares:** approved by the owner, 2026-12-05. 248 strings.
 - **The brief:** approved by the owner, 2026-12-05. 350 strings.
 - **The receipts:** approved by the owner, 2026-12-05. 149 strings.
+- **The site's own pages:** proposed, not approved. 293 strings.
 
-**Read back.** 891 of the 891 Spanish texts here have been read back into English by Google's Cloud Translation. 178 came back as the site's own English, word for word.
+**Read back.** 914 of the 1184 Spanish texts here have been read back into English by Google's Cloud Translation. 192 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -1691,6 +1692,736 @@ How to read a row:
 | `mind`, made up | Keep in mind: Fewer reports can mean less crime or less reporting. These figures cannot tell which. | A tener en cuenta: Menos reportes pueden significar menos delitos o que se reportan menos. Estas cifras no pueden decir cuál de las dos cosas. | "Important to note: Fewer reports may mean fewer crimes or that fewer crimes are being reported. These figures cannot tell which is true." |
 | `ranking`, as it is | This is not a ranking. Each zip is compared only with its own past. | Esto no es un ranking. Cada código postal se compara solo con su propio pasado. | "This is not a ranking. Each postal code is compared only to its own past performance." |
 | `address`, made up | This receipt: https://sazips.com/78216/2026-10/offenses | Este comprobante: https://sazips.com/78216/2026-10/offenses | "This receipt: https://sazips.com/78216/2026-10/offenses" |
+
+## The site's own pages (proposed)
+
+### `ui.methods`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, as it is | Methods \| SA Zips | Métodos \| SA Zips | not read yet |
+| `kicker`, as it is | Methods | Métodos | "Methods" |
+| `headline`, as it is | How SA Zips counts, compares and flags. | Cómo cuenta, compara y marca SA Zips. | not read yet |
+| `lead`, as it is | The same rules run on every zip, every month. Here they are in full. | Las mismas reglas se aplican a cada código postal, cada mes. Aquí están completas. | not read yet |
+| `on_this_page`, as it is | On this page | En esta página | not read yet |
+| `says`, as it is | SA Zips says | SA Zips dice | not read yet |
+| `label`, as it is | The city's label | La etiqueta de la ciudad | not read yet |
+
+### `ui.methods.contents`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `data`, as it is | The data | Los datos | not read yet |
+| `counted`, as it is | What is counted | Qué entra en el conteo | not read yet |
+| `judged`, as it is | Judging a month | Cómo se evalúa un mes | not read yet |
+| `waits`, as it is | Wait times | Tiempos de espera | not read yet |
+| `outcomes`, as it is | How calls end | Cómo terminan las llamadas | not read yet |
+| `notcovered`, as it is | Not covered | Lo que no se cubre | not read yet |
+| `limits`, as it is | Known limits | Límites conocidos | not read yet |
+| `names`, as it is | Plain names | Nombres sencillos | not read yet |
+
+### `ui.methods.data`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Where the numbers come from | De dónde vienen los números | not read yet |
+| `intro`, as it is | Everything here comes from two files the City of San Antonio publishes on its open data site. | Todo lo que hay aquí viene de dos archivos que la Ciudad de San Antonio publica en su sitio de datos abiertos. | not read yet |
+| `offenses`, as it is | Reported crime | Delitos reportados | "Reported crimes" |
+| `calls`, as it is | Police calls | Llamadas policiales | "Police calls" |
+| `after`, as it is | The city adds each month after it ends. SA Zips pulls both files then and keeps a dated copy of every pull, so any past figure can be rebuilt. | La ciudad agrega cada mes después de que termina. SA Zips descarga entonces los dos archivos y guarda una copia fechada de cada descarga, así que cualquier cifra pasada se puede reconstruir. | not read yet |
+| `offenses_link`, as it is | Offenses file at the city | Archivo de delitos en el sitio de la ciudad | not read yet |
+| `calls_link`, as it is | Calls file at the city | Archivo de llamadas en el sitio de la ciudad | not read yet |
+
+### `ui.methods.counted`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | What is counted | Qué entra en el conteo | not read yet |
+| `zip`, as it is | Zip codes only | Solo códigos postales | not read yet |
+
+### `ui.methods.counted.month`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | A month | Un mes | not read yet |
+| `text`, as it is | A calendar month. Offenses go by the date of the report, and calls by the date of the call. Months are compared per day, so a short February is not marked low, and each brief shows the usual range for a month of that length. | Un mes del calendario. Los delitos van por la fecha del reporte, y las llamadas por la fecha de la llamada. Los meses se comparan por día, así que un febrero corto no queda marcado como bajo, y cada resumen muestra el rango habitual para un mes de esa duración. | not read yet |
+
+### `ui.methods.counted.offenses`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Offenses, not reports | Delitos, no reportes | not read yet |
+| `text`, as it is | One police report can list several offenses. SA Zips counts each offense, which is how the city totals them. | Un reporte policial puede listar varios delitos. En el conteo de SA Zips entra cada delito, que es como la ciudad hace sus totales. | not read yet |
+
+### `ui.methods.counted.calls`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Calls are not crimes | Las llamadas no son delitos | not read yet |
+| `text`, as it is | A call for service is not a crime. Many calls are hang-ups, alarms or welfare checks. Calls and reported crime are kept apart on every page. | Una llamada de servicio no es un delito. Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar. Las llamadas y los delitos reportados se mantienen separados en cada página. | not read yet |
+
+### `ui.methods.counted.reporting`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Calls reporting | Llamadas que reportan | not read yet |
+| `text`, as it is | Some kinds of call carry the name of a crime. They are still calls: "calls reporting a rape" counts calls, not rapes. | Algunos tipos de llamada llevan el nombre de un delito. Siguen siendo llamadas: "llamadas que reportan la violación de una persona" es un conteo de llamadas, no de violaciones. | not read yet |
+
+### `ui.methods.counted.areas`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Patrol areas | Zonas de patrullaje | not read yet |
+| `text`, as it is | The words after a zip name the police patrol area on most of its records in the last 12 months, and a second area when it is on a fifth or more. The city's files call these service areas, and call Northwest "Prue". | Las palabras después de un código postal nombran la zona de patrullaje de la policía que aparece en la mayoría de sus registros de los últimos 12 meses, y una segunda zona cuando aparece en una quinta parte o más. Los archivos de datos de la ciudad las llaman áreas de servicio, y a la Noroeste la llaman "Prue". | not read yet |
+
+### `ui.methods.judged`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | How a month is judged | Cómo se evalúa un mes | not read yet |
+| `intro`, as it is | Each zip is measured against its own past year. Zips are never ranked against each other, and a zip is compared with the city only by how much each changed. | Cada código postal se mide frente a su propio año anterior. Nunca se hace un ranking de códigos postales, y un código postal se compara con la ciudad solo por cuánto cambió cada uno. | not read yet |
+| `outside`, as it is | Above or below its usual range | Por encima o por debajo de su rango habitual | not read yet |
+| `high`, as it is | Unusually high | Inusualmente alto | "Unusually high" |
+| `low`, as it is | Unusually low | Inusualmente bajo | "Unusually low" |
+| `flagged`, as it is | Outside the range this month and last month, on the same side, and at least two standard deviations from the 12-month average both times. | Fuera del rango este mes y el mes pasado, del mismo lado, y al menos a dos desviaciones estándar del promedio de 12 meses las dos veces. | not read yet |
+| `few`, as it is | Too few to judge | Demasiado pocos para evaluar | "Too few to evaluate" |
+| `each`, as it is | Reported crime and calls are each judged on their own, and so is each kind of offense or call. | Los delitos reportados y las llamadas se evalúan cada uno por separado, y también cada tipo de delito o de llamada. | not read yet |
+| `fine`, as it is | The fine print | La letra pequeña | not read yet |
+| `receipt`, as it is | See its receipt | Ver el comprobante | not read yet |
+| `brief`, as it is | See its brief | Ver el resumen | not read yet |
+
+### `ui.methods.judged.range`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Usual range | Rango habitual | not read yet |
+| `text`, as it is | The lowest and the highest of the 12 months before last month. This month and last month are both measured against it. | El más bajo y el más alto de los 12 meses anteriores al mes pasado. Este mes y el mes pasado se miden los dos frente a ese rango. | not read yet |
+
+### `ui.methods.judged.inside`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Inside its usual range | Dentro de su rango habitual | "Within its usual range" |
+| `text`, as it is | Between those two numbers. Most months are. | Entre esos dos números. La mayoría de los meses quedan ahí. | not read yet |
+
+### `ui.methods.judged.why`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Why two months | Por qué dos meses | not read yet |
+
+### `ui.methods.judged.deviation`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Standard deviation | Desviación estándar | not read yet |
+| `text`, as it is | A measure of how much the 12 months vary. SA Zips uses the sample form, which divides by 11. | Una medida de cuánto varían los 12 meses. SA Zips usa la forma muestral, que divide entre 11. | not read yet |
+
+### `ui.methods.judged.city`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | The city goes first | La ciudad va primero | not read yet |
+| `text`, as it is | The city total is tested by the same rule before any zip. If the city is outside its usual range, the front page says so once. Zip flags do not change. | El total de la ciudad se prueba con la misma regla antes que cualquier código postal. Si la ciudad está fuera de su rango habitual, la portada lo dice una vez. Eso no cambia qué códigos postales quedan marcados. | not read yet |
+
+### `ui.methods.judged.percent`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Percent changes | Cambios en porcentaje | not read yet |
+
+### `ui.methods.judged.front`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | The front page and callouts | La portada y lo que se señala | not read yet |
+
+### `ui.methods.judged.dates`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Dates and the first month | Las fechas y el primer mes | not read yet |
+
+### `ui.methods.waits`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Wait times | Tiempos de espera | not read yet |
+| `intro`, as it is | A wait runs from 911 pickup to the first officer arriving. | Una espera va desde que el 911 contesta hasta que llega el primer oficial. | not read yet |
+| `left`, as it is | Calls left out | Llamadas que quedan fuera | not read yet |
+
+### `ui.methods.waits.typical`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Typical wait | Espera típica | "Typical wait" |
+| `text`, as it is | The median. Half of calls waited less, and half waited longer. Briefs also give the wait that 3 in 4 calls and 9 in 10 calls came in under, and the share that waited more than an hour. | La mediana. La mitad de las llamadas esperó menos, y la mitad esperó más. Los resúmenes también dan la espera por debajo de la cual quedaron 3 de cada 4 llamadas y 9 de cada 10, y la proporción que esperó más de una hora. | not read yet |
+
+### `ui.methods.waits.emergency`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Emergency calls | Llamadas de emergencia | "Emergency calls" |
+| `text`, as it is | The city's file marks each call emergency or non-emergency. Emergency calls are rare in any one zip, so they get a typical wait and a count, and nothing finer. The city's own figure comes from all of its timed calls together, not from averaging the zips. | El archivo de la ciudad clasifica cada llamada como de emergencia o no de emergencia. Las llamadas de emergencia son poco frecuentes en un solo código postal, así que reciben una espera típica y un conteo, y nada más detallado. La cifra de la ciudad sale de todas sus llamadas con una espera registrada juntas, no de promediar los códigos postales. | not read yet |
+
+### `ui.methods.outcomes`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | How calls end | Cómo terminan las llamadas | not read yet |
+| `intro`, as it is | The city's file gives nearly every call one of three endings. | El archivo de la ciudad le da a casi cada llamada uno de tres finales. | not read yet |
+| `nor_heading`, as it is | What NOR means | Qué significa NOR | not read yet |
+| `nor`, as it is | NOR is the city's label for No Official Report. The officer wrote no report and closed the call with a short code. | NOR es la etiqueta de la ciudad para No Official Report, sin reporte oficial. El oficial no escribió un reporte y cerró la llamada con un código corto. | not read yet |
+
+### `ui.methods.outcomes.endings`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `report`, as it is | Report written | Reporte escrito | "Written report" |
+| `none`, as it is | No report | Sin reporte | "No report" |
+| `cancelled`, as it is | Cancelled | Cancelada | "Cancelled" |
+
+### `ui.methods.outcomes.city`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `report`, as it is | Cleared | Cleared | not read yet |
+| `none`, as it is | NOR | NOR | not read yet |
+| `cancelled`, as it is | Cancelled Call | Cancelled Call | not read yet |
+
+### `ui.methods.notcovered`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | What is not covered | Lo que no se cubre | not read yet |
+| `intro`, as it is | These are San Antonio Police records only. | Estos son solo registros de la policía de San Antonio. | not read yet |
+| `cities`, as it is | Other cities | Otras ciudades | not read yet |
+
+### `ui.methods.notcovered.outside`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Land outside any city | Terreno que no pertenece a ninguna ciudad | not read yet |
+| `text`, as it is | Taken to be county land and military bases, which other agencies serve. SA Zips has not checked each area. | Se toma como terreno del condado y bases militares, que atienden otras agencias. SA Zips no ha revisado cada área. | not read yet |
+
+### `ui.methods.notcovered.other`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Other police inside the city | Otras policías dentro de la ciudad | not read yet |
+| `text`, as it is | Campus police and similar forces keep their own records. Those are not here. | La policía de los campus y fuerzas similares llevan sus propios registros. Esos no están aquí. | not read yet |
+
+### `ui.methods.limits`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Known limits | Límites conocidos | not read yet |
+
+### `ui.methods.limits.reported`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Reported, not proven | Reportado, no probado | not read yet |
+| `text`, as it is | An offense report records a possible crime as first written up. It is not a conviction, and crime that nobody reports is not counted. | Un reporte de delito registra un posible delito tal como se escribió por primera vez. No es una condena, y el delito que nadie reporta no entra en el conteo. | not read yet |
+
+### `ui.methods.limits.fbi`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Not the FBI's totals | No son los totales del FBI | not read yet |
+| `text`, as it is | These totals differ from the official counts San Antonio police send to the FBI. | Estos totales difieren de los conteos oficiales que la policía de San Antonio envía al FBI. | not read yet |
+
+### `ui.methods.limits.change`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Recent months change | Los meses recientes cambian | not read yet |
+| `text`, as it is | The city can change any month at any time. When a figure already published here changes, the change goes in the corrections log. | La ciudad puede cambiar cualquier mes en cualquier momento. Cuando cambia una cifra ya publicada aquí, el cambio va al historial de correcciones. | not read yet |
+
+### `ui.methods.limits.places`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Hospitals and substations | Hospitales y subestaciones | not read yet |
+| `text`, as it is | Many reports are taken at hospitals and police substations. A zip that has one can show reports of things that happened somewhere else. | Muchos reportes se toman en hospitales y subestaciones de policía. Un código postal que tiene uno puede mostrar reportes de cosas que pasaron en otro lugar. | not read yet |
+
+### `ui.methods.names`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Plain names | Nombres sencillos | not read yet |
+| `intro`, as it is | Briefs use plain words in place of the city's labels. | Los resúmenes usan palabras sencillas en lugar de las etiquetas de la ciudad. | not read yet |
+| `offenses`, as it is | Offenses | Delitos | not read yet |
+| `calls`, as it is | Calls | Llamadas | not read yet |
+
+### `ui.methods.check`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Check it yourself | Compruébelo usted mismo | not read yet |
+| `text`, as it is | Every flagged number has a receipt. It shows the months behind the number, the rule that flagged it, and a link to the same records on the city's site. | Cada número marcado tiene un comprobante. Muestra los meses detrás del número, la regla que lo marcó y un enlace a los mismos registros en el sitio de la ciudad. | not read yet |
+| `receipt`, as it is | See a receipt | Ver un comprobante | not read yet |
+| `code`, as it is | The code | El código | not read yet |
+| `corrections`, as it is | Corrections log | Historial de correcciones | not read yet |
+
+### `ui.methods.foot`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `current`, as it is | How current this is | Qué tan actual es esto | "How current is this?" |
+| `source`, as it is | Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. Independent, not affiliated with the City of San Antonio. | Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de los Estados Unidos. Independiente, sin afiliación con la Ciudad de San Antonio. | not read yet |
+
+### `ui.questions`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, as it is | Questions \| SA Zips | Preguntas \| SA Zips | not read yet |
+| `kicker`, as it is | Questions and answers | Preguntas y respuestas | not read yet |
+| `headline`, as it is | What people ask about SA Zips. | Lo que la gente pregunta sobre SA Zips. | not read yet |
+| `lead`, as it is | Short answers, each with a link to the detail. | Respuestas cortas, cada una con un enlace al detalle. | not read yet |
+
+### `ui.questions.official`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `question`, as it is | Is this an official city or police site? | ¿Es este un sitio oficial de la ciudad o de la policía? | not read yet |
+| `answer`, as it is | No. SA Zips is independent and is not affiliated with the City of San Antonio or the San Antonio Police Department. It is a non-commercial project by Chris Zoller, built on data the city publishes. | No. SA Zips es independiente y no tiene afiliación con la Ciudad de San Antonio ni con el Departamento de Policía de San Antonio. Es un proyecto no comercial de Chris Zoller, hecho con datos que la ciudad publica. | not read yet |
+| `link`, as it is | About this site | Acerca de este sitio | not read yet |
+
+### `ui.questions.source`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `question`, as it is | Where does the data come from? | ¿De dónde vienen los datos? | not read yet |
+| `answer`, as it is | From two files the San Antonio Police Department publishes on Open Data SA, the city's open data site: Calls for Service and Offenses. The city licenses them for reuse with credit. Map shapes come from the U.S. Census Bureau and the city. | De dos archivos que el Departamento de Policía de San Antonio publica en Open Data SA, el sitio de datos abiertos de la ciudad: Calls for Service y Offenses. La ciudad permite reutilizarlos con atribución. Las formas del mapa vienen de la Oficina del Censo de los Estados Unidos y de la ciudad. | not read yet |
+| `link`, as it is | Open Data SA | Open Data SA | not read yet |
+
+### `ui.questions.updated`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `question`, as it is | How often is it updated, and can numbers change? | ¿Cada cuánto se actualiza, y pueden cambiar los números? | not read yet |
+| `answer`, as it is | Once a month, after the city adds the month that just ended. Every page gives the day its records were pulled. The city can change any month at any time, and when a figure the site has published changes, the corrections log records it. | Una vez al mes, después de que la ciudad agrega el mes que acaba de terminar. Cada página da el día en que se obtuvieron sus registros. La ciudad puede cambiar cualquier mes en cualquier momento, y cuando cambia una cifra que el sitio ha publicado, el historial de correcciones lo registra. | not read yet |
+| `link`, as it is | Corrections log | Historial de correcciones | not read yet |
+
+### `ui.questions.range`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `question`, as it is | What do "usual range" and "unusually high" mean? | ¿Qué significan "rango habitual" e "inusualmente alto"? | not read yet |
+| `link`, as it is | Methods | Métodos | "Methods" |
+
+### `ui.questions.few`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `question`, as it is | Why does my zip say "too few to judge", or show only part of the zip? | ¿Por qué mi código postal dice "demasiado pocos para evaluar", o muestra solo una parte del código postal? | not read yet |
+
+### `ui.questions.ranking`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `question`, as it is | Which zip is safest? | ¿Cuál es el código postal más seguro? | not read yet |
+| `answer`, as it is | SA Zips does not rank zips and never calls one safe or dangerous. Counts depend on how many people live, work and visit in a zip and on how much police activity there is, so zips cannot be compared fairly with each other. Each zip is compared only with its own past. | SA Zips no hace un ranking de códigos postales y nunca dice que uno es seguro o peligroso. Los números dependen de cuánta gente vive, trabaja y visita un código postal, y de cuánta actividad policial hay, así que los códigos postales no se pueden comparar de manera justa unos con otros. Cada código postal se compara solo con su propio pasado. | not read yet |
+| `link`, as it is | Methods | Métodos | "Methods" |
+
+### `ui.questions.check`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `question`, as it is | How can I check a number myself? | ¿Cómo puedo comprobar un número por mi cuenta? | not read yet |
+| `answer`, as it is | Every number that is unusually high or low has a "How we know" link. It opens a receipt with the months behind the number, what was counted, and a link to the same records on the city's site. For the rest, each zip's page has buttons that open the month's records at the city. | Cada número que es inusualmente alto o bajo tiene un enlace "Cómo lo sabemos". Abre un comprobante con los meses detrás del número, qué se incluyó en el conteo y un enlace a los mismos registros en el sitio de la ciudad. Para los demás, la página de cada código postal tiene botones que abren los registros del mes en el sitio de la ciudad. | not read yet |
+
+### `ui.questions.more`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `question`, as it is | Where can I get more detail, report an error or suggest something? | ¿Dónde puedo obtener más detalle, reportar un error o sugerir algo? | not read yet |
+| `answer`, as it is | The methods page explains every rule, and the city's Police Response Dashboard is built on the same files. To report an error, use the "Report a problem" link on any receipt. A mistake in the site's math is fixed and logged, and for a mistake in the city's data the page points you to the city. Ideas for making the site more useful are welcome at the address on the About page. This site cannot take crime reports, so contact San Antonio police for that. | La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace "Reportar un problema" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página indica cómo llegar a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio. | not read yet |
+| `link`, as it is | Police Response Dashboard | Police Response Dashboard | not read yet |
+
+### `ui.questions.foot`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `current`, as it is | How current this is | Qué tan actual es esto | "How current is this?" |
+| `source`, as it is | Independent, and not a ranking. Not affiliated with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. | Independiente, y no es un ranking. Sin afiliación con la Ciudad de San Antonio. Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. | "Independent, and not a ranking. No affiliation with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY." |
+
+### `ui.corrections`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, as it is | Corrections \| SA Zips | Correcciones \| SA Zips | not read yet |
+| `kicker`, as it is | Corrections | Correcciones | "Corrections" |
+| `headline`, as it is | What changed after it was published. | Lo que cambió después de publicarse. | not read yet |
+| `lead`, as it is | Newest first. No published number changes without a line here. | Lo más nuevo primero. Ningún número publicado cambia sin una línea aquí. | not read yet |
+| `empty`, as it is | No entries yet. Nothing published here has changed. | Todavía no hay entradas. Nada de lo publicado aquí ha cambiado. | not read yet |
+
+### `ui.corrections.entry`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `offenses`, as it is | Monthly counts of offenses reported | Conteos mensuales de delitos reportados | not read yet |
+| `calls`, as it is | Monthly counts of calls | Conteos mensuales de llamadas | not read yet |
+| `others`, as it is | Other counts | Otros conteos | not read yet |
+| `city`, as it is | The city | La ciudad | not read yet |
+| `published`, as it is | Published | Publicado | not read yet |
+| `now`, as it is | Now | Ahora | not read yet |
+| `before`, as it is | Before | Antes | not read yet |
+
+### `ui.corrections.entry.tables`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `offense_types`, as it is | types of offense | tipos de delito | not read yet |
+| `reports`, as it is | police reports | reportes policiales | not read yet |
+| `offense_groups`, as it is | the city's class for a type of offense | la clase que la ciudad da a un tipo de delito | not read yet |
+| `call_kinds`, as it is | kinds of call | tipos de llamada | not read yet |
+| `areas`, as it is | patrol areas | zonas de patrullaje | not read yet |
+| `waits`, as it is | waits | esperas | not read yet |
+| `outcomes`, as it is | how calls ended | cómo terminaron las llamadas | not read yet |
+| `starts`, as it is | who started a call | quién inició una llamada | not read yet |
+
+### `ui.corrections.rechecked`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Every month is rechecked | Cada mes se vuelve a revisar | not read yet |
+| `text`, as it is | Each monthly pull is compared with every figure published here, for old months as well as new. Whatever changed is listed. | Cada descarga mensual se compara con todas las cifras publicadas aquí, tanto de los meses anteriores como de los nuevos. Se lista todo lo que cambió. | not read yet |
+
+### `ui.corrections.kinds`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Three kinds of entry | Tres tipos de entrada | not read yet |
+
+### `ui.corrections.kinds.correction`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Correction | Corrección | not read yet |
+| `text`, as it is | SA Zips got something wrong and fixed it. | SA Zips se equivocó en algo y lo corrigió. | not read yet |
+
+### `ui.corrections.kinds.city`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | City revision | Revisión de la ciudad | not read yet |
+| `text`, as it is | The city changed its records after SA Zips published them. | La ciudad cambió sus registros después de que SA Zips los publicó. | not read yet |
+
+### `ui.corrections.kinds.rule`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Rule change | Cambio de regla | not read yet |
+| `text`, as it is | A rule on the methods page changed. | Cambió una regla de la página de métodos. | not read yet |
+
+### `ui.corrections.works`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | How this log works | Cómo funciona este historial | not read yet |
+
+### `ui.corrections.works.pull`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | After each monthly pull | Después de cada descarga mensual | not read yet |
+| `text`, as it is | SA Zips compares the city's files with its last dated copy, for every month it has published. Each pull gets one entry that counts the figures that moved, with the full list in a data file. A figure is one zip's count for one month, of offenses reported or of calls. | SA Zips compara los archivos de datos de la ciudad con su última copia fechada, para cada mes que ha publicado. Cada descarga recibe una entrada que dice cuántas cifras se movieron, con la lista completa en un archivo de datos. Una cifra es el conteo de un código postal en un mes, de delitos reportados o de llamadas. | not read yet |
+
+### `ui.corrections.works.verdict`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | When a verdict changes | Cuando cambia una lectura | not read yet |
+| `text`, as it is | It gets its own line, with the number before and after. | Recibe su propia línea, con el número de antes y el de después. | not read yet |
+
+### `ui.corrections.works.erased`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Nothing is erased | Nada se borra | not read yet |
+| `text`, as it is | Entries are not edited or removed. If an entry is wrong, a new entry corrects it. | Las entradas no se editan ni se quitan. Si una entrada está mal, una entrada nueva la corrige. | not read yet |
+
+### `ui.corrections.works.problem`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | If you spot a problem | Si usted ve un problema | not read yet |
+| `text`, as it is | Use the "Report a problem" link on any receipt. If the city's records are wrong, the receipt points you to the city, which keeps them. | Use el enlace "Reportar un problema" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante indica cómo llegar a la ciudad, que es la que los lleva. | not read yet |
+
+### `ui.corrections.works`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `receipt`, as it is | See a receipt | Ver un comprobante | not read yet |
+| `methods`, as it is | Methods | Métodos | "Methods" |
+
+### `ui.corrections.foot`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `current`, as it is | How current this is | Qué tan actual es esto | "How current is this?" |
+| `source`, as it is | Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Independent, not affiliated with the City of San Antonio. | Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. Independiente, sin afiliación con la Ciudad de San Antonio. | not read yet |
+
+### `ui.about`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, as it is | About \| SA Zips | Acerca de \| SA Zips | not read yet |
+| `kicker`, as it is | About | Acerca de | "About" |
+| `headline`, as it is | An independent look at San Antonio's police data. | Una mirada independiente a los datos policiales de San Antonio. | not read yet |
+| `lead`, as it is | No ads, nothing for sale, and no connection to the city. | Sin anuncios, nada a la venta, y sin conexión con la ciudad. | not read yet |
+
+### `ui.about.who`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Who makes it | Quién lo hace | not read yet |
+| `made`, made up | SA Zips is made by Chris Zoller, a software developer in San Antonio. | SA Zips es obra de Chris Zoller, un desarrollador de software de San Antonio. | not read yet |
+| `why`, as it is | He built it because the city publishes its police data, but it is hard to tell from that data what is normal for your own zip code. | Lo creó porque la ciudad publica sus datos policiales, pero con esos datos es difícil saber qué es normal en el código postal de uno. | not read yet |
+| `own`, as it is | It is a personal project, run on his own time. | Es un proyecto personal, hecho en su tiempo libre. | not read yet |
+
+### `ui.about.what`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | What it is | Qué es | not read yet |
+| `methods`, as it is | Methods | Métodos | "Methods" |
+| `code`, as it is | The code | El código | not read yet |
+
+### `ui.about.what.independent`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Independent | Independiente | not read yet |
+| `text`, as it is | Not affiliated with the City of San Antonio or the San Antonio Police Department. | Sin afiliación con la Ciudad de San Antonio ni con el Departamento de Policía de San Antonio. | not read yet |
+
+### `ui.about.what.noncommercial`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Non-commercial | No comercial | not read yet |
+| `text`, as it is | No ads, and nothing for sale. | Sin anuncios, y nada a la venta. | not read yet |
+
+### `ui.about.what.ranking`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Not a ranking | No es un ranking | not read yet |
+| `text`, as it is | Each zip is compared only with its own past, never with other zips. | Cada código postal se compara solo con su propio pasado, nunca con otros códigos postales. | not read yet |
+
+### `ui.about.what.open`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | Open | Abierto | not read yet |
+| `text`, as it is | The rules and the code are public, so anyone can rerun the numbers. | Las reglas y el código son públicos, así que cualquiera puede volver a calcular los números. | not read yet |
+
+### `ui.about.touch`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Get in touch | Para comunicarse | not read yet |
+| `write`, made up | Write to contact@sazips.com. | Escriba a contact@sazips.com. | not read yet |
+| `ideas`, as it is | Ideas for making this more useful are welcome. Three things will not be added: rankings of zip codes, street addresses, and maps of single incidents. | Las ideas para hacer esto más útil son bienvenidas. Hay tres cosas que no se agregarán: rankings de códigos postales, direcciones de calles y mapas de incidentes individuales. | not read yet |
+| `reply`, as it is | A reply may take a while. This is one person's project. | Una respuesta puede tardar. Este es el proyecto de una sola persona. | not read yet |
+
+### `ui.about.wrong`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | If a number looks wrong | Si un número parece estar mal | not read yet |
+| `use`, as it is | Use the "Report a problem" link on the number's receipt. It fills in the zip, the month and the claim for you. | Use el enlace "Reportar un problema" del comprobante de ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice. | not read yet |
+| `log`, as it is | Every fix goes in a public corrections log, beside the notes on figures the city has revised. | Cada corrección va a un historial de correcciones público, junto a las notas sobre las cifras que la ciudad ha revisado. | not read yet |
+| `link`, as it is | Corrections log | Historial de correcciones | not read yet |
+
+### `ui.about.wrong.math`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | If the site's math is wrong | Si los cálculos del sitio están mal | not read yet |
+| `text`, as it is | It is fixed, and the fix is logged. | Se corrigen, y la corrección queda registrada. | not read yet |
+
+### `ui.about.wrong.city`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | If the city's data is wrong | Si los datos de la ciudad están mal | not read yet |
+| `text`, as it is | The page points you to the city, which keeps the records. | La página indica cómo llegar a la ciudad, que es la que lleva los registros. | not read yet |
+
+### `ui.about.foot`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `current`, as it is | How current this is | Qué tan actual es esto | "How current is this?" |
+| `source`, as it is | Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. | Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de los Estados Unidos. | not read yet |
+
+### `ui.index`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `summary`, as it is | SA Zips turns San Antonio's public police data into a plain monthly brief for every zip code. | SA Zips convierte los datos policiales públicos de San Antonio en un resumen mensual sencillo para cada código postal. | not read yet |
+| `addresses`, as it is | Addresses | Direcciones | not read yet |
+| `copies`, as it is | Every page has a copy as plain text at its address ending .txt. A front page, a list of every zip, a brief and a receipt each have a data file too, at the address ending .json. | Cada página tiene una copia en texto en su dirección terminada en .txt. Una portada, una lista de todos los códigos postales, un resumen y un comprobante tienen además un archivo de datos, en la dirección terminada en .json. | not read yet |
+| `parts`, made up | In an address, {month} is a year and a month, as in 2026-10 for October 2026. {zip} is a zip code's five digits. {kind} is the city's name for a kind of call, in lower case with hyphens. | En una dirección, {month} es un año y un mes, como 2026-10 para octubre de 2026. {zip} son los cinco dígitos de un código postal. {kind} es el nombre que la ciudad da a un tipo de llamada, en minúsculas y con guiones. | not read yet |
+| `span`, made up | The first month is February 2024 and the newest is October 2026. | El primer mes es febrero de 2024 y el más nuevo es octubre de 2026. | not read yet |
+| `receipts`, as it is | A receipt is written only for a reading that is unusually high or unusually low. A brief's data file gives the address of each receipt it has. | Un comprobante se escribe solo para una lectura que es inusualmente alta o inusualmente baja. El archivo de datos de un resumen da la dirección de cada comprobante que tiene. | not read yet |
+| `briefs`, as it is | A month's list of every zip gives the address of each zip's brief. | La lista de todos los códigos postales de un mes da la dirección del resumen de cada código postal. | not read yet |
+| `newest`, as it is | The newest month | El mes más nuevo | not read yet |
+| `site`, as it is | The site's pages | Las páginas del sitio | not read yet |
+| `every`, as it is | Every month | Todos los meses | not read yet |
+| `item`, made up | - A month's list of every zip gives the address of each zip's brief. | - La lista de todos los códigos postales de un mes da la dirección del resumen de cada código postal. | not read yet |
+| `pattern`, made up | - `{month}/zips`: A month's list of every zip | - `{month}/zips`: La lista de todos los códigos postales de un mes | not read yet |
+| `link`, made up | - [SA Zips methods](https://sazips.com/methods.txt) | - [SA Zips · métodos](https://sazips.com/methods.txt) | not read yet |
+
+### `ui.index.page`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `front`, as it is | A month's front page | La portada de un mes | not read yet |
+| `zips`, as it is | A month's list of every zip | La lista de todos los códigos postales de un mes | not read yet |
+| `brief`, as it is | A zip's brief for a month | El resumen de un código postal en un mes | not read yet |
+| `receipt`, as it is | The receipt for a zip's reported crime | El comprobante de los delitos reportados de un código postal | not read yet |
+| `calls`, as it is | The receipt for a zip's police calls | El comprobante de las llamadas policiales de un código postal | not read yet |
+| `kind`, as it is | The receipt for one kind of call in a zip | El comprobante de un tipo de llamada en un código postal | not read yet |
+| `city`, as it is | The receipt for the whole city's reported crime | El comprobante de los delitos reportados de toda la ciudad | not read yet |
+
+### `ui.copy`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `address`, made up | This page: https://sazips.com/methods | Esta página: https://sazips.com/methods | not read yet |
+| `cite`, made up | How to cite: SA Zips, methods, October 2026, https://sazips.com/methods. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | Cómo citar: SA Zips, métodos, octubre de 2026, https://sazips.com/methods. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+| `brief`, made up | Its brief: https://sazips.com/78235/2026-10 | El resumen: https://sazips.com/78235/2026-10 | not read yet |
+| `link`, made up | See a receipt: https://sazips.com/78216/2026-10/offenses | Ver un comprobante: https://sazips.com/78216/2026-10/offenses | not read yet |
+| `entry`, made up | Inside its usual range: Between those two numbers. Most months are. | Dentro de su rango habitual: Entre esos dos números. La mayoría de los meses quedan ahí. | not read yet |
+| `where`, made up | 78235, South patrol area | 78235, zona de patrullaje Sur | not read yet |
+| `counted`, made up | 82 offenses. Usual range 22 to 62. | 82 delitos. Rango habitual de 22 a 62. | not read yet |
+| `counted_few`, made up | 3 offenses (usual 1 to 9). | 3 delitos (habitual de 1 a 9). | not read yet |
+| `pair`, made up | Theft \| Larceny/Theft Offenses | Hurto \| Larceny/Theft Offenses | not read yet |
+| `example`, made up | 78216, Unusually low | 78216, Inusualmente bajo | not read yet |
+| `question`, made up | 1. Is this an official city or police site? | 1. ¿Es este un sitio oficial de la ciudad o de la policía? | not read yet |
+| `verdict`, made up | 78201: Reported crime, August 2026. Published 336, Inside its usual range, usual 290 to 360. Now 286, Below its usual range, usual 290 to 360. | 78201: Delitos reportados, agosto de 2026. Publicado 336, Dentro de su rango habitual, habitual de 290 a 360. Ahora 286, Por debajo de su rango habitual, habitual de 290 a 360. | not read yet |
+| `side`, made up | Published 336, Inside its usual range, usual 290 to 360 | Publicado 336, Dentro de su rango habitual, habitual de 290 a 360 | not read yet |
+
+### `ui.copy.title`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `front`, made up | SA Zips front page · October 2026 | SA Zips · portada · octubre de 2026 | not read yet |
+| `zips`, made up | SA Zips list of every zip · October 2026 | SA Zips · lista de todos los códigos postales · octubre de 2026 | not read yet |
+| `methods`, as it is | SA Zips methods | SA Zips · métodos | not read yet |
+| `questions`, as it is | SA Zips questions and answers | SA Zips · preguntas y respuestas | not read yet |
+| `about`, as it is | About SA Zips | Acerca de SA Zips | not read yet |
+| `corrections`, as it is | SA Zips corrections log | SA Zips · historial de correcciones | not read yet |
+
+### `methods.data`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `offenses`, example: October 2026 | The city's SAPD Offenses file. One row is one offense listed in a police report. It holds 559,843 offenses since January 2023. | El archivo SAPD Offenses de la ciudad. Una fila es un delito listado en un reporte policial. Contiene 559,843 delitos desde enero de 2023. | not read yet |
+| `calls`, example: October 2026 | The city's SAPD Calls for Service file. One row is one call. It holds 6.58 million calls since January 2023. | El archivo SAPD Calls for Service de la ciudad. Una fila es una llamada. Contiene 6.58 millones de llamadas desde enero de 2023. | not read yet |
+
+### `methods.counted`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `zip`, example: October 2026 | The zip code is the only location in the city's files. There are no addresses on this site, and nothing about any person. About 3 in 100 calls list no zip, and count only toward the city total. | El código postal es la única ubicación en los archivos de datos de la ciudad. En este sitio no hay direcciones, ni nada sobre ninguna persona. Alrededor de 3 de cada 100 llamadas no indican un código postal, y solo entran en el total de la ciudad. | not read yet |
+
+### `methods.judged`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `outside`, example: October 2026 | Outside the range this month, but not by a wide margin two months running. It is not flagged. About 8 of 51 zips land here every month by chance. | Fuera del rango este mes, pero no por un margen amplio dos meses seguidos. No está marcado. Alrededor de 8 de 51 códigos postales quedan aquí cada mes por azar. | not read yet |
+| `few`, example: October 2026 | The zip averages fewer than 30 a month of that measure, and luck alone swings a count that small. It is called out only when luck would put the month that far out less than 1 time in 1,000. Otherwise the brief shows the total and the usual range, with no label. | El código postal tiene en promedio menos de 30 al mes de lo que se cuenta, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes así de lejos menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta. | not read yet |
+| `examples`, example: October 2026 | Two examples from October | Dos ejemplos de octubre | not read yet |
+| `one_example`, example: March 2026 | One example from March | Un ejemplo de marzo | not read yet |
+| `why`, example: October 2026 | One month outside the range happens often by chance. Two in a row rarely does: about one zip every three months. | Un mes fuera del rango pasa a menudo por azar. Dos seguidos, rara vez: alrededor de un código postal cada tres meses. | not read yet |
+| `percent`, example: October 2026 | A change is given as a percent only when the earlier count was 30 or more. From fewer, a few reports would swing it, so the earlier count is given instead. The change is then not compared with the city's, because there is no percent to set beside it. | Un cambio se da como porcentaje solo cuando el número anterior fue de 30 o más. Con menos, unos pocos reportes lo moverían mucho, así que en su lugar se da el número anterior. Ese cambio no se compara entonces con el de la ciudad, porque no hay un porcentaje que poner al lado. | not read yet |
+| `front`, example: October 2026 | The front page counts only the zips judged on reported crime, 51 today. Any page calls out at most three things. | La portada toma en cuenta solo los códigos postales que se evalúan por sus delitos reportados, 51 hoy. Cualquier página señala como máximo tres cosas. | not read yet |
+| `dates`, example: October 2026 | Every page gives the last day its records cover and the day they were pulled. The city's files start in January 2023, so February 2024 is the first month that can be judged. | Cada página da el último día que cubren sus registros y el día en que se obtuvieron. Los archivos de datos de la ciudad comienzan en enero de 2023, así que febrero de 2024 es el primer mes que se puede evaluar. | not read yet |
+
+### `methods.example`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `line`, example: 78212, April 2026 | Flag line, 9.9 | Línea de marca, 9.9 | not read yet |
+| `usual`, example: 78212, April 2026 | Usual range, 8.0 to 9.8 | Rango habitual, de 8.0 a 9.8 | not read yet |
+| `both`, example: 78212, April 2026 | Mar 9.6, Apr 10.6 | mar 9.6, abr 10.6 | not read yet |
+| `one`, example: 78212, April 2026 | Mar 9.6 | mar 9.6 | not read yet |
+| `low`, example: 78216, October 2026 | The 12 months before September ran from 14.3 to 18.8 offenses a day and averaged 16.5. Two standard deviations below that average is 14.0. September came in at 12.9 a day and October at 13.3. Both are past the line, so the zip is flagged. | Los 12 meses anteriores a septiembre fueron de 14.3 a 18.8 delitos por día, con un promedio de 16.5. Dos desviaciones estándar por debajo de ese promedio es 14.0. En septiembre hubo 12.9 por día y en octubre, 13.3. Los dos pasan la línea, así que el código postal queda marcado. | not read yet |
+| `below`, example: 78227, October 2026 | October's 10.0 offenses a day is below the usual range of 10.5 to 13.6, and past the flag line of 10.6. September, at 11.2, was inside the range. That makes one month, not two, so it is not flagged. | En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y más allá de la línea de marca de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado. | not read yet |
+| `high`, example: 78225, April 2026 | The 12 months before March ran from 1.96 to 2.52 offenses a day and averaged 2.17. Two standard deviations above that average is 2.49. March came in at 2.55 a day and April at 2.77. Both are past the line, so the zip is flagged. | Los 12 meses anteriores a marzo fueron de 1.96 a 2.52 delitos por día, con un promedio de 2.17. Dos desviaciones estándar por encima de ese promedio es 2.49. En marzo hubo 2.55 por día y en abril, 2.77. Los dos pasan la línea, así que el código postal queda marcado. | not read yet |
+| `above`, example: 78212, April 2026 | April's 10.6 offenses a day is above the usual range of 8.0 to 9.8, and past the flag line of 9.9. March, at 9.6, was inside the range. That makes one month, not two, so it is not flagged. | En abril hubo 10.6 delitos por día, por encima del rango habitual de 8.0 a 9.8 y más allá de la línea de marca de 9.9. En marzo hubo 9.6, dentro del rango. Eso es un mes, no dos, así que no queda marcado. | not read yet |
+
+### `methods.waits`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `left`, example: October 2026 | Calls with no recorded arrival, about 1 in 4, cannot be timed. Waits under four seconds, about 3 in 10, are calls an officer started, and the city leaves those out too. Every brief says how many calls were timed. Waits appear once a zip has 100 timed calls in the last 12 months, and for an hour of the day once it has 50. | Las llamadas sin una llegada registrada, alrededor de 1 de cada 4, no tienen una espera que medir. Las esperas de menos de cuatro segundos, alrededor de 3 de cada 10, son llamadas que inició un oficial, y la ciudad también las deja fuera. Cada resumen dice cuántas llamadas tienen una espera registrada. Las esperas aparecen cuando un código postal tiene 100 llamadas con una espera registrada en los últimos 12 meses, y para una hora del día cuando tiene 50. | not read yet |
+
+### `methods.outcomes`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `rows`, example: October 2026 | Each kind with at least 50 calls has its own row, and the smaller kinds are added together. Kinds that officers mostly start themselves, such as traffic stops, are listed apart. | Cada tipo con al menos 50 llamadas tiene su propia fila en la tabla, y los tipos más pequeños se suman. Los tipos que los oficiales inician en su mayoría por su cuenta, como las detenciones de tránsito, se listan aparte. | not read yet |
+
+### `methods.notcovered`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `cities`, example: October 2026 | Sixteen other cities touch these zips, and their police records are not in the city's files. | Dieciséis ciudades más comparten estos códigos postales, y los registros de sus policías no están en los archivos de datos de la ciudad. | not read yet |
+| `names`, example: October 2026 | Alamo Heights, Balcones Heights, Castle Hills, China Grove, Elmendorf, Helotes, Hill Country Village, Hollywood Park, Kirby, Leon Valley, Live Oak, Olmos Park, Shavano Park, Terrell Hills, Universal City and Windcrest. | Alamo Heights, Balcones Heights, Castle Hills, China Grove, Elmendorf, Helotes, Hill Country Village, Hollywood Park, Kirby, Leon Valley, Live Oak, Olmos Park, Shavano Park, Terrell Hills, Universal City y Windcrest. | not read yet |
+| `zips`, example: October 2026 | Of the 51 zips judged on reported crime, 30 include land outside San Antonio. Each of those briefs says so, and its map marks the part left out. | De los 51 códigos postales que se evalúan por sus delitos reportados, 30 incluyen terreno fuera de San Antonio. Cada uno de esos resúmenes lo dice, y su mapa muestra la parte que queda fuera. | not read yet |
+
+### `questions`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `range`, example: October 2026 | A zip's usual range is the lowest and highest count from its own past year. A zip is unusually high or unusually low when it is outside that range two months running, by a wide margin both times. One month outside is called above or below its usual range and is not flagged, because about eight zips land there every month by chance. The methods page has the exact rule. | El rango habitual de un código postal va del número más bajo al más alto de su propio año anterior. Un código postal es inusualmente alto o inusualmente bajo cuando está fuera de ese rango dos meses seguidos, por un margen amplio las dos veces. Un solo mes fuera se llama por encima o por debajo de su rango habitual y no se marca, porque alrededor de ocho códigos postales quedan ahí cada mes por azar. La página de métodos tiene la regla exacta. | not read yet |
+| `few`, example: October 2026 | Every zip where San Antonio police have recorded offenses has a brief. Where a zip averages fewer than 30 offenses a month, its crime figures are marked too few to judge, because luck alone swings a small count a long way. Such a zip is called out only when a change is more than luck could explain. Many zips also reach into other cities, such as Castle Hills or Alamo Heights, which have their own police. Only the San Antonio part is counted, and each brief's map shows what is left out. | Cada código postal donde la policía de San Antonio ha registrado delitos tiene un resumen. Donde un código postal promedia menos de 30 delitos al mes, sus cifras de delitos llevan la etiqueta de demasiado pocos para evaluar, porque el azar por sí solo mueve mucho un número pequeño. Un código postal así se señala solo cuando un cambio es más de lo que el azar podría explicar. Muchos códigos postales también llegan a otras ciudades, como Castle Hills o Alamo Heights, que tienen su propia policía. Solo la parte de San Antonio entra en el conteo, y el mapa de cada resumen muestra lo que queda fuera. | not read yet |
+| `few_link`, example: October 2026 | See an example: 78239 | Ver un ejemplo: 78239 | not read yet |
+| `check_link`, example: October 2026 | See a receipt: 78216 | Ver un comprobante: 78216 | not read yet |
+
+### `corrections.city`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `headline`, made up | 12 published figures changed | 12 cifras publicadas cambiaron | not read yet |
+| `headline_one`, as it is | 1 published figure changed | 1 cifra publicada cambió | not read yet |
+| `headline_none`, as it is | No published figure changed | Ninguna cifra publicada cambió | not read yet |
+| `text`, made up | The December pull differs from 12 figures published here, for September and October. | La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | not read yet |
+| `text_one`, made up | The December pull differs from 1 figure published here, for October. | La descarga de diciembre difiere de 1 cifra publicada aquí, de octubre. | not read yet |
+| `text_span`, made up | The December pull differs from 12 figures published here, in five months from June 2026 to October 2026. | La descarga de diciembre difiere de 12 cifras publicadas aquí, en cinco meses de junio de 2026 a octubre de 2026. | not read yet |
+| `text_none`, made up | The December pull matches every figure published here. | La descarga de diciembre coincide con todas las cifras publicadas aquí. | not read yet |
+| `others`, made up | Types of offense, kinds of call and waits. | Tipos de delito, tipos de llamada y esperas. | not read yet |
+| `verdicts`, made up | Two verdicts changed | Dos lecturas cambiaron | not read yet |
+| `verdicts_one`, as it is | One verdict changed | Una lectura cambió | not read yet |
+| `verdict`, made up | Reported crime, August 2026 | Delitos reportados, agosto de 2026 | not read yet |
+| `data`, made up | All 67 changes, as a data file | Los 67 cambios, como archivo de datos | not read yet |
+| `data_one`, as it is | The 1 change, as a data file | El único cambio, como archivo de datos | not read yet |
+
+### `data.cite`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `brief`, made up | SA Zips, zip 78216, October 2026, https://sazips.com/78216/2026-10. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | SA Zips, código postal 78216, octubre de 2026, https://sazips.com/78216/2026-10. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+| `front`, made up | SA Zips, October 2026, https://sazips.com/2026-10. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY. | SA Zips, octubre de 2026, https://sazips.com/2026-10. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+| `zips`, made up | SA Zips, every zip, October 2026, https://sazips.com/2026-10/zips. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY. | SA Zips, todos los códigos postales, octubre de 2026, https://sazips.com/2026-10/zips. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+| `methods`, made up | SA Zips, methods, October 2026, https://sazips.com/methods. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | SA Zips, métodos, octubre de 2026, https://sazips.com/methods. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+| `questions`, made up | SA Zips, questions and answers, October 2026, https://sazips.com/questions. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | SA Zips, preguntas y respuestas, octubre de 2026, https://sazips.com/questions. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+| `about`, made up | SA Zips, About, October 2026, https://sazips.com/about. | SA Zips, Acerca de, octubre de 2026, https://sazips.com/about. | not read yet |
+| `corrections`, made up | SA Zips, corrections log, October 2026, https://sazips.com/corrections. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | SA Zips, historial de correcciones, octubre de 2026, https://sazips.com/corrections. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+
+### `data.cite.receipt`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `zip`, made up | SA Zips, zip 78216, reported crime, October 2026, https://sazips.com/78216/2026-10/offenses. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY. | SA Zips, código postal 78216, delitos reportados, octubre de 2026, https://sazips.com/78216/2026-10/offenses. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+| `calls`, made up | SA Zips, zip 78216, police calls, October 2026, https://sazips.com/78216/2026-10/calls. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | SA Zips, código postal 78216, llamadas policiales, octubre de 2026, https://sazips.com/78216/2026-10/calls. Datos: SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+| `kind`, made up | SA Zips, zip 78216, police calls, Fight, October 2026, https://sazips.com/78216/2026-10/calls/fight. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | SA Zips, código postal 78216, llamadas policiales, Pelea, octubre de 2026, https://sazips.com/78216/2026-10/calls/fight. Datos: SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
+| `city`, made up | SA Zips, the whole city, reported crime, October 2026, https://sazips.com/2026-10/offenses. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY. | SA Zips, toda la ciudad, delitos reportados, octubre de 2026, https://sazips.com/2026-10/offenses. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY. | not read yet |
 
 ## Reworked after reading back
 

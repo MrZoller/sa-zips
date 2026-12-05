@@ -403,6 +403,58 @@ use = "Un tipo de delito que promedia menos de 30 al mes también debe pasar una
 es = "verificación de azar"
 use = "Un tipo de delito que promedia menos de 30 al mes también debe pasar una verificación de azar."
 
+# Added with the sentences of the site's own pages, December 5, 2026. Open until the owner approves them.
+
+[[choice]]
+open = true
+en = "a pull: one fetch of the city's files"
+term = "a pull, of the city's files"
+es = "descarga"
+use = "La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre."
+differs = "\"Descarga\" is a download, the word a neighbor would use. \"Obtención\" keeps the root of \"obtenidos\", the glossary's word for pulled, and is stiff as a noun. \"Extracción\" is an extraction, a database's word."
+[[choice.other]]
+es = "obtención"
+use = "La obtención de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre."
+[[choice.other]]
+es = "extracción"
+use = "La extracción de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre."
+
+[[choice]]
+open = true
+en = "flag line: two standard deviations from the average, which a month must be past to count toward a flag"
+term = "flag line"
+es = "línea de marca"
+use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marca de 7.9."
+differs = "\"Línea de marca\" is the line of the flag, from \"marcado\". \"Marca\" is also a brand. \"Línea de marcado\" is the line of flagging, a little longer. \"Límite para marcar\" is the limit for flagging, and says what the line does."
+[[choice.other]]
+es = "línea de marcado"
+use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9."
+[[choice.other]]
+es = "límite para marcar"
+use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá del límite para marcar de 7.9."
+
+[[choice]]
+open = true
+en = "a verdict, in the corrections log: what the rule found for a measure in an edition"
+term = "a verdict, in the corrections log"
+es = "lectura"
+use = "Dos lecturas cambiaron"
+differs = "\"Lectura\" is the word you chose for what the rule found. The English log says \"verdict\", and \"veredicto\" would follow it. The front page says a flag is \"no un veredicto\", so a log that counts \"veredictos\" would say the opposite."
+[[choice.other]]
+es = "veredicto"
+use = "Dos veredictos cambiaron"
+
+[[choice]]
+open = true
+en = "land outside any city, as changed with the brief's sentences"
+term = "land outside any city"
+es = "terreno que no pertenece a ninguna ciudad"
+use = "Parte del código postal 78216 es terreno que no pertenece a ninguna ciudad, que la policía de San Antonio no cubre."
+differs = "The glossary's word of December 4 was \"terreno fuera de toda ciudad\". In the brief's sentences it came back as \"outside the city limits\", and the sentences you approved with the brief say \"terreno que no pertenece a ninguna ciudad\". The glossary still had the old word. This brings it in line."
+[[choice.other]]
+es = "terreno fuera de toda ciudad"
+use = "Parte del código postal 78216 es terreno fuera de toda ciudad, que la policía de San Antonio no cubre."
+
 # The words, in groups.
 
 [[group]]
@@ -641,8 +693,9 @@ gloss = "other cities"
 
 [[group.term]]
 en = "land outside any city"
-es = "terreno fuera de toda ciudad"
-gloss = "land outside every city"
+es = "terreno que no pertenece a ninguna ciudad"
+tried = ["terreno fuera de toda ciudad"]
+gloss = "land that belongs to no city"
 
 [[group.term]]
 en = "corrections log"
@@ -1371,3 +1424,148 @@ gloss = "the rule"
 en = "on the same side"
 es = "del mismo lado"
 gloss = "on the same side"
+
+[[group]]
+open = true
+name = "Words the site's own pages lean on"
+note = "Added with the sentences of the methods, questions, About and corrections pages. Each is said one way wherever a sentence needs it."
+
+[[group.term]]
+en = "a pull, of the city's files"
+es = "descarga"
+gloss = "download"
+
+[[group.term]]
+en = "flag line"
+es = "línea de marca"
+gloss = "line of the flag"
+
+[[group.term]]
+en = "a verdict, in the corrections log"
+es = "lectura"
+gloss = "reading"
+
+[[group.term]]
+en = "Plain names"
+es = "Nombres sencillos"
+gloss = "Simple names"
+use = "Los resúmenes usan palabras sencillas en lugar de las etiquetas de la ciudad."
+
+[[group.term]]
+en = "Check it yourself"
+es = "Compruébelo usted mismo"
+gloss = "Check it yourself"
+
+[[group.term]]
+en = "The fine print"
+es = "La letra pequeña"
+gloss = "The small print"
+
+[[group.term]]
+en = "Known limits"
+es = "Límites conocidos"
+gloss = "Known limits"
+
+[[group.term]]
+en = "Not covered"
+es = "Lo que no se cubre"
+gloss = "What is not covered"
+
+[[group.term]]
+en = "the sample form, of a standard deviation"
+es = "la forma muestral"
+gloss = "the sample form"
+use = "SA Zips usa la forma muestral, que divide entre 11."
+
+[[group.term]]
+en = "service areas, the city's name for patrol areas"
+es = "áreas de servicio"
+gloss = "service areas"
+use = "Los archivos de datos de la ciudad las llaman áreas de servicio."
+
+[[group.term]]
+en = "an ending, of a call"
+es = "un final"
+gloss = "an ending"
+use = "El archivo de la ciudad le da a casi cada llamada uno de tres finales."
+
+[[group.term]]
+en = "county land"
+es = "terreno del condado"
+gloss = "land of the county"
+
+[[group.term]]
+en = "military bases"
+es = "bases militares"
+gloss = "military bases"
+
+[[group.term]]
+en = "campus police"
+es = "la policía de los campus"
+gloss = "the police of the campuses"
+
+[[group.term]]
+en = "hang-ups"
+es = "llamadas colgadas"
+gloss = "hung-up calls"
+use = "Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar."
+
+[[group.term]]
+en = "an entry, of the corrections log"
+es = "entrada"
+gloss = "entry"
+use = "Cada descarga recibe una entrada que dice cuántas cifras se movieron."
+
+[[group.term]]
+en = "Correction, City revision, Rule change"
+es = "Corrección, Revisión de la ciudad, Cambio de regla"
+gloss = "Correction, Revision by the city, Change of rule"
+
+[[group.term]]
+en = "Published, Now, Before"
+es = "Publicado, Ahora, Antes"
+gloss = "Published, Now, Before"
+
+[[group.term]]
+en = "non-commercial"
+es = "no comercial"
+gloss = "not commercial"
+use = "Es un proyecto no comercial de Chris Zoller, hecho con datos que la ciudad publica."
+
+[[group.term]]
+en = "ads"
+es = "anuncios"
+gloss = "advertisements"
+use = "Sin anuncios, y nada a la venta."
+
+[[group.term]]
+en = "software developer"
+es = "desarrollador de software"
+gloss = "software developer"
+
+[[group.term]]
+en = "Get in touch"
+es = "Para comunicarse"
+gloss = "To get in contact"
+
+[[group.term]]
+en = "reuse with credit"
+es = "reutilizar con atribución"
+gloss = "reuse with attribution"
+use = "La ciudad permite reutilizarlos con atribución."
+
+[[group.term]]
+en = "How to cite"
+es = "Cómo citar"
+gloss = "How to cite"
+
+[[group.term]]
+en = "in lower case with hyphens"
+es = "en minúsculas y con guiones"
+gloss = "in lower case and with hyphens"
+
+[[group.term]]
+en = "the site's math"
+es = "los cálculos del sitio"
+gloss = "the site's calculations"
+use = "Un error en los cálculos del sitio se corrige y se registra."

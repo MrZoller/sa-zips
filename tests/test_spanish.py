@@ -177,7 +177,11 @@ class TheSpanishWordsOverTheEnglish(unittest.TestCase):
         self.assertEqual(w.raw("front.headline.one"), es["front"]["headline"]["one"])
         self.assertEqual(w.raw("brief.crime.inside"), es["brief"]["crime"]["inside"])
         self.assertEqual(w.raw("receipt.count.other"), es["receipt"]["count"]["other"])
-        borrowed = w.raw("methods.counted.zip")                 # the methods page is another part, not written yet
+        self.assertEqual(w.raw("methods.counted.zip"), es["methods"]["counted"]["zip"])
+        fewer = copy.deepcopy(es)                               # every table is written now: take one away to see it borrowed
+        del fewer["methods"], fewer["ui"]["methods"]
+        w = spanish.words(fewer, en)
+        borrowed = w.raw("methods.counted.zip")
         self.assertEqual(borrowed, spanish.OPEN + en["methods"]["counted"]["zip"] + spanish.CLOSE)
         self.assertFalse(spanish.whole(borrowed))
         self.assertTrue(spanish.whole(w.raw("front.headline.one")))
@@ -440,13 +444,20 @@ class WhatIsReadBack(unittest.TestCase):
             return contextlib.closing(io.BytesIO(json.dumps({"data": {"translations": [{"translatedText": f"en:{text}"} for text in asked]}}).encode("utf-8")))
 
         arguments = ["--sentences", str(spanish.SPANISH), "--record", str(record), "--held", str(held)]
+        every_text = spanish.spanish_texts(*real(), FOUND)
+        self.assertGreater(sum(map(len, every_text)), readback.BUDGET)       # more than one run may send: the record is what makes a run small
+        already = every_text[:len(every_text) * 3 // 4]
         with mock.patch.dict(os.environ, {readback.ENVIRONMENT: "k"}, clear=True), mock.patch.object(spanish, "examples", return_value=FOUND), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertNotEqual(readback.main(arguments, opener=google, today="2026-12-05"), 0)     # from nothing, the run is refused whole
+            self.assertEqual(sent, [])
+            readback.save(record / readback.RECORD, {text: {"en": f"en:{text}", "read": "2026-12-04"} for text in already})
             self.assertEqual(readback.main(arguments, opener=google, today="2026-12-05"), 1)        # read, and the copy is still empty
-            self.assertEqual(sent, spanish.spanish_texts(*real(), FOUND))
+            self.assertEqual(sent, every_text[len(already):])
             self.assertEqual(readback.main([*arguments, "--take"]), 0)
             self.assertEqual(readback.main(arguments, opener=google), 0)
-        self.assertEqual(len(sent), len(json.loads(held.read_text(encoding="utf-8"))))             # nothing was sent a second time
+        self.assertEqual(len(every_text), len(json.loads(held.read_text(encoding="utf-8"))))
+        self.assertEqual(len(sent), len(every_text) - len(already))                                 # nothing was sent a second time
 
 
 class ThePage(unittest.TestCase):
@@ -619,13 +630,20 @@ SAME = {"lists.comma", "card.picture", "card.title.city", "card.title.front", "a
         "ui.front.find_example", "ui.front.legend_normal", "dates.month_short",      # a name, a code, or a form both languages write alike
         "brief.text.type", "brief.text.type_alone", "brief.text.year", "brief.text.part", "brief.text.kind", "brief.text.kind_out", "brief.text.ended_item",
         "ui.brief.waits.minutes",                                                    # a line of the copy as text that is fields and marks, and "min"
-        "receipt.text.month", "receipt.text.type"}
+        "receipt.text.month", "receipt.text.type",
+        "ui.methods.outcomes.city.report", "ui.methods.outcomes.city.none", "ui.methods.outcomes.city.cancelled",       # the city's own labels
+        "ui.questions.source.link", "ui.questions.more.link",                                                            # and its own names for things
+        "ui.index.item", "ui.index.pattern", "ui.index.link", "ui.copy.link", "ui.copy.entry", "ui.copy.where", "ui.copy.counted", "ui.copy.counted_few",
+        "ui.copy.pair", "ui.copy.example", "ui.copy.question", "ui.copy.verdict", "ui.copy.side",                        # the marks that set a copy's parts apart
+        "methods.example.both", "methods.example.one", "methods.notcovered.names", "corrections.city.others", "corrections.city.verdict"}
 # A string that opens with a small letter where the English opens with a capital. A month and a patrol area are
 # written small in Spanish, and each of these stands inside a line, after other words. `ui.site.edition` does not:
 # it is a label that opens with a month, and the builder gives it its capital when the Spanish site is built.
 # An hour inside a sentence opens with its article, "la 1 p.m.", where the English opens with its digit.
 # A month in the copy's list of twelve stands after other words, as a chart's axis writes it: "sep 2025 9.4".
-SMALL = ("months.", "dates.month", "dates.span", "areas.", "ui.site.edition", "brief.hours.said", "receipt.text.month")
+# So does a month on a bar of the methods page's example: "sep 7.5, oct 8.0".
+SMALL = ("months.", "dates.month", "dates.span", "areas.", "ui.site.edition", "brief.hours.said", "receipt.text.month", "methods.example.both",
+         "methods.example.one")
 
 
 class TheSentencesThemselves(unittest.TestCase):
