@@ -4,7 +4,7 @@ The Spanish strings file is written a part at a time, and each part is the owner
 
 - **The front page and the words every page shares:** proposed, not approved. 180 strings.
 
-**Read back.** 295 of the 320 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
+**Read back.** 319 of the 320 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -141,7 +141,7 @@ How to read a row:
 | `span`, made up | December 1, 2025 to January 31, 2026 | del 1 de diciembre de 2025 al 31 de enero de 2026 | "from December 1, 2025 to January 31, 2026" |
 | `records`, example: October 2026 | Records through October 31, 2026, as pulled from the city's files on November 25, 2026. | Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 25 de noviembre de 2026. | "Records up to October 31, 2026, as obtained from the city's data files on November 25, 2026." |
 | `changes`, example: October 2026 | If the city later changes a number shown here, the corrections log says so. | Si la ciudad cambia más adelante una cifra que aparece aquí, el historial de correcciones lo indica. | "If the city later changes a number shown here, the correction history will indicate it." |
-| `today`, example: October 2026 | The city shows its records as they are today. This page counts them as they were on November 25, 2026, so the two counts can differ. | La ciudad muestra sus registros tal como están hoy. Esta página hizo su conteo con los registros tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos. | not read yet |
+| `today`, example: October 2026 | The city shows its records as they are today. This page counts them as they were on November 25, 2026, so the two counts can differ. | La ciudad muestra sus registros tal como están hoy. Esta página hizo su conteo con los registros tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos. | "The city displays its records as they stand today. This page compiled its count using records as they stood on November 25, 2026, so the two numbers may differ." |
 
 ### `change`
 
@@ -206,8 +206,8 @@ How to read a row:
 | `4/5`, in its place | - | Cuatro de cada cinco llamadas terminaron sin un reporte escrito. | "Four out of five calls ended without a written report." |
 | `9/10`, made up | nine in ten calls | nueve de cada diez llamadas | "nine out of ten calls" |
 | `9/10`, in its place | - | Nueve de cada diez llamadas terminaron sin un reporte escrito. | "Nine out of ten calls ended without a written report." |
-| `about`, made up | about two of every three calls | alrededor de dos de cada tres llamadas | not read yet |
-| `about`, in its place | - | Alrededor de dos de cada tres llamadas terminaron sin un reporte escrito. | not read yet |
+| `about`, made up | about two of every three calls | alrededor de dos de cada tres llamadas | "about two out of every three calls" |
+| `about`, in its place | - | Alrededor de dos de cada tres llamadas terminaron sin un reporte escrito. | "About two out of every three calls ended without a written report." |
 
 ### `things`
 
@@ -317,15 +317,15 @@ How to read a row:
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
-| `note`, example: August 2026 | None of these is flagged. About eight zips land outside their usual range in any month by chance. A zip is flagged only when it is well outside two months running. | Ninguno de estos está marcado. Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos. | not read yet |
+| `note`, example: August 2026 | None of these is flagged. About eight zips land outside their usual range in any month by chance. A zip is flagged only when it is well outside two months running. | Ninguno de estos está marcado. Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos. | "None of these are marked. Around eight postal codes fall outside their usual range in any given month by chance. A postal code is only marked when it is significantly outside its range for two consecutive months." |
 
 ### `front.rest.flags`
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
 | `none`, made up | The other 48 zip codes were inside their usual range. | Los otros 48 códigos postales estuvieron dentro de su rango habitual. | "The other 48 postal codes were within their usual range." |
-| `one`, made up | The other 48 zip codes were not unusual. One of them was outside its usual range in October without being flagged. About eight are in any month, by chance. | Los otros 48 códigos postales no fueron inusuales. Uno de ellos estuvo fuera de su rango habitual en octubre sin quedar marcado. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar. | not read yet |
-| `some`, example: October 2026 | The other 48 zip codes were not unusual. Nine of them were outside their usual range in October without being flagged. About eight are in any month, by chance. | Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar. | not read yet |
+| `one`, made up | The other 48 zip codes were not unusual. One of them was outside its usual range in October without being flagged. About eight are in any month, by chance. | Los otros 48 códigos postales no fueron inusuales. Uno de ellos estuvo fuera de su rango habitual en octubre sin quedar marcado. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar. | "The other 48 postal codes were not unusual. One of them was outside its usual range in October without being marked. Around eight of them fall outside their range in any given month, by chance." |
+| `some`, example: October 2026 | The other 48 zip codes were not unusual. Nine of them were outside their usual range in October without being flagged. About eight are in any month, by chance. | Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar. | "The other 48 postal codes were not unusual. Nine of them were outside their usual range in October without being marked. Around eight of them fall outside their range in any given month, by chance." |
 
 ### `front.rest.quiet`
 
@@ -356,14 +356,14 @@ How to read a row:
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
-| `low`, example: 78240, October 2026 | Offenses a day in 78240 over fourteen months. The last two, September and October, are the lowest. | Delitos por día en el código postal 78240 durante catorce meses. Los dos últimos, septiembre y octubre, son los más bajos. | not read yet |
-| `high`, example: 78235, October 2026 | Offenses a day in 78235 over fourteen months. The last two, September and October, are the highest. | Delitos por día en el código postal 78235 durante catorce meses. Los dos últimos, septiembre y octubre, son los más altos. | not read yet |
+| `low`, example: 78240, October 2026 | Offenses a day in 78240 over fourteen months. The last two, September and October, are the lowest. | Delitos por día en el código postal 78240 durante catorce meses. Los dos últimos, septiembre y octubre, son los más bajos. | "Crimes per day in zip code 78240 over fourteen months. The last two, September and October, are the lowest." |
+| `high`, example: 78235, October 2026 | Offenses a day in 78235 over fourteen months. The last two, September and October, are the highest. | Delitos por día en el código postal 78235 durante catorce meses. Los dos últimos, septiembre y octubre, son los más altos. | "Crimes per day in zip code 78235 over fourteen months. The last two, September and October, are the highest." |
 
 ### `front.zip`
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
-| `no_map`, example: a reader types 78206, October 2026 | 78206 has no brief. It is a zip with no area on the Census's maps, so there is no map of it to draw. Its count of offenses is in the list of every zip. | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en la lista de todos los códigos postales. | not read yet |
+| `no_map`, example: a reader types 78206, October 2026 | 78206 has no brief. It is a zip with no area on the Census's maps, so there is no map of it to draw. Its count of offenses is in the list of every zip. | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal está en la lista de todos los códigos postales. | not read yet |
 | `calls_only`, example: a reader types 78006, October 2026 | 78006 has no brief. San Antonio police have calls on file there and no offenses reported. A brief needs both. | 78006 no tiene resumen. La policía de San Antonio tiene llamadas registradas allí y ningún delito reportado. Un resumen necesita ambas cosas. | "78006 has no summary. San Antonio police have calls logged there but no reported crimes. A summary requires both." |
 | `nothing`, example: a reader types 78148, October 2026 | 78148 has no brief. San Antonio police have no records on file there. They do not cover the other cities or the county land around San Antonio. | 78148 no tiene resumen. La policía de San Antonio no tiene registros allí. No cubre las otras ciudades ni el terreno del condado alrededor de San Antonio. | "78148 has no summary. The San Antonio Police Department has no records there. It does not cover the other cities or the county land around San Antonio." |
 | `list`, as it is | the list of every zip | la lista de todos los códigos postales | "the list of all postal codes" |
@@ -379,9 +379,9 @@ How to read a row:
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
 | `brief`, example: 78288, October 2026 | 78288 in October 2026: 3 offenses reported, too few to judge | 78288 en octubre de 2026: 3 delitos reportados, demasiado pocos para evaluar | "78288 in October 2026: 3 crimes reported, too few to assess" |
-| `receipt`, example: 78240, October 2026 | 78240: 247 offenses reported in October 2026, below its usual 269 to 334 for a second month | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido | not read yet |
+| `receipt`, example: 78240, October 2026 | 78240: 247 offenses reported in October 2026, below its usual 269 to 334 for a second month | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 for the second month in a row" |
 | `city`, as it is | San Antonio | San Antonio | "Saint Anthony" |
-| `city`, in its place | San Antonio: 10,409 offenses reported in October 2026, below its usual 11,022 to 12,093 for a second month | San Antonio: 10,409 delitos reportados en octubre de 2026, por debajo de su rango habitual de 11,022 a 12,093 por segundo mes seguido | not read yet |
+| `city`, in its place | San Antonio: 10,409 offenses reported in October 2026, below its usual 11,022 to 12,093 for a second month | San Antonio: 10,409 delitos reportados en octubre de 2026, por debajo de su rango habitual de 11,022 a 12,093 por segundo mes seguido | "San Antonio: 10,409 crimes reported in October 2026, below its usual range of 11,022 to 12,093 for the second month in a row" |
 | `front`, example: October 2026 | October 2026: 48 of 51 zip codes had a normal October. Three didn't. | Octubre de 2026: 48 de 51 códigos postales tuvieron un octubre normal. Tres no. | "October 2026: 48 out of 51 postal codes had a normal October. Three did not." |
 
 ### `card.counted`
@@ -409,10 +409,10 @@ How to read a row:
 | `above`, in its place | 78216 in October 2026: 409 offenses reported, above its usual 310 to 398 | 78216 en octubre de 2026: 409 delitos reportados, por encima de su rango habitual de 310 a 398 | "78216 in October 2026: 409 crimes reported, above its usual range of 310 to 398" |
 | `below`, made up | below its usual 310 to 398 | por debajo de su rango habitual de 310 a 398 | "below its usual range of 310 to 398" |
 | `below`, in its place | 78216 in October 2026: 289 offenses reported, below its usual 310 to 398 | 78216 en octubre de 2026: 289 delitos reportados, por debajo de su rango habitual de 310 a 398 | "78216 in October 2026: 289 crimes reported, below its usual range of 310 to 398" |
-| `high`, made up | above its usual 310 to 398 for a second month | por encima de su rango habitual de 310 a 398 por segundo mes seguido | not read yet |
-| `high`, in its place | 78216 in October 2026: 409 offenses reported, above its usual 310 to 398 for a second month | 78216 en octubre de 2026: 409 delitos reportados, por encima de su rango habitual de 310 a 398 por segundo mes seguido | not read yet |
-| `low`, made up | below its usual 310 to 398 for a second month | por debajo de su rango habitual de 310 a 398 por segundo mes seguido | not read yet |
-| `low`, in its place | 78216 in October 2026: 289 offenses reported, below its usual 310 to 398 for a second month | 78216 en octubre de 2026: 289 delitos reportados, por debajo de su rango habitual de 310 a 398 por segundo mes seguido | not read yet |
+| `high`, made up | above its usual 310 to 398 for a second month | por encima de su rango habitual de 310 a 398 por segundo mes seguido | "above its usual range of 310 to 398 for the second month in a row" |
+| `high`, in its place | 78216 in October 2026: 409 offenses reported, above its usual 310 to 398 for a second month | 78216 en octubre de 2026: 409 delitos reportados, por encima de su rango habitual de 310 a 398 por segundo mes seguido | "78216 in October 2026: 409 crimes reported, above its usual range of 310 to 398 for the second month in a row" |
+| `low`, made up | below its usual 310 to 398 for a second month | por debajo de su rango habitual de 310 a 398 por segundo mes seguido | "below its usual range of 310 to 398 for the second month in a row" |
+| `low`, in its place | 78216 in October 2026: 289 offenses reported, below its usual 310 to 398 for a second month | 78216 en octubre de 2026: 289 delitos reportados, por debajo de su rango habitual de 310 a 398 por segundo mes seguido | "78216 in October 2026: 289 crimes reported, below its usual range of 310 to 398 for the second month in a row" |
 | `few`, as it is | too few to judge | demasiado pocos para evaluar | "too few to assess" |
 | `few`, in its place | 78216 in October 2026: 3 offenses reported, too few to judge | 78216 en octubre de 2026: 3 delitos reportados, demasiado pocos para evaluar | "78216 in October 2026: 3 crimes reported, too few to assess" |
 
@@ -424,10 +424,10 @@ How to read a row:
 | `above`, in its place | 78216 in October 2026: 6 offenses reported, above its usual 4 | 78216 en octubre de 2026: 6 delitos reportados, por encima de su número habitual de 4 | "78216 in October 2026: 6 crimes reported, above its usual number of 4" |
 | `below`, made up | below its usual 4 | por debajo de su número habitual de 4 | "below its usual number of 4" |
 | `below`, in its place | 78216 in October 2026: 2 offenses reported, below its usual 4 | 78216 en octubre de 2026: 2 delitos reportados, por debajo de su número habitual de 4 | "78216 in October 2026: 2 crimes reported, below its usual number of 4" |
-| `high`, made up | above its usual 4 for a second month | por encima de su número habitual de 4 por segundo mes seguido | not read yet |
-| `high`, in its place | 78216 in October 2026: 6 offenses reported, above its usual 4 for a second month | 78216 en octubre de 2026: 6 delitos reportados, por encima de su número habitual de 4 por segundo mes seguido | not read yet |
-| `low`, made up | below its usual 4 for a second month | por debajo de su número habitual de 4 por segundo mes seguido | not read yet |
-| `low`, in its place | 78216 in October 2026: 2 offenses reported, below its usual 4 for a second month | 78216 en octubre de 2026: 2 delitos reportados, por debajo de su número habitual de 4 por segundo mes seguido | not read yet |
+| `high`, made up | above its usual 4 for a second month | por encima de su número habitual de 4 por segundo mes seguido | "above its usual number of 4 for the second month in a row" |
+| `high`, in its place | 78216 in October 2026: 6 offenses reported, above its usual 4 for a second month | 78216 en octubre de 2026: 6 delitos reportados, por encima de su número habitual de 4 por segundo mes seguido | "78216 in October 2026: 6 crimes reported, above its usual number of 4 for the second month in a row" |
+| `low`, made up | below its usual 4 for a second month | por debajo de su número habitual de 4 por segundo mes seguido | "below its usual number of 4 for the second month in a row" |
+| `low`, in its place | 78216 in October 2026: 2 offenses reported, below its usual 4 for a second month | 78216 en octubre de 2026: 2 delitos reportados, por debajo de su número habitual de 4 por segundo mes seguido | "78216 in October 2026: 2 crimes reported, below its usual number of 4 for the second month in a row" |
 
 ### `card.reading.none`
 
@@ -435,8 +435,8 @@ How to read a row:
 | --- | --- | --- | --- |
 | `above`, as it is | where there are usually none | donde habitualmente no hay | "where there usually are none" |
 | `above`, in its place | 78216 in October 2026: 2 offenses reported, where there are usually none | 78216 en octubre de 2026: 2 delitos reportados, donde habitualmente no hay | "78216 in October 2026: 2 reported crimes, where there are usually none" |
-| `high`, as it is | a second month where there are usually none | por segundo mes seguido donde habitualmente no hay | not read yet |
-| `high`, in its place | 78216 in October 2026: 2 offenses reported, a second month where there are usually none | 78216 en octubre de 2026: 2 delitos reportados, por segundo mes seguido donde habitualmente no hay | not read yet |
+| `high`, as it is | a second month where there are usually none | por segundo mes seguido donde habitualmente no hay | "for the second month in a row where there usually are no" |
+| `high`, in its place | 78216 in October 2026: 2 offenses reported, a second month where there are usually none | 78216 en octubre de 2026: 2 delitos reportados, por segundo mes seguido donde habitualmente no hay | "78216 in October 2026: 2 crimes reported, for the second month in a row where there are usually none" |
 
 ### `areas`
 
@@ -504,14 +504,14 @@ How to read a row:
 | `group_no_longer`, as it is | No longer unusual | Ya no es inusual | "It's no longer unusual" |
 | `group_outside`, made up | Outside its range in October | Fuera de su rango en octubre | "Out of range in October" |
 | `how_we_know`, as it is | How we know | Cómo lo sabemos | "How do we know?" |
-| `bar_caption`, made up | The dark band on each bar is the zip's usual range. The mark is October. | En cada barra, la franja oscura es el rango habitual de ese código postal. El símbolo es octubre. | not read yet |
+| `bar_caption`, made up | The dark band on each bar is the zip's usual range. The mark is October. | En cada barra, la franja oscura es el rango habitual de ese código postal. El símbolo es octubre. | "In each bar, the dark band represents the typical range for that postal code. The symbol is October." |
 | `box_zip`, made up | How we know · 78216 | Cómo lo sabemos · 78216 | "How do we know? · 78216" |
 | `box_zip_link`, as it is | See the full receipt | Ver el comprobante completo | "View full receipt" |
 | `box_all`, made up | How we know · all 51 zips | Cómo lo sabemos · los 51 códigos postales | "How do we know? · The 51 postal codes" |
-| `box_all_text`, made up | Every zip's October count, its usual range and its reading are in one list, each with a link to the city's records. | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista, cada uno con un enlace a los registros de la ciudad. | not read yet |
+| `box_all_text`, made up | Every zip's October count, its usual range and its reading are in one list, each with a link to the city's records. | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista, cada uno con un enlace a los registros de la ciudad. | "The October number for each postal code, its usual range, and its reading are in a single list, each with a link to the city records." |
 | `box_all_link`, made up | See all 51 zips | Ver los 51 códigos postales | "View all 51 postal codes" |
 | `rest`, as it is | Everything else | Todo lo demás | "Everything else" |
-| `pick`, as it is | Pick a zip to see its full brief. | Elija un código postal para ver el resumen completo. | not read yet |
+| `pick`, as it is | Pick a zip to see its full brief. | Elija un código postal para ver el resumen completo. | "Choose a postal code to see the full summary." |
 | `read`, as it is | How to read this | Cómo leer esto | "How to read this" |
 
 ### `ui.front.read_lines`
@@ -527,7 +527,7 @@ How to read a row:
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
 | `current`, as it is | How current this is | Qué tan actual es esto | "How current is this?" |
-| `source`, as it is | This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. Independent, not affiliated with the City of San Antonio. | Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de los Estados Unidos. Independiente, sin afiliación con la Ciudad de San Antonio. | not read yet |
+| `source`, as it is | This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau. Independent, not affiliated with the City of San Antonio. | Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de los Estados Unidos. Independiente, sin afiliación con la Ciudad de San Antonio. | "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map shapes: United States Census Bureau. Independent, no affiliation with the City of San Antonio." |
 
 ### `ui.zips`
 
@@ -565,7 +565,8 @@ A sentence that did not come back meaning the same thing was changed. What was t
 | `fractions.about` | Cerca de dos de cada tres llamadas terminaron sin un reporte escrito. | "Nearly two out of every three calls ended without a written report." | alrededor de dos de cada tres llamadas |
 | `front.rest.flags.some` | Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Cerca de ocho lo están en cualquier mes, por azar. | "The other 48 postal codes were not unusual. Nine of them were outside their usual range in October without being marked. About eight of them are marked in any given month, by chance." | Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar. |
 | `front.bars.low` | Delitos por día en 78240 durante catorce meses. Los dos últimos, septiembre y octubre, son los más bajos. | "Crimes per day totaled 78,240 over fourteen months. The last two, September and October, were the lowest." | Delitos por día en el código postal 78240 durante catorce meses. Los dos últimos, septiembre y octubre, son los más bajos. |
-| `front.zip.no_map` | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos está en la lista de todos los códigos postales. | "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. Its crime rate is listed for all ZIP codes." | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en la lista de todos los códigos postales. |
+| `front.zip.no_map` | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos está en la lista de todos los códigos postales. | "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. Its crime rate is listed for all ZIP codes." | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal está en la lista de todos los códigos postales. |
+| `front.zip.no_map` | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en la lista de todos los códigos postales. | "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. Its crime rate is listed for all ZIP codes." | 78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal está en la lista de todos los códigos postales. |
 | `card.reading.low` | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 per second month" | por debajo de su rango habitual de 310 a 398 por segundo mes seguido |
 | `ui.front.bar_caption` | La franja oscura de cada barra es el rango habitual del código postal. El símbolo es octubre. | "The dark band on each bar represents the standard postal code range. The symbol is October." | En cada barra, la franja oscura es el rango habitual de ese código postal. El símbolo es octubre. |
 | `ui.front.box_all_text` | El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista, cada uno con un enlace a los registros de la ciudad. | "The October number for each postal code, its usual range, and its rating are all in one list, each with a link to the city records." | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista, cada uno con un enlace a los registros de la ciudad. |

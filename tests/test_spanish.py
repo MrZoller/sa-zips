@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sazips import readback, sentences, spanish
+from sazips import glossary, names, readback, sentences, spanish
 
 REPO = Path(__file__).parent.parent
 
@@ -248,7 +248,8 @@ class WhatIsReadBack(unittest.TestCase):
                          ["más que en octubre del año pasado, cuando hubo 25", "El código postal 78216 tuvo 28 delitos reportados, más que en octubre del año "
                                                                                "pasado, cuando hubo 25."])
         self.assertEqual([text.spanish for text in of("fractions.1/2")], ["la mitad de las llamadas", "La mitad de las llamadas terminaron sin un reporte escrito."])
-        self.assertEqual([text.spanish for text in of("fractions.about")][0], "cerca de dos de cada tres llamadas")
+        self.assertEqual([text.spanish for text in of("fractions.about")], ["alrededor de dos de cada tres llamadas",
+                                                                            "Alrededor de dos de cada tres llamadas terminaron sin un reporte escrito."])
         self.assertEqual([text.spanish for text in of("usual.none")], ["habitualmente cero", "Este mes hubo 2, habitualmente cero."])
         self.assertEqual([text.spanish for text in of("areas.two")],
                          ["zonas de patrullaje Noroeste y Norte", "Dónde está el código postal 78216: zonas de patrullaje Noroeste y Norte."])
@@ -256,11 +257,16 @@ class WhatIsReadBack(unittest.TestCase):
 
     def test_a_cards_count_and_reading_are_read_inside_a_title_that_has_its_english(self):
         alone, inside = of("card.reading.low")
-        self.assertEqual(inside.spanish, "78216 en octubre de 2026: 289 delitos reportados, por debajo de su rango habitual de 310 a 398 por segundo mes")
+        self.assertEqual(inside.spanish, "78216 en octubre de 2026: 289 delitos reportados, por debajo de su rango habitual de 310 a 398 por segundo mes seguido")
         self.assertEqual(inside.english, "78216 in October 2026: 289 offenses reported, below its usual 310 to 398 for a second month")
         self.assertEqual(of("card.counted.call")[1].spanish, "78216 en octubre de 2026: 1 llamada policial, donde habitualmente no hay")
         self.assertEqual(of("card.counted.none")[1].spanish, "78216 en octubre de 2026: ningún delito reportado, dentro de su rango habitual de 0 a 3")
         self.assertEqual(of("card.reading.few")[1].spanish, "78216 en octubre de 2026: 3 delitos reportados, demasiado pocos para evaluar")
+        alone, inside = of("card.title.city")                   # alone, "San Antonio" came back as "Saint Anthony"
+        self.assertEqual((alone.spanish, inside.how), ("San Antonio", spanish.FRAMED))
+        self.assertEqual(inside.spanish, "San Antonio: 10,409 delitos reportados en octubre de 2026, por debajo de su rango habitual de 11,022 a 12,093 por "
+                                         "segundo mes seguido")
+        self.assertEqual(inside.english, "San Antonio: 10,409 offenses reported in October 2026, below its usual 11,022 to 12,093 for a second month")
 
     def test_a_number_a_month_and_an_hour(self):
         self.assertEqual([(text.how, text.spanish) for text in of("numbers.words[1]")], [(spanish.ALONE, "uno")])
@@ -424,6 +430,12 @@ class TheSentencesThemselves(unittest.TestCase):
         read = spanish.readings()
         unread = [text for text in spanish.spanish_texts(*real(), FOUND) if text not in read]
         self.assertEqual(unread, [], "these have no reading in sazips/strings/readback.json: the job reads them, and --take copies the readings")
+
+    def test_the_repositorys_own_copy_holds_nothing_the_spanish_does_not_say(self):
+        held = readback.load(spanish.READINGS)
+        texts = set(glossary.spanish(glossary.load())) | set(names.spanish_texts(names.load())) | set(spanish.spanish_texts(*real(), FOUND))
+        self.assertEqual(sorted(set(held) - texts)[:5], [])
+        self.assertGreater(len(held), 900)
 
     def test_a_fixed_term_is_said_the_glossarys_way(self):
         for key, ours, english in self.pairs():
