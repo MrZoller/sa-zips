@@ -28,11 +28,11 @@ SPANISH = """
 approved = false
 
 [brief.kinds.counted]
-one = "{count} llamada por {name}"
-many = "{count} llamadas por {name}"
+one = "{count} llamada sobre {name}"
+many = "{count} llamadas sobre {name}"
 
 [readback]
-offense = "La mayor parte del aumento corresponde a {said}."
+offense = { one = "{The} {said} subió.", other = "{The} {said} subieron." }
 call = "El 78216 tuvo {counted} en octubre."
 
 [names.offenses]
@@ -44,10 +44,10 @@ call = "El 78216 tuvo {counted} en octubre."
 "Rape" = { label = "Violación", counted = { one = "{count} llamada que reporta una violación", many = "{count} llamadas que reportan una violación" } }
 "DWI" = { label = "DWI", said = "DWI" }
 """
-TEXTS = ["Hurto", "La mayor parte del aumento corresponde a hurto.", "Drogas", "La mayor parte del aumento corresponde a delitos de drogas.",
-         "Pelea", "1 llamada por pelea", "El 78216 tuvo 11 llamadas por pelea en octubre.",
+TEXTS = ["Hurto", "El hurto subió.", "Drogas", "Los delitos de drogas subieron.",
+         "Pelea", "1 llamada sobre pelea", "El 78216 tuvo 11 llamadas sobre pelea en octubre.",
          "Violación", "1 llamada que reporta una violación", "El 78216 tuvo 11 llamadas que reportan una violación en octubre.",
-         "DWI", "1 llamada por DWI", "El 78216 tuvo 11 llamadas por DWI en octubre."]
+         "DWI", "1 llamada sobre DWI", "El 78216 tuvo 11 llamadas sobre DWI en octubre."]
 
 
 class Files:
@@ -72,9 +72,26 @@ class WhatIsReadBack(unittest.TestCase):
         fight, rape, dwi = (spanish["names"]["calls"][city] for city in ("Fight", "Rape", "DWI"))
         self.assertEqual(names.said(fight), "pelea")                     # its label, with a small first letter
         self.assertEqual(names.said(dwi), "DWI")                         # or its own form
-        self.assertEqual((names.counted(spanish, fight, 1), names.counted(spanish, fight, 2)), ("1 llamada por pelea", "2 llamadas por pelea"))
+        self.assertEqual((names.counted(spanish, fight, 1), names.counted(spanish, fight, 2)), ("1 llamada sobre pelea", "2 llamadas sobre pelea"))
         self.assertEqual(names.counted(spanish, rape, 11), "11 llamadas que reportan una violación")       # a name's own forms come first
         self.assertEqual((names.ONE, names.MANY), (1, 11))
+
+    def test_an_offense_takes_its_article_in_a_sentence(self):
+        cases = {"": "El hurto subió.", ", feminine = true": "La hurto subió.", ", plural = true": "Los hurto subieron.",
+                 ", feminine = true, plural = true": "Las hurto subieron."}
+        for flags, sentence in cases.items():
+            spanish = Files(self, SPANISH.replace('{ label = "Hurto" }', '{ label = "Hurto"' + flags + ' }')).load()
+            self.assertEqual(names.readings_of(spanish, "offenses", spanish["names"]["offenses"]["Larceny/Theft Offenses"]), ["Hurto", sentence])
+
+    def test_what_was_tried_for_a_name_is_still_read_back(self):
+        spanish = Files(self, SPANISH.replace('{ label = "Pelea" }', '{ label = "Pelea", tried = ["Riña", "1 llamada por pelea"] }')).load()
+        texts = names.spanish_texts(spanish)
+        self.assertEqual(texts[4:9], ["Pelea", "1 llamada sobre pelea", "El 78216 tuvo 11 llamadas sobre pelea en octubre.", "Riña", "1 llamada por pelea"])
+        page = names.page(spanish, tomllib.loads(ENGLISH)["names"], {"Riña": {"en": "Brawl", "read": "2026-12-05"}})
+        self.assertIn("## Reworked after reading back", page)
+        self.assertIn('| Fight | Riña | "Brawl" | Pelea |', page)
+        self.assertIn("| Fight | 1 llamada por pelea | not read yet | Pelea |", page)
+        self.assertNotIn("Reworked", names.page(Files(self).load(), tomllib.loads(ENGLISH)["names"], {}))
 
     def test_a_text_two_names_share_is_read_once(self):
         files = Files(self, SPANISH.replace('"Fight" = { label = "Pelea" }', '"Fight" = { label = "Hurto" }'))
@@ -116,10 +133,13 @@ class AFileThatIsNotTheNames(unittest.TestCase):
                        SPANISH.replace('{ label = "Pelea" }', '{ label = "Pelea", said = "" }'),
                        SPANISH.replace('many = "{count} llamadas que reportan una violación"', 'many = "llamadas que reportan una violación"'),
                        SPANISH.replace(', many = "{count} llamadas que reportan una violación"', ""),
-                       SPANISH.replace('one = "{count} llamada por {name}"', 'one = "{count} llamada"'),
-                       SPANISH.replace('many = "{count} llamadas por {name}"\n', ""),
-                       SPANISH.replace('offense = "La mayor parte del aumento corresponde a {said}."', 'offense = "La mayor parte del aumento."'),
-                       SPANISH.replace('call = "El 78216 tuvo {counted} en octubre."\n', "")):
+                       SPANISH.replace('one = "{count} llamada sobre {name}"', 'one = "{count} llamada"'),
+                       SPANISH.replace('many = "{count} llamadas sobre {name}"\n', ""),
+                       SPANISH.replace('one = "{The} {said} subió."', 'one = "{said} subió."'), SPANISH.replace('other = "{The} {said} subieron."', 'other = "{The} subieron."'),
+                       SPANISH.replace(', other = "{The} {said} subieron."', ""), SPANISH.replace('call = "El 78216 tuvo {counted} en octubre."\n', ""),
+                       SPANISH.replace('{ label = "Pelea" }', '{ label = "Pelea", tried = "Riña" }'),
+                       SPANISH.replace('{ label = "Pelea" }', '{ label = "Pelea", tried = ["Pelea"] }'),
+                       SPANISH.replace('{ label = "Pelea" }', '{ label = "Pelea", tried = [""] }')):
             self.assertNotEqual(broken, SPANISH)
             with self.assertRaises(ValueError):
                 Files(self, broken).load()
@@ -133,10 +153,10 @@ class ThePage(unittest.TestCase):
     def test_it_sets_each_name_beside_its_english_and_what_came_back(self):
         files = Files(self)
         spanish, english = files.load(), tomllib.loads(ENGLISH)["names"]
-        read = {"Pelea": {"en": "Fight", "read": "2026-12-05"}, "1 llamada por pelea": {"en": "1 call | for a fight", "read": "2026-12-05"}}
+        read = {"Pelea": {"en": "Fight", "read": "2026-12-05"}, "1 llamada sobre pelea": {"en": "1 call | for a fight", "read": "2026-12-05"}}
         page = names.page(spanish, english, read)
-        self.assertIn('| Fight | Pelea | "Fight" | 1 llamada por pelea | "1 call \\| for a fight" | El 78216 tuvo 11 llamadas por pelea en octubre. | not read yet |', page)
-        self.assertIn("| Drugs | Drogas | not read yet | La mayor parte del aumento corresponde a delitos de drogas. | not read yet |", page)
+        self.assertIn('| Fight | Pelea | "Fight" | 1 llamada sobre pelea | "1 call \\| for a fight" | El 78216 tuvo 11 llamadas sobre pelea en octubre. | not read yet |', page)
+        self.assertIn("| Drugs | Drogas | not read yet | Los delitos de drogas subieron. | not read yet |", page)
         self.assertIn("2 types of offense and 3 kinds of call.", page)
         self.assertIn("2 of the 13 Spanish texts here have been read back.", page)
         self.assertIn("**A draft, not approved.**", page)
@@ -162,6 +182,7 @@ class TheNamesThemselves(unittest.TestCase):
         for group, city, english, name in self.pairs:
             text = self.every_text(group, name)
             self.assertEqual("violaci" in text, "rape" in english.casefold(), english)        # never a law or an order that is broken
+            self.assertEqual(text.count("violaci"), text.count("violación sexual"), english)   # and never without "sexual" beside it
             if "violation" in english.casefold():
                 self.assertTrue("infracci" in text or "incumplimiento" in text, english)
 
@@ -191,10 +212,10 @@ class TheNamesThemselves(unittest.TestCase):
 
     def test_a_sensitive_word_is_not_softened(self):
         calls = self.spanish["names"]["calls"]
-        self.assertEqual(calls["Rape"]["label"], "Violación")
+        self.assertEqual(calls["Rape"]["label"], "Violación sexual")       # both words: "violación" alone read back as "a violation"
         self.assertEqual(calls["Suicide"]["label"], "Suicidio")
         self.assertEqual(calls["DOA"]["label"], "Muerte")
-        self.assertEqual(names.counted(self.spanish, calls["Rape"], 11), "11 llamadas que reportan una violación")
+        self.assertEqual(names.counted(self.spanish, calls["Rape"], 11), "11 llamadas que reportan una violación sexual")
         self.assertEqual(names.counted(self.spanish, calls["Sexual Offense-Child"], 1), "1 llamada que reporta un delito sexual contra un menor")
 
     def test_a_count_says_llamada_for_one_and_llamadas_for_more(self):
@@ -208,11 +229,8 @@ class TheNamesThemselves(unittest.TestCase):
             first = names.said(name).split()[0]
             self.assertEqual(bool(name.get("plural")), first.endswith("s"), city)
             self.assertEqual(bool(name.get("feminine")), first.endswith(("ión", "iones", "a", "dad")), city)
-            self.assertLessEqual(set(name), {"label", "said", "plural", "feminine"}, city)
+            self.assertLessEqual(set(name), {"label", "said", "plural", "feminine", "tried"}, city)
 
-    def test_the_readings_copy_holds_nothing_but_the_glossarys_texts_and_the_names(self):
-        held = readback.load(glossary.READINGS)
-        self.assertLessEqual(set(held), set(glossary.spanish(glossary.load())) | set(names.spanish_texts(self.spanish)))
 
 
 if __name__ == "__main__":

@@ -54,14 +54,26 @@ def load(path: Path | None = None, english: Path | None = None) -> dict:
     if "{name}" not in forms[0]["one"] or "{name}" not in forms[0]["many"]:
         raise ValueError(f"{path}: the form every name shares has no place for the name")
     frames = spanish.get("readback", {})
-    if "{said}" not in frames.get("offense", "") or "{counted}" not in frames.get("call", ""):
-        raise ValueError(f"{path}: the two sentences a name is read back in are missing")
+    offense = frames.get("offense")
+    if not (isinstance(offense, dict) and set(offense) == {"one", "other"} and all("{The}" in text and "{said}" in text for text in offense.values())) \
+            or "{counted}" not in frames.get("call", ""):
+        raise ValueError(f"{path}: the sentences a name is read back in are missing")
+    for group in ("offenses", "calls"):
+        for city, name in names[group].items():
+            tried = name.get("tried", [])
+            if not (isinstance(tried, list) and all(isinstance(text, str) and text.strip() for text in tried)) or name["label"] in tried:
+                raise ValueError(f"{path}: what was tried for {city!r} is not a list of other Spanish texts")
     return spanish
 
 
 def said(name: dict) -> str:
     """A name inside a sentence: its own form for that, or its label with a small first letter."""
     return name.get("said", name["label"][0].lower() + name["label"][1:])
+
+
+def the(name: dict) -> str:
+    """The article an offense's name takes inside a sentence: el, la, los or las."""
+    return {(False, False): "el", (True, False): "la", (False, True): "los", (True, True): "las"}[bool(name.get("feminine")), bool(name.get("plural"))]
 
 
 def counted(spanish: dict, name: dict, count: int) -> str:
@@ -73,13 +85,15 @@ def counted(spanish: dict, name: dict, count: int) -> str:
 def readings_of(spanish: dict, group: str, name: dict) -> list[str]:
     """The Spanish texts one name is read back as: its label, and the name in its place."""
     if group == "offenses":
-        return [name["label"], spanish["readback"]["offense"].format(said=said(name))]
+        sentence = spanish["readback"]["offense"]["other" if name.get("plural") else "one"]
+        return [name["label"], sentence.format(The=the(name).capitalize(), said=said(name))]
     return [name["label"], counted(spanish, name, ONE), spanish["readback"]["call"].format(counted=counted(spanish, name, MANY))]
 
 
 def spanish_texts(spanish: dict) -> list[str]:
-    """Every Spanish text the names are read back as, once, in the file's order."""
-    found = [text for group in ("offenses", "calls") for name in spanish["names"][group].values() for text in readings_of(spanish, group, name)]
+    """Every Spanish text the names are read back as, once, in the file's order, with what was tried for a name and dropped."""
+    found = [text for group in ("offenses", "calls") for name in spanish["names"][group].values()
+             for text in (*readings_of(spanish, group, name), *name.get("tried", []))]
     return list(dict.fromkeys(found))
 
 
@@ -121,6 +135,12 @@ def page(spanish: dict, english: dict, read: dict) -> str:
         label, one, sentence = readings_of(spanish, "calls", name)
         lines += [f"| {cell(english['calls'][city]['label'])} | {cell(label)} | {back(label, read)} | {cell(one)} | {back(one, read)} | "
                   f"{cell(sentence)} | {back(sentence, read)} |"]
+    reworked = [(english[group][city]["label"], text, name["label"]) for group in ("offenses", "calls")
+                for city, name in names[group].items() for text in name.get("tried", [])]
+    if reworked:
+        lines += ["", "## Reworked after reading back", "", "A name that did not come back meaning the same thing was changed. What was tried is kept here, "
+                  "with what it read back as.", "", "| English | Tried | Read back | Now |", "| --- | --- | --- | --- |"]
+        lines += [f"| {cell(label)} | {cell(text)} | {back(text, read)} | {cell(now)} |" for label, text, now in reworked]
     return "\n".join(lines) + "\n"
 
 

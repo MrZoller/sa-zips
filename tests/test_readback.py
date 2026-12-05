@@ -274,9 +274,11 @@ class ThePullRequestsCopy(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run()
 
-    def test_the_repositorys_own_copy_holds_nothing_the_glossary_does_not_say(self):
-        held, texts = readback.load(glossary.READINGS), set(glossary.spanish(glossary.load()))
-        self.assertLessEqual(set(held), texts)
+    def test_the_repositorys_own_copy_holds_nothing_the_glossary_and_the_names_do_not_say(self):
+        from sazips import names
+        held = readback.load(glossary.READINGS)
+        texts = set(glossary.spanish(glossary.load())) | set(names.spanish_texts(names.load()))
+        self.assertEqual(sorted(set(held) - texts)[:5], [])
 
 
 class TheCheck(unittest.TestCase):

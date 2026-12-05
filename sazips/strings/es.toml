@@ -7,20 +7,22 @@
 # written by `python -m sazips.names > docs/names-es.md`.
 #
 # A name keeps the city's own name as its key, as in en.toml. The city's names with no row there have none here.
-# A sensitive word is never softened. "Violación" is rape and nothing else: a law or an order that is broken is an
-# "infracción" or an "incumplimiento".
+# A sensitive word is never softened. Rape is "violación sexual", with both words: "violación" alone was read back as
+# "a violation". A law or an order that is broken is an "infracción" or an "incumplimiento", never a "violación".
+# `tried` on a name is Spanish that was tried and dropped after it was read back; the page lists it with its reading.
 
 approved = false
 
 [brief.kinds.counted]
-# How a count of a kind of call is said, for a name with no forms of its own: "11 llamadas por pelea".
-one = "{count} llamada por {name}"
-many = "{count} llamadas por {name}"
+# How a count of a kind of call is said, for a name with no forms of its own: "11 llamadas sobre pelea".
+# Not "por": "11 llamadas por persona sospechosa" also reads as 11 calls for each suspicious person.
+one = "{count} llamada sobre {name}"
+many = "{count} llamadas sobre {name}"
 
 [readback]
 # Sentences that only put a name in its place so that it is read back there. No page shows them.
-offense = "La mayor parte del aumento corresponde a {said}."
-call = "El 78216 tuvo {counted} en octubre."
+offense = { one = "{The} {said} estuvo por encima de su rango habitual en octubre.", other = "{The} {said} estuvieron por encima de su rango habitual en octubre." }
+call = "El código postal 78216 tuvo {counted} en octubre."
 
 # Types of offense. `said` is the name inside a sentence, where it is not the label in lower case. `feminine` and
 # `plural` say how a word beside the name must agree with it.
@@ -50,7 +52,7 @@ call = "El 78216 tuvo {counted} en octubre."
 "Gambling Offenses" = { label = "Juegos de azar", plural = true }
 "Sex Offenses, Nonforcible" = { label = "Delitos sexuales sin fuerza", plural = true }
 
-# Kinds of call. `counted` is how a count reads where "llamadas por" and the name would not.
+# Kinds of call. `counted` is how a count reads where "llamadas sobre" and the name would not.
 [names.calls]
 "911 Hang Up" = { label = "Llamada colgada al 911", counted = { one = "{count} llamada colgada al 911", many = "{count} llamadas colgadas al 911" } }
 "ALARMS" = { label = "Alarma" }
@@ -58,21 +60,21 @@ call = "El 78216 tuvo {counted} en octubre."
 "ALARMS FIRE" = { label = "Alarma de incendio" }
 "AOA INSPECTION" = { label = "Inspección del área de operaciones aéreas" }
 "ARSON RESPONSE" = { label = "Respuesta a incendio provocado" }
-"ASSIST EMS" = { label = "Asistencia a EMS" }
-"ASSIST LEO" = { label = "Asistencia a fuerzas del orden" }
-"ASSIST OUTSIDE AGENCY" = { label = "Asistencia a una agencia externa" }
+"ASSIST EMS" = { label = "Ayuda a EMS" }
+"ASSIST LEO" = { label = "Ayuda a fuerzas del orden" }
+"ASSIST OUTSIDE AGENCY" = { label = "Ayuda a una agencia externa", tried = ["El 78216 tuvo 11 llamadas por asistencia a una agencia externa en octubre."] }
 "Abandoned Vehicle" = { label = "Vehículo abandonado" }
-"Accident Major" = { label = "Choque grave" }
-"Accident Major Officer" = { label = "Choque grave con un oficial involucrado" }
-"Accident Minor" = { label = "Choque leve" }
-"Accident Minor Officer" = { label = "Choque leve con un oficial involucrado" }
-"Accident Private Property" = { label = "Choque en propiedad privada" }
+"Accident Major" = { label = "Choque vehicular grave", tried = ["Choque grave"] }
+"Accident Major Officer" = { label = "Choque vehicular grave con un oficial involucrado" }
+"Accident Minor" = { label = "Choque vehicular leve", tried = ["Choque leve"] }
+"Accident Minor Officer" = { label = "Choque vehicular leve con un oficial involucrado" }
+"Accident Private Property" = { label = "Choque vehicular en propiedad privada", tried = ["Choque en propiedad privada"] }
 "Animal Bite" = { label = "Mordedura de animal" }
 "Animal Bite in Progress" = { label = "Mordedura de animal en curso" }
 "Animal Related" = { label = "Asuntos de animales" }
 "Assault" = { label = "Agresión" }
 "Assault In Progress" = { label = "Agresión en curso" }
-"Assist the Public" = { label = "Asistencia al público" }
+"Assist the Public" = { label = "Ayuda al público", tried = ["Asistencia al público"] }
 "Automatic Crash Alert" = { label = "Alerta automática de choque" }
 "Burglary" = { label = "Robo con allanamiento" }
 "Burglary (In Progress)" = { label = "Robo con allanamiento en curso" }
@@ -141,21 +143,21 @@ call = "El 78216 tuvo {counted} en octubre."
 "Missing Person/Runaway" = { label = "Persona desaparecida o fugada de casa" }
 "Move to Another Location" = { label = "Traslado a otro lugar" }
 "Narcotic Laws" = { label = "Drogas" }
-"Officer EMS In Trouble in Pro" = { label = "Oficial o EMS en peligro en curso" }
-"Officer In Trouble In Progres" = { label = "Oficial en peligro en curso" }
+"Officer EMS In Trouble in Pro" = { label = "Oficial o EMS en problemas en curso" }
+"Officer In Trouble In Progres" = { label = "Oficial en problemas en curso", tried = ["Oficial en peligro en curso"] }
 "On Site Activity" = { label = "Actividad en el lugar" }
 "Ordinance Violation" = { label = "Infracción de ordenanza" }
 "Overdose" = { label = "Sobredosis" }
 "Overdose In Progress" = { label = "Sobredosis en curso" }
 "PARKING INSPECTION" = { label = "Inspección de estacionamiento" }
 "Panhandler" = { label = "Mendicidad" }
-"Patrol By" = { label = "Paso de patrulla" }
+"Patrol By" = { label = "Ronda de patrulla", tried = ["Paso de patrulla"] }
 "Prisoner Transport" = { label = "Traslado de preso" }
 "Property Found" = { label = "Propiedad encontrada" }
 "Property Lost" = { label = "Propiedad perdida" }
 "Prowler" = { label = "Merodeador" }
-"Rape" = { label = "Violación", counted = { one = "{count} llamada que reporta una violación", many = "{count} llamadas que reportan una violación" } }
-"Rape In Progress" = { label = "Violación en curso", counted = { one = "{count} llamada que reporta una violación en curso", many = "{count} llamadas que reportan una violación en curso" } }
+"Rape" = { label = "Violación sexual", counted = { one = "{count} llamada que reporta una violación sexual", many = "{count} llamadas que reportan una violación sexual" }, tried = ["11 llamadas que reportan una violación"] }
+"Rape In Progress" = { label = "Violación sexual en curso", counted = { one = "{count} llamada que reporta una violación sexual en curso", many = "{count} llamadas que reportan una violación sexual en curso" } }
 "Recovered Stolen Property" = { label = "Propiedad robada recuperada" }
 "Robbery" = { label = "Robo con violencia" }
 "Robbery In Progress" = { label = "Robo con violencia en curso" }
@@ -190,7 +192,7 @@ call = "El 78216 tuvo {counted} en octubre."
 "Threats Bomb" = { label = "Amenaza de bomba" }
 "Threats Bomb In Progress" = { label = "Amenaza de bomba en curso" }
 "Traffic Related" = { label = "Asuntos de tránsito" }
-"Traffic Stop" = { label = "Parada de tránsito" }
+"Traffic Stop" = { label = "Detención de tránsito", tried = ["Parada de tránsito"] }
 "Traffic Violation" = { label = "Infracción de tránsito" }
 "Vice" = { label = "Vicio" }
 "Violation Sex Off Reg" = { label = "Infracción del registro de delincuentes sexuales" }
