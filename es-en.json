@@ -4647,6 +4647,14 @@
   "en": "One in three calls ended without a written report.",
   "read": "2026-12-05"
  },
+ "Uno de los tres códigos postales marcados estuvo alto junto con la ciudad.": {
+  "en": "One of the three marked postal codes was high along with the city.",
+  "read": "2026-12-05"
+ },
+ "Uno de los tres códigos postales marcados estuvo bajo junto con la ciudad.": {
+  "en": "One of the three marked postal codes was located along with the city.",
+  "read": "2026-12-05"
+ },
  "Vandalismo": {
   "en": "Vandalism",
   "read": "2026-12-05"
