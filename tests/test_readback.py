@@ -353,8 +353,15 @@ class TheGlossary(unittest.TestCase):
             self.assertIn("## Reworked after reading back", page)
             self.assertIn('| usual range | rango usual | "usual rank" | rango habitual | "usual range" |', page)
             self.assertIn('| usual range | rango normal | not read yet | rango habitual | "usual range" |', page)
-            self.assertIn("Every Spanish word here is approved by the owner.", glossary.page({**words, "approved": True}, read))
-            self.assertNotIn("draft", glossary.page({**words, "approved": True}, read))
+            self.assertIn("## Choices that are the owner's", page)
+            self.assertIn("| Proposed | comprobante |", page)
+            signed = glossary.page({**words, "approved": True, "approved_on": "2026-12-04"}, read)
+            self.assertIn("**Approved by the owner, 2026-12-04.**", signed)
+            self.assertIn("## The owner's choices", signed)
+            self.assertIn("| Chosen | comprobante |", signed)
+            self.assertIn("| Not chosen | recibo |", signed)
+            for word in ("draft", "Proposed", "| Other |", "Choices that are"):
+                self.assertNotIn(word, signed)
 
     def test_an_entry_missing_a_part_or_listed_twice_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -364,7 +371,9 @@ class TheGlossary(unittest.TestCase):
                            GLOSSARY.replace('term = "receipt"', 'term = "a term not listed"'),
                            GLOSSARY.replace('[[choice.other]]\nes = "recibo"\nuse = "Ver el recibo completo"\n', ""),
                            GLOSSARY.replace('es = "rango habitual"', 'es = "  "'), GLOSSARY + 'tried = "rango usual"\n', GLOSSARY + 'tried = "habitual"\n',
-                           GLOSSARY + 'tried = ["rango usual", ""]\n', GLOSSARY + 'tried = ["rango habitual"]\n'):
+                           GLOSSARY + 'tried = ["rango usual", ""]\n', GLOSSARY + 'tried = ["rango habitual"]\n',
+                           "approved = true\n" + GLOSSARY, 'approved = true\napproved_on = "December 4"\n' + GLOSSARY,
+                           'approved = true\napproved_on = "2026-02-31"\n' + GLOSSARY):
                 self.assertNotEqual(broken, GLOSSARY)
                 path.write_text(broken, encoding="utf-8")
                 with self.assertRaises(ValueError):

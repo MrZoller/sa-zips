@@ -445,7 +445,7 @@ The same three steps apply to every string added later. This is not a native rea
 
 - Every word on the site lives in one strings file per language. Summary sentences are filled from templates in each language, never machine-translated at build time.
 - Spanish pages are a site of their own at es.sazips.com, with the English site's addresses: es.sazips.com/78213/2026-10 is the Spanish of sazips.com/78213/2026-10. The owner's choice of December 4, 2026, over one site with the Spanish under /es/ ("A site of its own", below). A language link sits in the masthead strip of every page.
-- The fixed terms are settled first, in a glossary: usual range, unusually high, unusually low, above its usual range, below its usual range, offenses reported, and the category names. Each has one Spanish form, used everywhere. The glossary was drafted on December 4, 2026 and is not approved ("The glossary", below).
+- The fixed terms are settled first, in a glossary: usual range, unusually high, unusually low, above its usual range, below its usual range, offenses reported, and the category names. Each has one Spanish form, used everywhere. The glossary was written and approved on December 4, 2026 ("The glossary", below).
 - Sentences with numbers carry Spanish grammar in the template: singular and plural forms, and dates written the Spanish way, such as "31 de octubre de 2026".
 - Layouts leave slack, because Spanish runs longer than English.
 - Numbers keep U.S. formatting in both languages.
@@ -480,11 +480,25 @@ The owner chose the first: it costs nothing and moves nothing that is built. Its
 
 ### The glossary
 
-Drafted December 4, 2026. **Not approved:** every Spanish word in it is a proposal, and each is the owner's to approve.
+Written and approved on December 4, 2026. The owner chose among the ways offered for eight of its words, and approved the rest as written by merging it. A new or changed word is his to approve.
 
 - **Where it is.** The words are in `sazips/strings/glossary.toml`, and `python -m sazips.glossary` writes the page that lists them, `docs/glossary-es.md`, with what Google read each one back as. A test keeps the page in step with both.
 - **What it holds.** 67 terms in three groups: the fixed terms, the words every page leans on, and page names and labels. Each has the English, one Spanish form and the writer's own English for the Spanish, which is not an independent reading. Some have a sentence that uses the word, so that it is read back in its place and not only alone. A term whose Spanish was changed after it was read back keeps the form that was tried, and the page lists it with what it read as. A file that lists a term twice, or leaves a part out, is refused.
-- **Eight choices are the owner's,** each with the other ways to say it and what differs: how the reader is addressed ("usted" or "tú"), offenses reported, police calls, brief, receipt, too few to judge, flagged, and zip code. Until he chooses, the glossary says `approved = false` and its page says it is a draft.
+- **Eight choices were the owner's,** each offered with the other ways to say it, what differs, and what Google read each way back as. He took the way proposed for all eight:
+
+  | English | Chosen | Read back as | Not chosen |
+  | --- | --- | --- | --- |
+  | How the reader is addressed | usted | "you" | tú, which read back the same |
+  | offenses reported | delitos reportados | "reported crimes" | delitos denunciados |
+  | police calls | llamadas policiales | "police calls" | llamadas de servicio; llamadas a la policía |
+  | brief | resumen | "summary" | boletín; informe |
+  | receipt | comprobante | "voucher" alone, "receipt" in a sentence | recibo |
+  | too few to judge | demasiado pocos para evaluar | "too few to assess" | demasiado pocos para juzgar |
+  | flagged | marcado | "marked" | señalado |
+  | zip code | código postal | "zip code" | código ZIP |
+
+  The closest was "receipt". "Recibo" read back as "receipt" alone and in a sentence, where "comprobante" alone read back as "voucher". He kept "comprobante": it is a paper that proves something, and "recibo" is what a store hands over, or a bill.
+- **The glossary says whether it is approved,** and the day (`approved`, `approved_on`), and its page says so in its first line. A draft says it is a draft.
 - **How the words were picked.** Plain words a neighbor would use, as in English. The city's own Spanish where it has a word, because a reader meets the same words on the city's pages: its Spanish companion to its Police Response dashboard for January to April 2025 says "llamadas de servicio", "delitos reportados" and "reporte policial", and a city memo in Spanish of April 1, 2026 says "oficiales de SAPD" and uses "agentes" for federal agents. Each was read in part on December 4, 2026. No word that judges a place or alarms, and a test holds the proposed words to that.
 - **Not in it.** The 247 plain names for kinds of call and types of offense come next, and each is the owner's to approve as the English names were. So are the sentences, and the line that says a page is a translation.
 

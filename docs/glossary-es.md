@@ -1,6 +1,6 @@
 # Spanish glossary
 
-**A draft, not approved.** Every Spanish word here is a proposal, and each is the owner's to approve.
+**Approved by the owner, 2026-12-04.** He chose among the ways listed under "The owner's choices" and approved the rest as written. A new or changed word is his to approve.
 
 **Read back.** 111 of the 111 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
@@ -13,14 +13,14 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 - **One Spanish form for each fixed term, used everywhere.**
 - **No word that judges a place or alarms.** Not "peligroso", "seguro", "alerta" or "destacado", which is "stood out".
 
-## Choices that are the owner's
+## The owner's choices
 
 ### 1. How the reader is addressed
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | usted | "you" | Copie este resumen y haga su propia pregunta. | "Copy this summary and ask your own question." |
-| Other | tú | "you" | Copia este resumen y haz tu propia pregunta. | "Copy this summary and ask your own question." |
+| Chosen | usted | "you" | Copie este resumen y haga su propia pregunta. | "Copy this summary and ask your own question." |
+| Not chosen | tú | "you" | Copia este resumen y haz tu propia pregunta. | "Copy this summary and ask your own question." |
 
 "Usted" is the respectful form and the usual one for public information. "Tú" is warmer, and the city's own flyers use it. Few sentences address the reader at all, and a button is a plain verb either way: "Copiar", "Compartir". English has one "you", so the two read back the same.
 
@@ -28,8 +28,8 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | delitos reportados | "reported crimes" | En octubre hubo 409 delitos reportados. | "In October, 409 crimes were reported." |
-| Other | delitos denunciados | "reported crimes" | En octubre hubo 409 delitos denunciados. | "In October there were 409 reported crimes." |
+| Chosen | delitos reportados | "reported crimes" | En octubre hubo 409 delitos reportados. | "In October, 409 crimes were reported." |
+| Not chosen | delitos denunciados | "reported crimes" | En octubre hubo 409 delitos denunciados. | "In October there were 409 reported crimes." |
 
 "Reportados" is the city's own word and the common one in Texas. "Denunciados" is the textbook word. It means reported by a victim, which is narrower than what the file counts.
 
@@ -37,9 +37,9 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | llamadas policiales | "police calls" | En octubre hubo 1,234 llamadas policiales. | "In October there were 1,234 police calls." |
-| Other | llamadas de servicio | "service calls" | En octubre hubo 1,234 llamadas de servicio. | "In October there were 1,234 service calls." |
-| Other | llamadas a la policía | "calls to the police" | En octubre hubo 1,234 llamadas a la policía. | "In October there were 1,234 calls to the police." |
+| Chosen | llamadas policiales | "police calls" | En octubre hubo 1,234 llamadas policiales. | "In October there were 1,234 police calls." |
+| Not chosen | llamadas de servicio | "service calls" | En octubre hubo 1,234 llamadas de servicio. | "In October there were 1,234 service calls." |
+| Not chosen | llamadas a la policía | "calls to the police" | En octubre hubo 1,234 llamadas a la policía. | "In October there were 1,234 calls to the police." |
 
 "Llamadas de servicio" is the city's term and is jargon, as "calls for service" is. "Llamadas a la policía" is the plainest, and is wrong for the calls officers start themselves. Running text says "llamadas" alone.
 
@@ -47,9 +47,9 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | resumen | "summary" | Compartir este resumen | "Share this summary" |
-| Other | boletín | "bulletin" | Compartir este boletín | "Share this newsletter" |
-| Other | informe | "report" | Compartir este informe | "Share this report" |
+| Chosen | resumen | "summary" | Compartir este resumen | "Share this summary" |
+| Not chosen | boletín | "bulletin" | Compartir este boletín | "Share this newsletter" |
+| Not chosen | informe | "report" | Compartir este informe | "Share this report" |
 
 "Informe" and "reporte" are also what a police report is called. "Boletín" fits a monthly paper and can sound like an official notice.
 
@@ -57,8 +57,8 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | comprobante | "voucher" | Ver el comprobante completo | "View full receipt" |
-| Other | recibo | "receipt" | Ver el recibo completo | "View full receipt" |
+| Chosen | comprobante | "voucher" | Ver el comprobante completo | "View full receipt" |
+| Not chosen | recibo | "receipt" | Ver el recibo completo | "View full receipt" |
 
 "Recibo" is what a store hands over, and the English sense of showing the receipts does not carry. "Comprobante" is a paper that proves something.
 
@@ -66,8 +66,8 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | demasiado pocos para evaluar | "too few to assess" | Delitos reportados: demasiado pocos para evaluar. | "Crimes reported: too few to assess." |
-| Other | demasiado pocos para juzgar | "too few to judge" | Delitos reportados: demasiado pocos para juzgar. | "Reported crimes: too few to judge." |
+| Chosen | demasiado pocos para evaluar | "too few to assess" | Delitos reportados: demasiado pocos para evaluar. | "Crimes reported: too few to assess." |
+| Not chosen | demasiado pocos para juzgar | "too few to judge" | Delitos reportados: demasiado pocos para juzgar. | "Reported crimes: too few to judge." |
 
 "Juzgar" is also what a court does, and on a page about police it can read as judging people.
 
@@ -75,8 +75,8 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | marcado | "marked" | Este código postal ya no está marcado. | "This postal code is no longer marked." |
-| Other | señalado | "indicated" | Este código postal ya no está señalado. | "This postal code is no longer listed." |
+| Chosen | marcado | "marked" | Este código postal ya no está marcado. | "This postal code is no longer marked." |
+| Not chosen | señalado | "indicated" | Este código postal ya no está señalado. | "This postal code is no longer listed." |
 
 "Señalado" can mean singled out or accused.
 
@@ -84,8 +84,8 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | código postal | "zip code" | Buscar un código postal | "Search for a postal code" |
-| Other | código ZIP | "ZIP code" | Buscar un código ZIP | "Search for a ZIP code" |
+| Chosen | código postal | "zip code" | Buscar un código postal | "Search for a postal code" |
+| Not chosen | código ZIP | "ZIP code" | Buscar un código ZIP | "Search for a ZIP code" |
 
 "Código ZIP" is the Postal Service's own Spanish and is shorter. "Código postal" is understood by every reader, wherever they learned Spanish. The site's name stays SA Zips.
 

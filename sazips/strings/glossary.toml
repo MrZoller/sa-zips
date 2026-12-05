@@ -1,7 +1,7 @@
 # The Spanish glossary: the fixed terms and the words every page leans on, each with one Spanish form.
 #
-# The Spanish site's sentences are written from these words. Every Spanish word here is a proposal until the
-# owner approves it, and a new or changed one is the owner's to approve. `python -m sazips.glossary` writes
+# The Spanish site's sentences are written from these words. Every Spanish word here is the owner's to approve:
+# `approved` says whether he has, and `approved_on` the day. A new or changed word is his to approve again. `python -m sazips.glossary` writes
 # docs/glossary-es.md from this file, with what Google read each Spanish text back as.
 #
 # en      the English, as the site says it
@@ -11,7 +11,8 @@
 # tried   Spanish forms that were tried and dropped because they did not come back meaning the same thing
 # other   another way to say it, with its own `use`: read back too, so the two can be set side by side
 
-approved = false
+approved = true
+approved_on = "2026-12-04"
 
 [page]
 picked = [
@@ -37,6 +38,7 @@ later = [
 ]
 
 # The choices that are the owner's: two or more ways that differ in what they say or how they sound.
+# `es` is the way proposed, and once the glossary is approved, the way he chose.
 
 [[choice]]
 en = "How the reader is addressed"

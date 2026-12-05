@@ -6,13 +6,14 @@ The words are in `sazips/strings/glossary.toml`: the fixed terms and the words e
 Spanish form, and the choices that are the owner's. The readings are in `sazips/strings/readback.json`, which
 `sazips.readback` holds to the record Google's answers are kept in. This module lays the two out and words nothing:
 a test keeps docs/glossary-es.md in step with both files. Every Spanish word in the glossary is the owner's to
-approve, and until `approved` is true there the page says it is a draft.
+approve: until `approved` is true there the page says it is a draft, and after that it gives the day he approved it.
 
 The standard library only.
 """
 
 from __future__ import annotations
 
+import datetime
 import json
 import sys
 import tomllib
@@ -47,6 +48,12 @@ def load(path: Path = GLOSSARY) -> dict:
     for choice in found.get("choice", []):
         if "term" in choice and choice["term"] not in seen:
             raise ValueError(f"{path}: the choice for {choice['en']!r} names a term the glossary does not list")
+    if found.get("approved"):
+        day = found.get("approved_on")
+        try:
+            datetime.date.fromisoformat(day)
+        except (TypeError, ValueError):
+            raise ValueError(f"{path}: an approved glossary gives the day it was approved, as approved_on") from None
     return found
 
 
@@ -92,7 +99,9 @@ def page(glossary: dict, read: dict) -> str:
     done = [text for text in texts if text in read]
     days = sorted({read[text]["read"] for text in done})
     lines = ["# Spanish glossary", ""]
-    lines += ["Every Spanish word here is approved by the owner." if glossary.get("approved") else
+    approved = bool(glossary.get("approved"))
+    lines += [f"**Approved by the owner, {glossary['approved_on']}.** He chose among the ways listed under \"The owner's choices\" and approved "
+              "the rest as written. A new or changed word is his to approve." if approved else
               "**A draft, not approved.** Every Spanish word here is a proposal, and each is the owner's to approve.", ""]
     if not done:
         lines += [f"**Not read back yet.** None of the {len(texts)} Spanish texts here has been read back into English by a second "
@@ -108,10 +117,10 @@ def page(glossary: dict, read: dict) -> str:
 
     lines += ["## How the words were picked", ""] + [f"- {item}" for item in glossary["page"]["picked"]] + [""]
 
-    lines += ["## Choices that are the owner's", ""]
+    lines += ["## The owner's choices" if approved else "## Choices that are the owner's", ""]
     for number, choice in enumerate(glossary.get("choice", []), 1):
         lines += [f"### {number}. {choice['en']}", "", "| | Spanish | Read back | In a sentence | Read back |", "| --- | --- | --- | --- | --- |"]
-        for label, way in [("Proposed", choice)] + [("Other", other) for other in choice["other"]]:
+        for label, way in [("Chosen" if approved else "Proposed", choice)] + [("Not chosen" if approved else "Other", other) for other in choice["other"]]:
             lines += [f"| {label} | {cell(way['es'])} | {back(way['es'], read)} | {cell(way['use'])} | {back(way['use'], read)} |"]
         lines += ["", choice["differs"], ""]
     lines += [glossary["page"]["follows"], ""]
