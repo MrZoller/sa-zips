@@ -175,12 +175,20 @@
   "en": "What was said",
   "read": "2026-12-05"
  },
+ "Qué se incluyó en el conteo": {
+  "en": "What was included in the count",
+  "read": "2026-12-05"
+ },
  "Qué tan actual es esto": {
   "en": "How current is this?",
   "read": "2026-12-05"
  },
  "Rango habitual de 310 a 398.": {
   "en": "Typical range of 310 to 398.",
+  "read": "2026-12-05"
+ },
+ "Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 29 de noviembre de 2026.": {
+  "en": "Records up to October 31, 2026, as obtained from the city's data files on November 29, 2026.",
   "read": "2026-12-05"
  },
  "Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de la ciudad el 29 de noviembre de 2026.": {
@@ -321,6 +329,10 @@
  },
  "llamadas policiales": {
   "en": "police calls",
+  "read": "2026-12-05"
+ },
+ "los archivos de datos de la ciudad": {
+  "en": "the city's data files",
   "read": "2026-12-05"
  },
  "los archivos de la ciudad": {
