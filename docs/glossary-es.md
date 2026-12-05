@@ -2,9 +2,9 @@
 
 **Approved by the owner, 2026-12-04.** He chose among the ways listed under "The owner's choices" and approved the rest as written. A new or changed word is his to approve.
 
-**Added since, and not approved:** 7 marked "proposed" below. Each is the owner's to approve.
+**Added since, and not approved:** 8 marked "proposed" below. Each is the owner's to approve.
 
-**Read back.** 157 of the 169 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 170 of the 175 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -133,18 +133,29 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | violencia familiar | "domestic violence" | 11 llamadas sobre violencia familiar | not read yet |
-| Other | violencia intrafamiliar | "domestic violence" | 11 llamadas sobre violencia intrafamiliar | not read yet |
-| Other | violencia doméstica | "domestic violence" | 11 llamadas sobre violencia doméstica | not read yet |
+| Proposed | violencia familiar | "domestic violence" | 11 llamadas sobre violencia familiar | "11 calls about domestic violence" |
+| Other | violencia intrafamiliar | "domestic violence" | 11 llamadas sobre violencia intrafamiliar | "11 calls about domestic violence" |
+| Other | violencia doméstica | "domestic violence" | 11 llamadas sobre violencia doméstica | "11 calls about domestic violence" |
 
 The Texas courts' glossary gives "violencia intrafamiliar". "Violencia familiar" is shorter and says the same. "Violencia doméstica" is the everyday phrase, and Texas law says "family", not "domestic".
 
-### 14. disturbance (proposed)
+### 14. rape (proposed)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | disturbio | "riot" | 11 llamadas sobre disturbio familiar | not read yet |
-| Other | altercado | not read yet | 11 llamadas sobre altercado familiar | not read yet |
+| Proposed | violación sexual | "sexual assault" | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" |
+| Other | violación | "rape" | 11 llamadas que reportan que una persona fue violada | not read yet |
+| Other | violación de una persona | not read yet | 11 llamadas que reportan la violación de una persona | not read yet |
+| Other | caso de violación | not read yet | 11 llamadas que reportan un caso de violación | not read yet |
+
+"Violación" alone is the everyday word for rape, and in a sentence it read back as "a violation", because it is also the word for breaking a rule. "Violación sexual" cannot be read that way.
+
+### 15. disturbance (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | disturbio | "riot" | 11 llamadas sobre disturbio familiar | "11 calls about family disturbance" |
+| Other | altercado | "altercation" | 11 llamadas sobre altercado familiar | "11 calls about a family altercation" |
 
 "Disturbio" is the word Spanish-language news in the United States uses for a disturbance call. Alone it can also mean unrest in the street, and it read back as "riot". "Altercado" is a quarrel between people, which is narrower: it leaves out noise.
 
@@ -246,18 +257,18 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | burglary | robo con allanamiento | stealing with breaking in | "burglary" |  |  |
 | vehicle theft | robo de vehículo | theft of a vehicle | "vehicle theft" |  |  |
 | family violence | violencia familiar | family violence | "domestic violence" |  |  |
-| rape | violación sexual | rape | not read yet | 11 llamadas que reportan una violación sexual | not read yet |
+| rape | violación sexual | rape | "sexual assault" | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" |
 | violation, of a law | infracción | infraction | "infringement" | Infracción de tránsito | "Traffic violation" |
 | violation, of an order | incumplimiento | failure to comply | "breach" | Incumplimiento de una orden de protección | "Violation of a protection order" |
 | in progress | en curso | under way | "in progress" | Robo con violencia en curso | "Robbery with violence in progress" |
 | gun | arma de fuego | firearm | "firearm" | Pelea con arma de fuego | "Fight with a firearm" |
 | knife | cuchillo | knife | "knife" |  |  |
 | disturbance | disturbio | disturbance | "riot" | Disturbio entre vecinos | "Disturbance between neighbors" |
-| crash | choque vehicular | vehicle crash | not read yet | Choque vehicular grave | not read yet |
+| crash | choque vehicular | vehicle crash | "vehicle collision" | Choque vehicular grave | "Serious vehicle collision" |
 | welfare check | verificación de bienestar | check of well-being | "welfare verification" |  |  |
 | child, in the name of an offense | menor | minor | "minor" | Delito sexual contra un menor | "Sexual offense against a minor" |
 | homeless | sin hogar | without a home | "homeless" | Campamento de personas sin hogar | "Homeless people camp" |
-| a call about | llamada sobre | call about | not read yet | 11 llamadas sobre pelea | not read yet |
+| a call about | llamada sobre | call about | "call about" | 11 llamadas sobre pelea | "11 calls about a fight" |
 | a call reporting | llamada que reporta | call that reports | "call that reports" |  |  |
 | related, as in animal related | asuntos de | matters of | "matters of" | Asuntos de animales | "Animal issues" |
 
@@ -271,9 +282,9 @@ A word that did not come back meaning the same thing was changed. What was tried
 | --- | --- | --- | --- | --- |
 | the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | "the city's data files" |
 | What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | "What was included in the count" |
-| rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | violación sexual | not read yet |
-| crash | Choque grave | "Severe shock" | choque vehicular | not read yet |
-| a call about | 11 llamadas por pelea | "11 calls per fight" | llamada sobre | not read yet |
+| rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | violación sexual | "sexual assault" |
+| crash | Choque grave | "Severe shock" | choque vehicular | "vehicle collision" |
+| a call about | 11 llamadas por pelea | "11 calls per fight" | llamada sobre | "call about" |
 
 ## What the Spanish sentences must carry
 

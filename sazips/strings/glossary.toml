@@ -193,6 +193,23 @@ use = "11 llamadas sobre violencia doméstica"
 
 [[choice]]
 open = true
+en = "rape"
+term = "rape"
+es = "violación sexual"
+use = "11 llamadas que reportan una violación sexual"
+differs = "\"Violación\" alone is the everyday word for rape, and in a sentence it read back as \"a violation\", because it is also the word for breaking a rule. \"Violación sexual\" cannot be read that way."
+[[choice.other]]
+es = "violación"
+use = "11 llamadas que reportan que una persona fue violada"
+[[choice.other]]
+es = "violación de una persona"
+use = "11 llamadas que reportan la violación de una persona"
+[[choice.other]]
+es = "caso de violación"
+use = "11 llamadas que reportan un caso de violación"
+
+[[choice]]
+open = true
 en = "disturbance"
 term = "disturbance"
 es = "disturbio"

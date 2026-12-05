@@ -24,31 +24,32 @@ many = "{count} llamadas sobre {name}"
 offense = { one = "{The} {said} estuvo por encima de su rango habitual en octubre.", other = "{The} {said} estuvieron por encima de su rango habitual en octubre." }
 call = "El código postal 78216 tuvo {counted} en octubre."
 
-# Types of offense. `said` is the name inside a sentence, where it is not the label in lower case. `feminine` and
-# `plural` say how a word beside the name must agree with it.
+# Types of offense. `said` is the name inside a sentence, where it is not the label in lower case: an offense that can
+# be counted is said in the plural there, "los sobornos", because "el soborno" reads as one bribe. `feminine` and
+# `plural` say how a word beside `said` must agree with it.
 [names.offenses]
-"Larceny/Theft Offenses" = { label = "Hurto" }
-"Assault Offenses" = { label = "Agresión", feminine = true }
+"Larceny/Theft Offenses" = { label = "Hurto", said = "hurtos", plural = true }
+"Assault Offenses" = { label = "Agresión", said = "agresiones", feminine = true, plural = true, tried = ["La agresión estuvo por encima de su rango habitual en octubre."] }
 "Destruction/Damage/Vandalism of Property" = { label = "Vandalismo" }
-"Motor Vehicle Theft" = { label = "Robo de vehículo" }
+"Motor Vehicle Theft" = { label = "Robo de vehículo", said = "robos de vehículo", plural = true }
 "Fraud Offenses" = { label = "Fraude" }
 "Drug/Narcotics Offenses" = { label = "Drogas", said = "delitos de drogas", plural = true }
-"Breaking & Entering" = { label = "Robo con allanamiento" }
+"Breaking & Entering" = { label = "Robo con allanamiento", said = "robos con allanamiento", plural = true }
 "Sex Offenses, Forcible" = { label = "Delitos sexuales con fuerza", plural = true }
 "Weapon Law Violations" = { label = "Infracciones de armas", feminine = true, plural = true }
-"Robbery" = { label = "Robo con violencia" }
+"Robbery" = { label = "Robo con violencia", said = "robos con violencia", plural = true }
 "Counterfeiting/Forgery" = { label = "Falsificación", feminine = true }
 "Pornography/Obscene Material" = { label = "Pornografía o material obsceno", feminine = true }
 "Stolen Property Offenses" = { label = "Propiedad robada", said = "delitos de propiedad robada", plural = true }
-"Embezzlement" = { label = "Desfalco" }
+"Embezzlement" = { label = "Desfalco", said = "desfalcos", plural = true }
 "Extortion/Blackmail" = { label = "Extorsión o chantaje", feminine = true }
 "Animal Cruelty" = { label = "Crueldad contra animales", feminine = true }
-"Homicide Offenses" = { label = "Homicidio" }
-"Kidnapping/Abduction" = { label = "Secuestro o rapto" }
-"Arson" = { label = "Incendio provocado" }
+"Homicide Offenses" = { label = "Homicidio", said = "homicidios", plural = true }
+"Kidnapping/Abduction" = { label = "Secuestro o rapto", said = "secuestros o raptos", plural = true }
+"Arson" = { label = "Incendio provocado", said = "incendios provocados", plural = true, tried = ["El incendio provocado estuvo por encima de su rango habitual en octubre."] }
 "Prostitution Offenses" = { label = "Prostitución", feminine = true }
 "Human Trafficking" = { label = "Trata de personas", feminine = true }
-"Bribery" = { label = "Soborno" }
+"Bribery" = { label = "Soborno", said = "sobornos", plural = true, tried = ["El soborno estuvo por encima de su rango habitual en octubre."] }
 "Gambling Offenses" = { label = "Juegos de azar", plural = true }
 "Sex Offenses, Nonforcible" = { label = "Delitos sexuales sin fuerza", plural = true }
 
@@ -198,8 +199,8 @@ call = "El código postal 78216 tuvo {counted} en octubre."
 "Violation Sex Off Reg" = { label = "Infracción del registro de delincuentes sexuales" }
 "Violation of Protective Order" = { label = "Incumplimiento de una orden de protección" }
 "Visitation Violation" = { label = "Incumplimiento del régimen de visitas" }
-"WEATHER RELATED" = { label = "Asuntos del clima" }
-"Wanted Person" = { label = "Persona buscada" }
+"WEATHER RELATED" = { label = "Asuntos del estado del tiempo", tried = ["Asuntos del clima"] }
+"Wanted Person" = { label = "Persona buscada por la policía", tried = ["1 llamada sobre persona buscada"] }
 "Weapons" = { label = "Armas" }
 "Welfare Check" = { label = "Verificación de bienestar" }
 "Wrong Way Driver" = { label = "Conductor en sentido contrario" }
