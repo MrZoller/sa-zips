@@ -1,4 +1,620 @@
 {
+ "1 llamada colgada al 911": {
+  "en": "1 911 call hung up",
+  "read": "2026-12-05"
+ },
+ "1 llamada de SAPD que no es de emergencia": {
+  "en": "1 non-emergency SAPD call",
+  "read": "2026-12-05"
+ },
+ "1 llamada de emergencia de SAPD": {
+  "en": "1 SAPD emergency call",
+  "read": "2026-12-05"
+ },
+ "1 llamada de información": {
+  "en": "1 information call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por DWI": {
+  "en": "1 call via DWI",
+  "read": "2026-12-05"
+ },
+ "1 llamada por SWAT": {
+  "en": "1 SWAT call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por actividad en el lugar": {
+  "en": "1 call per activity on site",
+  "read": "2026-12-05"
+ },
+ "1 llamada por agresión": {
+  "en": "1 call for assault",
+  "read": "2026-12-05"
+ },
+ "1 llamada por agresión en curso": {
+  "en": "1 call for assault in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por ahogamiento": {
+  "en": "1 drowning call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por alarma": {
+  "en": "1 call per alarm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por alarma antirrobo": {
+  "en": "1 call due to burglar alarm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por alarma de atraco en casa en curso": {
+  "en": "1 call for an ongoing home robbery alarm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por alarma de atraco en curso": {
+  "en": "1 call for robbery alarm in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por alarma de incendio": {
+  "en": "1 fire alarm call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por alarma en punto de control": {
+  "en": "1 alarm call at checkpoint",
+  "read": "2026-12-05"
+ },
+ "1 llamada por alerta automática de choque": {
+  "en": "1 call for automatic crash alert",
+  "read": "2026-12-05"
+ },
+ "1 llamada por amenaza de bomba": {
+  "en": "1 bomb threat call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por amenaza de bomba con un artefacto": {
+  "en": "1 bomb threat call involving an explosive device",
+  "read": "2026-12-05"
+ },
+ "1 llamada por amenaza de bomba en curso": {
+  "en": "1 call regarding an ongoing bomb threat",
+  "read": "2026-12-05"
+ },
+ "1 llamada por amenazas": {
+  "en": "1 call regarding threats",
+  "read": "2026-12-05"
+ },
+ "1 llamada por apuñalamiento o cortadura": {
+  "en": "1 call for stabbing or cutting",
+  "read": "2026-12-05"
+ },
+ "1 llamada por apuñalamiento o cortadura en curso": {
+  "en": "1 call for stabbing or cutting in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por armas": {
+  "en": "1 call for arms",
+  "read": "2026-12-05"
+ },
+ "1 llamada por asistencia a EMS": {
+  "en": "1 call for EMS assistance",
+  "read": "2026-12-05"
+ },
+ "1 llamada por asistencia a fuerzas del orden": {
+  "en": "1 call for assistance to law enforcement",
+  "read": "2026-12-05"
+ },
+ "1 llamada por asistencia a una agencia externa": {
+  "en": "1 call for assistance to an external agency",
+  "read": "2026-12-05"
+ },
+ "1 llamada por asistencia al público": {
+  "en": "1 call for public assistance",
+  "read": "2026-12-05"
+ },
+ "1 llamada por asuntos de animales": {
+  "en": "1 call regarding animal issues",
+  "read": "2026-12-05"
+ },
+ "1 llamada por asuntos de personas sin hogar": {
+  "en": "1 call regarding homelessness issues",
+  "read": "2026-12-05"
+ },
+ "1 llamada por asuntos de tránsito": {
+  "en": "1 call regarding traffic issues",
+  "read": "2026-12-05"
+ },
+ "1 llamada por asuntos del clima": {
+  "en": "1 call regarding weather issues",
+  "read": "2026-12-05"
+ },
+ "1 llamada por asuntos varios": {
+  "en": "1 call for miscellaneous matters",
+  "read": "2026-12-05"
+ },
+ "1 llamada por barrido con K-9": {
+  "en": "1 call per sweep with K-9",
+  "read": "2026-12-05"
+ },
+ "1 llamada por brecha de seguridad": {
+  "en": "1 call regarding a security breach",
+  "read": "2026-12-05"
+ },
+ "1 llamada por campamento de personas sin hogar": {
+  "en": "1 call regarding a homeless encampment",
+  "read": "2026-12-05"
+ },
+ "1 llamada por choque en propiedad privada": {
+  "en": "1 call regarding a collision on private property",
+  "read": "2026-12-05"
+ },
+ "1 llamada por choque grave": {
+  "en": "1 call for serious crash",
+  "read": "2026-12-05"
+ },
+ "1 llamada por choque grave con un oficial involucrado": {
+  "en": "1 call for serious crash with an officer involved",
+  "read": "2026-12-05"
+ },
+ "1 llamada por choque leve": {
+  "en": "1 call for minor collision",
+  "read": "2026-12-05"
+ },
+ "1 llamada por choque leve con un oficial involucrado": {
+  "en": "1 call for a minor collision with an officer involved",
+  "read": "2026-12-05"
+ },
+ "1 llamada por conducta lasciva": {
+  "en": "1 call for lewd conduct",
+  "read": "2026-12-05"
+ },
+ "1 llamada por conductor en sentido contrario": {
+  "en": "1 call per driver in the wrong direction",
+  "read": "2026-12-05"
+ },
+ "1 llamada por daños en propiedad ajena": {
+  "en": "1 call regarding damage to someone else's property",
+  "read": "2026-12-05"
+ },
+ "1 llamada por daños en propiedad ajena en curso": {
+  "en": "1 call for damage to someone else's property in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por depredador en internet": {
+  "en": "1 call about an internet predator",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disparos hechos o escuchados": {
+  "en": "1 call regarding shots fired or heard",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disparos recién ocurridos": {
+  "en": "1 call reporting recent gunshots",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio": {
+  "en": "1 disturbance call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio con arma de fuego": {
+  "en": "1 call for disturbance with firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio con cuchillo": {
+  "en": "1 call for disturbance with knife",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio de Servicios de Protección al Menor": {
+  "en": "1 disturbance call to Child Protective Services",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio de salud mental": {
+  "en": "1 call for mental health disturbance",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio entre vecinos": {
+  "en": "1 call regarding a disturbance between neighbors",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio entre vecinos con arma de fuego": {
+  "en": "1 call regarding a disturbance between neighbors involving a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio entre vecinos con cuchillo": {
+  "en": "1 call regarding a disturbance between neighbors involving a knife",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio familiar": {
+  "en": "1 call for family disturbance",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio familiar con arma de fuego": {
+  "en": "1 call for domestic disturbance involving a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por disturbio familiar con cuchillo": {
+  "en": "1 call for domestic disturbance involving a knife",
+  "read": "2026-12-05"
+ },
+ "1 llamada por drogas": {
+  "en": "1 drug call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por falsificación": {
+  "en": "1 call for forgery",
+  "read": "2026-12-05"
+ },
+ "1 llamada por falsificación en curso": {
+  "en": "1 call for ongoing forgery",
+  "read": "2026-12-05"
+ },
+ "1 llamada por fuegos artificiales": {
+  "en": "1 call for fireworks",
+  "read": "2026-12-05"
+ },
+ "1 llamada por grafiti en curso": {
+  "en": "1 graffiti call in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por hurto": {
+  "en": "1 call regarding theft",
+  "read": "2026-12-05"
+ },
+ "1 llamada por hurto en curso": {
+  "en": "1 call for theft in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por hurto en tienda": {
+  "en": "1 call regarding shoplifting",
+  "read": "2026-12-05"
+ },
+ "1 llamada por hurto en tienda en curso": {
+  "en": "1 call regarding shoplifting in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por incendio": {
+  "en": "1 fire call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por incendio de pasto": {
+  "en": "1 call for grass fire",
+  "read": "2026-12-05"
+ },
+ "1 llamada por incumplimiento de una orden de protección": {
+  "en": "1 call for non-compliance with a protection order",
+  "read": "2026-12-05"
+ },
+ "1 llamada por incumplimiento del régimen de visitas": {
+  "en": "1 call for non-compliance with the visitation schedule",
+  "read": "2026-12-05"
+ },
+ "1 llamada por infracción de la ley de alcohol": {
+  "en": "1 call for violation of alcohol law",
+  "read": "2026-12-05"
+ },
+ "1 llamada por infracción de ordenanza": {
+  "en": "1 call for ordinance violation",
+  "read": "2026-12-05"
+ },
+ "1 llamada por infracción de ordenanza C": {
+  "en": "1 call for violation of ordinance C",
+  "read": "2026-12-05"
+ },
+ "1 llamada por infracción de seguridad": {
+  "en": "1 call for security breach",
+  "read": "2026-12-05"
+ },
+ "1 llamada por infracción de tránsito": {
+  "en": "1 call for traffic violation",
+  "read": "2026-12-05"
+ },
+ "1 llamada por infracción del registro de delincuentes sexuales": {
+  "en": "1 call for violation of the sex offenders register",
+  "read": "2026-12-05"
+ },
+ "1 llamada por inspección aleatoria de identificación": {
+  "en": "1 call for random identification inspection",
+  "read": "2026-12-05"
+ },
+ "1 llamada por inspección de estacionamiento": {
+  "en": "1 call for parking inspection",
+  "read": "2026-12-05"
+ },
+ "1 llamada por inspección de la terminal": {
+  "en": "1 call for terminal inspection",
+  "read": "2026-12-05"
+ },
+ "1 llamada por inspección del perímetro": {
+  "en": "1 call for perimeter inspection",
+  "read": "2026-12-05"
+ },
+ "1 llamada por inspección del portón principal": {
+  "en": "1 call for main gate inspection",
+  "read": "2026-12-05"
+ },
+ "1 llamada por inspección del área de operaciones aéreas": {
+  "en": "1 call for inspection of the air operations area",
+  "read": "2026-12-05"
+ },
+ "1 llamada por inundación": {
+  "en": "1 call about flooding",
+  "read": "2026-12-05"
+ },
+ "1 llamada por mendicidad": {
+  "en": "1 call for begging",
+  "read": "2026-12-05"
+ },
+ "1 llamada por merodeador": {
+  "en": "1 call per prowler",
+  "read": "2026-12-05"
+ },
+ "1 llamada por mordedura de animal": {
+  "en": "1 call regarding an animal bite",
+  "read": "2026-12-05"
+ },
+ "1 llamada por mordedura de animal en curso": {
+  "en": "1 call for an animal bite in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por muerte": {
+  "en": "1 call for death",
+  "read": "2026-12-05"
+ },
+ "1 llamada por música a alto volumen": {
+  "en": "1 call over loud music",
+  "read": "2026-12-05"
+ },
+ "1 llamada por niño encerrado en un vehículo": {
+  "en": "1 call regarding a child locked in a vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada por oficial en peligro en curso": {
+  "en": "1 call per officer in ongoing danger",
+  "read": "2026-12-05"
+ },
+ "1 llamada por oficial o EMS en peligro en curso": {
+  "en": "1 call by officer or EMS in ongoing danger",
+  "read": "2026-12-05"
+ },
+ "1 llamada por parada de tránsito": {
+  "en": "1 call per transit stop",
+  "read": "2026-12-05"
+ },
+ "1 llamada por paso de patrulla": {
+  "en": "1 call per patrol pass",
+  "read": "2026-12-05"
+ },
+ "1 llamada por pelea": {
+  "en": "1 call per fight",
+  "read": "2026-12-05"
+ },
+ "1 llamada por pelea con arma de fuego": {
+  "en": "1 call regarding a fight involving a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por pelea con cuchillo": {
+  "en": "1 call about a knife fight",
+  "read": "2026-12-05"
+ },
+ "1 llamada por perro ladrando": {
+  "en": "1 call about a barking dog",
+  "read": "2026-12-05"
+ },
+ "1 llamada por persona buscada": {
+  "en": "1 call per person sought",
+  "read": "2026-12-05"
+ },
+ "1 llamada por persona desaparecida en peligro": {
+  "en": "1 call for a missing person in danger",
+  "read": "2026-12-05"
+ },
+ "1 llamada por persona desaparecida o fugada de casa": {
+  "en": "1 call for a missing or runaway person",
+  "read": "2026-12-05"
+ },
+ "1 llamada por persona ebria": {
+  "en": "1 call per drunk person",
+  "read": "2026-12-05"
+ },
+ "1 llamada por persona herida o enferma": {
+  "en": "1 call per injured or ill person",
+  "read": "2026-12-05"
+ },
+ "1 llamada por persona sospechosa": {
+  "en": "1 call per suspected person",
+  "read": "2026-12-05"
+ },
+ "1 llamada por persona sospechosa con arma de fuego": {
+  "en": "1 call per suspicious person with a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por persona sospechosa con cuchillo": {
+  "en": "1 call per suspicious person with a knife",
+  "read": "2026-12-05"
+ },
+ "1 llamada por plan contra el crimen de alta visibilidad": {
+  "en": "1 call per high-visibility crime plan",
+  "read": "2026-12-05"
+ },
+ "1 llamada por plan contra el crimen proactivo": {
+  "en": "1 call per proactive crime prevention plan",
+  "read": "2026-12-05"
+ },
+ "1 llamada por propiedad encontrada": {
+  "en": "1 call per property found",
+  "read": "2026-12-05"
+ },
+ "1 llamada por propiedad perdida": {
+  "en": "1 call regarding lost property",
+  "read": "2026-12-05"
+ },
+ "1 llamada por propiedad robada recuperada": {
+  "en": "1 call for recovered stolen property",
+  "read": "2026-12-05"
+ },
+ "1 llamada por rescate en inundación": {
+  "en": "1 call for flood rescue",
+  "read": "2026-12-05"
+ },
+ "1 llamada por respuesta a incendio provocado": {
+  "en": "1 call for arson response",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo al interior de un vehículo": {
+  "en": "1 call regarding theft from inside a vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo al interior de un vehículo en curso": {
+  "en": "1 call for theft from inside a vehicle in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo con allanamiento": {
+  "en": "1 call regarding a robbery with breaking and entering",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo con allanamiento en curso": {
+  "en": "1 call for robbery with break-in in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo con violencia": {
+  "en": "1 call for robbery with violence",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo con violencia a una persona": {
+  "en": "1 call regarding robbery with violence against a person",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo con violencia a una persona en curso": {
+  "en": "1 call for robbery with violence against a person in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo con violencia en curso": {
+  "en": "1 call for robbery with violence in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo de identidad": {
+  "en": "1 call regarding identity theft",
+  "read": "2026-12-05"
+ },
+ "1 llamada por robo de vehículo en curso": {
+  "en": "1 call for vehicle theft in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por salud mental de rutina": {
+  "en": "1 routine mental health call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por salud mental en curso": {
+  "en": "1 ongoing mental health call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por seguimiento del Equipo de Respuesta a Crisis": {
+  "en": "1 follow-up call from the Crisis Response Team",
+  "read": "2026-12-05"
+ },
+ "1 llamada por sobredosis": {
+  "en": "1 overdose call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por sobredosis en curso": {
+  "en": "1 call for an ongoing overdose",
+  "read": "2026-12-05"
+ },
+ "1 llamada por suicidio": {
+  "en": "1 suicide call",
+  "read": "2026-12-05"
+ },
+ "1 llamada por suicidio en curso": {
+  "en": "1 call regarding suicide in progress",
+  "read": "2026-12-05"
+ },
+ "1 llamada por tiroteo": {
+  "en": "1 call about a shooting",
+  "read": "2026-12-05"
+ },
+ "1 llamada por tiroteo en curso": {
+  "en": "1 call reporting an ongoing shooting",
+  "read": "2026-12-05"
+ },
+ "1 llamada por traslado a otro lugar": {
+  "en": "1 call for relocation to another location",
+  "read": "2026-12-05"
+ },
+ "1 llamada por traslado de preso": {
+  "en": "1 call regarding prisoner transfer",
+  "read": "2026-12-05"
+ },
+ "1 llamada por vehículo abandonado": {
+  "en": "1 call about an abandoned vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada por vehículo robado": {
+  "en": "1 call about stolen vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada por vehículo sospechoso": {
+  "en": "1 call regarding a suspicious vehicle",
+  "read": "2026-12-05"
+ },
+ "1 llamada por vehículo sospechoso con arma de fuego": {
+  "en": "1 call about a suspicious vehicle with a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por verificación de bienestar": {
+  "en": "1 call for well-being verification",
+  "read": "2026-12-05"
+ },
+ "1 llamada por verificación de bienestar de una persona sin hogar": {
+  "en": "1 call for welfare check of a homeless person",
+  "read": "2026-12-05"
+ },
+ "1 llamada por vicio": {
+  "en": "1 call due to vice",
+  "read": "2026-12-05"
+ },
+ "1 llamada por violencia familiar": {
+  "en": "1 call regarding domestic violence",
+  "read": "2026-12-05"
+ },
+ "1 llamada por violencia familiar con arma de fuego": {
+  "en": "1 call regarding domestic violence involving a firearm",
+  "read": "2026-12-05"
+ },
+ "1 llamada por violencia familiar con cuchillo": {
+  "en": "1 call regarding domestic violence involving a knife",
+  "read": "2026-12-05"
+ },
+ "1 llamada que reporta un delito sexual contra un menor": {
+  "en": "1 call reporting a sexual offense against a minor",
+  "read": "2026-12-05"
+ },
+ "1 llamada que reporta una violación": {
+  "en": "1 call reporting a violation",
+  "read": "2026-12-05"
+ },
+ "1 llamada que reporta una violación en curso": {
+  "en": "1 call reporting an ongoing violation",
+  "read": "2026-12-05"
+ },
+ "11 llamadas por pelea": {
+  "en": "11 calls per fight",
+  "read": "2026-12-05"
+ },
+ "11 llamadas por violencia doméstica": {
+  "en": "11 calls related to domestic violence",
+  "read": "2026-12-05"
+ },
+ "11 llamadas por violencia familiar": {
+  "en": "11 calls regarding domestic violence",
+  "read": "2026-12-05"
+ },
+ "11 llamadas por violencia intrafamiliar": {
+  "en": "11 calls regarding domestic violence",
+  "read": "2026-12-05"
+ },
+ "11 llamadas que reportan una violación": {
+  "en": "11 calls reporting a violation",
+  "read": "2026-12-05"
+ },
  "48 de 51 códigos postales tuvieron un octubre normal.": {
   "en": "48 out of 51 postal codes had a normal October.",
   "read": "2026-12-05"
@@ -15,12 +631,152 @@
   "en": "About",
   "read": "2026-12-05"
  },
+ "Actividad en el lugar": {
+  "en": "Activity on site",
+  "read": "2026-12-05"
+ },
+ "Agresión": {
+  "en": "Assault",
+  "read": "2026-12-05"
+ },
+ "Agresión en curso": {
+  "en": "Assault in progress",
+  "read": "2026-12-05"
+ },
+ "Ahogamiento": {
+  "en": "Drowning",
+  "read": "2026-12-05"
+ },
+ "Alarma": {
+  "en": "Alarm",
+  "read": "2026-12-05"
+ },
+ "Alarma antirrobo": {
+  "en": "Burglar alarm",
+  "read": "2026-12-05"
+ },
+ "Alarma de atraco en casa en curso": {
+  "en": "Home robbery alarm in progress",
+  "read": "2026-12-05"
+ },
+ "Alarma de atraco en curso": {
+  "en": "Robbery alarm in progress",
+  "read": "2026-12-05"
+ },
+ "Alarma de incendio": {
+  "en": "Fire alarm",
+  "read": "2026-12-05"
+ },
+ "Alarma en punto de control": {
+  "en": "Alarm at checkpoint",
+  "read": "2026-12-05"
+ },
+ "Alerta automática de choque": {
+  "en": "Automatic crash alert",
+  "read": "2026-12-05"
+ },
+ "Amenaza de bomba": {
+  "en": "Bomb threat",
+  "read": "2026-12-05"
+ },
+ "Amenaza de bomba con un artefacto": {
+  "en": "Bomb threat with a device",
+  "read": "2026-12-05"
+ },
+ "Amenaza de bomba en curso": {
+  "en": "Bomb threat in progress",
+  "read": "2026-12-05"
+ },
+ "Amenazas": {
+  "en": "Threats",
+  "read": "2026-12-05"
+ },
+ "Apuñalamiento o cortadura": {
+  "en": "Stabbing or cutting",
+  "read": "2026-12-05"
+ },
+ "Apuñalamiento o cortadura en curso": {
+  "en": "Stabbing or cutting in progress",
+  "read": "2026-12-05"
+ },
+ "Armas": {
+  "en": "Arms",
+  "read": "2026-12-05"
+ },
+ "Asistencia a EMS": {
+  "en": "EMS Assistance",
+  "read": "2026-12-05"
+ },
+ "Asistencia a fuerzas del orden": {
+  "en": "Assistance to law enforcement",
+  "read": "2026-12-05"
+ },
+ "Asistencia a una agencia externa": {
+  "en": "Assistance to an external agency",
+  "read": "2026-12-05"
+ },
+ "Asistencia al público": {
+  "en": "Public assistance",
+  "read": "2026-12-05"
+ },
+ "Asuntos de animales": {
+  "en": "Animal issues",
+  "read": "2026-12-05"
+ },
+ "Asuntos de personas sin hogar": {
+  "en": "Homelessness issues",
+  "read": "2026-12-05"
+ },
+ "Asuntos de tránsito": {
+  "en": "Traffic issues",
+  "read": "2026-12-05"
+ },
+ "Asuntos del clima": {
+  "en": "Climate issues",
+  "read": "2026-12-05"
+ },
+ "Asuntos varios": {
+  "en": "Miscellaneous matters",
+  "read": "2026-12-05"
+ },
+ "Barrido con K-9": {
+  "en": "K-9 sweep",
+  "read": "2026-12-05"
+ },
+ "Brecha de seguridad": {
+  "en": "Security breach",
+  "read": "2026-12-05"
+ },
  "Buscar un código ZIP": {
   "en": "Search for a ZIP code",
   "read": "2026-12-05"
  },
  "Buscar un código postal": {
   "en": "Search for a postal code",
+  "read": "2026-12-05"
+ },
+ "Campamento de personas sin hogar": {
+  "en": "Homeless people camp",
+  "read": "2026-12-05"
+ },
+ "Choque en propiedad privada": {
+  "en": "Clash on private property",
+  "read": "2026-12-05"
+ },
+ "Choque grave": {
+  "en": "Severe shock",
+  "read": "2026-12-05"
+ },
+ "Choque grave con un oficial involucrado": {
+  "en": "Serious crash with an officer involved",
+  "read": "2026-12-05"
+ },
+ "Choque leve": {
+  "en": "Mild shock",
+  "read": "2026-12-05"
+ },
+ "Choque leve con un oficial involucrado": {
+  "en": "Minor collision with an officer involved",
   "read": "2026-12-05"
  },
  "Compartir": {
@@ -39,6 +795,14 @@
   "en": "Share this summary",
   "read": "2026-12-05"
  },
+ "Conducta lasciva": {
+  "en": "Lewd behavior",
+  "read": "2026-12-05"
+ },
+ "Conductor en sentido contrario": {
+  "en": "Driver going the wrong way",
+  "read": "2026-12-05"
+ },
  "Copia este resumen y haz tu propia pregunta.": {
   "en": "Copy this summary and ask your own question.",
   "read": "2026-12-05"
@@ -55,12 +819,32 @@
   "en": "Corrections",
   "read": "2026-12-05"
  },
+ "Crueldad contra animales": {
+  "en": "Animal cruelty",
+  "read": "2026-12-05"
+ },
  "Cómo leer esto": {
   "en": "How to read this",
   "read": "2026-12-05"
  },
  "Cómo lo sabemos": {
   "en": "How do we know?",
+  "read": "2026-12-05"
+ },
+ "DWI": {
+  "en": "DWI",
+  "read": "2026-12-05"
+ },
+ "Daños en propiedad ajena": {
+  "en": "Damage to other people's property",
+  "read": "2026-12-05"
+ },
+ "Daños en propiedad ajena en curso": {
+  "en": "Damage to third-party property in progress",
+  "read": "2026-12-05"
+ },
+ "Delito sexual contra un menor": {
+  "en": "Sexual offense against a minor",
   "read": "2026-12-05"
  },
  "Delitos reportados": {
@@ -73,6 +857,674 @@
  },
  "Delitos reportados: demasiado pocos para juzgar.": {
   "en": "Reported crimes: too few to judge.",
+  "read": "2026-12-05"
+ },
+ "Delitos sexuales con fuerza": {
+  "en": "Sexual offenses with force",
+  "read": "2026-12-05"
+ },
+ "Delitos sexuales sin fuerza": {
+  "en": "Sexual offenses without force",
+  "read": "2026-12-05"
+ },
+ "Depredador en internet": {
+  "en": "Internet predator",
+  "read": "2026-12-05"
+ },
+ "Desfalco": {
+  "en": "Embezzlement",
+  "read": "2026-12-05"
+ },
+ "Disparos hechos o escuchados": {
+  "en": "Shots fired or heard",
+  "read": "2026-12-05"
+ },
+ "Disparos, recién ocurridos": {
+  "en": "Shots fired, recently occurred",
+  "read": "2026-12-05"
+ },
+ "Disturbio": {
+  "en": "Riot",
+  "read": "2026-12-05"
+ },
+ "Disturbio con arma de fuego": {
+  "en": "Disturbance involving a firearm",
+  "read": "2026-12-05"
+ },
+ "Disturbio con cuchillo": {
+  "en": "Knife riot",
+  "read": "2026-12-05"
+ },
+ "Disturbio de salud mental": {
+  "en": "Mental health disturbance",
+  "read": "2026-12-05"
+ },
+ "Disturbio entre vecinos": {
+  "en": "Disturbance between neighbors",
+  "read": "2026-12-05"
+ },
+ "Disturbio entre vecinos con arma de fuego": {
+  "en": "Disturbance between neighbors involving a firearm",
+  "read": "2026-12-05"
+ },
+ "Disturbio entre vecinos con cuchillo": {
+  "en": "Disturbance between neighbors involving a knife",
+  "read": "2026-12-05"
+ },
+ "Disturbio familiar": {
+  "en": "Family disturbance",
+  "read": "2026-12-05"
+ },
+ "Disturbio familiar con arma de fuego": {
+  "en": "Domestic disturbance involving a firearm",
+  "read": "2026-12-05"
+ },
+ "Disturbio familiar con cuchillo": {
+  "en": "Family disturbance involving a knife",
+  "read": "2026-12-05"
+ },
+ "Disturbio, Servicios de Protección al Menor": {
+  "en": "Disturbance, Child Protection Services",
+  "read": "2026-12-05"
+ },
+ "Drogas": {
+  "en": "Drugs",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas colgadas al 911 en octubre.": {
+  "en": "The 78216 had 11 hung-up calls to 911 in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas de SAPD que no son de emergencia en octubre.": {
+  "en": "78216 had 11 non-emergency SAPD calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas de emergencia de SAPD en octubre.": {
+  "en": "78216 had 11 SAPD emergency calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas de información en octubre.": {
+  "en": "The 78216 number had 11 information calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por DWI en octubre.": {
+  "en": "The 78216 had 11 DWI calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por SWAT en octubre.": {
+  "en": "The 78216 had 11 SWAT calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por actividad en el lugar en octubre.": {
+  "en": "The 78216 had 11 calls for activity on site in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por agresión en curso en octubre.": {
+  "en": "The 78216 had 11 calls for ongoing assault in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por agresión en octubre.": {
+  "en": "The 78216 had 11 assault calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por ahogamiento en octubre.": {
+  "en": "The 78216 had 11 drowning calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por alarma antirrobo en octubre.": {
+  "en": "The 78216 had 11 calls for burglar alarms in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por alarma de atraco en casa en curso en octubre.": {
+  "en": "The 78216 had 11 calls for an ongoing home robbery alarm in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por alarma de atraco en curso en octubre.": {
+  "en": "The 78216 had 11 calls for robbery alarms in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por alarma de incendio en octubre.": {
+  "en": "The 78216 had 11 fire alarm calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por alarma en octubre.": {
+  "en": "The 78216 had 11 alarm calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por alarma en punto de control en octubre.": {
+  "en": "The 78216 had 11 checkpoint alarm calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por alerta automática de choque en octubre.": {
+  "en": "The 78216 had 11 calls for automatic crash alert in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por amenaza de bomba con un artefacto en octubre.": {
+  "en": "The 78216 had 11 bomb threat calls with an artifact in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por amenaza de bomba en curso en octubre.": {
+  "en": "The 78216 had 11 calls for ongoing bomb threats in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por amenaza de bomba en octubre.": {
+  "en": "The 78216 had 11 bomb threat calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por amenazas en octubre.": {
+  "en": "The 78216 number received 11 calls regarding threats in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por apuñalamiento o cortadura en curso en octubre.": {
+  "en": "The 78216 had 11 calls for ongoing stabbing or cutting in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por apuñalamiento o cortadura en octubre.": {
+  "en": "The 78216 had 11 calls for stabbing or cutting in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por armas en octubre.": {
+  "en": "The 78216 had 11 calls about weapons in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por asistencia a EMS en octubre.": {
+  "en": "The 78216 had 11 calls for EMS assistance in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por asistencia a fuerzas del orden en octubre.": {
+  "en": "The 78216 had 11 calls for assistance to law enforcement in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por asistencia a una agencia externa en octubre.": {
+  "en": "The 78216 had 11 calls for assistance from an external agency in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por asistencia al público en octubre.": {
+  "en": "The 78216 had 11 calls for public assistance in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por asuntos de animales en octubre.": {
+  "en": "The 78216 had 11 calls regarding animal issues in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por asuntos de personas sin hogar en octubre.": {
+  "en": "78216 had 11 calls regarding homelessness issues in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por asuntos de tránsito en octubre.": {
+  "en": "The 78216 had 11 calls for traffic-related matters in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por asuntos del clima en octubre.": {
+  "en": "78216 had 11 calls related to weather issues in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por asuntos varios en octubre.": {
+  "en": "The 78216 had 11 calls for various matters in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por barrido con K-9 en octubre.": {
+  "en": "78216 had 11 calls per sweep with K-9 in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por brecha de seguridad en octubre.": {
+  "en": "The 78216 number had 11 calls regarding a security breach in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por campamento de personas sin hogar en octubre.": {
+  "en": "78216 had 11 calls about homeless encampments in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por choque en propiedad privada en octubre.": {
+  "en": "The 78216 had 11 calls for collisions on private property in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por choque grave con un oficial involucrado en octubre.": {
+  "en": "78216 had 11 calls for serious crashes with an officer involved in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por choque grave en octubre.": {
+  "en": "The 78216 had 11 calls for serious crashes in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por choque leve con un oficial involucrado en octubre.": {
+  "en": "The 78216 had 11 calls for minor collisions with an officer involved in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por choque leve en octubre.": {
+  "en": "The 78216 had 11 calls for minor collisions in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por conducta lasciva en octubre.": {
+  "en": "The 78216 had 11 calls for lewd conduct in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por conductor en sentido contrario en octubre.": {
+  "en": "The 78216 had 11 calls for wrong-way driving in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por daños en propiedad ajena en curso en octubre.": {
+  "en": "The 78216 had 11 calls for ongoing property damage in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por daños en propiedad ajena en octubre.": {
+  "en": "The 78216 had 11 calls for damage to other people's property in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por depredador en internet en octubre.": {
+  "en": "The 78216 number had 11 calls about internet predators in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disparos hechos o escuchados en octubre.": {
+  "en": "The 78216 had 11 calls for shots fired or heard in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disparos recién ocurridos en octubre.": {
+  "en": "The 78216 had 11 calls for recent shootings in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio con arma de fuego en octubre.": {
+  "en": "The 78216 had 11 calls for disturbances involving a firearm in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio con cuchillo en octubre.": {
+  "en": "The 78216 had 11 calls for knife disturbances in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio de Servicios de Protección al Menor en octubre.": {
+  "en": "The 78216 had 11 disturbance calls from Child Protective Services in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio de salud mental en octubre.": {
+  "en": "The 78216 had 11 calls for mental health disturbance in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio en octubre.": {
+  "en": "The 78216 had 11 disturbance calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio entre vecinos con arma de fuego en octubre.": {
+  "en": "The 78216 had 11 calls for disturbances between neighbors with a firearm in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio entre vecinos con cuchillo en octubre.": {
+  "en": "The 78216 had 11 calls for disturbance between neighbors with a knife in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio entre vecinos en octubre.": {
+  "en": "The 78216 had 11 calls for disturbances between neighbors in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio familiar con arma de fuego en octubre.": {
+  "en": "The 78216 had 11 calls for domestic disturbance with a firearm in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio familiar con cuchillo en octubre.": {
+  "en": "The 78216 had 11 calls for family disturbance with knife in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por disturbio familiar en octubre.": {
+  "en": "The 78216 had 11 calls for family disturbance in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por drogas en octubre.": {
+  "en": "The 78216 number had 11 drug-related calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por falsificación en curso en octubre.": {
+  "en": "The 78216 had 11 calls for ongoing counterfeiting in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por falsificación en octubre.": {
+  "en": "The 78216 had 11 calls for counterfeiting in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por fuegos artificiales en octubre.": {
+  "en": "The 78216 had 11 calls about fireworks in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por grafiti en curso en octubre.": {
+  "en": "The 78216 had 11 calls for ongoing graffiti in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por hurto en curso en octubre.": {
+  "en": "The 78216 had 11 calls for theft in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por hurto en octubre.": {
+  "en": "The 78216 had 11 calls for theft in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por hurto en tienda en curso en octubre.": {
+  "en": "The 78216 had 11 calls for shoplifting in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por hurto en tienda en octubre.": {
+  "en": "The 78216 had 11 calls for shoplifting in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por incendio de pasto en octubre.": {
+  "en": "78216 had 11 calls for grass fires in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por incendio en octubre.": {
+  "en": "The 78216 had 11 fire calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por incumplimiento de una orden de protección en octubre.": {
+  "en": "The 78216 had 11 calls for violation of a protection order in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por incumplimiento del régimen de visitas en octubre.": {
+  "en": "The 78216 had 11 calls for non-compliance with the visitation regime in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por infracción de la ley de alcohol en octubre.": {
+  "en": "The 78216 had 11 calls for alcohol law violations in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por infracción de ordenanza C en octubre.": {
+  "en": "The 78216 had 11 calls for violation of ordinance C in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por infracción de ordenanza en octubre.": {
+  "en": "The 78216 had 11 calls for ordinance violations in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por infracción de seguridad en octubre.": {
+  "en": "The 78216 had 11 calls for security violations in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por infracción de tránsito en octubre.": {
+  "en": "The 78216 had 11 calls for traffic violations in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por infracción del registro de delincuentes sexuales en octubre.": {
+  "en": "The 78216 had 11 calls for violation of the sex offender registry in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por inspección aleatoria de identificación en octubre.": {
+  "en": "The 78216 had 11 calls for random ID inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por inspección de estacionamiento en octubre.": {
+  "en": "The 78216 had 11 calls for parking inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por inspección de la terminal en octubre.": {
+  "en": "The 78216 had 11 calls for terminal inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por inspección del perímetro en octubre.": {
+  "en": "The 78216 had 11 calls for perimeter inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por inspección del portón principal en octubre.": {
+  "en": "78216 had 11 calls for main gate inspection in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por inspección del área de operaciones aéreas en octubre.": {
+  "en": "The 78216 had 11 calls for inspection of the air operations area in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por inundación en octubre.": {
+  "en": "The 78216 had 11 flood-related calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por mendicidad en octubre.": {
+  "en": "The 78216 had 11 calls for begging in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por merodeador en octubre.": {
+  "en": "The 78216 had 11 calls about a loitering person in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por mordedura de animal en curso en octubre.": {
+  "en": "The 78216 had 11 calls for ongoing animal bites in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por mordedura de animal en octubre.": {
+  "en": "The 78216 had 11 calls for animal bites in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por muerte en octubre.": {
+  "en": "The 78216 number had 11 calls about death in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por música a alto volumen en octubre.": {
+  "en": "The 78216 had 11 calls about loud music in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por niño encerrado en un vehículo en octubre.": {
+  "en": "The 78216 hotline had 11 calls about a child locked in a vehicle in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por oficial en peligro en curso en octubre.": {
+  "en": "78216 had 11 calls for an officer in danger in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por oficial o EMS en peligro en curso en octubre.": {
+  "en": "78216 had 11 calls for an officer or EMS in ongoing danger in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por parada de tránsito en octubre.": {
+  "en": "The 78216 had 11 calls for transit stops in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por paso de patrulla en octubre.": {
+  "en": "The 78216 had 11 calls for patrol passing in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por pelea con arma de fuego en octubre.": {
+  "en": "The 78216 had 11 calls for gun fights in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por pelea con cuchillo en octubre.": {
+  "en": "The 78216 had 11 calls for knife fights in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por pelea en octubre.": {
+  "en": "The 78216 had 11 calls for fighting in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por perro ladrando en octubre.": {
+  "en": "The 78216 had 11 calls about barking dogs in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por persona buscada en octubre.": {
+  "en": "The 78216 had 11 calls per person sought in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por persona desaparecida en peligro en octubre.": {
+  "en": "The 78216 number had 11 calls for missing persons in danger in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por persona desaparecida o fugada de casa en octubre.": {
+  "en": "The 78216 number received 11 calls for missing or runaway persons in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por persona ebria en octubre.": {
+  "en": "The 78216 had 11 calls per drunk person in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por persona herida o enferma en octubre.": {
+  "en": "78216 had 11 calls per injured or sick person in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por persona sospechosa con arma de fuego en octubre.": {
+  "en": "The 78216 had 11 calls per suspicious person with a firearm in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por persona sospechosa con cuchillo en octubre.": {
+  "en": "The 78216 had 11 calls per suspicious person with knife in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por persona sospechosa en octubre.": {
+  "en": "The 78216 had 11 calls per suspicious person in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por plan contra el crimen de alta visibilidad en octubre.": {
+  "en": "The 78216 hotline received 11 calls regarding a high-visibility crime plan in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por plan contra el crimen proactivo en octubre.": {
+  "en": "The 78216 hotline had 11 calls for proactive crime prevention in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por propiedad encontrada en octubre.": {
+  "en": "The 78216 had 11 calls for property found in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por propiedad perdida en octubre.": {
+  "en": "The 78216 had 11 calls for lost property in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por propiedad robada recuperada en octubre.": {
+  "en": "The 78216 had 11 calls for stolen property recovered in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por rescate en inundación en octubre.": {
+  "en": "The 78216 had 11 flood rescue calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por respuesta a incendio provocado en octubre.": {
+  "en": "78216 had 11 calls for arson response in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo al interior de un vehículo en curso en octubre.": {
+  "en": "The 78216 had 11 calls for theft from inside a vehicle in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo al interior de un vehículo en octubre.": {
+  "en": "The 78216 had 11 calls for theft from inside a vehicle in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo con allanamiento en curso en octubre.": {
+  "en": "The 78216 had 11 calls for burglary in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo con allanamiento en octubre.": {
+  "en": "The 78216 had 11 calls for burglary in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo con violencia a una persona en curso en octubre.": {
+  "en": "The 78216 had 11 calls for robbery with violence against a person in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo con violencia a una persona en octubre.": {
+  "en": "The 78216 had 11 calls for robbery with violence against a person in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo con violencia en curso en octubre.": {
+  "en": "The 78216 had 11 calls for robbery with violence in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo con violencia en octubre.": {
+  "en": "The 78216 had 11 calls for robbery with violence in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo de identidad en octubre.": {
+  "en": "The 78216 number had 11 calls related to identity theft in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por robo de vehículo en curso en octubre.": {
+  "en": "The 78216 had 11 calls for vehicle theft in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por salud mental de rutina en octubre.": {
+  "en": "78216 had 11 routine mental health calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por salud mental en curso en octubre.": {
+  "en": "78216 had 11 calls for ongoing mental health issues in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por seguimiento del Equipo de Respuesta a Crisis en octubre.": {
+  "en": "The 78216 number had 11 follow-up calls from the Crisis Response Team in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por sobredosis en curso en octubre.": {
+  "en": "78216 had 11 calls for ongoing overdoses in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por sobredosis en octubre.": {
+  "en": "The 78216 had 11 overdose calls in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por suicidio en curso en octubre.": {
+  "en": "78216 had 11 calls for suicide in progress in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por suicidio en octubre.": {
+  "en": "The 78216 number had 11 calls related to suicide in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por tiroteo en curso en octubre.": {
+  "en": "78216 had 11 calls for ongoing shootings in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por tiroteo en octubre.": {
+  "en": "The 78216 had 11 calls about shootings in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por traslado a otro lugar en octubre.": {
+  "en": "The 78216 had 11 calls for relocation to another location in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por traslado de preso en octubre.": {
+  "en": "The 78216 had 11 calls for prisoner transfer in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por vehículo abandonado en octubre.": {
+  "en": "The 78216 had 11 calls about abandoned vehicles in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por vehículo robado en octubre.": {
+  "en": "The 78216 had 11 calls for stolen vehicles in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por vehículo sospechoso con arma de fuego en octubre.": {
+  "en": "The 78216 had 11 calls about a suspicious vehicle with a firearm in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por vehículo sospechoso en octubre.": {
+  "en": "The 78216 had 11 calls about suspicious vehicles in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por verificación de bienestar de una persona sin hogar en octubre.": {
+  "en": "The 78216 number received 11 calls for welfare verification of a homeless person in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por verificación de bienestar en octubre.": {
+  "en": "The 78216 had 11 calls for welfare verification in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por vicio en octubre.": {
+  "en": "The 78216 had 11 calls for vice in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por violencia familiar con arma de fuego en octubre.": {
+  "en": "The 78216 had 11 calls for domestic violence with a firearm in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por violencia familiar con cuchillo en octubre.": {
+  "en": "The 78216 had 11 calls for domestic violence with a knife in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas por violencia familiar en octubre.": {
+  "en": "The 78216 number had 11 calls for domestic violence in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas que reportan un delito sexual contra un menor en octubre.": {
+  "en": "The 78216 number received 11 calls reporting a sexual offense against a minor in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas que reportan una violación en curso en octubre.": {
+  "en": "The 78216 number had 11 calls reporting an ongoing violation in October.",
+  "read": "2026-12-05"
+ },
+ "El 78216 tuvo 11 llamadas que reportan una violación en octubre.": {
+  "en": "The 78216 number had 11 calls reporting a violation in October.",
   "read": "2026-12-05"
  },
  "El mes de un vistazo": {
@@ -99,12 +1551,52 @@
   "en": "In October there were 1,234 police calls.",
   "read": "2026-12-05"
  },
+ "En octubre hubo 120 delitos de agresión.": {
+  "en": "In October there were 120 assault crimes.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 120 delitos de asalto.": {
+  "en": "In October there were 120 assault crimes.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 240 delitos de hurto.": {
+  "en": "In October there were 240 theft crimes.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 240 delitos de robo.": {
+  "en": "In October there were 240 robbery crimes.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 30 delitos de atraco.": {
+  "en": "In October there were 30 robbery crimes.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 30 delitos de robo a mano armada.": {
+  "en": "In October there were 30 armed robbery crimes.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 30 delitos de robo con violencia.": {
+  "en": "In October there were 30 violent robbery crimes.",
+  "read": "2026-12-05"
+ },
  "En octubre hubo 409 delitos denunciados.": {
   "en": "In October there were 409 reported crimes.",
   "read": "2026-12-05"
  },
  "En octubre hubo 409 delitos reportados.": {
   "en": "In October, 409 crimes were reported.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 45 delitos de allanamiento de morada.": {
+  "en": "In October there were 45 home invasion crimes.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 45 delitos de robo a casa o negocio.": {
+  "en": "In October there were 45 crimes of burglary of homes or businesses.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 45 delitos de robo con allanamiento.": {
+  "en": "In October there were 45 robbery crimes involving breaking and entering.",
   "read": "2026-12-05"
  },
  "En toda la ciudad se reportaron 10,593 delitos.": {
@@ -123,16 +1615,252 @@
   "en": "This postal code is no longer listed.",
   "read": "2026-12-05"
  },
+ "Extorsión o chantaje": {
+  "en": "Extortion or blackmail",
+  "read": "2026-12-05"
+ },
+ "Falsificación": {
+  "en": "Falsification",
+  "read": "2026-12-05"
+ },
+ "Falsificación en curso": {
+  "en": "Counterfeiting in progress",
+  "read": "2026-12-05"
+ },
+ "Fraude": {
+  "en": "Fraud",
+  "read": "2026-12-05"
+ },
+ "Fuegos artificiales": {
+  "en": "Fireworks",
+  "read": "2026-12-05"
+ },
  "Fuera de su rango habitual en octubre.": {
   "en": "Outside its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Grafiti en curso": {
+  "en": "Graffiti in progress",
+  "read": "2026-12-05"
+ },
+ "Homicidio": {
+  "en": "Homicide",
+  "read": "2026-12-05"
+ },
+ "Hurto": {
+  "en": "Theft",
+  "read": "2026-12-05"
+ },
+ "Hurto en curso": {
+  "en": "Theft in progress",
+  "read": "2026-12-05"
+ },
+ "Hurto en tienda": {
+  "en": "Shoplifting",
+  "read": "2026-12-05"
+ },
+ "Hurto en tienda en curso": {
+  "en": "Shoplifting in progress",
   "read": "2026-12-05"
  },
  "Imprimir": {
   "en": "Print",
   "read": "2026-12-05"
  },
+ "Incendio": {
+  "en": "Fire",
+  "read": "2026-12-05"
+ },
+ "Incendio de pasto": {
+  "en": "Grass fire",
+  "read": "2026-12-05"
+ },
+ "Incendio provocado": {
+  "en": "Arson",
+  "read": "2026-12-05"
+ },
+ "Incumplimiento de una orden de protección": {
+  "en": "Violation of a protection order",
+  "read": "2026-12-05"
+ },
+ "Incumplimiento del régimen de visitas": {
+  "en": "Non-compliance with the visitation schedule",
+  "read": "2026-12-05"
+ },
+ "Información": {
+  "en": "Information",
+  "read": "2026-12-05"
+ },
+ "Infracciones de armas": {
+  "en": "Weapons violations",
+  "read": "2026-12-05"
+ },
+ "Infracción de la ley de alcohol": {
+  "en": "Violation of the alcohol law",
+  "read": "2026-12-05"
+ },
+ "Infracción de ordenanza": {
+  "en": "Ordinance violation",
+  "read": "2026-12-05"
+ },
+ "Infracción de ordenanza C": {
+  "en": "Violation of ordinance C",
+  "read": "2026-12-05"
+ },
+ "Infracción de seguridad": {
+  "en": "Security breach",
+  "read": "2026-12-05"
+ },
+ "Infracción de tránsito": {
+  "en": "Traffic violation",
+  "read": "2026-12-05"
+ },
+ "Infracción del registro de delincuentes sexuales": {
+  "en": "Violation of the sex offenders register",
+  "read": "2026-12-05"
+ },
+ "Inspección aleatoria de identificación": {
+  "en": "Random identification inspection",
+  "read": "2026-12-05"
+ },
+ "Inspección de estacionamiento": {
+  "en": "Parking inspection",
+  "read": "2026-12-05"
+ },
+ "Inspección de la terminal": {
+  "en": "Terminal inspection",
+  "read": "2026-12-05"
+ },
+ "Inspección del perímetro": {
+  "en": "Perimeter inspection",
+  "read": "2026-12-05"
+ },
+ "Inspección del portón principal": {
+  "en": "Main gate inspection",
+  "read": "2026-12-05"
+ },
+ "Inspección del área de operaciones aéreas": {
+  "en": "Inspection of the air operations area",
+  "read": "2026-12-05"
+ },
+ "Inundación": {
+  "en": "Flood",
+  "read": "2026-12-05"
+ },
  "Ir": {
   "en": "Go",
+  "read": "2026-12-05"
+ },
+ "Juegos de azar": {
+  "en": "Gambling",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a agresión.": {
+  "en": "Most of the increase is due to aggression.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a crueldad contra animales.": {
+  "en": "Most of the increase is related to animal cruelty.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a delitos de drogas.": {
+  "en": "Most of the increase is due to drug crimes.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a delitos de propiedad robada.": {
+  "en": "Most of the increase is due to crimes involving stolen property.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a delitos sexuales con fuerza.": {
+  "en": "Most of the increase corresponds to violent sexual offenses.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a delitos sexuales sin fuerza.": {
+  "en": "Most of the increase corresponds to sexual offenses without force.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a desfalco.": {
+  "en": "Most of the increase is due to embezzlement.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a extorsión o chantaje.": {
+  "en": "Most of the increase is due to extortion or blackmail.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a falsificación.": {
+  "en": "Most of the increase is due to counterfeiting.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a fraude.": {
+  "en": "Most of the increase is due to fraud.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a homicidio.": {
+  "en": "Most of the increase is due to homicide.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a hurto.": {
+  "en": "Most of the increase is due to theft.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a incendio provocado.": {
+  "en": "Most of the increase is due to arson.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a infracciones de armas.": {
+  "en": "Most of the increase is due to weapons violations.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a juegos de azar.": {
+  "en": "Most of the increase is due to gambling.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a pornografía o material obsceno.": {
+  "en": "Most of the increase is related to pornography or obscene material.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a prostitución.": {
+  "en": "Most of the increase is due to prostitution.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a robo con allanamiento.": {
+  "en": "Most of the increase corresponds to robbery with breaking and entering.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a robo con violencia.": {
+  "en": "Most of the increase is due to robbery with violence.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a robo de vehículo.": {
+  "en": "Most of the increase is due to vehicle theft.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a secuestro o rapto.": {
+  "en": "Most of the increase is due to kidnapping or abduction.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a soborno.": {
+  "en": "Most of the increase is due to bribery.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a trata de personas.": {
+  "en": "Most of the increase is due to human trafficking.",
+  "read": "2026-12-05"
+ },
+ "La mayor parte del aumento corresponde a vandalismo.": {
+  "en": "Most of the increase is due to vandalism.",
+  "read": "2026-12-05"
+ },
+ "Llamada colgada al 911": {
+  "en": "911 call hung up",
+  "read": "2026-12-05"
+ },
+ "Llamada de SAPD que no es de emergencia": {
+  "en": "Non-emergency SAPD call",
+  "read": "2026-12-05"
+ },
+ "Llamada de emergencia de SAPD": {
+  "en": "SAPD Emergency Call",
   "read": "2026-12-05"
  },
  "Llamadas de emergencia": {
@@ -147,12 +1875,112 @@
   "en": "Non-emergency calls",
   "read": "2026-12-05"
  },
+ "Mendicidad": {
+  "en": "Begging",
+  "read": "2026-12-05"
+ },
+ "Merodeador": {
+  "en": "Prowler",
+  "read": "2026-12-05"
+ },
+ "Mordedura de animal": {
+  "en": "Animal bite",
+  "read": "2026-12-05"
+ },
+ "Mordedura de animal en curso": {
+  "en": "Animal bite in progress",
+  "read": "2026-12-05"
+ },
+ "Muerte": {
+  "en": "Death",
+  "read": "2026-12-05"
+ },
  "Métodos": {
   "en": "Methods",
   "read": "2026-12-05"
  },
+ "Música a alto volumen": {
+  "en": "Loud music",
+  "read": "2026-12-05"
+ },
+ "Niño encerrado en un vehículo": {
+  "en": "Child locked in a vehicle",
+  "read": "2026-12-05"
+ },
+ "Oficial en peligro en curso": {
+  "en": "Officer in danger ongoing",
+  "read": "2026-12-05"
+ },
+ "Oficial o EMS en peligro en curso": {
+  "en": "Officer or EMS in danger",
+  "read": "2026-12-05"
+ },
  "Para saber más": {
   "en": "To learn more",
+  "read": "2026-12-05"
+ },
+ "Parada de tránsito": {
+  "en": "Transit stop",
+  "read": "2026-12-05"
+ },
+ "Paso de patrulla": {
+  "en": "Patrol step",
+  "read": "2026-12-05"
+ },
+ "Pelea": {
+  "en": "Fight",
+  "read": "2026-12-05"
+ },
+ "Pelea con arma de fuego": {
+  "en": "Fight with a firearm",
+  "read": "2026-12-05"
+ },
+ "Pelea con cuchillo": {
+  "en": "Knife fight",
+  "read": "2026-12-05"
+ },
+ "Perro ladrando": {
+  "en": "Dog barking",
+  "read": "2026-12-05"
+ },
+ "Persona buscada": {
+  "en": "Wanted person",
+  "read": "2026-12-05"
+ },
+ "Persona desaparecida o fugada de casa": {
+  "en": "Missing or runaway person",
+  "read": "2026-12-05"
+ },
+ "Persona desaparecida, en peligro": {
+  "en": "Missing person, in danger",
+  "read": "2026-12-05"
+ },
+ "Persona ebria": {
+  "en": "Drunk person",
+  "read": "2026-12-05"
+ },
+ "Persona herida o enferma": {
+  "en": "injured or sick person",
+  "read": "2026-12-05"
+ },
+ "Persona sospechosa": {
+  "en": "Suspected person",
+  "read": "2026-12-05"
+ },
+ "Persona sospechosa con arma de fuego": {
+  "en": "Suspicious person with a firearm",
+  "read": "2026-12-05"
+ },
+ "Persona sospechosa con cuchillo": {
+  "en": "Suspicious person with knife",
+  "read": "2026-12-05"
+ },
+ "Plan contra el crimen, alta visibilidad": {
+  "en": "High-visibility anti-crime plan",
+  "read": "2026-12-05"
+ },
+ "Plan contra el crimen, proactivo": {
+  "en": "Proactive anti-crime plan",
   "read": "2026-12-05"
  },
  "Por debajo de su rango habitual de 310 a 398.": {
@@ -167,8 +1995,32 @@
   "en": "Why was it marked",
   "read": "2026-12-05"
  },
+ "Pornografía o material obsceno": {
+  "en": "Pornography or obscene material",
+  "read": "2026-12-05"
+ },
  "Preguntas": {
   "en": "Questions",
+  "read": "2026-12-05"
+ },
+ "Propiedad encontrada": {
+  "en": "Property found",
+  "read": "2026-12-05"
+ },
+ "Propiedad perdida": {
+  "en": "Lost property",
+  "read": "2026-12-05"
+ },
+ "Propiedad robada": {
+  "en": "Stolen property",
+  "read": "2026-12-05"
+ },
+ "Propiedad robada recuperada": {
+  "en": "Stolen property recovered",
+  "read": "2026-12-05"
+ },
+ "Prostitución": {
+  "en": "Prostitution",
   "read": "2026-12-05"
  },
  "Qué se contó": {
@@ -199,8 +2051,140 @@
   "en": "Report a problem",
   "read": "2026-12-05"
  },
+ "Rescate en inundación": {
+  "en": "Flood rescue",
+  "read": "2026-12-05"
+ },
+ "Respuesta a incendio provocado": {
+  "en": "Arson Response",
+  "read": "2026-12-05"
+ },
+ "Robo al interior de un vehículo": {
+  "en": "Theft from inside a vehicle",
+  "read": "2026-12-05"
+ },
+ "Robo al interior de un vehículo en curso": {
+  "en": "Theft from inside a vehicle in progress",
+  "read": "2026-12-05"
+ },
+ "Robo con allanamiento": {
+  "en": "Robbery with breaking and entering",
+  "read": "2026-12-05"
+ },
+ "Robo con allanamiento en curso": {
+  "en": "Robbery with break-in in progress",
+  "read": "2026-12-05"
+ },
+ "Robo con violencia": {
+  "en": "Robbery with violence",
+  "read": "2026-12-05"
+ },
+ "Robo con violencia a una persona": {
+  "en": "Robbery with violence against a person",
+  "read": "2026-12-05"
+ },
+ "Robo con violencia a una persona en curso": {
+  "en": "Robbery with violence against a person in progress",
+  "read": "2026-12-05"
+ },
+ "Robo con violencia en curso": {
+  "en": "Robbery with violence in progress",
+  "read": "2026-12-05"
+ },
+ "Robo de identidad": {
+  "en": "Identity theft",
+  "read": "2026-12-05"
+ },
+ "Robo de vehículo": {
+  "en": "Vehicle theft",
+  "read": "2026-12-05"
+ },
+ "Robo de vehículo en curso": {
+  "en": "Vehicle theft in progress",
+  "read": "2026-12-05"
+ },
+ "SWAT": {
+  "en": "SWAT",
+  "read": "2026-12-05"
+ },
+ "Salud mental, de rutina": {
+  "en": "Mental health, routine",
+  "read": "2026-12-05"
+ },
+ "Salud mental, en curso": {
+  "en": "Mental health, ongoing",
+  "read": "2026-12-05"
+ },
+ "Secuestro o rapto": {
+  "en": "Kidnapping or abduction",
+  "read": "2026-12-05"
+ },
+ "Seguimiento del Equipo de Respuesta a Crisis": {
+  "en": "Crisis Response Team Monitoring",
+  "read": "2026-12-05"
+ },
  "Septiembre estuvo dentro de su rango habitual.": {
   "en": "September was within its usual range.",
+  "read": "2026-12-05"
+ },
+ "Soborno": {
+  "en": "Bribery",
+  "read": "2026-12-05"
+ },
+ "Sobredosis": {
+  "en": "Overdose",
+  "read": "2026-12-05"
+ },
+ "Sobredosis en curso": {
+  "en": "Overdose in progress",
+  "read": "2026-12-05"
+ },
+ "Suicidio": {
+  "en": "Suicide",
+  "read": "2026-12-05"
+ },
+ "Suicidio en curso": {
+  "en": "Suicide in progress",
+  "read": "2026-12-05"
+ },
+ "Tiroteo": {
+  "en": "Shooting",
+  "read": "2026-12-05"
+ },
+ "Tiroteo en curso": {
+  "en": "Shooting in progress",
+  "read": "2026-12-05"
+ },
+ "Traslado a otro lugar": {
+  "en": "Transfer to another location",
+  "read": "2026-12-05"
+ },
+ "Traslado de preso": {
+  "en": "Prisoner transfer",
+  "read": "2026-12-05"
+ },
+ "Trata de personas": {
+  "en": "Human trafficking",
+  "read": "2026-12-05"
+ },
+ "Vandalismo": {
+  "en": "Vandalism",
+  "read": "2026-12-05"
+ },
+ "Vehículo abandonado": {
+  "en": "Abandoned vehicle",
+  "read": "2026-12-05"
+ },
+ "Vehículo robado": {
+  "en": "Stolen vehicle",
+  "read": "2026-12-05"
+ },
+ "Vehículo sospechoso": {
+  "en": "Suspicious vehicle",
+  "read": "2026-12-05"
+ },
+ "Vehículo sospechoso con arma de fuego": {
+  "en": "Suspicious vehicle with firearm",
   "read": "2026-12-05"
  },
  "Ver el comprobante completo": {
@@ -211,12 +2195,72 @@
   "en": "View full receipt",
   "read": "2026-12-05"
  },
+ "Verificación de bienestar": {
+  "en": "Wellbeing verification",
+  "read": "2026-12-05"
+ },
+ "Verificación de bienestar de una persona sin hogar": {
+  "en": "Checking the well-being of a homeless person",
+  "read": "2026-12-05"
+ },
+ "Vicio": {
+  "en": "Vice",
+  "read": "2026-12-05"
+ },
+ "Violación": {
+  "en": "Rape",
+  "read": "2026-12-05"
+ },
+ "Violación en curso": {
+  "en": "Rape in progress",
+  "read": "2026-12-05"
+ },
+ "Violencia familiar": {
+  "en": "Domestic violence",
+  "read": "2026-12-05"
+ },
+ "Violencia familiar con arma de fuego": {
+  "en": "Domestic violence involving a firearm",
+  "read": "2026-12-05"
+ },
+ "Violencia familiar con cuchillo": {
+  "en": "Domestic violence with a knife",
+  "read": "2026-12-05"
+ },
+ "agresión": {
+  "en": "assault",
+  "read": "2026-12-05"
+ },
+ "allanamiento de morada": {
+  "en": "breaking and entering",
+  "read": "2026-12-05"
+ },
  "archivo de datos": {
   "en": "data file",
   "read": "2026-12-05"
  },
+ "arma de fuego": {
+  "en": "firearm",
+  "read": "2026-12-05"
+ },
+ "asalto": {
+  "en": "assault",
+  "read": "2026-12-05"
+ },
+ "asuntos de": {
+  "en": "matters of",
+  "read": "2026-12-05"
+ },
+ "atraco": {
+  "en": "holdup",
+  "read": "2026-12-05"
+ },
  "boletín": {
   "en": "bulletin",
+  "read": "2026-12-05"
+ },
+ "choque": {
+  "en": "shock",
   "read": "2026-12-05"
  },
  "cifras": {
@@ -229,6 +2273,10 @@
  },
  "copia en texto": {
   "en": "copy in text",
+  "read": "2026-12-05"
+ },
+ "cuchillo": {
+  "en": "knife",
   "read": "2026-12-05"
  },
  "código ZIP": {
@@ -263,12 +2311,20 @@
   "en": "within its usual range",
   "read": "2026-12-05"
  },
+ "disturbio": {
+  "en": "riot",
+  "read": "2026-12-05"
+ },
  "dos meses seguidos": {
   "en": "two months in a row",
   "read": "2026-12-05"
  },
  "el azar": {
   "en": "chance",
+  "read": "2026-12-05"
+ },
+ "en curso": {
+  "en": "in progress",
   "read": "2026-12-05"
  },
  "en toda la ciudad": {
@@ -287,8 +2343,20 @@
   "en": "correction history",
   "read": "2026-12-05"
  },
+ "hurto": {
+  "en": "theft",
+  "read": "2026-12-05"
+ },
+ "incumplimiento": {
+  "en": "breach",
+  "read": "2026-12-05"
+ },
  "informe": {
   "en": "report",
+  "read": "2026-12-05"
+ },
+ "infracción": {
+  "en": "infringement",
   "read": "2026-12-05"
  },
  "iniciadas por oficiales": {
@@ -313,6 +2381,14 @@
  },
  "lista de todos los códigos postales": {
   "en": "list of all postal codes",
+  "read": "2026-12-05"
+ },
+ "llamada por": {
+  "en": "called by",
+  "read": "2026-12-05"
+ },
+ "llamada que reporta": {
+  "en": "call that reports",
   "read": "2026-12-05"
  },
  "llamadas": {
@@ -341,6 +2417,10 @@
  },
  "marcado": {
   "en": "marked",
+  "read": "2026-12-05"
+ },
+ "menor": {
+  "en": "minor",
   "read": "2026-12-05"
  },
  "no de emergencia": {
@@ -407,8 +2487,36 @@
   "en": "summary",
   "read": "2026-12-05"
  },
+ "robo": {
+  "en": "heist",
+  "read": "2026-12-05"
+ },
+ "robo a casa o negocio": {
+  "en": "burglary at home or business",
+  "read": "2026-12-05"
+ },
+ "robo a mano armada": {
+  "en": "armed robbery",
+  "read": "2026-12-05"
+ },
+ "robo con allanamiento": {
+  "en": "burglary",
+  "read": "2026-12-05"
+ },
+ "robo con violencia": {
+  "en": "robbery with violence",
+  "read": "2026-12-05"
+ },
+ "robo de vehículo": {
+  "en": "vehicle theft",
+  "read": "2026-12-05"
+ },
  "señalado": {
   "en": "indicated",
+  "read": "2026-12-05"
+ },
+ "sin hogar": {
+  "en": "homeless",
   "read": "2026-12-05"
  },
  "terreno fuera de toda ciudad": {
@@ -433,6 +2541,26 @@
  },
  "usted": {
   "en": "you",
+  "read": "2026-12-05"
+ },
+ "verificación de bienestar": {
+  "en": "welfare verification",
+  "read": "2026-12-05"
+ },
+ "violación": {
+  "en": "rape",
+  "read": "2026-12-05"
+ },
+ "violencia doméstica": {
+  "en": "domestic violence",
+  "read": "2026-12-05"
+ },
+ "violencia familiar": {
+  "en": "domestic violence",
+  "read": "2026-12-05"
+ },
+ "violencia intrafamiliar": {
+  "en": "domestic violence",
   "read": "2026-12-05"
  },
  "ya no es inusual": {
