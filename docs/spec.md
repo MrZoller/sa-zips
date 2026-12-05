@@ -718,7 +718,7 @@ The last one changes a word he approved on December 4, 2026. The glossary's term
 
 **Found in the English on the way, and left for the owner.** When exactly one of several flagged zips moved with the city, the front page would say "One of the three flagged zips were low along with the city." No month on record has needed that sentence. The Spanish has the same fault for now, and both want a form of their own for one.
 
-**What was checked.** 35 tests for the sentences, with a stand-in for Google. Eight of them hold the sentences themselves to rules: a fixed term is said the glossary's way wherever the English has it, nothing is left in English but a name or a code, no sentence opens with a small letter where the English opens with a capital, the reader is never "tú", and no count stands before "de" and a month. MUTATIONS_PLACEHOLDER The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
+**What was checked.** 37 tests for the sentences, with a stand-in for Google. Eight of them hold the sentences themselves to rules: a fixed term is said the glossary's way wherever the English has it, nothing is left in English but a name or a code, no sentence opens with a small letter where the English opens with a capital, the reader is never "tú", and no count stands before "de" and a month. Broken 95 ways in a scratch copy, each is noticed by a test. On the first run two were not, a part that names the plain names and a string no part holds, and each got a test. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
 
 Google has now been sent 1,393 texts in all, 66,276 characters.
 
