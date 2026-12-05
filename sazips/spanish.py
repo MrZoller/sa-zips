@@ -80,10 +80,10 @@ def load(path: Path | None = None, english: Path | None = None) -> dict:
     path = path or SPANISH
     spanish, source = toml(path), toml(english or ENGLISH)
     parts = spanish.get("part", [])
-    if not isinstance(parts, list):
+    if not (isinstance(parts, list) and all(isinstance(part, dict) for part in parts)):
         raise ValueError(f"{path}: the parts are a list, each under [[part]]")
     for part in parts:
-        holds = part.get("holds") if isinstance(part, dict) else None
+        holds = part.get("holds")
         if not (isinstance(part.get("name"), str) and part["name"].strip()) or not (isinstance(holds, list) and holds and all(
                 isinstance(prefix, str) and prefix.endswith(".") and not prefix.startswith(APART) for prefix in holds)):
             raise ValueError(f"{path}: a part needs a name and the tables it holds, each ending in a dot")

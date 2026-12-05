@@ -121,7 +121,8 @@ class AFileThatIsNotTheSentences(unittest.TestCase):
                       SPANISH.replace('"front."', '"front.", "front.headline."'),                            # a table held twice
                       SPANISH.replace('"ui.site."', '"ui.site.", "nothing."'),                               # the English file has nothing there
                       SPANISH.replace('"ui.site."', '"ui.site.", "names."'),                                 # the names are no part's
-                      SPANISH.replace('[[part]]\nname = "The front page"\nholds = ["numbers.", "front.", "ui.site."]\nopen = true\n', 'part = "the front page"\n')):
+                      SPANISH.replace('[[part]]\nname = "The front page"\nholds = ["numbers.", "front.", "ui.site."]\nopen = true\n', 'part = "the front page"\n'),
+                      SPANISH.replace('[[part]]\nname = "The front page"\nholds = ["numbers.", "front.", "ui.site."]\nopen = true\n', 'part = ["the front page"]\n')):
             with self.assertRaises(ValueError, msg=wrong[:200]):
                 load(self, wrong)
 
@@ -172,6 +173,13 @@ class TheSpanishWordsOverTheEnglish(unittest.TestCase):
         self.assertEqual(w.raw("brief.kinds.counted.many"), es["brief"]["kinds"]["counted"]["many"])
         self.assertEqual(w.raw("ui.receipt.title_city"), spanish.OPEN + en["ui"]["receipt"]["title_city"] + spanish.CLOSE)
 
+    def test_every_string_of_a_borrowed_table_or_list_is_marked(self):
+        mark = lambda text: spanish.OPEN + text + spanish.CLOSE
+        self.assertEqual(spanish.borrowed({"a": "one", "b": ["two", "three"], "c": {"d": "four", "plural": True}}),
+                         {"a": mark("one"), "b": [mark("two"), mark("three")], "c": {"d": mark("four"), "plural": True}})
+        self.assertEqual(spanish.over({"a": "uno", "c": {"d": "cuatro"}, "solo": "aquí"}, {"a": "one", "b": ["two"], "c": {"d": "four", "e": "five"}}),
+                         {"a": "uno", "b": [mark("two")], "c": {"d": "cuatro", "e": mark("five")}, "solo": "aquí"})
+
     def test_the_names_are_the_spanish_files_own_and_never_half_of_each(self):
         es, en = real()
         w = spanish.words(es, en)
@@ -215,6 +223,10 @@ class WhatIsReadBack(unittest.TestCase):
         self.assertEqual((text.how, text.where, text.english), (spanish.EXAMPLE, *english))
         self.assertEqual(text.spanish, "48 de 51 códigos postales tuvieron un octubre normal. Tres no.")
         self.assertEqual(text.english, "48 of 51 zip codes had a normal October. Three didn't.")
+        # The English beside it is the same use of the sentence, or nothing: never another month's.
+        elsewhere = spanish.texts(*real(), (FOUND[0], {**FOUND[1], "front.headline.some": ("June 2026", "50 of 51 zip codes had a normal June. Three didn't.")}))
+        self.assertIsNone(of("front.headline.some", elsewhere)[0].english)
+        self.assertIsNone(of("front.headline.some", spanish.texts(*real(), (FOUND[0], {})))[0].english)
 
     def test_a_sentence_not_needed_yet_is_filled_with_made_up_figures_that_add_up(self):
         (text,) = of("front.city.above")

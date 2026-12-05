@@ -217,9 +217,10 @@ low = "Delitos por día en el código postal {zip} durante catorce meses. Los do
 high = "Delitos por día en el código postal {zip} durante catorce meses. Los dos últimos, {last_month} y {month}, son los más altos."
 
 # The zip box, for a zip with no brief. {list} is the words below, linked to the month's list of every zip. The last
-# sentence of the first answer names the zip over again: "su número de delitos" came back as "its crime rate", twice.
+# sentence of the first answer names the zip over again and says where its count "can be seen": "su número de delitos"
+# came back as "its crime rate", twice, and "está en la lista de" as "is listed for".
 [front.zip]
-no_map = "{zip} no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal está en {list}."
+no_map = "{zip} no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal se puede ver en {list}."
 calls_only = "{zip} no tiene resumen. La policía de San Antonio tiene llamadas registradas allí y ningún delito reportado. Un resumen necesita ambas cosas."
 nothing = "{zip} no tiene resumen. La policía de San Antonio no tiene registros allí. No cubre las otras ciudades ni el terreno del condado alrededor de San Antonio."
 list = "la lista de todos los códigos postales"
@@ -358,7 +359,8 @@ source = "Independiente, y no es un ranking. Sin afiliación con la Ciudad de Sa
 "front.rest.flags.some" = ["Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Cerca de ocho lo están en cualquier mes, por azar."]
 "front.bars.low" = ["Delitos por día en 78240 durante catorce meses. Los dos últimos, septiembre y octubre, son los más bajos."]
 "front.zip.no_map" = ["78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos está en la lista de todos los códigos postales.",
-                      "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en la lista de todos los códigos postales."]
+                      "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en la lista de todos los códigos postales.",
+                      "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal está en la lista de todos los códigos postales."]
 "card.reading.low" = ["78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes"]
 "ui.front.bar_caption" = ["La franja oscura de cada barra es el rango habitual del código postal. El símbolo es octubre."]
 "ui.front.box_all_text" = ["El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista, cada uno con un enlace a los registros de la ciudad."]
