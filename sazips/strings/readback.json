@@ -19,14 +19,6 @@
   "en": "1 call reporting a sexual offense against a minor",
   "read": "2026-12-05"
  },
- "1 llamada que reporta una violación sexual": {
-  "en": "1 call reporting a sexual assault",
-  "read": "2026-12-05"
- },
- "1 llamada que reporta una violación sexual en curso": {
-  "en": "1 call reporting an ongoing sexual assault",
-  "read": "2026-12-05"
- },
  "1 llamada sobre DWI": {
   "en": "1 call over DWI",
   "read": "2026-12-05"
@@ -117,6 +109,10 @@
  },
  "1 llamada sobre asuntos de tránsito": {
   "en": "1 call regarding traffic issues",
+  "read": "2026-12-05"
+ },
+ "1 llamada sobre asuntos del estado del tiempo": {
+  "en": "1 call regarding weather issues",
   "read": "2026-12-05"
  },
  "1 llamada sobre asuntos varios": {
@@ -407,6 +403,10 @@
   "en": "1 call about a missing person",
   "read": "2026-12-05"
  },
+ "1 llamada sobre persona buscada por la policía": {
+  "en": "1 call about a person wanted by the police",
+  "read": "2026-12-05"
+ },
  "1 llamada sobre persona desaparecida en peligro": {
   "en": "1 call about a missing person in danger",
   "read": "2026-12-05"
@@ -595,6 +595,14 @@
   "en": "11 calls per fight",
   "read": "2026-12-05"
  },
+ "11 llamadas que reportan la violación de una persona": {
+  "en": "11 calls reporting the rape of a person",
+  "read": "2026-12-05"
+ },
+ "11 llamadas que reportan un caso de violación": {
+  "en": "11 calls reporting a rape case",
+  "read": "2026-12-05"
+ },
  "11 llamadas que reportan una violación": {
   "en": "11 calls reporting a violation",
   "read": "2026-12-05"
@@ -733,6 +741,10 @@
  },
  "Asuntos del clima": {
   "en": "Climate issues",
+  "read": "2026-12-05"
+ },
+ "Asuntos del estado del tiempo": {
+  "en": "Weather issues",
   "read": "2026-12-05"
  },
  "Asuntos varios": {
@@ -987,14 +999,6 @@
   "en": "Zip code 78216 had 11 calls reporting a sexual offense against a minor in October.",
   "read": "2026-12-05"
  },
- "El código postal 78216 tuvo 11 llamadas que reportan una violación sexual en curso en octubre.": {
-  "en": "Zip code 78216 had 11 calls reporting an ongoing sexual assault in October.",
-  "read": "2026-12-05"
- },
- "El código postal 78216 tuvo 11 llamadas que reportan una violación sexual en octubre.": {
-  "en": "Zip code 78216 had 11 calls reporting sexual assault in October.",
-  "read": "2026-12-05"
- },
  "El código postal 78216 tuvo 11 llamadas sobre DWI en octubre.": {
   "en": "Zip code 78216 had 11 calls about DWI in October.",
   "read": "2026-12-05"
@@ -1085,6 +1089,10 @@
  },
  "El código postal 78216 tuvo 11 llamadas sobre asuntos de tránsito en octubre.": {
   "en": "Zip code 78216 had 11 calls about traffic issues in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre asuntos del estado del tiempo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about weather issues in October.",
   "read": "2026-12-05"
  },
  "El código postal 78216 tuvo 11 llamadas sobre asuntos varios en octubre.": {
@@ -1369,6 +1377,10 @@
  },
  "El código postal 78216 tuvo 11 llamadas sobre perro ladrando en octubre.": {
   "en": "Zip code 78216 had 11 calls about a barking dog in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona buscada por la policía en octubre.": {
+  "en": "Zip code 78216 had 11 calls about a person wanted by police in October.",
   "read": "2026-12-05"
  },
  "El código postal 78216 tuvo 11 llamadas sobre persona desaparecida en peligro en octubre.": {
@@ -1827,6 +1839,10 @@
   "en": "Human trafficking was above its usual range in October.",
   "read": "2026-12-05"
  },
+ "Las agresiones estuvieron por encima de su rango habitual en octubre.": {
+  "en": "The attacks were above their usual range in October.",
+  "read": "2026-12-05"
+ },
  "Las infracciones de armas estuvieron por encima de su rango habitual en octubre.": {
   "en": "Weapons violations were above their usual range in October.",
   "read": "2026-12-05"
@@ -1871,8 +1887,44 @@
   "en": "Sexual offenses without force were above their usual range in October.",
   "read": "2026-12-05"
  },
+ "Los desfalcos estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Embezzlement was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los homicidios estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Homicides were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los hurtos estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Thefts were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los incendios provocados estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Arson was above its usual range in October.",
+  "read": "2026-12-05"
+ },
  "Los juegos de azar estuvieron por encima de su rango habitual en octubre.": {
   "en": "Gambling was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los robos con allanamiento estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Burglaries were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los robos con violencia estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Robberies with violence were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los robos de vehículo estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Vehicle thefts were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los secuestros o raptos estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Kidnappings were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los sobornos estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Bribes were above their usual range in October.",
   "read": "2026-12-05"
  },
  "Mendicidad": {
@@ -1945,6 +1997,10 @@
  },
  "Perro ladrando": {
   "en": "Dog barking",
+  "read": "2026-12-05"
+ },
+ "Persona buscada por la policía": {
+  "en": "Person wanted by police",
   "read": "2026-12-05"
  },
  "Persona desaparecida o fugada de casa": {
@@ -2207,12 +2263,12 @@
   "en": "Vice",
   "read": "2026-12-05"
  },
- "Violación sexual": {
-  "en": "Sexual assault",
+ "Violación": {
+  "en": "Rape",
   "read": "2026-12-05"
  },
- "Violación sexual en curso": {
-  "en": "Sexual assault in progress",
+ "Violación en curso": {
+  "en": "Rape in progress",
   "read": "2026-12-05"
  },
  "Violencia familiar": {
@@ -2261,6 +2317,10 @@
  },
  "boletín": {
   "en": "bulletin",
+  "read": "2026-12-05"
+ },
+ "caso de violación": {
+  "en": "rape case",
   "read": "2026-12-05"
  },
  "choque vehicular": {

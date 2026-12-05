@@ -2,7 +2,7 @@
 
 **A draft, not approved.** Every Spanish name here is a proposal, and each is the owner's to approve.
 
-24 types of offense and 149 kinds of call. Each is read back into English by Google's Cloud Translation three ways: alone, as a count of one, and inside a sentence. 487 of the 503 Spanish texts here have been read back.
+24 types of offense and 149 kinds of call. Each is read back into English by Google's Cloud Translation three ways: alone, as a count of one, and inside a sentence. 500 of the 505 Spanish texts here have been read back.
 
 "Read back" is Google's English for the Spanish, word for word as it gave it. This page is written by `python -m sazips.names` from `sazips/strings/es.toml`, `sazips/strings/en.toml` and `sazips/strings/readback.json`. To change a name, change the first and run that.
 
@@ -10,28 +10,28 @@
 
 | English | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Theft | Hurto | "Theft" | Los hurtos estuvieron por encima de su rango habitual en octubre. | not read yet |
-| Assault | Agresión | "Assault" | Las agresiones estuvieron por encima de su rango habitual en octubre. | not read yet |
+| Theft | Hurto | "Theft" | Los hurtos estuvieron por encima de su rango habitual en octubre. | "Thefts were above their usual range in October." |
+| Assault | Agresión | "Assault" | Los delitos de agresión estuvieron por encima de su rango habitual en octubre. | not read yet |
 | Vandalism | Vandalismo | "Vandalism" | El vandalismo estuvo por encima de su rango habitual en octubre. | "Vandalism was above its usual range in October." |
-| Vehicle theft | Robo de vehículo | "Vehicle theft" | Los robos de vehículo estuvieron por encima de su rango habitual en octubre. | not read yet |
+| Vehicle theft | Robo de vehículo | "Vehicle theft" | Los robos de vehículo estuvieron por encima de su rango habitual en octubre. | "Vehicle thefts were above their usual range in October." |
 | Fraud | Fraude | "Fraud" | El fraude estuvo por encima de su rango habitual en octubre. | "Fraud was above its usual range in October." |
 | Drugs | Drogas | "Drugs" | Los delitos de drogas estuvieron por encima de su rango habitual en octubre. | "Drug offenses were above their usual range in October." |
-| Burglary | Robo con allanamiento | "Robbery with breaking and entering" | Los robos con allanamiento estuvieron por encima de su rango habitual en octubre. | not read yet |
+| Burglary | Robo con allanamiento | "Robbery with breaking and entering" | Los robos con allanamiento estuvieron por encima de su rango habitual en octubre. | "Burglaries were above their usual range in October." |
 | Forcible sex offenses | Delitos sexuales con fuerza | "Sexual offenses with force" | Los delitos sexuales con fuerza estuvieron por encima de su rango habitual en octubre. | "Sexual offenses involving force were above their usual range in October." |
 | Weapons violations | Infracciones de armas | "Weapons violations" | Las infracciones de armas estuvieron por encima de su rango habitual en octubre. | "Weapons violations were above their usual range in October." |
-| Robbery | Robo con violencia | "Robbery with violence" | Los robos con violencia estuvieron por encima de su rango habitual en octubre. | not read yet |
+| Robbery | Robo con violencia | "Robbery with violence" | Los robos con violencia estuvieron por encima de su rango habitual en octubre. | "Robberies with violence were above their usual range in October." |
 | Forgery and counterfeiting | Falsificación | "Falsification" | La falsificación estuvo por encima de su rango habitual en octubre. | "Counterfeiting was above its usual range in October." |
 | Pornography or obscene material | Pornografía o material obsceno | "Pornography or obscene material" | La pornografía o material obsceno estuvo por encima de su rango habitual en octubre. | "Pornography or obscene material was above its usual range in October." |
 | Stolen property | Propiedad robada | "Stolen property" | Los delitos de propiedad robada estuvieron por encima de su rango habitual en octubre. | "Stolen property crimes were above their usual range in October." |
-| Embezzlement | Desfalco | "Embezzlement" | Los desfalcos estuvieron por encima de su rango habitual en octubre. | not read yet |
+| Embezzlement | Desfalco | "Embezzlement" | Los desfalcos estuvieron por encima de su rango habitual en octubre. | "Embezzlement was above its usual range in October." |
 | Extortion or blackmail | Extorsión o chantaje | "Extortion or blackmail" | La extorsión o chantaje estuvo por encima de su rango habitual en octubre. | "Extortion or blackmail was above its usual range in October." |
 | Animal cruelty | Crueldad contra animales | "Animal cruelty" | La crueldad contra animales estuvo por encima de su rango habitual en octubre. | "Animal cruelty was above its usual range in October." |
-| Homicide | Homicidio | "Homicide" | Los homicidios estuvieron por encima de su rango habitual en octubre. | not read yet |
-| Kidnapping or abduction | Secuestro o rapto | "Kidnapping or abduction" | Los secuestros o raptos estuvieron por encima de su rango habitual en octubre. | not read yet |
-| Arson | Incendio provocado | "Arson" | Los incendios provocados estuvieron por encima de su rango habitual en octubre. | not read yet |
+| Homicide | Homicidio | "Homicide" | Los homicidios estuvieron por encima de su rango habitual en octubre. | "Homicides were above their usual range in October." |
+| Kidnapping or abduction | Secuestro o rapto | "Kidnapping or abduction" | Los secuestros o raptos estuvieron por encima de su rango habitual en octubre. | "Kidnappings were above their usual range in October." |
+| Arson | Incendio provocado | "Arson" | Los incendios provocados estuvieron por encima de su rango habitual en octubre. | "Arson was above its usual range in October." |
 | Prostitution | Prostitución | "Prostitution" | La prostitución estuvo por encima de su rango habitual en octubre. | "Prostitution was above its usual range in October." |
 | Human trafficking | Trata de personas | "Human trafficking" | La trata de personas estuvo por encima de su rango habitual en octubre. | "Human trafficking was above its usual range in October." |
-| Bribery | Soborno | "Bribery" | Los sobornos estuvieron por encima de su rango habitual en octubre. | not read yet |
+| Bribery | Soborno | "Bribery" | Los sobornos estuvieron por encima de su rango habitual en octubre. | "Bribes were above their usual range in October." |
 | Gambling | Juegos de azar | "Gambling" | Los juegos de azar estuvieron por encima de su rango habitual en octubre. | "Gambling was above its usual range in October." |
 | Nonforcible sex offenses | Delitos sexuales sin fuerza | "Sexual offenses without force" | Los delitos sexuales sin fuerza estuvieron por encima de su rango habitual en octubre. | "Sexual offenses without force were above their usual range in October." |
 
@@ -141,8 +141,8 @@
 | Found property | Propiedad encontrada | "Property found" | 1 llamada sobre propiedad encontrada | "1 call about found property" | El código postal 78216 tuvo 11 llamadas sobre propiedad encontrada en octubre. | "Zip code 78216 had 11 calls about found property in October." |
 | Lost property | Propiedad perdida | "Lost property" | 1 llamada sobre propiedad perdida | "1 call about lost property" | El código postal 78216 tuvo 11 llamadas sobre propiedad perdida en octubre. | "Zip code 78216 had 11 calls about lost property in October." |
 | Prowler | Merodeador | "Prowler" | 1 llamada sobre merodeador | "1 call about a prowler" | El código postal 78216 tuvo 11 llamadas sobre merodeador en octubre. | "Zip code 78216 had 11 calls about a loitering person in October." |
-| Rape | Violación sexual | "Sexual assault" | 1 llamada que reporta una violación sexual | "1 call reporting a sexual assault" | El código postal 78216 tuvo 11 llamadas que reportan una violación sexual en octubre. | "Zip code 78216 had 11 calls reporting sexual assault in October." |
-| Rape in progress | Violación sexual en curso | "Sexual assault in progress" | 1 llamada que reporta una violación sexual en curso | "1 call reporting an ongoing sexual assault" | El código postal 78216 tuvo 11 llamadas que reportan una violación sexual en curso en octubre. | "Zip code 78216 had 11 calls reporting an ongoing sexual assault in October." |
+| Rape | Violación | "Rape" | 1 llamada que reporta la violación de una persona | not read yet | El código postal 78216 tuvo 11 llamadas que reportan la violación de una persona en octubre. | not read yet |
+| Rape in progress | Violación en curso | "Rape in progress" | 1 llamada que reporta la violación de una persona en curso | not read yet | El código postal 78216 tuvo 11 llamadas que reportan la violación de una persona en curso en octubre. | not read yet |
 | Recovered stolen property | Propiedad robada recuperada | "Stolen property recovered" | 1 llamada sobre propiedad robada recuperada | "1 call about recovered stolen property" | El código postal 78216 tuvo 11 llamadas sobre propiedad robada recuperada en octubre. | "Zip code 78216 had 11 calls about stolen property recovered in October." |
 | Robbery | Robo con violencia | "Robbery with violence" | 1 llamada sobre robo con violencia | "1 call about robbery with violence" | El código postal 78216 tuvo 11 llamadas sobre robo con violencia en octubre. | "Zip code 78216 had 11 calls about robbery with violence in October." |
 | Robbery in progress | Robo con violencia en curso | "Robbery with violence in progress" | 1 llamada sobre robo con violencia en curso | "1 call about robbery with violence in progress" | El código postal 78216 tuvo 11 llamadas sobre robo con violencia en curso en octubre. | "Zip code 78216 had 11 calls about robbery in progress in October." |
@@ -183,8 +183,8 @@
 | Sex offender registration violation | Infracción del registro de delincuentes sexuales | "Violation of the sex offenders register" | 1 llamada sobre infracción del registro de delincuentes sexuales | "1 call regarding a sex offender register violation" | El código postal 78216 tuvo 11 llamadas sobre infracción del registro de delincuentes sexuales en octubre. | "Zip code 78216 had 11 calls about sex offender registry violations in October." |
 | Protective order violation | Incumplimiento de una orden de protección | "Violation of a protection order" | 1 llamada sobre incumplimiento de una orden de protección | "1 call regarding non-compliance with a protection order" | El código postal 78216 tuvo 11 llamadas sobre incumplimiento de una orden de protección en octubre. | "Zip code 78216 had 11 calls about violation of a protection order in October." |
 | Visitation violation | Incumplimiento del régimen de visitas | "Non-compliance with the visitation schedule" | 1 llamada sobre incumplimiento del régimen de visitas | "1 call regarding non-compliance with the visitation schedule" | El código postal 78216 tuvo 11 llamadas sobre incumplimiento del régimen de visitas en octubre. | "Zip code 78216 had 11 calls regarding violations of visitation rights in October." |
-| Weather related | Asuntos del estado del tiempo | not read yet | 1 llamada sobre asuntos del estado del tiempo | not read yet | El código postal 78216 tuvo 11 llamadas sobre asuntos del estado del tiempo en octubre. | not read yet |
-| Wanted person | Persona buscada por la policía | not read yet | 1 llamada sobre persona buscada por la policía | not read yet | El código postal 78216 tuvo 11 llamadas sobre persona buscada por la policía en octubre. | not read yet |
+| Weather related | Asuntos del estado del tiempo | "Weather issues" | 1 llamada sobre asuntos del estado del tiempo | "1 call regarding weather issues" | El código postal 78216 tuvo 11 llamadas sobre asuntos del estado del tiempo en octubre. | "Zip code 78216 had 11 calls about weather issues in October." |
+| Wanted person | Persona buscada por la policía | "Person wanted by police" | 1 llamada sobre persona buscada por la policía | "1 call about a person wanted by the police" | El código postal 78216 tuvo 11 llamadas sobre persona buscada por la policía en octubre. | "Zip code 78216 had 11 calls about a person wanted by police in October." |
 | Weapons | Armas | "Arms" | 1 llamada sobre armas | "1 call about weapons" | El código postal 78216 tuvo 11 llamadas sobre armas en octubre. | "Zip code 78216 had 11 calls about guns in October." |
 | Welfare check | Verificación de bienestar | "Wellbeing verification" | 1 llamada sobre verificación de bienestar | "1 call regarding well-being verification" | El código postal 78216 tuvo 11 llamadas sobre verificación de bienestar en octubre. | "Zip code 78216 had 11 calls regarding welfare checks in October." |
 | Wrong-way driver | Conductor en sentido contrario | "Driver going the wrong way" | 1 llamada sobre conductor en sentido contrario | "1 call about a driver going the wrong way" | El código postal 78216 tuvo 11 llamadas sobre conductor en sentido contrario en octubre. | "Zip code 78216 had 11 calls about wrong-way driving in October." |
@@ -196,6 +196,7 @@ A name that did not come back meaning the same thing was changed. What was tried
 | English | Tried | Read back | Now |
 | --- | --- | --- | --- |
 | Assault | La agresión estuvo por encima de su rango habitual en octubre. | "The aggression was above its usual range in October." | Agresión |
+| Assault | Las agresiones estuvieron por encima de su rango habitual en octubre. | "The attacks were above their usual range in October." | Agresión |
 | Arson | El incendio provocado estuvo por encima de su rango habitual en octubre. | "The arson was above its usual range in October." | Incendio provocado |
 | Bribery | El soborno estuvo por encima de su rango habitual en octubre. | "The bribe was above its usual range in October." | Soborno |
 | Assist an outside agency | El 78216 tuvo 11 llamadas por asistencia a una agencia externa en octubre. | "The 78216 had 11 calls for assistance from an external agency in October." | Ayuda a una agencia externa |
@@ -205,7 +206,8 @@ A name that did not come back meaning the same thing was changed. What was tried
 | Assist the public | Asistencia al público | "Public assistance" | Ayuda al público |
 | Officer in trouble in progress | Oficial en peligro en curso | "Officer in danger ongoing" | Oficial en problemas en curso |
 | Patrol-by | Paso de patrulla | "Patrol step" | Ronda de patrulla |
-| Rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | Violación sexual |
+| Rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | Violación |
+| Rape | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" | Violación |
 | Traffic stop | Parada de tránsito | "Transit stop" | Detención de tránsito |
 | Weather related | Asuntos del clima | "Climate issues" | Asuntos del estado del tiempo |
 | Wanted person | 1 llamada sobre persona buscada | "1 call about a missing person" | Persona buscada por la policía |

@@ -195,15 +195,12 @@ use = "11 llamadas sobre violencia doméstica"
 open = true
 en = "rape"
 term = "rape"
+es = "violación"
+use = "11 llamadas que reportan la violación de una persona"
+differs = "\"Violación\" is the everyday word for rape, and it is also the word for breaking a rule: \"11 llamadas que reportan una violación\" read back as \"reporting a violation\". With \"de una persona\" it cannot be read that way, and it read back as rape. \"Violación sexual\" cannot be misread either, and it read back as \"sexual assault\", which in English is a wider and softer word."
+[[choice.other]]
 es = "violación sexual"
 use = "11 llamadas que reportan una violación sexual"
-differs = "\"Violación\" alone is the everyday word for rape, and in a sentence it read back as \"a violation\", because it is also the word for breaking a rule. \"Violación sexual\" cannot be read that way."
-[[choice.other]]
-es = "violación"
-use = "11 llamadas que reportan que una persona fue violada"
-[[choice.other]]
-es = "violación de una persona"
-use = "11 llamadas que reportan la violación de una persona"
 [[choice.other]]
 es = "caso de violación"
 use = "11 llamadas que reportan un caso de violación"
@@ -585,7 +582,7 @@ gloss = "copy"
 [[group]]
 open = true
 name = "Words the plain names lean on"
-note = "Rape is \"violación sexual\", with both words: \"violación\" alone read back as \"a violation\". A law or an order that is broken is an \"infracción\" or an \"incumplimiento\", never a \"violación\", so that no name can be read two ways."
+note = "Rape is \"violación\", and a count says \"la violación de una persona\": \"una violación\" alone read back as \"a violation\". A law or an order that is broken is an \"infracción\" or an \"incumplimiento\", never a \"violación\", so that no name can be read two ways."
 
 [[group.term]]
 en = "assault"
@@ -619,9 +616,9 @@ gloss = "family violence"
 
 [[group.term]]
 en = "rape"
-es = "violación sexual"
+es = "violación"
 gloss = "rape"
-use = "11 llamadas que reportan una violación sexual"
+use = "11 llamadas que reportan la violación de una persona"
 tried = ["11 llamadas que reportan una violación"]
 
 [[group.term]]

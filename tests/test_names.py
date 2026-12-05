@@ -182,7 +182,9 @@ class TheNamesThemselves(unittest.TestCase):
         for group, city, english, name in self.pairs:
             text = self.every_text(group, name)
             self.assertEqual("violaci" in text, "rape" in english.casefold(), english)        # never a law or an order that is broken
-            self.assertEqual(text.count("violaci"), text.count("violación sexual"), english)   # and never without "sexual" beside it
+            if "rape" in english.casefold():                                                  # and a count says whose: "una violación" read back as "a violation"
+                self.assertIn("la violación de una persona", names.counted(self.spanish, name, 11), english)
+                self.assertNotIn("violación sexual", text, english)                           # which read back as "sexual assault"
             if "violation" in english.casefold():
                 self.assertTrue("infracci" in text or "incumplimiento" in text, english)
 
@@ -212,10 +214,11 @@ class TheNamesThemselves(unittest.TestCase):
 
     def test_a_sensitive_word_is_not_softened(self):
         calls = self.spanish["names"]["calls"]
-        self.assertEqual(calls["Rape"]["label"], "Violación sexual")       # both words: "violación" alone read back as "a violation"
+        self.assertEqual(calls["Rape"]["label"], "Violación")
         self.assertEqual(calls["Suicide"]["label"], "Suicidio")
         self.assertEqual(calls["DOA"]["label"], "Muerte")
-        self.assertEqual(names.counted(self.spanish, calls["Rape"], 11), "11 llamadas que reportan una violación sexual")
+        self.assertEqual(names.counted(self.spanish, calls["Rape"], 11), "11 llamadas que reportan la violación de una persona")
+        self.assertEqual(names.counted(self.spanish, calls["Rape In Progress"], 1), "1 llamada que reporta la violación de una persona en curso")
         self.assertEqual(names.counted(self.spanish, calls["Sexual Offense-Child"], 1), "1 llamada que reporta un delito sexual contra un menor")
 
     def test_a_count_says_llamada_for_one_and_llamadas_for_more(self):

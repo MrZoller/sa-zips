@@ -7,8 +7,9 @@
 # written by `python -m sazips.names > docs/names-es.md`.
 #
 # A name keeps the city's own name as its key, as in en.toml. The city's names with no row there have none here.
-# A sensitive word is never softened. Rape is "violación sexual", with both words: "violación" alone was read back as
-# "a violation". A law or an order that is broken is an "infracción" or an "incumplimiento", never a "violación".
+# A sensitive word is never softened. Rape is "violación", and a count says "la violación de una persona": "una
+# violación" alone was read back as "a violation", and "violación sexual" as "sexual assault". A law or an order that
+# is broken is an "infracción" or an "incumplimiento", never a "violación".
 # `tried` on a name is Spanish that was tried and dropped after it was read back; the page lists it with its reading.
 
 approved = false
@@ -29,7 +30,7 @@ call = "El código postal 78216 tuvo {counted} en octubre."
 # `plural` say how a word beside `said` must agree with it.
 [names.offenses]
 "Larceny/Theft Offenses" = { label = "Hurto", said = "hurtos", plural = true }
-"Assault Offenses" = { label = "Agresión", said = "agresiones", feminine = true, plural = true, tried = ["La agresión estuvo por encima de su rango habitual en octubre."] }
+"Assault Offenses" = { label = "Agresión", said = "delitos de agresión", plural = true, tried = ["La agresión estuvo por encima de su rango habitual en octubre.", "Las agresiones estuvieron por encima de su rango habitual en octubre."] }
 "Destruction/Damage/Vandalism of Property" = { label = "Vandalismo" }
 "Motor Vehicle Theft" = { label = "Robo de vehículo", said = "robos de vehículo", plural = true }
 "Fraud Offenses" = { label = "Fraude" }
@@ -157,8 +158,8 @@ call = "El código postal 78216 tuvo {counted} en octubre."
 "Property Found" = { label = "Propiedad encontrada" }
 "Property Lost" = { label = "Propiedad perdida" }
 "Prowler" = { label = "Merodeador" }
-"Rape" = { label = "Violación sexual", counted = { one = "{count} llamada que reporta una violación sexual", many = "{count} llamadas que reportan una violación sexual" }, tried = ["11 llamadas que reportan una violación"] }
-"Rape In Progress" = { label = "Violación sexual en curso", counted = { one = "{count} llamada que reporta una violación sexual en curso", many = "{count} llamadas que reportan una violación sexual en curso" } }
+"Rape" = { label = "Violación", counted = { one = "{count} llamada que reporta la violación de una persona", many = "{count} llamadas que reportan la violación de una persona" }, tried = ["11 llamadas que reportan una violación", "11 llamadas que reportan una violación sexual"] }
+"Rape In Progress" = { label = "Violación en curso", counted = { one = "{count} llamada que reporta la violación de una persona en curso", many = "{count} llamadas que reportan la violación de una persona en curso" } }
 "Recovered Stolen Property" = { label = "Propiedad robada recuperada" }
 "Robbery" = { label = "Robo con violencia" }
 "Robbery In Progress" = { label = "Robo con violencia en curso" }

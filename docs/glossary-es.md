@@ -4,7 +4,7 @@
 
 **Added since, and not approved:** 8 marked "proposed" below. Each is the owner's to approve.
 
-**Read back.** 170 of the 175 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 173 of the 173 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -143,12 +143,11 @@ The Texas courts' glossary gives "violencia intrafamiliar". "Violencia familiar"
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | violación sexual | "sexual assault" | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" |
-| Other | violación | "rape" | 11 llamadas que reportan que una persona fue violada | not read yet |
-| Other | violación de una persona | not read yet | 11 llamadas que reportan la violación de una persona | not read yet |
-| Other | caso de violación | not read yet | 11 llamadas que reportan un caso de violación | not read yet |
+| Proposed | violación | "rape" | 11 llamadas que reportan la violación de una persona | "11 calls reporting the rape of a person" |
+| Other | violación sexual | "sexual assault" | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" |
+| Other | caso de violación | "rape case" | 11 llamadas que reportan un caso de violación | "11 calls reporting a rape case" |
 
-"Violación" alone is the everyday word for rape, and in a sentence it read back as "a violation", because it is also the word for breaking a rule. "Violación sexual" cannot be read that way.
+"Violación" is the everyday word for rape, and it is also the word for breaking a rule: "11 llamadas que reportan una violación" read back as "reporting a violation". With "de una persona" it cannot be read that way, and it read back as rape. "Violación sexual" cannot be misread either, and it read back as "sexual assault", which in English is a wider and softer word.
 
 ### 15. disturbance (proposed)
 
@@ -257,7 +256,7 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | burglary | robo con allanamiento | stealing with breaking in | "burglary" |  |  |
 | vehicle theft | robo de vehículo | theft of a vehicle | "vehicle theft" |  |  |
 | family violence | violencia familiar | family violence | "domestic violence" |  |  |
-| rape | violación sexual | rape | "sexual assault" | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" |
+| rape | violación | rape | "rape" | 11 llamadas que reportan la violación de una persona | "11 calls reporting the rape of a person" |
 | violation, of a law | infracción | infraction | "infringement" | Infracción de tránsito | "Traffic violation" |
 | violation, of an order | incumplimiento | failure to comply | "breach" | Incumplimiento de una orden de protección | "Violation of a protection order" |
 | in progress | en curso | under way | "in progress" | Robo con violencia en curso | "Robbery with violence in progress" |
@@ -272,7 +271,7 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | a call reporting | llamada que reporta | call that reports | "call that reports" |  |  |
 | related, as in animal related | asuntos de | matters of | "matters of" | Asuntos de animales | "Animal issues" |
 
-Rape is "violación sexual", with both words: "violación" alone read back as "a violation". A law or an order that is broken is an "infracción" or an "incumplimiento", never a "violación", so that no name can be read two ways.
+Rape is "violación", and a count says "la violación de una persona": "una violación" alone read back as "a violation". A law or an order that is broken is an "infracción" or an "incumplimiento", never a "violación", so that no name can be read two ways.
 
 ## Reworked after reading back
 
@@ -282,7 +281,7 @@ A word that did not come back meaning the same thing was changed. What was tried
 | --- | --- | --- | --- | --- |
 | the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | "the city's data files" |
 | What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | "What was included in the count" |
-| rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | violación sexual | "sexual assault" |
+| rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | violación | "rape" |
 | crash | Choque grave | "Severe shock" | choque vehicular | "vehicle collision" |
 | a call about | 11 llamadas por pelea | "11 calls per fight" | llamada sobre | "call about" |
 
