@@ -2,7 +2,7 @@
 
 **A draft, not approved.** Every Spanish name here is a proposal, and each is the owner's to approve.
 
-24 types of offense and 149 kinds of call. Each is read back into English by Google's Cloud Translation three ways: alone, as a count of one, and inside a sentence. 166 of the 498 Spanish texts here have been read back.
+24 types of offense and 149 kinds of call. Each is read back into English by Google's Cloud Translation three ways: alone, as a count of one, and inside a sentence. 165 of the 498 Spanish texts here have been read back.
 
 "Read back" is Google's English for the Spanish, word for word as it gave it. This page is written by `python -m sazips.names` from `sazips/strings/es.toml`, `sazips/strings/en.toml` and `sazips/strings/readback.json`. To change a name, change the first and run that.
 
@@ -60,7 +60,7 @@
 | Assault | Agresión | "Assault" | 1 llamada sobre agresión | not read yet | El código postal 78216 tuvo 11 llamadas sobre agresión en octubre. | not read yet |
 | Assault in progress | Agresión en curso | "Assault in progress" | 1 llamada sobre agresión en curso | not read yet | El código postal 78216 tuvo 11 llamadas sobre agresión en curso en octubre. | not read yet |
 | Assist the public | Ayuda al público | not read yet | 1 llamada sobre ayuda al público | not read yet | El código postal 78216 tuvo 11 llamadas sobre ayuda al público en octubre. | not read yet |
-| Automatic crash alert | Alerta automática de choque | "Automatic crash alert" | 1 llamada sobre alerta automática de choque | not read yet | El código postal 78216 tuvo 11 llamadas sobre alerta automática de choque en octubre. | not read yet |
+| Automatic crash alert | Alerta automática de choque vehicular | not read yet | 1 llamada sobre alerta automática de choque vehicular | not read yet | El código postal 78216 tuvo 11 llamadas sobre alerta automática de choque vehicular en octubre. | not read yet |
 | Burglary | Robo con allanamiento | "Robbery with breaking and entering" | 1 llamada sobre robo con allanamiento | not read yet | El código postal 78216 tuvo 11 llamadas sobre robo con allanamiento en octubre. | not read yet |
 | Burglary in progress | Robo con allanamiento en curso | "Robbery with break-in in progress" | 1 llamada sobre robo con allanamiento en curso | not read yet | El código postal 78216 tuvo 11 llamadas sobre robo con allanamiento en curso en octubre. | not read yet |
 | Burglar alarm | Alarma antirrobo | "Burglar alarm" | 1 llamada sobre alarma antirrobo | not read yet | El código postal 78216 tuvo 11 llamadas sobre alarma antirrobo en octubre. | not read yet |

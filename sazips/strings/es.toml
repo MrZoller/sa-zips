@@ -75,7 +75,7 @@ call = "El código postal 78216 tuvo {counted} en octubre."
 "Assault" = { label = "Agresión" }
 "Assault In Progress" = { label = "Agresión en curso" }
 "Assist the Public" = { label = "Ayuda al público", tried = ["Asistencia al público"] }
-"Automatic Crash Alert" = { label = "Alerta automática de choque" }
+"Automatic Crash Alert" = { label = "Alerta automática de choque vehicular" }
 "Burglary" = { label = "Robo con allanamiento" }
 "Burglary (In Progress)" = { label = "Robo con allanamiento en curso" }
 "Burglary Alarm" = { label = "Alarma antirrobo" }
