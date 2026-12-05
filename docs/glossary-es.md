@@ -4,8 +4,6 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Added since, and not approved:** 4 marked "proposed" below. Each is the owner's to approve.
-
 **Read back.** 365 of the 365 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
@@ -264,34 +262,34 @@ The glossary said "por segundo mes", approved on December 4, 2026. After a range
 
 Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamadas policiales aquí son demasiado pocas para evaluar." The label that names the reading is another matter. The site lists each of the rule's six readings once, in one form, so under police calls the label still reads "Demasiado pocos para evaluar". A second label for calls would be better Spanish. It would also change the data file's list of readings, which holds one form for each, and that shape is settled.
 
-### 27. What drove it: the heading over a receipt's month by type of offense (proposed)
+### 27. What drove it: the heading over a receipt's month by type of offense (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | Qué movió el número | "What moved the number" | Qué movió el número | "What moved the number" |
-| Other | De dónde vino el cambio | "Where did the change come from?" | De dónde vino el cambio | "Where did the change come from?" |
-| Other | Qué lo movió | "What moved him" | Qué lo movió | "What moved him" |
-| Other | Qué lo impulsó | "What prompted him" | Qué lo impulsó | "What prompted him" |
+| Chosen | Qué movió el número | "What moved the number" | Qué movió el número | "What moved the number" |
+| Not chosen | De dónde vino el cambio | "Where did the change come from?" | De dónde vino el cambio | "Where did the change come from?" |
+| Not chosen | Qué lo movió | "What moved him" | Qué lo movió | "What moved him" |
+| Not chosen | Qué lo impulsó | "What prompted him" | Qué lo impulsó | "What prompted him" |
 
 "Qué movió el número" is what moved the number: the site's own verb for a count, with the thing it moves named. "De dónde vino el cambio" is where the change came from, a little longer, and came back as that. "Qué lo movió" came back as "What moved him": alone, "lo" is also a man. "Qué lo impulsó" is what pushed it, came back as "What prompted him", and is nearer to a cause than the list under it can show.
 
-### 28. Finding: the label before the reading in a receipt's copy as text (proposed)
+### 28. Finding: the label before the reading in a receipt's copy as text (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | Lectura | "Reading" | Lectura: Inusualmente bajo. | "Reading: Unusually low." |
-| Other | Hallazgo | "Find" | Hallazgo: Inusualmente bajo. | "Finding: Unusually low." |
-| Other | Resultado | "Result" | Resultado: Inusualmente bajo. | "Result: Unusually low." |
+| Chosen | Lectura | "Reading" | Lectura: Inusualmente bajo. | "Reading: Unusually low." |
+| Not chosen | Hallazgo | "Find" | Hallazgo: Inusualmente bajo. | "Finding: Unusually low." |
+| Not chosen | Resultado | "Result" | Resultado: Inusualmente bajo. | "Result: Unusually low." |
 
 "Lectura" is the word you chose on December 5 for what the rule found for a zip, so the label and the thing are one word. "Hallazgo" is the dictionary's word for a finding, and reads as a discovery. "Resultado" is a result, which you set aside for "reading".
 
-### 29. chance check: the test a measure under 30 a month must also clear (proposed)
+### 29. chance check: the test a measure under 30 a month must also clear (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | prueba de azar | "random test" | Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de azar. | "A type of crime that averages less than 30 per month must also pass a randomness test." |
-| Other | prueba de probabilidad | "probability test" | Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de probabilidad. | "A type of crime that averages less than 30 per month must also pass a probability test." |
-| Other | verificación de azar | "random verification" | Un tipo de delito que promedia menos de 30 al mes también debe pasar una verificación de azar. | "A type of crime that averages less than 30 per month must also pass a random check." |
+| Chosen | prueba de azar | "random test" | Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de azar. | "A type of crime that averages less than 30 per month must also pass a randomness test." |
+| Not chosen | prueba de probabilidad | "probability test" | Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de probabilidad. | "A type of crime that averages less than 30 per month must also pass a probability test." |
+| Not chosen | verificación de azar | "random verification" | Un tipo de delito que promedia menos de 30 al mes también debe pasar una verificación de azar. | "A type of crime that averages less than 30 per month must also pass a random check." |
 
 "Prueba de azar" keeps "el azar", the glossary's word for luck. "Prueba de probabilidad" is a probability test, a statistician's word. "Verificación de azar" is nearer to "check" and is not something Spanish says.
 
@@ -482,7 +480,7 @@ Added with the front page's sentences. Each is said one way wherever a sentence 
 
 Added with the brief's sentences. Each is said one way wherever a sentence needs it.
 
-## Words the receipts lean on (proposed)
+## Words the receipts lean on (approved 2026-12-05)
 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |

@@ -4,7 +4,7 @@ The Spanish strings file is written a part at a time, and each part is the owner
 
 - **The front page and the words every page shares:** approved by the owner, 2026-12-05. 248 strings.
 - **The brief:** approved by the owner, 2026-12-05. 350 strings.
-- **The receipts:** proposed, not approved. 149 strings.
+- **The receipts:** approved by the owner, 2026-12-05. 149 strings.
 
 **Read back.** 891 of the 891 Spanish texts here have been read back into English by Google's Cloud Translation. 178 came back as the site's own English, word for word.
 
@@ -1307,7 +1307,7 @@ How to read a row:
 | `receipt`, example: 78758 | Copy this receipt as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind. | Copie este comprobante como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta. | "Copy this receipt as text and paste it into any assistant, then ask your own question. The numbers are accompanied by the rule and what to keep in mind." |
 | `brief`, example: 78758 | Copy this brief as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind. | Copie este resumen como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta. | "Copy this summary as text and paste it into any assistant, then ask your own question. The numbers are accompanied by the rule and what to keep in mind." |
 
-## The receipts (proposed)
+## The receipts
 
 ### `ui.receipt`
 

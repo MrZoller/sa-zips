@@ -356,10 +356,10 @@ differs = "Calls are feminine, so a sentence about them says \"demasiado pocas\"
 es = "Demasiado pocas para evaluar"
 use = "Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocas para evaluar."
 
-# Added with the receipts' sentences, December 5, 2026. Open until the owner approves them.
+# Added with the receipts' sentences, December 5, 2026. The owner took the way proposed for all three that day.
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "What drove it: the heading over a receipt's month by type of offense"
 term = "What drove it"
 es = "Qué movió el número"
@@ -376,7 +376,7 @@ es = "Qué lo impulsó"
 use = "Qué lo impulsó"
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "Finding: the label before the reading in a receipt's copy as text"
 term = "Finding, as a label"
 es = "Lectura"
@@ -390,7 +390,7 @@ es = "Resultado"
 use = "Resultado: Inusualmente bajo."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "chance check: the test a measure under 30 a month must also clear"
 term = "chance check"
 es = "prueba de azar"
@@ -1234,7 +1234,7 @@ gloss = "on the city's site"
 use = "Abrir estos 3 registros en el sitio de la ciudad"
 
 [[group]]
-open = true
+approved_on = "2026-12-05"
 name = "Words the receipts lean on"
 note = "Added with the receipts' sentences. Each is said one way wherever a sentence needs it."
 
