@@ -120,11 +120,16 @@ class AFileThatIsNotTheSentences(unittest.TestCase):
                       SPANISH.replace('"front."', '"front"'),                                                 # a table is named to its dot
                       SPANISH.replace('"front."', '"front.", "front.headline."'),                            # a table held twice
                       SPANISH.replace('"ui.site."', '"ui.site.", "nothing."'),                               # the English file has nothing there
-                      SPANISH.replace('"ui.site."', '"ui.site.", "names."'),                                 # the names are no part's
                       SPANISH.replace('[[part]]\nname = "The front page"\nholds = ["numbers.", "front.", "ui.site."]\nopen = true\n', 'part = "the front page"\n'),
                       SPANISH.replace('[[part]]\nname = "The front page"\nholds = ["numbers.", "front.", "ui.site."]\nopen = true\n', 'part = ["the front page"]\n')):
             with self.assertRaises(ValueError, msg=wrong[:200]):
                 load(self, wrong)
+
+    def test_the_names_are_no_parts(self):
+        """They are read, held and approved another way (sazips.names), so a part that named them would hold them twice."""
+        for apart in ("names.", "names.offenses.", "readback.", "brief.kinds.counted."):
+            with self.assertRaisesRegex(ValueError, "a part needs a name and the tables it holds"):
+                load(self, SPANISH.replace('"ui.site."', f'"ui.site.", "{apart}"'))
 
     def test_a_part_is_open_or_gives_the_day_it_was_approved(self):
         self.assertEqual(spanish.still_open(load(self)), ["The front page"])
@@ -216,6 +221,15 @@ class WhatIsReadBack(unittest.TestCase):
                     self.assertIn(name, read)
         self.assertTrue(all(spanish.whole(text.spanish) and text.spanish.strip() for text in texts))
         self.assertGreater(len(texts), 300)
+
+    def test_only_what_a_part_holds_is_read_back(self):
+        es, en = real()
+        fewer = copy.deepcopy(es)
+        fewer["part"][0]["holds"].remove("ui.notfound.")          # its strings are still in the file, and no part answers for them
+        keys = {text.key for text in spanish.texts(fewer, en, FOUND)}
+        self.assertFalse([key for key in keys if key.startswith("ui.notfound.")])
+        self.assertIn("ui.notfound.headline", {text.key for text in every()})
+        self.assertFalse([text.key for text in every() if text.key.startswith(spanish.APART)])
 
     def test_a_sentence_is_read_as_the_site_last_said_it(self):
         (text,) = of("front.headline.some")
@@ -377,6 +391,12 @@ class ThePage(unittest.TestCase):
         page = spanish.page(again, en, {"Uno no lo tuvo.": {"en": "One did not have it.", "read": "2026-12-05"}}, FOUND)
         self.assertIn("## Reworked after reading back\n", page)
         self.assertIn("| `front.headline.one` | Uno no lo tuvo. | \"One did not have it.\" | 50 de 51 códigos postales tuvieron un junio normal. Uno no. |", page)
+        # "Now" is the string's text nearest what was tried: a part of a sentence in its place, where that is what was tried.
+        again["tried"] = {"fractions.about": ["Cerca de dos de cada tres llamadas terminaron sin un reporte escrito."], "usual.none": ["habitualmente ninguno"]}
+        page = spanish.page(again, en, {}, FOUND)
+        self.assertIn(f"| `fractions.about` | Cerca de dos de cada tres llamadas terminaron sin un reporte escrito. | {spanish.UNREAD} | "
+                      "Alrededor de dos de cada tres llamadas terminaron sin un reporte escrito. |", page)
+        self.assertIn(f"| `usual.none` | habitualmente ninguno | {spanish.UNREAD} | habitualmente cero |", page)
         without = copy.deepcopy(es)
         without.pop("tried", None)
         self.assertNotIn("Reworked after reading back", spanish.page(without, en, {}, FOUND))

@@ -27,6 +27,7 @@ Each sentence is the owner's to approve, a part at a time (`open`, then `approve
 from __future__ import annotations
 
 import datetime
+import difflib
 import json
 import string
 import sys
@@ -398,10 +399,11 @@ def page(spanish: dict, english: dict, read: dict, found: tuple | None = None) -
         lines += [""]
     dropped = tried(spanish)
     if dropped:
-        now = {text.key: text.spanish for text in reversed(every) if text.how != FRAMED}
+        # What the string says now, in the form nearest what was tried: alone, or in its place.
+        now = lambda key, was: max((text.spanish for text in every if text.key == key), key=lambda text: difflib.SequenceMatcher(None, text, was).ratio(), default="")
         lines += ["## Reworked after reading back", "", "A sentence that did not come back meaning the same thing was changed. What was tried is kept "
                   "here, with what it read back as.", "", "| String | Tried | Read back | Now |", "| --- | --- | --- | --- |"]
-        lines += [f"| `{key}` | {cell(text)} | {back(text, read)} | {cell(now.get(key, ''))} |" for key, text in dropped]
+        lines += [f"| `{key}` | {cell(text)} | {back(text, read)} | {cell(now(key, text))} |" for key, text in dropped]
         lines += [""]
     return "\n".join(lines)
 

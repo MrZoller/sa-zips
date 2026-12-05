@@ -361,7 +361,7 @@ source = "Independiente, y no es un ranking. Sin afiliación con la Ciudad de Sa
 "front.zip.no_map" = ["78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos está en la lista de todos los códigos postales.",
                       "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en la lista de todos los códigos postales.",
                       "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal está en la lista de todos los códigos postales."]
-"card.reading.low" = ["78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes"]
+"card.title.receipt" = ["78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes"]
 "ui.front.bar_caption" = ["La franja oscura de cada barra es el rango habitual del código postal. El símbolo es octubre."]
 "ui.front.box_all_text" = ["El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista, cada uno con un enlace a los registros de la ciudad."]
 "ui.front.pick" = ["Elija un código postal para ver su resumen completo."]
