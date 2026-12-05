@@ -3,7 +3,7 @@
 #
 # Every word here is written from the glossary (glossary.toml) and read back into English by Google's Cloud
 # Translation (sazips.readback). Each name is the owner's to approve, as each English name was: `approved` says
-# whether he has. docs/names-es.md lists them beside the English and beside what Google read each one back as, and is
+# whether he has, and `approved_on` the day. A new or changed name is his to approve again. docs/names-es.md lists them beside the English and beside what Google read each one back as, and is
 # written by `python -m sazips.names > docs/names-es.md`.
 #
 # A name keeps the city's own name as its key, as in en.toml. The city's names with no row there have none here.
@@ -12,7 +12,8 @@
 # is broken is an "infracción" or an "incumplimiento", never a "violación".
 # `tried` on a name is Spanish that was tried and dropped after it was read back; the page lists it with its reading.
 
-approved = false
+approved = true
+approved_on = "2026-12-05"
 
 [brief.kinds.counted]
 # How a count of a kind of call is said, for a name with no forms of its own: "11 llamadas sobre pelea".

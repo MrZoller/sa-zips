@@ -16,6 +16,7 @@ Each name is the owner's to approve, as each English name was. The standard libr
 
 from __future__ import annotations
 
+import datetime
 import json
 import sys
 import tomllib
@@ -58,6 +59,11 @@ def load(path: Path | None = None, english: Path | None = None) -> dict:
     if not (isinstance(offense, dict) and set(offense) == {"one", "other"} and all("{The}" in text and "{said}" in text for text in offense.values())) \
             or "{counted}" not in frames.get("call", ""):
         raise ValueError(f"{path}: the sentences a name is read back in are missing")
+    if spanish.get("approved"):
+        try:
+            datetime.date.fromisoformat(spanish.get("approved_on"))
+        except (TypeError, ValueError):
+            raise ValueError(f"{path}: approved names give the day they were approved, as approved_on") from None
     for group in ("offenses", "calls"):
         for city, name in names[group].items():
             tried = name.get("tried", [])
@@ -114,7 +120,7 @@ def page(spanish: dict, english: dict, read: dict) -> str:
     done = [text for text in texts if text in read]
     names = spanish["names"]
     lines = ["# The plain names in Spanish", ""]
-    lines += ["Every name here is approved by the owner." if spanish.get("approved") else
+    lines += [f"**Approved by the owner, {spanish['approved_on']}.** A new or changed name is his to approve." if spanish.get("approved") else
               "**A draft, not approved.** Every Spanish name here is a proposal, and each is the owner's to approve.", ""]
     lines += [f"{len(names['offenses'])} types of offense and {len(names['calls'])} kinds of call. Each is read back into English by Google's Cloud "
               f"Translation three ways: alone, as a count of one, and inside a sentence. {len(done)} of the {len(texts)} Spanish texts here have been read back."

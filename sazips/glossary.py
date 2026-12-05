@@ -8,6 +8,7 @@ Spanish form, and the choices that are the owner's. The readings are in `sazips/
 a test keeps docs/glossary-es.md in step with both files. Every Spanish word in the glossary is the owner's to
 approve: until `approved` is true there the page says it is a draft, and after that it gives the day he approved it.
 A choice or a group added since carries `open = true` until he has approved it too, and the page marks it as proposed.
+Once he has, it carries the day instead, `approved_on`, and the page gives it.
 
 The standard library only.
 """
@@ -49,12 +50,17 @@ def load(path: Path = GLOSSARY) -> dict:
     for choice in found.get("choice", []):
         if "term" in choice and choice["term"] not in seen:
             raise ValueError(f"{path}: the choice for {choice['en']!r} names a term the glossary does not list")
-    if found.get("approved"):
-        day = found.get("approved_on")
+    days = [found.get("approved_on")] if found.get("approved") else []
+    for entry in (*found.get("choice", []), *found.get("group", [])):
+        if "approved_on" in entry:
+            if entry.get("open") or not found.get("approved"):
+                raise ValueError(f"{path}: {entry.get('en') or entry['name']!r} gives a day it was approved, and is open or in a draft")
+            days.append(entry["approved_on"])
+    for day in days:
         try:
             datetime.date.fromisoformat(day)
         except (TypeError, ValueError):
-            raise ValueError(f"{path}: an approved glossary gives the day it was approved, as approved_on") from None
+            raise ValueError(f"{path}: the day something was approved is written as approved_on, a year, a month and a day") from None
     return found
 
 
@@ -110,6 +116,9 @@ def page(glossary: dict, read: dict) -> str:
     lines += [f"**Approved by the owner, {glossary['approved_on']}.** He chose among the ways listed under \"The owner's choices\" and approved "
               "the rest as written. A new or changed word is his to approve." if approved else
               "**A draft, not approved.** Every Spanish word here is a proposal, and each is the owner's to approve.", ""]
+    later = sorted({entry["approved_on"] for entry in (*glossary.get("choice", []), *glossary.get("group", [])) if "approved_on" in entry})
+    if later:
+        lines += [f"**Added since, and approved by him:** each choice and each group below that gives a day of its own ({', '.join(later)}).", ""]
     if waiting:
         lines += [f"**Added since, and not approved:** {len(waiting)} marked \"proposed\" below. Each is the owner's to approve.", ""]
     if not done:
@@ -129,7 +138,7 @@ def page(glossary: dict, read: dict) -> str:
     lines += ["## The owner's choices" if approved else "## Choices that are the owner's", ""]
     for number, choice in enumerate(glossary.get("choice", []), 1):
         made = approved and not choice.get("open")
-        lines += [f"### {number}. {choice['en']}" + (" (proposed)" if approved and not made else ""), "",
+        lines += [f"### {number}. {choice['en']}" + (" (proposed)" if approved and not made else f" (chosen {choice['approved_on']})" if "approved_on" in choice else ""), "",
                   "| | Spanish | Read back | In a sentence | Read back |", "| --- | --- | --- | --- | --- |"]
         for label, way in [("Chosen" if made else "Proposed", choice)] + [("Not chosen" if made else "Other", other) for other in choice["other"]]:
             lines += [f"| {label} | {cell(way['es'])} | {back(way['es'], read)} | {cell(way['use'])} | {back(way['use'], read)} |"]
@@ -137,7 +146,7 @@ def page(glossary: dict, read: dict) -> str:
     lines += [glossary["page"]["follows"], ""]
 
     for group in glossary.get("group", []):
-        lines += [f"## {group['name']}" + (" (proposed)" if approved and group.get("open") else ""), "",
+        lines += [f"## {group['name']}" + (" (proposed)" if approved and group.get("open") else f" (approved {group['approved_on']})" if "approved_on" in group else ""), "",
                   "| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |",
                   "| --- | --- | --- | --- | --- | --- |"]
         for term in group.get("term", []):

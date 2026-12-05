@@ -1,6 +1,6 @@
 # The plain names in Spanish
 
-**A draft, not approved.** Every Spanish name here is a proposal, and each is the owner's to approve.
+**Approved by the owner, 2026-12-05.** A new or changed name is his to approve.
 
 24 types of offense and 149 kinds of call. Each is read back into English by Google's Cloud Translation three ways: alone, as a count of one, and inside a sentence. 505 of the 505 Spanish texts here have been read back.
 

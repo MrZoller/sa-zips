@@ -139,7 +139,9 @@ class AFileThatIsNotTheNames(unittest.TestCase):
                        SPANISH.replace(', other = "{The} {said} subieron."', ""), SPANISH.replace('call = "El 78216 tuvo {counted} en octubre."\n', ""),
                        SPANISH.replace('{ label = "Pelea" }', '{ label = "Pelea", tried = "Riña" }'),
                        SPANISH.replace('{ label = "Pelea" }', '{ label = "Pelea", tried = ["Pelea"] }'),
-                       SPANISH.replace('{ label = "Pelea" }', '{ label = "Pelea", tried = [""] }')):
+                       SPANISH.replace('{ label = "Pelea" }', '{ label = "Pelea", tried = [""] }'),
+                       SPANISH.replace("approved = false", "approved = true"),
+                       SPANISH.replace("approved = false", 'approved = true\napproved_on = "December 5"')):
             self.assertNotEqual(broken, SPANISH)
             with self.assertRaises(ValueError):
                 Files(self, broken).load()
@@ -161,8 +163,8 @@ class ThePage(unittest.TestCase):
         self.assertIn("2 of the 13 Spanish texts here have been read back.", page)
         self.assertIn("**A draft, not approved.**", page)
         self.assertIn("**Not read back yet:** none of the 13 Spanish texts", names.page(spanish, english, {}))
-        signed = names.page({**spanish, "approved": True}, english, read)
-        self.assertIn("Every name here is approved by the owner.", signed)
+        signed = names.page({**spanish, "approved": True, "approved_on": "2026-12-05"}, english, read)
+        self.assertIn("**Approved by the owner, 2026-12-05.**", signed)
         self.assertNotIn("draft", signed)
 
 

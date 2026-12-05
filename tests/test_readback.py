@@ -379,6 +379,24 @@ class TheGlossary(unittest.TestCase):
             self.assertIn("| Other | recibo |", marked)
             self.assertIn("## Words (proposed)", marked)
             self.assertNotIn("(proposed)", glossary.page({**added, "approved": False}, read))      # a draft marks nothing: all of it is proposed
+            # Once he has approved what was added, it gives the day in place of the mark.
+            path.write_text('approved = true\napproved_on = "2026-12-04"\n' + later.replace("open = true", 'approved_on = "2026-12-05"'), encoding="utf-8")
+            chosen = glossary.load(path)
+            self.assertEqual(glossary.still_open(chosen), [])
+            dated = glossary.page(chosen, read)
+            self.assertIn("**Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).", dated)
+            self.assertIn("### 1. receipt (chosen 2026-12-05)", dated)
+            self.assertIn("| Chosen | comprobante |", dated)
+            self.assertIn("| Not chosen | recibo |", dated)
+            self.assertIn("## Words (approved 2026-12-05)", dated)
+            self.assertNotIn("proposed", dated)
+            for wrong in (later.replace("open = true", 'open = true\napproved_on = "2026-12-05"'), later.replace("open = true", 'approved_on = "soon"')):
+                path.write_text('approved = true\napproved_on = "2026-12-04"\n' + wrong, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    glossary.load(path)
+            path.write_text(later.replace("open = true", 'approved_on = "2026-12-05"'), encoding="utf-8")     # a draft approves nothing
+            with self.assertRaises(ValueError):
+                glossary.load(path)
 
     def test_an_entry_missing_a_part_or_listed_twice_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:

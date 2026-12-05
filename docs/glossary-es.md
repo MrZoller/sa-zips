@@ -2,7 +2,7 @@
 
 **Approved by the owner, 2026-12-04.** He chose among the ways listed under "The owner's choices" and approved the rest as written. A new or changed word is his to approve.
 
-**Added since, and not approved:** 8 marked "proposed" below. Each is the owner's to approve.
+**Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
 **Read back.** 173 of the 173 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
@@ -91,70 +91,70 @@ This page is written by `python -m sazips.glossary` from `sazips/strings/glossar
 
 "Código ZIP" is the Postal Service's own Spanish and is shorter. "Código postal" is understood by every reader, wherever they learned Spanish. The site's name stays SA Zips.
 
-### 9. assault (proposed)
+### 9. assault (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | agresión | "assault" | En octubre hubo 120 delitos de agresión. | "In October there were 120 assault crimes." |
-| Other | asalto | "assault" | En octubre hubo 120 delitos de asalto. | "In October there were 120 assault crimes." |
+| Chosen | agresión | "assault" | En octubre hubo 120 delitos de agresión. | "In October there were 120 assault crimes." |
+| Not chosen | asalto | "assault" | En octubre hubo 120 delitos de asalto. | "In October there were 120 assault crimes." |
 
 "Asalto" looks like "assault", and some agencies use it that way, but in the Spanish of Mexico it means a holdup. The Texas courts' glossary for interpreters gives "agresión".
 
-### 10. robbery (proposed)
+### 10. robbery (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | robo con violencia | "robbery with violence" | En octubre hubo 30 delitos de robo con violencia. | "In October there were 30 violent robbery crimes." |
-| Other | atraco | "holdup" | En octubre hubo 30 delitos de atraco. | "In October there were 30 robbery crimes." |
-| Other | robo a mano armada | "armed robbery" | En octubre hubo 30 delitos de robo a mano armada. | "In October there were 30 armed robbery crimes." |
+| Chosen | robo con violencia | "robbery with violence" | En octubre hubo 30 delitos de robo con violencia. | "In October there were 30 violent robbery crimes." |
+| Not chosen | atraco | "holdup" | En octubre hubo 30 delitos de atraco. | "In October there were 30 robbery crimes." |
+| Not chosen | robo a mano armada | "armed robbery" | En octubre hubo 30 delitos de robo a mano armada. | "In October there were 30 armed robbery crimes." |
 
 "Robo" alone is any stealing. "Asalto" is the everyday word for a holdup, and is left out because it is also used for assault. "Atraco" is a holdup too, and is heard less in Texas.
 
-### 11. theft (proposed)
+### 11. theft (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | hurto | "theft" | En octubre hubo 240 delitos de hurto. | "In October there were 240 theft crimes." |
-| Other | robo | "heist" | En octubre hubo 240 delitos de robo. | "In October there were 240 robbery crimes." |
+| Chosen | hurto | "theft" | En octubre hubo 240 delitos de hurto. | "In October there were 240 theft crimes." |
+| Not chosen | robo | "heist" | En octubre hubo 240 delitos de robo. | "In October there were 240 robbery crimes." |
 
 "Robo" is the everyday word, and alone it would also cover robbery and burglary, which the city counts apart. "Hurto" is the courts' word for taking without force: understood by all, and less everyday.
 
-### 12. burglary (proposed)
+### 12. burglary (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | robo con allanamiento | "burglary" | En octubre hubo 45 delitos de robo con allanamiento. | "In October there were 45 robbery crimes involving breaking and entering." |
-| Other | allanamiento de morada | "breaking and entering" | En octubre hubo 45 delitos de allanamiento de morada. | "In October there were 45 home invasion crimes." |
-| Other | robo a casa o negocio | "burglary at home or business" | En octubre hubo 45 delitos de robo a casa o negocio. | "In October there were 45 crimes of burglary of homes or businesses." |
+| Chosen | robo con allanamiento | "burglary" | En octubre hubo 45 delitos de robo con allanamiento. | "In October there were 45 robbery crimes involving breaking and entering." |
+| Not chosen | allanamiento de morada | "breaking and entering" | En octubre hubo 45 delitos de allanamiento de morada. | "In October there were 45 home invasion crimes." |
+| Not chosen | robo a casa o negocio | "burglary at home or business" | En octubre hubo 45 delitos de robo a casa o negocio. | "In October there were 45 crimes of burglary of homes or businesses." |
 
 "Allanamiento de morada" is breaking into a home, and the city's count takes in shops and other buildings too. "Robo a casa o negocio" is plain, and leaves out a break-in where nothing is taken.
 
-### 13. family violence (proposed)
+### 13. family violence (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | violencia familiar | "domestic violence" | 11 llamadas sobre violencia familiar | "11 calls about domestic violence" |
-| Other | violencia intrafamiliar | "domestic violence" | 11 llamadas sobre violencia intrafamiliar | "11 calls about domestic violence" |
-| Other | violencia doméstica | "domestic violence" | 11 llamadas sobre violencia doméstica | "11 calls about domestic violence" |
+| Chosen | violencia familiar | "domestic violence" | 11 llamadas sobre violencia familiar | "11 calls about domestic violence" |
+| Not chosen | violencia intrafamiliar | "domestic violence" | 11 llamadas sobre violencia intrafamiliar | "11 calls about domestic violence" |
+| Not chosen | violencia doméstica | "domestic violence" | 11 llamadas sobre violencia doméstica | "11 calls about domestic violence" |
 
 The Texas courts' glossary gives "violencia intrafamiliar". "Violencia familiar" is shorter and says the same. "Violencia doméstica" is the everyday phrase, and Texas law says "family", not "domestic".
 
-### 14. rape (proposed)
+### 14. rape (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | violación | "rape" | 11 llamadas que reportan la violación de una persona | "11 calls reporting the rape of a person" |
-| Other | violación sexual | "sexual assault" | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" |
-| Other | caso de violación | "rape case" | 11 llamadas que reportan un caso de violación | "11 calls reporting a rape case" |
+| Chosen | violación | "rape" | 11 llamadas que reportan la violación de una persona | "11 calls reporting the rape of a person" |
+| Not chosen | violación sexual | "sexual assault" | 11 llamadas que reportan una violación sexual | "11 calls reporting sexual assault" |
+| Not chosen | caso de violación | "rape case" | 11 llamadas que reportan un caso de violación | "11 calls reporting a rape case" |
 
 "Violación" is the everyday word for rape, and it is also the word for breaking a rule: "11 llamadas que reportan una violación" read back as "reporting a violation". With "de una persona" it cannot be read that way, and it read back as rape. "Violación sexual" cannot be misread either, and it read back as "sexual assault", which in English is a wider and softer word.
 
-### 15. disturbance (proposed)
+### 15. disturbance (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | disturbio | "riot" | 11 llamadas sobre disturbio familiar | "11 calls about family disturbance" |
-| Other | altercado | "altercation" | 11 llamadas sobre altercado familiar | "11 calls about a family altercation" |
+| Chosen | disturbio | "riot" | 11 llamadas sobre disturbio familiar | "11 calls about family disturbance" |
+| Not chosen | altercado | "altercation" | 11 llamadas sobre altercado familiar | "11 calls about a family altercation" |
 
 "Disturbio" is the word Spanish-language news in the United States uses for a disturbance call. Alone it can also mean unrest in the street, and it read back as "riot". "Altercado" is a quarrel between people, which is narrower: it leaves out noise.
 
@@ -246,7 +246,7 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | Print | Imprimir | print | "Print" |  |  |
 | Copy | Copiar | copy | "Copy" |  |  |
 
-## Words the plain names lean on (proposed)
+## Words the plain names lean on (approved 2026-12-05)
 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |

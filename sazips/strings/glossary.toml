@@ -125,10 +125,10 @@ differs = "\"Código ZIP\" is the Postal Service's own Spanish and is shorter. \
 es = "código ZIP"
 use = "Buscar un código ZIP"
 
-# Added with the plain names, December 5, 2026. Open until the owner approves them.
+# Added with the plain names, and chosen by the owner, on December 5, 2026.
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "assault"
 term = "assault"
 es = "agresión"
@@ -139,7 +139,7 @@ es = "asalto"
 use = "En octubre hubo 120 delitos de asalto."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "robbery"
 term = "robbery"
 es = "robo con violencia"
@@ -153,7 +153,7 @@ es = "robo a mano armada"
 use = "En octubre hubo 30 delitos de robo a mano armada."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "theft"
 term = "theft"
 es = "hurto"
@@ -164,7 +164,7 @@ es = "robo"
 use = "En octubre hubo 240 delitos de robo."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "burglary"
 term = "burglary"
 es = "robo con allanamiento"
@@ -178,7 +178,7 @@ es = "robo a casa o negocio"
 use = "En octubre hubo 45 delitos de robo a casa o negocio."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "family violence"
 term = "family violence"
 es = "violencia familiar"
@@ -192,7 +192,7 @@ es = "violencia doméstica"
 use = "11 llamadas sobre violencia doméstica"
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "rape"
 term = "rape"
 es = "violación"
@@ -206,7 +206,7 @@ es = "caso de violación"
 use = "11 llamadas que reportan un caso de violación"
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "disturbance"
 term = "disturbance"
 es = "disturbio"
@@ -580,7 +580,7 @@ es = "Copiar"
 gloss = "copy"
 
 [[group]]
-open = true
+approved_on = "2026-12-05"
 name = "Words the plain names lean on"
 note = "Rape is \"violación\", and a count says \"la violación de una persona\": \"una violación\" alone read back as \"a violation\". A law or an order that is broken is an \"infracción\" or an \"incumplimiento\", never a \"violación\", so that no name can be read two ways."
 

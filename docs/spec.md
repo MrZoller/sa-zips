@@ -498,7 +498,7 @@ Written and approved on December 4, 2026. The owner chose among the ways offered
   | zip code | código postal | "zip code" | código ZIP |
 
   The closest was "receipt". "Recibo" read back as "receipt" alone and in a sentence, where "comprobante" alone read back as "voucher". He kept "comprobante": it is a paper that proves something, and "recibo" is what a store hands over, or a bill.
-- **The glossary says whether it is approved,** and the day (`approved`, `approved_on`), and its page says so in its first line. A draft says it is a draft. A choice or a group added after that day carries `open = true` until the owner has approved it too, and the page marks it as proposed and counts what is waiting.
+- **The glossary says whether it is approved,** and the day (`approved`, `approved_on`), and its page says so in its first line. A draft says it is a draft. A choice or a group added after that day carries `open = true` until the owner has approved it too, and the page marks it as proposed and counts what is waiting. Once he has, it carries the day instead (`approved_on`), and the page gives the day beside it. A day on something still open, or in a draft, is refused.
 - **How the words were picked.** Plain words a neighbor would use, as in English. The city's own Spanish where it has a word, because a reader meets the same words on the city's pages: its Spanish companion to its Police Response dashboard for January to April 2025 says "llamadas de servicio", "delitos reportados" and "reporte policial", and a city memo in Spanish of April 1, 2026 says "oficiales de SAPD" and uses "agentes" for federal agents. Each was read in part on December 4, 2026. No word that judges a place or alarms, and a test holds the proposed words to that.
 - **Not in it.** The plain names for kinds of call and types of offense, 173 of them, which came next ("The plain names in Spanish", below). Nor the sentences, nor the line that says a page is a translation. Each is the owner's to approve.
 
@@ -560,7 +560,7 @@ The reviewer found one fault: when Google answered one request and refused the n
 
 ### The plain names in Spanish
 
-Written December 5, 2026. **Not approved:** each name is a proposal, and each is the owner's to approve, as each English name was.
+Written December 5, 2026, and **approved by the owner that day**, as each English name was: he took the way proposed for each of the seven choices below, and merging the names approved the rest as written. The file says so and gives the day (`approved`, `approved_on`), its page says so in its first line, and a file that says it is approved and gives no day is refused. A new or changed name is his to approve.
 
 - **Where they are.** `sazips/strings/es.toml`, the Spanish strings file, which so far holds only the names and how a count of a kind of call is said. No page is built from it yet. `python -m sazips.names` writes `docs/names-es.md`, which sets each name beside its English and beside what Google read it back as, and a test keeps the page in step.
 - **What it holds.** 173 names: 24 types of offense and 149 kinds of call, each under the city's own name for it, as in the English file. A file that names anything the English file does not, leaves one out, or lists them in another order is refused. A kind of call with no plain English name has no Spanish one either.
@@ -617,11 +617,23 @@ Written December 5, 2026. **Not approved:** each name is a proposal, and each is
 | Family violence | Violencia familiar | "Domestic violence" | One of the owner's choices |
 | Weapons | Armas | "Arms" alone, "weapons" in a sentence | |
 
-**Seven choices are the owner's,** added to the glossary and marked as proposed until he makes them: assault, robbery, theft, burglary, family violence, rape and disturbance. Each is there with the other ways to say it and what Google read each way back as.
+**Seven choices were the owner's,** added to the glossary with the other ways to say each and what Google read each way back as. On December 5, 2026 he took the way proposed for all seven:
+
+| English | Chosen | Not chosen |
+| --- | --- | --- |
+| assault | agresión | asalto |
+| robbery | robo con violencia | atraco; robo a mano armada |
+| theft | hurto | robo |
+| burglary | robo con allanamiento | allanamiento de morada; robo a casa o negocio |
+| family violence | violencia familiar | violencia intrafamiliar; violencia doméstica |
+| rape | violación, and in a count "la violación de una persona" | violación sexual; caso de violación |
+| disturbance | disturbio | altercado |
+
+The glossary gives that day on each of the seven and on the group of words the names lean on, which he approved with them.
 
 **What reading back could not show.** Whether "hurto" sounds bookish to a reader in San Antonio, whether "disturbio" sounds like unrest in the street, and whether a name's gender is right. Those rest on the writer and on the sources named in "The glossary".
 
-**What was checked.** 16 tests for the names, with a stand-in for Google. Seven of them hold the names themselves to the choices above: "violación" in a rape's name and no other, no "asalto", the glossary's word wherever the English has its term, "en curso" exactly where the English says "in progress", and "llamada" for one and "llamadas" for more. Broken 43 ways in a scratch copy, each was noticed by a test. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
+**What was checked.** 16 tests for the names, with a stand-in for Google. Seven of them hold the names themselves to the choices above: "violación" in a rape's name and no other, no "asalto", the glossary's word wherever the English has its term, "en curso" exactly where the English says "in progress", and "llamada" for one and "llamadas" for more. Broken 55 ways in a scratch copy, the approval's lines among them, each was noticed by a test. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
 
 Google has now been sent 1,016 texts in all, 45,832 characters, the glossary's included.
 
