@@ -139,9 +139,10 @@ class Words:
             plain["counted"] = named["counted"]
         return plain
 
-    def hour(self, hour: int) -> str:
-        """An hour of the day, 0 to 23, as the language writes it: "1 pm"."""
-        return self.raw("hours.names")[hour]
+    def hour(self, hour: int, said: bool = False) -> str:
+        """An hour of the day, 0 to 23, as the language writes it: "1 pm". `said` when it stands inside a sentence,
+        where a language may write it another way than on a chart's axis."""
+        return self.raw("brief.hours.said" if said else "hours.names")[hour]
 
     def day(self, iso: str) -> str:
         """"2026-10-31" as the language writes a date."""
@@ -974,11 +975,11 @@ def hours(words: Words, by_hour: dict, mark: tuple = ("", "")) -> list:
         return [words.line("brief.hours.none", line=line)]
     slowest = slowest_hour(by_hour)
     others = [timed[hour] for hour in timed if hour != slowest]
-    said = {"slowest": mark[0] + words.hour(slowest) + mark[1], "minutes": timed[slowest], "count": words.count(len(timed))}
+    said = {"slowest": mark[0] + words.hour(slowest, said=True) + mark[1], "minutes": timed[slowest], "count": words.count(len(timed))}
     if not others:
         key = "one"
     elif len(others) == 1:
-        key, said = "two", {**said, "other": words.hour(next(hour for hour in timed if hour != slowest)), "low": others[0]}
+        key, said = "two", {**said, "other": words.hour(next(hour for hour in timed if hour != slowest), said=True), "low": others[0]}
     else:
         key = ("all" if not blank else "some") + ("_flat" if min(others) == max(others) else "")
         said = {**said, "low": min(others), "high": max(others)}

@@ -296,6 +296,66 @@ use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango 
 es = "por segundo mes consecutivo"
 use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes consecutivo"
 
+# Added with the brief's sentences, December 5, 2026. The owner took the way proposed for all five that day.
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "called out: named on a page because it is outside its range"
+term = "called out"
+es = "se señala"
+use = "Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar."
+differs = "\"Señalar\" is to point at something, which is what the page does. \"Destacar\" is to make something stand out, and the site never says a place stood out. \"Mencionar\" is only to mention, which is weaker than the English."
+[[choice.other]]
+es = "se destaca"
+use = "Un tipo tan pequeño se destaca solo cuando su cambio es más de lo que el azar podría explicar."
+[[choice.other]]
+es = "se menciona"
+use = "Un tipo tan pequeño se menciona solo cuando su cambio es más de lo que el azar podría explicar."
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "timed calls: calls with a recorded wait"
+term = "timed calls"
+es = "llamadas con una espera registrada"
+use = "La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica."
+differs = "\"Llamadas con una espera registrada\" says what the city has: a call whose wait is on record. \"Llamadas cronometradas\" is a stopwatch's word, shorter, and the one that came back as \"timed calls\" every time. Without \"una\", the longer form came back three times as \"recorded calls on hold\"."
+[[choice.other]]
+es = "llamadas cronometradas"
+use = "La otra hora tiene menos de 50 llamadas cronometradas, demasiado pocas para dar una espera típica."
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "council member"
+term = "council member"
+es = "concejal"
+use = "La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección."
+differs = "\"Concejal\" is one plain word. \"Miembro del concejo municipal\" is what a city's own notices tend to say, and is longer."
+[[choice.other]]
+es = "miembro del concejo municipal"
+use = "La búsqueda de direcciones de la ciudad dice quién es el miembro del concejo municipal y cuál es la asociación de vecinos de una dirección."
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "The month in five sentences"
+term = "The month in five sentences"
+es = "El mes en cinco oraciones"
+use = "El mes en cinco oraciones"
+differs = "\"Oración\" is the grammar word for a sentence, and also a prayer. \"Frase\" is the everyday word, and is looser: a phrase as well as a sentence."
+[[choice.other]]
+es = "El mes en cinco frases"
+use = "El mes en cinco frases"
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "too few to judge, as the label under police calls"
+term = "too few to judge, as a label"
+es = "Demasiado pocos para evaluar"
+use = "Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocos para evaluar."
+differs = "Calls are feminine, so a sentence about them says \"demasiado pocas\": \"Las llamadas policiales aquí son demasiado pocas para evaluar.\" The label that names the reading is another matter. The site lists each of the rule's six readings once, in one form, so under police calls the label still reads \"Demasiado pocos para evaluar\". A second label for calls would be better Spanish. It would also change the data file's list of readings, which holds one form for each, and that shape is settled."
+[[choice.other]]
+es = "Demasiado pocas para evaluar"
+use = "Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocas para evaluar."
+
 # The words, in groups.
 
 [[group]]
@@ -901,3 +961,227 @@ en = "a handful of reports"
 es = "unos pocos reportes"
 gloss = "a few reports"
 use = "Los códigos postales pequeños pueden dar un salto con unos pocos reportes."
+
+[[group]]
+approved_on = "2026-12-05"
+name = "Words the brief leans on"
+note = "Added with the brief's sentences. Each is said one way wherever a sentence needs it."
+
+[[group.term]]
+en = "called out"
+es = "se señala"
+gloss = "is pointed out"
+
+[[group.term]]
+en = "timed calls"
+es = "llamadas con una espera registrada"
+gloss = "calls with a recorded wait"
+use = "Ninguna hora del día tiene las 50 llamadas con una espera registrada que se necesitan para dar una espera típica."
+tried = ["llamadas con espera registrada"]
+
+[[group.term]]
+en = "council member"
+es = "concejal"
+gloss = "councilor"
+
+[[group.term]]
+en = "The month in five sentences"
+es = "El mes en cinco oraciones"
+gloss = "The month in five sentences"
+
+[[group.term]]
+en = "too few to judge, as a label"
+es = "Demasiado pocos para evaluar"
+gloss = "Too few to evaluate"
+
+[[group.term]]
+en = "are too few to judge, said of calls in a sentence"
+es = "son demasiado pocas para evaluar"
+gloss = "are too few, of calls, to evaluate"
+use = "Las llamadas policiales aquí también son demasiado pocas para evaluar."
+
+[[group.term]]
+en = "enough calls to judge"
+es = "suficientes llamadas para evaluar"
+gloss = "enough calls to evaluate"
+use = "Ningún tipo de llamada tiene aquí suficientes llamadas para evaluar."
+
+[[group.term]]
+en = "furthest out of its range"
+es = "más alejado de su rango"
+gloss = "furthest from its range"
+use = "Los tres más alejados de su rango: 12 llamadas sobre pelea, por encima del rango habitual de 3 a 9."
+
+[[group.term]]
+en = "does not count as unusual"
+es = "no cuenta como inusual"
+gloss = "does not count as unusual"
+use = "Un solo mes bajo no cuenta como inusual."
+
+[[group.term]]
+en = "is counted, of what a page's figures take in"
+es = "entra en el conteo"
+gloss = "enters the count"
+use = "Lo que pasa allí no entra en el conteo de esta página."
+
+[[group.term]]
+en = "the same test applies"
+es = "se aplica la misma prueba"
+gloss = "the same test is applied"
+use = "En septiembre también estuvieron por debajo del rango, y se aplica la misma prueba."
+
+[[group.term]]
+en = "October, as the subject of a sentence"
+es = "el mes de octubre"
+gloss = "the month of October"
+use = "El mes de octubre quedó por debajo del rango habitual."
+
+[[group.term]]
+en = "report written"
+es = "reporte escrito"
+gloss = "written report"
+use = "Dos de cada tres llamadas terminaron con un reporte escrito."
+
+[[group.term]]
+en = "No report"
+es = "Sin reporte"
+gloss = "Without report"
+
+[[group.term]]
+en = "cancelled"
+es = "cancelada"
+gloss = "cancelled"
+use = "Dos de cada tres llamadas fueron canceladas."
+
+[[group.term]]
+en = "share, of calls"
+es = "proporción"
+gloss = "proportion"
+use = "Proporción de llamadas que terminaron en un reporte escrito."
+
+[[group.term]]
+en = "percent, as a noun"
+es = "porcentaje"
+gloss = "percentage"
+use = "Un cambio se da como porcentaje cuando hubo 30 delitos o más el año anterior."
+
+[[group.term]]
+en = "a jump, a drop"
+es = "un salto, una caída"
+gloss = "a jump, a fall"
+use = "Un reporte más se leería como un salto del 13%."
+
+[[group.term]]
+en = "median"
+es = "mediana"
+gloss = "median"
+use = "\"Típica\" significa la mediana."
+
+[[group.term]]
+en = "row, of a table"
+es = "fila"
+gloss = "row"
+use = "Cada tipo con 50 llamadas tiene una fila."
+
+[[group.term]]
+en = "dashed lines"
+es = "líneas punteadas"
+gloss = "dotted lines"
+use = "Las líneas punteadas indican el rango habitual."
+
+[[group.term]]
+en = "hatched"
+es = "rayada"
+gloss = "striped"
+use = "La parte rayada es Windcrest, que tiene su propia policía."
+
+[[group.term]]
+en = "inset, on a map"
+es = "recuadro"
+gloss = "box"
+use = "El recuadro muestra toda la ciudad."
+
+[[group.term]]
+en = "navy, the color"
+es = "azul marino"
+gloss = "navy blue"
+use = "Las dos barras azul marino son septiembre y octubre."
+
+[[group.term]]
+en = "property crimes"
+es = "delitos contra la propiedad"
+gloss = "crimes against property"
+
+[[group.term]]
+en = "crimes against people"
+es = "delitos contra personas"
+gloss = "crimes against persons"
+
+[[group.term]]
+en = "drug, weapon and similar offenses"
+es = "delitos de drogas, de armas y similares"
+gloss = "offenses of drugs, of weapons and similar"
+
+[[group.term]]
+en = "conviction"
+es = "condena"
+gloss = "conviction"
+use = "No es una condena, y los totales difieren de los conteos oficiales del FBI."
+
+[[group.term]]
+en = "request for police"
+es = "solicitud de policía"
+gloss = "request for police"
+use = "Una llamada es una solicitud de policía, no un delito confirmado."
+
+[[group.term]]
+en = "neighborhood association"
+es = "asociación de vecinos"
+gloss = "association of neighbors"
+
+[[group.term]]
+en = "substation"
+es = "subestación"
+gloss = "substation"
+use = "Oficiales SAFFE, subestación Norte"
+
+[[group.term]]
+en = "dashboard"
+es = "tablero de datos"
+gloss = "data board"
+use = "Abrir el tablero de datos de la ciudad"
+tried = ["tablero"]
+
+[[group.term]]
+en = "raw data"
+es = "datos sin procesar"
+gloss = "unprocessed data"
+use = "Los mismos registros como datos sin procesar"
+
+[[group.term]]
+en = "open data"
+es = "datos abiertos"
+gloss = "open data"
+
+[[group.term]]
+en = "arrest reports"
+es = "reportes de arrestos"
+gloss = "reports of arrests"
+
+[[group.term]]
+en = "AI assistant"
+es = "asistente de IA"
+gloss = "AI assistant"
+use = "Para un asistente de IA"
+
+[[group.term]]
+en = "label"
+es = "etiqueta"
+gloss = "label"
+use = "Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta."
+
+[[group.term]]
+en = "at the city, of where a link opens"
+es = "en el sitio de la ciudad"
+gloss = "on the city's site"
+use = "Abrir estos 3 registros en el sitio de la ciudad"

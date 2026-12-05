@@ -13,7 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from sazips import glossary, names, readback, rules, sentences, spanish
+from sazips import glossary, names, readback, rules, sentences, spanish, waits
 
 REPO = Path(__file__).parent.parent
 
@@ -52,6 +52,7 @@ change = "Hubo {count}, {change}{city}."
 fraction = "{Fraction} terminaron."
 usual = "Hubo {count}, {usual}."
 area = "Está en la {area}."
+beside = "Hurto: 82, {change}."
 
 [numbers]
 words = ["cero", "uno", "dos"]
@@ -146,7 +147,9 @@ class AFileThatIsNotTheSentences(unittest.TestCase):
     def test_the_sentences_a_part_is_read_back_in_are_there(self):
         for wrong in (SPANISH.replace('usual = "Hubo {count}, {usual}."\n', ""),
                       SPANISH.replace("Hubo {count}, {change}{city}.", "Hubo {count}, {change}."),
-                      SPANISH.replace('area = "Está en la {area}."', 'area = "Está en la zona."')):
+                      SPANISH.replace('area = "Está en la {area}."', 'area = "Está en la zona."'),
+                      SPANISH.replace('beside = "Hurto: 82, {change}."\n', ""),
+                      SPANISH.replace("Hurto: 82, {change}.", "Hurto: 82, {percent}% menos.")):
             with self.assertRaises(ValueError, msg=wrong[:200]):
                 load(self, wrong)
 
@@ -172,8 +175,9 @@ class TheSpanishWordsOverTheEnglish(unittest.TestCase):
         es, en = real()
         w = spanish.words(es, en)
         self.assertEqual(w.raw("front.headline.one"), es["front"]["headline"]["one"])
-        borrowed = w.raw("brief.crime.inside")                  # the brief is another part, not written yet
-        self.assertEqual(borrowed, spanish.OPEN + en["brief"]["crime"]["inside"] + spanish.CLOSE)
+        self.assertEqual(w.raw("brief.crime.inside"), es["brief"]["crime"]["inside"])
+        borrowed = w.raw("receipt.count.other")                 # the receipts are another part, not written yet
+        self.assertEqual(borrowed, spanish.OPEN + en["receipt"]["count"]["other"] + spanish.CLOSE)
         self.assertFalse(spanish.whole(borrowed))
         self.assertTrue(spanish.whole(w.raw("front.headline.one")))
         self.assertEqual(w.raw("brief.kinds.counted.many"), es["brief"]["kinds"]["counted"]["many"])
@@ -308,13 +312,77 @@ class WhatIsReadBack(unittest.TestCase):
                                          "segundo mes seguido")
         self.assertEqual(inside.english, "San Antonio: 10,409 offenses reported in October 2026, below its usual 11,022 to 12,093 for a second month")
 
+    def test_a_made_up_count_is_on_the_side_its_string_names(self):
+        """A sentence filled with made-up figures must still add up: "below" with a count under its range, and so on."""
+        es, en = real()
+        sided = {"below": 0, "above": 0, "inside": 0}
+        for key, text in spanish.strings(es):
+            if not key.startswith(spanish.held(es)) or "none" in key.split(".")[:-1]:       # a usual range of none: any count is above it
+                continue
+            if isinstance(text, list) or not {"low", "high", "usual"} & set(spanish.fields(text)):      # it states no range to be on a side of
+                continue
+            named, made = key.rpartition(".")[2].split("_"), spanish.numbers(key)
+            if "below" in named or "low" in named:
+                self.assertLess(made["count"], made["low"], key)
+                sided["below"] += 1
+            elif "above" in named or "high" in named:
+                self.assertGreater(made["count"], made["high"], key)
+                sided["above"] += 1
+            elif "inside" in named:
+                self.assertTrue(made["low"] <= made["count"] <= made["high"], key)
+                sided["inside"] += 1
+        self.assertTrue(all(count >= 10 for count in sided.values()), sided)
+        for key in ("brief.reported.offenses.other", "brief.chart.calls.other", "brief.hours.all"):     # a count beside a range it is said to be inside
+            made = spanish.numbers(key)
+            self.assertTrue(made["low"] <= made["count"] <= made["high"], key)
+
+    def test_a_briefs_sentence_not_needed_yet_is_filled_as_a_brief_fills_it(self):
+        (two,) = of("brief.hours.two")
+        self.assertEqual((two.how, two.spanish), (spanish.MADE_UP, "Dos horas del día tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 "
+                                                                   "p.m. tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11."))
+        self.assertEqual(two.english, "Two hours have enough calls to judge. Calls placed around 1 pm waited a typical 55 minutes, and around 4 pm 11.")
+        (few,) = of("brief.hours.few.one")
+        self.assertEqual(few.spanish, "La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica.")
+        (line,) = of("brief.text.type")                         # a line of the copy as text, which is fields and marks
+        self.assertEqual((line.spanish, line.english), ("Hurto 82 (75)", "Theft 82 (75)"))
+        (saffe,) = of("look.who.saffe")
+        self.assertEqual((saffe.spanish, saffe.english), ("Oficiales SAFFE, subestación Norte", "SAFFE officers, North substation"))
+
+    def test_a_part_of_a_briefs_sentence_is_read_in_the_sentence_it_stands_in(self):
+        inside = lambda key: [(text.how, text.spanish) for text in of(key)]
+        self.assertEqual(inside("brief.types.down"), [(spanish.MADE_UP, "9% menos"), (spanish.FRAMED, "Hurto: 82 en los últimos 12 meses, 9% menos.")])
+        self.assertEqual(inside("brief.types.none_before"), [(spanish.ALONE, "ninguno el año anterior"),
+                                                             (spanish.FRAMED, "Hurto: 82 en los últimos 12 meses, ninguno el año anterior.")])
+        self.assertEqual(inside("brief.types.before")[1][1], "Hurto: 82 en los últimos 12 meses, 25 el año anterior.")
+        self.assertEqual(inside("brief.kinds.item.high")[1][1], "Un tipo de llamada estuvo fuera de su rango habitual: 12 llamadas sobre pelea, un número inusualmente "
+                                                                "alto, por segundo mes seguido por encima del rango habitual de 3 a 9.")
+        self.assertEqual(of("brief.kinds.item.high")[1].english, "One kind of call was outside its usual range: 12 fight calls, unusually high, a second month above "
+                                                                 "the usual 3 to 9.")
+        self.assertEqual(inside("brief.reported.offenses.one"),
+                         [(spanish.ALONE, "1 delito"), (spanish.FRAMED, "Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 "
+                                                                        "hubo 1 delito, dentro del rango habitual de 0 a 19.")])
+        self.assertEqual(inside("brief.chart.calls.other")[1][1], "Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo "
+                                                                  "12 llamadas, dentro del rango habitual de 0 a 19.")
+        self.assertEqual(inside("brief.city.minutes.one"), [(spanish.ALONE, "un minuto"), (spanish.FRAMED, "La espera típica aquí para llamadas que no son de emergencia "
+                                                                                                            "es alrededor de un minuto más larga que la de la ciudad.")])
+        self.assertEqual(inside("brief.city.seconds.other")[1][1], "La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, 12 "
+                                                                   "segundos más corta.")
+
+    def test_an_hour_is_read_as_an_axis_writes_it_and_as_a_sentence_says_it(self):
+        self.assertEqual([(text.spanish, text.english) for text in of("hours.names[13]")], [("1 p.m.", "1 pm")])
+        alone, inside = of("brief.hours.said[13]")
+        self.assertEqual((alone.how, alone.spanish, alone.english), (spanish.ALONE, "la 1 p.m.", "1 pm"))
+        self.assertEqual((inside.how, inside.spanish), (spanish.FRAMED, "Solo las llamadas hechas alrededor de la 1 p.m. tienen suficientes llamadas con una espera "
+                                                                        "registrada para evaluar. Tuvieron una espera típica de 55 minutos."))
+        self.assertEqual(inside.english, "Only calls placed around 1 pm have enough timed calls to judge. They waited a typical 55 minutes.")
+        self.assertEqual(of("brief.hours.said[14]")[0].spanish, "las 2 p.m.")
+
     def test_a_number_a_month_and_an_hour(self):
         self.assertEqual([(text.how, text.spanish) for text in of("numbers.words[1]")], [(spanish.ALONE, "uno")])
         self.assertEqual([(text.how, text.spanish) for text in of("numbers.words[2]")],
                          [(spanish.ALONE, "dos"), (spanish.FRAMED, "Los otros dos códigos postales estuvieron dentro de su rango habitual.")])
         self.assertEqual([(text.spanish, text.english) for text in of("months.names[0]")], [("enero", "January"), ("5 de enero de 2026", "January 5, 2026")])
         self.assertEqual([(text.spanish, text.english) for text in of("months.short.names[2]")], [("mar 2026", "Mar 2026")])      # never "mar" alone
-        self.assertEqual([(text.spanish, text.english) for text in of("hours.names[13]")], [("1 p.m.", "1 pm")])
         self.assertEqual([(text.how, text.spanish) for text in of("ui.front.go")], [(spanish.ALONE, "Ir")])
         self.assertEqual([text.spanish for text in of("dates.span_year")], ["del 1 de septiembre al 31 de octubre de 2026"])
         self.assertEqual([text.spanish for text in of("dates.span")], ["del 1 de diciembre de 2025 al 31 de enero de 2026"])
@@ -383,18 +451,27 @@ class ThePage(unittest.TestCase):
     def test_it_says_whether_each_part_is_approved(self):
         es, en = real()
         proposed, approved = copy.deepcopy(es), copy.deepcopy(es)
-        proposed["part"][0].pop("approved_on", None)
-        proposed["part"][0]["open"] = True
-        approved["part"][0].pop("open", None)
-        approved["part"][0]["approved_on"] = "2026-12-06"
-        name = es["part"][0]["name"]
+        for part in proposed["part"]:
+            part.pop("approved_on", None)
+            part["open"] = True
+        for part in approved["part"]:
+            part.pop("open", None)
+            part["approved_on"] = "2026-12-06"
+        name, brief = es["part"][0]["name"], es["part"][1]["name"]
         page = spanish.page(proposed, en, {}, FOUND)
         self.assertIn(f"- **{name}:** proposed, not approved. 248 strings.", page)          # a list's words are counted one by one
+        self.assertIn(f"- **{brief}:** proposed, not approved. 350 strings.", page)
         self.assertIn(f"## {name} (proposed)\n", page)
         page = spanish.page(approved, en, {}, FOUND)
         self.assertIn(f"- **{name}:** approved by the owner, 2026-12-06. ", page)
         self.assertIn(f"## {name}\n", page)
         self.assertNotIn("proposed", page)
+        one_open = copy.deepcopy(approved)                      # each part says its own
+        one_open["part"][1] = {**proposed["part"][1]}
+        page = spanish.page(one_open, en, {}, FOUND)
+        self.assertIn(f"- **{name}:** approved by the owner, 2026-12-06. 248 strings.\n- **{brief}:** proposed, not approved. 350 strings.\n", page)
+        self.assertIn(f"## {name}\n", page)
+        self.assertIn(f"## {brief} (proposed)\n", page)
         self.assertEqual(spanish.page({key: value for key, value in es.items() if key != "part" and key in spanish.WHOLE + ("brief", "approved")}, en, {}, ({}, {})),
                          "# The site's sentences in Spanish\n\nNone is written yet.\n")
 
@@ -437,6 +514,22 @@ class TheSitesOwnCode(unittest.TestCase):
         self.assertEqual(sentences.card_front(w, "2026-10", "Uno no.").text, "Octubre de 2026: Uno no.")
         self.assertEqual(sentences.card_front(sentences.Words.load("en"), "2026-10", "One didn't.").text, "October 2026: One didn't.")
 
+    def test_an_hour_inside_a_sentence_has_a_form_of_its_own(self):
+        """Spanish gives an hour its article in a sentence, "alrededor de la 1 p.m.", and none on a chart's axis. English says both alike."""
+        w = spanish.words(*real())
+        self.assertEqual((w.hour(13), w.hour(13, said=True), w.hour(14, said=True), w.hour(0, said=True)), ("1 p.m.", "la 1 p.m.", "las 2 p.m.", "las 12 a.m."))
+        english = sentences.Words.load("en")
+        self.assertEqual(english.raw("brief.hours.said"), english.raw("hours.names"))
+        self.assertEqual((english.hour(13), english.hour(13, said=True)), ("1 pm", "1 pm"))
+        reading = lambda minutes: waits.Reading(calls=200, timed=150, by_officer=0, no_arrival=50, median=minutes * 60, needed=50)
+        by_hour = {hour: reading(55 if hour == 13 else 11 if hour == 16 else 20) for hour in range(24)}
+        self.assertEqual(sentences.hours(w, by_hour)[0].text, "Las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 55 minutos. "
+                                                              "En las otras horas fue de 11 a 20.")
+        two = {hour: by_hour[hour] if hour in (13, 16) else waits.Reading(calls=40, timed=30, by_officer=0, no_arrival=10, needed=50) for hour in range(24)}
+        self.assertEqual(sentences.hours(w, two)[0].text, "Dos horas del día tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. "
+                                                          "tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11.")
+        self.assertEqual(sentences.hours(english, two)[0].text, "Two hours have enough calls to judge. Calls placed around 1 pm waited a typical 55 minutes, and around 4 pm 11.")
+
     def test_an_offense_with_no_form_for_a_sentence_is_said_as_its_label(self):
         w = spanish.words(*real())
         self.assertEqual(w.offense("Weapon Law Violations")["said"], "infracciones de armas")
@@ -448,19 +541,22 @@ class TheSitesOwnCode(unittest.TestCase):
 
 FIXED = [   # where the English says this, the Spanish says that: the glossary's word, one way everywhere
     (r"\busual range\b", r"rango habitual"), (r"\bunusually high\b", r"inusualmente alt"), (r"\bunusually low\b", r"inusualmente baj"),
-    (r"\btoo few to judge\b", r"demasiado pocos para evaluar"), (r"\boffenses? reported\b", r"delitos? reportados?"), (r"\bflagged\b", r"marc"),
+    (r"\btoo few to judge\b", r"demasiado poc[oa]s para evaluar"), (r"\boffenses? reported\b", r"delitos? reportados?"), (r"\bflagged\b", r"marc"),
     (r"\bzips?\b", r"códigos? postal(es)?"), (r"\bbrief\b", r"resumen"), (r"\breceipt\b", r"comprobante"), (r"\bby chance\b", r"azar"),
-    (r"\btwo months running\b", r"dos meses seguidos"), (r"\bsecond month\b", r"segundo mes"), (r"\bcitywide\b", r"en toda la ciudad"),
+    (r"\btwo months running\b", r"dos meses seguidos"), (r"\bsecond month\b", r"segundo mes seguido"), (r"\bcitywide\b", r"en toda la ciudad"),
     (r"\bcorrections log\b", r"historial de correcciones"), (r"\branking\b", r"ranking"), (r"\bpolice calls?\b", r"llamadas? policial(es)?"),
-    (r"\bsan antonio police\b(?! data)", r"policía de san antonio"), (r"\bnormal\b", r"normal"), (r"\bthe city's files\b", r"archivos de datos de la ciudad"),
-    (r"\bpatrol areas?\b", r"zonas? de patrullaje"), (r"\brecords\b", r"registros"), (r"\baverage\b", r"promedio"), (r"\bmap\b", r"mapa"),
+    (r"\bsan antonio police\b(?! data| calls)", r"policía de san antonio"), (r"\bnormal\b", r"normal"), (r"\bthe city's files\b", r"archivos de datos de la ciudad"),
+    (r"\bpatrol areas?\b", r"zonas? de patrullaje"), (r"\brecords\b", r"registr(os|a)\b"), (r"\baverage\b", r"promedi(o|an?)\b"), (r"\bmap\b", r"mapa"),
 ]
 SAME = {"lists.comma", "card.picture", "card.title.city", "card.title.front", "areas.names.CENTRAL", "areas.names.DOWNTOWN", "ui.site.name", "ui.site.maker",
-        "ui.front.find_example", "ui.front.legend_normal", "dates.month_short"}      # a name, a code, or a form both languages write alike
+        "ui.front.find_example", "ui.front.legend_normal", "dates.month_short",      # a name, a code, or a form both languages write alike
+        "brief.text.type", "brief.text.type_alone", "brief.text.year", "brief.text.part", "brief.text.kind", "brief.text.kind_out", "brief.text.ended_item",
+        "ui.brief.waits.minutes"}                                                    # a line of the copy as text that is fields and marks, and "min"
 # A string that opens with a small letter where the English opens with a capital. A month and a patrol area are
 # written small in Spanish, and each of these stands inside a line, after other words. `ui.site.edition` does not:
 # it is a label that opens with a month, and the builder gives it its capital when the Spanish site is built.
-SMALL = ("months.", "dates.month", "dates.span", "areas.", "ui.site.edition")
+# An hour inside a sentence opens with its article, "la 1 p.m.", where the English opens with its digit.
+SMALL = ("months.", "dates.month", "dates.span", "areas.", "ui.site.edition", "brief.hours.said")
 
 
 class TheSentencesThemselves(unittest.TestCase):
@@ -494,7 +590,7 @@ class TheSentencesThemselves(unittest.TestCase):
         self.assertEqual({key for key, ours, english in self.pairs() if ours == english}, SAME)
 
     def test_none_opens_with_a_small_letter_where_the_english_opens_with_a_capital(self):
-        opens = lambda text: text[:1].isupper() or text[:1].isdigit()
+        opens = lambda text: text.lstrip("¿¡")[:1].isupper() or text[:1].isdigit()
         for text in every():
             if text.english is not None and opens(text.english) and not text.key.startswith(SMALL):
                 self.assertTrue(opens(text.spanish), f"{text.key}: {text.spanish!r}")

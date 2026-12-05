@@ -46,7 +46,7 @@ OPEN, CLOSE = "\u27e6", "\u27e7"        # around an English string the Spanish f
 # the sentences that only put a word in its place, and what was tried and dropped. `sazips.names` reads the first two.
 APART = ("names.", "brief.kinds.counted.", "readback.", "tried.")
 WHOLE = ("names", "readback", "tried", "part")      # tables of the Spanish file that are not laid over the English ones
-FRAMES = {"change": {"count", "change", "city"}, "fraction": {"Fraction"}, "usual": {"count", "usual"}, "area": {"area"}}     # and the fields of each
+FRAMES = {"change": {"count", "change", "city"}, "fraction": {"Fraction"}, "usual": {"count", "usual"}, "area": {"area"}, "beside": {"change"}}     # and the fields of each
 EXAMPLE, MADE_UP, ALONE, FRAMED = "example", "made up", "as it is", "in its place"
 THIS, LAST = "2026-10", "2026-09"       # the months a made-up figure is said for
 
@@ -96,7 +96,7 @@ def load(path: Path | None = None, english: Path | None = None) -> dict:
             except (TypeError, ValueError):
                 raise ValueError(f"{path}: the day the part {part['name']!r} was approved is a year, a month and a day") from None
     prefixes = held(spanish)
-    theirs = {key: value for key, value in strings(source) if key.startswith(prefixes)} if prefixes else {}
+    theirs = {key: value for key, value in strings(source) if key.startswith(prefixes) and not key.startswith(APART)} if prefixes else {}
     ours = {key: value for key, value in strings(spanish) if not key.startswith(APART)}
     for prefix in prefixes:
         if sum(1 for other in prefixes if other.startswith(prefix)) != 1:
@@ -180,13 +180,26 @@ def numbers(key: str) -> dict:
     above, inside or below its range as the string's own key says, and a range of one number or of none where the
     string is the one for that."""
     last = key.rpartition(".")[2]
-    side = 0 if last in ("below", "low") else 1 if last == "inside" else 2
+    named = last.split("_")
+    side = 0 if "below" in named or "low" in named else 1 if "inside" in named else 2
     if key.startswith("front.city."):
         return {"count": (10409, 11500, 12410)[side], "low": 11022, "high": 12093}
-    if key.startswith(("card.reading.none.", "usual.none")):
+    if key.startswith(("card.reading.none.", "usual.none")) or ".none." in key:
         return {"count": 2, "low": 0, "high": 0}
-    if key.startswith(("card.reading.flat.", "usual.flat")):
+    if key.startswith(("card.reading.flat.", "usual.flat")) or ".flat." in key:
         return {"count": (2, 4, 6)[side], "low": 4, "high": 4}
+    if key.startswith("brief.kinds."):          # one kind of call: a dozen calls against a usual handful
+        return {"count": (2, 5, 12)[side], "low": 3, "high": 9}
+    if key.startswith("brief.hours."):          # minutes of typical wait, hour by hour
+        return {"count": 20, "low": 11, "high": 39}
+    if key.startswith("small.calls."):          # its calls, which can be judged
+        return {"count": (137, 180, 243)[side], "low": 156, "high": 220}
+    if key.startswith("small."):                # a zip whose crime is too few to judge
+        return {"count": (1, 3, 11)[side], "low": 2, "high": 9}
+    if key.startswith(("brief.reported.offenses.", "brief.chart.calls.")):      # a count in a chart's words, in a small zip
+        return {"count": 12, "low": 0, "high": 19}
+    if key == "brief.types.before":             # a type of offense with under 30 the year before
+        return {"count": 25, "low": 12, "high": 31}
     if key.startswith("change.from."):
         return {"count": 25, "low": 12, "high": 31}
     if last == "few":
@@ -210,7 +223,94 @@ def figures(w: sentences.Words, key: str = "") -> dict:
     made["headline"] = w.raw("front.headline.some").format(**made)
     made["fraction"] = w.raw("fractions")["1/10"].format(**made)
     made["a"], made["b"], made["c"] = (sentences.counted(w, kind, count) for kind, count in (("Fight", 11), ("Disturbance", 3), ("Theft", 1)))
+    if key.startswith(BRIEF):
+        made.update(of_a_brief(w, key, made))
     return made
+
+
+BRIEF = ("brief.", "small.", "look.", "places.", "ui.brief.", "ui.look.", "ui.records.")      # the tables whose made-up figures are a brief's
+
+
+def of_a_brief(w: sentences.Words, key: str, made: dict) -> dict:
+    """The made-up figures of a brief's strings, each said by the words the brief itself would fill it with."""
+    count = numbers(key)["count"]
+    kind = lambda name, n, told=False, side="high": w.raw("brief.kinds.item." + ("told." if told else "") + side).format(
+        counted=sentences.counted(w, name, n), low=w.number(3), high=w.number(9))
+    lower = lambda label: label[:1].lower() + label[1:]
+    two, three = w.raw("lists.two"), w.raw("lists.three")
+    text = w.raw("brief.text")
+    more = {"line": 50, "day": w.day("2026-10-31"), "n": 8, "all": 29, "median": 17, "slowest": w.hour(13, said=True), "other": w.hour(16, said=True),
+            "minutes": 55, "Fraction": sentences.capital(w.fraction(Fraction(2, 3), w.raw("things.calls"))),
+            "seconds": w.raw("brief.city.seconds.other").format(count=12), "year_ago": w.number(8), "difference": w.count(3),
+            "cities": w.listed(["Castle Hills", "Balcones Heights"]), "roads": w.listed(["I-10", "Loop 410", "US 281"]),
+            "rest": w.listed(["Windcrest", w.raw("brief.map.rest.outside")]), "most": w.call("Shoplifting")["said"], "least": w.call("Burglary Alarm")["said"],
+            "most_percent": 88, "least_percent": 3, "property": 66, "person": 28, "society": 7, "first": w.month_year("2024-10"), "last": w.month_year(THIS),
+            "offenses": w.raw("brief.reported.offenses.other").format(count=made["count"]), "calls": w.raw("brief.chart.calls.other").format(count=made["count"]),
+            "status": w.raw("ui.brief.status")[("below", "inside", "above")[0 if count < 310 else 1 if count <= 398 else 2]],
+            "now": w.number(82), "before": w.number(75), "usual": w.raw("usual.range").format(low=w.number(3), high=w.number(9)),
+            "half": 17, "three": 31, "nine": 68, "timed": w.number(2310), "address": "https://sazips.com/78213/2026-10",
+            "here": w.raw("ui.brief.city.down").format(percent=17), "city": w.raw("ui.brief.city.down").format(percent=5),
+            "here_year": w.raw("ui.brief.city.down").format(percent=12), "city_year": w.raw("ui.brief.city.down").format(percent=3),
+            "wait": "17:22", "city_wait": "17:34", "lines": w.raw("ui.brief.read.call"), "heading": w.raw("ui.brief.kinds.outside"),
+            "records": w.raw("dates.records").format(last_day=w.day("2026-10-31"), pulled=w.day("2026-11-29")), "inside": w.raw("brief.map.inside.whole"),
+            "name": w.call("Fight")["label"], "judged": w.count(14), "Outside": sentences.capital(w.count(5)), "flagged": "", "counted": sentences.counted(w, "Fight", count)}
+    if key.startswith("brief.hours."):                          # a count of hours, said as a count of hours is
+        more["count"] = w.count(4 if ".few." in key else 20)
+    if key.startswith(("brief.city.shorter", "brief.city.longer")):
+        more["minutes"] = w.raw("brief.city.minutes.other").format(count=w.count(4))
+    if key.startswith(("brief.text.emergency", "ui.brief.waits.minutes")):
+        more["minutes"] = 9
+    if key.startswith(("brief.read.covers.city", "brief.map.rest.city")) and not key.endswith("cities") and "cities_" not in key:
+        more["cities"] = "Windcrest"                            # one city, where the string speaks of one
+    if key == "brief.map.caption.least":
+        more["rest"] = w.raw("brief.map.rest.city").format(cities="Windcrest")
+    if key.startswith("brief.text.type"):
+        more["name"] = w.offense("Larceny/Theft Offenses")["label"]
+    if key == "brief.text.ended_smaller":
+        more["name"], more["count"] = w.raw("ui.brief.ended.smaller").format(count=w.count(60)), w.number(412)
+    if key.startswith(("brief.text.kind", "brief.text.ended_item")):
+        more["count"] = w.number(12)
+    if key.startswith("brief.text.kind"):       # a kind's reading follows its usual range, in small letters
+        more.update(status=lower(w.raw("ui.brief.status.above")), address="https://sazips.com/78213/2026-10/calls/Fight")
+    if key == "brief.text.title":
+        more["month"] = w.month_year(THIS)
+    if key.startswith("look."):
+        more["a"], more["b"] = w.raw("areas.names")["NORTH"], w.raw("areas.names")["EAST"]
+    if key.startswith("brief.text.crime") or key == "brief.text.calls":      # a count below its usual range, and its reading
+        more.update(offenses=w.raw("brief.reported.offenses.other").format(count=w.number(171)), count=w.number(171), low=w.number(197), high=w.number(265),
+                    status=w.raw("ui.brief.status.below"))
+    if key == "brief.text.crime_none":          # and one where there are usually none
+        more.update(offenses=w.raw("brief.reported.offenses.other").format(count=w.number(2)), status=w.raw("ui.brief.status.above"))
+    if key.startswith(("ui.brief.ended.calls", "ui.brief.waits.calls")):
+        more["count"] = w.number(412)
+    if key.startswith(("brief.kinds.fold.", "brief.ended.fold.", "brief.types.show", "brief.ended.smaller.", "ui.brief.ended.smaller")):
+        more["count"] = w.count(14)
+    if key.startswith("brief.records."):
+        more["count"] = w.number(171)
+    # The lists a brief's lines carry, each made of the brief's own smaller lines.
+    if key.startswith(("brief.kinds.flagged.", "brief.kinds.rest.")):
+        told = key.startswith("brief.kinds.flagged.") and not key.endswith("mixed")
+        if key.startswith("brief.kinds.rest."):                 # the rest are a single month outside their range
+            side, counts = "above", (12, 14, 11)
+        else:
+            side, counts = ("low", (2, 1, 2)) if key.endswith("low") else ("high", (12, 14, 11))
+        loud, vehicle, disturbance = (kind(name, n, told, side) for name, n in zip(("Disturbance Loud Music", "Suspicious Vehicle", "Disturbance"), counts))
+        size = key.rpartition(".")[2].split("_")[0]
+        more["items"] = loud if size == "one" else two.format(a=loud, b=vehicle) if size in ("many", "two") else three.format(a=loud, b=vehicle, c=disturbance)
+        more["Flagged"] = sentences.capital(w.count(4 if size == "more" else 2))
+    if key.startswith("brief.text.types"):
+        more["items"] = "; ".join(text["type"].format(name=w.offense(name)["label"], now=w.number(now), before=w.number(before))
+                                  for name, now, before in (("Larceny/Theft Offenses", 82, 75), ("Assault Offenses", 40, 38)))
+    if key.startswith("brief.text.years"):
+        more["items"] = ", ".join(text["year"].format(year=year, count=w.number(n)) for year, n in ((2024, 2310), (2025, 2105), (2026, 1984)))
+    if key == "brief.text.part":
+        more["items"] = "; ".join(text["kind_out"].format(name=w.call(name)["label"], count=w.number(n), usual=w.raw("usual.range").format(low=low, high=high),
+                                                         status=sentences.capital(w.raw("ui.brief.status.above"))[:1].lower() + w.raw("ui.brief.status.above")[1:])
+                                  for name, n, low, high in (("Fight", 12, 3, 9), ("Welfare Check", 120, 79, 113)))
+    if key in ("brief.text.ended", "brief.text.ended_officers"):
+        more["items"] = "; ".join(text["ended_item"].format(name=w.call(name)["label"], count=w.number(n), percent=percent)
+                                  for name, n, percent in (("Shoplifting", 412, 88), ("Burglary Alarm", 380, 3)))
+    return more
 
 
 # A string a figure is not simply set into: the site says it through its own code, so it is read back as that says it.
@@ -227,6 +327,8 @@ SAID = {
     "fractions.about": lambda w: w.fraction(Fraction(7, 10), w.raw("things.calls")),
     "card.picture": sentences.card_picture,
     "card.title.front": lambda w: sentences.card_front(w, THIS, figures(w)["headline"]).text,
+    "brief.city.seconds.other": lambda w: w.raw("brief.city.seconds.other").format(count=12),
+    "brief.city.minutes.other": lambda w: w.raw("brief.city.minutes.other").format(count=w.count(4)),
 }
 BESIDE = {"change.from.down": 21, "change.from.up": 28}     # the count a change stands beside, where it is not the frame's usual 228
 
@@ -256,10 +358,32 @@ def framed(w: sentences.Words, key: str, text: str) -> str | None:
         city = {name: w.number(number) for name, number in numbers("front.city.low").items()}
         return w.raw("card.title.receipt").format(who=text, month=w.month_year(THIS), counted=w.raw("card.counted.other").format(**city),
                                                   reading=w.raw("card.reading.low").format(**city))
+    if key.startswith("brief.kinds.item.told."):        # after words that have said it is unusually high or low
+        side = "low" if key.endswith("low") else "high"
+        return w.raw("brief.kinds.out_flagged").format(Outside=sentences.capital(w.count(4)), flagged=w.raw(f"brief.kinds.flagged.one_{side}").format(items=text))
+    if key.startswith("brief.kinds.item."):
+        return w.raw("brief.kinds.out_one").format(items=text)
+    if key.startswith("brief.kinds.flagged."):
+        return w.raw("brief.kinds.out_flagged").format(Outside=sentences.capital(w.count(5)), flagged=text)
+    if key.startswith("brief.kinds.rest."):
+        first = w.raw("brief.kinds.flagged.one_high").format(items=figures(w, "brief.kinds.flagged.one_high")["items"])
+        return w.raw("brief.kinds.out_flagged_rest").format(Outside=sentences.capital(w.count(4)), flagged=first, rest=text)
+    if key.startswith("brief.reported.offenses."):
+        return w.raw("brief.reported.alt_inside").format(first=made["first"], last=made["last"], offenses=text, low=w.number(0), high=w.number(19))
+    if key.startswith("brief.chart.calls."):
+        return w.raw("brief.chart.alt_inside").format(first=made["first"], last=made["last"], calls=text, low=w.number(0), high=w.number(19))
+    if key.startswith("brief.city.seconds."):
+        return w.raw("brief.city.same_shorter").format(seconds=text)
+    if key.startswith("brief.city.minutes."):
+        return w.raw("brief.city.longer").format(minutes=text)
+    if key.startswith("brief.map.rest."):
+        return w.raw("brief.map.caption.part").format(zip="78213", percent=70, rest=text)
     try:
         frames = w.raw("readback")
     except KeyError:
         return None
+    if key in ("brief.types.down", "brief.types.up", "brief.types.level", "brief.types.before", "brief.types.none_before"):
+        return frames["beside"].format(change=text)
     if key.startswith("change."):
         return frames["change"].format(count=w.number(BESIDE.get(key, 228)), change=text, city="")
     if key.startswith("city_change."):
@@ -282,6 +406,8 @@ def each_way(w: sentences.Words, key: str, index: int, word: str) -> list:
         return [(ALONE, word), (FRAMED, w.day(f"2026-{index + 1:02d}-05"))]
     if key == "months.short.names":
         return [(FRAMED, w.month_year(f"2026-{index + 1:02d}", short=True))]
+    if key == "brief.hours.said":
+        return [(ALONE, word), (FRAMED, w.raw("brief.hours.one").format(slowest=word, minutes=55))]
     return [(ALONE, word)]
 
 

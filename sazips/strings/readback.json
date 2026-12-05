@@ -1,4 +1,32 @@
 {
+ "\"Demasiado pocos para evaluar\" significa que el código postal promedia menos de 30 al mes en esa medida, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar.": {
+  "en": "\"Too few to evaluate\" means that the zip code averages fewer than 30 changes per month in that metric, so chance alone significantly influences its numbers. It is only noted when a change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "\"Demasiado pocos para evaluar\" significa que el código postal tiene en promedio menos de 30 al mes de lo que se cuenta, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar.": {
+  "en": "\"Too few to assess\" means that the postal code has, on average, fewer than 30 cases per month being counted, so chance alone significantly influences the numbers. It is only noted when a change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "\"Demasiado pocos para evaluar\" significa que, en esa medida, el promedio del código postal es de menos de 30 al mes, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar.": {
+  "en": "\"Too few to evaluate\" means that, by that measure, the average change per zip code is less than 30 per month, so chance alone significantly influences the numbers. It is only noted when a change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "\"Inusual\" significa fuera de ese rango dos meses seguidos, por un margen amplio las dos veces. Un solo mes fuera se llama por encima o por debajo de su rango habitual, y no se marca.": {
+  "en": "\"Unusual\" means outside that range two months in a row, by a wide margin both times. A single month outside is called above or below its usual range, and is not marked.",
+  "read": "2026-12-05"
+ },
+ "\"Rango habitual\" es el más bajo y el más alto de los 12 meses anteriores al mes pasado. Los meses se comparan por día, y el rango se muestra para un mes de esta duración.": {
+  "en": "\"Usual range\" is the lowest and highest values from the 12 months prior to last month. Months are compared by day, and the range is shown for a month of that length.",
+  "read": "2026-12-05"
+ },
+ "\"Sin reporte\" es el resultado NOR de la ciudad: no se escribió ningún reporte oficial sobre la llamada.": {
+  "en": "\"No report\" is the city's NOR result: no official report was written about the call.",
+  "read": "2026-12-05"
+ },
+ "\"Típica\" significa la mediana.": {
+  "en": "\"Typical\" means the median.",
+  "read": "2026-12-05"
+ },
  ", frente a un 5% en toda la ciudad": {
   "en": ", compared to 5% across the city",
   "read": "2026-12-05"
@@ -19,8 +47,16 @@
   "en": "1 a.m.",
   "read": "2026-12-05"
  },
+ "1 delito": {
+  "en": "1 offense",
+  "read": "2026-12-05"
+ },
  "1 delito reportado": {
   "en": "1 reported crime",
+  "read": "2026-12-05"
+ },
+ "1 llamada": {
+  "en": "1 call",
   "read": "2026-12-05"
  },
  "1 llamada colgada al 911": {
@@ -631,6 +667,10 @@
   "en": "1 p.m.",
   "read": "2026-12-05"
  },
+ "1 segundo": {
+  "en": "1 second",
+  "read": "2026-12-05"
+ },
  "10 a.m.": {
   "en": "10 a.m.",
   "read": "2026-12-05"
@@ -703,20 +743,92 @@
   "en": "12 a.m.",
   "read": "2026-12-05"
  },
+ "12 delitos": {
+  "en": "12 crimes",
+  "read": "2026-12-05"
+ },
+ "12 llamadas": {
+  "en": "12 calls",
+  "read": "2026-12-05"
+ },
+ "12 llamadas sobre pelea, por encima del rango habitual de 3 a 9": {
+  "en": "12 calls about fighting, above the usual range of 3 to 9",
+  "read": "2026-12-05"
+ },
+ "12 llamadas sobre pelea, por segundo mes seguido por encima del rango habitual de 3 a 9": {
+  "en": "12 calls about fighting, for the second month in a row above the usual range of 3 to 9",
+  "read": "2026-12-05"
+ },
+ "12 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9": {
+  "en": "12 calls about fighting, an unusually high number, for the second month in a row above the usual range of 3 to 9",
+  "read": "2026-12-05"
+ },
  "12 p.m.": {
   "en": "12 p.m.",
+  "read": "2026-12-05"
+ },
+ "12 segundos": {
+  "en": "12 seconds",
   "read": "2026-12-05"
  },
  "2 a.m.": {
   "en": "2 a.m.",
   "read": "2026-12-05"
  },
+ "2 llamadas sobre pelea, donde habitualmente no hay": {
+  "en": "2 calls about fighting, where there usually isn't one",
+  "read": "2026-12-05"
+ },
+ "2 llamadas sobre pelea, por debajo del número habitual de 4": {
+  "en": "2 calls about fighting, below the usual number of 4",
+  "read": "2026-12-05"
+ },
+ "2 llamadas sobre pelea, por debajo del rango habitual de 3 a 9": {
+  "en": "2 calls about fighting, below the usual range of 3 to 9",
+  "read": "2026-12-05"
+ },
+ "2 llamadas sobre pelea, por segundo mes seguido donde habitualmente no hay": {
+  "en": "Two calls about fighting, for the second month in a row where there are usually none",
+  "read": "2026-12-05"
+ },
+ "2 llamadas sobre pelea, por segundo mes seguido por debajo del número habitual de 4": {
+  "en": "2 calls about fighting, for the second month in a row below the usual number of 4",
+  "read": "2026-12-05"
+ },
+ "2 llamadas sobre pelea, por segundo mes seguido por debajo del rango habitual de 3 a 9": {
+  "en": "2 calls about fighting, for the second month in a row below the usual range of 3 to 9",
+  "read": "2026-12-05"
+ },
+ "2 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido donde habitualmente no hay": {
+  "en": "Two calls about fighting, an unusually high number, for the second month in a row where there are usually none.",
+  "read": "2026-12-05"
+ },
+ "2 llamadas sobre pelea, un número inusualmente bajo, por segundo mes seguido por debajo del número habitual de 4": {
+  "en": "Two calls about fighting, an unusually low number, for the second month in a row below the usual number of four.",
+  "read": "2026-12-05"
+ },
+ "2 llamadas sobre pelea, un número inusualmente bajo, por segundo mes seguido por debajo del rango habitual de 3 a 9": {
+  "en": "Two calls about fighting, an unusually low number, for the second month in a row below the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
  "2 p.m.": {
   "en": "2 p.m.",
   "read": "2026-12-05"
  },
+ "2026 409": {
+  "en": "2026 409",
+  "read": "2026-12-05"
+ },
+ "25 el año anterior": {
+  "en": "25 the previous year",
+  "read": "2026-12-05"
+ },
  "3 a.m.": {
   "en": "3 a.m.",
+  "read": "2026-12-05"
+ },
+ "3 de cada 4 en": {
+  "en": "3 out of 4 in",
   "read": "2026-12-05"
  },
  "3 p.m.": {
@@ -741,6 +853,10 @@
  },
  "409 llamadas policiales": {
   "en": "409 police calls",
+  "read": "2026-12-05"
+ },
+ "412 llamadas": {
+  "en": "412 calls",
   "read": "2026-12-05"
  },
  "48 de 51 códigos postales tuvieron un octubre normal.": {
@@ -813,6 +929,18 @@
  },
  "6 a.m.": {
   "en": "6 a.m.",
+  "read": "2026-12-05"
+ },
+ "6 llamadas sobre pelea, por encima del número habitual de 4": {
+  "en": "6 calls about fighting, above the usual number of 4",
+  "read": "2026-12-05"
+ },
+ "6 llamadas sobre pelea, por segundo mes seguido por encima del número habitual de 4": {
+  "en": "6 calls about fighting, for the second month in a row above the usual number of 4",
+  "read": "2026-12-05"
+ },
+ "6 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido por encima del número habitual de 4": {
+  "en": "6 calls about fighting, an unusually high number, for the second month in a row above the usual number of 4",
   "read": "2026-12-05"
  },
  "6 p.m.": {
@@ -927,6 +1055,10 @@
   "en": "78216 and 78240",
   "read": "2026-12-05"
  },
+ "78216, octubre de 2026: resumen del código postal | SA Zips": {
+  "en": "78216, October 2026: Postal Code Summary | SA Zips",
+  "read": "2026-12-05"
+ },
  "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes": {
   "en": "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 per second month",
   "read": "2026-12-05"
@@ -955,8 +1087,24 @@
   "en": "9 a.m.",
   "read": "2026-12-05"
  },
+ "9 de cada 10 en": {
+  "en": "9 out of 10 in",
+  "read": "2026-12-05"
+ },
+ "9 min": {
+  "en": "9 min",
+  "read": "2026-12-05"
+ },
  "9 p.m.": {
   "en": "9 p.m.",
+  "read": "2026-12-05"
+ },
+ "9% menos": {
+  "en": "9% less",
+  "read": "2026-12-05"
+ },
+ "9% más": {
+  "en": "9% more",
   "read": "2026-12-05"
  },
  "A quién preguntar": {
@@ -965,6 +1113,34 @@
  },
  "A tener en cuenta": {
   "en": "Things to keep in mind",
+  "read": "2026-12-05"
+ },
+ "A tener en cuenta: Una llamada es una solicitud de policía, no un delito confirmado.": {
+  "en": "Please note: A call is a request for police assistance, not a confirmed crime.",
+  "read": "2026-12-05"
+ },
+ "Abrir 1 registro en el sitio de la ciudad": {
+  "en": "Open 1 record on the city website",
+  "read": "2026-12-05"
+ },
+ "Abrir el tablero de datos de la ciudad": {
+  "en": "Open the city data dashboard",
+  "read": "2026-12-05"
+ },
+ "Abrir el tablero de la ciudad": {
+  "en": "Open the city board",
+  "read": "2026-12-05"
+ },
+ "Abrir este registro en el sitio de la ciudad": {
+  "en": "Open this registration on the city website",
+  "read": "2026-12-05"
+ },
+ "Abrir este único registro en el sitio de la ciudad": {
+  "en": "Open this single registration on the city website",
+  "read": "2026-12-05"
+ },
+ "Abrir estos 3 registros en el sitio de la ciudad": {
+  "en": "Open these 3 records on the city website",
   "read": "2026-12-05"
  },
  "Acerca de": {
@@ -985,6 +1161,14 @@
  },
  "Ahogamiento": {
   "en": "Drowning",
+  "read": "2026-12-05"
+ },
+ "Al mismo nivel": {
+  "en": "At the same level",
+  "read": "2026-12-05"
+ },
+ "Al mismo nivel que en 2023.": {
+  "en": "At the same level as in 2023.",
   "read": "2026-12-05"
  },
  "Alarma": {
@@ -1015,12 +1199,20 @@
   "en": "Automatic vehicle collision alert",
   "read": "2026-12-05"
  },
+ "Alrededor de 1 de cada 8 llamadas que no son de emergencia esperó más de una hora.": {
+  "en": "About 1 in 8 non-emergency calls waited more than an hour.",
+  "read": "2026-12-05"
+ },
  "Alrededor de dos de cada tres llamadas terminaron sin un reporte escrito.": {
   "en": "About two out of every three calls ended without a written report.",
   "read": "2026-12-05"
  },
  "Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar.": {
   "en": "Around eight postal codes fall outside their usual range in any given month by chance.",
+  "read": "2026-12-05"
+ },
+ "Alrededor del 70% del área del código postal está dentro de San Antonio. El resto es Castle Hills y Balcones Heights.": {
+  "en": "About 70% of the zip code area is within San Antonio. The rest is Castle Hills and Balcones Heights.",
   "read": "2026-12-05"
  },
  "Amenaza de bomba": {
@@ -1045,6 +1237,38 @@
  },
  "Apuñalamiento o cortadura en curso": {
   "en": "Stabbing or cutting in progress",
+  "read": "2026-12-05"
+ },
+ "Aquí cada tipo de llamada tiene 50 llamadas o más, así que cada uno tiene su propia fila en la tabla.": {
+  "en": "Here each type of call has 50 calls or more, so each one has its own row in the table.",
+  "read": "2026-12-05"
+ },
+ "Aquí cada tipo de llamada tiene 50 llamadas o más, así que cada uno tiene su propia fila.": {
+  "en": "Here, each type of call has 50 calls or more, so each one has its own queue.",
+  "read": "2026-12-05"
+ },
+ "Aquí eso abarca los delitos reportados y las llamadas.": {
+  "en": "Here, that includes reported crimes and calls.",
+  "read": "2026-12-05"
+ },
+ "Aquí eso abarca los delitos reportados y los tipos de llamada listados como demasiado pocos, no las llamadas en conjunto.": {
+  "en": "Here, that includes reported crimes and call types listed as too few, not calls as a whole.",
+  "read": "2026-12-05"
+ },
+ "Aquí eso abarca los delitos reportados, las llamadas en conjunto y los tipos de llamada listados como demasiado pocos.": {
+  "en": "Here, that includes reported crimes, calls in aggregate, and call types listed as too few.",
+  "read": "2026-12-05"
+ },
+ "Aquí eso abarca los delitos reportados, no las llamadas.": {
+  "en": "Here, that includes reported crimes, not calls.",
+  "read": "2026-12-05"
+ },
+ "Aquí hay demasiado pocas llamadas con una espera registrada para compararla con la de la ciudad.": {
+  "en": "There are too few calls here with a recorded wait time to compare it to that of the city.",
+  "read": "2026-12-05"
+ },
+ "Aquí hay demasiado pocas llamadas con una espera registrada para dar una espera típica.": {
+  "en": "There are too few calls here with a recorded wait time to give a typical wait time.",
   "read": "2026-12-05"
  },
  "Armas": {
@@ -1111,12 +1335,44 @@
   "en": "Search for a postal code",
   "read": "2026-12-05"
  },
+ "Buscar una dirección en el sitio de la ciudad": {
+  "en": "Find an address on the city website",
+  "read": "2026-12-05"
+ },
  "Cada código postal se evalúa frente a su propio año anterior, nunca frente a otros códigos postales.": {
   "en": "Each postal code is evaluated against its own previous year, never against other postal codes.",
   "read": "2026-12-05"
  },
+ "Cada tipo con 50 llamadas tiene una fila.": {
+  "en": "Each type with 50 calls has one row.",
+  "read": "2026-12-05"
+ },
+ "Cada tipo con 50 llamadas tiene una fila. Con menos, una proporción varía demasiado para significar algo, así que el único tipo más pequeño está en la última fila.": {
+  "en": "Each type with 50 calls has a row. With fewer, the ratio varies too much to be meaningful, so the only smaller type is in the last row.",
+  "read": "2026-12-05"
+ },
+ "Cada tipo con 50 llamadas tiene una fila. Con menos, una proporción varía demasiado para significar algo, así que los 60 tipos más pequeños se suman en la última fila.": {
+  "en": "Each type with 50 calls has a row. With fewer, the ratio varies too much to be meaningful, so the 60 smallest types are added together in the last row.",
+  "read": "2026-12-05"
+ },
+ "Cada una de las otras cuatro horas tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica.": {
+  "en": "Each of the other four hours has fewer than 50 calls with a recorded wait, too few to give a typical wait time.",
+  "read": "2026-12-05"
+ },
  "Campamento de personas sin hogar": {
   "en": "Homeless people camp",
+  "read": "2026-12-05"
+ },
+ "Cancelada": {
+  "en": "Cancelled",
+  "read": "2026-12-05"
+ },
+ "Castle Hills y Balcones Heights, que tienen su propia policía": {
+  "en": "Castle Hills and Balcones Heights, which have their own police force",
+  "read": "2026-12-05"
+ },
+ "Castle Hills y Balcones Heights, y terreno que no pertenece a ninguna ciudad": {
+  "en": "Castle Hills and Balcones Heights, and land that does not belong to any city",
   "read": "2026-12-05"
  },
  "Centro": {
@@ -1163,6 +1419,58 @@
   "en": "Chris Zoller",
   "read": "2026-12-05"
  },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Cuatro estuvieron inusualmente altos o bajos. Los tres más alejados de su rango entre ellos: 12 llamadas sobre música a alto volumen, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9; 14 llamadas sobre vehículo sospechoso, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9; y 11 llamadas sobre disturbio, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Five types of calls were outside their usual range. Four were unusually high or low. The three furthest from their usual range were: 12 calls about loud music, an unusually high number, for the second month in a row above the usual range of 3 to 9; 14 calls about suspicious vehicles, an unusually high number, for the second month in a row above the usual range of 3 to 9; and 11 calls about disturbances, an unusually high number, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Cuatro estuvieron inusualmente altos. Los tres más alejados de su rango entre ellos: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9; 14 llamadas sobre vehículo sospechoso, por segundo mes seguido por encima del rango habitual de 3 a 9; y 11 llamadas sobre disturbio, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Five types of calls were outside their usual range. Four were unusually high. The three furthest from their usual range were: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9; 14 calls about suspicious vehicles, for the second month in a row above the usual range of 3 to 9; and 11 calls about disturbances, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Cuatro estuvieron inusualmente bajos. Los tres más alejados de su rango entre ellos: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9; 1 llamada sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 3 a 9; y 2 llamadas sobre disturbio, por segundo mes seguido por debajo del rango habitual de 3 a 9.": {
+  "en": "Five types of calls were outside their usual range. Four were unusually low. The three furthest from their usual range were: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9; 1 call about a suspicious vehicle, for the second month in a row below the usual range of 3 to 9; and 2 calls about disturbances, for the second month in a row below the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Dos estuvieron inusualmente altos o bajos: 12 llamadas sobre música a alto volumen, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Five types of calls were outside their usual range. Two were unusually high or low: 12 calls about loud music, an unusually high number, for the second month in a row above the usual range of 3 to 9, and 14 calls about suspicious vehicles, an unusually high number, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Dos estuvieron inusualmente altos: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Five types of calls were outside their usual range. Two were unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9, and 14 calls about suspicious vehicles, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Dos estuvieron inusualmente bajos: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9, y 1 llamada sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 3 a 9.": {
+  "en": "Five types of calls were outside their usual range. Two were unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9, and 1 call about a suspicious vehicle, for the second month in a row below the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Los tres más alejados de su rango: 179 llamadas colgadas al 911, por debajo del rango habitual de 225 a 333; 187 llamadas sobre disturbio, por debajo del rango habitual de 217 a 286; y 34 llamadas sobre asuntos varios, por debajo del rango habitual de 40 a 73.": {
+  "en": "Five types of calls were outside their usual range. The three furthest from their range were: 179 hung-up calls to 911, below the usual range of 225 to 333; 187 disturbance calls, below the usual range of 217 to 286; and 34 miscellaneous calls, below the usual range of 40 to 73.",
+  "read": "2026-12-05"
+ },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Tres estuvieron inusualmente bajos: 97 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 114 a 212; 34 llamadas sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 39 a 77; y 213 llamadas sobre disturbio, por segundo mes seguido por debajo del rango habitual de 223 a 278.": {
+  "en": "Five types of calls were outside their usual range. Three were unusually low: 97 calls about loud music, for the second month in a row below the usual range of 114 to 212; 34 calls about suspicious vehicles, for the second month in a row below the usual range of 39 to 77; and 213 calls about disturbances, for the second month in a row below the usual range of 223 to 278.",
+  "read": "2026-12-05"
+ },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Five types of calls were outside their usual range. One was unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cinco tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente bajo: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9.": {
+  "en": "Five types of calls were outside their usual range. One was unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Ciudad": {
+  "en": "City",
+  "read": "2026-12-05"
+ },
+ "Comparado con la ciudad": {
+  "en": "Compared to the city",
+  "read": "2026-12-05"
+ },
+ "Comparado con la ciudad. Llamadas frente a octubre del año pasado: 17% menos aquí, 5% menos en toda la ciudad. Llamadas en 12 meses: 12% menos aquí, 3% menos en toda la ciudad. Espera típica de llamadas que no son de emergencia: 17:22 aquí, 17:34 en toda la ciudad.": {
+  "en": "Compared to the city. Calls vs. October of last year: 17% fewer here, 5% fewer citywide. Calls over the past 12 months: 12% fewer here, 3% fewer citywide. Typical wait time for non-emergency calls: 17:22 here, 17:34 citywide.",
+  "read": "2026-12-05"
+ },
  "Compartir": {
   "en": "Share",
   "read": "2026-12-05"
@@ -1191,8 +1499,24 @@
   "en": "Copy this summary and ask your own question.",
   "read": "2026-12-05"
  },
+ "Copiado": {
+  "en": "Copied",
+  "read": "2026-12-05"
+ },
  "Copiar": {
   "en": "Copy",
+  "read": "2026-12-05"
+ },
+ "Copiar este resumen como texto": {
+  "en": "Copy this summary as text",
+  "read": "2026-12-05"
+ },
+ "Copie este comprobante como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta.": {
+  "en": "Copy this receipt as text and paste it into any assistant, then ask your own question. The numbers are accompanied by the rule and what to keep in mind.",
+  "read": "2026-12-05"
+ },
+ "Copie este resumen como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta.": {
+  "en": "Copy this summary as text and paste it into any assistant, then ask your own question. The numbers are accompanied by the rule and what to keep in mind.",
   "read": "2026-12-05"
  },
  "Copie este resumen y haga su propia pregunta.": {
@@ -1211,6 +1535,50 @@
   "en": "Four out of five calls ended without a written report.",
   "read": "2026-12-05"
  },
+ "Cuatro estuvieron inusualmente altos o bajos. Los tres más alejados de su rango entre ellos: 12 llamadas sobre música a alto volumen, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9; 14 llamadas sobre vehículo sospechoso, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9; y 11 llamadas sobre disturbio, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Four were unusually high or low. The three furthest from their range were: 12 calls about loud music, an unusually high number, for the second month in a row above the usual range of 3 to 9; 14 calls about suspicious vehicles, an unusually high number, for the second month in a row above the usual range of 3 to 9; and 11 calls about disturbances, an unusually high number, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cuatro estuvieron inusualmente altos. Los tres más alejados de su rango entre ellos: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9; 14 llamadas sobre vehículo sospechoso, por segundo mes seguido por encima del rango habitual de 3 a 9; y 11 llamadas sobre disturbio, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Four were unusually high. The three furthest from their range among them were: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9; 14 calls about suspicious vehicles, for the second month in a row above the usual range of 3 to 9; and 11 calls about disturbances, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cuatro estuvieron inusualmente bajos. Los tres más alejados de su rango entre ellos: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9; 1 llamada sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 3 a 9; y 2 llamadas sobre disturbio, por segundo mes seguido por debajo del rango habitual de 3 a 9.": {
+  "en": "Four were unusually low. The three furthest from their range were: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9; 1 call about a suspicious vehicle, for the second month in a row below the usual range of 3 to 9; and 2 calls about disturbances, for the second month in a row below the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9. El más alejado de su rango entre los demás: 12 llamadas sobre música a alto volumen, por encima del rango habitual de 3 a 9.": {
+  "en": "Four types of calls were outside their usual range. One was unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9. The furthest from its range among the others: 12 calls about loud music, above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9. Los dos más alejados de su rango entre los demás: 12 llamadas sobre música a alto volumen, por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, por encima del rango habitual de 3 a 9.": {
+  "en": "Four types of calls were outside their usual range. One was unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9. The two furthest from their range among the others were: 12 calls about loud music, above the usual range of 3 to 9, and 14 calls about suspicious vehicles, above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 12 llamadas sobre pelea, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Four types of calls were outside their usual range. One was unusually high: 12 calls about fighting, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 2 llamadas sobre pelea, por segundo mes seguido donde habitualmente no hay.": {
+  "en": "Four types of calls were outside their usual range. One was unusually high: 2 calls about fighting, for the second month in a row where there are usually none.",
+  "read": "2026-12-05"
+ },
+ "Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 6 llamadas sobre alerta automática de choque vehicular, por segundo mes seguido por encima del rango habitual de 0 a 4. Los dos más alejados de su rango entre los demás: 45 llamadas sobre disturbio familiar, por debajo del rango habitual de 55 a 75, y 41 llamadas sobre choque vehicular grave, por encima del rango habitual de 26 a 36.": {
+  "en": "Four types of calls were outside their usual range. One was unusually high: 6 calls about automatic vehicle crash alerts, for the second month in a row above the usual range of 0 to 4. The two furthest from their range among the others were: 45 calls about family disturbances, below the usual range of 55 to 75, and 41 calls about serious vehicle crashes, above the usual range of 26 to 36.",
+  "read": "2026-12-05"
+ },
+ "Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 6 llamadas sobre pelea, por segundo mes seguido por encima del número habitual de 4.": {
+  "en": "Four types of calls were outside their usual range. One was unusually high: 6 calls about fighting, for the second month in a row above the usual number of 4.",
+  "read": "2026-12-05"
+ },
+ "Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente bajo: 2 llamadas sobre pelea, por segundo mes seguido por debajo del número habitual de 4.": {
+  "en": "Four types of calls were outside their usual range. One was unusually low: 2 calls about fighting, for the second month in a row below the usual number of 4.",
+  "read": "2026-12-05"
+ },
+ "Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente bajo: 2 llamadas sobre pelea, por segundo mes seguido por debajo del rango habitual de 3 a 9.": {
+  "en": "Four types of calls were outside their usual range. One was unusually low: 2 calls about fighting, for the second month in a row below the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
  "Cómo leer esto": {
   "en": "How to read this",
   "read": "2026-12-05"
@@ -1225,6 +1593,14 @@
  },
  "Cómo lo sabemos · los 51 códigos postales": {
   "en": "How do we know? · The 51 postal codes",
+  "read": "2026-12-05"
+ },
+ "Cómo lo sabemos: https://sazips.com/78213/2026-10": {
+  "en": "How we know: https://sazips.com/78213/2026-10",
+  "read": "2026-12-05"
+ },
+ "Cómo terminaron las llamadas en los últimos 12 meses, por tipo, con el número de llamadas y la proporción con un reporte escrito: Hurto en tienda 412, 88%; Alarma antirrobo 380, 3%.": {
+  "en": "How the calls ended in the last 12 months, by type, with the number of calls and the proportion with a written report: Shoplifting 412, 88%; Anti-theft alarm 380, 3%.",
   "read": "2026-12-05"
  },
  "DWI": {
@@ -1247,12 +1623,44 @@
   "en": "Damage to third-party property in progress",
   "read": "2026-12-05"
  },
+ "De emergencia, típica": {
+  "en": "Emergency, typical",
+  "read": "2026-12-05"
+ },
+ "De enero a octubre, por año": {
+  "en": "From January to October, per year",
+  "read": "2026-12-05"
+ },
+ "De enero a octubre, por año: 2024 2,310, 2025 2,105, 2026 1,984.": {
+  "en": "From January to October, by year: 2024 2,310, 2025 2,105, 2026 1,984.",
+  "read": "2026-12-05"
+ },
+ "De las 20 horas con suficientes llamadas para evaluar, las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 55 minutos. En todas las otras fue de 11.": {
+  "en": "Of the 20 hours with enough calls to evaluate, calls made around 1 p.m. had longer wait times than others: a typical wait of 55 minutes. For all other hours, the wait was 11 minutes.",
+  "read": "2026-12-05"
+ },
+ "De las 20 horas con suficientes llamadas para evaluar, las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 61 minutos. En las otras fue de 14 a 40.": {
+  "en": "Of the 20 hours with enough calls to evaluate, calls made around 1 p.m. had longer wait times than others: a typical wait of 61 minutes. For the other hours, the wait ranged from 14 to 40 minutes.",
+  "read": "2026-12-05"
+ },
  "De los tres códigos postales marcados, uno estuvo bajo junto con la ciudad.": {
   "en": "Of the three postal codes marked, one was under the city code.",
   "read": "2026-12-05"
  },
+ "De qué tratan las llamadas, y cómo terminan": {
+  "en": "What the calls are about, and how they end",
+  "read": "2026-12-05"
+ },
+ "De todas las llamadas, un 29% terminó en un reporte escrito.": {
+  "en": "Of all the calls, 29% resulted in a written report.",
+  "read": "2026-12-05"
+ },
  "Delito sexual contra un menor": {
   "en": "Sexual offense against a minor",
+  "read": "2026-12-05"
+ },
+ "Delitos en octubre": {
+  "en": "Crimes in October",
   "read": "2026-12-05"
  },
  "Delitos por día en 78240 durante catorce meses. Los dos últimos, septiembre y octubre, son los más bajos.": {
@@ -1267,8 +1675,80 @@
   "en": "Crimes per day in zip code 78240 over fourteen months. The last two, September and October, are the lowest.",
   "read": "2026-12-05"
  },
+ "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras azul marino son septiembre y octubre.": {
+  "en": "Crimes per day, month by month. The dotted lines indicate the usual, lowest, and highest ranges for the 12 months prior to September. The two navy blue bars represent September and October.",
+  "read": "2026-12-05"
+ },
+ "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras negras son septiembre y octubre.": {
+  "en": "Crimes per day, month by month. The dotted lines indicate the usual, lowest, and highest ranges for the 12 months prior to September. The two black bars represent September and October.",
+  "read": "2026-12-05"
+ },
+ "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras rojas son septiembre y octubre.": {
+  "en": "Crimes per day, month by month. The dotted lines indicate the usual, lowest, and highest ranges for the 12 months prior to September. The two red bars represent September and October.",
+  "read": "2026-12-05"
+ },
+ "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras azul marino son septiembre y octubre.": {
+  "en": "Crimes per day, month by month. The dotted lines indicate the typical range, from the lowest to the highest month of the 12 months prior to September. The two navy blue bars represent September and October.",
+  "read": "2026-12-05"
+ },
+ "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras negras son septiembre y octubre.": {
+  "en": "Crimes per day, month by month. The dotted lines indicate the typical range, from the lowest to the highest month of the 12 months prior to September. The two black bars represent September and October.",
+  "read": "2026-12-05"
+ },
+ "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras rojas son septiembre y octubre.": {
+  "en": "Crimes per day, month by month. The dotted lines indicate the typical range, from the lowest to the highest month of the 12 months prior to September. The two red bars represent September and October.",
+  "read": "2026-12-05"
+ },
+ "Delitos por tipo en los últimos 12 meses, con los 12 meses anteriores entre paréntesis: Hurto 82 (75); Agresión 40 (38).": {
+  "en": "Crimes by type in the last 12 months, with the previous 12 months in parentheses: Theft 82 (75); Aggression 40 (38).",
+  "read": "2026-12-05"
+ },
+ "Delitos por tipo en los últimos 12 meses: Hurto 82 (75); Agresión 40 (38).": {
+  "en": "Crimes by type in the last 12 months: Theft 82 (75); Assault 40 (38).",
+  "read": "2026-12-05"
+ },
  "Delitos reportados": {
   "en": "Reported crimes",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados a la policía de San Antonio.": {
+  "en": "Crimes reported to the San Antonio police.",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados en octubre: 171 delitos. Rango habitual de 197 a 265. Por debajo de su rango habitual.": {
+  "en": "Crimes reported in October: 171 crimes. Usual range of 197 to 265. Below its usual range.",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados en octubre: 2 delitos. Habitualmente no hay. Por encima de su rango habitual.": {
+  "en": "Crimes reported in October: 2 crimes. Usually none. Above the usual range.",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 0 delitos. Habitualmente no hay.": {
+  "en": "Crimes reported per day, month by month, from October 2024 to October 2026. There were 0 crimes in October 2026. Typically there are none.",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 1 delito, dentro del rango habitual de 0 a 19.": {
+  "en": "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there was 1 crime, within the usual range of 0 to 19.",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 12 delitos, dentro del rango habitual de 0 a 19.": {
+  "en": "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there were 12 crimes, within the usual range of 0 to 19.",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 298 delitos, por debajo del rango habitual de 303 a 383.": {
+  "en": "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there were 298 crimes, below the usual range of 303 to 383.",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 3 delitos, dentro del rango habitual de 1 a 9.": {
+  "en": "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there were 3 crimes, within the usual range of 1 to 9.",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 4 delitos, por encima del rango habitual de 0 a 3.": {
+  "en": "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there were 4 crimes, above the usual range of 0 to 3.",
+  "read": "2026-12-05"
+ },
+ "Delitos reportados: demasiado pocos para evaluar": {
+  "en": "Reported crimes: too few to assess",
   "read": "2026-12-05"
  },
  "Delitos reportados: demasiado pocos para evaluar.": {
@@ -1287,12 +1767,24 @@
   "en": "Sexual offenses without force",
   "read": "2026-12-05"
  },
+ "Demasiado pocas": {
+  "en": "Too few",
+  "read": "2026-12-05"
+ },
+ "Demasiado pocas para evaluar": {
+  "en": "Too few to evaluate",
+  "read": "2026-12-05"
+ },
  "Demasiado pocos para evaluar": {
   "en": "Too few to evaluate",
   "read": "2026-12-05"
  },
  "Dentro": {
   "en": "Inside",
+  "read": "2026-12-05"
+ },
+ "Dentro de su rango habitual": {
+  "en": "Within its usual range",
   "read": "2026-12-05"
  },
  "Depredador en internet": {
@@ -1363,6 +1855,14 @@
   "en": "Two out of every five calls ended without a written report.",
   "read": "2026-12-05"
  },
+ "Dos de cada tres llamadas fueron canceladas.": {
+  "en": "Two out of every three calls were cancelled.",
+  "read": "2026-12-05"
+ },
+ "Dos de cada tres llamadas terminaron con un reporte escrito.": {
+  "en": "Two out of every three calls ended with a written report.",
+  "read": "2026-12-05"
+ },
  "Dos de cada tres llamadas terminaron sin un reporte escrito.": {
   "en": "Two out of every three calls ended without a written report.",
   "read": "2026-12-05"
@@ -1373,6 +1873,46 @@
  },
  "Dos de los tres códigos postales marcados estuvieron bajos junto con la ciudad.": {
   "en": "Two of the three marked postal codes were low along with the city.",
+  "read": "2026-12-05"
+ },
+ "Dos estuvieron inusualmente altos o bajos: 12 llamadas sobre música a alto volumen, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Two were unusually high or low: 12 calls about loud music, an unusually high number, for the second month in a row above the usual range of 3 to 9, and 14 calls about suspicious vehicles, an unusually high number, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Dos estuvieron inusualmente altos: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "Two were unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9, and 14 calls about suspicious vehicles, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Dos estuvieron inusualmente bajos: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9, y 1 llamada sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 3 a 9.": {
+  "en": "Two were unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9, and 1 call about a suspicious vehicle, for the second month in a row below the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Dos horas del día tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11.": {
+  "en": "Two hours of the day provide enough calls for evaluation. Calls made around 1 p.m. had a typical wait time of 55 minutes, and those made around 4 p.m., 11 minutes.",
+  "read": "2026-12-05"
+ },
+ "Dos horas tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11.": {
+  "en": "Two hours is enough time for calls to be evaluated. Calls made around 1 p.m. had a typical wait time of 55 minutes, and those made around 4 p.m., 11 minutes.",
+  "read": "2026-12-05"
+ },
+ "Dos meses altos cuentan como inusualmente altos solo cuando los dos están muy fuera del rango.": {
+  "en": "Two high months only count as unusually high when both are well outside the range.",
+  "read": "2026-12-05"
+ },
+ "Dos meses bajos cuentan como inusualmente bajos solo cuando los dos están muy fuera del rango.": {
+  "en": "Two low months only count as unusually low when both are significantly out of range.",
+  "read": "2026-12-05"
+ },
+ "Dos meses seguidos, cada uno muy fuera del rango: eso es inusualmente alto.": {
+  "en": "Two months in a row, each one well out of range: that's unusually high.",
+  "read": "2026-12-05"
+ },
+ "Dos meses seguidos, cada uno muy fuera del rango: eso es inusualmente bajo.": {
+  "en": "Two months in a row, each well outside the range: that's unusually low.",
+  "read": "2026-12-05"
+ },
+ "Dos tipos de llamada estuvieron fuera de su rango habitual: 32 llamadas sobre disparos hechos o escuchados, un número inusualmente bajo, por segundo mes seguido por debajo del rango habitual de 48 a 101, y 120 llamadas sobre verificación de bienestar, por encima del rango habitual de 79 a 113.": {
+  "en": "Two types of calls were outside their usual range: 32 calls about shots fired or heard, an unusually low number, for the second month in a row below the usual range of 48 to 101, and 120 calls about welfare checks, above the usual range of 79 to 113.",
   "read": "2026-12-05"
  },
  "Downtown": {
@@ -1423,8 +1963,44 @@
   "en": "Where is zip code 78216: Northwest and North patrol zones.",
   "read": "2026-12-05"
  },
+ "El 66% fueron delitos contra la propiedad, el 28% fueron delitos contra personas, y el 7% fueron delitos de drogas, de armas y similares.": {
+  "en": "66% were property crimes, 28% were crimes against persons, and 7% were drug, weapons and similar crimes.",
+  "read": "2026-12-05"
+ },
  "El 78216 tuvo 11 llamadas por asistencia a una agencia externa en octubre.": {
   "en": "The 78216 had 11 calls for assistance from an external agency in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, que tienen su propia policía. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad.": {
+  "en": "The 78213 zip code appears in black where it lies within San Antonio, covering approximately 70% of its area. The striped portion includes Castle Hills and Balcones Heights, which have their own police departments. Incidents occurring there are not included in this page's count. The inset shows the entire city.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, y terreno fuera de toda ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad.": {
+  "en": "The 78213 zip code appears in black where it lies within San Antonio, covering approximately 70% of its area. The striped portion includes Castle Hills and Balcones Heights, as well as land outside the city limits. Areas within these areas are not included in the count on this page. The inset shows the entire city.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, y terreno que no pertenece a ninguna ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad.": {
+  "en": "The 78213 zip code appears in black where it lies within San Antonio, covering approximately 70% of its area. The striped portion includes Castle Hills and Balcones Heights, and land that is not part of any city. Areas within these areas are not included in the count on this page. The inset shows the entire city.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Windcrest, que tiene su propia policía. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad.": {
+  "en": "Zip code 78213 appears in black where it lies within San Antonio, about 70% of its area. The striped portion is Windcrest, which has its own police force. Incidents there are not included in this page's count. The inset shows the entire city.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es terreno fuera de toda ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad.": {
+  "en": "The zip code 78213 appears in black where it is within San Antonio, about 70% of its area. The shaded portion is land outside the city limits. Areas outside these areas are not included in the count on this page. The inset shows the entire city.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es terreno que no pertenece a ninguna ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad.": {
+  "en": "The 78213 zip code appears in black where it lies within San Antonio, approximately 70% of its area. The shaded portion is land outside the city limits. Areas within this area are not included in the count on this page. The box shows the entire city.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 aparece en negro donde está dentro de San Antonio, menos del 1% de su área. La parte rayada es Windcrest, que tiene su propia policía. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad.": {
+  "en": "Zip code 78216 appears in black where it lies within San Antonio, less than 1% of its area. The striped portion is Windcrest, which has its own police force. Incidents there are not included in this page's count. The inset shows the entire city.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 aparece en negro, y todo él está dentro de San Antonio. El recuadro muestra toda la ciudad.": {
+  "en": "The zip code 78216 appears in black, and it is entirely within San Antonio. The inset shows the entire city.",
   "read": "2026-12-05"
  },
  "El código postal 78216 tuvo 11 llamadas colgadas al 911 en octubre.": {
@@ -2071,8 +2647,84 @@
   "en": "The arson was above its usual range in October.",
   "read": "2026-12-05"
  },
+ "El mes de enero estuvo por debajo del rango, y febrero está por encima.": {
+  "en": "January was below the range, and February is above it.",
+  "read": "2026-12-05"
+ },
+ "El mes de mayo estuvo por encima del rango, y junio está por debajo.": {
+  "en": "May was above the range, and June is below.",
+  "read": "2026-12-05"
+ },
+ "El mes de octubre estuvo dentro del rango habitual.": {
+  "en": "The month of October was within the usual range.",
+  "read": "2026-12-05"
+ },
+ "El mes de octubre quedó por debajo del rango habitual.": {
+  "en": "October fell below the usual range.",
+  "read": "2026-12-05"
+ },
+ "El mes de octubre quedó por debajo del rango. El de septiembre estuvo dentro.": {
+  "en": "October fell below the range. September was within it.",
+  "read": "2026-12-05"
+ },
+ "El mes de octubre quedó por encima del rango. El de septiembre estuvo dentro.": {
+  "en": "October was above the range. September was within it.",
+  "read": "2026-12-05"
+ },
+ "El mes de octubre tuvo menos delitos reportados que cualquier otro mes en dos años, y quedó por debajo del rango habitual.": {
+  "en": "October saw fewer reported crimes than any other month in two years, falling below the usual range.",
+  "read": "2026-12-05"
+ },
+ "El mes de octubre tuvo más delitos reportados que cualquier otro mes en dos años, y quedó por encima del rango habitual.": {
+  "en": "October saw more reported crimes than any other month in two years, and was above the usual range.",
+  "read": "2026-12-05"
+ },
+ "El mes de septiembre estuvo dentro del rango.": {
+  "en": "The month of September was within the range.",
+  "read": "2026-12-05"
+ },
+ "El mes de septiembre estuvo por debajo del rango.": {
+  "en": "September was below the range.",
+  "read": "2026-12-05"
+ },
+ "El mes de septiembre estuvo por encima del rango.": {
+  "en": "September was above the range.",
+  "read": "2026-12-05"
+ },
+ "El mes de septiembre quedó por debajo del rango, y octubre está de vuelta dentro.": {
+  "en": "September fell below the range, and October is back within it.",
+  "read": "2026-12-05"
+ },
+ "El mes de septiembre quedó por encima del rango habitual.": {
+  "en": "The month of September was above the usual range.",
+  "read": "2026-12-05"
+ },
+ "El mes de septiembre quedó por encima del rango, y octubre está de vuelta dentro.": {
+  "en": "September was above the range, and October is back within it.",
+  "read": "2026-12-05"
+ },
+ "El mes de septiembre también estuvo por debajo del rango.": {
+  "en": "September was also below the range.",
+  "read": "2026-12-05"
+ },
+ "El mes de septiembre también estuvo por encima del rango.": {
+  "en": "September was also above the range.",
+  "read": "2026-12-05"
+ },
  "El mes de un vistazo": {
   "en": "The month at a glance",
+  "read": "2026-12-05"
+ },
+ "El mes en cinco frases": {
+  "en": "The month in five sentences",
+  "read": "2026-12-05"
+ },
+ "El mes en cinco oraciones": {
+  "en": "The month in five sentences",
+  "read": "2026-12-05"
+ },
+ "El más alejado de su rango entre los demás: 12 llamadas sobre música a alto volumen, por encima del rango habitual de 3 a 9.": {
+  "en": "The furthest from its range among the others: 12 calls over loud music, above the usual range of 3 to 9.",
   "read": "2026-12-05"
  },
  "El número de delitos reportados fue inusualmente alto.": {
@@ -2103,8 +2755,24 @@
   "en": "The October number for each postal code, its usual range, and its result are all in one list.",
   "read": "2026-12-05"
  },
+ "El recuadro muestra toda la ciudad.": {
+  "en": "The box shows the entire city.",
+  "read": "2026-12-05"
+ },
+ "El resumen del código postal 78216": {
+  "en": "Summary of postal code 78216",
+  "read": "2026-12-05"
+ },
  "El soborno estuvo por encima de su rango habitual en octubre.": {
   "en": "The bribe was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "El tablero de datos Police Response Dashboard de la ciudad usa los mismos dos archivos de datos, y los reportes de arrestos.": {
+  "en": "The city's Police Response Dashboard uses the same two data files, and arrest reports.",
+  "read": "2026-12-05"
+ },
+ "El tipo de llamada con más probabilidad de terminar en un reporte escrito fue hurto en tienda, con un 88%. El de menos probabilidad fue alarma antirrobo, con un 3%. De todas las llamadas, un 29% terminó así.": {
+  "en": "The type of call most likely to result in a written report was shoplifting, at 88%. The least likely was burglar alarms, at 3%. Of all calls, 29% ended in a written report.",
   "read": "2026-12-05"
  },
  "El vandalismo estuvo por encima de su rango habitual en octubre.": {
@@ -2119,6 +2787,14 @@
   "en": "The only postal code marked was low, along with the city.",
   "read": "2026-12-05"
  },
+ "El único tipo de llamada con suficientes llamadas para evaluar estuvo dentro de su rango habitual.": {
+  "en": "The only type of call with enough calls to evaluate was within its usual range.",
+  "read": "2026-12-05"
+ },
+ "El único tipo más pequeño": {
+  "en": "The only smaller type",
+  "read": "2026-12-05"
+ },
  "Elija un código postal para ver el resumen completo.": {
   "en": "Choose a postal code to see the full summary.",
   "read": "2026-12-05"
@@ -2127,8 +2803,32 @@
   "en": "Choose a postal code to see your full summary.",
   "read": "2026-12-05"
  },
+ "En agosto del año pasado hubo el mismo número.": {
+  "en": "There was the same number in August of last year.",
+  "read": "2026-12-05"
+ },
  "En cada barra, la franja oscura es el rango habitual de ese código postal. El símbolo es octubre.": {
   "en": "In each bar, the dark band represents the typical range for that postal code. The symbol is October.",
+  "read": "2026-12-05"
+ },
+ "En el código postal 78216 están el aeropuerto y un centro comercial grande, así que sus números reflejan tanto a visitantes como a residentes.": {
+  "en": "The 78216 zip code includes the airport and a large shopping center, so its numbers reflect both visitors and residents.",
+  "read": "2026-12-05"
+ },
+ "En octubre del año pasado": {
+  "en": "In October of last year",
+  "read": "2026-12-05"
+ },
+ "En octubre del año pasado hubo 11, y seis reportes menos se leerían como una caída del 55%.": {
+  "en": "In October of last year there were 11, and six fewer reports would be interpreted as a 55% drop.",
+  "read": "2026-12-05"
+ },
+ "En octubre del año pasado hubo 4, y un reporte menos se leería como una caída del 25%.": {
+  "en": "In October of last year there were 4, and one less report would be read as a 25% drop.",
+  "read": "2026-12-05"
+ },
+ "En octubre del año pasado hubo 6, y tres reportes más se leerían como un salto del 50%.": {
+  "en": "There were 6 in October of last year, and three more reports would read as a 50% jump.",
   "read": "2026-12-05"
  },
  "En octubre hubo 1,234 llamadas a la policía.": {
@@ -2191,6 +2891,30 @@
   "en": "In October there were 45 robbery crimes involving breaking and entering.",
   "read": "2026-12-05"
  },
+ "En septiembre del año pasado hubo 8, y un reporte más se leería como un salto del 13%.": {
+  "en": "In September of last year there were 8, and one more report would read as a jump of 13%.",
+  "read": "2026-12-05"
+ },
+ "En septiembre también estuvieron por debajo del rango, y se aplica la misma prueba.": {
+  "en": "In September they were also below the range, and the same test is applied.",
+  "read": "2026-12-05"
+ },
+ "En toda la ciudad el aumento es del 1%.": {
+  "en": "Across the city the increase is 1%.",
+  "read": "2026-12-05"
+ },
+ "En toda la ciudad el número bajó un 18%.": {
+  "en": "Across the city the number dropped by 18%.",
+  "read": "2026-12-05"
+ },
+ "En toda la ciudad el número está al mismo nivel.": {
+  "en": "The number is at the same level throughout the city.",
+  "read": "2026-12-05"
+ },
+ "En toda la ciudad el número subió un 1%.": {
+  "en": "Across the city the number rose by 1%.",
+  "read": "2026-12-05"
+ },
  "En toda la ciudad hubo 10,409 delitos reportados, un número inusualmente bajo frente a un rango habitual de 11,022 a 12,093.": {
   "en": "Across the city there were 10,409 reported crimes, an unusually low number compared to a typical range of 11,022 to 12,093.",
   "read": "2026-12-05"
@@ -2211,8 +2935,24 @@
   "en": "Across the city there were 12,410 reported crimes, an unusually high number compared to a typical range of 11,022 to 12,093.",
   "read": "2026-12-05"
  },
+ "En toda la ciudad la baja es del 18%.": {
+  "en": "Across the city, the decrease is 18%.",
+  "read": "2026-12-05"
+ },
+ "En toda la ciudad la división es 65, 24 y 12.": {
+  "en": "Throughout the city the division is 65, 24 and 12.",
+  "read": "2026-12-05"
+ },
  "En toda la ciudad se reportaron 10,593 delitos.": {
   "en": "A total of 10,593 crimes were reported across the city.",
+  "read": "2026-12-05"
+ },
+ "Enero, por año": {
+  "en": "January, per year",
+  "read": "2026-12-05"
+ },
+ "Enero, por año: 2024 2,310, 2025 2,105, 2026 1,984.": {
+  "en": "January, by year: 2024 2,310, 2025 2,105, 2026 1,984.",
   "read": "2026-12-05"
  },
  "English": {
@@ -2227,8 +2967,88 @@
   "en": "It's a reason to look more closely, not a verdict. Small postal codes can jump with just a few reports.",
   "read": "2026-12-05"
  },
+ "Eso está dentro del rango habitual de este código postal, de 1 a 9, pero números tan pequeños varían demasiado para evaluar.": {
+  "en": "That's within the usual range for this postal code, from 1 to 9, but such small numbers vary too much to assess.",
+  "read": "2026-12-05"
+ },
+ "Eso está por debajo del rango habitual de este código postal, de 2 a 9, pero números tan pequeños varían demasiado para evaluar.": {
+  "en": "That's below the usual range for this postal code, from 2 to 9, but such small numbers vary too much to assess.",
+  "read": "2026-12-05"
+ },
+ "Eso está por encima del rango habitual de este código postal, de 0 a 3, pero números tan pequeños varían demasiado para evaluar.": {
+  "en": "That's above the usual range for this postal code, from 0 to 3, but such small numbers vary too much to assess.",
+  "read": "2026-12-05"
+ },
+ "Espera típica": {
+  "en": "Typical wait",
+  "read": "2026-12-05"
+ },
+ "Espera típica de las llamadas que no son de emergencia, según la hora de la llamada.": {
+  "en": "Typical wait time for non-emergency calls, depending on the time of the call.",
+  "read": "2026-12-05"
+ },
+ "Espera típica por hora de la llamada": {
+  "en": "Typical hourly call wait time",
+  "read": "2026-12-05"
+ },
+ "Espera típica según la hora de la llamada": {
+  "en": "Typical wait time depending on the time of the call",
+  "read": "2026-12-05"
+ },
  "Espera típica: 17 minutos.": {
   "en": "Typical wait time: 17 minutes.",
+  "read": "2026-12-05"
+ },
+ "Esperas en los últimos 12 meses, llamadas que no son de emergencia: 2,310 llamadas con una espera registrada, demasiado pocas para dar una espera típica.": {
+  "en": "Waiting times in the last 12 months, non-emergency calls: 2,310 calls with a recorded wait, too few to give a typical wait time.",
+  "read": "2026-12-05"
+ },
+ "Esperas en los últimos 12 meses, llamadas que no son de emergencia: la mitad en 17 minutos o menos, 3 de cada 4 en 31 o menos, 9 de cada 10 en 68 o menos, de 2,310 llamadas con espera registrada.": {
+  "en": "Waiting times in the last 12 months, non-emergency calls: half in 17 minutes or less, 3 out of 4 in 31 or less, 9 out of 10 in 68 or less, out of 2,310 recorded waiting calls.",
+  "read": "2026-12-05"
+ },
+ "Esperas en los últimos 12 meses, llamadas que no son de emergencia: la mitad en 17 minutos o menos, 3 de cada 4 en 31 o menos, 9 de cada 10 en 68 o menos, de 2,310 llamadas con una espera registrada.": {
+  "en": "Waiting times in the last 12 months, non-emergency calls: half in 17 minutes or less, 3 out of 4 in 31 or less, 9 out of 10 in 68 or less, out of 2,310 calls with a recorded wait.",
+  "read": "2026-12-05"
+ },
+ "Estas cifras muestran qué cambió. No pueden decir por qué. Aquí está adónde llevar la pregunta.": {
+  "en": "These figures show what changed. They can't say why. Here's where to take the question.",
+  "read": "2026-12-05"
+ },
+ "Estas cifras muestran qué se incluyó en el conteo. No pueden decir por qué. Aquí está adónde llevar una pregunta.": {
+  "en": "These figures show what was included in the count. They can't say why. Here's where to direct a question.",
+  "read": "2026-12-05"
+ },
+ "Estas son solo cifras de la policía de San Antonio.": {
+  "en": "These are just figures from the San Antonio police.",
+  "read": "2026-12-05"
+ },
+ "Estas son solo cifras de la policía de San Antonio. Castle Hills y Balcones Heights tienen sus propios departamentos de policía, y la policía de San Antonio no cubre el terreno fuera de la ciudad, así que nada de eso entra en el conteo.": {
+  "en": "These are only figures from the San Antonio Police Department. Castle Hills and Balcones Heights have their own police departments, and the San Antonio Police Department doesn't cover the area outside the city limits, so none of that is included in the count.",
+  "read": "2026-12-05"
+ },
+ "Estas son solo cifras de la policía de San Antonio. Parte del código postal 78213 es Castle Hills y Balcones Heights, que tienen sus propios departamentos de policía, así que nada de lo que pasa allí entra en el conteo.": {
+  "en": "These are only figures from the San Antonio Police Department. Part of the 78213 zip code is Castle Hills and Balcones Heights, which have their own police departments, so nothing that happens there is included in the count.",
+  "read": "2026-12-05"
+ },
+ "Estas son solo cifras de la policía de San Antonio. Parte del código postal 78216 es Windcrest, que tiene su propio departamento de policía, así que nada de lo que pasa allí entra en el conteo.": {
+  "en": "These are only figures from the San Antonio Police Department. Part of the 78216 zip code is Windcrest, which has its own police department, so nothing that happens there is included in the count.",
+  "read": "2026-12-05"
+ },
+ "Estas son solo cifras de la policía de San Antonio. Parte del código postal 78216 es terreno fuera de toda ciudad, que la policía de San Antonio no cubre, así que nada de lo que pasa allí entra en el conteo.": {
+  "en": "These are just the San Antonio Police Department's figures. Part of the 78216 zip code is outside the city limits, which the San Antonio Police Department doesn't cover, so nothing that happens there is included in the count.",
+  "read": "2026-12-05"
+ },
+ "Estas son solo cifras de la policía de San Antonio. Parte del código postal 78216 es terreno que no pertenece a ninguna ciudad, que la policía de San Antonio no cubre, así que nada de lo que pasa allí entra en el conteo.": {
+  "en": "These are just the San Antonio Police Department's figures. Part of the 78216 zip code is land that doesn't belong to any city, which the San Antonio Police Department doesn't cover, so nothing that happens there is included in the count.",
+  "read": "2026-12-05"
+ },
+ "Estas son solo cifras de la policía de San Antonio. Windcrest tiene su propio departamento de policía, y la policía de San Antonio no cubre el terreno fuera de la ciudad, así que ninguno de los dos entra en el conteo.": {
+  "en": "These are only figures from the San Antonio Police Department. Windcrest has its own police department, and the San Antonio Police Department doesn't cover the area outside the city, so neither is included in the count.",
+  "read": "2026-12-05"
+ },
+ "Este código postal habitualmente no tiene ninguno, pero números tan pequeños varían demasiado para evaluar.": {
+  "en": "This postal code usually doesn't have any, but numbers this small vary too much to evaluate.",
   "read": "2026-12-05"
  },
  "Este código postal ya no está marcado.": {
@@ -2259,6 +3079,14 @@
   "en": "This month there were 6, usually 4.",
   "read": "2026-12-05"
  },
+ "Este resumen: https://sazips.com/78213/2026-10": {
+  "en": "This summary: https://sazips.com/78213/2026-10",
+  "read": "2026-12-05"
+ },
+ "Esto abre los datos sin procesar de la ciudad, como texto. La tabla de la propia ciudad no se puede ajustar a un mes de llamadas.": {
+  "en": "This opens the raw city data as text. The city's own table cannot be adjusted to reflect a month's worth of calls.",
+  "read": "2026-12-05"
+ },
  "Esto no es un ranking.": {
   "en": "This is not a ranking.",
   "read": "2026-12-05"
@@ -2283,6 +3111,14 @@
   "en": "This is not a list of positions.",
   "read": "2026-12-05"
  },
+ "Estos promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Reciben un número y un rango habitual, y ninguna etiqueta.": {
+  "en": "These callers average fewer than 30 calls per month here. Such a small number is only flagged when its change is more than can be explained by chance. They receive a typical number and range, and no label.",
+  "read": "2026-12-05"
+ },
+ "Estos tipos de llamada promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta.": {
+  "en": "These types of calls average fewer than 30 calls per month here. Such a small number is only noted when its change is more than can be explained by chance. For each type, the number of calls and the usual range are given, without a label.",
+  "read": "2026-12-05"
+ },
  "Extorsión o chantaje": {
   "en": "Extortion or blackmail",
   "read": "2026-12-05"
@@ -2303,6 +3139,10 @@
   "en": "Fraud",
   "read": "2026-12-05"
  },
+ "Frente a octubre del año pasado": {
+  "en": "Compared to October of last year",
+  "read": "2026-12-05"
+ },
  "Fuegos artificiales": {
   "en": "Fireworks",
   "read": "2026-12-05"
@@ -2315,8 +3155,16 @@
   "en": "Source: SAPD Offenses, Open Data SA, CC BY.",
   "read": "2026-12-05"
  },
+ "Fuentes: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. Independiente, sin afiliación con la Ciudad de San Antonio.": {
+  "en": "Sources: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Independent, no affiliation with the City of San Antonio.",
+  "read": "2026-12-05"
+ },
  "Fuera de su rango en octubre": {
   "en": "Out of range in October",
+  "read": "2026-12-05"
+ },
+ "Fuera de su rango habitual": {
+  "en": "Outside of its usual range",
   "read": "2026-12-05"
  },
  "Fuera de su rango habitual en octubre": {
@@ -2327,8 +3175,16 @@
   "en": "Outside its usual range in October.",
   "read": "2026-12-05"
  },
+ "Fuera de su rango habitual: Pelea 12 (habitual de 3 a 9, por encima de su rango habitual); Verificación de bienestar 120 (habitual de 79 a 113, por encima de su rango habitual).": {
+  "en": "Outside of their usual range: Fight 12 (usual 3 to 9, above their usual range); Wellness Check 120 (usual 79 to 113, above their usual range).",
+  "read": "2026-12-05"
+ },
  "Grafiti en curso": {
   "en": "Graffiti in progress",
+  "read": "2026-12-05"
+ },
+ "Hasta dónde llegan las cifras: Todo el código postal está dentro de San Antonio.": {
+  "en": "The numbers go so far: The entire zip code is within San Antonio.",
   "read": "2026-12-05"
  },
  "Homicidio": {
@@ -2337,6 +3193,14 @@
  },
  "Hurto": {
   "en": "Theft",
+  "read": "2026-12-05"
+ },
+ "Hurto 82": {
+  "en": "Theft 82",
+  "read": "2026-12-05"
+ },
+ "Hurto 82 (75)": {
+  "en": "Theft 82 (75)",
   "read": "2026-12-05"
  },
  "Hurto en curso": {
@@ -2351,8 +3215,32 @@
   "en": "Shoplifting in progress",
   "read": "2026-12-05"
  },
+ "Hurto: 82 en los últimos 12 meses, 25 el año anterior.": {
+  "en": "Theft: 82 in the last 12 months, 25 the previous year.",
+  "read": "2026-12-05"
+ },
+ "Hurto: 82 en los últimos 12 meses, 9% menos.": {
+  "en": "Theft: 82 in the last 12 months, 9% less.",
+  "read": "2026-12-05"
+ },
+ "Hurto: 82 en los últimos 12 meses, 9% más.": {
+  "en": "Theft: 82 in the last 12 months, 9% more.",
+  "read": "2026-12-05"
+ },
+ "Hurto: 82 en los últimos 12 meses, al mismo nivel.": {
+  "en": "Theft: 82 in the last 12 months, at the same level.",
+  "read": "2026-12-05"
+ },
+ "Hurto: 82 en los últimos 12 meses, ninguno el año anterior.": {
+  "en": "Theft: 82 in the last 12 months, none in the previous year.",
+  "read": "2026-12-05"
+ },
  "Imprimir": {
   "en": "Print",
+  "read": "2026-12-05"
+ },
+ "Imprimir este resumen": {
+  "en": "Print this summary",
   "read": "2026-12-05"
  },
  "Incendio": {
@@ -2413,6 +3301,14 @@
  },
  "Infracción del registro de delincuentes sexuales": {
   "en": "Violation of the sex offenders register",
+  "read": "2026-12-05"
+ },
+ "Iniciadas por oficiales": {
+  "en": "Initiated by officers",
+  "read": "2026-12-05"
+ },
+ "Iniciadas por oficiales: Hurto en tienda 412, 88%; Alarma antirrobo 380, 3%.": {
+  "en": "Initiated by officers: Shoplifting 412, 88%; Anti-theft alarm 380, 3%.",
   "read": "2026-12-05"
  },
  "Inspección aleatoria de identificación": {
@@ -2483,6 +3379,18 @@
   "en": "The aggression was above its usual range in October.",
   "read": "2026-12-05"
  },
+ "La búsqueda de direcciones de la ciudad dice cuál es la subestación de policía, quién es el concejal y cuál es la asociación de vecinos de una dirección.": {
+  "en": "The city address search tells you which is the police substation, who the councilor is, and which is the residents' association for an address.",
+  "read": "2026-12-05"
+ },
+ "La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección.": {
+  "en": "The city address search tells you who the councilor is and what the residents' association is for a given address.",
+  "read": "2026-12-05"
+ },
+ "La búsqueda de direcciones de la ciudad dice quién es el miembro del concejo municipal y cuál es la asociación de vecinos de una dirección.": {
+  "en": "The city address search tells you who the city council member is and what the residents' association is for an address.",
+  "read": "2026-12-05"
+ },
  "La ciudad muestra sus registros tal como están hoy. Esta página hizo su conteo con los registros tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos.": {
   "en": "The city displays its records as they stand today. This page compiled its count using records as they stood on November 25, 2026, so the two numbers may differ.",
   "read": "2026-12-05"
@@ -2493,6 +3401,34 @@
  },
  "La crueldad contra animales estuvo por encima de su rango habitual en octubre.": {
   "en": "Animal cruelty was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La espera típica aquí para llamadas que no son de emergencia es alrededor de cuatro minutos más corta que la de la ciudad.": {
+  "en": "The typical wait time here for non-emergency calls is about four minutes shorter than in the city.",
+  "read": "2026-12-05"
+ },
+ "La espera típica aquí para llamadas que no son de emergencia es alrededor de cuatro minutos más larga que la de la ciudad.": {
+  "en": "The typical wait time here for non-emergency calls is about four minutes longer than in the city.",
+  "read": "2026-12-05"
+ },
+ "La espera típica aquí para llamadas que no son de emergencia es alrededor de un minuto más larga que la de la ciudad.": {
+  "en": "The typical wait time here for non-emergency calls is about a minute longer than in the city.",
+  "read": "2026-12-05"
+ },
+ "La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, 1 segundo más corta.": {
+  "en": "The typical wait time here for non-emergency calls is almost the same as in the city, just 1 second shorter.",
+  "read": "2026-12-05"
+ },
+ "La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, 12 segundos más corta.": {
+  "en": "The typical wait time here for non-emergency calls is almost the same as in the city, 12 seconds shorter.",
+  "read": "2026-12-05"
+ },
+ "La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, 12 segundos más larga.": {
+  "en": "The typical wait time here for non-emergency calls is almost the same as in the city, 12 seconds longer.",
+  "read": "2026-12-05"
+ },
+ "La espera típica aquí para llamadas que no son de emergencia es igual a la de la ciudad.": {
+  "en": "The typical wait time here for non-emergency calls is the same as in the city.",
   "read": "2026-12-05"
  },
  "La extorsión o chantaje estuvo por encima de su rango habitual en octubre.": {
@@ -2507,8 +3443,48 @@
   "en": "The dark band on each bar represents the standard postal code range. The symbol is October.",
   "read": "2026-12-05"
  },
+ "La mayoría de las llamadas que no son de emergencia esperó más de una hora.": {
+  "en": "Most non-emergency calls waited more than an hour.",
+  "read": "2026-12-05"
+ },
  "La mitad de las llamadas terminaron sin un reporte escrito.": {
   "en": "Half of the calls ended without a written report.",
+  "read": "2026-12-05"
+ },
+ "La mitad en": {
+  "en": "Half in",
+  "read": "2026-12-05"
+ },
+ "La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica.": {
+  "en": "The other hour has fewer than 50 calls with a recorded wait, too few to give a typical wait time.",
+  "read": "2026-12-05"
+ },
+ "La otra hora tiene menos de 50 llamadas cronometradas, demasiado pocas para dar una espera típica.": {
+  "en": "The other hour has fewer than 50 timed calls, too few to give a typical wait time.",
+  "read": "2026-12-05"
+ },
+ "La parte rayada es Windcrest, que tiene su propia policía.": {
+  "en": "The striped part is Windcrest, which has its own police force.",
+  "read": "2026-12-05"
+ },
+ "La policía de San Antonio no registró ningún delito aquí en octubre.": {
+  "en": "San Antonio police did not record any crimes here in October.",
+  "read": "2026-12-05"
+ },
+ "La policía de San Antonio registró 3 delitos aquí en octubre.": {
+  "en": "San Antonio police recorded 3 crimes here in October.",
+  "read": "2026-12-05"
+ },
+ "La policía de San Antonio registró un delito aquí en octubre.": {
+  "en": "San Antonio police recorded a crime here in October.",
+  "read": "2026-12-05"
+ },
+ "La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o un patrullaje frente a un domicilio se registra como una llamada. Se evalúan de la misma manera y se listan aparte.": {
+  "en": "The police initiate most of these on their own: a traffic stop or a patrol outside a residence is recorded as a call. They are evaluated in the same way and listed separately.",
+  "read": "2026-12-05"
+ },
+ "La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o una ronda de patrulla por una dirección se registra como una llamada. Se evalúan de la misma manera y se listan aparte.": {
+  "en": "Police initiate most of these on their own: a traffic stop or a patrol round in a given direction is recorded as a call. They are evaluated in the same way and listed separately.",
   "read": "2026-12-05"
  },
  "La pornografía o material obsceno estuvo por encima de su rango habitual en octubre.": {
@@ -2523,12 +3499,144 @@
   "en": "Human trafficking was above its usual range in October.",
   "read": "2026-12-05"
  },
+ "La vista de la propia ciudad": {
+  "en": "The view of the city itself",
+  "read": "2026-12-05"
+ },
  "Las agresiones estuvieron por encima de su rango habitual en octubre.": {
   "en": "The attacks were above their usual range in October.",
   "read": "2026-12-05"
  },
+ "Las dos barras azul marino son septiembre y octubre.": {
+  "en": "The two navy blue bars are September and October.",
+  "read": "2026-12-05"
+ },
+ "Las esperas abarcan el 59% de las llamadas que tienen una llegada registrada. \"Típica\" significa la mediana.": {
+  "en": "Waiting accounts for 59% of calls with a recorded arrival. \"Typical\" means the median.",
+  "read": "2026-12-05"
+ },
+ "Las esperas se calculan con el 59% de las llamadas, las que tienen una llegada registrada. \"Típica\" significa la mediana.": {
+  "en": "Waiting times are calculated using 59% of calls, those with a recorded arrival. \"Typical\" means the median.",
+  "read": "2026-12-05"
+ },
  "Las infracciones de armas estuvieron por encima de su rango habitual en octubre.": {
   "en": "Weapons violations were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 55 minutos. En cada una de las otras horas fue de 11.": {
+  "en": "Calls made around 1 p.m. had longer wait times than others: a typical wait of 55 minutes. At each of the other times, the wait was 11 minutes.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 55 minutos. En las otras horas fue de 11 a 39.": {
+  "en": "Calls made around 1 p.m. had longer wait times than others: a typical wait of 55 minutes. At other times it ranged from 11 to 39 minutes.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales aquí son demasiado pocas para evaluar: 1 en octubre.": {
+  "en": "Police calls here are too few to assess: 1 in October.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales aquí también son demasiado pocas para evaluar.": {
+  "en": "Police calls here are also too few to assess.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron altas: 2,334, por encima del rango habitual de 1,932 a 2,326. En julio también estuvieron por encima del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango.": {
+  "en": "Police calls were high: 2,334, above the usual range of 1,932 to 2,326. July's calls were also above the range. To be considered unusual, both months must be significantly outside the normal range.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron altas: 2,334, por encima del rango habitual de 1,932 a 2,326. En julio también estuvieron por encima. Para contar como inusuales, los dos meses deben estar muy fuera del rango.": {
+  "en": "Police calls were high: 2,334, above the usual range of 1,932 to 2,326. July's calls were also above average. To be considered unusual, both months must be significantly outside the normal range.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron altas: 4,311, por encima del rango habitual de 3,714 a 4,268. Un solo mes alto no cuenta como inusual.": {
+  "en": "Police calls were high: 4,311, above the usual range of 3,714 to 4,268. A single high month does not count as unusual.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron altas: 409, por encima del rango habitual de 310 a 398. En septiembre también estuvieron por encima del rango, y se aplica la misma prueba.": {
+  "en": "Police calls were high: 409, above the usual range of 310 to 398. In September they were also above the range, and the same test applies.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron bajas: 137, por debajo del rango habitual de 156 a 220. Un solo mes bajo no cuenta como inusual.": {
+  "en": "Police calls were low: 137, below the usual range of 156 to 220. A single low month does not count as unusual.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron bajas: 289, por debajo del rango habitual de 310 a 398. En septiembre también estuvieron por debajo del rango, y se aplica la misma prueba.": {
+  "en": "Police calls were low: 289, below the usual range of 310 to 398. In September they were also below the range, and the same test applies.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron bajas: 289, por debajo del rango habitual de 310 a 398. En septiembre también estuvieron por debajo, y se aplica la misma prueba.": {
+  "en": "Police calls were low: 289, below the usual range of 310 to 398. In September they were also lower, and the same test applies.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron bajas: 3,987, por debajo del rango habitual de 4,040 a 4,665. En septiembre también estuvieron por debajo del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango.": {
+  "en": "Police calls were low: 3,987, below the usual range of 4,040 to 4,665. September's calls were also below the range. To be considered unusual, both months must be significantly outside the normal range.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron bajas: 3,987, por debajo del rango habitual de 4,040 a 4,665. En septiembre también estuvieron por debajo. Para contar como inusuales, los dos meses deben estar muy fuera del rango.": {
+  "en": "Police calls were low: 3,987, below the usual range of 4,040 to 4,665. They were also lower in September. To be considered unusual, both months must be significantly outside the normal range.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron inusualmente altas: 129, por encima del rango habitual de 64 a 125 por segundo mes seguido.": {
+  "en": "Police calls were unusually high: 129, above the usual range of 64 to 125 for the second month in a row.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron inusualmente bajas: 3,028, por debajo del rango habitual de 3,199 a 3,806 por segundo mes seguido.": {
+  "en": "Police calls were unusually low: 3,028, below the usual range of 3,199 to 3,806 for the second month in a row.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron normales: 350, dentro del rango habitual de 310 a 398.": {
+  "en": "Police calls were normal: 350, within the usual range of 310 to 398.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales fueron normales: 96, dentro del rango habitual de 80 a 238 y un 15% menos que en octubre del año pasado, frente a un 5% en toda la ciudad.": {
+  "en": "Police calls were normal: 96, within the usual range of 80 to 238 and 15% less than in October of last year, compared to 5% across the city.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales son lo bastante frecuentes para evaluar, y en mayo hubo 203, un número inusualmente alto, por encima de su rango habitual de 99 a 157 por segundo mes seguido.": {
+  "en": "Police calls are frequent enough to assess, and in May there were 203, an unusually high number, above its usual range of 99 to 157 for the second month in a row.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales son lo bastante frecuentes para evaluar, y en octubre hubo 137, por debajo de su rango habitual de 156 a 220.": {
+  "en": "Police calls are frequent enough to assess, and in October there were 137, below their usual range of 156 to 220.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales son lo bastante frecuentes para evaluar, y en octubre hubo 137, un número inusualmente bajo, por debajo de su rango habitual de 156 a 220 por segundo mes seguido.": {
+  "en": "Police calls are frequent enough to assess, and in October there were 137, an unusually low number, below its usual range of 156 to 220 for the second month in a row.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales son lo bastante frecuentes para evaluar, y en octubre hubo 62, por encima de su rango habitual de 25 a 55.": {
+  "en": "Police calls are frequent enough to assess, and in October there were 62, above their usual range of 25 to 55.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales son lo bastante frecuentes para evaluar, y en octubre hubo 96, dentro de su rango habitual.": {
+  "en": "Police calls are frequent enough to be evaluated, and in October there were 96, within their usual range.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales también fueron altas: 375, por encima del rango habitual de 261 a 363. Eso tampoco cuenta como inusual.": {
+  "en": "Police calls were also high: 375, above the usual range of 261 to 363. That doesn't count as unusual either.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales también fueron altas: 409, por encima del rango habitual de 310 a 398. En septiembre también estuvieron por encima del rango, y se aplica la misma prueba.": {
+  "en": "Police calls were also high: 409, above the usual range of 310 to 398. In September they were also above the range, and the same test applies.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales también fueron bajas: 1,555, por debajo del rango habitual de 1,563 a 1,882. Eso tampoco cuenta como inusual.": {
+  "en": "Police calls were also low: 1,555, below the usual range of 1,563 to 1,882. That doesn't count as unusual either.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales también fueron bajas: 264, por debajo del rango habitual de 291 a 427. En diciembre también estuvieron por debajo del rango, y se aplica la misma prueba.": {
+  "en": "Police calls were also low: 264, below the usual range of 291 to 427. In December they were also below the range, and the same test applies.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas policiales también fueron bajas: 264, por debajo del rango habitual de 291 a 427. En diciembre también estuvieron por debajo, y se aplica la misma prueba.": {
+  "en": "Police calls were also low: 264, below the usual range of 291 to 427. They were also lower in December, and the same test applies.",
+  "read": "2026-12-05"
+ },
+ "Las líneas punteadas indican el rango habitual.": {
+  "en": "The dotted lines indicate the usual range.",
+  "read": "2026-12-05"
+ },
+ "Las otras cuatro horas tienen menos de 50 llamadas con espera registrada cada una, demasiado pocas para dar una espera típica.": {
+  "en": "The other four hours each have fewer than 50 recorded calls with waiting time, too few to give a typical waiting time.",
   "read": "2026-12-05"
  },
  "Llamada colgada al 911": {
@@ -2543,16 +3651,92 @@
   "en": "SAPD Emergency Call",
   "read": "2026-12-05"
  },
+ "Llamadas a la policía de San Antonio. Una llamada es una solicitud de policía, no un delito confirmado. Las líneas punteadas indican el rango habitual.": {
+  "en": "Calls to the San Antonio Police Department. A call is a request for police assistance, not a confirmed crime. Dotted lines indicate the typical call range.",
+  "read": "2026-12-05"
+ },
  "Llamadas de emergencia": {
   "en": "Emergency calls",
+  "read": "2026-12-05"
+ },
+ "Llamadas de emergencia: 2,310 llamadas con una espera registrada, demasiado pocas para dar una espera típica.": {
+  "en": "Emergency calls: 2,310 calls with a recorded wait, too few to give a typical wait.",
+  "read": "2026-12-05"
+ },
+ "Llamadas de emergencia: una espera típica de 9 minutos, de 2,310 llamadas con espera registrada.": {
+  "en": "Emergency calls: a typical wait of 9 minutes, out of 2,310 recorded calls with wait times.",
+  "read": "2026-12-05"
+ },
+ "Llamadas de emergencia: una espera típica de 9 minutos, de 2,310 llamadas con una espera registrada.": {
+  "en": "Emergency calls: a typical wait of 9 minutes, out of 2,310 calls with a recorded wait.",
+  "read": "2026-12-05"
+ },
+ "Llamadas en octubre": {
+  "en": "Calls in October",
+  "read": "2026-12-05"
+ },
+ "Llamadas frente a octubre del año pasado": {
+  "en": "Calls compared to October of last year",
   "read": "2026-12-05"
  },
  "Llamadas policiales": {
   "en": "Police calls",
   "read": "2026-12-05"
  },
+ "Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocas para evaluar.": {
+  "en": "Police calls in October: 1. Usual range 0 to 3. Too few to assess.",
+  "read": "2026-12-05"
+ },
+ "Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado pocos para evaluar.": {
+  "en": "Police calls in October: 1. Usual range 0 to 3. Too few to assess.",
+  "read": "2026-12-05"
+ },
+ "Llamadas policiales en octubre: 171. Rango habitual de 197 a 265. Por debajo de su rango habitual.": {
+  "en": "Police calls in October: 171. Usual range of 197 to 265. Below their usual range.",
+  "read": "2026-12-05"
+ },
+ "Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 0 llamadas, dentro del rango habitual de 0 a 0.": {
+  "en": "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there were 0 calls, within the usual range of 0 to 0.",
+  "read": "2026-12-05"
+ },
+ "Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 1 llamada, dentro del rango habitual de 0 a 19.": {
+  "en": "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there was 1 call, within the usual range of 0 to 19.",
+  "read": "2026-12-05"
+ },
+ "Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 1 llamada, por encima del rango habitual de 0 a 0.": {
+  "en": "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there was 1 call, above the usual range of 0 to 0.",
+  "read": "2026-12-05"
+ },
+ "Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 12 llamadas, dentro del rango habitual de 0 a 19.": {
+  "en": "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there were 12 calls, within the usual range of 0 to 19.",
+  "read": "2026-12-05"
+ },
+ "Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 137 llamadas, por debajo del rango habitual de 156 a 220.": {
+  "en": "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there were 137 calls, below the usual range of 156 to 220.",
+  "read": "2026-12-05"
+ },
+ "Llamadas policiales y reportes de delitos de San Antonio. Cifras reales de los datos abiertos de la ciudad, hasta el 31 de octubre de 2026.": {
+  "en": "Police calls and crime reports in San Antonio. Actual figures from the city's open data, as of October 31, 2026.",
+  "read": "2026-12-05"
+ },
  "Llamadas que no son de emergencia": {
   "en": "Non-emergency calls",
+  "read": "2026-12-05"
+ },
+ "Llamadas, 12 meses": {
+  "en": "Calls, 12 months",
+  "read": "2026-12-05"
+ },
+ "Lo que pasa allí no entra en el conteo de esta página.": {
+  "en": "What happens there is not included in this page's count.",
+  "read": "2026-12-05"
+ },
+ "Los 14 tipos más pequeños": {
+  "en": "The 14 smallest types",
+  "read": "2026-12-05"
+ },
+ "Los 60 tipos más pequeños, en conjunto: 412 llamadas, 9%.": {
+  "en": "The 60 smallest types, in total: 412 calls, 9%.",
   "read": "2026-12-05"
  },
  "Los cinco códigos postales marcados estuvieron bajos junto con la ciudad.": {
@@ -2575,6 +3759,46 @@
   "en": "Stolen property crimes were above their usual range in October.",
   "read": "2026-12-05"
  },
+ "Los delitos reportados fueron altos: 354 delitos, por encima del rango habitual de 214 a 311. En septiembre también estuvieron por encima del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango.": {
+  "en": "Reported crimes were high: 354 crimes, above the usual range of 214 to 311. September was also above the range. To be considered unusual, both months must be significantly outside the normal range.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados fueron altos: 354 delitos, por encima del rango habitual de 214 a 311. En septiembre también estuvieron por encima. Para contar como inusuales, los dos meses deben estar muy fuera del rango.": {
+  "en": "Reported crimes were high: 354 crimes, above the usual range of 214 to 311. September was also above average. To be considered unusual, both months must be significantly outside the normal range.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados fueron altos: 62 delitos, por encima del rango habitual de 15 a 60. Un solo mes alto no cuenta como inusual.": {
+  "en": "The number of reported crimes was high: 62 crimes, above the usual range of 15 to 60. A single high month does not count as unusual.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados fueron bajos: 298 delitos, por debajo del rango habitual de 303 a 383. Un solo mes bajo no cuenta como inusual.": {
+  "en": "Reported crimes were low: 298 crimes, below the usual range of 303 to 383. A single low month does not count as unusual.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados fueron bajos: 430 delitos, por debajo del rango habitual de 438 a 530. En septiembre también estuvieron por debajo del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango.": {
+  "en": "Reported crime was low: 430 crimes, below the usual range of 438 to 530. September was also below the range. To be considered unusual, both months must be significantly outside the range.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados fueron bajos: 430 delitos, por debajo del rango habitual de 438 a 530. En septiembre también estuvieron por debajo. Para contar como inusuales, los dos meses deben estar muy fuera del rango.": {
+  "en": "Reported crime was low: 430 crimes, below the usual range of 438 to 530. September was also below average. To be considered unusual, both months must be significantly outside the normal range.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados fueron inusualmente altos: 82 delitos, por encima del rango habitual de 22 a 62 por segundo mes seguido.": {
+  "en": "Reported crimes were unusually high: 82 crimes, above the usual range of 22 to 62 for the second month in a row.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados fueron inusualmente bajos: 247 delitos, por debajo del rango habitual de 269 a 334 por segundo mes seguido.": {
+  "en": "Reported crimes were unusually low: 247 crimes, below the usual range of 269 to 334 for the second month in a row.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados fueron normales: 350 delitos, dentro del rango habitual de 310 a 398.": {
+  "en": "The reported crimes were normal: 350 crimes, within the usual range of 310 to 398.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados fueron normales: 84 delitos, dentro del rango habitual de 80 a 122 y un 9% menos que en octubre del año pasado, frente a un 9% en toda la ciudad.": {
+  "en": "The reported crimes were normal: 84 crimes, within the usual range of 80 to 122 and 9% less than in October of last year, compared to 9% across the city.",
+  "read": "2026-12-05"
+ },
  "Los delitos sexuales con fuerza estuvieron por encima de su rango habitual en octubre.": {
   "en": "Sexual offenses involving force were above their usual range in October.",
   "read": "2026-12-05"
@@ -2595,6 +3819,22 @@
   "en": "The two marked postal codes were low along with the city.",
   "read": "2026-12-05"
  },
+ "Los dos meses están por debajo del rango.": {
+  "en": "Both months are below the range.",
+  "read": "2026-12-05"
+ },
+ "Los dos meses están por encima del rango.": {
+  "en": "Both months are above the range.",
+  "read": "2026-12-05"
+ },
+ "Los dos más alejados de su rango entre los demás: 12 llamadas sobre música a alto volumen, por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, por encima del rango habitual de 3 a 9.": {
+  "en": "The two furthest from their range among the others: 12 calls about loud music, above the usual range of 3 to 9, and 14 calls about suspicious vehicles, above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Los dos tipos de llamada con suficientes llamadas para evaluar estuvieron dentro de su rango habitual.": {
+  "en": "The two types of calls with enough calls to evaluate were within their usual range.",
+  "read": "2026-12-05"
+ },
  "Los homicidios estuvieron por encima de su rango habitual en octubre.": {
   "en": "Homicides were above their usual range in October.",
   "read": "2026-12-05"
@@ -2609,6 +3849,10 @@
  },
  "Los juegos de azar estuvieron por encima de su rango habitual en octubre.": {
   "en": "Gambling was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los mismos registros como datos sin procesar": {
+  "en": "The same records as raw data",
   "read": "2026-12-05"
  },
  "Los números son delitos reportados a la policía de San Antonio. Los meses se comparan por día.": {
@@ -2675,6 +3919,14 @@
   "en": "City records",
   "read": "2026-12-05"
  },
+ "Los registros del código postal 78239 están en las zonas de patrullaje Norte y Este. Los oficiales SAFFE de esas zonas son policías asignados a calles y vecindarios específicos. La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección.": {
+  "en": "Records for zip code 78239 are in the North and East patrol zones. SAFFE officers in those zones are police officers assigned to specific streets and neighborhoods. A city address search shows who the council member is and what the neighborhood association is for a given address.",
+  "read": "2026-12-05"
+ },
+ "Los registros del código postal 78758 están en su mayoría en la zona de patrullaje Sur. Los oficiales SAFFE de esa zona son policías asignados a calles y vecindarios específicos. La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección.": {
+  "en": "Records for zip code 78758 are mostly in the South patrol zone. SAFFE officers in that zone are police officers assigned to specific streets and neighborhoods. A city address search shows who the council member is and what the neighborhood association is for a given address.",
+  "read": "2026-12-05"
+ },
  "Los robos con allanamiento estuvieron por encima de su rango habitual en octubre.": {
   "en": "Burglaries were above their usual range in October.",
   "read": "2026-12-05"
@@ -2699,6 +3951,10 @@
   "en": "The three marked postal codes were high along with the city.",
   "read": "2026-12-05"
  },
+ "Los tres más alejados de su rango: 12 llamadas sobre pelea, por encima del rango habitual de 3 a 9.": {
+  "en": "The three furthest from their range: 12 calls about fighting, above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
  "Mapa de los códigos postales de San Antonio.": {
   "en": "Map of San Antonio postal codes.",
   "read": "2026-12-05"
@@ -2719,12 +3975,28 @@
   "en": "Map of San Antonio zip codes. None are unusual this month. One was outside its usual range in October: 78209.",
   "read": "2026-12-05"
  },
+ "Mapa del código postal 78213 y de los códigos postales a su alrededor. Muestra I-10, Loop 410 y US 281.": {
+  "en": "Map of ZIP code 78213 and surrounding ZIP codes. Shows I-10, Loop 410, and US 281.",
+  "read": "2026-12-05"
+ },
+ "Mapa del código postal 78216 y de los códigos postales a su alrededor.": {
+  "en": "Map of postal code 78216 and the postal codes around it.",
+  "read": "2026-12-05"
+ },
  "Matasellos: San Antonio, Texas, octubre de 2026": {
   "en": "Postmark: San Antonio, Texas, October 2026",
   "read": "2026-12-05"
  },
  "Mendicidad": {
   "en": "Begging",
+  "read": "2026-12-05"
+ },
+ "Menos de 1 de cada 100 llamadas que no son de emergencia esperó más de una hora.": {
+  "en": "Less than 1 in 100 non-emergency calls waited more than an hour.",
+  "read": "2026-12-05"
+ },
+ "Menos del 1% del área del código postal está dentro de San Antonio. El resto es Windcrest y terreno que no pertenece a ninguna ciudad.": {
+  "en": "Less than 1% of the zip code area is within San Antonio. The rest is Windcrest and land that doesn't belong to any city.",
   "read": "2026-12-05"
  },
  "Merodeador": {
@@ -2743,6 +4015,18 @@
   "en": "Animal bite in progress",
   "read": "2026-12-05"
  },
+ "Mostrar los 14 tipos": {
+  "en": "Show the 14 types",
+  "read": "2026-12-05"
+ },
+ "Mostrar los 20 tipos": {
+  "en": "Show the 20 types",
+  "read": "2026-12-05"
+ },
+ "Mostrar los 61 tipos": {
+  "en": "Show the 61 types",
+  "read": "2026-12-05"
+ },
  "Muerte": {
   "en": "Death",
   "read": "2026-12-05"
@@ -2753,6 +4037,18 @@
  },
  "Música a alto volumen": {
   "en": "Loud music",
+  "read": "2026-12-05"
+ },
+ "Ninguna hora del día tiene las 50 llamadas con espera registrada que se necesitan para dar una espera típica.": {
+  "en": "No time of day has the 50 recorded calls on hold needed to provide a typical wait time.",
+  "read": "2026-12-05"
+ },
+ "Ninguna hora del día tiene las 50 llamadas con una espera registrada que se necesitan para dar una espera típica.": {
+  "en": "No time of day has the 50 calls with a recorded wait time needed to provide a typical wait time.",
+  "read": "2026-12-05"
+ },
+ "Ninguna llamada que no es de emergencia esperó más de una hora.": {
+  "en": "No non-emergency call waited more than an hour.",
   "read": "2026-12-05"
  },
  "Ninguno de estos está marcado. Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos.": {
@@ -2767,16 +4063,32 @@
   "en": "None of the marked postal codes were low along with the city.",
   "read": "2026-12-05"
  },
+ "Ningún tipo de llamada tiene aquí suficientes llamadas para evaluar.": {
+  "en": "No type of call has enough calls here to be evaluated.",
+  "read": "2026-12-05"
+ },
  "Niño encerrado en un vehículo": {
   "en": "Child locked in a vehicle",
+  "read": "2026-12-05"
+ },
+ "No de emergencia, típica": {
+  "en": "Not an emergency, typical",
   "read": "2026-12-05"
  },
  "No encontrada": {
   "en": "Not found",
   "read": "2026-12-05"
  },
+ "No es una condena, y los totales difieren de los conteos oficiales del FBI.": {
+  "en": "It is not a conviction, and the totals differ from the official FBI counts.",
+  "read": "2026-12-05"
+ },
  "No hay ninguna página en esta dirección.": {
   "en": "There is no page at this address.",
+  "read": "2026-12-05"
+ },
+ "No marcado": {
+  "en": "Not marked",
   "read": "2026-12-05"
  },
  "Normal": {
@@ -2785,6 +4097,14 @@
  },
  "Nueve de cada diez llamadas terminaron sin un reporte escrito.": {
   "en": "Nine out of ten calls ended without a written report.",
+  "read": "2026-12-05"
+ },
+ "Número, y cambio frente a los 12 meses anteriores.": {
+  "en": "Number, and change compared to the previous 12 months.",
+  "read": "2026-12-05"
+ },
+ "Número.": {
+  "en": "Number.",
   "read": "2026-12-05"
  },
  "Octubre de 2026: 48 de 51 códigos postales tuvieron un octubre normal. Tres no.": {
@@ -2803,6 +4123,10 @@
   "en": "Officer or EMS in ongoing trouble",
   "read": "2026-12-05"
  },
+ "Oficiales SAFFE, subestación Norte": {
+  "en": "SAFFE officers, North substation",
+  "read": "2026-12-05"
+ },
  "Oficina del Censo de EE. UU.": {
   "en": "U.S. Census Bureau",
   "read": "2026-12-05"
@@ -2811,8 +4135,16 @@
   "en": "United States Census Bureau",
   "read": "2026-12-05"
  },
+ "Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta.": {
+  "en": "For each one, the number of calls and the usual range are given, without a label.",
+  "read": "2026-12-05"
+ },
  "Para saber más": {
   "en": "To learn more",
+  "read": "2026-12-05"
+ },
+ "Para un asistente de IA": {
+  "en": "For an AI assistant",
   "read": "2026-12-05"
  },
  "Parada de tránsito": {
@@ -2825,6 +4157,22 @@
  },
  "Pelea": {
   "en": "Fight",
+  "read": "2026-12-05"
+ },
+ "Pelea 12 (habitual de 3 a 9)": {
+  "en": "Fight 12 (usual 3 to 9)",
+  "read": "2026-12-05"
+ },
+ "Pelea 12 (habitual de 3 a 9, por encima de su rango habitual)": {
+  "en": "Fight 12 (usual 3 to 9, above his usual range)",
+  "read": "2026-12-05"
+ },
+ "Pelea 12 (habitual de 3 a 9, por encima de su rango habitual; cómo lo sabemos: https://sazips.com/78213/2026-10/calls/Fight)": {
+  "en": "Fight 12 (usual 3-9, above his usual range; how we know: https://sazips.com/78213/2026-10/calls/Fight)",
+  "read": "2026-12-05"
+ },
+ "Pelea 12, 9%": {
+  "en": "Fight 12.9%",
   "read": "2026-12-05"
  },
  "Pelea con arma de fuego": {
@@ -2879,6 +4227,10 @@
   "en": "Proactive anti-crime plan",
   "read": "2026-12-05"
  },
+ "Por debajo de su rango habitual": {
+  "en": "Below its usual range",
+  "read": "2026-12-05"
+ },
  "Por debajo de su rango habitual de 310 a 398.": {
   "en": "Below its usual range of 310 to 398.",
   "read": "2026-12-05"
@@ -2889,6 +4241,10 @@
  },
  "Por debajo de su rango habitual de 85 a 122. También estuvo por debajo en julio.": {
   "en": "Below its usual range of 85 to 122. It was also below that in July.",
+  "read": "2026-12-05"
+ },
+ "Por encima de su rango habitual": {
+  "en": "Above its usual range",
   "read": "2026-12-05"
  },
  "Por encima de su rango habitual de 160 a 216.": {
@@ -2903,8 +4259,24 @@
   "en": "Above its usual range of 310 to 398.",
   "read": "2026-12-05"
  },
+ "Por eso aquí los delitos se señalan solo cuando un cambio es más de lo que el azar podría explicar.": {
+  "en": "That's why crimes are only reported here when a change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "Por eso esta página señala un cambio en los delitos de aquí solo cuando es más de lo que el azar podría explicar.": {
+  "en": "That's why this page only points to a change in crime here when it's more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "Por qué llama la gente, y cómo termina": {
+  "en": "Why do people call, and how does it end?",
+  "read": "2026-12-05"
+ },
  "Por qué se marcó": {
   "en": "Why was it marked",
+  "read": "2026-12-05"
+ },
+ "Por tipo, últimos 12 meses": {
+  "en": "By type, last 12 months",
   "read": "2026-12-05"
  },
  "Pornografía o material obsceno": {
@@ -2913,6 +4285,10 @@
  },
  "Preguntas": {
   "en": "Questions",
+  "read": "2026-12-05"
+ },
+ "Promedio de 12 meses": {
+  "en": "12-month average",
   "read": "2026-12-05"
  },
  "Propiedad encontrada": {
@@ -2929,6 +4305,10 @@
  },
  "Propiedad robada recuperada": {
   "en": "Stolen property recovered",
+  "read": "2026-12-05"
+ },
+ "Proporción de llamadas que terminaron en un reporte escrito.": {
+  "en": "Proportion of calls that ended in a written report.",
   "read": "2026-12-05"
  },
  "Prostitución": {
@@ -3003,12 +4383,24 @@
   "en": "Report a problem",
   "read": "2026-12-05"
  },
+ "Reporte escrito": {
+  "en": "Written report",
+  "read": "2026-12-05"
+ },
  "Rescate en inundación": {
   "en": "Flood rescue",
   "read": "2026-12-05"
  },
  "Respuesta a incendio provocado": {
   "en": "Arson Response",
+  "read": "2026-12-05"
+ },
+ "Resumen de SA Zips · código postal 78216 · octubre de 2026": {
+  "en": "Summary of SA Zips · Zip Code 78216 · October 2026",
+  "read": "2026-12-05"
+ },
+ "Resumen del código postal": {
+  "en": "Postal code summary",
   "read": "2026-12-05"
  },
  "Robo al interior de un vehículo": {
@@ -3063,6 +4455,10 @@
   "en": "SA Zips",
   "read": "2026-12-05"
  },
+ "SA Zips · resumen del código postal 78216 · octubre de 2026": {
+  "en": "SA Zips · Zip Code Summary 78216 · October 2026",
+  "read": "2026-12-05"
+ },
  "SA Zips. Datos policiales por código postal.": {
   "en": "SA Zips. Police data by postal code.",
   "read": "2026-12-05"
@@ -3073,6 +4469,10 @@
  },
  "SA Zips: datos policiales de San Antonio por código postal, octubre de 2026": {
   "en": "SA Zips: San Antonio police data by zip code, October 2026",
+  "read": "2026-12-05"
+ },
+ "SAPD Calls for Service y SAPD Offenses, Open Data SA, Ciudad de San Antonio. Licencia CC BY. Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 29 de noviembre de 2026.": {
+  "en": "SAPD Calls for Service and SAPD Offenses, Open Data SA, City of San Antonio. CC BY License. Records through October 31, 2026, as obtained from the city data archives on November 29, 2026.",
   "read": "2026-12-05"
  },
  "SWAT": {
@@ -3115,6 +4515,18 @@
   "en": "If the city later changes a number shown here, the correction history will indicate it.",
   "read": "2026-12-05"
  },
+ "Sin barra: menos de 50 llamadas con espera registrada": {
+  "en": "No bar: fewer than 50 recorded calls on hold",
+  "read": "2026-12-05"
+ },
+ "Sin barra: menos de 50 llamadas con una espera registrada": {
+  "en": "No bar: fewer than 50 calls with a recorded wait",
+  "read": "2026-12-05"
+ },
+ "Sin reporte": {
+  "en": "No report",
+  "read": "2026-12-05"
+ },
  "Soborno": {
   "en": "Bribery",
   "read": "2026-12-05"
@@ -3125,6 +4537,102 @@
  },
  "Sobredosis en curso": {
   "en": "Overdose in progress",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de la 1 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 1 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de la 1 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 1 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 10 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 10 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 10 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 10 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 11 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 11 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 11 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 11 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 12 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around midnight had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 12 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around noon had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 2 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 2 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 2 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 2 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 3 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 3 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 3 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 3 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 4 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 4 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 4 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 4 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 5 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 5 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 5 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 5 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 6 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 6 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 6 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 6 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 7 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 7 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 7 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 7 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 8 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 8 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 8 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 8 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 9 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 9 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
+  "read": "2026-12-05"
+ },
+ "Solo las llamadas hechas alrededor de las 9 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
+  "en": "Only calls made around 9 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes.",
   "read": "2026-12-05"
  },
  "Suicidio": {
@@ -3143,6 +4651,10 @@
   "en": "Both September and October were lower than any of the previous twelve months, and were well below their average.",
   "read": "2026-12-05"
  },
+ "Tipos de llamada en octubre, cada uno frente a su propio rango habitual.": {
+  "en": "Types of calls in October, each compared to its own usual range.",
+  "read": "2026-12-05"
+ },
  "Tiroteo": {
   "en": "Shooting",
   "read": "2026-12-05"
@@ -3151,8 +4663,16 @@
   "en": "Shooting in progress",
   "read": "2026-12-05"
  },
+ "Todo el código postal está dentro de San Antonio.": {
+  "en": "The entire zip code is within San Antonio.",
+  "read": "2026-12-05"
+ },
  "Todo lo demás": {
   "en": "Everything else",
+  "read": "2026-12-05"
+ },
+ "Todos los 14 tipos de llamada con suficientes llamadas para evaluar estuvieron dentro de su rango habitual.": {
+  "en": "All 14 call types with enough calls to evaluate were within their usual range.",
   "read": "2026-12-05"
  },
  "Todos los 51 códigos postales estuvieron dentro de su rango habitual.": {
@@ -3191,8 +4711,28 @@
   "en": "Three out of every four calls ended without a written report.",
   "read": "2026-12-05"
  },
+ "Un 20% más desde 2023.": {
+  "en": "20% more since 2023.",
+  "read": "2026-12-05"
+ },
+ "Un 29% menos desde 2023.": {
+  "en": "29% less since 2023.",
+  "read": "2026-12-05"
+ },
  "Un 9% menos que en octubre del año pasado.": {
   "en": "9% less than in October of last year.",
+  "read": "2026-12-05"
+ },
+ "Un cambio se da como porcentaje a partir de 30 delitos el año anterior. Con menos, unos pocos reportes lo moverían mucho, así que se da el número de ese año.": {
+  "en": "Changes are reported as a percentage based on a number of crimes exceeding 30 in the previous year. With fewer crimes, a few reports would significantly alter the figure, so the number for that year is used.",
+  "read": "2026-12-05"
+ },
+ "Un cambio se da como porcentaje cuando hubo 30 delitos o más el año anterior.": {
+  "en": "A change is given as a percentage when there were 30 or more crimes in the previous year.",
+  "read": "2026-12-05"
+ },
+ "Un cambio se da como porcentaje cuando hubo 30 delitos o más el año anterior. Con menos, unos pocos reportes lo moverían mucho, así que se da el número de ese año.": {
+  "en": "A change is reported as a percentage when there were 30 or more crimes in the previous year. With fewer, a few reports would significantly alter the figure, so the number for that year is used.",
   "read": "2026-12-05"
  },
  "Un código postal marcado estuvo fuera de su propio rango habitual dos meses seguidos, por un margen amplio las dos veces.": {
@@ -3203,8 +4743,88 @@
   "en": "A postal code is only marked when it is significantly out of its range for two consecutive months.",
   "read": "2026-12-05"
  },
+ "Un mes típico": {
+  "en": "A typical month",
+  "read": "2026-12-05"
+ },
  "Un proyecto de Chris Zoller.": {
   "en": "A project by Chris Zoller.",
+  "read": "2026-12-05"
+ },
+ "Un reporte de delito registra un posible delito tal como se escribió por primera vez. No es una condena, y los totales difieren de los conteos oficiales del FBI.": {
+  "en": "A crime report records a possible crime as it was first written. It is not a conviction, and the totals differ from official FBI counts.",
+  "read": "2026-12-05"
+ },
+ "Un reporte más se leería como un salto del 13%.": {
+  "en": "One more report would read as a 13% jump.",
+  "read": "2026-12-05"
+ },
+ "Un solo mes alto no cuenta como inusualmente alto; se necesitan dos seguidos.": {
+  "en": "A single high month does not count as unusually high; two consecutive high months are needed.",
+  "read": "2026-12-05"
+ },
+ "Un solo mes bajo no cuenta como inusual.": {
+  "en": "A single low month does not count as unusual.",
+  "read": "2026-12-05"
+ },
+ "Un solo mes bajo no cuenta como inusualmente bajo; se necesitan dos seguidos.": {
+  "en": "A single low month does not count as unusually low; two consecutive low months are needed.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 12 llamadas sobre pelea, por encima del rango habitual de 3 a 9.": {
+  "en": "One type of call was outside its usual range: 12 calls about fighting, above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 12 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "One type of call was outside its usual range: 12 calls about fighting, an unusually high number, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, donde habitualmente no hay.": {
+  "en": "One type of call was outside its usual range: 2 calls about fighting, where there are usually none.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, por debajo del número habitual de 4.": {
+  "en": "One type of call was outside its usual range: 2 calls about fighting, below the usual number of 4.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, por debajo del rango habitual de 3 a 9.": {
+  "en": "One type of call was outside its usual range: 2 calls about fighting, below the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido donde habitualmente no hay.": {
+  "en": "One type of call was outside its usual range: 2 calls about fighting, an unusually high number, for the second month in a row where there are usually none.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, un número inusualmente bajo, por segundo mes seguido por debajo del número habitual de 4.": {
+  "en": "One type of call was outside its usual range: 2 calls about fighting, an unusually low number, for the second month in a row below the usual number of 4.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, un número inusualmente bajo, por segundo mes seguido por debajo del rango habitual de 3 a 9.": {
+  "en": "One type of call was outside its usual range: 2 calls about fighting, an unusually low number, for the second month in a row below the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 29 llamadas sobre ayuda al público, por debajo del rango habitual de 31 a 57.": {
+  "en": "One type of call was outside its usual range: 29 calls about public assistance, below the usual range of 31 to 57.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 6 llamadas sobre pelea, por encima del número habitual de 4.": {
+  "en": "One type of call was out of its usual range: 6 calls about fighting, above the usual number of 4.",
+  "read": "2026-12-05"
+ },
+ "Un tipo de llamada estuvo fuera de su rango habitual: 6 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido por encima del número habitual de 4.": {
+  "en": "One type of call was outside its usual range: 6 calls about fighting, an unusually high number, for the second month in a row above the usual number of 4.",
+  "read": "2026-12-05"
+ },
+ "Un tipo tan pequeño se destaca solo cuando su cambio es más de lo que el azar podría explicar.": {
+  "en": "Such a small guy only stands out when his change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "Un tipo tan pequeño se menciona solo cuando su cambio es más de lo que el azar podría explicar.": {
+  "en": "Such a small type is only mentioned when its change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar.": {
+  "en": "Such a small type is only noted when its change is more than chance could explain.",
   "read": "2026-12-05"
  },
  "Una de cada cinco llamadas terminaron sin un reporte escrito.": {
@@ -3231,6 +4851,14 @@
   "en": "One in three calls ended without a written report.",
   "read": "2026-12-05"
  },
+ "Una llamada es una solicitud de policía, no un delito confirmado.": {
+  "en": "A call is a request for police assistance, not a confirmed crime.",
+  "read": "2026-12-05"
+ },
+ "Una llamada típica que no es de emergencia esperó 17 minutos. Una de cada diez esperó más de 68 minutos.": {
+  "en": "A typical non-emergency call waited 17 minutes. One in ten waited more than 68 minutes.",
+  "read": "2026-12-05"
+ },
  "Uno de los tres códigos postales marcados estuvo alto, junto con la ciudad.": {
   "en": "One of the three marked postal codes was high, along with the city.",
   "read": "2026-12-05"
@@ -3241,6 +4869,14 @@
  },
  "Uno de los tres códigos postales marcados estuvo bajo, junto con la ciudad.": {
   "en": "One of the three marked postal codes was low, along with the city.",
+  "read": "2026-12-05"
+ },
+ "Uno estuvo inusualmente alto: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
+  "en": "One was unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "Uno estuvo inusualmente bajo: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9.": {
+  "en": "One was unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9.",
   "read": "2026-12-05"
  },
  "Vandalismo": {
@@ -3307,6 +4943,10 @@
   "en": "Domestic violence with a knife",
   "read": "2026-12-05"
  },
+ "Windcrest, que tiene su propia policía": {
+  "en": "Windcrest, which has its own police force",
+  "read": "2026-12-05"
+ },
  "Ya no es inusual": {
   "en": "It's no longer unusual",
   "read": "2026-12-05"
@@ -3329,6 +4969,10 @@
  },
  "agresión": {
   "en": "assault",
+  "read": "2026-12-05"
+ },
+ "al mismo nivel": {
+  "en": "at the same level",
   "read": "2026-12-05"
  },
  "al mismo nivel que en octubre del año pasado": {
@@ -3363,6 +5007,14 @@
   "en": "assault",
   "read": "2026-12-05"
  },
+ "asistente de IA": {
+  "en": "AI assistant",
+  "read": "2026-12-05"
+ },
+ "asociación de vecinos": {
+  "en": "residents' association",
+  "read": "2026-12-05"
+ },
  "asuntos de": {
   "en": "matters of",
   "read": "2026-12-05"
@@ -3371,8 +5023,16 @@
   "en": "holdup",
   "read": "2026-12-05"
  },
+ "azul marino": {
+  "en": "navy blue",
+  "read": "2026-12-05"
+ },
  "boletín": {
   "en": "bulletin",
+  "read": "2026-12-05"
+ },
+ "cancelada": {
+  "en": "cancelled",
   "read": "2026-12-05"
  },
  "caso de violación": {
@@ -3411,6 +5071,14 @@
   "en": "voucher",
   "read": "2026-12-05"
  },
+ "concejal": {
+  "en": "councilor",
+  "read": "2026-12-05"
+ },
+ "condena": {
+  "en": "conviction",
+  "read": "2026-12-05"
+ },
  "copia en texto": {
   "en": "copy in text",
   "read": "2026-12-05"
@@ -3421,6 +5089,10 @@
  },
  "cuatro de cada cinco llamadas": {
   "en": "four out of five calls",
+  "read": "2026-12-05"
+ },
+ "cuatro minutos": {
+  "en": "four minutes",
   "read": "2026-12-05"
  },
  "cuchillo": {
@@ -3435,6 +5107,14 @@
   "en": "zip code",
   "read": "2026-12-05"
  },
+ "datos abiertos": {
+  "en": "open data",
+  "read": "2026-12-05"
+ },
+ "datos sin procesar": {
+  "en": "raw data",
+  "read": "2026-12-05"
+ },
  "de emergencia": {
   "en": "emergency",
   "read": "2026-12-05"
@@ -3447,12 +5127,32 @@
   "en": "From September 1st to October 31st, 2026",
   "read": "2026-12-05"
  },
+ "delitos contra la propiedad": {
+  "en": "crimes against property",
+  "read": "2026-12-05"
+ },
+ "delitos contra personas": {
+  "en": "crimes against persons",
+  "read": "2026-12-05"
+ },
+ "delitos de drogas, de armas y similares": {
+  "en": "drug, weapons and similar offenses",
+  "read": "2026-12-05"
+ },
  "delitos denunciados": {
   "en": "reported crimes",
   "read": "2026-12-05"
  },
  "delitos reportados": {
   "en": "reported crimes",
+  "read": "2026-12-05"
+ },
+ "demasiado pocas": {
+  "en": "too few",
+  "read": "2026-12-05"
+ },
+ "demasiado pocas para un porcentaje": {
+  "en": "too few for a percentage",
   "read": "2026-12-05"
  },
  "demasiado pocos para evaluar": {
@@ -3535,8 +5235,16 @@
   "en": "chance",
   "read": "2026-12-05"
  },
+ "el mes de octubre": {
+  "en": "the month of October",
+  "read": "2026-12-05"
+ },
  "en curso": {
   "en": "in progress",
+  "read": "2026-12-05"
+ },
+ "en el sitio de la ciudad": {
+  "en": "on the city site",
   "read": "2026-12-05"
  },
  "en toda la ciudad": {
@@ -3551,8 +5259,16 @@
   "en": "January",
   "read": "2026-12-05"
  },
+ "entra en el conteo": {
+  "en": "enter the count",
+  "read": "2026-12-05"
+ },
  "espera": {
   "en": "wait",
+  "read": "2026-12-05"
+ },
+ "etiqueta": {
+  "en": "label",
   "read": "2026-12-05"
  },
  "evaluación": {
@@ -3565,6 +5281,10 @@
  },
  "febrero": {
   "en": "February",
+  "read": "2026-12-05"
+ },
+ "fila": {
+  "en": "row",
   "read": "2026-12-05"
  },
  "fuera de su rango habitual": {
@@ -3647,8 +5367,28 @@
   "en": "June",
   "read": "2026-12-05"
  },
+ "la 1 a.m.": {
+  "en": "1 a.m.",
+  "read": "2026-12-05"
+ },
+ "la 1 p.m.": {
+  "en": "1 p.m.",
+  "read": "2026-12-05"
+ },
  "la ciudad": {
   "en": "the city",
+  "read": "2026-12-05"
+ },
+ "la ciudad, 9% menos": {
+  "en": "the city, 9% less",
+  "read": "2026-12-05"
+ },
+ "la ciudad, 9% más": {
+  "en": "the city, 9% more",
+  "read": "2026-12-05"
+ },
+ "la ciudad, al mismo nivel": {
+  "en": "the city, at the same level",
   "read": "2026-12-05"
  },
  "la lista de todos los códigos postales": {
@@ -3661,6 +5401,94 @@
  },
  "la policía de San Antonio": {
   "en": "San Antonio police",
+  "read": "2026-12-05"
+ },
+ "las 10 a.m.": {
+  "en": "10 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 10 p.m.": {
+  "en": "10 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 11 a.m.": {
+  "en": "11 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 11 p.m.": {
+  "en": "11 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 12 a.m.": {
+  "en": "12 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 12 p.m.": {
+  "en": "12 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 2 a.m.": {
+  "en": "2 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 2 p.m.": {
+  "en": "2 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 3 a.m.": {
+  "en": "3 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 3 p.m.": {
+  "en": "3 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 4 a.m.": {
+  "en": "4 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 4 p.m.": {
+  "en": "4 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 5 a.m.": {
+  "en": "5 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 5 p.m.": {
+  "en": "5 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 6 a.m.": {
+  "en": "6 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 6 p.m.": {
+  "en": "6 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 7 a.m.": {
+  "en": "7 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 7 p.m.": {
+  "en": "7 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 8 a.m.": {
+  "en": "8 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 8 p.m.": {
+  "en": "8 p.m.",
+  "read": "2026-12-05"
+ },
+ "las 9 a.m.": {
+  "en": "9 a.m.",
+  "read": "2026-12-05"
+ },
+ "las 9 p.m.": {
+  "en": "9 p.m.",
   "read": "2026-12-05"
  },
  "lectura": {
@@ -3691,6 +5519,18 @@
   "en": "calls to the police",
   "read": "2026-12-05"
  },
+ "llamadas con espera registrada": {
+  "en": "calls with recorded waiting",
+  "read": "2026-12-05"
+ },
+ "llamadas con una espera registrada": {
+  "en": "calls with a recorded wait time",
+  "read": "2026-12-05"
+ },
+ "llamadas cronometradas": {
+  "en": "timed calls",
+  "read": "2026-12-05"
+ },
  "llamadas de servicio": {
   "en": "service calls",
   "read": "2026-12-05"
@@ -3705,6 +5545,10 @@
  },
  "los archivos de la ciudad": {
   "en": "the city archives",
+  "read": "2026-12-05"
+ },
+ "líneas punteadas": {
+  "en": "dotted lines",
   "read": "2026-12-05"
  },
  "mapa": {
@@ -3735,6 +5579,10 @@
   "en": "May",
   "read": "2026-12-05"
  },
+ "mediana": {
+  "en": "median",
+  "read": "2026-12-05"
+ },
  "menor": {
   "en": "minor",
   "read": "2026-12-05"
@@ -3743,16 +5591,32 @@
   "en": "less than in October of last year, when there were 25",
   "read": "2026-12-05"
  },
+ "miembro del concejo municipal": {
+  "en": "member of the city council",
+  "read": "2026-12-05"
+ },
  "muy fuera de su rango": {
   "en": "way out of its range",
+  "read": "2026-12-05"
+ },
+ "más alejado de su rango": {
+  "en": "further from its range",
   "read": "2026-12-05"
  },
  "más que en octubre del año pasado, cuando hubo 25": {
   "en": "more than in October of last year, when there were 25",
   "read": "2026-12-05"
  },
+ "ninguno el año anterior": {
+  "en": "none the previous year",
+  "read": "2026-12-05"
+ },
  "ningún delito reportado": {
   "en": "no crime reported",
+  "read": "2026-12-05"
+ },
+ "no cuenta como inusual": {
+  "en": "does not count as unusual",
   "read": "2026-12-05"
  },
  "no de emergencia": {
@@ -3883,12 +5747,20 @@
   "en": "by a wide margin",
   "read": "2026-12-05"
  },
+ "porcentaje": {
+  "en": "percentage",
+  "read": "2026-12-05"
+ },
  "portada": {
   "en": "front page",
   "read": "2026-12-05"
  },
  "promedio": {
   "en": "average",
+  "read": "2026-12-05"
+ },
+ "proporción": {
+  "en": "proportion",
   "read": "2026-12-05"
  },
  "quince": {
@@ -3903,16 +5775,32 @@
   "en": "ranking",
   "read": "2026-12-05"
  },
+ "rayada": {
+  "en": "striped",
+  "read": "2026-12-05"
+ },
  "recibo": {
   "en": "receipt",
+  "read": "2026-12-05"
+ },
+ "recuadro": {
+  "en": "box",
   "read": "2026-12-05"
  },
  "registros": {
   "en": "records",
   "read": "2026-12-05"
  },
+ "reporte escrito": {
+  "en": "written report",
+  "read": "2026-12-05"
+ },
  "reporte policial": {
   "en": "police report",
+  "read": "2026-12-05"
+ },
+ "reportes de arrestos": {
+  "en": "arrest reports",
   "read": "2026-12-05"
  },
  "resultado": {
@@ -3947,6 +5835,22 @@
   "en": "vehicle theft",
   "read": "2026-12-05"
  },
+ "se aplica la misma prueba": {
+  "en": "the same test is applied",
+  "read": "2026-12-05"
+ },
+ "se destaca": {
+  "en": "it stands out",
+  "read": "2026-12-05"
+ },
+ "se menciona": {
+  "en": "it is mentioned",
+  "read": "2026-12-05"
+ },
+ "se señala": {
+  "en": "it is noted",
+  "read": "2026-12-05"
+ },
  "seis": {
   "en": "six",
   "read": "2026-12-05"
@@ -3975,8 +5879,44 @@
   "en": "homeless",
   "read": "2026-12-05"
  },
+ "sin registro": {
+  "en": "without registration",
+  "read": "2026-12-05"
+ },
+ "sin registros": {
+  "en": "no records",
+  "read": "2026-12-05"
+ },
+ "solicitud de policía": {
+  "en": "police request",
+  "read": "2026-12-05"
+ },
+ "son demasiado pocas para evaluar": {
+  "en": "There are too few to evaluate",
+  "read": "2026-12-05"
+ },
+ "subestación": {
+  "en": "substation",
+  "read": "2026-12-05"
+ },
+ "suficientes llamadas para evaluar": {
+  "en": "enough calls to evaluate",
+  "read": "2026-12-05"
+ },
+ "tablero": {
+  "en": "board",
+  "read": "2026-12-05"
+ },
+ "tablero de datos": {
+  "en": "data dashboard",
+  "read": "2026-12-05"
+ },
  "terreno fuera de toda ciudad": {
   "en": "land outside of any city",
+  "read": "2026-12-05"
+ },
+ "terreno que no pertenece a ninguna ciudad": {
+  "en": "land that does not belong to any city",
   "read": "2026-12-05"
  },
  "tipo de delito": {
@@ -4017,6 +5957,14 @@
  },
  "un 9% más que en octubre del año pasado": {
   "en": "9% more than in October of last year",
+  "read": "2026-12-05"
+ },
+ "un minuto": {
+  "en": "one minute",
+  "read": "2026-12-05"
+ },
+ "un salto, una caída": {
+  "en": "a jump, a fall",
   "read": "2026-12-05"
  },
  "una de cada cinco llamadas": {
@@ -4121,6 +6069,18 @@
  },
  "zonas de patrullaje Noroeste y Norte": {
   "en": "Northwest and North patrol zones",
+  "read": "2026-12-05"
+ },
+ "¿Cuánto dura la espera?": {
+  "en": "How long is the wait?",
+  "read": "2026-12-05"
+ },
+ "Últimos 12 meses, desde que el 911 contesta hasta que llega el primer oficial.": {
+  "en": "Last 12 months, from when 911 answers until the first officer arrives.",
+  "read": "2026-12-05"
+ },
+ "Últimos 12 meses. Proporción de llamadas que terminaron en un reporte escrito.": {
+  "en": "Last 12 months. Proportion of calls that resulted in a written report.",
   "read": "2026-12-05"
  }
 }

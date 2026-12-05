@@ -25,6 +25,11 @@ holds = ["numbers.", "months.", "hours.", "dates.", "change.", "city_change.", "
          "front.", "card.", "ui.site.", "ui.front.", "ui.zips.", "ui.notfound."]
 approved_on = "2026-12-05"
 
+[[part]]
+name = "The brief"
+holds = ["brief.", "small.", "look.", "places.", "ui.brief.", "ui.look.", "ui.records."]
+approved_on = "2026-12-05"
+
 [brief.kinds.counted]
 # How a count of a kind of call is said, for a name with no forms of its own: "11 llamadas sobre pelea".
 # Not "por": "11 llamadas por persona sospechosa" also reads as 11 calls for each suspicious person.
@@ -41,6 +46,8 @@ change = "El código postal 78216 tuvo {count} delitos reportados, {change}{city
 fraction = "{Fraction} terminaron sin un reporte escrito."
 usual = "Este mes hubo {count}, {usual}."
 area = "Dónde está el código postal 78216: {area}."
+# And one that sets a change beside a type of offense, as a brief's list of types does.
+beside = "Hurto: 82 en los últimos 12 meses, {change}."
 
 # ------------------------------------------------------------------ the site's sentences, part 1
 # The front page, the list of every zip's own words, the not-found page, a shared link's card, and the parts every
@@ -355,6 +362,491 @@ home = "Ir a la portada"
 current = "Qué tan actual es esto"
 source = "Independiente, y no es un ranking. Sin afiliación con la Ciudad de San Antonio. Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY."
 
+# ------------------------------------------------------------------ the site's sentences, part 2: the brief
+# The brief's opening, reported crime, police calls, kinds of call, waits, how calls end, the comparison with the
+# city, the map's words, "How to read this", the block that closes a brief or a receipt, and the brief's copy as text.
+#
+# Spanish makes a word agree with what is counted. Offenses, "delitos", are masculine and calls, "llamadas", are
+# feminine: "los delitos reportados fueron bajos", "las llamadas policiales fueron bajas". Where one English line
+# serves both, the Spanish says it with words that agree with neither. A month that is the subject of a sentence is
+# "el mes de octubre", so that no sentence opens with a small letter.
+
+# "The month in five sentences": reported crime, calls, kinds of call, the wait, how calls end.
+[brief.crime]
+inside = "Los delitos reportados fueron normales: {count} delitos, dentro del rango habitual de {low} a {high} y {change}{city}."
+inside_plain = "Los delitos reportados fueron normales: {count} delitos, dentro del rango habitual de {low} a {high}."
+below = "Los delitos reportados fueron bajos: {count} delitos, por debajo del rango habitual de {low} a {high}. Un solo mes bajo no cuenta como inusual."
+above = "Los delitos reportados fueron altos: {count} delitos, por encima del rango habitual de {low} a {high}. Un solo mes alto no cuenta como inusual."
+below_again = "Los delitos reportados fueron bajos: {count} delitos, por debajo del rango habitual de {low} a {high}. En {last_month} también estuvieron por debajo del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango."
+above_again = "Los delitos reportados fueron altos: {count} delitos, por encima del rango habitual de {low} a {high}. En {last_month} también estuvieron por encima del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango."
+low = "Los delitos reportados fueron inusualmente bajos: {count} delitos, por debajo del rango habitual de {low} a {high} por segundo mes seguido."
+high = "Los delitos reportados fueron inusualmente altos: {count} delitos, por encima del rango habitual de {low} a {high} por segundo mes seguido."
+
+[brief.calls]
+inside = "Las llamadas policiales fueron normales: {count}, dentro del rango habitual de {low} a {high} y {change}{city}."
+inside_plain = "Las llamadas policiales fueron normales: {count}, dentro del rango habitual de {low} a {high}."
+below = "Las llamadas policiales fueron bajas: {count}, por debajo del rango habitual de {low} a {high}. Un solo mes bajo no cuenta como inusual."
+above = "Las llamadas policiales fueron altas: {count}, por encima del rango habitual de {low} a {high}. Un solo mes alto no cuenta como inusual."
+below_again = "Las llamadas policiales fueron bajas: {count}, por debajo del rango habitual de {low} a {high}. En {last_month} también estuvieron por debajo del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango."
+above_again = "Las llamadas policiales fueron altas: {count}, por encima del rango habitual de {low} a {high}. En {last_month} también estuvieron por encima del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango."
+low = "Las llamadas policiales fueron inusualmente bajas: {count}, por debajo del rango habitual de {low} a {high} por segundo mes seguido."
+high = "Las llamadas policiales fueron inusualmente altas: {count}, por encima del rango habitual de {low} a {high} por segundo mes seguido."
+few = "Las llamadas policiales aquí son demasiado pocas para evaluar: {count} en {month}."
+below_too = "Las llamadas policiales también fueron bajas: {count}, por debajo del rango habitual de {low} a {high}. Eso tampoco cuenta como inusual."
+above_too = "Las llamadas policiales también fueron altas: {count}, por encima del rango habitual de {low} a {high}. Eso tampoco cuenta como inusual."
+below_again_too = "Las llamadas policiales también fueron bajas: {count}, por debajo del rango habitual de {low} a {high}. En {last_month} también estuvieron por debajo del rango, y se aplica la misma prueba."
+above_again_too = "Las llamadas policiales también fueron altas: {count}, por encima del rango habitual de {low} a {high}. En {last_month} también estuvieron por encima del rango, y se aplica la misma prueba."
+below_again_same = "Las llamadas policiales fueron bajas: {count}, por debajo del rango habitual de {low} a {high}. En {last_month} también estuvieron por debajo del rango, y se aplica la misma prueba."
+above_again_same = "Las llamadas policiales fueron altas: {count}, por encima del rango habitual de {low} a {high}. En {last_month} también estuvieron por encima del rango, y se aplica la misma prueba."
+
+# Kinds of call. A kind is a "tipo de llamada", which is masculine: "uno estuvo inusualmente alto".
+[brief.kinds]
+none = "Ningún tipo de llamada tiene aquí suficientes llamadas para evaluar."
+inside_one = "El único tipo de llamada con suficientes llamadas para evaluar estuvo dentro de su rango habitual."
+inside_both = "Los dos tipos de llamada con suficientes llamadas para evaluar estuvieron dentro de su rango habitual."
+inside_all = "Todos los {judged} tipos de llamada con suficientes llamadas para evaluar estuvieron dentro de su rango habitual."
+out_one = "Un tipo de llamada estuvo fuera de su rango habitual: {items}."
+out_some = "{Outside} tipos de llamada estuvieron fuera de su rango habitual: {items}."
+out_many = "{Outside} tipos de llamada estuvieron fuera de su rango habitual. Los tres más alejados de su rango: {items}."
+out_flagged = "{Outside} tipos de llamada estuvieron fuera de su rango habitual. {flagged}"
+out_flagged_rest = "{Outside} tipos de llamada estuvieron fuera de su rango habitual. {flagged} {rest}"
+
+[brief.kinds.flagged]
+one_high = "Uno estuvo inusualmente alto: {items}."
+one_low = "Uno estuvo inusualmente bajo: {items}."
+many_high = "{Flagged} estuvieron inusualmente altos: {items}."
+many_low = "{Flagged} estuvieron inusualmente bajos: {items}."
+many_mixed = "{Flagged} estuvieron inusualmente altos o bajos: {items}."
+more_high = "{Flagged} estuvieron inusualmente altos. Los tres más alejados de su rango entre ellos: {items}."
+more_low = "{Flagged} estuvieron inusualmente bajos. Los tres más alejados de su rango entre ellos: {items}."
+more_mixed = "{Flagged} estuvieron inusualmente altos o bajos. Los tres más alejados de su rango entre ellos: {items}."
+
+[brief.kinds.rest]
+one = "El más alejado de su rango entre los demás: {items}."
+two = "Los dos más alejados de su rango entre los demás: {items}."
+
+# One kind in the sentence. "Un número inusualmente alto" agrees with one call and with many alike.
+[brief.kinds.item]
+above = "{counted}, por encima del rango habitual de {low} a {high}"
+below = "{counted}, por debajo del rango habitual de {low} a {high}"
+high = "{counted}, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de {low} a {high}"
+low = "{counted}, un número inusualmente bajo, por segundo mes seguido por debajo del rango habitual de {low} a {high}"
+
+[brief.kinds.item.flat]
+above = "{counted}, por encima del número habitual de {low}"
+below = "{counted}, por debajo del número habitual de {low}"
+high = "{counted}, un número inusualmente alto, por segundo mes seguido por encima del número habitual de {low}"
+low = "{counted}, un número inusualmente bajo, por segundo mes seguido por debajo del número habitual de {low}"
+
+[brief.kinds.item.none]
+above = "{counted}, donde habitualmente no hay"
+high = "{counted}, un número inusualmente alto, por segundo mes seguido donde habitualmente no hay"
+
+[brief.kinds.item.told]
+high = "{counted}, por segundo mes seguido por encima del rango habitual de {low} a {high}"
+low = "{counted}, por segundo mes seguido por debajo del rango habitual de {low} a {high}"
+
+[brief.kinds.item.told.flat]
+high = "{counted}, por segundo mes seguido por encima del número habitual de {low}"
+low = "{counted}, por segundo mes seguido por debajo del número habitual de {low}"
+
+[brief.kinds.item.told.none]
+high = "{counted}, por segundo mes seguido donde habitualmente no hay"
+
+[brief.kinds.fold]
+show = "Mostrar los {count} tipos"
+
+[brief.wait]
+typical = "Una llamada típica que no es de emergencia esperó {median} minutos. Una de cada diez esperó más de {slowest} minutos."
+few = "Aquí hay demasiado pocas llamadas con una espera registrada para dar una espera típica."
+
+[brief.outcome]
+no_report = "{Fraction} terminaron sin un reporte escrito."
+report = "{Fraction} terminaron con un reporte escrito."
+cancelled = "{Fraction} fueron canceladas."
+
+# Under "Typical wait by hour of the call". An hour takes its article in a sentence: "alrededor de la 1 p.m.".
+[brief.hours]
+all = "Las llamadas hechas alrededor de {slowest} esperaron más que las demás: una espera típica de {minutes} minutos. En las otras horas fue de {low} a {high}."
+all_flat = "Las llamadas hechas alrededor de {slowest} esperaron más que las demás: una espera típica de {minutes} minutos. En cada una de las otras horas fue de {low}."
+some = "De las {count} horas con suficientes llamadas para evaluar, las llamadas hechas alrededor de {slowest} esperaron más que las demás: una espera típica de {minutes} minutos. En las otras fue de {low} a {high}."
+some_flat = "De las {count} horas con suficientes llamadas para evaluar, las llamadas hechas alrededor de {slowest} esperaron más que las demás: una espera típica de {minutes} minutos. En todas las otras fue de {low}."
+two = "Dos horas del día tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de {slowest} tuvieron una espera típica de {minutes} minutos, y las hechas alrededor de {other}, de {low}."
+one = "Solo las llamadas hechas alrededor de {slowest} tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de {minutes} minutos."
+none = "Ninguna hora del día tiene las {line} llamadas con una espera registrada que se necesitan para dar una espera típica."
+# Inside a sentence an hour takes its article: "alrededor de la 1 p.m.", "alrededor de las 2 p.m.".
+said = ["las 12 a.m.", "la 1 a.m.", "las 2 a.m.", "las 3 a.m.", "las 4 a.m.", "las 5 a.m.", "las 6 a.m.", "las 7 a.m.", "las 8 a.m.", "las 9 a.m.", "las 10 a.m.", "las 11 a.m.",
+        "las 12 p.m.", "la 1 p.m.", "las 2 p.m.", "las 3 p.m.", "las 4 p.m.", "las 5 p.m.", "las 6 p.m.", "las 7 p.m.", "las 8 p.m.", "las 9 p.m.", "las 10 p.m.", "las 11 p.m."]
+
+[brief.hours.few]
+one = "La otra hora tiene menos de {line} llamadas con una espera registrada, demasiado pocas para dar una espera típica."
+other = "Cada una de las otras {count} horas tiene menos de {line} llamadas con una espera registrada, demasiado pocas para dar una espera típica."
+
+[brief.ended]
+both = "El tipo de llamada con más probabilidad de terminar en un reporte escrito fue {most}, con un {most_percent}%. El de menos probabilidad fue {least}, con un {least_percent}%. De todas las llamadas, un {all}% terminó así."
+all = "De todas las llamadas, un {all}% terminó en un reporte escrito."
+
+[brief.ended.fold]
+show = "Mostrar los {count} tipos"
+
+[brief.ended.smaller]
+none = "Aquí cada tipo de llamada tiene 50 llamadas o más, así que cada uno tiene su propia fila en la tabla."
+one = "Cada tipo con 50 llamadas tiene una fila. Con menos, una proporción varía demasiado para significar algo, así que el único tipo más pequeño está en la última fila."
+other = "Cada tipo con 50 llamadas tiene una fila. Con menos, una proporción varía demasiado para significar algo, así que los {count} tipos más pequeños se suman en la última fila."
+
+# What a screen reader says in place of the chart of offenses by month, and the lines under it.
+[brief.reported]
+alt_inside = "Delitos reportados por día, mes a mes, de {first} a {last}. En {last} hubo {offenses}, dentro del rango habitual de {low} a {high}."
+alt_above = "Delitos reportados por día, mes a mes, de {first} a {last}. En {last} hubo {offenses}, por encima del rango habitual de {low} a {high}."
+alt_below = "Delitos reportados por día, mes a mes, de {first} a {last}. En {last} hubo {offenses}, por debajo del rango habitual de {low} a {high}."
+alt_none = "Delitos reportados por día, mes a mes, de {first} a {last}. En {last} hubo {offenses}. Habitualmente no hay."
+caption = "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a {last_month}. Las dos barras negras son {last_month} y {month}."
+caption_high = "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a {last_month}. Las dos barras rojas son {last_month} y {month}."
+caption_low = "Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a {last_month}. Las dos barras azul marino son {last_month} y {month}."
+
+[brief.reported.offenses]
+one = "1 delito"
+other = "{count} delitos"
+
+[brief.reported.month]
+inside = "El mes de {month} estuvo dentro del rango habitual."
+below = "El mes de {month} quedó por debajo del rango habitual."
+below_most = "El mes de {month} tuvo menos delitos reportados que cualquier otro mes en dos años, y quedó por debajo del rango habitual."
+above = "El mes de {month} quedó por encima del rango habitual."
+above_most = "El mes de {month} tuvo más delitos reportados que cualquier otro mes en dos años, y quedó por encima del rango habitual."
+
+[brief.reported.last]
+inside = "El mes de {last_month} estuvo dentro del rango."
+below = "El mes de {last_month} estuvo por debajo del rango."
+above = "El mes de {last_month} estuvo por encima del rango."
+below_too = "El mes de {last_month} también estuvo por debajo del rango."
+above_too = "El mes de {last_month} también estuvo por encima del rango."
+
+[brief.reported.rule]
+below = "Un solo mes bajo no cuenta como inusualmente bajo; se necesitan dos seguidos."
+above = "Un solo mes alto no cuenta como inusualmente alto; se necesitan dos seguidos."
+below_again = "Dos meses bajos cuentan como inusualmente bajos solo cuando los dos están muy fuera del rango."
+above_again = "Dos meses altos cuentan como inusualmente altos solo cuando los dos están muy fuera del rango."
+low = "Dos meses seguidos, cada uno muy fuera del rango: eso es inusualmente bajo."
+high = "Dos meses seguidos, cada uno muy fuera del rango: eso es inusualmente alto."
+
+# Beside a type of offense: its last 12 months against the 12 before.
+[brief.types]
+down = "{percent}% menos"
+up = "{percent}% más"
+level = "al mismo nivel"
+before = "{count} el año anterior"
+none_before = "ninguno el año anterior"
+show = "Mostrar los {count} tipos"
+note = "Un cambio se da como porcentaje cuando hubo {line} delitos o más el año anterior. Con menos, unos pocos reportes lo moverían mucho, así que se da el número de ese año."
+
+[brief.split]
+shares = "El {property}% fueron delitos contra la propiedad, el {person}% fueron delitos contra personas, y el {society}% fueron delitos de drogas, de armas y similares."
+city = "En toda la ciudad la división es {property}, {person} y {society}."
+
+[brief.years]
+down = "Un {percent}% menos desde {year}."
+up = "Un {percent}% más desde {year}."
+level = "Al mismo nivel que en {year}."
+
+[brief.years.city]
+same_down = "En toda la ciudad la baja es del {percent}%."
+same_up = "En toda la ciudad el aumento es del {percent}%."
+down = "En toda la ciudad el número bajó un {percent}%."
+up = "En toda la ciudad el número subió un {percent}%."
+level = "En toda la ciudad el número está al mismo nivel."
+
+[brief.records]
+one = "Abrir 1 registro en el sitio de la ciudad"
+other = "Abrir estos {count} registros en el sitio de la ciudad"
+
+[brief.chart]
+alt_inside = "Llamadas policiales por día, mes a mes, de {first} a {last}. En {last} hubo {calls}, dentro del rango habitual de {low} a {high}."
+alt_above = "Llamadas policiales por día, mes a mes, de {first} a {last}. En {last} hubo {calls}, por encima del rango habitual de {low} a {high}."
+alt_below = "Llamadas policiales por día, mes a mes, de {first} a {last}. En {last} hubo {calls}, por debajo del rango habitual de {low} a {high}."
+
+[brief.chart.calls]
+one = "1 llamada"
+other = "{count} llamadas"
+
+[brief.chart.pair]
+below_inside = "El mes de {last_month} quedó por debajo del rango, y {month} está de vuelta dentro."
+above_inside = "El mes de {last_month} quedó por encima del rango, y {month} está de vuelta dentro."
+inside_below = "El mes de {month} quedó por debajo del rango. El de {last_month} estuvo dentro."
+inside_above = "El mes de {month} quedó por encima del rango. El de {last_month} estuvo dentro."
+below_below = "Los dos meses están por debajo del rango."
+above_above = "Los dos meses están por encima del rango."
+below_above = "El mes de {last_month} estuvo por debajo del rango, y {month} está por encima."
+above_below = "El mes de {last_month} estuvo por encima del rango, y {month} está por debajo."
+
+[brief.over]
+none = "Ninguna llamada que no es de emergencia esperó más de una hora."
+one_in = "Alrededor de 1 de cada {n} llamadas que no son de emergencia esperó más de una hora."
+most = "La mayoría de las llamadas que no son de emergencia esperó más de una hora."
+rare = "Menos de 1 de cada 100 llamadas que no son de emergencia esperó más de una hora."
+
+[brief.city]
+equal = "La espera típica aquí para llamadas que no son de emergencia es igual a la de la ciudad."
+same_shorter = "La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, {seconds} más corta."
+same_longer = "La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, {seconds} más larga."
+shorter = "La espera típica aquí para llamadas que no son de emergencia es alrededor de {minutes} más corta que la de la ciudad."
+longer = "La espera típica aquí para llamadas que no son de emergencia es alrededor de {minutes} más larga que la de la ciudad."
+few = "Aquí hay demasiado pocas llamadas con una espera registrada para compararla con la de la ciudad."
+
+[brief.city.seconds]
+one = "1 segundo"
+other = "{count} segundos"
+
+[brief.city.minutes]
+one = "un minuto"
+other = "{count} minutos"
+
+[brief.read]
+waits = "Las esperas se calculan con el {percent}% de las llamadas, las que tienen una llegada registrada. \"Típica\" significa la mediana."
+
+[brief.read.here]
+crime_kinds = "Aquí eso abarca los delitos reportados y los tipos de llamada listados como demasiado pocos, no las llamadas en conjunto."
+crime = "Aquí eso abarca los delitos reportados, no las llamadas."
+all_kinds = "Aquí eso abarca los delitos reportados, las llamadas en conjunto y los tipos de llamada listados como demasiado pocos."
+all = "Aquí eso abarca los delitos reportados y las llamadas."
+
+# Where the zip's figures stop. "Entra en el conteo" and not "se cuenta": "contar" is also to tell.
+[brief.read.covers]
+whole = "Estas son solo cifras de la policía de San Antonio."
+city = "Estas son solo cifras de la policía de San Antonio. Parte del código postal {zip} es {cities}, que tiene su propio departamento de policía, así que nada de lo que pasa allí entra en el conteo."
+cities = "Estas son solo cifras de la policía de San Antonio. Parte del código postal {zip} es {cities}, que tienen sus propios departamentos de policía, así que nada de lo que pasa allí entra en el conteo."
+outside = "Estas son solo cifras de la policía de San Antonio. Parte del código postal {zip} es terreno que no pertenece a ninguna ciudad, que la policía de San Antonio no cubre, así que nada de lo que pasa allí entra en el conteo."
+city_outside = "Estas son solo cifras de la policía de San Antonio. {cities} tiene su propio departamento de policía, y la policía de San Antonio no cubre el terreno fuera de la ciudad, así que ninguno de los dos entra en el conteo."
+cities_outside = "Estas son solo cifras de la policía de San Antonio. {cities} tienen sus propios departamentos de policía, y la policía de San Antonio no cubre el terreno fuera de la ciudad, así que nada de eso entra en el conteo."
+
+[brief.map]
+alt = "Mapa del código postal {zip} y de los códigos postales a su alrededor. Muestra {roads}."
+alt_no_roads = "Mapa del código postal {zip} y de los códigos postales a su alrededor."
+
+[brief.map.inside]
+whole = "Todo el código postal está dentro de San Antonio."
+part = "Alrededor del {percent}% del área del código postal está dentro de San Antonio. El resto es {rest}."
+least = "Menos del 1% del área del código postal está dentro de San Antonio. El resto es {rest}."
+
+[brief.map.caption]
+whole = "El código postal {zip} aparece en negro, y todo él está dentro de San Antonio. El recuadro muestra toda la ciudad."
+part = "El código postal {zip} aparece en negro donde está dentro de San Antonio, alrededor del {percent}% de su área. La parte rayada es {rest}. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad."
+least = "El código postal {zip} aparece en negro donde está dentro de San Antonio, menos del 1% de su área. La parte rayada es {rest}. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad."
+
+[brief.map.rest]
+outside = "terreno que no pertenece a ninguna ciudad"
+city = "{cities}, que tiene su propia policía"
+cities = "{cities}, que tienen su propia policía"
+and_outside = "{cities}, y terreno que no pertenece a ninguna ciudad"
+
+# The brief as plain text: what its copy button copies. Labels, each filled with the page's own lines.
+[brief.text]
+title = "SA Zips · resumen del código postal {zip} · {month}"
+where = "Hasta dónde llegan las cifras: {inside}"
+crime = "Delitos reportados en {month}: {offenses}. Rango habitual de {low} a {high}. {status}."
+crime_none = "Delitos reportados en {month}: {offenses}. Habitualmente no hay. {status}."
+types = "Delitos por tipo en los últimos 12 meses, con los 12 meses anteriores entre paréntesis: {items}."
+types_alone = "Delitos por tipo en los últimos 12 meses: {items}."
+type = "{name} {now} ({before})"
+type_alone = "{name} {now}"
+years = "De enero a {month}, por año: {items}."
+years_january = "Enero, por año: {items}."
+year = "{year} {count}"
+calls = "Llamadas policiales en {month}: {count}. Rango habitual de {low} a {high}. {status}."
+kinds = "Tipos de llamada en {month}, cada uno frente a su propio rango habitual."
+part = "{heading}: {items}."
+kind = "{name} {count} ({usual})"
+kind_out = "{name} {count} ({usual}, {status})"
+kind_flagged = "{name} {count} ({usual}, {status}; cómo lo sabemos: {address})"
+waits = "Esperas en los últimos 12 meses, llamadas que no son de emergencia: la mitad en {half} minutos o menos, 3 de cada 4 en {three} o menos, 9 de cada 10 en {nine} o menos, de {timed} llamadas con una espera registrada."
+waits_few = "Esperas en los últimos 12 meses, llamadas que no son de emergencia: {timed} llamadas con una espera registrada, demasiado pocas para dar una espera típica."
+emergency = "Llamadas de emergencia: una espera típica de {minutes} minutos, de {timed} llamadas con una espera registrada."
+emergency_few = "Llamadas de emergencia: {timed} llamadas con una espera registrada, demasiado pocas para dar una espera típica."
+ended = "Cómo terminaron las llamadas en los últimos 12 meses, por tipo, con el número de llamadas y la proporción con un reporte escrito: {items}."
+ended_officers = "Iniciadas por oficiales: {items}."
+ended_item = "{name} {count}, {percent}%"
+ended_smaller = "{name}, en conjunto: {count} llamadas, {percent}%."
+city = "Comparado con la ciudad. Llamadas frente a {month} del año pasado: {here} aquí, {city} en toda la ciudad. Llamadas en 12 meses: {here_year} aquí, {city_year} en toda la ciudad. Espera típica de llamadas que no son de emergencia: {wait} aquí, {city_wait} en toda la ciudad."
+mind = "A tener en cuenta: {lines}"
+source = "SAPD Calls for Service y SAPD Offenses, Open Data SA, Ciudad de San Antonio. Licencia CC BY. {records}"
+address = "Este resumen: {address}"
+receipt = "Cómo lo sabemos: {address}"
+
+# ------------------------------------------- brief, crime too few to judge
+# The count stands after the month, never before it: "las 96 de octubre" would read as a day.
+[small.count]
+none = "La policía de San Antonio no registró ningún delito aquí en {month}."
+one = "La policía de San Antonio registró un delito aquí en {month}."
+other = "La policía de San Antonio registró {count} delitos aquí en {month}."
+
+[small.range]
+inside = "Eso está dentro del rango habitual de este código postal, de {low} a {high}, pero números tan pequeños varían demasiado para evaluar."
+above = "Eso está por encima del rango habitual de este código postal, de {low} a {high}, pero números tan pequeños varían demasiado para evaluar."
+below = "Eso está por debajo del rango habitual de este código postal, de {low} a {high}, pero números tan pequeños varían demasiado para evaluar."
+none = "Este código postal habitualmente no tiene ninguno, pero números tan pequeños varían demasiado para evaluar."
+
+[small.swing]
+more_one = "En {month} del año pasado hubo {year_ago}, y un reporte más se leería como un salto del {percent}%."
+more = "En {month} del año pasado hubo {year_ago}, y {difference} reportes más se leerían como un salto del {percent}%."
+fewer_one = "En {month} del año pasado hubo {year_ago}, y un reporte menos se leería como una caída del {percent}%."
+fewer = "En {month} del año pasado hubo {year_ago}, y {difference} reportes menos se leerían como una caída del {percent}%."
+same = "En {month} del año pasado hubo el mismo número."
+
+[small.calls]
+only = "Por eso esta página señala un cambio en los delitos de aquí solo cuando es más de lo que el azar podría explicar."
+inside = "Las llamadas policiales son lo bastante frecuentes para evaluar, y en {month} hubo {count}, dentro de su rango habitual."
+above = "Las llamadas policiales son lo bastante frecuentes para evaluar, y en {month} hubo {count}, por encima de su rango habitual de {low} a {high}."
+below = "Las llamadas policiales son lo bastante frecuentes para evaluar, y en {month} hubo {count}, por debajo de su rango habitual de {low} a {high}."
+high = "Las llamadas policiales son lo bastante frecuentes para evaluar, y en {month} hubo {count}, un número inusualmente alto, por encima de su rango habitual de {low} a {high} por segundo mes seguido."
+low = "Las llamadas policiales son lo bastante frecuentes para evaluar, y en {month} hubo {count}, un número inusualmente bajo, por debajo de su rango habitual de {low} a {high} por segundo mes seguido."
+few = "Las llamadas policiales aquí también son demasiado pocas para evaluar."
+
+# A hand-written note on what sits inside a zip, where it changes how the counts read.
+[places]
+"78216" = "En el código postal 78216 están el aeropuerto y un centro comercial grande, así que sus números reflejan tanto a visitantes como a residentes."
+
+# ---------------------------------------------------------------- look further
+# The block that closes a brief or a receipt. "Your council member" is said without "su", which is also "its".
+[look.lead]
+receipt = "Estas cifras muestran qué cambió. No pueden decir por qué. Aquí está adónde llevar la pregunta."
+brief = "Estas cifras muestran qué se incluyó en el conteo. No pueden decir por qué. Aquí está adónde llevar una pregunta."
+
+[look.who]
+one = "Los registros del código postal {zip} están en su mayoría en la zona de patrullaje {a}. Los oficiales SAFFE de esa zona son policías asignados a calles y vecindarios específicos. La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección."
+two = "Los registros del código postal {zip} están en las zonas de patrullaje {a} y {b}. Los oficiales SAFFE de esas zonas son policías asignados a calles y vecindarios específicos. La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección."
+none = "La búsqueda de direcciones de la ciudad dice cuál es la subestación de policía, quién es el concejal y cuál es la asociación de vecinos de una dirección."
+saffe = "Oficiales SAFFE, subestación {a}"
+
+[look.copy]
+receipt = "Copie este comprobante como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta."
+brief = "Copie este resumen como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta."
+
+# ----------------------------------------------------------------- fixed text: the brief
+
+[ui.brief]
+title = "{zip}, {month} de {year}: resumen del código postal | SA Zips"
+kicker = "Resumen del código postal"
+lead = "Llamadas policiales y reportes de delitos de San Antonio. Cifras reales de los datos abiertos de la ciudad, hasta el {day}."
+five = "El mes en cinco oraciones"
+small = "Delitos reportados: demasiado pocos para evaluar"
+share = "Compartir este resumen"
+print = "Imprimir este resumen"
+copy_button = "Copiar este resumen como texto"
+copied = "Copiado"
+how_to_read = "Cómo leer esto"
+current = "Qué tan actual es esto"
+source = "Fuentes: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. Independiente, sin afiliación con la Ciudad de San Antonio."
+
+# What the rule found, as the line under a heading and under a kind of call. Each is the name of a reading, so it
+# keeps the glossary's own form whatever is counted.
+[ui.brief.status]
+inside = "Dentro de su rango habitual"
+above = "Por encima de su rango habitual"
+below = "Por debajo de su rango habitual"
+high = "Inusualmente alto"
+low = "Inusualmente bajo"
+few = "Demasiado pocos para evaluar"
+
+[ui.brief.crime]
+heading = "Delitos reportados"
+intro = "Delitos reportados a la policía de San Antonio."
+count = "Delitos en {month}"
+typical = "Un mes típico"
+average = "Promedio de 12 meses"
+types = "Por tipo, últimos 12 meses"
+types_intro = "Número, y cambio frente a los 12 meses anteriores."
+types_intro_alone = "Número."
+years = "De enero a {month}, por año"
+years_january = "Enero, por año"
+caveat = "Un reporte de delito registra un posible delito tal como se escribió por primera vez. No es una condena, y los totales difieren de los conteos oficiales del FBI."
+
+[ui.brief.calls]
+heading = "Llamadas policiales"
+intro = "Llamadas a la policía de San Antonio. Una llamada es una solicitud de policía, no un delito confirmado. Las líneas punteadas indican el rango habitual."
+count = "Llamadas en {month}"
+against = "Frente a {month} del año pasado"
+down = "{percent}% menos"
+up = "{percent}% más"
+level = "Al mismo nivel"
+last = "En {month} del año pasado"
+few_then = "demasiado pocas para un porcentaje"
+city_down = "la ciudad, {percent}% menos"
+city_up = "la ciudad, {percent}% más"
+city_level = "la ciudad, al mismo nivel"
+
+[ui.brief.waits]
+heading = "¿Cuánto dura la espera?"
+intro = "Últimos 12 meses, desde que el 911 contesta hasta que llega el primer oficial."
+non_emergency = "No de emergencia, típica"
+emergency = "De emergencia, típica"
+minutes = "{minutes} min"
+call = "1 llamada"
+calls = "{count} llamadas"
+few = "Demasiado pocas"
+half = "La mitad en"
+three = "3 de cada 4 en"
+nine = "9 de cada 10 en"
+hours = "Espera típica según la hora de la llamada"
+hours_alt = "Espera típica de las llamadas que no son de emergencia, según la hora de la llamada."
+no_bar = "Sin barra: menos de {line} llamadas con una espera registrada"
+
+[ui.brief.ended]
+heading = "De qué tratan las llamadas, y cómo terminan"
+intro = "Últimos 12 meses. Proporción de llamadas que terminaron en un reporte escrito."
+report = "Reporte escrito"
+no_report = "Sin reporte"
+cancelled = "Cancelada"
+calls = "{count} llamadas"
+officers = "Iniciadas por oficiales"
+smaller_one = "El único tipo más pequeño"
+smaller = "Los {count} tipos más pequeños"
+
+[ui.brief.city]
+heading = "Comparado con la ciudad"
+city = "Ciudad"
+month = "Llamadas frente a {month} del año pasado"
+year = "Llamadas, 12 meses"
+wait = "Espera típica"
+down = "{percent}% menos"
+up = "{percent}% más"
+level = "al mismo nivel"
+few = "demasiado pocas"
+no_record = "sin registros"
+
+[ui.brief.map]
+neighbor = "El resumen del código postal {zip}"
+
+[ui.brief.marks]
+other = "No marcado"
+
+[ui.brief.read]
+call = "Una llamada es una solicitud de policía, no un delito confirmado."
+few = "\"Demasiado pocos para evaluar\" significa que el código postal tiene en promedio menos de 30 al mes de lo que se cuenta, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar."
+usual = "\"Rango habitual\" es el más bajo y el más alto de los 12 meses anteriores al mes pasado. Los meses se comparan por día, y el rango se muestra para un mes de esta duración."
+unusual = "\"Inusual\" significa fuera de ese rango dos meses seguidos, por un margen amplio las dos veces. Un solo mes fuera se llama por encima o por debajo de su rango habitual, y no se marca."
+no_report = "\"Sin reporte\" es el resultado NOR de la ciudad: no se escribió ningún reporte oficial sobre la llamada."
+
+[ui.brief.kinds]
+outside = "Fuera de su rango habitual"
+inside = "Dentro de su rango habitual"
+officers = "Iniciadas por oficiales"
+few = "Demasiado pocos para evaluar"
+officers_note = "La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o un patrullaje frente a un domicilio se registra como una llamada. Se evalúan de la misma manera y se listan aparte."
+few_note = "Estos tipos de llamada promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta."
+
+[ui.look]
+label = "Para saber más"
+who = "A quién preguntar"
+lookup = "Buscar una dirección en el sitio de la ciudad"
+city = "La vista de la propia ciudad"
+city_text = "El tablero de datos Police Response Dashboard de la ciudad usa los mismos dos archivos de datos, y los reportes de arrestos."
+city_link = "Abrir el tablero de datos de la ciudad"
+ai = "Para un asistente de IA"
+
+[ui.records]
+raw = "Los mismos registros como datos sin procesar"
+calls = "Esto abre los datos sin procesar de la ciudad, como texto. La tabla de la propia ciudad no se puede ajustar a un mes de llamadas."
+
 # What was tried for a sentence and dropped after it was read back, as it was read: the page lists each with what it
 # came back as.
 [tried]
@@ -372,6 +864,39 @@ source = "Independiente, y no es un ranking. Sin afiliación con la Ciudad de Sa
 "ui.front.box_all_text" = ["El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista, cada uno con un enlace a los registros de la ciudad."]
 "ui.front.pick" = ["Elija un código postal para ver su resumen completo."]
 "ui.front.source" = ["Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de EE. UU. Independiente, sin afiliación con la Ciudad de San Antonio."]
+"brief.crime.below_again" = ["Los delitos reportados fueron bajos: 430 delitos, por debajo del rango habitual de 438 a 530. En septiembre también estuvieron por debajo. Para contar como inusuales, los dos meses deben estar muy fuera del rango."]
+"brief.crime.above_again" = ["Los delitos reportados fueron altos: 354 delitos, por encima del rango habitual de 214 a 311. En septiembre también estuvieron por encima. Para contar como inusuales, los dos meses deben estar muy fuera del rango."]
+"brief.calls.below_again" = ["Las llamadas policiales fueron bajas: 3,987, por debajo del rango habitual de 4,040 a 4,665. En septiembre también estuvieron por debajo. Para contar como inusuales, los dos meses deben estar muy fuera del rango."]
+"brief.calls.above_again" = ["Las llamadas policiales fueron altas: 2,334, por encima del rango habitual de 1,932 a 2,326. En julio también estuvieron por encima. Para contar como inusuales, los dos meses deben estar muy fuera del rango."]
+"brief.calls.below_again_too" = ["Las llamadas policiales también fueron bajas: 264, por debajo del rango habitual de 291 a 427. En diciembre también estuvieron por debajo, y se aplica la misma prueba."]
+"brief.calls.below_again_same" = ["Las llamadas policiales fueron bajas: 289, por debajo del rango habitual de 310 a 398. En septiembre también estuvieron por debajo, y se aplica la misma prueba."]
+"brief.hours.two" = ["Dos horas tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11."]
+"brief.hours.none" = ["Ninguna hora del día tiene las 50 llamadas con espera registrada que se necesitan para dar una espera típica."]
+"brief.hours.few.other" = ["Las otras cuatro horas tienen menos de 50 llamadas con espera registrada cada una, demasiado pocas para dar una espera típica."]
+"brief.text.waits" = ["Esperas en los últimos 12 meses, llamadas que no son de emergencia: la mitad en 17 minutos o menos, 3 de cada 4 en 31 o menos, 9 de cada 10 en 68 o menos, de 2,310 llamadas con espera registrada."]
+"brief.text.emergency" = ["Llamadas de emergencia: una espera típica de 9 minutos, de 2,310 llamadas con espera registrada."]
+"ui.brief.waits.no_bar" = ["Sin barra: menos de 50 llamadas con espera registrada"]
+"brief.ended.smaller.none" = ["Aquí cada tipo de llamada tiene 50 llamadas o más, así que cada uno tiene su propia fila."]
+"brief.reported.caption" = ["Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras negras son septiembre y octubre."]
+"brief.reported.caption_high" = ["Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras rojas son septiembre y octubre."]
+"brief.reported.caption_low" = ["Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras azul marino son septiembre y octubre."]
+"brief.types.note" = ["Un cambio se da como porcentaje a partir de 30 delitos el año anterior. Con menos, unos pocos reportes lo moverían mucho, así que se da el número de ese año."]
+"brief.records.one" = ["Abrir este registro en el sitio de la ciudad",
+    "Abrir este único registro en el sitio de la ciudad"]
+"brief.read.waits" = ["Las esperas abarcan el 59% de las llamadas que tienen una llegada registrada. \"Típica\" significa la mediana."]
+"brief.read.covers.outside" = ["Estas son solo cifras de la policía de San Antonio. Parte del código postal 78216 es terreno fuera de toda ciudad, que la policía de San Antonio no cubre, así que nada de lo que pasa allí entra en el conteo."]
+"brief.map.rest.outside" = ["El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es terreno fuera de toda ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad."]
+"brief.map.rest.and_outside" = ["El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, y terreno fuera de toda ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad."]
+"ui.brief.city.no_record" = ["sin registro"]
+"ui.brief.read.few" = ["\"Demasiado pocos para evaluar\" significa que el código postal promedia menos de 30 al mes en esa medida, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar.",
+    "\"Demasiado pocos para evaluar\" significa que, en esa medida, el promedio del código postal es de menos de 30 al mes, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar."]
+"ui.brief.kinds.officers_note" = ["La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o una ronda de patrulla por una dirección se registra como una llamada. Se evalúan de la misma manera y se listan aparte."]
+"ui.brief.kinds.few_note" = ["Estos promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Reciben un número y un rango habitual, y ninguna etiqueta."]
+"small.calls.only" = ["Por eso aquí los delitos se señalan solo cuando un cambio es más de lo que el azar podría explicar."]
+"ui.look.city_link" = ["Abrir el tablero de la ciudad"]
+"ui.brief.waits.hours" = ["Espera típica por hora de la llamada"]
+"ui.brief.ended.heading" = ["Por qué llama la gente, y cómo termina"]
+"brief.text.title" = ["Resumen de SA Zips · código postal 78216 · octubre de 2026"]
 
 
 # Types of offense. `said` is the name inside a sentence, where it is not the label in lower case: an offense that can

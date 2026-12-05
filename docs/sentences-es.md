@@ -3,8 +3,9 @@
 The Spanish strings file is written a part at a time, and each part is the owner's to approve.
 
 - **The front page and the words every page shares:** approved by the owner, 2026-12-05. 248 strings.
+- **The brief:** approved by the owner, 2026-12-05. 350 strings.
 
-**Read back.** 322 of the 322 Spanish texts here have been read back into English by Google's Cloud Translation. 102 came back as the site's own English, word for word.
+**Read back.** 738 of the 738 Spanish texts here have been read back into English by Google's Cloud Translation. 153 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -557,6 +558,754 @@ How to read a row:
 | `current`, as it is | How current this is | Qué tan actual es esto | "How current is this?" |
 | `source`, as it is | Independent, and not a ranking. Not affiliated with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. | Independiente, y no es un ranking. Sin afiliación con la Ciudad de San Antonio. Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. | "Independent, and not a ranking. No affiliation with the City of San Antonio. Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY." |
 
+## The brief
+
+### `brief.kinds`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `none`, example: 78239, April 2026 | No kind of call has enough calls here to judge. | Ningún tipo de llamada tiene aquí suficientes llamadas para evaluar. | "No type of call has enough calls here to be evaluated." |
+| `inside_one`, example: 78239, September 2026 | The one kind of call with enough calls to judge was inside its usual range. | El único tipo de llamada con suficientes llamadas para evaluar estuvo dentro de su rango habitual. | "The only type of call with enough calls to evaluate was within its usual range." |
+| `inside_both`, as it is | Both kinds of call with enough calls to judge were inside their usual range. | Los dos tipos de llamada con suficientes llamadas para evaluar estuvieron dentro de su rango habitual. | "The two types of calls with enough calls to evaluate were within their usual range." |
+| `inside_all`, example: 78213, June 2026 | All 14 kinds of call with enough calls to judge were inside their usual range. | Todos los 14 tipos de llamada con suficientes llamadas para evaluar estuvieron dentro de su rango habitual. | "All 14 call types with enough calls to evaluate were within their usual range." |
+| `out_one`, example: 78213, October 2026 | One kind of call was outside its usual range: 29 assist the public calls, below the usual 31 to 57. | Un tipo de llamada estuvo fuera de su rango habitual: 29 llamadas sobre ayuda al público, por debajo del rango habitual de 31 a 57. | "One type of call was outside its usual range: 29 calls about public assistance, below the usual range of 31 to 57." |
+| `out_some`, example: 78213, September 2026 | Two kinds of call were outside their usual range: 32 shots fired or heard calls, unusually low, a second month below the usual 48 to 101, and 120 welfare check calls, above the usual 79 to 113. | Dos tipos de llamada estuvieron fuera de su rango habitual: 32 llamadas sobre disparos hechos o escuchados, un número inusualmente bajo, por segundo mes seguido por debajo del rango habitual de 48 a 101, y 120 llamadas sobre verificación de bienestar, por encima del rango habitual de 79 a 113. | "Two types of calls were outside their usual range: 32 calls about shots fired or heard, an unusually low number, for the second month in a row below the usual range of 48 to 101, and 120 calls about welfare checks, above the usual range of 79 to 113." |
+| `out_many`, example: 78213, December 2025 | Five kinds of call were outside their usual range. The three furthest out: 179 hang-up calls to 911, below the usual 225 to 333; 187 disturbance calls, below the usual 217 to 286; and 34 miscellaneous calls, below the usual 40 to 73. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Los tres más alejados de su rango: 179 llamadas colgadas al 911, por debajo del rango habitual de 225 a 333; 187 llamadas sobre disturbio, por debajo del rango habitual de 217 a 286; y 34 llamadas sobre asuntos varios, por debajo del rango habitual de 40 a 73. | "Five types of calls were outside their usual range. The three furthest from their range were: 179 hung-up calls to 911, below the usual range of 225 to 333; 187 disturbance calls, below the usual range of 217 to 286; and 34 miscellaneous calls, below the usual range of 40 to 73." |
+| `out_flagged`, example: 78213, February 2025 | Five kinds of call were outside their usual range. Three were unusually low: 97 loud music calls, a second month below the usual 114 to 212; 34 suspicious vehicle calls, a second month below the usual 39 to 77; and 213 disturbance calls, a second month below the usual 223 to 278. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Tres estuvieron inusualmente bajos: 97 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 114 a 212; 34 llamadas sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 39 a 77; y 213 llamadas sobre disturbio, por segundo mes seguido por debajo del rango habitual de 223 a 278. | "Five types of calls were outside their usual range. Three were unusually low: 97 calls about loud music, for the second month in a row below the usual range of 114 to 212; 34 calls about suspicious vehicles, for the second month in a row below the usual range of 39 to 77; and 213 calls about disturbances, for the second month in a row below the usual range of 223 to 278." |
+| `out_flagged_rest`, example: 78213, May 2026 | Four kinds of call were outside their usual range. One was unusually high: 6 automatic crash alert calls, a second month above the usual 0 to 4. The two furthest out of the rest: 45 family disturbance calls, below the usual 55 to 75, and 41 major crash calls, above the usual 26 to 36. | Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 6 llamadas sobre alerta automática de choque vehicular, por segundo mes seguido por encima del rango habitual de 0 a 4. Los dos más alejados de su rango entre los demás: 45 llamadas sobre disturbio familiar, por debajo del rango habitual de 55 a 75, y 41 llamadas sobre choque vehicular grave, por encima del rango habitual de 26 a 36. | "Four types of calls were outside their usual range. One was unusually high: 6 calls about automatic vehicle crash alerts, for the second month in a row above the usual range of 0 to 4. The two furthest from their range among the others were: 45 calls about family disturbances, below the usual range of 55 to 75, and 41 calls about serious vehicle crashes, above the usual range of 26 to 36." |
+
+### `brief.kinds.flagged`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one_high`, made up | One was unusually high: 12 loud music calls, a second month above the usual 3 to 9. | Uno estuvo inusualmente alto: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9. | "One was unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9." |
+| `one_high`, in its place | Five kinds of call were outside their usual range. One was unusually high: 12 loud music calls, a second month above the usual 3 to 9. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Five types of calls were outside their usual range. One was unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9." |
+| `one_low`, made up | One was unusually low: 2 loud music calls, a second month below the usual 3 to 9. | Uno estuvo inusualmente bajo: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9. | "One was unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9." |
+| `one_low`, in its place | Five kinds of call were outside their usual range. One was unusually low: 2 loud music calls, a second month below the usual 3 to 9. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente bajo: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9. | "Five types of calls were outside their usual range. One was unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9." |
+| `many_high`, made up | Two were unusually high: 12 loud music calls, a second month above the usual 3 to 9, and 14 suspicious vehicle calls, a second month above the usual 3 to 9. | Dos estuvieron inusualmente altos: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Two were unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9, and 14 calls about suspicious vehicles, for the second month in a row above the usual range of 3 to 9." |
+| `many_high`, in its place | Five kinds of call were outside their usual range. Two were unusually high: 12 loud music calls, a second month above the usual 3 to 9, and 14 suspicious vehicle calls, a second month above the usual 3 to 9. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Dos estuvieron inusualmente altos: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Five types of calls were outside their usual range. Two were unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9, and 14 calls about suspicious vehicles, for the second month in a row above the usual range of 3 to 9." |
+| `many_low`, made up | Two were unusually low: 2 loud music calls, a second month below the usual 3 to 9, and 1 suspicious vehicle call, a second month below the usual 3 to 9. | Dos estuvieron inusualmente bajos: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9, y 1 llamada sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 3 a 9. | "Two were unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9, and 1 call about a suspicious vehicle, for the second month in a row below the usual range of 3 to 9." |
+| `many_low`, in its place | Five kinds of call were outside their usual range. Two were unusually low: 2 loud music calls, a second month below the usual 3 to 9, and 1 suspicious vehicle call, a second month below the usual 3 to 9. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Dos estuvieron inusualmente bajos: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9, y 1 llamada sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 3 a 9. | "Five types of calls were outside their usual range. Two were unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9, and 1 call about a suspicious vehicle, for the second month in a row below the usual range of 3 to 9." |
+| `many_mixed`, made up | Two were unusually high or low: 12 loud music calls, unusually high, a second month above the usual 3 to 9, and 14 suspicious vehicle calls, unusually high, a second month above the usual 3 to 9. | Dos estuvieron inusualmente altos o bajos: 12 llamadas sobre música a alto volumen, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Two were unusually high or low: 12 calls about loud music, an unusually high number, for the second month in a row above the usual range of 3 to 9, and 14 calls about suspicious vehicles, an unusually high number, for the second month in a row above the usual range of 3 to 9." |
+| `many_mixed`, in its place | Five kinds of call were outside their usual range. Two were unusually high or low: 12 loud music calls, unusually high, a second month above the usual 3 to 9, and 14 suspicious vehicle calls, unusually high, a second month above the usual 3 to 9. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Dos estuvieron inusualmente altos o bajos: 12 llamadas sobre música a alto volumen, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Five types of calls were outside their usual range. Two were unusually high or low: 12 calls about loud music, an unusually high number, for the second month in a row above the usual range of 3 to 9, and 14 calls about suspicious vehicles, an unusually high number, for the second month in a row above the usual range of 3 to 9." |
+| `more_high`, made up | Four were unusually high. The three furthest out of them: 12 loud music calls, a second month above the usual 3 to 9; 14 suspicious vehicle calls, a second month above the usual 3 to 9; and 11 disturbance calls, a second month above the usual 3 to 9. | Cuatro estuvieron inusualmente altos. Los tres más alejados de su rango entre ellos: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9; 14 llamadas sobre vehículo sospechoso, por segundo mes seguido por encima del rango habitual de 3 a 9; y 11 llamadas sobre disturbio, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Four were unusually high. The three furthest from their range among them were: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9; 14 calls about suspicious vehicles, for the second month in a row above the usual range of 3 to 9; and 11 calls about disturbances, for the second month in a row above the usual range of 3 to 9." |
+| `more_high`, in its place | Five kinds of call were outside their usual range. Four were unusually high. The three furthest out of them: 12 loud music calls, a second month above the usual 3 to 9; 14 suspicious vehicle calls, a second month above the usual 3 to 9; and 11 disturbance calls, a second month above the usual 3 to 9. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Cuatro estuvieron inusualmente altos. Los tres más alejados de su rango entre ellos: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9; 14 llamadas sobre vehículo sospechoso, por segundo mes seguido por encima del rango habitual de 3 a 9; y 11 llamadas sobre disturbio, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Five types of calls were outside their usual range. Four were unusually high. The three furthest from their usual range were: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9; 14 calls about suspicious vehicles, for the second month in a row above the usual range of 3 to 9; and 11 calls about disturbances, for the second month in a row above the usual range of 3 to 9." |
+| `more_low`, made up | Four were unusually low. The three furthest out of them: 2 loud music calls, a second month below the usual 3 to 9; 1 suspicious vehicle call, a second month below the usual 3 to 9; and 2 disturbance calls, a second month below the usual 3 to 9. | Cuatro estuvieron inusualmente bajos. Los tres más alejados de su rango entre ellos: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9; 1 llamada sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 3 a 9; y 2 llamadas sobre disturbio, por segundo mes seguido por debajo del rango habitual de 3 a 9. | "Four were unusually low. The three furthest from their range were: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9; 1 call about a suspicious vehicle, for the second month in a row below the usual range of 3 to 9; and 2 calls about disturbances, for the second month in a row below the usual range of 3 to 9." |
+| `more_low`, in its place | Five kinds of call were outside their usual range. Four were unusually low. The three furthest out of them: 2 loud music calls, a second month below the usual 3 to 9; 1 suspicious vehicle call, a second month below the usual 3 to 9; and 2 disturbance calls, a second month below the usual 3 to 9. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Cuatro estuvieron inusualmente bajos. Los tres más alejados de su rango entre ellos: 2 llamadas sobre música a alto volumen, por segundo mes seguido por debajo del rango habitual de 3 a 9; 1 llamada sobre vehículo sospechoso, por segundo mes seguido por debajo del rango habitual de 3 a 9; y 2 llamadas sobre disturbio, por segundo mes seguido por debajo del rango habitual de 3 a 9. | "Five types of calls were outside their usual range. Four were unusually low. The three furthest from their usual range were: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9; 1 call about a suspicious vehicle, for the second month in a row below the usual range of 3 to 9; and 2 calls about disturbances, for the second month in a row below the usual range of 3 to 9." |
+| `more_mixed`, made up | Four were unusually high or low. The three furthest out of them: 12 loud music calls, unusually high, a second month above the usual 3 to 9; 14 suspicious vehicle calls, unusually high, a second month above the usual 3 to 9; and 11 disturbance calls, unusually high, a second month above the usual 3 to 9. | Cuatro estuvieron inusualmente altos o bajos. Los tres más alejados de su rango entre ellos: 12 llamadas sobre música a alto volumen, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9; 14 llamadas sobre vehículo sospechoso, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9; y 11 llamadas sobre disturbio, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Four were unusually high or low. The three furthest from their range were: 12 calls about loud music, an unusually high number, for the second month in a row above the usual range of 3 to 9; 14 calls about suspicious vehicles, an unusually high number, for the second month in a row above the usual range of 3 to 9; and 11 calls about disturbances, an unusually high number, for the second month in a row above the usual range of 3 to 9." |
+| `more_mixed`, in its place | Five kinds of call were outside their usual range. Four were unusually high or low. The three furthest out of them: 12 loud music calls, unusually high, a second month above the usual 3 to 9; 14 suspicious vehicle calls, unusually high, a second month above the usual 3 to 9; and 11 disturbance calls, unusually high, a second month above the usual 3 to 9. | Cinco tipos de llamada estuvieron fuera de su rango habitual. Cuatro estuvieron inusualmente altos o bajos. Los tres más alejados de su rango entre ellos: 12 llamadas sobre música a alto volumen, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9; 14 llamadas sobre vehículo sospechoso, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9; y 11 llamadas sobre disturbio, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Five types of calls were outside their usual range. Four were unusually high or low. The three furthest from their usual range were: 12 calls about loud music, an unusually high number, for the second month in a row above the usual range of 3 to 9; 14 calls about suspicious vehicles, an unusually high number, for the second month in a row above the usual range of 3 to 9; and 11 calls about disturbances, an unusually high number, for the second month in a row above the usual range of 3 to 9." |
+
+### `brief.kinds.rest`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, made up | The furthest out of the rest: 12 loud music calls, above the usual 3 to 9. | El más alejado de su rango entre los demás: 12 llamadas sobre música a alto volumen, por encima del rango habitual de 3 a 9. | "The furthest from its range among the others: 12 calls over loud music, above the usual range of 3 to 9." |
+| `one`, in its place | Four kinds of call were outside their usual range. One was unusually high: 12 loud music calls, a second month above the usual 3 to 9. The furthest out of the rest: 12 loud music calls, above the usual 3 to 9. | Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9. El más alejado de su rango entre los demás: 12 llamadas sobre música a alto volumen, por encima del rango habitual de 3 a 9. | "Four types of calls were outside their usual range. One was unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9. The furthest from its range among the others: 12 calls about loud music, above the usual range of 3 to 9." |
+| `two`, made up | The two furthest out of the rest: 12 loud music calls, above the usual 3 to 9, and 14 suspicious vehicle calls, above the usual 3 to 9. | Los dos más alejados de su rango entre los demás: 12 llamadas sobre música a alto volumen, por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, por encima del rango habitual de 3 a 9. | "The two furthest from their range among the others: 12 calls about loud music, above the usual range of 3 to 9, and 14 calls about suspicious vehicles, above the usual range of 3 to 9." |
+| `two`, in its place | Four kinds of call were outside their usual range. One was unusually high: 12 loud music calls, a second month above the usual 3 to 9. The two furthest out of the rest: 12 loud music calls, above the usual 3 to 9, and 14 suspicious vehicle calls, above the usual 3 to 9. | Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 12 llamadas sobre música a alto volumen, por segundo mes seguido por encima del rango habitual de 3 a 9. Los dos más alejados de su rango entre los demás: 12 llamadas sobre música a alto volumen, por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, por encima del rango habitual de 3 a 9. | "Four types of calls were outside their usual range. One was unusually high: 12 calls about loud music, for the second month in a row above the usual range of 3 to 9. The two furthest from their range among the others were: 12 calls about loud music, above the usual range of 3 to 9, and 14 calls about suspicious vehicles, above the usual range of 3 to 9." |
+
+### `brief.kinds.item`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `above`, made up | 12 fight calls, above the usual 3 to 9 | 12 llamadas sobre pelea, por encima del rango habitual de 3 a 9 | "12 calls about fighting, above the usual range of 3 to 9" |
+| `above`, in its place | One kind of call was outside its usual range: 12 fight calls, above the usual 3 to 9. | Un tipo de llamada estuvo fuera de su rango habitual: 12 llamadas sobre pelea, por encima del rango habitual de 3 a 9. | "One type of call was outside its usual range: 12 calls about fighting, above the usual range of 3 to 9." |
+| `below`, made up | 2 fight calls, below the usual 3 to 9 | 2 llamadas sobre pelea, por debajo del rango habitual de 3 a 9 | "2 calls about fighting, below the usual range of 3 to 9" |
+| `below`, in its place | One kind of call was outside its usual range: 2 fight calls, below the usual 3 to 9. | Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, por debajo del rango habitual de 3 a 9. | "One type of call was outside its usual range: 2 calls about fighting, below the usual range of 3 to 9." |
+| `high`, made up | 12 fight calls, unusually high, a second month above the usual 3 to 9 | 12 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9 | "12 calls about fighting, an unusually high number, for the second month in a row above the usual range of 3 to 9" |
+| `high`, in its place | One kind of call was outside its usual range: 12 fight calls, unusually high, a second month above the usual 3 to 9. | Un tipo de llamada estuvo fuera de su rango habitual: 12 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9. | "One type of call was outside its usual range: 12 calls about fighting, an unusually high number, for the second month in a row above the usual range of 3 to 9." |
+| `low`, made up | 2 fight calls, unusually low, a second month below the usual 3 to 9 | 2 llamadas sobre pelea, un número inusualmente bajo, por segundo mes seguido por debajo del rango habitual de 3 a 9 | "Two calls about fighting, an unusually low number, for the second month in a row below the usual range of 3 to 9." |
+| `low`, in its place | One kind of call was outside its usual range: 2 fight calls, unusually low, a second month below the usual 3 to 9. | Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, un número inusualmente bajo, por segundo mes seguido por debajo del rango habitual de 3 a 9. | "One type of call was outside its usual range: 2 calls about fighting, an unusually low number, for the second month in a row below the usual range of 3 to 9." |
+
+### `brief.kinds.item.flat`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `above`, made up | 6 fight calls, above the usual 4 | 6 llamadas sobre pelea, por encima del número habitual de 4 | "6 calls about fighting, above the usual number of 4" |
+| `above`, in its place | One kind of call was outside its usual range: 6 fight calls, above the usual 4. | Un tipo de llamada estuvo fuera de su rango habitual: 6 llamadas sobre pelea, por encima del número habitual de 4. | "One type of call was out of its usual range: 6 calls about fighting, above the usual number of 4." |
+| `below`, made up | 2 fight calls, below the usual 4 | 2 llamadas sobre pelea, por debajo del número habitual de 4 | "2 calls about fighting, below the usual number of 4" |
+| `below`, in its place | One kind of call was outside its usual range: 2 fight calls, below the usual 4. | Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, por debajo del número habitual de 4. | "One type of call was outside its usual range: 2 calls about fighting, below the usual number of 4." |
+| `high`, made up | 6 fight calls, unusually high, a second month above the usual 4 | 6 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido por encima del número habitual de 4 | "6 calls about fighting, an unusually high number, for the second month in a row above the usual number of 4" |
+| `high`, in its place | One kind of call was outside its usual range: 6 fight calls, unusually high, a second month above the usual 4. | Un tipo de llamada estuvo fuera de su rango habitual: 6 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido por encima del número habitual de 4. | "One type of call was outside its usual range: 6 calls about fighting, an unusually high number, for the second month in a row above the usual number of 4." |
+| `low`, made up | 2 fight calls, unusually low, a second month below the usual 4 | 2 llamadas sobre pelea, un número inusualmente bajo, por segundo mes seguido por debajo del número habitual de 4 | "Two calls about fighting, an unusually low number, for the second month in a row below the usual number of four." |
+| `low`, in its place | One kind of call was outside its usual range: 2 fight calls, unusually low, a second month below the usual 4. | Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, un número inusualmente bajo, por segundo mes seguido por debajo del número habitual de 4. | "One type of call was outside its usual range: 2 calls about fighting, an unusually low number, for the second month in a row below the usual number of 4." |
+
+### `brief.kinds.item.none`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `above`, made up | 2 fight calls, where there are usually none | 2 llamadas sobre pelea, donde habitualmente no hay | "2 calls about fighting, where there usually isn't one" |
+| `above`, in its place | One kind of call was outside its usual range: 2 fight calls, where there are usually none. | Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, donde habitualmente no hay. | "One type of call was outside its usual range: 2 calls about fighting, where there are usually none." |
+| `high`, made up | 2 fight calls, unusually high, a second month where there are usually none | 2 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido donde habitualmente no hay | "Two calls about fighting, an unusually high number, for the second month in a row where there are usually none." |
+| `high`, in its place | One kind of call was outside its usual range: 2 fight calls, unusually high, a second month where there are usually none. | Un tipo de llamada estuvo fuera de su rango habitual: 2 llamadas sobre pelea, un número inusualmente alto, por segundo mes seguido donde habitualmente no hay. | "One type of call was outside its usual range: 2 calls about fighting, an unusually high number, for the second month in a row where there are usually none." |
+
+### `brief.kinds.item.told`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `high`, made up | 12 fight calls, a second month above the usual 3 to 9 | 12 llamadas sobre pelea, por segundo mes seguido por encima del rango habitual de 3 a 9 | "12 calls about fighting, for the second month in a row above the usual range of 3 to 9" |
+| `high`, in its place | Four kinds of call were outside their usual range. One was unusually high: 12 fight calls, a second month above the usual 3 to 9. | Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 12 llamadas sobre pelea, por segundo mes seguido por encima del rango habitual de 3 a 9. | "Four types of calls were outside their usual range. One was unusually high: 12 calls about fighting, for the second month in a row above the usual range of 3 to 9." |
+| `low`, made up | 2 fight calls, a second month below the usual 3 to 9 | 2 llamadas sobre pelea, por segundo mes seguido por debajo del rango habitual de 3 a 9 | "2 calls about fighting, for the second month in a row below the usual range of 3 to 9" |
+| `low`, in its place | Four kinds of call were outside their usual range. One was unusually low: 2 fight calls, a second month below the usual 3 to 9. | Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente bajo: 2 llamadas sobre pelea, por segundo mes seguido por debajo del rango habitual de 3 a 9. | "Four types of calls were outside their usual range. One was unusually low: 2 calls about fighting, for the second month in a row below the usual range of 3 to 9." |
+
+### `brief.kinds.item.told.flat`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `high`, made up | 6 fight calls, a second month above the usual 4 | 6 llamadas sobre pelea, por segundo mes seguido por encima del número habitual de 4 | "6 calls about fighting, for the second month in a row above the usual number of 4" |
+| `high`, in its place | Four kinds of call were outside their usual range. One was unusually high: 6 fight calls, a second month above the usual 4. | Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 6 llamadas sobre pelea, por segundo mes seguido por encima del número habitual de 4. | "Four types of calls were outside their usual range. One was unusually high: 6 calls about fighting, for the second month in a row above the usual number of 4." |
+| `low`, made up | 2 fight calls, a second month below the usual 4 | 2 llamadas sobre pelea, por segundo mes seguido por debajo del número habitual de 4 | "2 calls about fighting, for the second month in a row below the usual number of 4" |
+| `low`, in its place | Four kinds of call were outside their usual range. One was unusually low: 2 fight calls, a second month below the usual 4. | Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente bajo: 2 llamadas sobre pelea, por segundo mes seguido por debajo del número habitual de 4. | "Four types of calls were outside their usual range. One was unusually low: 2 calls about fighting, for the second month in a row below the usual number of 4." |
+
+### `brief.kinds.item.told.none`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `high`, made up | 2 fight calls, a second month where there are usually none | 2 llamadas sobre pelea, por segundo mes seguido donde habitualmente no hay | "Two calls about fighting, for the second month in a row where there are usually none" |
+| `high`, in its place | Four kinds of call were outside their usual range. One was unusually high: 2 fight calls, a second month where there are usually none. | Cuatro tipos de llamada estuvieron fuera de su rango habitual. Uno estuvo inusualmente alto: 2 llamadas sobre pelea, por segundo mes seguido donde habitualmente no hay. | "Four types of calls were outside their usual range. One was unusually high: 2 calls about fighting, for the second month in a row where there are usually none." |
+
+### `brief.kinds.fold`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `show`, example: 78213, October 2026 | Show all 14 kinds | Mostrar los 14 tipos | "Show the 14 types" |
+
+### `brief.crime`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `inside`, example: 78259, October 2026 | Reported crime was normal: 84 offenses, inside the usual range of 80 to 122 and down 9% from last October, against 9% citywide. | Los delitos reportados fueron normales: 84 delitos, dentro del rango habitual de 80 a 122 y un 9% menos que en octubre del año pasado, frente a un 9% en toda la ciudad. | "The reported crimes were normal: 84 crimes, within the usual range of 80 to 122 and 9% less than in October of last year, compared to 9% across the city." |
+| `inside_plain`, made up | Reported crime was normal: 350 offenses, inside the usual range of 310 to 398. | Los delitos reportados fueron normales: 350 delitos, dentro del rango habitual de 310 a 398. | "The reported crimes were normal: 350 crimes, within the usual range of 310 to 398." |
+| `below`, example: 78249, October 2026 | Reported crime was low: 298 offenses, below the usual range of 303 to 383. One low month does not count as unusual. | Los delitos reportados fueron bajos: 298 delitos, por debajo del rango habitual de 303 a 383. Un solo mes bajo no cuenta como inusual. | "Reported crimes were low: 298 crimes, below the usual range of 303 to 383. A single low month does not count as unusual." |
+| `above`, example: 78235, September 2026 | Reported crime was high: 62 offenses, above the usual range of 15 to 60. One high month does not count as unusual. | Los delitos reportados fueron altos: 62 delitos, por encima del rango habitual de 15 a 60. Un solo mes alto no cuenta como inusual. | "The number of reported crimes was high: 62 crimes, above the usual range of 15 to 60. A single high month does not count as unusual." |
+| `below_again`, example: 78223, October 2026 | Reported crime was low: 430 offenses, below the usual range of 438 to 530. September was below it too. To count as unusual, both months must be well outside the range. | Los delitos reportados fueron bajos: 430 delitos, por debajo del rango habitual de 438 a 530. En septiembre también estuvieron por debajo del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango. | "Reported crime was low: 430 crimes, below the usual range of 438 to 530. September was also below the range. To be considered unusual, both months must be significantly outside the range." |
+| `above_again`, example: 78205, October 2026 | Reported crime was high: 354 offenses, above the usual range of 214 to 311. September was above it too. To count as unusual, both months must be well outside the range. | Los delitos reportados fueron altos: 354 delitos, por encima del rango habitual de 214 a 311. En septiembre también estuvieron por encima del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango. | "Reported crimes were high: 354 crimes, above the usual range of 214 to 311. September was also above the range. To be considered unusual, both months must be significantly outside the normal range." |
+| `low`, example: 78240, October 2026 | Reported crime was unusually low: 247 offenses, below the usual range of 269 to 334 for a second month. | Los delitos reportados fueron inusualmente bajos: 247 delitos, por debajo del rango habitual de 269 a 334 por segundo mes seguido. | "Reported crimes were unusually low: 247 crimes, below the usual range of 269 to 334 for the second month in a row." |
+| `high`, example: 78235, October 2026 | Reported crime was unusually high: 82 offenses, above the usual range of 22 to 62 for a second month. | Los delitos reportados fueron inusualmente altos: 82 delitos, por encima del rango habitual de 22 a 62 por segundo mes seguido. | "Reported crimes were unusually high: 82 crimes, above the usual range of 22 to 62 for the second month in a row." |
+
+### `brief.calls`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `inside`, example: 78288, October 2026 | Police calls were normal: 96, inside the usual range of 80 to 238 and down 15% from last October, against 5% citywide. | Las llamadas policiales fueron normales: 96, dentro del rango habitual de 80 a 238 y un 15% menos que en octubre del año pasado, frente a un 5% en toda la ciudad. | "Police calls were normal: 96, within the usual range of 80 to 238 and 15% less than in October of last year, compared to 5% across the city." |
+| `inside_plain`, made up | Police calls were normal: 350, inside the usual range of 310 to 398. | Las llamadas policiales fueron normales: 350, dentro del rango habitual de 310 a 398. | "Police calls were normal: 350, within the usual range of 310 to 398." |
+| `below`, example: 78264, October 2026 | Police calls were low: 137, below the usual range of 156 to 220. One low month does not count as unusual. | Las llamadas policiales fueron bajas: 137, por debajo del rango habitual de 156 a 220. Un solo mes bajo no cuenta como inusual. | "Police calls were low: 137, below the usual range of 156 to 220. A single low month does not count as unusual." |
+| `above`, example: 78237, October 2026 | Police calls were high: 4,311, above the usual range of 3,714 to 4,268. One high month does not count as unusual. | Las llamadas policiales fueron altas: 4,311, por encima del rango habitual de 3,714 a 4,268. Un solo mes alto no cuenta como inusual. | "Police calls were high: 4,311, above the usual range of 3,714 to 4,268. A single high month does not count as unusual." |
+| `below_again`, example: 78229, October 2026 | Police calls were low: 3,987, below the usual range of 4,040 to 4,665. September was below it too. To count as unusual, both months must be well outside the range. | Las llamadas policiales fueron bajas: 3,987, por debajo del rango habitual de 4,040 a 4,665. En septiembre también estuvieron por debajo del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango. | "Police calls were low: 3,987, below the usual range of 4,040 to 4,665. September's calls were also below the range. To be considered unusual, both months must be significantly outside the normal range." |
+| `above_again`, example: 78232, August 2026 | Police calls were high: 2,334, above the usual range of 1,932 to 2,326. July was above it too. To count as unusual, both months must be well outside the range. | Las llamadas policiales fueron altas: 2,334, por encima del rango habitual de 1,932 a 2,326. En julio también estuvieron por encima del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango. | "Police calls were high: 2,334, above the usual range of 1,932 to 2,326. July's calls were also above the range. To be considered unusual, both months must be significantly outside the normal range." |
+| `low`, example: 78240, October 2026 | Police calls were unusually low: 3,028, below the usual range of 3,199 to 3,806 for a second month. | Las llamadas policiales fueron inusualmente bajas: 3,028, por debajo del rango habitual de 3,199 a 3,806 por segundo mes seguido. | "Police calls were unusually low: 3,028, below the usual range of 3,199 to 3,806 for the second month in a row." |
+| `high`, example: 78154, October 2026 | Police calls were unusually high: 129, above the usual range of 64 to 125 for a second month. | Las llamadas policiales fueron inusualmente altas: 129, por encima del rango habitual de 64 a 125 por segundo mes seguido. | "Police calls were unusually high: 129, above the usual range of 64 to 125 for the second month in a row." |
+| `few`, example: 78758, October 2026 | Police calls here are too few to judge: 1 in October. | Las llamadas policiales aquí son demasiado pocas para evaluar: 1 en octubre. | "Police calls here are too few to assess: 1 in October." |
+| `below_too`, example: 78222, October 2026 | Police calls were low as well: 1,555, below the usual range of 1,563 to 1,882. That does not count as unusual either. | Las llamadas policiales también fueron bajas: 1,555, por debajo del rango habitual de 1,563 a 1,882. Eso tampoco cuenta como inusual. | "Police calls were also low: 1,555, below the usual range of 1,563 to 1,882. That doesn't count as unusual either." |
+| `above_too`, example: 78235, September 2026 | Police calls were high as well: 375, above the usual range of 261 to 363. That does not count as unusual either. | Las llamadas policiales también fueron altas: 375, por encima del rango habitual de 261 a 363. Eso tampoco cuenta como inusual. | "Police calls were also high: 375, above the usual range of 261 to 363. That doesn't count as unusual either." |
+| `below_again_too`, example: 78252, January 2025 | Police calls were low as well: 264, below the usual range of 291 to 427. December was below it too, and the same test applies. | Las llamadas policiales también fueron bajas: 264, por debajo del rango habitual de 291 a 427. En diciembre también estuvieron por debajo del rango, y se aplica la misma prueba. | "Police calls were also low: 264, below the usual range of 291 to 427. In December they were also below the range, and the same test applies." |
+| `above_again_too`, made up | Police calls were high as well: 409, above the usual range of 310 to 398. September was above it too, and the same test applies. | Las llamadas policiales también fueron altas: 409, por encima del rango habitual de 310 a 398. En septiembre también estuvieron por encima del rango, y se aplica la misma prueba. | "Police calls were also high: 409, above the usual range of 310 to 398. In September they were also above the range, and the same test applies." |
+| `below_again_same`, made up | Police calls were low: 289, below the usual range of 310 to 398. September was below it too, and the same test applies. | Las llamadas policiales fueron bajas: 289, por debajo del rango habitual de 310 a 398. En septiembre también estuvieron por debajo del rango, y se aplica la misma prueba. | "Police calls were low: 289, below the usual range of 310 to 398. In September they were also below the range, and the same test applies." |
+| `above_again_same`, made up | Police calls were high: 409, above the usual range of 310 to 398. September was above it too, and the same test applies. | Las llamadas policiales fueron altas: 409, por encima del rango habitual de 310 a 398. En septiembre también estuvieron por encima del rango, y se aplica la misma prueba. | "Police calls were high: 409, above the usual range of 310 to 398. In September they were also above the range, and the same test applies." |
+
+### `brief.wait`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `typical`, example: 78213, October 2026 | A typical non-emergency call waited 17 minutes. One in ten waited more than 68 minutes. | Una llamada típica que no es de emergencia esperó 17 minutos. Una de cada diez esperó más de 68 minutos. | "A typical non-emergency call waited 17 minutes. One in ten waited more than 68 minutes." |
+| `few`, as it is | Too few calls here have a recorded wait to give a typical one. | Aquí hay demasiado pocas llamadas con una espera registrada para dar una espera típica. | "There are too few calls here with a recorded wait time to give a typical wait time." |
+
+### `brief.outcome`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `no_report`, example: 78213, October 2026 | Two of every three calls ended with no report written. | Dos de cada tres llamadas terminaron sin un reporte escrito. | "Two out of every three calls ended without a written report." |
+| `report`, made up | Two of every three calls ended with a report written. | Dos de cada tres llamadas terminaron con un reporte escrito. | "Two out of every three calls ended with a written report." |
+| `cancelled`, made up | Two of every three calls were cancelled. | Dos de cada tres llamadas fueron canceladas. | "Two out of every three calls were cancelled." |
+
+### `brief.hours`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `all`, example: 78213, the 12 months to October 2026 | Calls placed around 1 pm waited the longest, a typical 55 minutes. Other hours ran 11 to 39. | Las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 55 minutos. En las otras horas fue de 11 a 39. | "Calls made around 1 p.m. had longer wait times than others: a typical wait of 55 minutes. At other times it ranged from 11 to 39 minutes." |
+| `all_flat`, made up | Calls placed around 1 pm waited the longest, a typical 55 minutes. Every other hour ran 11. | Las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 55 minutos. En cada una de las otras horas fue de 11. | "Calls made around 1 p.m. had longer wait times than others: a typical wait of 55 minutes. At each of the other times, the wait was 11 minutes." |
+| `some`, example: 78239, the 12 months to October 2026 | Of the 20 hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 61 minutes. The others ran 14 to 40. | De las 20 horas con suficientes llamadas para evaluar, las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 61 minutos. En las otras fue de 14 a 40. | "Of the 20 hours with enough calls to evaluate, calls made around 1 p.m. had longer wait times than others: a typical wait of 61 minutes. For the other hours, the wait ranged from 14 to 40 minutes." |
+| `some_flat`, made up | Of the 20 hours with enough calls to judge, calls placed around 1 pm waited the longest, a typical 55 minutes. The others all ran 11. | De las 20 horas con suficientes llamadas para evaluar, las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 55 minutos. En todas las otras fue de 11. | "Of the 20 hours with enough calls to evaluate, calls made around 1 p.m. had longer wait times than others: a typical wait of 55 minutes. For all other hours, the wait was 11 minutes." |
+| `two`, made up | Two hours have enough calls to judge. Calls placed around 1 pm waited a typical 55 minutes, and around 4 pm 11. | Dos horas del día tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11. | "Two hours of the day provide enough calls for evaluation. Calls made around 1 p.m. had a typical wait time of 55 minutes, and those made around 4 p.m., 11 minutes." |
+| `one`, made up | Only calls placed around 1 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de la 1 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 1 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `none`, made up | No hour of the day has the 50 timed calls it takes to give a typical wait. | Ninguna hora del día tiene las 50 llamadas con una espera registrada que se necesitan para dar una espera típica. | "No time of day has the 50 calls with a recorded wait time needed to provide a typical wait time." |
+
+### `brief.hours.said`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `[0]`, as it is | 12 am | las 12 a.m. | "12 a.m." |
+| `[0]`, in its place | Only calls placed around 12 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 12 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around midnight had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[1]`, as it is | 1 am | la 1 a.m. | "1 a.m." |
+| `[1]`, in its place | Only calls placed around 1 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de la 1 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 1 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[2]`, as it is | 2 am | las 2 a.m. | "2 a.m." |
+| `[2]`, in its place | Only calls placed around 2 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 2 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 2 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[3]`, as it is | 3 am | las 3 a.m. | "3 a.m." |
+| `[3]`, in its place | Only calls placed around 3 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 3 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 3 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[4]`, as it is | 4 am | las 4 a.m. | "4 a.m." |
+| `[4]`, in its place | Only calls placed around 4 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 4 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 4 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[5]`, as it is | 5 am | las 5 a.m. | "5 a.m." |
+| `[5]`, in its place | Only calls placed around 5 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 5 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 5 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[6]`, as it is | 6 am | las 6 a.m. | "6 a.m." |
+| `[6]`, in its place | Only calls placed around 6 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 6 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 6 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[7]`, as it is | 7 am | las 7 a.m. | "7 a.m." |
+| `[7]`, in its place | Only calls placed around 7 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 7 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 7 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[8]`, as it is | 8 am | las 8 a.m. | "8 a.m." |
+| `[8]`, in its place | Only calls placed around 8 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 8 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 8 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[9]`, as it is | 9 am | las 9 a.m. | "9 a.m." |
+| `[9]`, in its place | Only calls placed around 9 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 9 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 9 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[10]`, as it is | 10 am | las 10 a.m. | "10 a.m." |
+| `[10]`, in its place | Only calls placed around 10 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 10 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 10 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[11]`, as it is | 11 am | las 11 a.m. | "11 a.m." |
+| `[11]`, in its place | Only calls placed around 11 am have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 11 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 11 a.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[12]`, as it is | 12 pm | las 12 p.m. | "12 p.m." |
+| `[12]`, in its place | Only calls placed around 12 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 12 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around noon had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[13]`, as it is | 1 pm | la 1 p.m. | "1 p.m." |
+| `[13]`, in its place | Only calls placed around 1 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de la 1 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 1 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[14]`, as it is | 2 pm | las 2 p.m. | "2 p.m." |
+| `[14]`, in its place | Only calls placed around 2 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 2 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 2 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[15]`, as it is | 3 pm | las 3 p.m. | "3 p.m." |
+| `[15]`, in its place | Only calls placed around 3 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 3 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 3 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[16]`, as it is | 4 pm | las 4 p.m. | "4 p.m." |
+| `[16]`, in its place | Only calls placed around 4 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 4 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 4 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[17]`, as it is | 5 pm | las 5 p.m. | "5 p.m." |
+| `[17]`, in its place | Only calls placed around 5 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 5 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 5 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[18]`, as it is | 6 pm | las 6 p.m. | "6 p.m." |
+| `[18]`, in its place | Only calls placed around 6 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 6 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 6 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[19]`, as it is | 7 pm | las 7 p.m. | "7 p.m." |
+| `[19]`, in its place | Only calls placed around 7 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 7 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 7 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[20]`, as it is | 8 pm | las 8 p.m. | "8 p.m." |
+| `[20]`, in its place | Only calls placed around 8 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 8 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 8 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[21]`, as it is | 9 pm | las 9 p.m. | "9 p.m." |
+| `[21]`, in its place | Only calls placed around 9 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 9 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 9 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[22]`, as it is | 10 pm | las 10 p.m. | "10 p.m." |
+| `[22]`, in its place | Only calls placed around 10 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 10 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 10 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+| `[23]`, as it is | 11 pm | las 11 p.m. | "11 p.m." |
+| `[23]`, in its place | Only calls placed around 11 pm have enough timed calls to judge. They waited a typical 55 minutes. | Solo las llamadas hechas alrededor de las 11 p.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos. | "Only calls made around 11 p.m. had enough recorded wait times to be evaluated. They had a typical wait time of 55 minutes." |
+
+### `brief.hours.few`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, made up | The other hour has under 50 timed calls, too few to give a typical wait. | La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica. | "The other hour has fewer than 50 calls with a recorded wait, too few to give a typical wait time." |
+| `other`, example: 78239, the 12 months to October 2026 | The other four hours have under 50 timed calls each, too few to give a typical wait. | Cada una de las otras cuatro horas tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica. | "Each of the other four hours has fewer than 50 calls with a recorded wait, too few to give a typical wait time." |
+
+### `brief.ended`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `both`, example: 78213, the 12 months to October 2026 | The kind most likely to lead to a written report was shoplifting, at 88%. The least likely was burglar alarm, at 3%. Across all calls, 29% did. | El tipo de llamada con más probabilidad de terminar en un reporte escrito fue hurto en tienda, con un 88%. El de menos probabilidad fue alarma antirrobo, con un 3%. De todas las llamadas, un 29% terminó así. | "The type of call most likely to result in a written report was shoplifting, at 88%. The least likely was burglar alarms, at 3%. Of all calls, 29% ended in a written report." |
+| `all`, made up | Across all calls, 29% led to a written report. | De todas las llamadas, un 29% terminó en un reporte escrito. | "Of all the calls, 29% resulted in a written report." |
+
+### `brief.ended.fold`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `show`, example: 78213, the 12 months to October 2026 | Show all 61 kinds | Mostrar los 61 tipos | "Show the 61 types" |
+
+### `brief.ended.smaller`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `none`, as it is | Every kind of call here has 50 calls or more, so each has its own row. | Aquí cada tipo de llamada tiene 50 llamadas o más, así que cada uno tiene su propia fila en la tabla. | "Here each type of call has 50 calls or more, so each one has its own row in the table." |
+| `one`, as it is | Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the one smaller kind is in the last row. | Cada tipo con 50 llamadas tiene una fila. Con menos, una proporción varía demasiado para significar algo, así que el único tipo más pequeño está en la última fila. | "Each type with 50 calls has a row. With fewer, the ratio varies too much to be meaningful, so the only smaller type is in the last row." |
+| `other`, example: 78213, the 12 months to October 2026 | Every kind with 50 calls has a row. From fewer, a share swings too much to mean anything, so the 60 smaller kinds are added together in the last row. | Cada tipo con 50 llamadas tiene una fila. Con menos, una proporción varía demasiado para significar algo, así que los 60 tipos más pequeños se suman en la última fila. | "Each type with 50 calls has a row. With fewer, the ratio varies too much to be meaningful, so the 60 smallest types are added together in the last row." |
+
+### `brief.reported`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `alt_inside`, example: 78288, October 2026 | Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 3 offenses, inside the usual range of 1 to 9. | Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 3 delitos, dentro del rango habitual de 1 a 9. | "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there were 3 crimes, within the usual range of 1 to 9." |
+| `alt_above`, example: 78241, October 2026 | Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 4 offenses, above the usual range of 0 to 3. | Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 4 delitos, por encima del rango habitual de 0 a 3. | "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there were 4 crimes, above the usual range of 0 to 3." |
+| `alt_below`, example: 78249, October 2026 | Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 298 offenses, below the usual range of 303 to 383. | Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 298 delitos, por debajo del rango habitual de 303 a 383. | "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there were 298 crimes, below the usual range of 303 to 383." |
+| `alt_none`, example: 78279, October 2026 | Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 0 offenses. Usually none. | Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 0 delitos. Habitualmente no hay. | "Crimes reported per day, month by month, from October 2024 to October 2026. There were 0 crimes in October 2026. Typically there are none." |
+| `caption`, example: 78288, October 2026 | Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before September. The two black bars are September and October. | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras negras son septiembre y octubre. | "Crimes per day, month by month. The dotted lines indicate the typical range, from the lowest to the highest month of the 12 months prior to September. The two black bars represent September and October." |
+| `caption_high`, example: 78235, October 2026 | Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before September. The two red bars are September and October. | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras rojas son septiembre y octubre. | "Crimes per day, month by month. The dotted lines indicate the typical range, from the lowest to the highest month of the 12 months prior to September. The two red bars represent September and October." |
+| `caption_low`, example: 78240, October 2026 | Offenses a day, by month. The dashed lines mark the usual range, the lowest and highest of the 12 months before September. The two navy bars are September and October. | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras azul marino son septiembre y octubre. | "Crimes per day, month by month. The dotted lines indicate the typical range, from the lowest to the highest month of the 12 months prior to September. The two navy blue bars represent September and October." |
+
+### `brief.reported.offenses`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, as it is | 1 offense | 1 delito | "1 offense" |
+| `one`, in its place | Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 1 offense, inside the usual range of 0 to 19. | Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 1 delito, dentro del rango habitual de 0 a 19. | "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there was 1 crime, within the usual range of 0 to 19." |
+| `other`, made up | 12 offenses | 12 delitos | "12 crimes" |
+| `other`, in its place | Reported offenses a day, by month, from October 2024 to October 2026. October 2026 had 12 offenses, inside the usual range of 0 to 19. | Delitos reportados por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 12 delitos, dentro del rango habitual de 0 a 19. | "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there were 12 crimes, within the usual range of 0 to 19." |
+
+### `brief.reported.month`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `inside`, example: 78259, October 2026 | October was inside the usual range. | El mes de octubre estuvo dentro del rango habitual. | "The month of October was within the usual range." |
+| `below`, example: 78249, October 2026 | October fell below the usual range. | El mes de octubre quedó por debajo del rango habitual. | "October fell below the usual range." |
+| `below_most`, example: 78230, October 2026 | October had fewer reported offenses than any month in two years, and fell below the usual range. | El mes de octubre tuvo menos delitos reportados que cualquier otro mes en dos años, y quedó por debajo del rango habitual. | "October saw fewer reported crimes than any other month in two years, falling below the usual range." |
+| `above`, example: 78241, September 2026 | September rose above the usual range. | El mes de septiembre quedó por encima del rango habitual. | "The month of September was above the usual range." |
+| `above_most`, example: 78235, October 2026 | October had more reported offenses than any month in two years, and rose above the usual range. | El mes de octubre tuvo más delitos reportados que cualquier otro mes en dos años, y quedó por encima del rango habitual. | "October saw more reported crimes than any other month in two years, and was above the usual range." |
+
+### `brief.reported.last`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `inside`, example: 78249, October 2026 | September was inside it. | El mes de septiembre estuvo dentro del rango. | "The month of September was within the range." |
+| `below`, example: 78259, October 2026 | September was below it. | El mes de septiembre estuvo por debajo del rango. | "September was below the range." |
+| `above`, example: 78207, October 2026 | September was above it. | El mes de septiembre estuvo por encima del rango. | "September was above the range." |
+| `below_too`, example: 78240, October 2026 | September was below it too. | El mes de septiembre también estuvo por debajo del rango. | "September was also below the range." |
+| `above_too`, example: 78235, October 2026 | September was above it too. | El mes de septiembre también estuvo por encima del rango. | "September was also above the range." |
+
+### `brief.reported.rule`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `below`, example: 78249, October 2026 | One low month is not counted as unusually low; it takes two in a row. | Un solo mes bajo no cuenta como inusualmente bajo; se necesitan dos seguidos. | "A single low month does not count as unusually low; two consecutive low months are needed." |
+| `above`, example: 78235, September 2026 | One high month is not counted as unusually high; it takes two in a row. | Un solo mes alto no cuenta como inusualmente alto; se necesitan dos seguidos. | "A single high month does not count as unusually high; two consecutive high months are needed." |
+| `below_again`, example: 78223, October 2026 | Two low months count as unusually low only when both are well outside the range. | Dos meses bajos cuentan como inusualmente bajos solo cuando los dos están muy fuera del rango. | "Two low months only count as unusually low when both are significantly out of range." |
+| `above_again`, example: 78205, October 2026 | Two high months count as unusually high only when both are well outside the range. | Dos meses altos cuentan como inusualmente altos solo cuando los dos están muy fuera del rango. | "Two high months only count as unusually high when both are well outside the range." |
+| `low`, example: 78240, October 2026 | Two months running, each well outside the range: that is unusually low. | Dos meses seguidos, cada uno muy fuera del rango: eso es inusualmente bajo. | "Two months in a row, each well outside the range: that's unusually low." |
+| `high`, example: 78235, October 2026 | Two months running, each well outside the range: that is unusually high. | Dos meses seguidos, cada uno muy fuera del rango: eso es inusualmente alto. | "Two months in a row, each one well out of range: that's unusually high." |
+
+### `brief.types`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `down`, made up | down 9% | 9% menos | "9% less" |
+| `down`, in its place | - | Hurto: 82 en los últimos 12 meses, 9% menos. | "Theft: 82 in the last 12 months, 9% less." |
+| `up`, made up | up 9% | 9% más | "9% more" |
+| `up`, in its place | - | Hurto: 82 en los últimos 12 meses, 9% más. | "Theft: 82 in the last 12 months, 9% more." |
+| `level`, as it is | level | al mismo nivel | "at the same level" |
+| `level`, in its place | - | Hurto: 82 en los últimos 12 meses, al mismo nivel. | "Theft: 82 in the last 12 months, at the same level." |
+| `before`, made up | 25 the year before | 25 el año anterior | "25 the previous year" |
+| `before`, in its place | - | Hurto: 82 en los últimos 12 meses, 25 el año anterior. | "Theft: 82 in the last 12 months, 25 the previous year." |
+| `none_before`, as it is | none the year before | ninguno el año anterior | "none the previous year" |
+| `none_before`, in its place | - | Hurto: 82 en los últimos 12 meses, ninguno el año anterior. | "Theft: 82 in the last 12 months, none in the previous year." |
+| `show`, example: 78213, the 12 months to October 2026 | Show all 20 types | Mostrar los 20 tipos | "Show the 20 types" |
+| `note`, example: 78213, the 12 months to October 2026 | A change is given as a percent from 30 offenses the year before. From fewer, a few reports would swing it, so that year's count is given. | Un cambio se da como porcentaje cuando hubo 30 delitos o más el año anterior. Con menos, unos pocos reportes lo moverían mucho, así que se da el número de ese año. | "A change is reported as a percentage when there were 30 or more crimes in the previous year. With fewer, a few reports would significantly alter the figure, so the number for that year is used." |
+
+### `brief.split`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `shares`, example: 78213, the 12 months to October 2026 | 66% were property crimes, 28% were against people, and 7% were drug, weapon and similar offenses. | El 66% fueron delitos contra la propiedad, el 28% fueron delitos contra personas, y el 7% fueron delitos de drogas, de armas y similares. | "66% were property crimes, 28% were crimes against persons, and 7% were drug, weapons and similar crimes." |
+| `city`, example: 78213, the 12 months to October 2026 | Citywide the split is 65, 24 and 12. | En toda la ciudad la división es 65, 24 y 12. | "Throughout the city the division is 65, 24 and 12." |
+
+### `brief.years`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `down`, example: 78288, October 2026 | Down 29% since 2023. | Un 29% menos desde 2023. | "29% less since 2023." |
+| `up`, example: 78260, October 2026 | Up 20% since 2023. | Un 20% más desde 2023. | "20% more since 2023." |
+| `level`, example: 78259, September 2026 | Level with 2023. | Al mismo nivel que en 2023. | "At the same level as in 2023." |
+
+### `brief.years.city`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `same_down`, example: 78288, October 2026 | Citywide the drop is 18%. | En toda la ciudad la baja es del 18%. | "Across the city, the decrease is 18%." |
+| `same_up`, example: 78260, June 2024 | Citywide the rise is 1%. | En toda la ciudad el aumento es del 1%. | "Across the city the increase is 1%." |
+| `down`, example: 78260, October 2026 | Citywide the count fell 18%. | En toda la ciudad el número bajó un 18%. | "Across the city the number dropped by 18%." |
+| `up`, example: 78266, June 2024 | Citywide the count rose 1%. | En toda la ciudad el número subió un 1%. | "Across the city the number rose by 1%." |
+| `level`, example: 78266, July 2024 | Citywide the count is level. | En toda la ciudad el número está al mismo nivel. | "The number is at the same level throughout the city." |
+
+### `brief.records`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, example: 78263, October 2026 | Open this record at the city | Abrir 1 registro en el sitio de la ciudad | "Open 1 record on the city website" |
+| `other`, example: 78288, October 2026 | Open these 3 records at the city | Abrir estos 3 registros en el sitio de la ciudad | "Open these 3 records on the city website" |
+
+### `brief.chart`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `alt_inside`, example: 78681, October 2026 | Police calls a day, by month, from October 2024 to October 2026. October 2026 had 0 calls, inside the usual range of 0 to 0. | Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 0 llamadas, dentro del rango habitual de 0 a 0. | "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there were 0 calls, within the usual range of 0 to 0." |
+| `alt_above`, example: 78758, October 2026 | Police calls a day, by month, from October 2024 to October 2026. October 2026 had 1 call, above the usual range of 0 to 0. | Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 1 llamada, por encima del rango habitual de 0 a 0. | "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there was 1 call, above the usual range of 0 to 0." |
+| `alt_below`, example: 78264, October 2026 | Police calls a day, by month, from October 2024 to October 2026. October 2026 had 137 calls, below the usual range of 156 to 220. | Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 137 llamadas, por debajo del rango habitual de 156 a 220. | "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there were 137 calls, below the usual range of 156 to 220." |
+
+### `brief.chart.calls`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, as it is | 1 call | 1 llamada | "1 call" |
+| `one`, in its place | Police calls a day, by month, from October 2024 to October 2026. October 2026 had 1 call, inside the usual range of 0 to 19. | Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 1 llamada, dentro del rango habitual de 0 a 19. | "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there was 1 call, within the usual range of 0 to 19." |
+| `other`, made up | 12 calls | 12 llamadas | "12 calls" |
+| `other`, in its place | Police calls a day, by month, from October 2024 to October 2026. October 2026 had 12 calls, inside the usual range of 0 to 19. | Llamadas policiales por día, mes a mes, de octubre de 2024 a octubre de 2026. En octubre de 2026 hubo 12 llamadas, dentro del rango habitual de 0 a 19. | "Police calls per day, month by month, from October 2024 to October 2026. In October 2026 there were 12 calls, within the usual range of 0 to 19." |
+
+### `brief.chart.pair`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `below_inside`, example: 78261, October 2026 | September dipped below the range, and October is back inside. | El mes de septiembre quedó por debajo del rango, y octubre está de vuelta dentro. | "September fell below the range, and October is back within it." |
+| `above_inside`, example: 78254, October 2026 | September rose above the range, and October is back inside. | El mes de septiembre quedó por encima del rango, y octubre está de vuelta dentro. | "September was above the range, and October is back within it." |
+| `inside_below`, example: 78264, October 2026 | October fell below the range. September was inside it. | El mes de octubre quedó por debajo del rango. El de septiembre estuvo dentro. | "October fell below the range. September was within it." |
+| `inside_above`, example: 78758, October 2026 | October rose above the range. September was inside it. | El mes de octubre quedó por encima del rango. El de septiembre estuvo dentro. | "October was above the range. September was within it." |
+| `below_below`, example: 78240, October 2026 | Both months are below the range. | Los dos meses están por debajo del rango. | "Both months are below the range." |
+| `above_above`, example: 78154, October 2026 | Both months are above the range. | Los dos meses están por encima del rango. | "Both months are above the range." |
+| `below_above`, example: 78219, February 2025 | January was below the range, and February is above it. | El mes de enero estuvo por debajo del rango, y febrero está por encima. | "January was below the range, and February is above it." |
+| `above_below`, example: 78235, June 2026 | May was above the range, and June is below it. | El mes de mayo estuvo por encima del rango, y junio está por debajo. | "May was above the range, and June is below." |
+
+### `brief.over`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `none`, as it is | No non-emergency call waited more than an hour. | Ninguna llamada que no es de emergencia esperó más de una hora. | "No non-emergency call waited more than an hour." |
+| `one_in`, example: 78213, the 12 months to October 2026 | About 1 in 8 non-emergency calls waited more than an hour. | Alrededor de 1 de cada 8 llamadas que no son de emergencia esperó más de una hora. | "About 1 in 8 non-emergency calls waited more than an hour." |
+| `most`, as it is | Most non-emergency calls waited more than an hour. | La mayoría de las llamadas que no son de emergencia esperó más de una hora. | "Most non-emergency calls waited more than an hour." |
+| `rare`, as it is | Fewer than 1 in 100 non-emergency calls waited more than an hour. | Menos de 1 de cada 100 llamadas que no son de emergencia esperó más de una hora. | "Less than 1 in 100 non-emergency calls waited more than an hour." |
+
+### `brief.city`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `equal`, as it is | The typical non-emergency wait here is the same as the city's. | La espera típica aquí para llamadas que no son de emergencia es igual a la de la ciudad. | "The typical wait time here for non-emergency calls is the same as in the city." |
+| `same_shorter`, example: 78213, the 12 months to October 2026 | The typical non-emergency wait here is about the same as the city's, 12 seconds shorter. | La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, 12 segundos más corta. | "The typical wait time here for non-emergency calls is almost the same as in the city, 12 seconds shorter." |
+| `same_longer`, made up | The typical non-emergency wait here is about the same as the city's, 12 seconds longer. | La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, 12 segundos más larga. | "The typical wait time here for non-emergency calls is almost the same as in the city, 12 seconds longer." |
+| `shorter`, made up | The typical non-emergency wait here is about four minutes shorter than the city's. | La espera típica aquí para llamadas que no son de emergencia es alrededor de cuatro minutos más corta que la de la ciudad. | "The typical wait time here for non-emergency calls is about four minutes shorter than in the city." |
+| `longer`, example: 78239, the 12 months to October 2026 | The typical non-emergency wait here is about four minutes longer than the city's. | La espera típica aquí para llamadas que no son de emergencia es alrededor de cuatro minutos más larga que la de la ciudad. | "The typical wait time here for non-emergency calls is about four minutes longer than in the city." |
+| `few`, as it is | Too few calls here have a recorded wait to set beside the city's. | Aquí hay demasiado pocas llamadas con una espera registrada para compararla con la de la ciudad. | "There are too few calls here with a recorded wait time to compare it to that of the city." |
+
+### `brief.city.seconds`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, as it is | 1 second | 1 segundo | "1 second" |
+| `one`, in its place | The typical non-emergency wait here is about the same as the city's, 1 second shorter. | La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, 1 segundo más corta. | "The typical wait time here for non-emergency calls is almost the same as in the city, just 1 second shorter." |
+| `other`, made up | 12 seconds | 12 segundos | "12 seconds" |
+| `other`, in its place | The typical non-emergency wait here is about the same as the city's, 12 seconds shorter. | La espera típica aquí para llamadas que no son de emergencia es casi igual a la de la ciudad, 12 segundos más corta. | "The typical wait time here for non-emergency calls is almost the same as in the city, 12 seconds shorter." |
+
+### `brief.city.minutes`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, as it is | one minute | un minuto | "one minute" |
+| `one`, in its place | The typical non-emergency wait here is about one minute longer than the city's. | La espera típica aquí para llamadas que no son de emergencia es alrededor de un minuto más larga que la de la ciudad. | "The typical wait time here for non-emergency calls is about a minute longer than in the city." |
+| `other`, made up | four minutes | cuatro minutos | "four minutes" |
+| `other`, in its place | The typical non-emergency wait here is about four minutes longer than the city's. | La espera típica aquí para llamadas que no son de emergencia es alrededor de cuatro minutos más larga que la de la ciudad. | "The typical wait time here for non-emergency calls is about four minutes longer than in the city." |
+
+### `brief.read`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `waits`, example: 78213, the 12 months to October 2026 | Waits cover the 59% of calls with a recorded arrival. "Typical" means the median. | Las esperas se calculan con el 59% de las llamadas, las que tienen una llegada registrada. "Típica" significa la mediana. | "Waiting times are calculated using 59% of calls, those with a recorded arrival. "Typical" means the median." |
+
+### `brief.read.here`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `crime_kinds`, example: 78239, the 12 months to October 2026 | Here that covers reported crime and the kinds of call listed as too few, not calls as a whole. | Aquí eso abarca los delitos reportados y los tipos de llamada listados como demasiado pocos, no las llamadas en conjunto. | "Here, that includes reported crimes and call types listed as too few, not calls as a whole." |
+| `crime`, as it is | Here that covers reported crime, not calls. | Aquí eso abarca los delitos reportados, no las llamadas. | "Here, that includes reported crimes, not calls." |
+| `all_kinds`, as it is | Here that covers reported crime, calls as a whole and the kinds of call listed as too few. | Aquí eso abarca los delitos reportados, las llamadas en conjunto y los tipos de llamada listados como demasiado pocos. | "Here, that includes reported crimes, calls in aggregate, and call types listed as too few." |
+| `all`, as it is | Here that covers reported crime and calls. | Aquí eso abarca los delitos reportados y las llamadas. | "Here, that includes reported crimes and calls." |
+
+### `brief.read.covers`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `whole`, as it is | These are San Antonio Police figures only. | Estas son solo cifras de la policía de San Antonio. | "These are just figures from the San Antonio police." |
+| `city`, made up | These are San Antonio Police figures only. Part of 78216 is Windcrest, which has its own police department, so nothing there is counted. | Estas son solo cifras de la policía de San Antonio. Parte del código postal 78216 es Windcrest, que tiene su propio departamento de policía, así que nada de lo que pasa allí entra en el conteo. | "These are only figures from the San Antonio Police Department. Part of the 78216 zip code is Windcrest, which has its own police department, so nothing that happens there is included in the count." |
+| `cities`, example: 78213, as measured on 26 de noviembre de 2026 | - | Estas son solo cifras de la policía de San Antonio. Parte del código postal 78213 es Castle Hills y Balcones Heights, que tienen sus propios departamentos de policía, así que nada de lo que pasa allí entra en el conteo. | "These are only figures from the San Antonio Police Department. Part of the 78213 zip code is Castle Hills and Balcones Heights, which have their own police departments, so nothing that happens there is included in the count." |
+| `outside`, made up | These are San Antonio Police figures only. Part of 78216 is land outside any city, which San Antonio police do not cover, so nothing there is counted. | Estas son solo cifras de la policía de San Antonio. Parte del código postal 78216 es terreno que no pertenece a ninguna ciudad, que la policía de San Antonio no cubre, así que nada de lo que pasa allí entra en el conteo. | "These are just the San Antonio Police Department's figures. Part of the 78216 zip code is land that doesn't belong to any city, which the San Antonio Police Department doesn't cover, so nothing that happens there is included in the count." |
+| `city_outside`, example: 78239, as measured on 26 de noviembre de 2026 | - | Estas son solo cifras de la policía de San Antonio. Windcrest tiene su propio departamento de policía, y la policía de San Antonio no cubre el terreno fuera de la ciudad, así que ninguno de los dos entra en el conteo. | "These are only figures from the San Antonio Police Department. Windcrest has its own police department, and the San Antonio Police Department doesn't cover the area outside the city, so neither is included in the count." |
+| `cities_outside`, made up | These are San Antonio Police figures only. Castle Hills and Balcones Heights have their own police departments, and San Antonio police do not cover land outside the city, so none of it is counted. | Estas son solo cifras de la policía de San Antonio. Castle Hills y Balcones Heights tienen sus propios departamentos de policía, y la policía de San Antonio no cubre el terreno fuera de la ciudad, así que nada de eso entra en el conteo. | "These are only figures from the San Antonio Police Department. Castle Hills and Balcones Heights have their own police departments, and the San Antonio Police Department doesn't cover the area outside the city limits, so none of that is included in the count." |
+
+### `brief.map`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `alt`, example: 78213, as measured on 26 de noviembre de 2026 | - | Mapa del código postal 78213 y de los códigos postales a su alrededor. Muestra I-10, Loop 410 y US 281. | "Map of ZIP code 78213 and surrounding ZIP codes. Shows I-10, Loop 410, and US 281." |
+| `alt_no_roads`, made up | Map of zip 78216 and the zips around it. | Mapa del código postal 78216 y de los códigos postales a su alrededor. | "Map of postal code 78216 and the postal codes around it." |
+
+### `brief.map.inside`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `whole`, as it is | All of the zip is inside San Antonio. | Todo el código postal está dentro de San Antonio. | "The entire zip code is within San Antonio." |
+| `part`, example: 78213, as measured on 26 de noviembre de 2026 | - | Alrededor del 70% del área del código postal está dentro de San Antonio. El resto es Castle Hills y Balcones Heights. | "About 70% of the zip code area is within San Antonio. The rest is Castle Hills and Balcones Heights." |
+| `least`, made up | Less than 1% of the zip's area is inside San Antonio. The rest is Windcrest and land outside any city. | Menos del 1% del área del código postal está dentro de San Antonio. El resto es Windcrest y terreno que no pertenece a ninguna ciudad. | "Less than 1% of the zip code area is within San Antonio. The rest is Windcrest and land that doesn't belong to any city." |
+
+### `brief.map.caption`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `whole`, made up | Zip 78216 is shown in black, and all of it is inside San Antonio. The inset shows the whole city. | El código postal 78216 aparece en negro, y todo él está dentro de San Antonio. El recuadro muestra toda la ciudad. | "The zip code 78216 appears in black, and it is entirely within San Antonio. The inset shows the entire city." |
+| `part`, example: 78213, as measured on 26 de noviembre de 2026 | - | El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, que tienen su propia policía. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. | "The 78213 zip code appears in black where it lies within San Antonio, covering approximately 70% of its area. The striped portion includes Castle Hills and Balcones Heights, which have their own police departments. Incidents occurring there are not included in this page's count. The inset shows the entire city." |
+| `least`, made up | Zip 78216 is black where it is inside San Antonio, less than 1% of its area. The hatched part is Windcrest, which has its own police. What happens there is not counted here. The inset shows the whole city. | El código postal 78216 aparece en negro donde está dentro de San Antonio, menos del 1% de su área. La parte rayada es Windcrest, que tiene su propia policía. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. | "Zip code 78216 appears in black where it lies within San Antonio, less than 1% of its area. The striped portion is Windcrest, which has its own police force. Incidents there are not included in this page's count. The inset shows the entire city." |
+
+### `brief.map.rest`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `outside`, as it is | land outside any city | terreno que no pertenece a ninguna ciudad | "land that does not belong to any city" |
+| `outside`, in its place | Zip 78213 is black where it is inside San Antonio, about 70% of its area. The hatched part is land outside any city. What happens there is not counted here. The inset shows the whole city. | El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es terreno que no pertenece a ninguna ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. | "The 78213 zip code appears in black where it lies within San Antonio, approximately 70% of its area. The shaded portion is land outside the city limits. Areas within this area are not included in the count on this page. The box shows the entire city." |
+| `city`, made up | Windcrest, which has its own police | Windcrest, que tiene su propia policía | "Windcrest, which has its own police force" |
+| `city`, in its place | Zip 78213 is black where it is inside San Antonio, about 70% of its area. The hatched part is Windcrest, which has its own police. What happens there is not counted here. The inset shows the whole city. | El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Windcrest, que tiene su propia policía. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. | "Zip code 78213 appears in black where it lies within San Antonio, about 70% of its area. The striped portion is Windcrest, which has its own police force. Incidents there are not included in this page's count. The inset shows the entire city." |
+| `cities`, made up | Castle Hills and Balcones Heights, which have their own police | Castle Hills y Balcones Heights, que tienen su propia policía | "Castle Hills and Balcones Heights, which have their own police force" |
+| `cities`, in its place | Zip 78213 is black where it is inside San Antonio, about 70% of its area. The hatched part is Castle Hills and Balcones Heights, which have their own police. What happens there is not counted here. The inset shows the whole city. | El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, que tienen su propia policía. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. | "The 78213 zip code appears in black where it lies within San Antonio, covering approximately 70% of its area. The striped portion includes Castle Hills and Balcones Heights, which have their own police departments. Incidents occurring there are not included in this page's count. The inset shows the entire city." |
+| `and_outside`, made up | Castle Hills and Balcones Heights, and land outside any city | Castle Hills y Balcones Heights, y terreno que no pertenece a ninguna ciudad | "Castle Hills and Balcones Heights, and land that does not belong to any city" |
+| `and_outside`, in its place | Zip 78213 is black where it is inside San Antonio, about 70% of its area. The hatched part is Castle Hills and Balcones Heights, and land outside any city. What happens there is not counted here. The inset shows the whole city. | El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, y terreno que no pertenece a ninguna ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. | "The 78213 zip code appears in black where it lies within San Antonio, covering approximately 70% of its area. The striped portion includes Castle Hills and Balcones Heights, and land that is not part of any city. Areas within these areas are not included in the count on this page. The inset shows the entire city." |
+
+### `brief.text`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, made up | SA Zips brief · zip 78216 · October 2026 | SA Zips · resumen del código postal 78216 · octubre de 2026 | "SA Zips · Zip Code Summary 78216 · October 2026" |
+| `where`, made up | Where the figures stop: All of the zip is inside San Antonio. | Hasta dónde llegan las cifras: Todo el código postal está dentro de San Antonio. | "The numbers go so far: The entire zip code is within San Antonio." |
+| `crime`, made up | Reported crime in October: 171 offenses. Usual range 197 to 265. Below its usual range. | Delitos reportados en octubre: 171 delitos. Rango habitual de 197 a 265. Por debajo de su rango habitual. | "Crimes reported in October: 171 crimes. Usual range of 197 to 265. Below its usual range." |
+| `crime_none`, made up | Reported crime in October: 2 offenses. Usually none. Above its usual range. | Delitos reportados en octubre: 2 delitos. Habitualmente no hay. Por encima de su rango habitual. | "Crimes reported in October: 2 crimes. Usually none. Above the usual range." |
+| `types`, made up | Offenses by type over the last 12 months, with the 12 months before in brackets: Theft 82 (75); Assault 40 (38). | Delitos por tipo en los últimos 12 meses, con los 12 meses anteriores entre paréntesis: Hurto 82 (75); Agresión 40 (38). | "Crimes by type in the last 12 months, with the previous 12 months in parentheses: Theft 82 (75); Aggression 40 (38)." |
+| `types_alone`, made up | Offenses by type over the last 12 months: Theft 82 (75); Assault 40 (38). | Delitos por tipo en los últimos 12 meses: Hurto 82 (75); Agresión 40 (38). | "Crimes by type in the last 12 months: Theft 82 (75); Assault 40 (38)." |
+| `type`, made up | Theft 82 (75) | Hurto 82 (75) | "Theft 82 (75)" |
+| `type_alone`, made up | Theft 82 | Hurto 82 | "Theft 82" |
+| `years`, made up | January through October, by year: 2024 2,310, 2025 2,105, 2026 1,984. | De enero a octubre, por año: 2024 2,310, 2025 2,105, 2026 1,984. | "From January to October, by year: 2024 2,310, 2025 2,105, 2026 1,984." |
+| `years_january`, made up | January, by year: 2024 2,310, 2025 2,105, 2026 1,984. | Enero, por año: 2024 2,310, 2025 2,105, 2026 1,984. | "January, by year: 2024 2,310, 2025 2,105, 2026 1,984." |
+| `year`, made up | 2026 409 | 2026 409 | "2026 409" |
+| `calls`, made up | Police calls in October: 171. Usual range 197 to 265. Below its usual range. | Llamadas policiales en octubre: 171. Rango habitual de 197 a 265. Por debajo de su rango habitual. | "Police calls in October: 171. Usual range of 197 to 265. Below their usual range." |
+| `kinds`, made up | Kinds of call in October, each against its own usual range. | Tipos de llamada en octubre, cada uno frente a su propio rango habitual. | "Types of calls in October, each compared to its own usual range." |
+| `part`, made up | Outside their usual range: Fight 12 (usual 3 to 9, above its usual range); Welfare check 120 (usual 79 to 113, above its usual range). | Fuera de su rango habitual: Pelea 12 (habitual de 3 a 9, por encima de su rango habitual); Verificación de bienestar 120 (habitual de 79 a 113, por encima de su rango habitual). | "Outside of their usual range: Fight 12 (usual 3 to 9, above their usual range); Wellness Check 120 (usual 79 to 113, above their usual range)." |
+| `kind`, made up | Fight 12 (usual 3 to 9) | Pelea 12 (habitual de 3 a 9) | "Fight 12 (usual 3 to 9)" |
+| `kind_out`, made up | Fight 12 (usual 3 to 9, above its usual range) | Pelea 12 (habitual de 3 a 9, por encima de su rango habitual) | "Fight 12 (usual 3 to 9, above his usual range)" |
+| `kind_flagged`, made up | Fight 12 (usual 3 to 9, above its usual range; how we know: https://sazips.com/78213/2026-10/calls/Fight) | Pelea 12 (habitual de 3 a 9, por encima de su rango habitual; cómo lo sabemos: https://sazips.com/78213/2026-10/calls/Fight) | "Fight 12 (usual 3-9, above his usual range; how we know: https://sazips.com/78213/2026-10/calls/Fight)" |
+| `waits`, made up | Waits over the last 12 months, non-emergency: half within 17 minutes, 3 in 4 within 31, 9 in 10 within 68, from 2,310 timed calls. | Esperas en los últimos 12 meses, llamadas que no son de emergencia: la mitad en 17 minutos o menos, 3 de cada 4 en 31 o menos, 9 de cada 10 en 68 o menos, de 2,310 llamadas con una espera registrada. | "Waiting times in the last 12 months, non-emergency calls: half in 17 minutes or less, 3 out of 4 in 31 or less, 9 out of 10 in 68 or less, out of 2,310 calls with a recorded wait." |
+| `waits_few`, made up | Waits over the last 12 months, non-emergency: 2,310 timed calls, too few to give a typical wait. | Esperas en los últimos 12 meses, llamadas que no son de emergencia: 2,310 llamadas con una espera registrada, demasiado pocas para dar una espera típica. | "Waiting times in the last 12 months, non-emergency calls: 2,310 calls with a recorded wait, too few to give a typical wait time." |
+| `emergency`, made up | Emergency: a typical 9 minutes, from 2,310 timed calls. | Llamadas de emergencia: una espera típica de 9 minutos, de 2,310 llamadas con una espera registrada. | "Emergency calls: a typical wait of 9 minutes, out of 2,310 calls with a recorded wait." |
+| `emergency_few`, made up | Emergency: 2,310 timed calls, too few to give a typical wait. | Llamadas de emergencia: 2,310 llamadas con una espera registrada, demasiado pocas para dar una espera típica. | "Emergency calls: 2,310 calls with a recorded wait, too few to give a typical wait." |
+| `ended`, made up | How calls ended over the last 12 months, by kind, as calls and the share with a report written: Shoplifting 412, 88%; Burglar alarm 380, 3%. | Cómo terminaron las llamadas en los últimos 12 meses, por tipo, con el número de llamadas y la proporción con un reporte escrito: Hurto en tienda 412, 88%; Alarma antirrobo 380, 3%. | "How the calls ended in the last 12 months, by type, with the number of calls and the proportion with a written report: Shoplifting 412, 88%; Anti-theft alarm 380, 3%." |
+| `ended_officers`, made up | Started by officers: Shoplifting 412, 88%; Burglar alarm 380, 3%. | Iniciadas por oficiales: Hurto en tienda 412, 88%; Alarma antirrobo 380, 3%. | "Initiated by officers: Shoplifting 412, 88%; Anti-theft alarm 380, 3%." |
+| `ended_item`, made up | Fight 12, 9% | Pelea 12, 9% | "Fight 12.9%" |
+| `ended_smaller`, made up | The 60 smaller kinds, together: 412 calls, 9%. | Los 60 tipos más pequeños, en conjunto: 412 llamadas, 9%. | "The 60 smallest types, in total: 412 calls, 9%." |
+| `city`, made up | Compared with the city. Calls against last October: down 17% here, down 5% citywide. Calls over 12 months: down 12% here, down 3% citywide. Typical non-emergency wait: 17:22 here, 17:34 citywide. | Comparado con la ciudad. Llamadas frente a octubre del año pasado: 17% menos aquí, 5% menos en toda la ciudad. Llamadas en 12 meses: 12% menos aquí, 3% menos en toda la ciudad. Espera típica de llamadas que no son de emergencia: 17:22 aquí, 17:34 en toda la ciudad. | "Compared to the city. Calls vs. October of last year: 17% fewer here, 5% fewer citywide. Calls over the past 12 months: 12% fewer here, 3% fewer citywide. Typical wait time for non-emergency calls: 17:22 here, 17:34 citywide." |
+| `mind`, made up | Keep in mind: A call is a request for police, not a confirmed crime. | A tener en cuenta: Una llamada es una solicitud de policía, no un delito confirmado. | "Please note: A call is a request for police assistance, not a confirmed crime." |
+| `source`, made up | SAPD Calls for Service and SAPD Offenses, Open Data SA, City of San Antonio. License CC BY. Records through October 31, 2026, as pulled from the city's files on November 29, 2026. | SAPD Calls for Service y SAPD Offenses, Open Data SA, Ciudad de San Antonio. Licencia CC BY. Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 29 de noviembre de 2026. | "SAPD Calls for Service and SAPD Offenses, Open Data SA, City of San Antonio. CC BY License. Records through October 31, 2026, as obtained from the city data archives on November 29, 2026." |
+| `address`, made up | This brief: https://sazips.com/78213/2026-10 | Este resumen: https://sazips.com/78213/2026-10 | "This summary: https://sazips.com/78213/2026-10" |
+| `receipt`, made up | How we know: https://sazips.com/78213/2026-10 | Cómo lo sabemos: https://sazips.com/78213/2026-10 | "How we know: https://sazips.com/78213/2026-10" |
+
+### `ui.brief`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `title`, made up | 78216, October 2026: zip code brief \| SA Zips | 78216, octubre de 2026: resumen del código postal \| SA Zips | "78216, October 2026: Postal Code Summary \| SA Zips" |
+| `kicker`, as it is | Zip code brief | Resumen del código postal | "Postal code summary" |
+| `lead`, made up | San Antonio police calls and offense reports. Real figures from the city's open data, through October 31, 2026. | Llamadas policiales y reportes de delitos de San Antonio. Cifras reales de los datos abiertos de la ciudad, hasta el 31 de octubre de 2026. | "Police calls and crime reports in San Antonio. Actual figures from the city's open data, as of October 31, 2026." |
+| `five`, as it is | The month in five sentences | El mes en cinco oraciones | "The month in five sentences" |
+| `small`, as it is | Reported crime: too few to judge | Delitos reportados: demasiado pocos para evaluar | "Reported crimes: too few to assess" |
+| `share`, as it is | Share this brief | Compartir este resumen | "Share this summary" |
+| `print`, as it is | Print this brief | Imprimir este resumen | "Print this summary" |
+| `copy_button`, as it is | Copy this brief as text | Copiar este resumen como texto | "Copy this summary as text" |
+| `copied`, as it is | Copied | Copiado | "Copied" |
+| `how_to_read`, as it is | How to read this | Cómo leer esto | "How to read this" |
+| `current`, as it is | How current this is | Qué tan actual es esto | "How current is this?" |
+| `source`, as it is | Sources: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Independent, not affiliated with the City of San Antonio. | Fuentes: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. Independiente, sin afiliación con la Ciudad de San Antonio. | "Sources: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Independent, no affiliation with the City of San Antonio." |
+
+### `ui.brief.status`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `inside`, as it is | Inside its usual range | Dentro de su rango habitual | "Within its usual range" |
+| `above`, as it is | Above its usual range | Por encima de su rango habitual | "Above its usual range" |
+| `below`, as it is | Below its usual range | Por debajo de su rango habitual | "Below its usual range" |
+| `high`, as it is | Unusually high | Inusualmente alto | "Unusually high" |
+| `low`, as it is | Unusually low | Inusualmente bajo | "Unusually low" |
+| `few`, as it is | Too few to judge | Demasiado pocos para evaluar | "Too few to evaluate" |
+
+### `ui.brief.crime`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Reported crime | Delitos reportados | "Reported crimes" |
+| `intro`, as it is | Offenses reported to San Antonio police. | Delitos reportados a la policía de San Antonio. | "Crimes reported to the San Antonio police." |
+| `count`, made up | Offenses in October | Delitos en octubre | "Crimes in October" |
+| `typical`, as it is | A typical month | Un mes típico | "A typical month" |
+| `average`, as it is | 12-month average | Promedio de 12 meses | "12-month average" |
+| `types`, as it is | By type, last 12 months | Por tipo, últimos 12 meses | "By type, last 12 months" |
+| `types_intro`, as it is | Count, and change from the 12 months before. | Número, y cambio frente a los 12 meses anteriores. | "Number, and change compared to the previous 12 months." |
+| `types_intro_alone`, as it is | Count. | Número. | "Number." |
+| `years`, made up | January through October, by year | De enero a octubre, por año | "From January to October, per year" |
+| `years_january`, as it is | January, by year | Enero, por año | "January, per year" |
+| `caveat`, as it is | An offense report records a possible crime as first written up. It is not a conviction, and totals differ from official FBI counts. | Un reporte de delito registra un posible delito tal como se escribió por primera vez. No es una condena, y los totales difieren de los conteos oficiales del FBI. | "A crime report records a possible crime as it was first written. It is not a conviction, and the totals differ from official FBI counts." |
+
+### `ui.brief.calls`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Police calls | Llamadas policiales | "Police calls" |
+| `intro`, as it is | Calls to San Antonio police. A call is a request for police, not a confirmed crime. The dashed lines mark the usual range. | Llamadas a la policía de San Antonio. Una llamada es una solicitud de policía, no un delito confirmado. Las líneas punteadas indican el rango habitual. | "Calls to the San Antonio Police Department. A call is a request for police assistance, not a confirmed crime. Dotted lines indicate the typical call range." |
+| `count`, made up | Calls in October | Llamadas en octubre | "Calls in October" |
+| `against`, made up | Against last October | Frente a octubre del año pasado | "Compared to October of last year" |
+| `down`, made up | Down 9% | 9% menos | "9% less" |
+| `up`, made up | Up 9% | 9% más | "9% more" |
+| `level`, as it is | Level | Al mismo nivel | "At the same level" |
+| `last`, made up | Last October | En octubre del año pasado | "In October of last year" |
+| `few_then`, as it is | too few for a percent | demasiado pocas para un porcentaje | "too few for a percentage" |
+| `city_down`, made up | city down 9% | la ciudad, 9% menos | "the city, 9% less" |
+| `city_up`, made up | city up 9% | la ciudad, 9% más | "the city, 9% more" |
+| `city_level`, as it is | city level | la ciudad, al mismo nivel | "the city, at the same level" |
+
+### `ui.brief.waits`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | How long is the wait? | ¿Cuánto dura la espera? | "How long is the wait?" |
+| `intro`, as it is | Last 12 months, from 911 pickup to the first officer arriving. | Últimos 12 meses, desde que el 911 contesta hasta que llega el primer oficial. | "Last 12 months, from when 911 answers until the first officer arrives." |
+| `non_emergency`, as it is | Non-emergency, typical | No de emergencia, típica | "Not an emergency, typical" |
+| `emergency`, as it is | Emergency, typical | De emergencia, típica | "Emergency, typical" |
+| `minutes`, made up | 9 min | 9 min | "9 min" |
+| `call`, as it is | 1 call | 1 llamada | "1 call" |
+| `calls`, made up | 412 calls | 412 llamadas | "412 calls" |
+| `few`, as it is | Too few | Demasiado pocas | "Too few" |
+| `half`, as it is | Half within | La mitad en | "Half in" |
+| `three`, as it is | 3 in 4 within | 3 de cada 4 en | "3 out of 4 in" |
+| `nine`, as it is | 9 in 10 within | 9 de cada 10 en | "9 out of 10 in" |
+| `hours`, as it is | Typical wait by hour of the call | Espera típica según la hora de la llamada | "Typical wait time depending on the time of the call" |
+| `hours_alt`, as it is | Typical non-emergency wait by hour of the call. | Espera típica de las llamadas que no son de emergencia, según la hora de la llamada. | "Typical wait time for non-emergency calls, depending on the time of the call." |
+| `no_bar`, made up | No bar: under 50 timed calls | Sin barra: menos de 50 llamadas con una espera registrada | "No bar: fewer than 50 calls with a recorded wait" |
+
+### `ui.brief.ended`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | What people call about, and how it ends | De qué tratan las llamadas, y cómo terminan | "What the calls are about, and how they end" |
+| `intro`, as it is | Last 12 months. Share of calls that led to a written report. | Últimos 12 meses. Proporción de llamadas que terminaron en un reporte escrito. | "Last 12 months. Proportion of calls that resulted in a written report." |
+| `report`, as it is | Report written | Reporte escrito | "Written report" |
+| `no_report`, as it is | No report | Sin reporte | "No report" |
+| `cancelled`, as it is | Cancelled | Cancelada | "Cancelled" |
+| `calls`, made up | 412 calls | 412 llamadas | "412 calls" |
+| `officers`, as it is | Started by officers | Iniciadas por oficiales | "Initiated by officers" |
+| `smaller_one`, as it is | The one smaller kind | El único tipo más pequeño | "The only smaller type" |
+| `smaller`, made up | The 14 smaller kinds | Los 14 tipos más pequeños | "The 14 smallest types" |
+
+### `ui.brief.city`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `heading`, as it is | Compared with the city | Comparado con la ciudad | "Compared to the city" |
+| `city`, as it is | City | Ciudad | "City" |
+| `month`, made up | Calls against last October | Llamadas frente a octubre del año pasado | "Calls compared to October of last year" |
+| `year`, as it is | Calls, 12 months | Llamadas, 12 meses | "Calls, 12 months" |
+| `wait`, as it is | Typical wait | Espera típica | "Typical wait" |
+| `down`, made up | down 9% | 9% menos | "9% less" |
+| `up`, made up | up 9% | 9% más | "9% more" |
+| `level`, as it is | level | al mismo nivel | "at the same level" |
+| `few`, as it is | too few | demasiado pocas | "too few" |
+| `no_record`, as it is | no record | sin registros | "no records" |
+
+### `ui.brief.map`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `neighbor`, made up | The brief for zip 78216 | El resumen del código postal 78216 | "Summary of postal code 78216" |
+
+### `ui.brief.marks`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `other`, as it is | Not flagged | No marcado | "Not marked" |
+
+### `ui.brief.read`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `call`, as it is | A call is a request for police, not a confirmed crime. | Una llamada es una solicitud de policía, no un delito confirmado. | "A call is a request for police assistance, not a confirmed crime." |
+| `few`, as it is | "Too few to judge" means the zip averages fewer than 30 a month of that measure, so luck alone swings its counts a long way. It is called out only when a change is more than luck could explain. | "Demasiado pocos para evaluar" significa que el código postal tiene en promedio menos de 30 al mes de lo que se cuenta, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar. | ""Too few to assess" means that the postal code has, on average, fewer than 30 cases per month being counted, so chance alone significantly influences the numbers. It is only noted when a change is more than chance could explain." |
+| `usual`, as it is | "Usual range" is the lowest and highest of the 12 months before last month. Months are compared per day, and the range is shown for a month this long. | "Rango habitual" es el más bajo y el más alto de los 12 meses anteriores al mes pasado. Los meses se comparan por día, y el rango se muestra para un mes de esta duración. | ""Usual range" is the lowest and highest values from the 12 months prior to last month. Months are compared by day, and the range is shown for a month of that length." |
+| `unusual`, as it is | "Unusual" means outside that range two months running, by a wide margin both times. One month outside is called above or below its usual range, and is not flagged. | "Inusual" significa fuera de ese rango dos meses seguidos, por un margen amplio las dos veces. Un solo mes fuera se llama por encima o por debajo de su rango habitual, y no se marca. | ""Unusual" means outside that range two months in a row, by a wide margin both times. A single month outside is called above or below its usual range, and is not marked." |
+| `no_report`, as it is | "No report" is the city's NOR outcome: no official report was written for the call. | "Sin reporte" es el resultado NOR de la ciudad: no se escribió ningún reporte oficial sobre la llamada. | ""No report" is the city's NOR result: no official report was written about the call." |
+
+### `ui.brief.kinds`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `outside`, as it is | Outside their usual range | Fuera de su rango habitual | "Outside of its usual range" |
+| `inside`, as it is | Inside their usual range | Dentro de su rango habitual | "Within its usual range" |
+| `officers`, as it is | Started by officers | Iniciadas por oficiales | "Initiated by officers" |
+| `few`, as it is | Too few to judge | Demasiado pocos para evaluar | "Too few to evaluate" |
+| `officers_note`, as it is | Police mostly start these themselves: a traffic stop or a patrol past an address is logged as a call. They are judged the same way and listed apart. | La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o un patrullaje frente a un domicilio se registra como una llamada. Se evalúan de la misma manera y se listan aparte. | "The police initiate most of these on their own: a traffic stop or a patrol outside a residence is recorded as a call. They are evaluated in the same way and listed separately." |
+| `few_note`, as it is | These average fewer than 30 calls a month here. A kind that small is called out only when its change is more than luck could explain. They get a count and a usual range, and no label. | Estos tipos de llamada promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta. | "These types of calls average fewer than 30 calls per month here. Such a small number is only noted when its change is more than can be explained by chance. For each type, the number of calls and the usual range are given, without a label." |
+
+### `ui.look`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `label`, as it is | Look further | Para saber más | "To learn more" |
+| `who`, as it is | Who to ask | A quién preguntar | "Who to ask" |
+| `lookup`, as it is | Look up an address at the city | Buscar una dirección en el sitio de la ciudad | "Find an address on the city website" |
+| `city`, as it is | The city's own view | La vista de la propia ciudad | "The view of the city itself" |
+| `city_text`, as it is | The city's Police Response Dashboard draws on the same two files, and on arrest reports. | El tablero de datos Police Response Dashboard de la ciudad usa los mismos dos archivos de datos, y los reportes de arrestos. | "The city's Police Response Dashboard uses the same two data files, and arrest reports." |
+| `city_link`, as it is | Open the city's dashboard | Abrir el tablero de datos de la ciudad | "Open the city data dashboard" |
+| `ai`, as it is | For an AI assistant | Para un asistente de IA | "For an AI assistant" |
+
+### `ui.records`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `raw`, as it is | The same records as raw data | Los mismos registros como datos sin procesar | "The same records as raw data" |
+| `calls`, as it is | This opens the city's raw data, as text. The city's own table cannot be set to a month of calls. | Esto abre los datos sin procesar de la ciudad, como texto. La tabla de la propia ciudad no se puede ajustar a un mes de llamadas. | "This opens the raw city data as text. The city's own table cannot be adjusted to reflect a month's worth of calls." |
+
+### `small.count`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `none`, example: 78284, October 2026 | San Antonio police recorded no offenses here in October. | La policía de San Antonio no registró ningún delito aquí en octubre. | "San Antonio police did not record any crimes here in October." |
+| `one`, example: 78263, October 2026 | San Antonio police recorded one offense here in October. | La policía de San Antonio registró un delito aquí en octubre. | "San Antonio police recorded a crime here in October." |
+| `other`, example: 78288, October 2026 | San Antonio police recorded 3 offenses here in October. | La policía de San Antonio registró 3 delitos aquí en octubre. | "San Antonio police recorded 3 crimes here in October." |
+
+### `small.range`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `inside`, example: 78288, October 2026 | That is inside this zip's usual range of 1 to 9, but counts this small swing too much to judge. | Eso está dentro del rango habitual de este código postal, de 1 a 9, pero números tan pequeños varían demasiado para evaluar. | "That's within the usual range for this postal code, from 1 to 9, but such small numbers vary too much to assess." |
+| `above`, example: 78241, October 2026 | That is above this zip's usual range of 0 to 3, but counts this small swing too much to judge. | Eso está por encima del rango habitual de este código postal, de 0 a 3, pero números tan pequeños varían demasiado para evaluar. | "That's above the usual range for this postal code, from 0 to 3, but such small numbers vary too much to assess." |
+| `below`, example: 78288, July 2026 | That is below this zip's usual range of 2 to 9, but counts this small swing too much to judge. | Eso está por debajo del rango habitual de este código postal, de 2 a 9, pero números tan pequeños varían demasiado para evaluar. | "That's below the usual range for this postal code, from 2 to 9, but such small numbers vary too much to assess." |
+| `none`, example: 78279, October 2026 | This zip usually has none, but counts this small swing too much to judge. | Este código postal habitualmente no tiene ninguno, pero números tan pequeños varían demasiado para evaluar. | "This postal code usually doesn't have any, but numbers this small vary too much to evaluate." |
+
+### `small.swing`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `more_one`, example: 78264, September 2026 | Last September had 8, and one more report would read as a 13% jump. | En septiembre del año pasado hubo 8, y un reporte más se leería como un salto del 13%. | "In September of last year there were 8, and one more report would read as a jump of 13%." |
+| `more`, example: 78266, October 2026 | Last October had 6, and three more reports would read as a 50% jump. | En octubre del año pasado hubo 6, y tres reportes más se leerían como un salto del 50%. | "There were 6 in October of last year, and three more reports would read as a 50% jump." |
+| `fewer_one`, example: 78288, October 2026 | Last October had 4, and one fewer report would read as a 25% drop. | En octubre del año pasado hubo 4, y un reporte menos se leería como una caída del 25%. | "In October of last year there were 4, and one less report would be read as a 25% drop." |
+| `fewer`, example: 78264, October 2026 | Last October had 11, and six fewer reports would read as a 55% drop. | En octubre del año pasado hubo 11, y seis reportes menos se leerían como una caída del 55%. | "In October of last year there were 11, and six fewer reports would be interpreted as a 55% drop." |
+| `same`, example: 78264, August 2026 | Last August had the same number. | En agosto del año pasado hubo el mismo número. | "There was the same number in August of last year." |
+
+### `small.calls`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `only`, example: 78288, October 2026 | So crime here is called out only when a change is more than luck could explain. | Por eso esta página señala un cambio en los delitos de aquí solo cuando es más de lo que el azar podría explicar. | "That's why this page only points to a change in crime here when it's more than chance could explain." |
+| `inside`, example: 78288, October 2026 | Police calls are frequent enough to judge, and October's 96 were inside their usual range. | Las llamadas policiales son lo bastante frecuentes para evaluar, y en octubre hubo 96, dentro de su rango habitual. | "Police calls are frequent enough to be evaluated, and in October there were 96, within their usual range." |
+| `above`, example: 78234, October 2026 | Police calls are frequent enough to judge, and October's 62 were above their usual range of 25 to 55. | Las llamadas policiales son lo bastante frecuentes para evaluar, y en octubre hubo 62, por encima de su rango habitual de 25 a 55. | "Police calls are frequent enough to assess, and in October there were 62, above their usual range of 25 to 55." |
+| `below`, example: 78264, October 2026 | Police calls are frequent enough to judge, and October's 137 were below their usual range of 156 to 220. | Las llamadas policiales son lo bastante frecuentes para evaluar, y en octubre hubo 137, por debajo de su rango habitual de 156 a 220. | "Police calls are frequent enough to assess, and in October there were 137, below their usual range of 156 to 220." |
+| `high`, example: 78266, May 2026 | Police calls are frequent enough to judge, and May's 203 were unusually high, above their usual range of 99 to 157 for a second month. | Las llamadas policiales son lo bastante frecuentes para evaluar, y en mayo hubo 203, un número inusualmente alto, por encima de su rango habitual de 99 a 157 por segundo mes seguido. | "Police calls are frequent enough to assess, and in May there were 203, an unusually high number, above its usual range of 99 to 157 for the second month in a row." |
+| `low`, made up | Police calls are frequent enough to judge, and October's 137 were unusually low, below their usual range of 156 to 220 for a second month. | Las llamadas policiales son lo bastante frecuentes para evaluar, y en octubre hubo 137, un número inusualmente bajo, por debajo de su rango habitual de 156 a 220 por segundo mes seguido. | "Police calls are frequent enough to assess, and in October there were 137, an unusually low number, below its usual range of 156 to 220 for the second month in a row." |
+| `few`, example: 78284, October 2026 | Police calls here are too few to judge as well. | Las llamadas policiales aquí también son demasiado pocas para evaluar. | "Police calls here are also too few to assess." |
+
+### `places`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `78216`, example: 78216, October 2026 | 78216 holds the airport and a large mall, so its counts reflect visitors as much as residents. | En el código postal 78216 están el aeropuerto y un centro comercial grande, así que sus números reflejan tanto a visitantes como a residentes. | "The 78216 zip code includes the airport and a large shopping center, so its numbers reflect both visitors and residents." |
+
+### `look.lead`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `receipt`, example: 78758 | These figures show what changed. They cannot say why. Here is where to take the question. | Estas cifras muestran qué cambió. No pueden decir por qué. Aquí está adónde llevar la pregunta. | "These figures show what changed. They can't say why. Here's where to take the question." |
+| `brief`, example: 78758 | These figures show what was counted. They cannot say why. Here is where to take a question. | Estas cifras muestran qué se incluyó en el conteo. No pueden decir por qué. Aquí está adónde llevar una pregunta. | "These figures show what was included in the count. They can't say why. Here's where to direct a question." |
+
+### `look.who`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `one`, example: 78758 | 78758's records fall mostly in the South patrol area. Its SAFFE officers are police assigned to particular streets and neighborhoods. The city's address lookup names your council member and neighborhood association. | Los registros del código postal 78758 están en su mayoría en la zona de patrullaje Sur. Los oficiales SAFFE de esa zona son policías asignados a calles y vecindarios específicos. La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección. | "Records for zip code 78758 are mostly in the South patrol zone. SAFFE officers in that zone are police officers assigned to specific streets and neighborhoods. A city address search shows who the council member is and what the neighborhood association is for a given address." |
+| `two`, example: 78239 | 78239's records fall in the North and East patrol areas. Their SAFFE officers are police assigned to particular streets and neighborhoods. The city's address lookup names your council member and neighborhood association. | Los registros del código postal 78239 están en las zonas de patrullaje Norte y Este. Los oficiales SAFFE de esas zonas son policías asignados a calles y vecindarios específicos. La búsqueda de direcciones de la ciudad dice quién es el concejal y cuál es la asociación de vecinos de una dirección. | "Records for zip code 78239 are in the North and East patrol zones. SAFFE officers in those zones are police officers assigned to specific streets and neighborhoods. A city address search shows who the council member is and what the neighborhood association is for a given address." |
+| `none`, example: 78215 | The city's address lookup names the police substation, the council member and the neighborhood association for an address. | La búsqueda de direcciones de la ciudad dice cuál es la subestación de policía, quién es el concejal y cuál es la asociación de vecinos de una dirección. | "The city address search tells you which is the police substation, who the councilor is, and which is the residents' association for an address." |
+| `saffe`, made up | SAFFE officers, North substation | Oficiales SAFFE, subestación Norte | "SAFFE officers, North substation" |
+
+### `look.copy`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `receipt`, example: 78758 | Copy this receipt as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind. | Copie este comprobante como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta. | "Copy this receipt as text and paste it into any assistant, then ask your own question. The numbers are accompanied by the rule and what to keep in mind." |
+| `brief`, example: 78758 | Copy this brief as plain text and paste it into any assistant, then ask your own question. The numbers travel with the rule and with what to keep in mind. | Copie este resumen como texto y péguelo en cualquier asistente, luego haga su propia pregunta. Los números van acompañados de la regla y de lo que hay que tener en cuenta. | "Copy this summary as text and paste it into any assistant, then ask your own question. The numbers are accompanied by the rule and what to keep in mind." |
+
 ## Reworked after reading back
 
 A sentence that did not come back meaning the same thing was changed. What was tried is kept here, with what it read back as.
@@ -577,3 +1326,36 @@ A sentence that did not come back meaning the same thing was changed. What was t
 | `ui.front.box_all_text` | El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista, cada uno con un enlace a los registros de la ciudad. | "The October number for each postal code, its usual range, and its rating are all in one list, each with a link to the city records." | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista, cada uno con un enlace a los registros de la ciudad. |
 | `ui.front.pick` | Elija un código postal para ver su resumen completo. | "Choose a postal code to see your full summary." | Elija un código postal para ver el resumen completo. |
 | `ui.front.source` | Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de EE. UU. Independiente, sin afiliación con la Ciudad de San Antonio. | "This is not a ranking. Source: SAPD Offenses, Open Data SA, CC BY. Map shapes: Independent U.S. Census Bureau, no affiliation with the City of San Antonio." | Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de los Estados Unidos. Independiente, sin afiliación con la Ciudad de San Antonio. |
+| `brief.crime.below_again` | Los delitos reportados fueron bajos: 430 delitos, por debajo del rango habitual de 438 a 530. En septiembre también estuvieron por debajo. Para contar como inusuales, los dos meses deben estar muy fuera del rango. | "Reported crime was low: 430 crimes, below the usual range of 438 to 530. September was also below average. To be considered unusual, both months must be significantly outside the normal range." | Los delitos reportados fueron bajos: 430 delitos, por debajo del rango habitual de 438 a 530. En septiembre también estuvieron por debajo del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango. |
+| `brief.crime.above_again` | Los delitos reportados fueron altos: 354 delitos, por encima del rango habitual de 214 a 311. En septiembre también estuvieron por encima. Para contar como inusuales, los dos meses deben estar muy fuera del rango. | "Reported crimes were high: 354 crimes, above the usual range of 214 to 311. September was also above average. To be considered unusual, both months must be significantly outside the normal range." | Los delitos reportados fueron altos: 354 delitos, por encima del rango habitual de 214 a 311. En septiembre también estuvieron por encima del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango. |
+| `brief.calls.below_again` | Las llamadas policiales fueron bajas: 3,987, por debajo del rango habitual de 4,040 a 4,665. En septiembre también estuvieron por debajo. Para contar como inusuales, los dos meses deben estar muy fuera del rango. | "Police calls were low: 3,987, below the usual range of 4,040 to 4,665. They were also lower in September. To be considered unusual, both months must be significantly outside the normal range." | Las llamadas policiales fueron bajas: 3,987, por debajo del rango habitual de 4,040 a 4,665. En septiembre también estuvieron por debajo del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango. |
+| `brief.calls.above_again` | Las llamadas policiales fueron altas: 2,334, por encima del rango habitual de 1,932 a 2,326. En julio también estuvieron por encima. Para contar como inusuales, los dos meses deben estar muy fuera del rango. | "Police calls were high: 2,334, above the usual range of 1,932 to 2,326. July's calls were also above average. To be considered unusual, both months must be significantly outside the normal range." | Las llamadas policiales fueron altas: 2,334, por encima del rango habitual de 1,932 a 2,326. En julio también estuvieron por encima del rango. Para contar como inusuales, los dos meses deben estar muy fuera del rango. |
+| `brief.calls.below_again_too` | Las llamadas policiales también fueron bajas: 264, por debajo del rango habitual de 291 a 427. En diciembre también estuvieron por debajo, y se aplica la misma prueba. | "Police calls were also low: 264, below the usual range of 291 to 427. They were also lower in December, and the same test applies." | Las llamadas policiales también fueron bajas: 264, por debajo del rango habitual de 291 a 427. En diciembre también estuvieron por debajo del rango, y se aplica la misma prueba. |
+| `brief.calls.below_again_same` | Las llamadas policiales fueron bajas: 289, por debajo del rango habitual de 310 a 398. En septiembre también estuvieron por debajo, y se aplica la misma prueba. | "Police calls were low: 289, below the usual range of 310 to 398. In September they were also lower, and the same test applies." | Las llamadas policiales fueron bajas: 289, por debajo del rango habitual de 310 a 398. En septiembre también estuvieron por debajo del rango, y se aplica la misma prueba. |
+| `brief.hours.two` | Dos horas tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11. | "Two hours is enough time for calls to be evaluated. Calls made around 1 p.m. had a typical wait time of 55 minutes, and those made around 4 p.m., 11 minutes." | Dos horas del día tienen suficientes llamadas para evaluar. Las llamadas hechas alrededor de la 1 p.m. tuvieron una espera típica de 55 minutos, y las hechas alrededor de las 4 p.m., de 11. |
+| `brief.hours.none` | Ninguna hora del día tiene las 50 llamadas con espera registrada que se necesitan para dar una espera típica. | "No time of day has the 50 recorded calls on hold needed to provide a typical wait time." | Ninguna hora del día tiene las 50 llamadas con una espera registrada que se necesitan para dar una espera típica. |
+| `brief.hours.few.other` | Las otras cuatro horas tienen menos de 50 llamadas con espera registrada cada una, demasiado pocas para dar una espera típica. | "The other four hours each have fewer than 50 recorded calls with waiting time, too few to give a typical waiting time." | Cada una de las otras cuatro horas tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica. |
+| `brief.text.waits` | Esperas en los últimos 12 meses, llamadas que no son de emergencia: la mitad en 17 minutos o menos, 3 de cada 4 en 31 o menos, 9 de cada 10 en 68 o menos, de 2,310 llamadas con espera registrada. | "Waiting times in the last 12 months, non-emergency calls: half in 17 minutes or less, 3 out of 4 in 31 or less, 9 out of 10 in 68 or less, out of 2,310 recorded waiting calls." | Esperas en los últimos 12 meses, llamadas que no son de emergencia: la mitad en 17 minutos o menos, 3 de cada 4 en 31 o menos, 9 de cada 10 en 68 o menos, de 2,310 llamadas con una espera registrada. |
+| `brief.text.emergency` | Llamadas de emergencia: una espera típica de 9 minutos, de 2,310 llamadas con espera registrada. | "Emergency calls: a typical wait of 9 minutes, out of 2,310 recorded calls with wait times." | Llamadas de emergencia: una espera típica de 9 minutos, de 2,310 llamadas con una espera registrada. |
+| `ui.brief.waits.no_bar` | Sin barra: menos de 50 llamadas con espera registrada | "No bar: fewer than 50 recorded calls on hold" | Sin barra: menos de 50 llamadas con una espera registrada |
+| `brief.ended.smaller.none` | Aquí cada tipo de llamada tiene 50 llamadas o más, así que cada uno tiene su propia fila. | "Here, each type of call has 50 calls or more, so each one has its own queue." | Aquí cada tipo de llamada tiene 50 llamadas o más, así que cada uno tiene su propia fila en la tabla. |
+| `brief.reported.caption` | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras negras son septiembre y octubre. | "Crimes per day, month by month. The dotted lines indicate the usual, lowest, and highest ranges for the 12 months prior to September. The two black bars represent September and October." | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras negras son septiembre y octubre. |
+| `brief.reported.caption_high` | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras rojas son septiembre y octubre. | "Crimes per day, month by month. The dotted lines indicate the usual, lowest, and highest ranges for the 12 months prior to September. The two red bars represent September and October." | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras rojas son septiembre y octubre. |
+| `brief.reported.caption_low` | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, el más bajo y el más alto de los 12 meses anteriores a septiembre. Las dos barras azul marino son septiembre y octubre. | "Crimes per day, month by month. The dotted lines indicate the usual, lowest, and highest ranges for the 12 months prior to September. The two navy blue bars represent September and October." | Delitos por día, mes a mes. Las líneas punteadas indican el rango habitual, que va del mes más bajo al más alto de los 12 meses anteriores a septiembre. Las dos barras azul marino son septiembre y octubre. |
+| `brief.types.note` | Un cambio se da como porcentaje a partir de 30 delitos el año anterior. Con menos, unos pocos reportes lo moverían mucho, así que se da el número de ese año. | "Changes are reported as a percentage based on a number of crimes exceeding 30 in the previous year. With fewer crimes, a few reports would significantly alter the figure, so the number for that year is used." | Un cambio se da como porcentaje cuando hubo 30 delitos o más el año anterior. Con menos, unos pocos reportes lo moverían mucho, así que se da el número de ese año. |
+| `brief.records.one` | Abrir este registro en el sitio de la ciudad | "Open this registration on the city website" | Abrir 1 registro en el sitio de la ciudad |
+| `brief.records.one` | Abrir este único registro en el sitio de la ciudad | "Open this single registration on the city website" | Abrir 1 registro en el sitio de la ciudad |
+| `brief.read.waits` | Las esperas abarcan el 59% de las llamadas que tienen una llegada registrada. "Típica" significa la mediana. | "Waiting accounts for 59% of calls with a recorded arrival. "Typical" means the median." | Las esperas se calculan con el 59% de las llamadas, las que tienen una llegada registrada. "Típica" significa la mediana. |
+| `brief.read.covers.outside` | Estas son solo cifras de la policía de San Antonio. Parte del código postal 78216 es terreno fuera de toda ciudad, que la policía de San Antonio no cubre, así que nada de lo que pasa allí entra en el conteo. | "These are just the San Antonio Police Department's figures. Part of the 78216 zip code is outside the city limits, which the San Antonio Police Department doesn't cover, so nothing that happens there is included in the count." | Estas son solo cifras de la policía de San Antonio. Parte del código postal 78216 es terreno que no pertenece a ninguna ciudad, que la policía de San Antonio no cubre, así que nada de lo que pasa allí entra en el conteo. |
+| `brief.map.rest.outside` | El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es terreno fuera de toda ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. | "The zip code 78213 appears in black where it is within San Antonio, about 70% of its area. The shaded portion is land outside the city limits. Areas outside these areas are not included in the count on this page. The inset shows the entire city." | El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es terreno que no pertenece a ninguna ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. |
+| `brief.map.rest.and_outside` | El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, y terreno fuera de toda ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. | "The 78213 zip code appears in black where it lies within San Antonio, covering approximately 70% of its area. The striped portion includes Castle Hills and Balcones Heights, as well as land outside the city limits. Areas within these areas are not included in the count on this page. The inset shows the entire city." | El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, y terreno que no pertenece a ninguna ciudad. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad. |
+| `ui.brief.city.no_record` | sin registro | "without registration" | sin registros |
+| `ui.brief.read.few` | "Demasiado pocos para evaluar" significa que el código postal promedia menos de 30 al mes en esa medida, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar. | ""Too few to evaluate" means that the zip code averages fewer than 30 changes per month in that metric, so chance alone significantly influences its numbers. It is only noted when a change is more than chance could explain." | "Demasiado pocos para evaluar" significa que el código postal tiene en promedio menos de 30 al mes de lo que se cuenta, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar. |
+| `ui.brief.read.few` | "Demasiado pocos para evaluar" significa que, en esa medida, el promedio del código postal es de menos de 30 al mes, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar. | ""Too few to evaluate" means that, by that measure, the average change per zip code is less than 30 per month, so chance alone significantly influences the numbers. It is only noted when a change is more than chance could explain." | "Demasiado pocos para evaluar" significa que el código postal tiene en promedio menos de 30 al mes de lo que se cuenta, así que el azar por sí solo mueve mucho sus números. Se señala solo cuando un cambio es más de lo que el azar podría explicar. |
+| `ui.brief.kinds.officers_note` | La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o una ronda de patrulla por una dirección se registra como una llamada. Se evalúan de la misma manera y se listan aparte. | "Police initiate most of these on their own: a traffic stop or a patrol round in a given direction is recorded as a call. They are evaluated in the same way and listed separately." | La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o un patrullaje frente a un domicilio se registra como una llamada. Se evalúan de la misma manera y se listan aparte. |
+| `ui.brief.kinds.few_note` | Estos promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Reciben un número y un rango habitual, y ninguna etiqueta. | "These callers average fewer than 30 calls per month here. Such a small number is only flagged when its change is more than can be explained by chance. They receive a typical number and range, and no label." | Estos tipos de llamada promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta. |
+| `small.calls.only` | Por eso aquí los delitos se señalan solo cuando un cambio es más de lo que el azar podría explicar. | "That's why crimes are only reported here when a change is more than chance could explain." | Por eso esta página señala un cambio en los delitos de aquí solo cuando es más de lo que el azar podría explicar. |
+| `ui.look.city_link` | Abrir el tablero de la ciudad | "Open the city board" | Abrir el tablero de datos de la ciudad |
+| `ui.brief.waits.hours` | Espera típica por hora de la llamada | "Typical hourly call wait time" | Espera típica según la hora de la llamada |
+| `ui.brief.ended.heading` | Por qué llama la gente, y cómo termina | "Why do people call, and how does it end?" | De qué tratan las llamadas, y cómo terminan |
+| `brief.text.title` | Resumen de SA Zips · código postal 78216 · octubre de 2026 | "Summary of SA Zips · Zip Code 78216 · October 2026" | SA Zips · resumen del código postal 78216 · octubre de 2026 |

@@ -307,6 +307,11 @@ some_flat = "Of the {count} hours with enough calls to judge, calls placed aroun
 two = "Two hours have enough calls to judge. Calls placed around {slowest} waited a typical {minutes} minutes, and around {other} {low}."
 one = "Only calls placed around {slowest} have enough timed calls to judge. They waited a typical {minutes} minutes."
 none = "No hour of the day has the {line} timed calls it takes to give a typical wait."
+# An hour of the day as these sentences say it: "Calls placed around 1 pm". English says an hour in a sentence as a
+# chart's axis writes it (`hours.names`). Spanish does not: an hour takes its article in a sentence, "alrededor de
+# la 1 p.m.", and none on an axis.
+said = ["12 am", "1 am", "2 am", "3 am", "4 am", "5 am", "6 am", "7 am", "8 am", "9 am", "10 am", "11 am",
+        "12 pm", "1 pm", "2 pm", "3 pm", "4 pm", "5 pm", "6 pm", "7 pm", "8 pm", "9 pm", "10 pm", "11 pm"]
 
 # What the chart leaves blank, and why.
 [brief.hours.few]
