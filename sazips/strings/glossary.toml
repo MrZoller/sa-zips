@@ -362,12 +362,12 @@ use = "Llamadas policiales en octubre: 1. Rango habitual de 0 a 3. Demasiado poc
 open = true
 en = "What drove it: the heading over a receipt's month by type of offense"
 term = "What drove it"
-es = "Qué lo movió"
-use = "Qué lo movió"
-differs = "\"Qué lo movió\" is what moved it, the site's own verb for a count: luck \"mueve\" a small one. \"De dónde vino el cambio\" is where the change came from, which is longer and plainer. \"Qué lo impulsó\" is what pushed it, and is nearer to a cause than the list under it can show."
-[[choice.other]]
 es = "De dónde vino el cambio"
 use = "De dónde vino el cambio"
+differs = "\"De dónde vino el cambio\" is where the change came from, and came back as that. \"Qué lo movió\" is what moved it, the site's own verb for a count, and came back as \"What moved him\": alone, \"lo\" is also a man. \"Qué lo impulsó\" is what pushed it, came back as \"What prompted him\", and is nearer to a cause than the list under it can show."
+[[choice.other]]
+es = "Qué lo movió"
+use = "Qué lo movió"
 [[choice.other]]
 es = "Qué lo impulsó"
 use = "Qué lo impulsó"
@@ -1237,8 +1237,8 @@ note = "Added with the receipts' sentences. Each is said one way wherever a sent
 
 [[group.term]]
 en = "What drove it"
-es = "Qué lo movió"
-gloss = "What moved it"
+es = "De dónde vino el cambio"
+gloss = "Where the change came from"
 
 [[group.term]]
 en = "Finding, as a label"

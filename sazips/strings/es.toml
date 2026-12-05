@@ -883,8 +883,8 @@ lowest = "También son los dos meses más bajos de este código postal desde que
 highest = "También son los dos meses más altos de este código postal desde que comienzan los registros de la ciudad, en {first}."
 
 [receipt.why.small]
-low = "Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."
-high = "Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."
+low = "Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."
+high = "Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."
 
 # "What drove it". The month does not open the label: "Por tipo de delito en octubre".
 [receipt.types]
@@ -980,8 +980,8 @@ one = "1 llamada"
 other = "{count} llamadas"
 
 [receipt.calls.small]
-low = "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."
-high = "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."
+low = "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."
+high = "Este código postal promedia menos de 30 llamadas al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."
 
 [receipt.calls.kinds]
 label = "Por tipo de llamada en {month}"
@@ -989,8 +989,8 @@ none = "Ningún tipo de llamada promedia 30 al mes en este código postal, y nin
 listed = "Se listan los tipos que promedian 30 o más al mes aquí. Un tipo más pequeño se lista solo cuando su cambio es más de lo que el azar podría explicar."
 
 [receipt.calls.kinds.most]
-low = "La mayor parte de la baja está en un tipo de llamada: {kind}."
-high = "La mayor parte del aumento está en un tipo de llamada: {kind}."
+low = "La mayor parte de la baja está en un solo tipo de llamada: {kind}."
+high = "La mayor parte del aumento está en un solo tipo de llamada: {kind}."
 low_none = "Ningún tipo de llamada representa por sí solo la mayor parte de la baja."
 high_none = "Ningún tipo de llamada representa por sí solo la mayor parte del aumento."
 officers = "La policía inicia la mayoría de las llamadas de ese tipo por su cuenta."
@@ -1003,11 +1003,11 @@ officers = "Las llamadas que la policía inicia por su cuenta también entran en
 credit = "SAPD Calls for Service, Open Data SA, Ciudad de San Antonio. Licencia CC BY. {records}"
 
 [receipt.calls.mind]
-low = "Menos llamadas pueden significar que pasan menos cosas, que menos gente llama, o que la policía hace menos detenciones y patrullajes. Estas cifras no pueden decir cuál."
-high = "Más llamadas pueden significar que pasan más cosas, que más gente llama, o que la policía hace más detenciones y patrullajes. Estas cifras no pueden decir cuál."
+low = "Menos llamadas pueden significar que pasan menos cosas, que menos gente llama, o que la policía hace menos detenciones de tránsito y patrullajes. Estas cifras no pueden decir cuál."
+high = "Más llamadas pueden significar que pasan más cosas, que más gente llama, o que la policía hace más detenciones de tránsito y patrullajes. Estas cifras no pueden decir cuál."
 
 [receipt.calls.text]
-title = "SA Zips · comprobante de llamadas policiales · código postal {zip} · {month}"
+title = "SA Zips · comprobante · llamadas policiales · código postal {zip} · {month}"
 months = "Los 12 meses anteriores, en llamadas por día: {items}."
 types = "Por tipo en {month}: {items}."
 officers = "Iniciadas por oficiales: {items}."
@@ -1026,10 +1026,10 @@ highest = "También son los dos meses más altos de la ciudad desde que comienza
 
 [receipt.city.report_mail]
 subject = "Un problema con un comprobante: toda la ciudad, {month}"
-zip = "Para: toda la ciudad"
+zip = "Sobre: toda la ciudad"
 
 [receipt.city.text]
-title = "SA Zips · comprobante de toda la ciudad · {month}"
+title = "SA Zips · comprobante · toda la ciudad · {month}"
 rule = "La regla: el total de la ciudad es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000."
 ranking = "Esto no es un ranking. La ciudad se compara solo con su propio pasado."
 
@@ -1058,8 +1058,8 @@ highest = "También son los dos meses más altos para este tipo de llamada aquí
 first = "No hay ninguna llamada de este tipo registrada aquí antes de {month}."
 
 [receipt.kind.why.small]
-low = "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."
-high = "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."
+low = "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."
+high = "Este tipo de llamada promedia menos de 30 al mes aquí, y con números así el azar por sí solo mueve mucho el conteo. Por eso el conteo de cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."
 
 # {city} is the city's own name for the kind, in English, as its file has it.
 [receipt.kind.counted]
@@ -1076,12 +1076,12 @@ low = "Menos llamadas de estas pueden significar que los oficiales hacen menos d
 high = "Más llamadas de estas pueden significar que los oficiales hacen más de este trabajo, o que la ciudad clasifica más de ese trabajo como este tipo. Estas cifras no pueden decir cuál."
 
 [receipt.kind.text]
-title = "SA Zips · comprobante de llamadas policiales · {kind} · código postal {zip} · {month}"
+title = "SA Zips · comprobante · llamadas policiales · {kind} · código postal {zip} · {month}"
 rule = "La regla: un tipo de llamada en un código postal es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un tipo que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000."
 
 # The receipt as plain text.
 [receipt.text]
-title = "SA Zips · comprobante del código postal {zip} · {month}"
+title = "SA Zips · comprobante · código postal {zip} · {month}"
 status = "Lectura: {status}."
 rule = "La regla: un código postal es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un código postal, o un tipo dentro de él, que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000."
 months = "Los 12 meses anteriores, en delitos por día: {items}."
@@ -1105,7 +1105,7 @@ share = "Compartir este comprobante"
 print = "Imprimir este comprobante"
 numbers = "Los números"
 why = "Por qué se marcó"
-drove = "Qué lo movió"
+drove = "De dónde vino el cambio"
 counted = "Qué se incluyó en el conteo"
 source = "Fuente"
 dataset = "Acerca de este conjunto de datos"
@@ -1164,6 +1164,16 @@ copied = "Copiado"
 "ui.brief.waits.hours" = ["Espera típica por hora de la llamada"]
 "ui.brief.ended.heading" = ["Por qué llama la gente, y cómo termina"]
 "brief.text.title" = ["Resumen de SA Zips · código postal 78216 · octubre de 2026"]
+"ui.receipt.drove" = ["Qué lo movió",
+    "Qué movió el número"]
+"receipt.why.small.low" = ["Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más bajo de lo que el azar podría explicar: menos de 1 vez en 1,000."]
+"receipt.why.small.high" = ["Este código postal promedia menos de 30 delitos al mes, y con números así el azar por sí solo mueve mucho el conteo. Por eso cada mes también tuvo que ser más alto de lo que el azar podría explicar: menos de 1 vez en 1,000."]
+"receipt.calls.kinds.most.low" = ["La mayor parte de la baja está en un tipo de llamada: disturbio.",
+    "La mayor parte de la disminución está en un tipo de llamada: disturbio."]
+"receipt.calls.mind.low" = ["Menos llamadas pueden significar que pasan menos cosas, que menos gente llama, o que la policía hace menos detenciones y patrullajes. Estas cifras no pueden decir cuál."]
+"receipt.calls.mind.high" = ["Más llamadas pueden significar que pasan más cosas, que más gente llama, o que la policía hace más detenciones y patrullajes. Estas cifras no pueden decir cuál."]
+"receipt.city.report_mail.zip" = ["Para: toda la ciudad"]
+"receipt.text.title" = ["SA Zips · comprobante del código postal 78216 · octubre de 2026"]
 
 
 # Types of offense. `said` is the name inside a sentence, where it is not the label in lower case: an offense that can
