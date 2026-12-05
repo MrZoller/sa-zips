@@ -274,11 +274,8 @@ class ThePullRequestsCopy(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run()
 
-    def test_the_repositorys_own_copy_holds_nothing_the_glossary_and_the_names_do_not_say(self):
-        from sazips import names
-        held = readback.load(glossary.READINGS)
-        texts = set(glossary.spanish(glossary.load())) | set(names.spanish_texts(names.load()))
-        self.assertEqual(sorted(set(held) - texts)[:5], [])
+    # That the repository's own copy holds nothing the Spanish does not say is held in tests/test_spanish.py, which has
+    # the site's sentences filled already: filling them takes seconds.
 
 
 class TheCheck(unittest.TestCase):

@@ -110,7 +110,7 @@ class Words:
         """ "September 2026", or "Sep 2026" for an axis."""
         year, number = months.split(month)
         name = self.raw("months.short.names" if short else "months.names")[number - 1]
-        return self.raw("dates.month").format(month=name, year=year)
+        return self.raw("dates.month_short" if short else "dates.month").format(month=name, year=year)
 
     def days(self, first: str, last: str) -> str:
         """A run of days between two months, first day to last: "September 1 to October 31, 2026"."""
@@ -122,8 +122,12 @@ class Words:
         return self.raw("dates.span").format(first=self.day(f"{first}-01"), last=self.day(f"{last}-{months.days_in(last):02d}"))
 
     def offense(self, city_name: str) -> dict:
-        """The site's plain name for one of the city's offense groups, as a label and inside a sentence."""
-        return self.raw("names.offenses").get(city_name, {"label": city_name, "said": city_name})
+        """The site's plain name for one of the city's offense groups, as a label and inside a sentence. A name with
+        no form of its own for a sentence is said as its label with a small first letter, as a kind of call is."""
+        named = self.raw("names.offenses").get(city_name)
+        if named is None:
+            return {"label": city_name, "said": city_name}
+        return {"said": named["label"][0].lower() + named["label"][1:], **named}
 
     def call(self, city_name: str) -> dict:
         """The site's plain name for one of the city's kinds of call, as a label and inside a sentence."""
@@ -241,8 +245,9 @@ def card_receipt(words: Words, zip_code: str | None, v: rules.Verdict, calls: bo
 
 
 def card_front(words: Words, month: str, headline: str) -> Line:
-    """The title of a front page's card: the month, then the page's own headline."""
-    return words.line("card.title.front", month=words.month_year(month), headline=headline)
+    """The title of a front page's card: the month, then the page's own headline. The month opens the title, so
+    it takes a capital in a language that writes its months small."""
+    return words.line("card.title.front", month=capital(words.month_year(month)), headline=headline)
 
 
 def card_picture(words: Words) -> str:

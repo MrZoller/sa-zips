@@ -1,0 +1,509 @@
+"""The site's sentences in Spanish: the file that holds them a part at a time, how each is filled to be read back, the
+page that lists them, and the rules the sentences themselves hold to."""
+
+import contextlib
+import copy
+import io
+import json
+import os
+import re
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from sazips import glossary, names, readback, sentences, spanish
+
+REPO = Path(__file__).parent.parent
+
+ENGLISH = """
+[numbers]
+words = ["zero", "one", "two"]
+
+[front.headline]
+all = "All {judged} zip codes had a normal {month}."
+one = "One didn't."
+
+[ui.site]
+name = "SA Zips"
+
+[brief.crime]
+inside = "Reported crime was normal."
+
+[names.offenses]
+"Robbery" = { label = "Robbery", said = "robbery" }
+"""
+SPANISH = """
+approved = true
+approved_on = "2026-12-05"
+
+[[part]]
+name = "The front page"
+holds = ["numbers.", "front.", "ui.site."]
+open = true
+
+[brief.kinds.counted]
+one = "{count} llamada sobre {name}"
+many = "{count} llamadas sobre {name}"
+
+[readback]
+change = "Hubo {count}, {change}{city}."
+fraction = "{Fraction} terminaron."
+usual = "Hubo {count}, {usual}."
+area = "Está en la {area}."
+
+[numbers]
+words = ["cero", "uno", "dos"]
+
+[front.headline]
+all = "Todos los {judged} códigos postales tuvieron un {month} normal."
+one = "Uno no."
+
+[ui.site]
+name = "SA Zips"
+
+[names.offenses]
+"Robbery" = { label = "Robo con violencia" }
+"""
+FOUND = None        # the real file's sentences, as the site last said them: worked out once, because it takes seconds
+
+
+def setUpModule():
+    global FOUND
+    FOUND = spanish.examples(spanish.load(), spanish.toml(spanish.ENGLISH))
+
+
+def load(test, spanish_text=SPANISH, english_text=ENGLISH):
+    folder = tempfile.TemporaryDirectory()
+    test.addCleanup(folder.cleanup)
+    ours, theirs = Path(folder.name) / "es.toml", Path(folder.name) / "en.toml"
+    ours.write_text(spanish_text, encoding="utf-8")
+    theirs.write_text(english_text, encoding="utf-8")
+    return spanish.load(ours, theirs)
+
+
+def real():
+    return spanish.load(), spanish.toml(spanish.ENGLISH)
+
+
+def every():
+    return spanish.texts(*real(), FOUND)
+
+
+def of(key, texts=None):
+    return [text for text in (texts or every()) if text.key == key]
+
+
+class AFileThatIsNotTheSentences(unittest.TestCase):
+    def test_a_part_holds_every_string_of_its_tables_and_no_other(self):
+        self.assertEqual(spanish.held(load(self)), ("numbers.", "front.", "ui.site."))
+        for wrong in (SPANISH.replace('one = "Uno no."\n', ""),                                              # a string is missing
+                      SPANISH.replace('one = "Uno no."', 'one = "Uno no."\nmore = "Dos no."'),               # one the English file lacks
+                      SPANISH + '\n[brief.crime]\ninside = "Los delitos reportados fueron normales."\n',     # one no part holds
+                      SPANISH.replace('[ui.site]\nname = "SA Zips"\n', "")):                                 # a whole table is missing
+            with self.assertRaises(ValueError, msg=wrong[-120:]):
+                load(self, wrong)
+
+    def test_a_string_has_the_english_strings_fields_and_its_shape(self):
+        for wrong in (SPANISH.replace("un {month} normal", "un mes normal"),                                 # a field is dropped
+                      SPANISH.replace("un {month} normal", "un {month} normal de {year}"),                   # one is added
+                      SPANISH.replace('["cero", "uno", "dos"]', '["cero", "uno"]'),                          # a list is shorter
+                      SPANISH.replace('["cero", "uno", "dos"]', '"cero, uno, dos"'),                         # a list is one string
+                      SPANISH.replace('one = "Uno no."', 'one = ["Uno no."]'),                               # a string is a list
+                      SPANISH.replace('one = "Uno no."', 'one = " "')):                                      # a string is blank
+            with self.assertRaises(ValueError, msg=wrong[-120:]):
+                load(self, wrong)
+
+    def test_a_part_names_itself_and_its_tables(self):
+        for wrong in (SPANISH.replace('name = "The front page"\n', ""),
+                      SPANISH.replace('holds = ["numbers.", "front.", "ui.site."]\n', ""),
+                      SPANISH.replace('"front."', '"front"'),                                                 # a table is named to its dot
+                      SPANISH.replace('"front."', '"front.", "front.headline."'),                            # a table held twice
+                      SPANISH.replace('"ui.site."', '"ui.site.", "nothing."'),                               # the English file has nothing there
+                      SPANISH.replace('[[part]]\nname = "The front page"\nholds = ["numbers.", "front.", "ui.site."]\nopen = true\n', 'part = "the front page"\n'),
+                      SPANISH.replace('[[part]]\nname = "The front page"\nholds = ["numbers.", "front.", "ui.site."]\nopen = true\n', 'part = ["the front page"]\n')):
+            with self.assertRaises(ValueError, msg=wrong[:200]):
+                load(self, wrong)
+
+    def test_the_names_are_no_parts(self):
+        """They are read, held and approved another way (sazips.names), so a part that named them would hold them twice."""
+        for apart in ("names.", "names.offenses.", "readback.", "brief.kinds.counted."):
+            with self.assertRaisesRegex(ValueError, "a part needs a name and the tables it holds"):
+                load(self, SPANISH.replace('"ui.site."', f'"ui.site.", "{apart}"'))
+
+    def test_a_part_is_open_or_gives_the_day_it_was_approved(self):
+        self.assertEqual(spanish.still_open(load(self)), ["The front page"])
+        approved = load(self, SPANISH.replace("open = true", 'approved_on = "2026-12-06"'))
+        self.assertEqual(spanish.still_open(approved), [])
+        for wrong in (SPANISH.replace("open = true\n", ""),                                                  # neither
+                      SPANISH.replace("open = true", 'open = true\napproved_on = "2026-12-06"'),             # both
+                      SPANISH.replace("open = true", "open = false"),
+                      SPANISH.replace("open = true", 'approved_on = "December 6"')):
+            with self.assertRaises(ValueError, msg=wrong[:200]):
+                load(self, wrong)
+
+    def test_the_sentences_a_part_is_read_back_in_are_there(self):
+        for wrong in (SPANISH.replace('usual = "Hubo {count}, {usual}."\n', ""),
+                      SPANISH.replace("Hubo {count}, {change}{city}.", "Hubo {count}, {change}."),
+                      SPANISH.replace('area = "Está en la {area}."', 'area = "Está en la zona."')):
+            with self.assertRaises(ValueError, msg=wrong[:200]):
+                load(self, wrong)
+
+    def test_what_was_tried_is_spanish_texts_under_a_string_some_part_holds(self):
+        tried = load(self, SPANISH + '\n[tried]\n"front.headline.one" = ["Uno no lo tuvo."]\n"numbers.words[1]" = ["un"]\n')
+        self.assertEqual(spanish.tried(tried), [("front.headline.one", "Uno no lo tuvo."), ("numbers.words[1]", "un")])
+        for wrong in ('"front.headline.one" = "Uno no lo tuvo."', '"front.headline.one" = []', '"front.headline.one" = [""]', '"brief.crime.inside" = ["x"]'):
+            with self.assertRaises(ValueError, msg=wrong):
+                load(self, SPANISH + f"\n[tried]\n{wrong}\n")
+        with self.assertRaises(ValueError):
+            load(self, SPANISH.replace("[[part]]", 'tried = "Uno no lo tuvo."\n\n[[part]]'))            # not a table at all
+
+    def test_a_file_with_no_part_holds_only_the_names(self):
+        names_only = SPANISH.split("[[part]]")[0] + "[brief.kinds.counted]" + SPANISH.split("[brief.kinds.counted]")[1].split("[readback]")[0] \
+            + "[names.offenses]" + SPANISH.split("[names.offenses]")[1]
+        self.assertEqual(spanish.held(load(self, names_only)), ())
+        with self.assertRaises(ValueError):
+            load(self, names_only + '\n[front.headline]\none = "Uno no."\n')
+
+
+class TheSpanishWordsOverTheEnglish(unittest.TestCase):
+    def test_a_string_the_file_holds_is_spanish_and_one_it_does_not_is_marked(self):
+        es, en = real()
+        w = spanish.words(es, en)
+        self.assertEqual(w.raw("front.headline.one"), es["front"]["headline"]["one"])
+        borrowed = w.raw("brief.crime.inside")                  # the brief is another part, not written yet
+        self.assertEqual(borrowed, spanish.OPEN + en["brief"]["crime"]["inside"] + spanish.CLOSE)
+        self.assertFalse(spanish.whole(borrowed))
+        self.assertTrue(spanish.whole(w.raw("front.headline.one")))
+        self.assertEqual(w.raw("brief.kinds.counted.many"), es["brief"]["kinds"]["counted"]["many"])
+        self.assertEqual(w.raw("ui.receipt.title_city"), spanish.OPEN + en["ui"]["receipt"]["title_city"] + spanish.CLOSE)
+
+    def test_every_string_of_a_borrowed_table_or_list_is_marked(self):
+        mark = lambda text: spanish.OPEN + text + spanish.CLOSE
+        self.assertEqual(spanish.borrowed({"a": "one", "b": ["two", "three"], "c": {"d": "four", "plural": True}}),
+                         {"a": mark("one"), "b": [mark("two"), mark("three")], "c": {"d": mark("four"), "plural": True}})
+        self.assertEqual(spanish.over({"a": "uno", "c": {"d": "cuatro"}, "solo": "aquí"}, {"a": "one", "b": ["two"], "c": {"d": "four", "e": "five"}}),
+                         {"a": "uno", "b": [mark("two")], "c": {"d": "cuatro", "e": mark("five")}, "solo": "aquí"})
+
+    def test_the_names_are_the_spanish_files_own_and_never_half_of_each(self):
+        es, en = real()
+        w = spanish.words(es, en)
+        self.assertEqual(w.raw("names.offenses"), es["names"]["offenses"])
+        self.assertEqual(w.raw("names.calls"), es["names"]["calls"])
+        self.assertEqual(w.raw("readback"), es["readback"])
+
+    def test_a_text_that_leans_on_a_string_the_file_lacks_is_refused(self):
+        es, en = real()
+        without = copy.deepcopy(es)
+        del without["change"]
+        without["part"][0]["holds"] = [prefix for prefix in without["part"][0]["holds"] if prefix != "change."]
+        with self.assertRaises(ValueError) as refused:          # a made-up sentence that needs the change: the one a city's change is read back in
+            spanish.texts(without, en, FOUND)
+        self.assertIn("city_change.same leans on a string the Spanish file does not hold yet", str(refused.exception))
+        del without["city_change"]
+        without["part"][0]["holds"].remove("city_change.")
+        w = spanish.words(without, en)
+        half = sentences.Line("front.city.inside", w.raw("front.city.inside").format(count="10,593", change=w.raw("change.down").format(percent=9, month="octubre")))
+        self.assertIn(spanish.OPEN, half.text)
+        with self.assertRaises(ValueError) as refused:          # and a real one, as the site would say it with the change still in English
+            spanish.texts(without, en, ({**FOUND[0], "front.city.inside": ("October 2026", half.text)}, FOUND[1]))
+        self.assertIn("front.city.inside leans on", str(refused.exception))
+
+
+class WhatIsReadBack(unittest.TestCase):
+    def test_every_string_a_part_holds_is_read_back(self):
+        es, en = real()
+        texts = every()
+        read = {text.key for text in texts}
+        for key, value in spanish.strings(es):
+            if key.startswith(spanish.held(es)) and not key.startswith(spanish.APART):
+                for name in ([f"{key}[{index}]" for index in range(len(value))] if isinstance(value, list) else [key]):
+                    self.assertIn(name, read)
+        self.assertTrue(all(spanish.whole(text.spanish) and text.spanish.strip() for text in texts))
+        self.assertGreater(len(texts), 300)
+
+    def test_only_what_a_part_holds_is_read_back(self):
+        es, en = real()
+        fewer = copy.deepcopy(es)
+        fewer["part"][0]["holds"].remove("ui.notfound.")          # its strings are still in the file, and no part answers for them
+        keys = {text.key for text in spanish.texts(fewer, en, FOUND)}
+        self.assertFalse([key for key in keys if key.startswith("ui.notfound.")])
+        self.assertIn("ui.notfound.headline", {text.key for text in every()})
+        self.assertFalse([text.key for text in every() if text.key.startswith(spanish.APART)])
+
+    def test_a_sentence_is_read_as_the_site_last_said_it(self):
+        (text,) = of("front.headline.some")
+        english = FOUND[1]["front.headline.some"]
+        self.assertEqual((text.how, text.where, text.english), (spanish.EXAMPLE, *english))
+        self.assertEqual(text.spanish, "48 de 51 códigos postales tuvieron un octubre normal. Tres no.")
+        self.assertEqual(text.english, "48 of 51 zip codes had a normal October. Three didn't.")
+        # The English beside it is the same use of the sentence, or nothing: never another month's.
+        elsewhere = spanish.texts(*real(), (FOUND[0], {**FOUND[1], "front.headline.some": ("June 2026", "50 of 51 zip codes had a normal June. Three didn't.")}))
+        self.assertIsNone(of("front.headline.some", elsewhere)[0].english)
+        self.assertIsNone(of("front.headline.some", spanish.texts(*real(), (FOUND[0], {})))[0].english)
+
+    def test_a_sentence_not_needed_yet_is_filled_with_made_up_figures_that_add_up(self):
+        (text,) = of("front.city.above")
+        self.assertEqual((text.how, text.where), (spanish.MADE_UP, ""))
+        self.assertEqual(text.spanish, "En toda la ciudad hubo 12,410 delitos reportados, por encima del rango habitual de 11,022 a 12,093 y un 9% más que en "
+                                       "octubre del año pasado.")
+        self.assertEqual(text.english, "Citywide there were 12,410 offenses reported, above the usual range of 11,022 to 12,093 and up 9% from last October.")
+        for key in ("front.city.high", "card.reading.above", "card.reading.flat.high", "usual.range", "front.row.outside.above"):
+            made = spanish.numbers(key)
+            self.assertGreater(made["count"], made["high"], key)
+        for key in ("front.city.low", "card.reading.below", "card.reading.flat.low", "front.row.flagged.low"):
+            made = spanish.numbers(key)
+            self.assertLess(made["count"], made["low"], key)
+        for key in ("front.city.inside", "card.reading.inside"):
+            made = spanish.numbers(key)
+            self.assertTrue(made["low"] <= made["count"] <= made["high"], key)
+        self.assertEqual({spanish.numbers(key)["high"] for key in ("card.reading.none.above", "usual.none")}, {0})
+        self.assertEqual({(made["low"], made["high"]) for made in map(spanish.numbers, ("card.reading.flat.above", "usual.flat"))}, {(4, 4)})
+        (one,) = of("front.map.alt_quiet_one")
+        self.assertTrue(one.spanish.endswith("Uno estuvo fuera de su rango habitual en octubre: 78209."))
+
+    def test_a_part_of_a_sentence_is_read_alone_and_in_its_place(self):
+        alone, inside = of("change.down")
+        self.assertEqual((alone.how, alone.spanish, alone.english), (spanish.MADE_UP, "un 9% menos que en octubre del año pasado", "down 9% from last October"))
+        self.assertEqual((inside.how, inside.spanish, inside.english),
+                         (spanish.FRAMED, "El código postal 78216 tuvo 228 delitos reportados, un 9% menos que en octubre del año pasado.", None))
+        alone, inside = of("city_change.up")
+        self.assertEqual(inside.spanish, "El código postal 78216 tuvo 228 delitos reportados, un 9% menos que en octubre del año pasado, mientras que la "
+                                         "ciudad subió un 5%.")
+        self.assertEqual([text.spanish for text in of("change.from.up")],
+                         ["más que en octubre del año pasado, cuando hubo 25", "El código postal 78216 tuvo 28 delitos reportados, más que en octubre del año "
+                                                                               "pasado, cuando hubo 25."])
+        self.assertEqual([text.spanish for text in of("fractions.1/2")], ["la mitad de las llamadas", "La mitad de las llamadas terminaron sin un reporte escrito."])
+        self.assertEqual([text.spanish for text in of("fractions.about")], ["alrededor de dos de cada tres llamadas",
+                                                                            "Alrededor de dos de cada tres llamadas terminaron sin un reporte escrito."])
+        self.assertEqual([text.spanish for text in of("usual.none")], ["habitualmente cero", "Este mes hubo 2, habitualmente cero."])
+        self.assertEqual([text.spanish for text in of("areas.two")],
+                         ["zonas de patrullaje Noroeste y Norte", "Dónde está el código postal 78216: zonas de patrullaje Noroeste y Norte."])
+        self.assertEqual([text.spanish for text in of("areas.names.SOUTH")], ["zona de patrullaje Sur", "Dónde está el código postal 78216: zona de patrullaje Sur."])
+
+    def test_a_cards_count_and_reading_are_read_inside_a_title_that_has_its_english(self):
+        alone, inside = of("card.reading.low")
+        self.assertEqual(inside.spanish, "78216 en octubre de 2026: 289 delitos reportados, por debajo de su rango habitual de 310 a 398 por segundo mes seguido")
+        self.assertEqual(inside.english, "78216 in October 2026: 289 offenses reported, below its usual 310 to 398 for a second month")
+        self.assertEqual(of("card.counted.call")[1].spanish, "78216 en octubre de 2026: 1 llamada policial, donde habitualmente no hay")
+        self.assertEqual(of("card.counted.none")[1].spanish, "78216 en octubre de 2026: ningún delito reportado, dentro de su rango habitual de 0 a 3")
+        self.assertEqual(of("card.reading.few")[1].spanish, "78216 en octubre de 2026: 3 delitos reportados, demasiado pocos para evaluar")
+        alone, inside = of("card.title.city")                   # alone, "San Antonio" came back as "Saint Anthony"
+        self.assertEqual((alone.spanish, inside.how), ("San Antonio", spanish.FRAMED))
+        self.assertEqual(inside.spanish, "San Antonio: 10,409 delitos reportados en octubre de 2026, por debajo de su rango habitual de 11,022 a 12,093 por "
+                                         "segundo mes seguido")
+        self.assertEqual(inside.english, "San Antonio: 10,409 offenses reported in October 2026, below its usual 11,022 to 12,093 for a second month")
+
+    def test_a_number_a_month_and_an_hour(self):
+        self.assertEqual([(text.how, text.spanish) for text in of("numbers.words[1]")], [(spanish.ALONE, "uno")])
+        self.assertEqual([(text.how, text.spanish) for text in of("numbers.words[2]")],
+                         [(spanish.ALONE, "dos"), (spanish.FRAMED, "Los otros dos códigos postales estuvieron dentro de su rango habitual.")])
+        self.assertEqual([(text.spanish, text.english) for text in of("months.names[0]")], [("enero", "January"), ("5 de enero de 2026", "January 5, 2026")])
+        self.assertEqual([(text.spanish, text.english) for text in of("months.short.names[2]")], [("mar 2026", "Mar 2026")])      # never "mar" alone
+        self.assertEqual([(text.spanish, text.english) for text in of("hours.names[13]")], [("1 p.m.", "1 pm")])
+        self.assertEqual([(text.how, text.spanish) for text in of("ui.front.go")], [(spanish.ALONE, "Ir")])
+        self.assertEqual([text.spanish for text in of("dates.span_year")], ["del 1 de septiembre al 31 de octubre de 2026"])
+        self.assertEqual([text.spanish for text in of("dates.span")], ["del 1 de diciembre de 2025 al 31 de enero de 2026"])
+        self.assertEqual([text.spanish for text in of("lists.last")], ["78216 y 78240"])
+
+    def test_what_was_tried_is_still_read_back_and_a_text_is_read_once(self):
+        es, en = real()
+        texts = spanish.spanish_texts(es, en, FOUND)
+        self.assertEqual(len(texts), len(set(texts)))
+        self.assertEqual(texts[:len(texts) - len(spanish.tried(es))], list(dict.fromkeys(text.spanish for text in every())))
+        again = copy.deepcopy(es)
+        again.setdefault("tried", {}).setdefault("front.headline.one", []).extend(["Uno no lo tuvo.", "uno"])
+        more = spanish.spanish_texts(again, en, FOUND)
+        self.assertEqual(more[-1], "Uno no lo tuvo.")           # "uno" is a word already read, and is not sent twice
+        self.assertEqual(len(more), len(texts) + 1)
+
+    def test_the_read_back_takes_the_sentences_file(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        record, held = Path(folder.name) / "record", Path(folder.name) / "readback.json"
+        record.mkdir()
+        sent = []
+
+        def google(request, timeout=None):
+            asked = json.loads(request.data.decode("utf-8"))["q"]
+            sent.extend(asked)
+            return contextlib.closing(io.BytesIO(json.dumps({"data": {"translations": [{"translatedText": f"en:{text}"} for text in asked]}}).encode("utf-8")))
+
+        arguments = ["--sentences", str(spanish.SPANISH), "--record", str(record), "--held", str(held)]
+        with mock.patch.dict(os.environ, {readback.ENVIRONMENT: "k"}, clear=True), mock.patch.object(spanish, "examples", return_value=FOUND), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(readback.main(arguments, opener=google, today="2026-12-05"), 1)        # read, and the copy is still empty
+            self.assertEqual(sent, spanish.spanish_texts(*real(), FOUND))
+            self.assertEqual(readback.main([*arguments, "--take"]), 0)
+            self.assertEqual(readback.main(arguments, opener=google), 0)
+        self.assertEqual(len(sent), len(json.loads(held.read_text(encoding="utf-8"))))             # nothing was sent a second time
+
+
+class ThePage(unittest.TestCase):
+    def test_it_is_in_step_with_the_two_files_and_the_readings(self):
+        self.assertEqual((REPO / "docs" / "sentences-es.md").read_text(encoding="utf-8"), spanish.page(*real(), spanish.readings(), FOUND),
+                         "run: python -m sazips.spanish > docs/sentences-es.md")
+
+    def test_it_sets_each_sentence_beside_its_english_and_what_came_back(self):
+        es, en = real()
+        read = {"48 de 51 códigos postales tuvieron un octubre normal. Tres no.": {"en": "48 of 51 zip codes had a normal October. Three didn’t.", "read": "2026-12-05"},
+                "un 9% menos que en octubre del año pasado": {"en": "9% less than in October of last year", "read": "2026-12-05"},
+                "El código postal 78216 tuvo 228 delitos reportados, un 9% menos que en octubre del año pasado.":
+                    {"en": "Zip code 78216 had 228 reported crimes | 9% less", "read": "2026-12-05"}}
+        page = spanish.page(es, en, read, FOUND)
+        self.assertIn("| `some`, example: October 2026 | 48 of 51 zip codes had a normal October. Three didn't. | 48 de 51 códigos postales tuvieron un octubre "
+                      "normal. Tres no. | \"48 of 51 zip codes had a normal October. Three didn’t.\" |", page)
+        self.assertIn("| `down`, made up | down 9% from last October | un 9% menos que en octubre del año pasado | \"9% less than in October of last year\" |", page)
+        self.assertIn("| `down`, in its place | - | El código postal 78216 tuvo 228 delitos reportados, un 9% menos que en octubre del año pasado. | "
+                      "\"Zip code 78216 had 228 reported crimes \\| 9% less\" |", page)
+        self.assertIn("| `one`, example: June 2026 | 50 of 51 zip codes had a normal June. One didn't. | 50 de 51 códigos postales tuvieron un junio normal. Uno no. "
+                      f"| {spanish.UNREAD} |", page)
+        self.assertIn(f"**Read back.** 3 of the {len(every())} Spanish texts here have been read back into English by Google's Cloud Translation. 1 came back as "
+                      "the site's own English, word for word.", page)
+        self.assertIn("### `front.headline`\n\n| String | English | Spanish | Read back |\n| --- | --- | --- | --- |\n| `all`, example:", page)
+        self.assertIn("### `numbers.words`", page)
+        self.assertIn("| `[2]`, in its place | The other two zip codes were inside their usual range. |", page)
+        unread = spanish.page(es, en, {}, FOUND)
+        self.assertIn(f"**Not read back yet:** none of the {len(every())} Spanish texts here has been read back into English.", unread)
+
+    def test_it_says_whether_each_part_is_approved(self):
+        es, en = real()
+        proposed, approved = copy.deepcopy(es), copy.deepcopy(es)
+        proposed["part"][0].pop("approved_on", None)
+        proposed["part"][0]["open"] = True
+        approved["part"][0].pop("open", None)
+        approved["part"][0]["approved_on"] = "2026-12-06"
+        name = es["part"][0]["name"]
+        page = spanish.page(proposed, en, {}, FOUND)
+        self.assertIn(f"- **{name}:** proposed, not approved. 246 strings.", page)          # a list's words are counted one by one
+        self.assertIn(f"## {name} (proposed)\n", page)
+        page = spanish.page(approved, en, {}, FOUND)
+        self.assertIn(f"- **{name}:** approved by the owner, 2026-12-06. ", page)
+        self.assertIn(f"## {name}\n", page)
+        self.assertNotIn("proposed", page)
+        self.assertEqual(spanish.page({key: value for key, value in es.items() if key != "part" and key in spanish.WHOLE + ("brief", "approved")}, en, {}, ({}, {})),
+                         "# The site's sentences in Spanish\n\nNone is written yet.\n")
+
+    def test_it_lists_what_was_tried_with_what_it_read_back_as(self):
+        es, en = real()
+        again = copy.deepcopy(es)
+        again["tried"] = {"front.headline.one": ["Uno no lo tuvo."]}
+        page = spanish.page(again, en, {"Uno no lo tuvo.": {"en": "One did not have it.", "read": "2026-12-05"}}, FOUND)
+        self.assertIn("## Reworked after reading back\n", page)
+        self.assertIn("| `front.headline.one` | Uno no lo tuvo. | \"One did not have it.\" | 50 de 51 códigos postales tuvieron un junio normal. Uno no. |", page)
+        # "Now" is the string's text nearest what was tried: a part of a sentence in its place, where that is what was tried.
+        again["tried"] = {"fractions.about": ["Cerca de dos de cada tres llamadas terminaron sin un reporte escrito."], "usual.none": ["habitualmente ninguno"]}
+        page = spanish.page(again, en, {}, FOUND)
+        self.assertIn(f"| `fractions.about` | Cerca de dos de cada tres llamadas terminaron sin un reporte escrito. | {spanish.UNREAD} | "
+                      "Alrededor de dos de cada tres llamadas terminaron sin un reporte escrito. |", page)
+        self.assertIn(f"| `usual.none` | habitualmente ninguno | {spanish.UNREAD} | habitualmente cero |", page)
+        without = copy.deepcopy(es)
+        without.pop("tried", None)
+        self.assertNotIn("Reworked after reading back", spanish.page(without, en, {}, FOUND))
+
+    def test_same_words_are_the_same_whatever_their_capitals_and_marks(self):
+        text = spanish.Text("k", spanish.ALONE, "", "Tres no.", "Three didn't.")
+        self.assertTrue(spanish.same(text, {"Tres no.": {"en": "three didn’t"}}))
+        self.assertFalse(spanish.same(text, {"Tres no.": {"en": "Three no."}}))
+        self.assertFalse(spanish.same(text, {}))
+        self.assertFalse(spanish.same(spanish.Text("k", spanish.FRAMED, "", "Tres no.", None), {"Tres no.": {"en": "Three didn't."}}))
+
+
+class TheSitesOwnCode(unittest.TestCase):
+    """What the code that fills a sentence does for a language that is not English, and still does for English."""
+
+    def test_a_short_month_and_its_year_have_a_form_of_their_own(self):
+        w = spanish.words(*real())
+        self.assertEqual((w.month_year("2026-10"), w.month_year("2026-10", short=True)), ("octubre de 2026", "oct 2026"))
+        english = sentences.Words.load("en")
+        self.assertEqual((english.month_year("2026-10"), english.month_year("2026-10", short=True)), ("October 2026", "Oct 2026"))
+
+    def test_a_month_that_opens_a_cards_title_takes_a_capital(self):
+        w = spanish.words(*real())
+        self.assertEqual(sentences.card_front(w, "2026-10", "Uno no.").text, "Octubre de 2026: Uno no.")
+        self.assertEqual(sentences.card_front(sentences.Words.load("en"), "2026-10", "One didn't.").text, "October 2026: One didn't.")
+
+    def test_an_offense_with_no_form_for_a_sentence_is_said_as_its_label(self):
+        w = spanish.words(*real())
+        self.assertEqual(w.offense("Weapon Law Violations")["said"], "infracciones de armas")
+        self.assertEqual(w.offense("Larceny/Theft Offenses")["said"], "hurtos")
+        self.assertEqual(w.offense("Not a group the city has"), {"label": "Not a group the city has", "said": "Not a group the city has"})
+        english = sentences.Words.load("en")
+        self.assertEqual(english.offense("Larceny/Theft Offenses"), english.raw("names.offenses")["Larceny/Theft Offenses"])
+
+
+FIXED = [   # where the English says this, the Spanish says that: the glossary's word, one way everywhere
+    (r"\busual range\b", r"rango habitual"), (r"\bunusually high\b", r"inusualmente alt"), (r"\bunusually low\b", r"inusualmente baj"),
+    (r"\btoo few to judge\b", r"demasiado pocos para evaluar"), (r"\boffenses? reported\b", r"delitos? reportados?"), (r"\bflagged\b", r"marc"),
+    (r"\bzips?\b", r"códigos? postal(es)?"), (r"\bbrief\b", r"resumen"), (r"\breceipt\b", r"comprobante"), (r"\bby chance\b", r"azar"),
+    (r"\btwo months running\b", r"dos meses seguidos"), (r"\bsecond month\b", r"segundo mes"), (r"\bcitywide\b", r"en toda la ciudad"),
+    (r"\bcorrections log\b", r"historial de correcciones"), (r"\branking\b", r"ranking"), (r"\bpolice calls?\b", r"llamadas? policial(es)?"),
+    (r"\bsan antonio police\b(?! data)", r"policía de san antonio"), (r"\bnormal\b", r"normal"), (r"\bthe city's files\b", r"archivos de datos de la ciudad"),
+    (r"\bpatrol areas?\b", r"zonas? de patrullaje"), (r"\brecords\b", r"registros"), (r"\baverage\b", r"promedio"), (r"\bmap\b", r"mapa"),
+]
+SAME = {"lists.comma", "card.picture", "card.title.city", "card.title.front", "areas.names.CENTRAL", "areas.names.DOWNTOWN", "ui.site.name", "ui.site.maker",
+        "ui.front.find_example", "ui.front.legend_normal", "dates.month_short"}      # a name, a code, or a form both languages write alike
+# A string that opens with a small letter where the English opens with a capital. A month and a patrol area are
+# written small in Spanish, and each of these stands inside a line, after other words. `ui.site.edition` does not:
+# it is a label that opens with a month, and the builder gives it its capital when the Spanish site is built.
+SMALL = ("months.", "dates.month", "dates.span", "areas.", "ui.site.edition")
+
+
+class TheSentencesThemselves(unittest.TestCase):
+    def pairs(self):
+        es, en = real()
+        theirs = dict(spanish.strings(en))
+        for key, value in spanish.strings(es):
+            if key.startswith(spanish.held(es)) and not key.startswith(spanish.APART):
+                for index, (ours, english) in enumerate(zip(value, theirs[key]) if isinstance(value, list) else [(value, theirs[key])]):
+                    yield (f"{key}[{index}]" if isinstance(value, list) else key), ours, english
+
+    def test_each_is_held_to_what_google_read_it_back_as(self):
+        read = spanish.readings()
+        unread = [text for text in spanish.spanish_texts(*real(), FOUND) if text not in read]
+        self.assertEqual(unread, [], "these have no reading in sazips/strings/readback.json: the job reads them, and --take copies the readings")
+
+    def test_the_repositorys_own_copy_holds_nothing_the_spanish_does_not_say(self):
+        held = readback.load(spanish.READINGS)
+        texts = set(glossary.spanish(glossary.load())) | set(names.spanish_texts(names.load())) | set(spanish.spanish_texts(*real(), FOUND))
+        self.assertEqual(sorted(set(held) - texts)[:5], [])
+        self.assertGreater(len(held), 900)
+
+    def test_a_fixed_term_is_said_the_glossarys_way(self):
+        for key, ours, english in self.pairs():
+            said = re.sub(r"\{\w+\}", " ", english.replace("SA Zips", " ")).lower()
+            for there, here in FIXED:
+                if re.search(there, said):
+                    self.assertRegex(ours.lower(), here, f"{key}: {english!r} is said as {ours!r}")
+
+    def test_none_is_left_in_english(self):
+        self.assertEqual({key for key, ours, english in self.pairs() if ours == english}, SAME)
+
+    def test_none_opens_with_a_small_letter_where_the_english_opens_with_a_capital(self):
+        opens = lambda text: text[:1].isupper() or text[:1].isdigit()
+        for text in every():
+            if text.english is not None and opens(text.english) and not text.key.startswith(SMALL):
+                self.assertTrue(opens(text.spanish), f"{text.key}: {text.spanish!r}")
+
+    def test_the_reader_is_never_addressed_as_tu(self):
+        for key, ours, _ in self.pairs():
+            self.assertNotRegex(ours.lower(), r"\b(tú|tu|tus|ti|te|contigo)\b", key)
+
+    def test_a_count_never_reads_as_a_day_of_the_month(self):
+        """ "Los 25 de octubre" is October 25. A number stands before "de" and a month only where it is a date, after "el", "al" or "del"."""
+        months = "|".join(real()[0]["months"]["names"])
+        dated = 0
+        for text in every():
+            for found in re.finditer(rf"(\S+) \d+ de ({months})\b", text.spanish):
+                dated += 1
+                self.assertIn(found[1].lower(), ("el", "al", "del"), f"{text.key}: {text.spanish!r}")
+        self.assertGreater(dated, 3)
+
+    def test_a_string_fills_with_the_fields_the_code_gives_it(self):
+        """Every Spanish string takes the same fields as its English, so the code that fills one fills the other."""
+        for key, ours, english in self.pairs():
+            self.assertEqual(spanish.fields(ours), spanish.fields(english), key)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,418 @@
+"""The site's sentences in Spanish, and docs/sentences-es.md, the page that lists them.
+
+    python -m sazips.spanish > docs/sentences-es.md
+
+`sazips/strings/es.toml` is written a part at a time. A part names the tables of the English strings file it holds
+(`[[part]]`), and holds every string of them, under the English key and with the English fields. This module reads
+the file, fills each Spanish string the way a reader meets it, gives every such text to be read back into English
+(`sazips.readback`), and writes the page that sets each beside its English and beside what Google read it back as.
+It words nothing: a test keeps the page in step with the two strings files and the readings.
+
+How a string is filled:
+
+- A sentence, with the figures of its most recent real use over the counts pinned under tests/fixtures. They are the
+  catalogue's own examples (`sazips.catalogue`), run with the Spanish words. A sentence the pinned counts have not
+  needed yet is filled with made-up figures, and the page says so.
+- A part of a sentence, alone and inside a sentence, because a word alone can come back as another sense of itself.
+  A sentence that only puts a part in its place is under `readback` in the Spanish file, and no page shows it.
+- A fixed label, as it is.
+
+The Spanish words are laid over the English ones to run the site's own code, so a sentence of a part not written
+yet would come out half English. Such an English string is marked, and a text with a mark in it is never read back:
+a part that leans on a string the file does not hold is refused.
+
+Each sentence is the owner's to approve, a part at a time (`open`, then `approved_on`). The standard library only.
+"""
+
+from __future__ import annotations
+
+import datetime
+import difflib
+import json
+import string
+import sys
+import tomllib
+from dataclasses import dataclass
+from fractions import Fraction
+from pathlib import Path
+
+from . import catalogue, sentences
+
+STRINGS = Path(__file__).parent / "strings"
+SPANISH, ENGLISH, READINGS = STRINGS / "es.toml", STRINGS / "en.toml", STRINGS / "readback.json"
+UNREAD = "not read yet"
+OPEN, CLOSE = "\u27e6", "\u27e7"        # around an English string the Spanish file does not hold yet
+# What the Spanish file holds that is no part's: the plain names, the form a count of a kind of call takes with them,
+# the sentences that only put a word in its place, and what was tried and dropped. `sazips.names` reads the first two.
+APART = ("names.", "brief.kinds.counted.", "readback.", "tried.")
+WHOLE = ("names", "readback", "tried", "part")      # tables of the Spanish file that are not laid over the English ones
+FRAMES = {"change": {"count", "change", "city"}, "fraction": {"Fraction"}, "usual": {"count", "usual"}, "area": {"area"}}     # and the fields of each
+EXAMPLE, MADE_UP, ALONE, FRAMED = "example", "made up", "as it is", "in its place"
+THIS, LAST = "2026-10", "2026-09"       # the months a made-up figure is said for
+
+
+def toml(path: Path) -> dict:
+    with open(path, "rb") as handle:
+        return tomllib.load(handle)
+
+
+def strings(table: dict, prefix: str = ""):
+    """Every string of a strings file with its key, in the file's order. A list of strings is one, under one key."""
+    for name, value in table.items():
+        if isinstance(value, dict):
+            yield from strings(value, f"{prefix}{name}.")
+        elif isinstance(value, str) or (isinstance(value, list) and value and all(isinstance(item, str) for item in value)):
+            if prefix:      # a word at the top of the file is about the file, not one of the site's
+                yield prefix + name, value
+
+
+def fields(text: str) -> set:
+    """The names in a string's {braces}."""
+    return {name for _, name, _, _ in string.Formatter().parse(text) if name}
+
+
+def held(spanish: dict) -> tuple:
+    """The tables the file's parts hold, as the start of their keys."""
+    return tuple(prefix for part in spanish.get("part", []) for prefix in part["holds"])
+
+
+def load(path: Path | None = None, english: Path | None = None) -> dict:
+    """The Spanish file, refused unless each part holds every string of its tables, as the English file has them."""
+    path = path or SPANISH
+    spanish, source = toml(path), toml(english or ENGLISH)
+    parts = spanish.get("part", [])
+    if not (isinstance(parts, list) and all(isinstance(part, dict) for part in parts)):
+        raise ValueError(f"{path}: the parts are a list, each under [[part]]")
+    for part in parts:
+        holds = part.get("holds")
+        if not (isinstance(part.get("name"), str) and part["name"].strip()) or not (isinstance(holds, list) and holds and all(
+                isinstance(prefix, str) and prefix.endswith(".") and not prefix.startswith(APART) for prefix in holds)):
+            raise ValueError(f"{path}: a part needs a name and the tables it holds, each ending in a dot")
+        if ("approved_on" in part) == bool(part.get("open")):
+            raise ValueError(f"{path}: the part {part['name']!r} is open, or gives the day it was approved, and not both")
+        if "approved_on" in part:
+            try:
+                datetime.date.fromisoformat(part["approved_on"])
+            except (TypeError, ValueError):
+                raise ValueError(f"{path}: the day the part {part['name']!r} was approved is a year, a month and a day") from None
+    prefixes = held(spanish)
+    theirs = {key: value for key, value in strings(source) if key.startswith(prefixes)} if prefixes else {}
+    ours = {key: value for key, value in strings(spanish) if not key.startswith(APART)}
+    for prefix in prefixes:
+        if sum(1 for other in prefixes if other.startswith(prefix)) != 1:
+            raise ValueError(f"{path}: the table {prefix!r} is held twice")
+        if not any(key.startswith(prefix) for key in theirs):
+            raise ValueError(f"{path}: the English file has nothing under {prefix!r}")
+    missing, extra = [key for key in theirs if key not in ours], [key for key in ours if key not in theirs]
+    if missing or extra:
+        raise ValueError(f"{path}: its parts do not hold what the English file has under their tables: "
+                         f"{'missing ' + ', '.join(missing[:5]) if missing else 'not in a part, or not in English: ' + ', '.join(extra[:5])}")
+    for key, value in ours.items():
+        english_value = theirs[key]
+        if type(value) is not type(english_value) or (isinstance(value, list) and len(value) != len(english_value)):
+            raise ValueError(f"{path}: {key} is not what it is in English: a string, or a list as long")
+        pairs = list(zip(value, english_value)) if isinstance(value, list) else [(value, english_value)]
+        for text, english_text in pairs:
+            if not text.strip() and english_text.strip():
+                raise ValueError(f"{path}: {key} is blank")
+            if fields(text) != fields(english_text):
+                raise ValueError(f"{path}: {key} does not have the English string's fields: {sorted(fields(text) ^ fields(english_text))}")
+    frames = spanish.get("readback", {})
+    for name, needed in FRAMES.items():
+        if prefixes and fields(frames.get(name, "") if isinstance(frames.get(name, ""), str) else "") != needed:
+            raise ValueError(f"{path}: the sentence a part of a sentence is read back in is missing, or lacks its field: readback.{name}")
+    tried = spanish.get("tried", {})
+    for key, texts_tried in (tried.items() if isinstance(tried, dict) else [("tried", None)]):
+        if key.partition("[")[0] not in ours or not (isinstance(texts_tried, list) and texts_tried and all(isinstance(text, str) and text.strip() for text in texts_tried)):
+            raise ValueError(f"{path}: what was tried for {key!r} is not a list of Spanish texts under a key some part holds")
+    return spanish
+
+
+def still_open(spanish: dict) -> list:
+    """The parts the owner has not approved yet, by name."""
+    return [part["name"] for part in spanish.get("part", []) if part.get("open")]
+
+
+# ------------------------------------------------------------------ the Spanish words, laid over the English ones
+
+def borrowed(value):
+    """An English value the Spanish file does not hold, with each of its strings marked."""
+    if isinstance(value, str):
+        return OPEN + value + CLOSE
+    if isinstance(value, list):
+        return [borrowed(item) for item in value]
+    if isinstance(value, dict):
+        return {name: borrowed(item) for name, item in value.items()}
+    return value
+
+
+def over(ours, theirs):
+    if isinstance(ours, dict) and isinstance(theirs, dict):
+        merged = {name: over(ours[name], item) if name in ours else borrowed(item) for name, item in theirs.items()}
+        return {**merged, **{name: item for name, item in ours.items() if name not in theirs}}
+    return ours
+
+
+def words(spanish: dict, english: dict) -> sentences.Words:
+    """The site's words in Spanish where the file holds them, and in English, marked, where it does not yet."""
+    table = over({name: item for name, item in spanish.items() if name not in WHOLE}, english)
+    return sentences.Words({**table, **{name: spanish[name] for name in WHOLE if name in spanish}})
+
+
+def whole(text: str) -> bool:
+    """Whether a filled text is all Spanish: no string in it was borrowed from the English file."""
+    return OPEN not in text
+
+
+# ------------------------------------------------------------------ each string, filled
+
+@dataclass(frozen=True)
+class Text:
+    key: str                # the string it fills; a list's are numbered, "numbers.words[2]"
+    how: str                # EXAMPLE, MADE_UP, ALONE or FRAMED
+    where: str              # for an example, where the site said it
+    spanish: str
+    english: str | None     # the English string filled the same way; none for a sentence only the Spanish file has
+
+
+def numbers(key: str) -> dict:
+    """The made-up count and usual range a string is filled with, picked so that the sentence adds up: a count
+    above, inside or below its range as the string's own key says, and a range of one number or of none where the
+    string is the one for that."""
+    last = key.rpartition(".")[2]
+    side = 0 if last in ("below", "low") else 1 if last == "inside" else 2
+    if key.startswith("front.city."):
+        return {"count": (10409, 11500, 12410)[side], "low": 11022, "high": 12093}
+    if key.startswith(("card.reading.none.", "usual.none")):
+        return {"count": 2, "low": 0, "high": 0}
+    if key.startswith(("card.reading.flat.", "usual.flat")):
+        return {"count": (2, 4, 6)[side], "low": 4, "high": 4}
+    if key.startswith("change.from."):
+        return {"count": 25, "low": 12, "high": 31}
+    if last == "few":
+        return {"count": 3, "low": 0, "high": 6}
+    return {"count": (289, 350, 409)[side], "low": 310, "high": 398}
+
+
+def figures(w: sentences.Words, key: str = "") -> dict:
+    """Made-up figures, said in the language of `w`, for a string the pinned counts have not needed yet."""
+    made = {name: w.number(number) for name, number in numbers(key).items()}
+    made.update({"month": w.month(THIS), "last_month": w.month(LAST), "year": 2026, "judged": w.count(51), "normal": w.count(48), "inside": w.count(43),
+                 "flagged": w.count(3), "Flagged": sentences.capital(w.count(3)), "With": sentences.capital(w.count(2)),
+                 "Outside": sentences.capital(w.count(8)), "zip": "78216", "percent": 5 if key.startswith("city_change.") else 9,
+                 "zips": "78209" if key == "front.map.alt_quiet_one" else w.listed(["78209", "78231", "78259"]),
+                 "things": w.raw("things.calls"), "maker": w.raw("ui.site.maker"), "name": w.raw("ui.site.name"), "tagline": w.raw("ui.site.tagline"),
+                 "list": w.raw("front.zip.list"), "who": w.raw("card.title.city"), "pulled": w.day("2026-11-29"), "last_day": w.day("2026-10-31")})
+    made["change"] = w.raw("change.up" if key.startswith("front.city.") else "change.down").format(**made)
+    made["flags"] = " ".join(w.raw(f"front.map.alt_{side}").format(zips=zips) for side, zips in (("high", "78235"), ("low", w.listed(["78216", "78240"]))))
+    made["counted"] = w.raw("card.counted.other").format(**made)
+    made["reading"] = w.raw("card.reading.low").format(low=w.number(443), high=w.number(583))
+    made["headline"] = w.raw("front.headline.some").format(**made)
+    made["fraction"] = w.raw("fractions")["1/10"].format(**made)
+    made["a"], made["b"], made["c"] = (sentences.counted(w, kind, count) for kind, count in (("Fight", 11), ("Disturbance", 3), ("Theft", 1)))
+    return made
+
+
+# A string a figure is not simply set into: the site says it through its own code, so it is read back as that says it.
+SAID = {
+    "dates.day": lambda w: w.day("2026-10-31"),
+    "dates.month": lambda w: w.month_year(THIS),
+    "dates.month_short": lambda w: w.month_year(THIS, short=True),
+    "dates.span_year": lambda w: w.days(LAST, THIS),
+    "dates.span": lambda w: w.days("2025-12", "2026-01"),
+    "lists.comma": lambda w: w.listed(["78209", "78231", "78259"]),
+    "lists.last": lambda w: w.listed(["78216", "78240"]),
+    "areas.one": lambda w: w.area(["PRUE"]),
+    "areas.two": lambda w: w.area(["PRUE", "NORTH"]),
+    "fractions.about": lambda w: w.fraction(Fraction(7, 10), w.raw("things.calls")),
+    "card.picture": sentences.card_picture,
+    "card.title.front": lambda w: sentences.card_front(w, THIS, figures(w)["headline"]).text,
+}
+BESIDE = {"change.from.down": 21, "change.from.up": 28}     # the count a change stands beside, where it is not the frame's usual 228
+
+
+def said(w: sentences.Words, key: str, value: str) -> str:
+    """One string as the site says it, with made-up figures."""
+    if key in SAID:
+        return SAID[key](w)
+    if key.startswith("areas.names."):
+        return w.area([key.rpartition(".")[2]])
+    return value.format(**figures(w, key))
+
+
+def framed(w: sentences.Words, key: str, text: str) -> str | None:
+    """A part of a sentence inside a sentence, for the parts that have one to stand in. None for the rest, and for
+    words that have no such sentence: the English ones, where it only stands in the Spanish file."""
+    made = figures(w, key)
+    card = lambda counted, reading: w.raw("card.title.brief").format(zip=made["zip"], month=w.month_year(THIS), counted=counted, reading=reading)
+    if key.startswith("card.counted."):     # each count beside a reading it could carry
+        last = key.rpartition(".")[2]
+        reading = w.raw("card.reading.none.above") if last == "call" else w.raw("card.reading.inside").format(low=w.number(0), high=w.number(3)) \
+            if last in ("none", "one") else w.raw("card.reading.above").format(**made)
+        return card(text, reading)
+    if key.startswith("card.reading."):
+        return card(made["counted"], text)
+    if key == "card.title.city":            # as the title of the whole city's receipt names it
+        city = {name: w.number(number) for name, number in numbers("front.city.low").items()}
+        return w.raw("card.title.receipt").format(who=text, month=w.month_year(THIS), counted=w.raw("card.counted.other").format(**city),
+                                                  reading=w.raw("card.reading.low").format(**city))
+    try:
+        frames = w.raw("readback")
+    except KeyError:
+        return None
+    if key.startswith("change."):
+        return frames["change"].format(count=w.number(BESIDE.get(key, 228)), change=text, city="")
+    if key.startswith("city_change."):
+        return frames["change"].format(count=w.number(228), change=figures(w)["change"], city=text)
+    if key.startswith("fractions."):
+        return frames["fraction"].format(Fraction=sentences.capital(text))
+    if key.startswith("usual."):
+        return frames["usual"].format(count=made["count"], usual=text)
+    if key.startswith("areas."):
+        return frames["area"].format(area=text)
+    return None
+
+
+def each_way(w: sentences.Words, key: str, index: int, word: str) -> list:
+    """How one word of a list is read back: (how, text) for each way. A short month is read only as an axis writes
+    it, with its year: alone, "mar" is the sea."""
+    if key == "numbers.words":
+        return [(ALONE, word)] + ([(FRAMED, w.raw("front.rest.quiet.other").format(inside=word))] if index > 1 else [])
+    if key == "months.names":
+        return [(ALONE, word), (FRAMED, w.day(f"2026-{index + 1:02d}-05"))]
+    if key == "months.short.names":
+        return [(FRAMED, w.month_year(f"2026-{index + 1:02d}", short=True))]
+    return [(ALONE, word)]
+
+
+def examples(spanish: dict, english: dict, both: bool = True) -> tuple:
+    """The most recent real use of each sentence over the pinned counts, in Spanish and, when asked, in English."""
+    return catalogue.examples(words(spanish, english)), catalogue.examples(sentences.Words(english)) if both else {}
+
+
+def texts(spanish: dict, english: dict, found: tuple | None = None) -> list:
+    """Every string the file's parts hold, filled each way it is read back, in the file's order."""
+    ours, theirs = found or examples(spanish, english)
+    es, en, prefixes = words(spanish, english), sentences.Words(english), held(spanish)
+    out = []
+
+    def add(key, how, where, text, english_text):
+        if not whole(text):
+            raise ValueError(f"{key} leans on a string the Spanish file does not hold yet: {text}")
+        out.append(Text(key, how, where, text, english_text))
+
+    for key, value in strings(spanish):
+        if not key.startswith(prefixes) or key.startswith(APART):
+            continue
+        if isinstance(value, list):
+            for index, word in enumerate(value):
+                ways, english_ways = each_way(es, key, index, word), each_way(en, key, index, en.raw(key)[index])
+                for (how, text), (_, english_text) in zip(ways, english_ways):
+                    add(f"{key}[{index}]", how, "", text, english_text)
+            continue
+        if key in ours:
+            where, text = ours[key]
+            add(key, EXAMPLE, where, text, theirs[key][1] if key in theirs and theirs[key][0] == where else None)
+            continue
+        text, english_text = said(es, key, value), said(en, key, en.raw(key))
+        add(key, MADE_UP if fields(value) else ALONE, "", text, english_text)
+        inside = framed(es, key, text)
+        if inside is not None:
+            add(key, FRAMED, "", inside, framed(en, key, english_text))
+    return out
+
+
+def tried(spanish: dict) -> list:
+    """What was tried for a string and dropped after it was read back: (key, Spanish text)."""
+    return [(key, text) for key, dropped in spanish.get("tried", {}).items() for text in dropped]
+
+
+def spanish_texts(spanish: dict, english: dict | None = None, found: tuple | None = None) -> list:
+    """Every Spanish text the sentences are read back as, once, in the file's order, with what was tried and dropped."""
+    english = english if english is not None else toml(ENGLISH)
+    found = found or examples(spanish, english, both=False)
+    return list(dict.fromkeys([text.spanish for text in texts(spanish, english, found)] + [text for _, text in tried(spanish)]))
+
+
+# ------------------------------------------------------------------ the page
+
+def readings(path: Path = READINGS) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def cell(text: str) -> str:
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def back(text: str, read: dict) -> str:
+    return f"\"{cell(read[text]['en'])}\"" if text in read else UNREAD
+
+
+def plain(text: str) -> str:
+    """A text with its capitals and its marks taken off, to ask whether two say the same words."""
+    return " ".join("".join(letter.lower() if letter.isalnum() else " " for letter in text.replace("'", "").replace("\u2019", "")).split())
+
+
+def same(text: Text, read: dict) -> bool:
+    """Whether Google's English is the site's own English for the string, word for word."""
+    return text.english is not None and text.spanish in read and plain(read[text.spanish]["en"]) == plain(text.english)
+
+
+def table_of(key: str) -> str:
+    return key.partition("[")[0] if "[" in key else key.rpartition(".")[0]
+
+
+def page(spanish: dict, english: dict, read: dict, found: tuple | None = None) -> str:
+    every = texts(spanish, english, found)
+    done = [text for text in every if text.spanish in read]
+    parts = spanish.get("part", [])
+    lines = ["# The site's sentences in Spanish", ""]
+    if not parts:
+        return "\n".join(lines + ["None is written yet.", ""])
+    lines += ["The Spanish strings file is written a part at a time, and each part is the owner's to approve.", ""]
+    for part in parts:
+        state = f"approved by the owner, {part['approved_on']}" if "approved_on" in part else "proposed, not approved"
+        count = sum(len(value) if isinstance(value, list) else 1 for key, value in strings(spanish)      # a list's words are counted one by one
+                    if key.startswith(tuple(part["holds"])) and not key.startswith(APART))
+        lines += [f"- **{part['name']}:** {state}. {count} strings."]
+    lines += ["", f"**Read back.** {len(done)} of the {len(every)} Spanish texts here have been read back into English by Google's Cloud Translation. "
+              f"{sum(1 for text in done if same(text, read))} came back as the site's own English, word for word."
+              if done else f"**Not read back yet:** none of the {len(every)} Spanish texts here has been read back into English.", ""]
+    lines += ["How to read a row:", "",
+              "- **English** is the site's English string, filled. **Spanish** is the Spanish string, filled the same way. **Read back** is "
+              "Google's English for the Spanish, word for word as it gave it.",
+              f"- \"{EXAMPLE}\" is the most recent real use of the sentence over the counts pinned for the tests, and says where. \"{MADE_UP}\" is a "
+              "sentence those counts have not needed yet, filled with made-up figures.",
+              f"- \"{FRAMED}\" is a part of a sentence set inside one, because a word alone can come back as another sense of itself. Where the "
+              "English is a dash, the sentence stands only in the Spanish file, to read the part back, and no page shows it.",
+              "- This page is written by `python -m sazips.spanish` from `sazips/strings/es.toml`, `sazips/strings/en.toml` and "
+              "`sazips/strings/readback.json`. To change a sentence, change the first and run that.", ""]
+    for part in parts:
+        lines += [f"## {part['name']}" + ("" if "approved_on" in part else " (proposed)"), ""]
+        mine, last = [text for text in every if text.key.startswith(tuple(part["holds"]))], None
+        for text in mine:
+            if table_of(text.key) != last:
+                last = table_of(text.key)
+                lines += [*([""] if lines[-1] else []), f"### `{last}`", "", "| String | English | Spanish | Read back |", "| --- | --- | --- | --- |"]
+            name = text.key[len(last):].lstrip(".")
+            how = f"{text.how}: {text.where}" if text.where else text.how
+            lines += [f"| `{name}`, {how} | {cell(text.english) if text.english is not None else '-'} | {cell(text.spanish)} | {back(text.spanish, read)} |"]
+        lines += [""]
+    dropped = tried(spanish)
+    if dropped:
+        # What the string says now, in the form nearest what was tried: alone, or in its place.
+        now = lambda key, was: max((text.spanish for text in every if text.key == key), key=lambda text: difflib.SequenceMatcher(None, text, was).ratio(), default="")
+        lines += ["## Reworked after reading back", "", "A sentence that did not come back meaning the same thing was changed. What was tried is kept "
+                  "here, with what it read back as.", "", "| String | Tried | Read back | Now |", "| --- | --- | --- | --- |"]
+        lines += [f"| `{key}` | {cell(text)} | {back(text, read)} | {cell(now(key, text))} |" for key, text in dropped]
+        lines += [""]
+    return "\n".join(lines)
+
+
+def main() -> int:
+    sys.stdout.write(page(load(), toml(ENGLISH), readings()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

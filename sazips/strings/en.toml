@@ -29,6 +29,9 @@ names = ["12 am", "1 am", "2 am", "3 am", "4 am", "5 am", "6 am", "7 am", "8 am"
 [dates]
 day = "{month} {day}, {year}"
 month = "{month} {year}"
+# A short month and its year, on a chart's axis. English writes both the same way; Spanish does not ("oct 2026",
+# "octubre de 2026").
+month_short = "{month} {year}"
 # A run of days: within one year, and across two.
 span_year = "{first_month} {first_day} to {last_month} {last_day}, {year}"
 span = "{first} to {last}"

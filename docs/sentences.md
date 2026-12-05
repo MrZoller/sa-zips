@@ -2241,6 +2241,7 @@ Parts that the sentences above are filled with.
 
 - `dates.day`: {month} {day}, {year}
 - `dates.month`: {month} {year}
+- `dates.month_short`: {month} {year}
 - `dates.span_year`: {first_month} {first_day} to {last_month} {last_day}, {year}
 - `dates.span`: {first} to {last}
 - `change.down`: down {percent}% from last {month}

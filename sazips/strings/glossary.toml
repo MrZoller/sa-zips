@@ -216,6 +216,86 @@ differs = "\"Disturbio\" is the word Spanish-language news in the United States 
 es = "altercado"
 use = "11 llamadas sobre altercado familiar"
 
+# Added with the front page's sentences, and chosen by the owner, on December 5, 2026.
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "ranking"
+term = "ranking"
+es = "ranking"
+use = "Esto no es un ranking."
+differs = "Every page says the site is not a ranking, so this word is on all of them. \"Ranking\" is the word Spanish-language news uses. \"Clasificación\" is the dictionary's word, and in the sentence it read back as \"ranking\" too. Alone it is \"classification\": it also means sorting into classes, which the site does do when it sorts zips by their reading."
+[[choice.other]]
+es = "clasificación"
+use = "Esto no es una clasificación."
+[[choice.other]]
+es = "lista de posiciones"
+use = "Esto no es una lista de posiciones."
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "a reading: what the rule found for a zip"
+term = "reading"
+es = "lectura"
+use = "El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista."
+differs = "\"Lectura\" is the literal word, and it read back as \"reading\". \"Evaluación\" follows from \"evaluar\", the glossary's word for judging, and was the first pick: in the sentence it read back as \"its rating\", and a rating is what the site does not give. \"Resultado\" is plain, and says less: a count is a result too."
+[[choice.other]]
+es = "evaluación"
+use = "El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista."
+[[choice.other]]
+es = "resultado"
+use = "El número de octubre de cada código postal, su rango habitual y su resultado están en una sola lista."
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "The site's line under its name: Police data, zip by zip"
+term = "Police data, zip by zip"
+es = "Datos policiales por código postal"
+use = "SA Zips. Datos policiales por código postal."
+differs = "\"Código postal\" is four times as long as \"zip\", and the line sits under the name in the masthead and on the picture of a shared link. \"By zip code\" keeps it to one line there. Said twice, as the English says \"zip by zip\", it runs to 49 letters."
+[[choice.other]]
+es = "Datos policiales, código postal por código postal"
+use = "SA Zips. Datos policiales, código postal por código postal."
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "Downtown, the patrol area"
+term = "Downtown, the patrol area's name"
+es = "Downtown"
+use = "Dónde está el código postal 78205: zona de patrullaje Downtown."
+differs = "The other areas are compass points and are translated: Norte, Sur, Este, Oeste, Noroeste. Downtown would be \"Centro\", one letter from \"Central\", which is another patrol area. Keeping the city's own name keeps the two apart."
+[[choice.other]]
+es = "Centro"
+use = "Dónde está el código postal 78205: zona de patrullaje Centro."
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "usually none, beside a count in a list"
+term = "usually none"
+es = "habitualmente cero"
+use = "Este mes hubo 2, habitualmente cero."
+differs = "English says \"usually none\" of offenses and of calls alike. In Spanish \"ninguno\" must agree with what is counted: \"ninguno\" for delitos, \"ninguna\" for llamadas. The same line serves both lists, so it needs a word that agrees with neither. \"Cero\" does. \"No hay\" does too, and is what a shared link's title says (\"donde habitualmente no hay\"), but it reads cut short at the end of a row."
+[[choice.other]]
+es = "habitualmente ninguno"
+use = "Este mes hubo 2, habitualmente ninguno."
+[[choice.other]]
+es = "habitualmente no hay"
+use = "Este mes hubo 2, habitualmente no hay."
+
+[[choice]]
+approved_on = "2026-12-05"
+en = "a second month"
+term = "a second month"
+es = "por segundo mes seguido"
+use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido"
+differs = "The glossary said \"por segundo mes\", approved on December 4, 2026. After a range of numbers it read back as \"per second month\", as \"llamadas por\" read back as \"calls per\". \"Seguido\" is the glossary's own word in \"dos meses seguidos\", two months running. \"Consecutivo\" says the same in a longer word."
+[[choice.other]]
+es = "por segundo mes"
+use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes"
+[[choice.other]]
+es = "por segundo mes consecutivo"
+use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes consecutivo"
+
 # The words, in groups.
 
 [[group]]
@@ -432,8 +512,10 @@ gloss = "two months in a row"
 
 [[group.term]]
 en = "a second month"
-es = "por segundo mes"
-gloss = "for a second month"
+es = "por segundo mes seguido"
+gloss = "for a second month in a row"
+use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido"
+tried = ["por segundo mes"]
 
 [[group.term]]
 en = "luck, chance"
@@ -697,3 +779,125 @@ en = "related, as in animal related"
 es = "asuntos de"
 gloss = "matters of"
 use = "Asuntos de animales"
+
+[[group]]
+approved_on = "2026-12-05"
+name = "Words the front page leans on"
+note = "Added with the front page's sentences. Each is said one way wherever a sentence needs it."
+
+[[group.term]]
+en = "ranking"
+es = "ranking"
+gloss = "ranking"
+use = "Esto no es un ranking."
+
+[[group.term]]
+en = "Police data, zip by zip"
+es = "Datos policiales por código postal"
+gloss = "Police data by zip code"
+
+[[group.term]]
+en = "reading"
+es = "lectura"
+gloss = "reading"
+
+[[group.term]]
+en = "usually"
+es = "habitualmente"
+gloss = "habitually"
+use = "El código postal 78216 tuvo 2 delitos reportados, donde habitualmente no hay."
+
+[[group.term]]
+en = "usually none"
+es = "habitualmente cero"
+gloss = "habitually zero"
+use = "Este mes hubo 2, habitualmente cero."
+
+[[group.term]]
+en = "last October, the same month a year earlier"
+es = "octubre del año pasado"
+gloss = "October of last year"
+use = "Un 9% menos que en octubre del año pasado."
+
+[[group.term]]
+en = "about, before a number"
+es = "alrededor de"
+gloss = "around"
+use = "Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar."
+tried = ["cerca de"]
+
+[[group.term]]
+en = "well outside its range"
+es = "muy fuera de su rango"
+gloss = "very outside its range"
+use = "Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos."
+
+[[group.term]]
+en = "by a wide margin"
+es = "por un margen amplio"
+gloss = "by a wide margin"
+
+[[group.term]]
+en = "average"
+es = "promedio"
+gloss = "average"
+use = "Septiembre y octubre estuvieron muy por debajo de su promedio."
+
+[[group.term]]
+en = "map"
+es = "mapa"
+gloss = "map"
+use = "Mapa de los códigos postales de San Antonio."
+
+[[group.term]]
+en = "Everything else"
+es = "Todo lo demás"
+gloss = "All the rest"
+
+[[group.term]]
+en = "Source"
+es = "Fuente"
+gloss = "Source"
+use = "Fuente: SAPD Offenses, Open Data SA, CC BY."
+
+[[group.term]]
+en = "independent"
+es = "independiente"
+gloss = "independent"
+
+[[group.term]]
+en = "not affiliated with"
+es = "sin afiliación con"
+gloss = "without affiliation with"
+use = "Independiente, sin afiliación con la Ciudad de San Antonio."
+
+[[group.term]]
+en = "U.S. Census Bureau"
+es = "Oficina del Censo de los Estados Unidos"
+gloss = "Office of the Census of the United States"
+use = "Formas del mapa: Oficina del Censo de los Estados Unidos."
+tried = ["Oficina del Censo de EE. UU."]
+
+[[group.term]]
+en = "address, of a page"
+es = "dirección"
+gloss = "address"
+use = "No hay ninguna página en esta dirección."
+
+[[group.term]]
+en = "postmark"
+es = "matasellos"
+gloss = "postmark"
+use = "Matasellos: San Antonio, Texas, octubre de 2026"
+
+[[group.term]]
+en = "Downtown, the patrol area's name"
+es = "Downtown"
+gloss = "Downtown"
+use = "Dónde está el código postal 78205: zona de patrullaje Downtown."
+
+[[group.term]]
+en = "a handful of reports"
+es = "unos pocos reportes"
+gloss = "a few reports"
+use = "Los códigos postales pequeños pueden dar un salto con unos pocos reportes."
