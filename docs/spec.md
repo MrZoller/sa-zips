@@ -438,14 +438,14 @@ The site is built in English and Spanish from the first version. Decided Novembe
 No fluent reviewer is available, so on November 25, 2026 the owner chose a review that needs none:
 
 1. An AI model writes the Spanish strings, with the screens and a glossary of the fixed terms in view.
-2. A second, independent system, Google Translate, turns each Spanish string back into English. A string that does not come back meaning the same thing is reworked.
+2. A second, independent system, Google's Cloud Translation, turns each Spanish string back into English. A string that does not come back meaning the same thing is reworked. Until December 4, 2026 this step named Google Translate, whose page does not answer a program ("Reading the Spanish back", below).
 3. Every Spanish page says it is a translation and invites corrections through the "Report a problem" link.
 
 The same three steps apply to every string added later. This is not a native reader's review, which is why the label stays until one has read the pages.
 
 - Every word on the site lives in one strings file per language. Summary sentences are filled from templates in each language, never machine-translated at build time.
 - Spanish pages are a site of their own at es.sazips.com, with the English site's addresses: es.sazips.com/78213/2026-10 is the Spanish of sazips.com/78213/2026-10. The owner's choice of December 4, 2026, over one site with the Spanish under /es/ ("A site of its own", below). A language link sits in the masthead strip of every page.
-- The fixed terms are settled first, in a glossary: usual range, unusually high, unusually low, above its usual range, below its usual range, offenses reported, and the category names. Each has one Spanish form, used everywhere.
+- The fixed terms are settled first, in a glossary: usual range, unusually high, unusually low, above its usual range, below its usual range, offenses reported, and the category names. Each has one Spanish form, used everywhere. The glossary was written and approved on December 4, 2026 ("The glossary", below).
 - Sentences with numbers carry Spanish grammar in the template: singular and plural forms, and dates written the Spanish way, such as "31 de octubre de 2026".
 - Layouts leave slack, because Spanish runs longer than English.
 - Numbers keep U.S. formatting in both languages.
@@ -477,6 +477,86 @@ The owner chose the first: it costs nothing and moves nothing that is built. Its
 - **Room.** The Spanish site holds what the English one does, so each is 9,287 files at 33 editions and gains about 279 a month: about three years before either reaches 20,000. What to do then is the owner's choice then: a paid plan, fewer files, or the move to Workers.
 
 **Not built, and not settled.** The Español link on every page still points under `/es/` on the English site, where it opens the not-found page. It changes when the Spanish site is built and not before, so that no page links a host that does not answer. How a preview of one site finds the preview of the other, which has a different address at the host, is settled when the Spanish site is built. Pointing es.sazips.com at the Spanish project is the owner's, as the domain's other records were.
+
+### The glossary
+
+Written and approved on December 4, 2026. The owner chose among the ways offered for eight of its words, and approved the rest as written by merging it. A new or changed word is his to approve.
+
+- **Where it is.** The words are in `sazips/strings/glossary.toml`, and `python -m sazips.glossary` writes the page that lists them, `docs/glossary-es.md`, with what Google read each one back as. A test keeps the page in step with both.
+- **What it holds.** 67 terms in three groups: the fixed terms, the words every page leans on, and page names and labels. Each has the English, one Spanish form and the writer's own English for the Spanish, which is not an independent reading. Some have a sentence that uses the word, so that it is read back in its place and not only alone. A term whose Spanish was changed after it was read back keeps the form that was tried, and the page lists it with what it read as. A file that lists a term twice, or leaves a part out, is refused.
+- **Eight choices were the owner's,** each offered with the other ways to say it, what differs, and what Google read each way back as. He took the way proposed for all eight:
+
+  | English | Chosen | Read back as | Not chosen |
+  | --- | --- | --- | --- |
+  | How the reader is addressed | usted | "you" | tú, which read back the same |
+  | offenses reported | delitos reportados | "reported crimes" | delitos denunciados |
+  | police calls | llamadas policiales | "police calls" | llamadas de servicio; llamadas a la policía |
+  | brief | resumen | "summary" | boletín; informe |
+  | receipt | comprobante | "voucher" alone, "receipt" in a sentence | recibo |
+  | too few to judge | demasiado pocos para evaluar | "too few to assess" | demasiado pocos para juzgar |
+  | flagged | marcado | "marked" | señalado |
+  | zip code | código postal | "zip code" | código ZIP |
+
+  The closest was "receipt". "Recibo" read back as "receipt" alone and in a sentence, where "comprobante" alone read back as "voucher". He kept "comprobante": it is a paper that proves something, and "recibo" is what a store hands over, or a bill.
+- **The glossary says whether it is approved,** and the day (`approved`, `approved_on`), and its page says so in its first line. A draft says it is a draft.
+- **How the words were picked.** Plain words a neighbor would use, as in English. The city's own Spanish where it has a word, because a reader meets the same words on the city's pages: its Spanish companion to its Police Response dashboard for January to April 2025 says "llamadas de servicio", "delitos reportados" and "reporte policial", and a city memo in Spanish of April 1, 2026 says "oficiales de SAPD" and uses "agentes" for federal agents. Each was read in part on December 4, 2026. No word that judges a place or alarms, and a test holds the proposed words to that.
+- **Not in it.** The 247 plain names for kinds of call and types of offense come next, and each is the owner's to approve as the English names were. So are the sentences, and the line that says a page is a translation.
+
+### Reading the Spanish back
+
+Chosen December 4, 2026.
+
+**What was found.** The review the owner chose on November 25 has Google Translate turn each Spanish string back into English. Asked from the workspace the site is written in, Google Translate's page answered with a refusal, HTTP 429, at both addresses tried: its check for automated traffic. The refusal was not worked around.
+
+**The three ways considered:**
+
+| Way | What it takes | What it changes |
+| --- | --- | --- |
+| 1. Google's Cloud Translation, the service Google offers to programs. Chosen | A Google Cloud account with billing turned on, and one key kept as a secret of the repository | The step names Cloud Translation, not Google Translate |
+| 2. Google Translate's own page in the owner's browser, driven for him | The owner at his computer, now and each time words are added | Nothing |
+| 3. An open-source translator run where the site is written, Argos Translate | One file of 285 MB from the project's host | The step names another system, and a weaker reader: more strings would come back wrong through its fault |
+
+The owner chose the first. It is Google's, it answers a program, and a job can run it without him. Google's price list, read that day, gives the first 500,000 characters a month free and $20 a million after. The glossary's Spanish is 2,393 characters. The site's English strings are 63,188, so its Spanish would be about 80,000.
+
+Cloud Translation is not claimed to give word for word what Google Translate's page gives. A page that says how the Spanish was checked says "Google's Cloud Translation".
+
+**How it works.**
+
+- **One command,** `python -m sazips.readback`, with the standard library only. It asks Google for every Spanish text the record does not hold, from Spanish to English, as plain text.
+- **The record** is the `read-back` branch: `es-en.json` holds each Spanish text, Google's English for it and the day it was asked, and `status.json` says how the last run ended. A text is sent once. Its reading is never asked for again or changed, so the record also shows what a word read as on the day it was chosen.
+- **A reading reaches a pull request as a copy,** `sazips/strings/readback.json`, taken from the record with `--take`, which asks Google nothing and needs no key. The job then holds the copy to the record: a Spanish text with no reading in the copy, or with a reading or a day that is not the record's, fails the run. So a pull request cannot carry a reading Google did not give.
+- **The job** is `.github/workflows/read-back.yml`. It runs for a pull request that touches the glossary, the copy, the two modules or the job itself, and by hand. It never runs for a fork. It may write the `read-back` branch and nothing else: no issue, no pull request, no page.
+- **The key** is one secret of the repository, `GOOGLE_TRANSLATE_KEY`, handed to the one step that asks. It goes to Google in a header, never in an address, and it is never printed or written. A refusal is recorded as its number and Google's own codes for it, never as Google's sentence, so the record shows why a run failed without the log.
+- **The status counts what Google read,** texts and characters, on a run that fails as on one that passes, so the record of what was used is whole.
+- **A run sends at most 100,000 characters,** and refuses whole when it would send more, so a mistake cannot run up a bill. One request holds at most 100 texts and 4,500 characters: Google takes 128 texts and recommends at most 5,000 characters, by its documentation as read on December 4, 2026.
+- **What is read back for the glossary** is every Spanish text in it: each word proposed, each other way, each sentence that uses one, and each form that was tried and dropped. 111 texts.
+
+**What reading back shows, and what it cannot.** It shows a Spanish text whose meaning has moved: the owner sets the English that came back beside the English that went in, and reads no Spanish. It cannot show Spanish grammar, such as a word that should change with "delitos" or "llamadas". It cannot show tone: "usted" and "tú" read back as the same "you". It is not a native reader's review, which is why every Spanish page says it is a translation.
+
+**The first reading.** The owner made the key on the evening of December 4, 2026, and Google read all 109 Spanish texts of the glossary, 2,393 characters. The record dates them December 5, because the job's clock is UTC. Google took the key in the header.
+
+Two words did not come back meaning the same thing, and each was reworked and read again, 191 characters more:
+
+| English | Tried | Read back as | Now | Read back as |
+| --- | --- | --- | --- | --- |
+| What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | "What was included in the count" |
+| the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | "the city's data files" |
+
+"Contar" is both to count and to tell, which the writer had not seen. That is the kind of fault this step is for.
+
+What else it showed:
+
+- **Most words came back as the English or a word that means the same:** "usual range", "unusually high", "above its usual range", "police calls", "too few to assess", "two months in a row".
+- **"Delitos" comes back as "crimes".** Spanish has one plain word where English has "offenses" and "crime", so "offenses reported" and the heading "Reported crime" are both "delitos reportados".
+- **A word alone and in a sentence can read differently.** "Comprobante" alone came back "voucher", and "Ver el comprobante completo" came back "View full receipt". "Rango habitual" alone came back "usual range", and in a sentence once as "Typical range". A sentence is the better test, which is why each is read back filled in.
+- **"Usted" and "tú" came back the same,** word for word, as expected.
+- **No word for "flagged" comes back as "flagged".** "Marcado" came back "marked", and "señalado" came back "indicated" alone and "listed" in a sentence.
+
+**Not built.** The site's Spanish strings do not exist yet. A sentence will be read back filled with real figures, as a reader meets it, and a test will hold every Spanish string to its reading.
+
+**What was checked.** 24 tests for the command and the glossary, and three for the job, with a stand-in for Google that keeps what it was sent. Broken 70 ways in a scratch copy, each was noticed by a test, once two checks were added: that a text given twice is sent once, and that what was tried for a term is a list and not one word. One of the tests searches everything a run prints or writes for the key, with Google refusing and with Google saying the key back. The job's first run, with no key, wrote "no key" to the record's status, which showed that its checkout, its one permission and its push work. With the key it failed twice more, as it should: once with every reading missing from the pull request's copy, and once with the three new ones missing. It passed when the copy held all 111.
+
+The reviewer found one fault: when Google answered one request and refused the next, the run's status said it had sent nothing, though the readings it was given were kept. The counts are now kept as each request is answered, and a test refuses the second request to hold it.
 
 ## Agent access
 
@@ -1579,6 +1659,7 @@ Decided November 25, 2026.
 - **The free plan is enough for now.** It allows 20,000 files per site. The site as built on November 29, 2026 is 4,247 files for 33 editions, and a month adds about 126: a page and a text copy for each of 61 zips, the front page, its mark and the month's receipts. The not-found page, added December 1, is one more. At that rate the limit is about ten years off. As built on December 3, 2026, with a receipt for every flag and a copy as text beside every page, the site is 6,229 files, and a month holds 155 to 245 of them, 186 on average: at that rate the limit is about six years off. With a data file beside every brief, built the same day, it is 8,242 files and 252 MB, and a month holds 247 on average: about four years. With one beside every receipt, front page and list of every zip as well, also built that day, it is 9,286 files and 257 MB, and a month holds 232 to 367 of them, 279 on average: about three years. All but 105 of those files are a page, its copy as text or its data file, which Spanish would repeat: about 18,500 files at today's 33 editions, and over the limit about three months later. So how Spanish fits was a choice to make before it was built, and the owner made it on December 4, 2026: Spanish is a site of its own, with 20,000 files of its own (Spanish, "A site of its own"). The index for agents, added the same day, is one more file: 9,287, and 258 MB with the line that says how to cite each page. The picture a shared link's card shows, added December 4, is one more: 9,288. An earlier estimate here put the site at about 21,800 files at launch, over the limit from the first day. It counted 79 zips, 46 months and six files for each zip and month. Sixty-one zips have a brief, the history starts in February 2024, and of the six files only the page and its text copy are built. At the size of November 29, Spanish would have about doubled the count, to roughly 8,300 files, and a share image for every page as well would have made it roughly 12,300. The site has more than doubled since, and the figures above are the ones that stand. Until December 4, 2026 this entry said a paid tier "from $5 a month" allowed 100,000 files. That was wrong. On Pages, 100,000 files per site takes a paid Cloudflare plan, Pro or higher, and Pro is $20 a month billed yearly or $25 month to month. $5 a month is the Workers plan, which allows 100,000 files only to a site served from Workers. Limits and prices as checked on December 4, 2026, in Cloudflare's documentation for Pages and for Workers.
 - **Object storage** holds the dated snapshots of the city's files: a bucket in the project's Cloudflare account (How it runs, "The bucket"). They do not go in the repository.
 - **No map library.** Every map is a static image drawn by the monthly job.
+- **Google's Cloud Translation** reads the Spanish back into English, by the owner's choice of December 4, 2026 (Spanish, "Reading the Spanish back"). It is asked when Spanish words are written or changed, never when the site is built, and no page asks it for anything.
 
 The exploration used Python against the city's query service, which handled filtered pulls and citywide aggregates over 6.58 million rows.
 

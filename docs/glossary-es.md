@@ -1,0 +1,203 @@
+# Spanish glossary
+
+**Approved by the owner, 2026-12-04.** He chose among the ways listed under "The owner's choices" and approved the rest as written. A new or changed word is his to approve.
+
+**Read back.** 111 of the 111 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+
+This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
+
+## How the words were picked
+
+- **Plain words a neighbor would use,** as in English.
+- **The city's own Spanish where it has a word.** A reader meets the same words on the city's pages. Read on December 4, 2026, each in part: the city's Spanish companion to its Police Response dashboard for January to April 2025 ("llamadas de servicio", "llamadas de emergencia", "mediana", "delitos reportados", "reporte policial"); a city memo in Spanish of April 1, 2026 ("oficiales de SAPD", and "agentes" for federal agents); and SAPD's flyer on mailbox theft ("línea de no emergencia"), which addresses the reader as "tú".
+- **One Spanish form for each fixed term, used everywhere.**
+- **No word that judges a place or alarms.** Not "peligroso", "seguro", "alerta" or "destacado", which is "stood out".
+
+## The owner's choices
+
+### 1. How the reader is addressed
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | usted | "you" | Copie este resumen y haga su propia pregunta. | "Copy this summary and ask your own question." |
+| Not chosen | tú | "you" | Copia este resumen y haz tu propia pregunta. | "Copy this summary and ask your own question." |
+
+"Usted" is the respectful form and the usual one for public information. "Tú" is warmer, and the city's own flyers use it. Few sentences address the reader at all, and a button is a plain verb either way: "Copiar", "Compartir". English has one "you", so the two read back the same.
+
+### 2. offenses reported
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | delitos reportados | "reported crimes" | En octubre hubo 409 delitos reportados. | "In October, 409 crimes were reported." |
+| Not chosen | delitos denunciados | "reported crimes" | En octubre hubo 409 delitos denunciados. | "In October there were 409 reported crimes." |
+
+"Reportados" is the city's own word and the common one in Texas. "Denunciados" is the textbook word. It means reported by a victim, which is narrower than what the file counts.
+
+### 3. police calls
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | llamadas policiales | "police calls" | En octubre hubo 1,234 llamadas policiales. | "In October there were 1,234 police calls." |
+| Not chosen | llamadas de servicio | "service calls" | En octubre hubo 1,234 llamadas de servicio. | "In October there were 1,234 service calls." |
+| Not chosen | llamadas a la policía | "calls to the police" | En octubre hubo 1,234 llamadas a la policía. | "In October there were 1,234 calls to the police." |
+
+"Llamadas de servicio" is the city's term and is jargon, as "calls for service" is. "Llamadas a la policía" is the plainest, and is wrong for the calls officers start themselves. Running text says "llamadas" alone.
+
+### 4. brief
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | resumen | "summary" | Compartir este resumen | "Share this summary" |
+| Not chosen | boletín | "bulletin" | Compartir este boletín | "Share this newsletter" |
+| Not chosen | informe | "report" | Compartir este informe | "Share this report" |
+
+"Informe" and "reporte" are also what a police report is called. "Boletín" fits a monthly paper and can sound like an official notice.
+
+### 5. receipt
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | comprobante | "voucher" | Ver el comprobante completo | "View full receipt" |
+| Not chosen | recibo | "receipt" | Ver el recibo completo | "View full receipt" |
+
+"Recibo" is what a store hands over, and the English sense of showing the receipts does not carry. "Comprobante" is a paper that proves something.
+
+### 6. too few to judge
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | demasiado pocos para evaluar | "too few to assess" | Delitos reportados: demasiado pocos para evaluar. | "Crimes reported: too few to assess." |
+| Not chosen | demasiado pocos para juzgar | "too few to judge" | Delitos reportados: demasiado pocos para juzgar. | "Reported crimes: too few to judge." |
+
+"Juzgar" is also what a court does, and on a page about police it can read as judging people.
+
+### 7. flagged
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | marcado | "marked" | Este código postal ya no está marcado. | "This postal code is no longer marked." |
+| Not chosen | señalado | "indicated" | Este código postal ya no está señalado. | "This postal code is no longer listed." |
+
+"Señalado" can mean singled out or accused.
+
+### 8. zip code
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | código postal | "zip code" | Buscar un código postal | "Search for a postal code" |
+| Not chosen | código ZIP | "ZIP code" | Buscar un código ZIP | "Search for a ZIP code" |
+
+"Código ZIP" is the Postal Service's own Spanish and is shorter. "Código postal" is understood by every reader, wherever they learned Spanish. The site's name stays SA Zips.
+
+One more follows from the second choice: where the city has a Spanish word, the site uses it. That gives "oficiales" for officers, not "agentes", which in the city's own papers means federal agents, and "reporte policial" for a police report.
+
+## The fixed terms
+
+| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- | --- |
+| usual range | rango habitual | habitual range | "usual range" | Rango habitual de 310 a 398. | "Typical range of 310 to 398." |
+| unusually high | inusualmente alto | unusually high | "unusually high" | El número de delitos reportados fue inusualmente alto. | "The number of reported crimes was unusually high." |
+| unusually low | inusualmente bajo | unusually low | "unusually low" | El número de delitos reportados fue inusualmente bajo. | "The number of reported crimes was unusually low." |
+| above its usual range | por encima de su rango habitual | over its habitual range | "above its usual range" | Por encima de su rango habitual de 310 a 398. | "Above its usual range of 310 to 398." |
+| below its usual range | por debajo de su rango habitual | under its habitual range | "below its usual range" | Por debajo de su rango habitual de 310 a 398. | "Below its usual range of 310 to 398." |
+| inside its usual range | dentro de su rango habitual | within its habitual range | "within its usual range" | Septiembre estuvo dentro de su rango habitual. | "September was within its usual range." |
+| outside its usual range | fuera de su rango habitual | outside its habitual range | "outside its usual range" | Fuera de su rango habitual en octubre. | "Outside its usual range in October." |
+| too few to judge | demasiado pocos para evaluar | too few to assess | "too few to assess" |  |  |
+| offenses reported | delitos reportados | reported offenses | "reported crimes" |  |  |
+| Reported crime, as a heading | Delitos reportados | reported offenses | "Reported crimes" |  |  |
+| calls | llamadas | calls | "calls" |  |  |
+| Police calls, as a heading | Llamadas policiales | police calls | "Police calls" |  |  |
+| normal | normal | normal | "normal" | 48 de 51 códigos postales tuvieron un octubre normal. | "48 out of 51 postal codes had a normal October." |
+| flagged | marcado | marked | "marked" |  |  |
+| no longer unusual | ya no es inusual | is no longer unusual | "It is no longer unusual" |  |  |
+
+Not chosen, and why: "rango normal", because the site says "normal" of a month with no flag; "anormalmente alto", which sounds as if something is wrong; "más alto de lo habitual", which would blur with "above its usual range".
+
+## Words every page leans on
+
+| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- | --- |
+| zip code, zip | código postal | postal code | "zip code" |  |  |
+| brief | resumen | summary | "summary" |  |  |
+| receipt | comprobante | proof, receipt | "voucher" |  |  |
+| patrol area | zona de patrullaje | patrol zone | "patrol zone" |  |  |
+| Northwest patrol area | zona de patrullaje Noroeste | Northwest patrol zone | "Northwest patrol zone" |  |  |
+| kind of call | tipo de llamada | type of call | "type of call" |  |  |
+| type of offense | tipo de delito | type of offense | "type of crime" |  |  |
+| officers | oficiales | officers | "officers" |  |  |
+| started by officers | iniciadas por oficiales | started by officers | "initiated by officers" |  |  |
+| police report | reporte policial | police report | "police report" |  |  |
+| San Antonio police | la policía de San Antonio | the San Antonio police | "San Antonio police" |  |  |
+| the city | la ciudad | the city | "the city" |  |  |
+| citywide | en toda la ciudad | in the whole city | "throughout the city" | En toda la ciudad se reportaron 10,593 delitos. | "A total of 10,593 crimes were reported across the city." |
+| records | registros | records | "records" |  |  |
+| the city's files | los archivos de datos de la ciudad | the city's data files | "the city's data files" |  |  |
+| pulled on a day | obtenidos el | obtained on | "obtained the" | Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 29 de noviembre de 2026. | "Records up to October 31, 2026, as obtained from the city's data files on November 29, 2026." |
+| count, of offenses or of calls | número | number | "number" |  |  |
+| figures | cifras | figures | "figures" |  |  |
+| wait | espera | wait | "wait" |  |  |
+| typical, which is the median | típica | typical | "typical" | Espera típica: 17 minutos. | "Typical wait time: 17 minutes." |
+| emergency | de emergencia | of emergency | "emergency" | Llamadas de emergencia | "Emergency calls" |
+| non-emergency | no de emergencia | not of emergency | "not emergency" | Llamadas que no son de emergencia | "Non-emergency calls" |
+| two months running | dos meses seguidos | two months in a row | "two months in a row" |  |  |
+| a second month | por segundo mes | for a second month | "for the second month" |  |  |
+| luck, chance | el azar | chance | "chance" |  |  |
+| a day | por día | per day | "per day" |  |  |
+| other cities | otras ciudades | other cities | "other cities" |  |  |
+| land outside any city | terreno fuera de toda ciudad | land outside every city | "land outside of any city" |  |  |
+| corrections log | historial de correcciones | history of corrections | "correction history" |  |  |
+| front page | portada | front page | "front page" |  |  |
+| list of every zip | lista de todos los códigos postales | list of all the postal codes | "list of all postal codes" |  |  |
+| copy as text | copia en texto | copy in text | "copy in text" |  |  |
+| data file | archivo de datos | data file | "data file" |  |  |
+
+"Historial" and not "registro" for the log, because "registros" is the word for the city's records.
+
+## Page names and labels
+
+| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- | --- |
+| Methods | Métodos | methods | "Methods" |  |  |
+| Questions | Preguntas | questions | "Questions" |  |  |
+| About | Acerca de | about | "About" |  |  |
+| Corrections | Correcciones | corrections | "Corrections" |  |  |
+| How we know | Cómo lo sabemos | how we know it | "How do we know?" |  |  |
+| How to read this | Cómo leer esto | how to read this | "How to read this" |  |  |
+| How current this is | Qué tan actual es esto | how current this is | "How current is this?" |  |  |
+| Look further | Para saber más | to know more | "To learn more" |  |  |
+| Who to ask | A quién preguntar | whom to ask | "Who to ask" |  |  |
+| Keep in mind | A tener en cuenta | to keep in mind | "Things to keep in mind" |  |  |
+| What was counted | Qué se incluyó en el conteo | what was included in the count | "What was included in the count" |  |  |
+| Why it was flagged | Por qué se marcó | why it was marked | "Why was it marked" |  |  |
+| The month at a glance | El mes de un vistazo | the month at a glance | "The month at a glance" |  |  |
+| Find a zip | Buscar un código postal | search for a postal code | "Search for a postal code" |  |  |
+| Go | Ir | go | "Go" |  |  |
+| Report a problem | Reportar un problema | report a problem | "Report a problem" |  |  |
+| Share | Compartir | share | "Share" |  |  |
+| Print | Imprimir | print | "Print" |  |  |
+| Copy | Copiar | copy | "Copy" |  |  |
+
+## Reworked after reading back
+
+A word that did not come back meaning the same thing was changed. What was tried is kept here, with what it read back as.
+
+| English | Tried | Read back | Now | Read back |
+| --- | --- | --- | --- | --- |
+| the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | "the city's data files" |
+| What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | "What was included in the count" |
+
+## What the Spanish sentences must carry
+
+- **Gender and number.** "Delitos" is masculine and "llamadas" feminine, so a word beside them changes: "demasiado pocos" delitos and "demasiado pocas" llamadas, "reportados" and "iniciadas". A label that stands alone speaks of "el número" and stays masculine: "Inusualmente alto".
+- **One and many.** "1 delito", "2 delitos", "1 llamada", "2 llamadas".
+- **Dates the Spanish way.** "31 de octubre de 2026", with the month in lower case.
+- **"Last October" names its year.** "Octubre de 2025", because "el octubre pasado" can be read two ways in an October edition.
+- **Numbers as in English.** "10,593" and "12.5", as the spec has it. That is also how numbers are written in Texas and in Mexico.
+- **A zip by its number.** After the first mention a sentence can say "el 78216" and not repeat "código postal", which is long.
+- **Room.** "Código postal" is 13 letters where "zip" is 3, and "Buscar un código postal" has to fit over the zip box. Each label is measured at 320, 360 and 390 px wide before it is settled.
+
+## Not in this glossary
+
+- **The 247 plain names** for kinds of call and types of offense. They come next, each with the city's own Spanish where it has one, and each is the owner's to approve as the English names were.
+- **Sentences.** A sentence is written from these words, and each is read back before it is used.
+- **The line that says a page is a translation.** New words, and the owner's to approve.

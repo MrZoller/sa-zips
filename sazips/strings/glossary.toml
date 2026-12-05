@@ -1,0 +1,489 @@
+# The Spanish glossary: the fixed terms and the words every page leans on, each with one Spanish form.
+#
+# The Spanish site's sentences are written from these words. Every Spanish word here is the owner's to approve:
+# `approved` says whether he has, and `approved_on` the day. A new or changed word is his to approve again. `python -m sazips.glossary` writes
+# docs/glossary-es.md from this file, with what Google read each Spanish text back as.
+#
+# en      the English, as the site says it
+# es      the Spanish proposed
+# gloss   the writer's own English for the Spanish, word for word. It is not an independent reading
+# use     a sentence that uses the Spanish, so that it is read back in its place and not only alone
+# tried   Spanish forms that were tried and dropped because they did not come back meaning the same thing
+# other   another way to say it, with its own `use`: read back too, so the two can be set side by side
+
+approved = true
+approved_on = "2026-12-04"
+
+[page]
+picked = [
+  "**Plain words a neighbor would use,** as in English.",
+  "**The city's own Spanish where it has a word.** A reader meets the same words on the city's pages. Read on December 4, 2026, each in part: the city's Spanish companion to its Police Response dashboard for January to April 2025 (\"llamadas de servicio\", \"llamadas de emergencia\", \"mediana\", \"delitos reportados\", \"reporte policial\"); a city memo in Spanish of April 1, 2026 (\"oficiales de SAPD\", and \"agentes\" for federal agents); and SAPD's flyer on mailbox theft (\"línea de no emergencia\"), which addresses the reader as \"tú\".",
+  "**One Spanish form for each fixed term, used everywhere.**",
+  "**No word that judges a place or alarms.** Not \"peligroso\", \"seguro\", \"alerta\" or \"destacado\", which is \"stood out\".",
+]
+follows = "One more follows from the second choice: where the city has a Spanish word, the site uses it. That gives \"oficiales\" for officers, not \"agentes\", which in the city's own papers means federal agents, and \"reporte policial\" for a police report."
+carry = [
+  "**Gender and number.** \"Delitos\" is masculine and \"llamadas\" feminine, so a word beside them changes: \"demasiado pocos\" delitos and \"demasiado pocas\" llamadas, \"reportados\" and \"iniciadas\". A label that stands alone speaks of \"el número\" and stays masculine: \"Inusualmente alto\".",
+  "**One and many.** \"1 delito\", \"2 delitos\", \"1 llamada\", \"2 llamadas\".",
+  "**Dates the Spanish way.** \"31 de octubre de 2026\", with the month in lower case.",
+  "**\"Last October\" names its year.** \"Octubre de 2025\", because \"el octubre pasado\" can be read two ways in an October edition.",
+  "**Numbers as in English.** \"10,593\" and \"12.5\", as the spec has it. That is also how numbers are written in Texas and in Mexico.",
+  "**A zip by its number.** After the first mention a sentence can say \"el 78216\" and not repeat \"código postal\", which is long.",
+  "**Room.** \"Código postal\" is 13 letters where \"zip\" is 3, and \"Buscar un código postal\" has to fit over the zip box. Each label is measured at 320, 360 and 390 px wide before it is settled.",
+]
+later = [
+  "**The 247 plain names** for kinds of call and types of offense. They come next, each with the city's own Spanish where it has one, and each is the owner's to approve as the English names were.",
+  "**Sentences.** A sentence is written from these words, and each is read back before it is used.",
+  "**The line that says a page is a translation.** New words, and the owner's to approve.",
+]
+
+# The choices that are the owner's: two or more ways that differ in what they say or how they sound.
+# `es` is the way proposed, and once the glossary is approved, the way he chose.
+
+[[choice]]
+en = "How the reader is addressed"
+es = "usted"
+use = "Copie este resumen y haga su propia pregunta."
+differs = "\"Usted\" is the respectful form and the usual one for public information. \"Tú\" is warmer, and the city's own flyers use it. Few sentences address the reader at all, and a button is a plain verb either way: \"Copiar\", \"Compartir\". English has one \"you\", so the two read back the same."
+[[choice.other]]
+es = "tú"
+use = "Copia este resumen y haz tu propia pregunta."
+
+[[choice]]
+en = "offenses reported"
+term = "offenses reported"
+es = "delitos reportados"
+use = "En octubre hubo 409 delitos reportados."
+differs = "\"Reportados\" is the city's own word and the common one in Texas. \"Denunciados\" is the textbook word. It means reported by a victim, which is narrower than what the file counts."
+[[choice.other]]
+es = "delitos denunciados"
+use = "En octubre hubo 409 delitos denunciados."
+
+[[choice]]
+en = "police calls"
+term = "Police calls, as a heading"
+es = "llamadas policiales"
+use = "En octubre hubo 1,234 llamadas policiales."
+differs = "\"Llamadas de servicio\" is the city's term and is jargon, as \"calls for service\" is. \"Llamadas a la policía\" is the plainest, and is wrong for the calls officers start themselves. Running text says \"llamadas\" alone."
+[[choice.other]]
+es = "llamadas de servicio"
+use = "En octubre hubo 1,234 llamadas de servicio."
+[[choice.other]]
+es = "llamadas a la policía"
+use = "En octubre hubo 1,234 llamadas a la policía."
+
+[[choice]]
+en = "brief"
+term = "brief"
+es = "resumen"
+use = "Compartir este resumen"
+differs = "\"Informe\" and \"reporte\" are also what a police report is called. \"Boletín\" fits a monthly paper and can sound like an official notice."
+[[choice.other]]
+es = "boletín"
+use = "Compartir este boletín"
+[[choice.other]]
+es = "informe"
+use = "Compartir este informe"
+
+[[choice]]
+en = "receipt"
+term = "receipt"
+es = "comprobante"
+use = "Ver el comprobante completo"
+differs = "\"Recibo\" is what a store hands over, and the English sense of showing the receipts does not carry. \"Comprobante\" is a paper that proves something."
+[[choice.other]]
+es = "recibo"
+use = "Ver el recibo completo"
+
+[[choice]]
+en = "too few to judge"
+term = "too few to judge"
+es = "demasiado pocos para evaluar"
+use = "Delitos reportados: demasiado pocos para evaluar."
+differs = "\"Juzgar\" is also what a court does, and on a page about police it can read as judging people."
+[[choice.other]]
+es = "demasiado pocos para juzgar"
+use = "Delitos reportados: demasiado pocos para juzgar."
+
+[[choice]]
+en = "flagged"
+term = "flagged"
+es = "marcado"
+use = "Este código postal ya no está marcado."
+differs = "\"Señalado\" can mean singled out or accused."
+[[choice.other]]
+es = "señalado"
+use = "Este código postal ya no está señalado."
+
+[[choice]]
+en = "zip code"
+term = "zip code, zip"
+es = "código postal"
+use = "Buscar un código postal"
+differs = "\"Código ZIP\" is the Postal Service's own Spanish and is shorter. \"Código postal\" is understood by every reader, wherever they learned Spanish. The site's name stays SA Zips."
+[[choice.other]]
+es = "código ZIP"
+use = "Buscar un código ZIP"
+
+# The words, in three groups.
+
+[[group]]
+name = "The fixed terms"
+note = "Not chosen, and why: \"rango normal\", because the site says \"normal\" of a month with no flag; \"anormalmente alto\", which sounds as if something is wrong; \"más alto de lo habitual\", which would blur with \"above its usual range\"."
+
+[[group.term]]
+en = "usual range"
+es = "rango habitual"
+gloss = "habitual range"
+use = "Rango habitual de 310 a 398."
+
+[[group.term]]
+en = "unusually high"
+es = "inusualmente alto"
+gloss = "unusually high"
+use = "El número de delitos reportados fue inusualmente alto."
+
+[[group.term]]
+en = "unusually low"
+es = "inusualmente bajo"
+gloss = "unusually low"
+use = "El número de delitos reportados fue inusualmente bajo."
+
+[[group.term]]
+en = "above its usual range"
+es = "por encima de su rango habitual"
+gloss = "over its habitual range"
+use = "Por encima de su rango habitual de 310 a 398."
+
+[[group.term]]
+en = "below its usual range"
+es = "por debajo de su rango habitual"
+gloss = "under its habitual range"
+use = "Por debajo de su rango habitual de 310 a 398."
+
+[[group.term]]
+en = "inside its usual range"
+es = "dentro de su rango habitual"
+gloss = "within its habitual range"
+use = "Septiembre estuvo dentro de su rango habitual."
+
+[[group.term]]
+en = "outside its usual range"
+es = "fuera de su rango habitual"
+gloss = "outside its habitual range"
+use = "Fuera de su rango habitual en octubre."
+
+[[group.term]]
+en = "too few to judge"
+es = "demasiado pocos para evaluar"
+gloss = "too few to assess"
+
+[[group.term]]
+en = "offenses reported"
+es = "delitos reportados"
+gloss = "reported offenses"
+
+[[group.term]]
+en = "Reported crime, as a heading"
+es = "Delitos reportados"
+gloss = "reported offenses"
+
+[[group.term]]
+en = "calls"
+es = "llamadas"
+gloss = "calls"
+
+[[group.term]]
+en = "Police calls, as a heading"
+es = "Llamadas policiales"
+gloss = "police calls"
+
+[[group.term]]
+en = "normal"
+es = "normal"
+gloss = "normal"
+use = "48 de 51 códigos postales tuvieron un octubre normal."
+
+[[group.term]]
+en = "flagged"
+es = "marcado"
+gloss = "marked"
+
+[[group.term]]
+en = "no longer unusual"
+es = "ya no es inusual"
+gloss = "is no longer unusual"
+
+[[group]]
+name = "Words every page leans on"
+note = "\"Historial\" and not \"registro\" for the log, because \"registros\" is the word for the city's records."
+
+[[group.term]]
+en = "zip code, zip"
+es = "código postal"
+gloss = "postal code"
+
+[[group.term]]
+en = "brief"
+es = "resumen"
+gloss = "summary"
+
+[[group.term]]
+en = "receipt"
+es = "comprobante"
+gloss = "proof, receipt"
+
+[[group.term]]
+en = "patrol area"
+es = "zona de patrullaje"
+gloss = "patrol zone"
+
+[[group.term]]
+en = "Northwest patrol area"
+es = "zona de patrullaje Noroeste"
+gloss = "Northwest patrol zone"
+
+[[group.term]]
+en = "kind of call"
+es = "tipo de llamada"
+gloss = "type of call"
+
+[[group.term]]
+en = "type of offense"
+es = "tipo de delito"
+gloss = "type of offense"
+
+[[group.term]]
+en = "officers"
+es = "oficiales"
+gloss = "officers"
+
+[[group.term]]
+en = "started by officers"
+es = "iniciadas por oficiales"
+gloss = "started by officers"
+
+[[group.term]]
+en = "police report"
+es = "reporte policial"
+gloss = "police report"
+
+[[group.term]]
+en = "San Antonio police"
+es = "la policía de San Antonio"
+gloss = "the San Antonio police"
+
+[[group.term]]
+en = "the city"
+es = "la ciudad"
+gloss = "the city"
+
+[[group.term]]
+en = "citywide"
+es = "en toda la ciudad"
+gloss = "in the whole city"
+use = "En toda la ciudad se reportaron 10,593 delitos."
+
+[[group.term]]
+en = "records"
+es = "registros"
+gloss = "records"
+
+[[group.term]]
+en = "the city's files"
+es = "los archivos de datos de la ciudad"
+gloss = "the city's data files"
+tried = ["los archivos de la ciudad"]
+
+[[group.term]]
+en = "pulled on a day"
+es = "obtenidos el"
+gloss = "obtained on"
+use = "Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 29 de noviembre de 2026."
+
+[[group.term]]
+en = "count, of offenses or of calls"
+es = "número"
+gloss = "number"
+
+[[group.term]]
+en = "figures"
+es = "cifras"
+gloss = "figures"
+
+[[group.term]]
+en = "wait"
+es = "espera"
+gloss = "wait"
+
+[[group.term]]
+en = "typical, which is the median"
+es = "típica"
+gloss = "typical"
+use = "Espera típica: 17 minutos."
+
+[[group.term]]
+en = "emergency"
+es = "de emergencia"
+gloss = "of emergency"
+use = "Llamadas de emergencia"
+
+[[group.term]]
+en = "non-emergency"
+es = "no de emergencia"
+gloss = "not of emergency"
+use = "Llamadas que no son de emergencia"
+
+[[group.term]]
+en = "two months running"
+es = "dos meses seguidos"
+gloss = "two months in a row"
+
+[[group.term]]
+en = "a second month"
+es = "por segundo mes"
+gloss = "for a second month"
+
+[[group.term]]
+en = "luck, chance"
+es = "el azar"
+gloss = "chance"
+
+[[group.term]]
+en = "a day"
+es = "por día"
+gloss = "per day"
+
+[[group.term]]
+en = "other cities"
+es = "otras ciudades"
+gloss = "other cities"
+
+[[group.term]]
+en = "land outside any city"
+es = "terreno fuera de toda ciudad"
+gloss = "land outside every city"
+
+[[group.term]]
+en = "corrections log"
+es = "historial de correcciones"
+gloss = "history of corrections"
+
+[[group.term]]
+en = "front page"
+es = "portada"
+gloss = "front page"
+
+[[group.term]]
+en = "list of every zip"
+es = "lista de todos los códigos postales"
+gloss = "list of all the postal codes"
+
+[[group.term]]
+en = "copy as text"
+es = "copia en texto"
+gloss = "copy in text"
+
+[[group.term]]
+en = "data file"
+es = "archivo de datos"
+gloss = "data file"
+
+[[group]]
+name = "Page names and labels"
+
+[[group.term]]
+en = "Methods"
+es = "Métodos"
+gloss = "methods"
+
+[[group.term]]
+en = "Questions"
+es = "Preguntas"
+gloss = "questions"
+
+[[group.term]]
+en = "About"
+es = "Acerca de"
+gloss = "about"
+
+[[group.term]]
+en = "Corrections"
+es = "Correcciones"
+gloss = "corrections"
+
+[[group.term]]
+en = "How we know"
+es = "Cómo lo sabemos"
+gloss = "how we know it"
+
+[[group.term]]
+en = "How to read this"
+es = "Cómo leer esto"
+gloss = "how to read this"
+
+[[group.term]]
+en = "How current this is"
+es = "Qué tan actual es esto"
+gloss = "how current this is"
+
+[[group.term]]
+en = "Look further"
+es = "Para saber más"
+gloss = "to know more"
+
+[[group.term]]
+en = "Who to ask"
+es = "A quién preguntar"
+gloss = "whom to ask"
+
+[[group.term]]
+en = "Keep in mind"
+es = "A tener en cuenta"
+gloss = "to keep in mind"
+
+[[group.term]]
+en = "What was counted"
+es = "Qué se incluyó en el conteo"
+gloss = "what was included in the count"
+tried = ["Qué se contó"]
+
+[[group.term]]
+en = "Why it was flagged"
+es = "Por qué se marcó"
+gloss = "why it was marked"
+
+[[group.term]]
+en = "The month at a glance"
+es = "El mes de un vistazo"
+gloss = "the month at a glance"
+
+[[group.term]]
+en = "Find a zip"
+es = "Buscar un código postal"
+gloss = "search for a postal code"
+
+[[group.term]]
+en = "Go"
+es = "Ir"
+gloss = "go"
+
+[[group.term]]
+en = "Report a problem"
+es = "Reportar un problema"
+gloss = "report a problem"
+
+[[group.term]]
+en = "Share"
+es = "Compartir"
+gloss = "share"
+
+[[group.term]]
+en = "Print"
+es = "Imprimir"
+gloss = "print"
+
+[[group.term]]
+en = "Copy"
+es = "Copiar"
+gloss = "copy"
