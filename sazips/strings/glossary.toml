@@ -224,7 +224,7 @@ en = "ranking"
 term = "ranking"
 es = "ranking"
 use = "Esto no es un ranking."
-differs = "Every page says the site is not a ranking, so this word is on all of them. \"Ranking\" is the word Spanish-language news uses, and it reads back as itself. \"Clasificación\" is the dictionary's word, and it also means sorting into classes, which the site does do when it sorts zips by their reading."
+differs = "Every page says the site is not a ranking, so this word is on all of them. \"Ranking\" is the word Spanish-language news uses. \"Clasificación\" is the dictionary's word, and in the sentence it read back as \"ranking\" too. Alone it is \"classification\": it also means sorting into classes, which the site does do when it sorts zips by their reading."
 [[choice.other]]
 es = "clasificación"
 use = "Esto no es una clasificación."
@@ -236,12 +236,12 @@ use = "Esto no es una lista de posiciones."
 open = true
 en = "a reading: what the rule found for a zip"
 term = "reading"
-es = "evaluación"
-use = "El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista."
-differs = "The rule judges a zip, and \"to judge\" is already \"evaluar\" in \"demasiado pocos para evaluar\", so what it finds is an \"evaluación\". \"Lectura\" is the literal word, and in Spanish it is first the act of reading a text. \"Resultado\" is plain, and says less: a count is a result too."
-[[choice.other]]
 es = "lectura"
 use = "El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista."
+differs = "\"Lectura\" is the literal word, and it read back as \"reading\". \"Evaluación\" follows from \"evaluar\", the glossary's word for judging, and was the first pick: in the sentence it read back as \"its rating\", and a rating is what the site does not give. \"Resultado\" is plain, and says less: a count is a result too."
+[[choice.other]]
+es = "evaluación"
+use = "El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista."
 [[choice.other]]
 es = "resultado"
 use = "El número de octubre de cada código postal, su rango habitual y su resultado están en una sola lista."
@@ -281,6 +281,20 @@ use = "Este mes hubo 2, habitualmente ninguno."
 [[choice.other]]
 es = "habitualmente no hay"
 use = "Este mes hubo 2, habitualmente no hay."
+
+[[choice]]
+open = true
+en = "a second month"
+term = "a second month"
+es = "por segundo mes seguido"
+use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido"
+differs = "The glossary said \"por segundo mes\", approved on December 4, 2026. After a range of numbers it read back as \"per second month\", as \"llamadas por\" read back as \"calls per\". \"Seguido\" is the glossary's own word in \"dos meses seguidos\", two months running. \"Consecutivo\" says the same in a longer word."
+[[choice.other]]
+es = "por segundo mes"
+use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes"
+[[choice.other]]
+es = "por segundo mes consecutivo"
+use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes consecutivo"
 
 # The words, in groups.
 
@@ -498,8 +512,10 @@ gloss = "two months in a row"
 
 [[group.term]]
 en = "a second month"
-es = "por segundo mes"
-gloss = "for a second month"
+es = "por segundo mes seguido"
+gloss = "for a second month in a row"
+use = "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido"
+tried = ["por segundo mes"]
 
 [[group.term]]
 en = "luck, chance"
@@ -782,8 +798,8 @@ gloss = "Police data by zip code"
 
 [[group.term]]
 en = "reading"
-es = "evaluación"
-gloss = "evaluation"
+es = "lectura"
+gloss = "reading"
 
 [[group.term]]
 en = "usually"
@@ -805,9 +821,10 @@ use = "Un 9% menos que en octubre del año pasado."
 
 [[group.term]]
 en = "about, before a number"
-es = "cerca de"
-gloss = "close to"
-use = "Cerca de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar."
+es = "alrededor de"
+gloss = "around"
+use = "Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar."
+tried = ["cerca de"]
 
 [[group.term]]
 en = "well outside its range"
@@ -856,9 +873,10 @@ use = "Independiente, sin afiliación con la Ciudad de San Antonio."
 
 [[group.term]]
 en = "U.S. Census Bureau"
-es = "Oficina del Censo de EE. UU."
-gloss = "Office of the Census of the U.S."
-use = "Formas del mapa: Oficina del Censo de EE. UU."
+es = "Oficina del Censo de los Estados Unidos"
+gloss = "Office of the Census of the United States"
+use = "Formas del mapa: Oficina del Censo de los Estados Unidos."
+tried = ["Oficina del Censo de EE. UU."]
 
 [[group.term]]
 en = "address, of a page"

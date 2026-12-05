@@ -76,7 +76,8 @@ span_year = "del {first_day} de {first_month} al {last_day} de {last_month} de {
 span = "del {first} al {last}"
 records = "Registros hasta el {last_day}, tal como se obtuvieron de los archivos de datos de la ciudad el {pulled}."
 changes = "Si la ciudad cambia más adelante una cifra que aparece aquí, el historial de correcciones lo indica."
-today = "La ciudad muestra sus registros tal como están hoy. Esta página los cuenta tal como estaban el {pulled}, así que los dos números pueden ser distintos."
+# Not "los cuenta": "contar" is also to tell, and it came back as "shows them".
+today = "La ciudad muestra sus registros tal como están hoy. Esta página hizo su conteo con los registros tal como estaban el {pulled}, así que los dos números pueden ser distintos."
 
 # Against the same month a year earlier. "Last October" is said as "octubre del año pasado".
 [change]
@@ -111,7 +112,8 @@ level = ", mientras que la ciudad se mantuvo al mismo nivel"
 "3/4" = "tres de cada cuatro {things}"
 "4/5" = "cuatro de cada cinco {things}"
 "9/10" = "nueve de cada diez {things}"
-about = "cerca de {fraction}"
+# "Cerca de" came back as "nearly", which is only the low side of "about".
+about = "alrededor de {fraction}"
 
 [things]
 calls = "llamadas"
@@ -183,12 +185,13 @@ below_again = "Por debajo de su rango habitual de {low} a {high}. También estuv
 range = "Rango habitual de {low} a {high}."
 
 [front.outside]
-note = "Ninguno de estos está marcado. Cerca de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos."
+note = "Ninguno de estos está marcado. Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos."
 
+# The last sentence says "quedan fuera de su rango" over again: "lo están" came back as "are flagged".
 [front.rest.flags]
 none = "Los otros {normal} códigos postales estuvieron dentro de su rango habitual."
-one = "Los otros {normal} códigos postales no fueron inusuales. Uno de ellos estuvo fuera de su rango habitual en {month} sin quedar marcado. Cerca de ocho lo están en cualquier mes, por azar."
-some = "Los otros {normal} códigos postales no fueron inusuales. {Outside} de ellos estuvieron fuera de su rango habitual en {month} sin quedar marcados. Cerca de ocho lo están en cualquier mes, por azar."
+one = "Los otros {normal} códigos postales no fueron inusuales. Uno de ellos estuvo fuera de su rango habitual en {month} sin quedar marcado. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar."
+some = "Los otros {normal} códigos postales no fueron inusuales. {Outside} de ellos estuvieron fuera de su rango habitual en {month} sin quedar marcados. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar."
 
 [front.rest.quiet]
 all = "Todos los {judged} códigos postales estuvieron dentro de su rango habitual."
@@ -208,13 +211,14 @@ alt_quiet = "Mapa de los códigos postales de San Antonio. Ninguno es inusual es
 alt_quiet_one = "Mapa de los códigos postales de San Antonio. Ninguno es inusual este mes. Uno estuvo fuera de su rango habitual en {month}: {zips}."
 alt_quiet_none = "Mapa de los códigos postales de San Antonio. Ninguno es inusual este mes, y todos los {judged} están dentro de su rango habitual."
 
+# "El código postal" stands before the zip: "Delitos por día en 78240" came back as a count, "totaled 78,240".
 [front.bars]
-low = "Delitos por día en {zip} durante catorce meses. Los dos últimos, {last_month} y {month}, son los más bajos."
-high = "Delitos por día en {zip} durante catorce meses. Los dos últimos, {last_month} y {month}, son los más altos."
+low = "Delitos por día en el código postal {zip} durante catorce meses. Los dos últimos, {last_month} y {month}, son los más bajos."
+high = "Delitos por día en el código postal {zip} durante catorce meses. Los dos últimos, {last_month} y {month}, son los más altos."
 
 # The zip box, for a zip with no brief. {list} is the words below, linked to the month's list of every zip.
 [front.zip]
-no_map = "{zip} no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos está en {list}."
+no_map = "{zip} no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos reportados aparece en {list}."
 calls_only = "{zip} no tiene resumen. La policía de San Antonio tiene llamadas registradas allí y ningún delito reportado. Un resumen necesita ambas cosas."
 nothing = "{zip} no tiene resumen. La policía de San Antonio no tiene registros allí. No cubre las otras ciudades ni el terreno del condado alrededor de San Antonio."
 list = "la lista de todos los códigos postales"
@@ -238,24 +242,25 @@ other = "{count} delitos reportados"
 call = "1 llamada policial"
 calls = "{count} llamadas policiales"
 
+# A flag is "por segundo mes seguido": after a range of numbers, "por segundo mes" came back as "per second month".
 [card.reading]
 inside = "dentro de su rango habitual de {low} a {high}"
 above = "por encima de su rango habitual de {low} a {high}"
 below = "por debajo de su rango habitual de {low} a {high}"
-high = "por encima de su rango habitual de {low} a {high} por segundo mes"
-low = "por debajo de su rango habitual de {low} a {high} por segundo mes"
+high = "por encima de su rango habitual de {low} a {high} por segundo mes seguido"
+low = "por debajo de su rango habitual de {low} a {high} por segundo mes seguido"
 few = "demasiado pocos para evaluar"
 
 [card.reading.flat]
 above = "por encima de su número habitual de {low}"
 below = "por debajo de su número habitual de {low}"
-high = "por encima de su número habitual de {low} por segundo mes"
-low = "por debajo de su número habitual de {low} por segundo mes"
+high = "por encima de su número habitual de {low} por segundo mes seguido"
+low = "por debajo de su número habitual de {low} por segundo mes seguido"
 
 # "No hay" agrees with offenses and with calls alike.
 [card.reading.none]
 above = "donde habitualmente no hay"
-high = "por segundo mes donde habitualmente no hay"
+high = "por segundo mes seguido donde habitualmente no hay"
 
 # --------------------------------------------------------------- patrol areas
 
@@ -309,14 +314,15 @@ group_no_longer = "Ya no es inusual"
 group_outside = "Fuera de su rango en {month}"
 how_we_know = "Cómo lo sabemos"
 # The symbol on a bar is the month's count. Not "marca", which would read as the flag.
-bar_caption = "La franja oscura de cada barra es el rango habitual del código postal. El símbolo es {month}."
+bar_caption = "En cada barra, la franja oscura es el rango habitual de ese código postal. El símbolo es {month}."
 box_zip = "Cómo lo sabemos · {zip}"
 box_zip_link = "Ver el comprobante completo"
 box_all = "Cómo lo sabemos · los {judged} códigos postales"
-box_all_text = "El número de {month} de cada código postal, su rango habitual y su evaluación están en una sola lista, cada uno con un enlace a los registros de la ciudad."
+box_all_text = "El número de {month} de cada código postal, su rango habitual y su lectura están en una sola lista, cada uno con un enlace a los registros de la ciudad."
 box_all_link = "Ver los {judged} códigos postales"
 rest = "Todo lo demás"
-pick = "Elija un código postal para ver su resumen completo."
+# Not "su resumen": with "usted", "su" is also "your".
+pick = "Elija un código postal para ver el resumen completo."
 read = "Cómo leer esto"
 read_lines = [
   "Un código postal marcado estuvo fuera de su propio rango habitual dos meses seguidos, por un margen amplio las dos veces.",
@@ -324,7 +330,7 @@ read_lines = [
   "Los números son delitos reportados a la policía de San Antonio. Los meses se comparan por día.",
 ]
 current = "Qué tan actual es esto"
-source = "Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de EE. UU. Independiente, sin afiliación con la Ciudad de San Antonio."
+source = "Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de los Estados Unidos. Independiente, sin afiliación con la Ciudad de San Antonio."
 
 [ui.zips]
 title = "Todos los códigos postales, {month} de {year} | SA Zips"
@@ -342,6 +348,20 @@ home = "Ir a la portada"
 [ui.notfound.foot]
 current = "Qué tan actual es esto"
 source = "Independiente, y no es un ranking. Sin afiliación con la Ciudad de San Antonio. Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY."
+
+# What was tried for a sentence and dropped after it was read back, as it was read: the page lists each with what it
+# came back as.
+[tried]
+"dates.today" = ["La ciudad muestra sus registros tal como están hoy. Esta página los cuenta tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos."]
+"fractions.about" = ["Cerca de dos de cada tres llamadas terminaron sin un reporte escrito."]
+"front.rest.flags.some" = ["Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Cerca de ocho lo están en cualquier mes, por azar."]
+"front.bars.low" = ["Delitos por día en 78240 durante catorce meses. Los dos últimos, septiembre y octubre, son los más bajos."]
+"front.zip.no_map" = ["78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. Su número de delitos está en la lista de todos los códigos postales."]
+"card.reading.low" = ["78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes"]
+"ui.front.bar_caption" = ["La franja oscura de cada barra es el rango habitual del código postal. El símbolo es octubre."]
+"ui.front.box_all_text" = ["El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista, cada uno con un enlace a los registros de la ciudad."]
+"ui.front.pick" = ["Elija un código postal para ver su resumen completo."]
+"ui.front.source" = ["Esto no es un ranking. Fuente: SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de EE. UU. Independiente, sin afiliación con la Ciudad de San Antonio."]
 
 
 # Types of offense. `said` is the name inside a sentence, where it is not the label in lower case: an offense that can

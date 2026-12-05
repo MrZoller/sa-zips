@@ -251,6 +251,10 @@ def framed(w: sentences.Words, key: str, text: str) -> str | None:
         return card(text, reading)
     if key.startswith("card.reading."):
         return card(made["counted"], text)
+    if key == "card.title.city":            # as the title of the whole city's receipt names it
+        city = {name: w.number(number) for name, number in numbers("front.city.low").items()}
+        return w.raw("card.title.receipt").format(who=text, month=w.month_year(THIS), counted=w.raw("card.counted.other").format(**city),
+                                                  reading=w.raw("card.reading.low").format(**city))
     try:
         frames = w.raw("readback")
     except KeyError:

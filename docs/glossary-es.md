@@ -4,9 +4,9 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Added since, and not approved:** 6 marked "proposed" below. Each is the owner's to approve.
+**Added since, and not approved:** 7 marked "proposed" below. Each is the owner's to approve.
 
-**Read back.** 173 of the 226 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 225 of the 233 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -164,28 +164,28 @@ The Texas courts' glossary gives "violencia intrafamiliar". "Violencia familiar"
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | ranking | not read yet | Esto no es un ranking. | not read yet |
-| Other | clasificación | not read yet | Esto no es una clasificación. | not read yet |
-| Other | lista de posiciones | not read yet | Esto no es una lista de posiciones. | not read yet |
+| Proposed | ranking | "ranking" | Esto no es un ranking. | "This is not a ranking." |
+| Other | clasificación | "classification" | Esto no es una clasificación. | "This is not a ranking." |
+| Other | lista de posiciones | "list of positions" | Esto no es una lista de posiciones. | "This is not a list of positions." |
 
-Every page says the site is not a ranking, so this word is on all of them. "Ranking" is the word Spanish-language news uses, and it reads back as itself. "Clasificación" is the dictionary's word, and it also means sorting into classes, which the site does do when it sorts zips by their reading.
+Every page says the site is not a ranking, so this word is on all of them. "Ranking" is the word Spanish-language news uses. "Clasificación" is the dictionary's word, and in the sentence it read back as "ranking" too. Alone it is "classification": it also means sorting into classes, which the site does do when it sorts zips by their reading.
 
 ### 17. a reading: what the rule found for a zip (proposed)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | evaluación | not read yet | El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista. | not read yet |
-| Other | lectura | not read yet | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista. | not read yet |
-| Other | resultado | not read yet | El número de octubre de cada código postal, su rango habitual y su resultado están en una sola lista. | not read yet |
+| Proposed | lectura | "reading" | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista. | "The October number for each postal code, its usual range, and its reading are all in one list." |
+| Other | evaluación | "assessment" | El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista. | "The October number for each postal code, its usual range, and its rating are all in one list." |
+| Other | resultado | "result" | El número de octubre de cada código postal, su rango habitual y su resultado están en una sola lista. | "The October number for each postal code, its usual range, and its result are all in one list." |
 
-The rule judges a zip, and "to judge" is already "evaluar" in "demasiado pocos para evaluar", so what it finds is an "evaluación". "Lectura" is the literal word, and in Spanish it is first the act of reading a text. "Resultado" is plain, and says less: a count is a result too.
+"Lectura" is the literal word, and it read back as "reading". "Evaluación" follows from "evaluar", the glossary's word for judging, and was the first pick: in the sentence it read back as "its rating", and a rating is what the site does not give. "Resultado" is plain, and says less: a count is a result too.
 
 ### 18. The site's line under its name: Police data, zip by zip (proposed)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | Datos policiales por código postal | not read yet | SA Zips. Datos policiales por código postal. | not read yet |
-| Other | Datos policiales, código postal por código postal | not read yet | SA Zips. Datos policiales, código postal por código postal. | not read yet |
+| Proposed | Datos policiales por código postal | "Police data by postcode" | SA Zips. Datos policiales por código postal. | "SA Zips. Police data by postal code." |
+| Other | Datos policiales, código postal por código postal | "Police data, postal code by postal code" | SA Zips. Datos policiales, código postal por código postal. | "SA Zips. Police data, postal code by postal code." |
 
 "Código postal" is four times as long as "zip", and the line sits under the name in the masthead and on the picture of a shared link. "By zip code" keeps it to one line there. Said twice, as the English says "zip by zip", it runs to 49 letters.
 
@@ -193,8 +193,8 @@ The rule judges a zip, and "to judge" is already "evaluar" in "demasiado pocos p
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | Downtown | not read yet | Dónde está el código postal 78205: zona de patrullaje Downtown. | not read yet |
-| Other | Centro | not read yet | Dónde está el código postal 78205: zona de patrullaje Centro. | not read yet |
+| Proposed | Downtown | "Downtown" | Dónde está el código postal 78205: zona de patrullaje Downtown. | "Where is zip code 78205: Downtown patrol zone." |
+| Other | Centro | "Center" | Dónde está el código postal 78205: zona de patrullaje Centro. | "Where is zip code 78205: patrol zone Center." |
 
 The other areas are compass points and are translated: Norte, Sur, Este, Oeste, Noroeste. Downtown would be "Centro", one letter from "Central", which is another patrol area. Keeping the city's own name keeps the two apart.
 
@@ -202,11 +202,21 @@ The other areas are compass points and are translated: Norte, Sur, Este, Oeste, 
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | habitualmente cero | not read yet | Este mes hubo 2, habitualmente cero. | not read yet |
-| Other | habitualmente ninguno | not read yet | Este mes hubo 2, habitualmente ninguno. | not read yet |
-| Other | habitualmente no hay | not read yet | Este mes hubo 2, habitualmente no hay. | not read yet |
+| Proposed | habitualmente cero | "usually zero" | Este mes hubo 2, habitualmente cero. | "This month there were 2, usually zero." |
+| Other | habitualmente ninguno | "usually none" | Este mes hubo 2, habitualmente ninguno. | "There were 2 this month, usually none." |
+| Other | habitualmente no hay | "There usually isn't" | Este mes hubo 2, habitualmente no hay. | "There were 2 this month, usually there aren't." |
 
 English says "usually none" of offenses and of calls alike. In Spanish "ninguno" must agree with what is counted: "ninguno" for delitos, "ninguna" for llamadas. The same line serves both lists, so it needs a word that agrees with neither. "Cero" does. "No hay" does too, and is what a shared link's title says ("donde habitualmente no hay"), but it reads cut short at the end of a row.
+
+### 21. a second month (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | por segundo mes seguido | not read yet | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido | not read yet |
+| Other | por segundo mes | "for the second month" | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes | "78240: 247 crimes reported in October 2026, below its usual range of 269 to 334 per second month" |
+| Other | por segundo mes consecutivo | not read yet | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes consecutivo | not read yet |
+
+The glossary said "por segundo mes", approved on December 4, 2026. After a range of numbers it read back as "per second month", as "llamadas por" read back as "calls per". "Seguido" is the glossary's own word in "dos meses seguidos", two months running. "Consecutivo" says the same in a longer word.
 
 One more follows from the second choice: where the city has a Spanish word, the site uses it. That gives "oficiales" for officers, not "agentes", which in the city's own papers means federal agents, and "reporte policial" for a police report.
 
@@ -259,7 +269,7 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | emergency | de emergencia | of emergency | "emergency" | Llamadas de emergencia | "Emergency calls" |
 | non-emergency | no de emergencia | not of emergency | "not emergency" | Llamadas que no son de emergencia | "Non-emergency calls" |
 | two months running | dos meses seguidos | two months in a row | "two months in a row" |  |  |
-| a second month | por segundo mes | for a second month | "for the second month" |  |  |
+| a second month | por segundo mes seguido | for a second month in a row | not read yet | 78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes seguido | not read yet |
 | luck, chance | el azar | chance | "chance" |  |  |
 | a day | por día | per day | "per day" |  |  |
 | other cities | otras ciudades | other cities | "other cities" |  |  |
@@ -327,26 +337,26 @@ Rape is "violación", and a count says "la violación de una persona": "una viol
 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |
-| ranking | ranking | ranking | not read yet | Esto no es un ranking. | not read yet |
-| Police data, zip by zip | Datos policiales por código postal | Police data by zip code | not read yet |  |  |
-| reading | evaluación | evaluation | not read yet |  |  |
-| usually | habitualmente | habitually | not read yet | El código postal 78216 tuvo 2 delitos reportados, donde habitualmente no hay. | not read yet |
-| usually none | habitualmente cero | habitually zero | not read yet | Este mes hubo 2, habitualmente cero. | not read yet |
-| last October, the same month a year earlier | octubre del año pasado | October of last year | not read yet | Un 9% menos que en octubre del año pasado. | not read yet |
-| about, before a number | cerca de | close to | not read yet | Cerca de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. | not read yet |
-| well outside its range | muy fuera de su rango | very outside its range | not read yet | Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos. | not read yet |
-| by a wide margin | por un margen amplio | by a wide margin | not read yet |  |  |
-| average | promedio | average | not read yet | Septiembre y octubre estuvieron muy por debajo de su promedio. | not read yet |
-| map | mapa | map | not read yet | Mapa de los códigos postales de San Antonio. | not read yet |
-| Everything else | Todo lo demás | All the rest | not read yet |  |  |
-| Source | Fuente | Source | not read yet | Fuente: SAPD Offenses, Open Data SA, CC BY. | not read yet |
-| independent | independiente | independent | not read yet |  |  |
-| not affiliated with | sin afiliación con | without affiliation with | not read yet | Independiente, sin afiliación con la Ciudad de San Antonio. | not read yet |
-| U.S. Census Bureau | Oficina del Censo de EE. UU. | Office of the Census of the U.S. | not read yet | Formas del mapa: Oficina del Censo de EE. UU. | not read yet |
-| address, of a page | dirección | address | not read yet | No hay ninguna página en esta dirección. | not read yet |
-| postmark | matasellos | postmark | not read yet | Matasellos: San Antonio, Texas, octubre de 2026 | not read yet |
-| Downtown, the patrol area's name | Downtown | Downtown | not read yet | Dónde está el código postal 78205: zona de patrullaje Downtown. | not read yet |
-| a handful of reports | unos pocos reportes | a few reports | not read yet | Los códigos postales pequeños pueden dar un salto con unos pocos reportes. | not read yet |
+| ranking | ranking | ranking | "ranking" | Esto no es un ranking. | "This is not a ranking." |
+| Police data, zip by zip | Datos policiales por código postal | Police data by zip code | "Police data by postcode" |  |  |
+| reading | lectura | reading | "reading" |  |  |
+| usually | habitualmente | habitually | "usually" | El código postal 78216 tuvo 2 delitos reportados, donde habitualmente no hay. | "Zip code 78216 had 2 reported crimes, where there are usually none." |
+| usually none | habitualmente cero | habitually zero | "usually zero" | Este mes hubo 2, habitualmente cero. | "This month there were 2, usually zero." |
+| last October, the same month a year earlier | octubre del año pasado | October of last year | "October of last year" | Un 9% menos que en octubre del año pasado. | "9% less than in October of last year." |
+| about, before a number | alrededor de | around | not read yet | Alrededor de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. | not read yet |
+| well outside its range | muy fuera de su rango | very outside its range | "way out of its range" | Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos. | "A postal code is only marked when it is significantly out of its range for two consecutive months." |
+| by a wide margin | por un margen amplio | by a wide margin | "by a wide margin" |  |  |
+| average | promedio | average | "average" | Septiembre y octubre estuvieron muy por debajo de su promedio. | "September and October were well below their average." |
+| map | mapa | map | "map" | Mapa de los códigos postales de San Antonio. | "Map of San Antonio postal codes." |
+| Everything else | Todo lo demás | All the rest | "Everything else" |  |  |
+| Source | Fuente | Source | "Fountain" | Fuente: SAPD Offenses, Open Data SA, CC BY. | "Source: SAPD Offenses, Open Data SA, CC BY." |
+| independent | independiente | independent | "independent" |  |  |
+| not affiliated with | sin afiliación con | without affiliation with | "without affiliation with" | Independiente, sin afiliación con la Ciudad de San Antonio. | "Independent, with no affiliation with the City of San Antonio." |
+| U.S. Census Bureau | Oficina del Censo de los Estados Unidos | Office of the Census of the United States | not read yet | Formas del mapa: Oficina del Censo de los Estados Unidos. | not read yet |
+| address, of a page | dirección | address | "address" | No hay ninguna página en esta dirección. | "There is no page at this address." |
+| postmark | matasellos | postmark | "postmark" | Matasellos: San Antonio, Texas, octubre de 2026 | "Postmark: San Antonio, Texas, October 2026" |
+| Downtown, the patrol area's name | Downtown | Downtown | "Downtown" | Dónde está el código postal 78205: zona de patrullaje Downtown. | "Where is zip code 78205: Downtown patrol zone." |
+| a handful of reports | unos pocos reportes | a few reports | "a few reports" | Los códigos postales pequeños pueden dar un salto con unos pocos reportes. | "Small postal codes can jump with just a few reports." |
 
 Added with the front page's sentences. Each is said one way wherever a sentence needs it.
 
@@ -357,10 +367,13 @@ A word that did not come back meaning the same thing was changed. What was tried
 | English | Tried | Read back | Now | Read back |
 | --- | --- | --- | --- | --- |
 | the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | "the city's data files" |
+| a second month | por segundo mes | "for the second month" | por segundo mes seguido | not read yet |
 | What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | "What was included in the count" |
 | rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | violación | "rape" |
 | crash | Choque grave | "Severe shock" | choque vehicular | "vehicle collision" |
 | a call about | 11 llamadas por pelea | "11 calls per fight" | llamada sobre | "call about" |
+| about, before a number | cerca de | "nearly" | alrededor de | not read yet |
+| U.S. Census Bureau | Oficina del Censo de EE. UU. | "U.S. Census Bureau" | Oficina del Censo de los Estados Unidos | not read yet |
 
 ## What the Spanish sentences must carry
 
