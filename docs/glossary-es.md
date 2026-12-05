@@ -4,7 +4,9 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Read back.** 173 of the 173 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Added since, and not approved:** 6 marked "proposed" below. Each is the owner's to approve.
+
+**Read back.** 173 of the 226 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -158,6 +160,54 @@ The Texas courts' glossary gives "violencia intrafamiliar". "Violencia familiar"
 
 "Disturbio" is the word Spanish-language news in the United States uses for a disturbance call. Alone it can also mean unrest in the street, and it read back as "riot". "Altercado" is a quarrel between people, which is narrower: it leaves out noise.
 
+### 16. ranking (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | ranking | not read yet | Esto no es un ranking. | not read yet |
+| Other | clasificación | not read yet | Esto no es una clasificación. | not read yet |
+| Other | lista de posiciones | not read yet | Esto no es una lista de posiciones. | not read yet |
+
+Every page says the site is not a ranking, so this word is on all of them. "Ranking" is the word Spanish-language news uses, and it reads back as itself. "Clasificación" is the dictionary's word, and it also means sorting into classes, which the site does do when it sorts zips by their reading.
+
+### 17. a reading: what the rule found for a zip (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | evaluación | not read yet | El número de octubre de cada código postal, su rango habitual y su evaluación están en una sola lista. | not read yet |
+| Other | lectura | not read yet | El número de octubre de cada código postal, su rango habitual y su lectura están en una sola lista. | not read yet |
+| Other | resultado | not read yet | El número de octubre de cada código postal, su rango habitual y su resultado están en una sola lista. | not read yet |
+
+The rule judges a zip, and "to judge" is already "evaluar" in "demasiado pocos para evaluar", so what it finds is an "evaluación". "Lectura" is the literal word, and in Spanish it is first the act of reading a text. "Resultado" is plain, and says less: a count is a result too.
+
+### 18. The site's line under its name: Police data, zip by zip (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | Datos policiales por código postal | not read yet | SA Zips. Datos policiales por código postal. | not read yet |
+| Other | Datos policiales, código postal por código postal | not read yet | SA Zips. Datos policiales, código postal por código postal. | not read yet |
+
+"Código postal" is four times as long as "zip", and the line sits under the name in the masthead and on the picture of a shared link. "By zip code" keeps it to one line there. Said twice, as the English says "zip by zip", it runs to 49 letters.
+
+### 19. Downtown, the patrol area (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | Downtown | not read yet | Dónde está el código postal 78205: zona de patrullaje Downtown. | not read yet |
+| Other | Centro | not read yet | Dónde está el código postal 78205: zona de patrullaje Centro. | not read yet |
+
+The other areas are compass points and are translated: Norte, Sur, Este, Oeste, Noroeste. Downtown would be "Centro", one letter from "Central", which is another patrol area. Keeping the city's own name keeps the two apart.
+
+### 20. usually none, beside a count in a list (proposed)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Proposed | habitualmente cero | not read yet | Este mes hubo 2, habitualmente cero. | not read yet |
+| Other | habitualmente ninguno | not read yet | Este mes hubo 2, habitualmente ninguno. | not read yet |
+| Other | habitualmente no hay | not read yet | Este mes hubo 2, habitualmente no hay. | not read yet |
+
+English says "usually none" of offenses and of calls alike. In Spanish "ninguno" must agree with what is counted: "ninguno" for delitos, "ninguna" for llamadas. The same line serves both lists, so it needs a word that agrees with neither. "Cero" does. "No hay" does too, and is what a shared link's title says ("donde habitualmente no hay"), but it reads cut short at the end of a row.
+
 One more follows from the second choice: where the city has a Spanish word, the site uses it. That gives "oficiales" for officers, not "agentes", which in the city's own papers means federal agents, and "reporte policial" for a police report.
 
 ## The fixed terms
@@ -272,6 +322,33 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | related, as in animal related | asuntos de | matters of | "matters of" | Asuntos de animales | "Animal issues" |
 
 Rape is "violación", and a count says "la violación de una persona": "una violación" alone read back as "a violation". A law or an order that is broken is an "infracción" or an "incumplimiento", never a "violación", so that no name can be read two ways.
+
+## Words the front page leans on (proposed)
+
+| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- | --- |
+| ranking | ranking | ranking | not read yet | Esto no es un ranking. | not read yet |
+| Police data, zip by zip | Datos policiales por código postal | Police data by zip code | not read yet |  |  |
+| reading | evaluación | evaluation | not read yet |  |  |
+| usually | habitualmente | habitually | not read yet | El código postal 78216 tuvo 2 delitos reportados, donde habitualmente no hay. | not read yet |
+| usually none | habitualmente cero | habitually zero | not read yet | Este mes hubo 2, habitualmente cero. | not read yet |
+| last October, the same month a year earlier | octubre del año pasado | October of last year | not read yet | Un 9% menos que en octubre del año pasado. | not read yet |
+| about, before a number | cerca de | close to | not read yet | Cerca de ocho códigos postales quedan fuera de su rango habitual en cualquier mes por azar. | not read yet |
+| well outside its range | muy fuera de su rango | very outside its range | not read yet | Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos. | not read yet |
+| by a wide margin | por un margen amplio | by a wide margin | not read yet |  |  |
+| average | promedio | average | not read yet | Septiembre y octubre estuvieron muy por debajo de su promedio. | not read yet |
+| map | mapa | map | not read yet | Mapa de los códigos postales de San Antonio. | not read yet |
+| Everything else | Todo lo demás | All the rest | not read yet |  |  |
+| Source | Fuente | Source | not read yet | Fuente: SAPD Offenses, Open Data SA, CC BY. | not read yet |
+| independent | independiente | independent | not read yet |  |  |
+| not affiliated with | sin afiliación con | without affiliation with | not read yet | Independiente, sin afiliación con la Ciudad de San Antonio. | not read yet |
+| U.S. Census Bureau | Oficina del Censo de EE. UU. | Office of the Census of the U.S. | not read yet | Formas del mapa: Oficina del Censo de EE. UU. | not read yet |
+| address, of a page | dirección | address | not read yet | No hay ninguna página en esta dirección. | not read yet |
+| postmark | matasellos | postmark | not read yet | Matasellos: San Antonio, Texas, octubre de 2026 | not read yet |
+| Downtown, the patrol area's name | Downtown | Downtown | not read yet | Dónde está el código postal 78205: zona de patrullaje Downtown. | not read yet |
+| a handful of reports | unos pocos reportes | a few reports | not read yet | Los códigos postales pequeños pueden dar un salto con unos pocos reportes. | not read yet |
+
+Added with the front page's sentences. Each is said one way wherever a sentence needs it.
 
 ## Reworked after reading back
 

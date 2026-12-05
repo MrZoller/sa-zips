@@ -1,7 +1,7 @@
 """Reads the Spanish back into English with a second system: Google's Cloud Translation.
 
-    python -m sazips.readback --glossary <glossary.toml> --names <es.toml> --record <folder> --held <readback.json>
-    python -m sazips.readback --glossary <glossary.toml> --names <es.toml> --record <folder> --held <readback.json> --take
+    python -m sazips.readback --glossary <glossary.toml> --names <es.toml> --sentences <es.toml> --record <folder> --held <readback.json>
+    python -m sazips.readback --glossary <glossary.toml> --names <es.toml> --sentences <es.toml> --record <folder> --held <readback.json> --take
     python -m sazips.readback --check
 
 The Spanish is written by one system and read back by another, so that the owner, who does not read Spanish, can set
@@ -33,6 +33,7 @@ from pathlib import Path
 
 from . import glossary as glossary_module
 from . import names as names_module
+from . import spanish as spanish_module
 
 ENVIRONMENT = "GOOGLE_TRANSLATE_KEY"
 ENDPOINT = "https://translation.googleapis.com/language/translate/v2"   # Cloud Translation - Basic
@@ -150,6 +151,8 @@ def main(argv=None, opener=urllib.request.urlopen, today: str | None = None) -> 
     parser = argparse.ArgumentParser(prog="python -m sazips.readback", description=__doc__.split("\n\n")[0])
     parser.add_argument("--glossary", type=Path, action="append", default=[], help="a glossary whose Spanish is read back")
     parser.add_argument("--names", type=Path, action="append", default=[], help="a Spanish strings file whose plain names are read back")
+    parser.add_argument("--sentences", type=Path, action="append", default=[],
+                        help="a Spanish strings file whose sentences are read back, each filled as a reader meets it")
     parser.add_argument("--record", type=Path, help="the folder that holds the record, es-en.json")
     parser.add_argument("--held", type=Path, help="the repository's own copy of the readings")
     parser.add_argument("--take", action="store_true", help="copy the record's readings into the repository's copy, and ask Google nothing")
@@ -169,10 +172,11 @@ def main(argv=None, opener=urllib.request.urlopen, today: str | None = None) -> 
         print("Google accepts the key.")
         return 0
 
-    if not ((args.glossary or args.names) and args.record and args.held):
-        parser.error("name a glossary or a file of names, the record's folder and the repository's copy")
+    if not ((args.glossary or args.names or args.sentences) and args.record and args.held):
+        parser.error("name a glossary, a file of names or a file of sentences, the record's folder and the repository's copy")
     texts = [text for path in args.glossary for text in glossary_module.spanish(glossary_module.load(path))]
     texts += [text for path in args.names for text in names_module.spanish_texts(names_module.load(path))]
+    texts += [text for path in args.sentences for text in spanish_module.spanish_texts(spanish_module.load(path))]
     record, held = load(args.record / RECORD), load(args.held)
 
     if args.take:

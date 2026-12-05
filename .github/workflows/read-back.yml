@@ -17,6 +17,12 @@ on:
       - "sazips/strings/readback.json"
       - "sazips/glossary.py"
       - "sazips/names.py"
+      - "sazips/spanish.py"
+      # A sentence is read back filled by the site's own code, from the counts pinned for the tests.
+      - "sazips/sentences.py"
+      - "sazips/catalogue.py"
+      - "sazips/strings/en.toml"
+      - "tests/fixtures/**"
       - "sazips/readback.py"
       - ".github/workflows/read-back.yml"
 
@@ -52,7 +58,7 @@ jobs:
         id: ask
         env:
           GOOGLE_TRANSLATE_KEY: ${{ secrets.GOOGLE_TRANSLATE_KEY }}
-        run: python3 -m sazips.readback --glossary sazips/strings/glossary.toml --names sazips/strings/es.toml --record record --held sazips/strings/readback.json
+        run: python3 -m sazips.readback --glossary sazips/strings/glossary.toml --names sazips/strings/es.toml --sentences sazips/strings/es.toml --record record --held sazips/strings/readback.json
 
       # Saved whether or not the step before passed: what Google read is kept,
       # and status.json says why a run failed, for a reader who cannot see this log.
