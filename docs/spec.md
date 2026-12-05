@@ -801,7 +801,7 @@ Written on December 5, 2026. **Proposed, not approved:** the part carries `open 
 - The slowest hour is set in bold on a brief, and in Spanish the bold takes in the article: "alrededor de **la 1 p.m.**".
 - Several labels are longer than the English: "Demasiado pocos para evaluar", "3 de cada 4 en", "Espera típica según la hora de la llamada". Each needs a look at 320 px.
 
-**What was checked.** 43 tests for the sentences. The rules that hold the sentences themselves now cover the brief: "too few to judge" is "demasiado pocos" or "demasiado pocas" and nothing else, a second month is "por segundo mes seguido", and a string that opens with "¿" opens with a capital after it.
+**What was checked.** 43 tests for the sentences. The rules that hold the sentences themselves now cover the brief: "too few to judge" is "demasiado pocos" or "demasiado pocas" and nothing else, a second month is "por segundo mes seguido", and a string that opens with "¿" opens with a capital after it. Broken 117 ways in a scratch copy, 22 of them new for the brief, each is noticed by a test. Two of the older ways no longer matched the code they break and were written again. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
 
 Google has now been sent 1,935 texts in all, 121,481 characters.
 
