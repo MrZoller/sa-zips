@@ -703,6 +703,10 @@
   "en": "1 call regarding climate issues",
   "read": "2026-12-05"
  },
+ "1 llamada sobre asuntos del estado del tiempo": {
+  "en": "1 call regarding weather issues",
+  "read": "2026-12-05"
+ },
  "1 llamada sobre asuntos varios": {
   "en": "1 call about miscellaneous matters",
   "read": "2026-12-05"
@@ -991,6 +995,10 @@
   "en": "1 call about a missing person",
   "read": "2026-12-05"
  },
+ "1 llamada sobre persona buscada por la policía": {
+  "en": "1 call about a person wanted by the police",
+  "read": "2026-12-05"
+ },
  "1 llamada sobre persona desaparecida en peligro": {
   "en": "1 call about a missing person in danger",
   "read": "2026-12-05"
@@ -1191,6 +1199,18 @@
   "en": "11 calls regarding domestic violence",
   "read": "2026-12-05"
  },
+ "11 llamadas que reportan la violación de una persona": {
+  "en": "11 calls reporting the rape of a person",
+  "read": "2026-12-05"
+ },
+ "11 llamadas que reportan que una persona fue violada": {
+  "en": "11 calls reporting that a person was raped",
+  "read": "2026-12-05"
+ },
+ "11 llamadas que reportan un caso de violación": {
+  "en": "11 calls reporting a rape case",
+  "read": "2026-12-05"
+ },
  "11 llamadas que reportan una violación": {
   "en": "11 calls reporting a violation",
   "read": "2026-12-05"
@@ -1345,6 +1365,10 @@
  },
  "Asuntos del clima": {
   "en": "Climate issues",
+  "read": "2026-12-05"
+ },
+ "Asuntos del estado del tiempo": {
+  "en": "Weather issues",
   "read": "2026-12-05"
  },
  "Asuntos varios": {
@@ -2307,6 +2331,10 @@
   "en": "Zip code 78216 had 11 calls about weather issues in October.",
   "read": "2026-12-05"
  },
+ "El código postal 78216 tuvo 11 llamadas sobre asuntos del estado del tiempo en octubre.": {
+  "en": "Zip code 78216 had 11 calls about weather issues in October.",
+  "read": "2026-12-05"
+ },
  "El código postal 78216 tuvo 11 llamadas sobre asuntos varios en octubre.": {
   "en": "Zip code 78216 had 11 miscellaneous calls in October.",
   "read": "2026-12-05"
@@ -2593,6 +2621,10 @@
  },
  "El código postal 78216 tuvo 11 llamadas sobre persona buscada en octubre.": {
   "en": "Zip code 78216 had 11 calls about wanted persons in October.",
+  "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre persona buscada por la policía en octubre.": {
+  "en": "Zip code 78216 had 11 calls about a person wanted by police in October.",
   "read": "2026-12-05"
  },
  "El código postal 78216 tuvo 11 llamadas sobre persona desaparecida en peligro en octubre.": {
@@ -3175,6 +3207,10 @@
   "en": "Human trafficking was above its usual range in October.",
   "read": "2026-12-05"
  },
+ "Las agresiones estuvieron por encima de su rango habitual en octubre.": {
+  "en": "The attacks were above their usual range in October.",
+  "read": "2026-12-05"
+ },
  "Las infracciones de armas estuvieron por encima de su rango habitual en octubre.": {
   "en": "Weapons violations were above their usual range in October.",
   "read": "2026-12-05"
@@ -3219,8 +3255,44 @@
   "en": "Sexual offenses without force were above their usual range in October.",
   "read": "2026-12-05"
  },
+ "Los desfalcos estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Embezzlement was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los homicidios estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Homicides were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los hurtos estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Thefts were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los incendios provocados estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Arson was above its usual range in October.",
+  "read": "2026-12-05"
+ },
  "Los juegos de azar estuvieron por encima de su rango habitual en octubre.": {
   "en": "Gambling was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los robos con allanamiento estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Burglaries were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los robos con violencia estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Robberies with violence were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los robos de vehículo estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Vehicle thefts were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los secuestros o raptos estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Kidnappings were above their usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los sobornos estuvieron por encima de su rango habitual en octubre.": {
+  "en": "Bribes were above their usual range in October.",
   "read": "2026-12-05"
  },
  "Mendicidad": {
@@ -3301,6 +3373,10 @@
  },
  "Persona buscada": {
   "en": "Wanted person",
+  "read": "2026-12-05"
+ },
+ "Persona buscada por la policía": {
+  "en": "Person wanted by police",
   "read": "2026-12-05"
  },
  "Persona desaparecida o fugada de casa": {
@@ -3631,6 +3707,10 @@
   "en": "bulletin",
   "read": "2026-12-05"
  },
+ "caso de violación": {
+  "en": "rape case",
+  "read": "2026-12-05"
+ },
  "choque": {
   "en": "shock",
   "read": "2026-12-05"
@@ -3929,6 +4009,10 @@
  },
  "violación": {
   "en": "rape",
+  "read": "2026-12-05"
+ },
+ "violación de una persona": {
+  "en": "rape of a person",
   "read": "2026-12-05"
  },
  "violación sexual": {
