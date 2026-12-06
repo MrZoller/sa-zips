@@ -50,12 +50,56 @@ class TheWorkflows(unittest.TestCase):
             body = path.read_text(encoding="utf-8")
             for word in ("npx", "wrangler", "pages deploy", "--branch"):      # Cloudflare's tool is the script's to run
                 self.assertNotIn(word, re.sub(r"(?m)^\s*#.*$", "", body), (path.name, word))
-            uploads[path.name] = re.findall(r"scripts/upload_site\.sh (?:\"\$RUNNER_TEMP/site\" )?(\S+)", body)
+            uploads[path.name] = []
+            for line in body.splitlines():          # each time the script is run: for which project, and what it is told
+                if "scripts/upload_site.sh " in line and not line.lstrip().startswith("#"):       # not the path that starts the check
+                    project, told = re.search(r'(PROJECT="\$SPANISH_PROJECT" )?scripts/upload_site\.sh (.*)$', line).groups()
+                    uploads[path.name].append((project or "", told.removesuffix(')"') if '="$(' in line else told))
+        # Each of the three asks where each project serves its previews, then uploads the Spanish site and the English one, each
+        # to its own project under the same name. The job started by hand has its check too, which makes and uploads nothing.
+        spanish, english = 'PROJECT="$SPANISH_PROJECT" ', ""
+        where = [(english, "--host"), (spanish, "--host")]
+        both = lambda name: [(spanish, f'"$RUNNER_TEMP/site-es" {name}'), (english, f'"$RUNNER_TEMP/site" {name}')]
         self.assertEqual({name: found for name, found in uploads.items() if found},
-                         {"build-site.yml": ["--check", "preview"], "edition.yml": ['"$PREVIEW"'], "publish.yml": ["staging"]})
+                         {"build-site.yml": [(english, "--check"), (spanish, "--check"), *where, *both("preview")],
+                          "edition.yml": [*where, *both('"$PREVIEW"')], "publish.yml": [*where, *both("staging")]})
         # The one name that is not fixed in the workflow is the proposal's own, which the code makes.
         self.assertIn("PREVIEW: ${{ steps.month.outputs.preview }}", text("edition.yml"))
         self.assertTrue(monthly.preview("2026-11").startswith("edition-"))
+        # The Spanish site's project is named once in each, and the English one's is the script's own.
+        for name in BUILDS:
+            self.assertEqual(re.findall(r"(?m)^  SPANISH_PROJECT: (\S+)$", text(name)), ["sazips-es"], name)
+        self.assertIn('\nPROJECT="${PROJECT:-sazips}"\n', UPLOAD.read_text())
+
+    def test_each_that_builds_builds_both_sites_and_tells_each_where_the_other_will_be(self):
+        """A preview's address is its name and its project's own address at the host. Each job asks the host for the two before it
+        builds, and each site's pages are told the other's. The name is the one the site is then uploaded under."""
+        told = {"build-site.yml": "preview", "publish.yml": "staging"}
+        for name, preview in told.items():
+            body = text(name)
+            self.assertIn('--out "$RUNNER_TEMP/site" --spanish "$RUNNER_TEMP/site-es"', body, name)
+            self.assertIn(f'--english-at "https://{preview}.$ENGLISH" --spanish-at "https://{preview}.$SPANISH"', body, name)
+        # The proposal names its own preview for its month, so it is told the two hosts and makes the two addresses itself.
+        body = text("edition.yml")
+        self.assertIn('options+=(--spanish "$RUNNER_TEMP/site-es" --english-previews "$ENGLISH" --spanish-previews "$SPANISH")', body)
+        self.assertEqual(site.site_address(f"https://{monthly.preview('2026-11')}.sazips-es.pages.dev"), "https://edition-2026-11.sazips-es.pages.dev")
+        for name in BUILDS:
+            body = text(name)
+            steps = body.split("\n      - name: ")[1:]
+            names = [step.splitlines()[0] for step in steps]
+            where = names.index("Ask where each project serves its previews")
+            building = next(index for index, step in enumerate(steps) if "-m sazips.job" in step or "-m sazips.monthly" in step)
+            uploading = next(index for index, step in enumerate(steps) if 'scripts/upload_site.sh "$RUNNER_TEMP/site"' in step)
+            self.assertLess(where, building, name)
+            self.assertLess(building, uploading, name)
+            # What Cloudflare answered reaches the shell through the environment, and each answer is read into a name of its own
+            # first, so that a question that fails fails the step.
+            self.assertIn('          english="$(scripts/upload_site.sh --host)"\n          spanish="$(PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh --host)"\n', steps[where], name)
+            self.assertIn("          ENGLISH: ${{ steps.where.outputs.english }}\n          SPANISH: ${{ steps.where.outputs.spanish }}\n", steps[building], name)
+            self.assertNotIn("steps.where.outputs", re.sub(r"(?m)^          [A-Z]+: \$\{\{ steps\.where\.outputs\.[a-z]+ \}\}$", "", body), name)
+            # The Spanish site is uploaded first, so that the English pages' link to it opens a page from the start.
+            upload = steps[uploading]
+            self.assertLess(upload.index('PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh "$RUNNER_TEMP/site-es"'), upload.index('          scripts/upload_site.sh "$RUNNER_TEMP/site"'), name)
 
     def test_the_tool_that_is_handed_the_upload_token_is_fetched_at_one_exact_version(self):
         script = UPLOAD.read_text()
@@ -67,6 +111,10 @@ class TheWorkflows(unittest.TestCase):
         self.assertIn("workflow_dispatch:", body)
         self.assertNotIn("schedule:", body)
         self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", body)
+        # On a pull request it only asks: about each of the two projects, and it makes neither and uploads nothing.
+        check = body[body.index("\n  check:\n"):body.index("\n  build:\n")]
+        self.assertEqual(re.findall(r"upload_site\.sh (\S+)", check), ["--check", "--check"])
+        self.assertIn('          scripts/upload_site.sh --check\n          PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh --check\n', check)
 
     def test_no_job_runs_a_forks_code_with_the_keys(self):
         for path in WORKFLOWS.glob("*.yml"):
@@ -96,16 +144,19 @@ class TheWorkflows(unittest.TestCase):
         steps = [step for step in body.split("\n      - name: ")[1:]]
         names = [step.splitlines()[0] for step in steps]
         self.assertEqual(names, ["Get the code", "Get the watch's record", "See whether a month is due", "Install Jinja2", "Run the tests",
-                                 "Fetch the typefaces", "Get the day's pull and see whether it holds a new month", "Upload the proposal's preview",
+                                 "Fetch the typefaces", "Ask where each project serves its previews",
+                                 "Get the day's pull and see whether it holds a new month", "Upload the proposal's two previews",
                                  "Open the pull request", "Tell the owner the month's edition is failing"])
         self.assertIn("run: scripts/is_a_month_due.sh record/checks.csv", steps[2])
-        for step in steps[3:7]:         # nothing is installed, tested or asked of the city unless a month is due
+        for step in steps[3:8]:         # nothing is installed, tested or asked of the city or the host unless a month is due
             self.assertIn("if: ${{ steps.due.outputs.due == 'true' }}", step, step.splitlines()[0])
-        for step in steps[7:9]:         # and nothing is uploaded or opened unless the pull is proposed
+        for step in steps[8:10]:        # and nothing is uploaded or opened unless the pull is proposed
             self.assertIn("if: ${{ steps.month.outputs.propose == 'True' }}", step, step.splitlines()[0])
-        self.assertIn('scripts/open_proposal.sh "$RUNNER_TEMP/notes"', steps[8])
+        # The pull request is given each site's preview addresses, from the file the upload of each project leaves.
+        self.assertIn('ADDRESSES="$RUNNER_TEMP/addresses-sazips.txt" SPANISH_ADDRESSES="$RUNNER_TEMP/addresses-$SPANISH_PROJECT.txt" \\\n'
+                      '            scripts/open_proposal.sh "$RUNNER_TEMP/notes"', steps[9])
         self.assertLess(names.index("Run the tests"), names.index("Get the day's pull and see whether it holds a new month"))
-        self.assertIn("if: ${{ failure() && github.event_name == 'schedule' }}", steps[9])
+        self.assertIn("if: ${{ failure() && github.event_name == 'schedule' }}", steps[10])
 
     def test_the_rebuild_runs_when_the_record_changes_on_main_and_may_write_nothing(self):
         body = text("publish.yml")
@@ -117,19 +168,26 @@ class TheWorkflows(unittest.TestCase):
         self.assertIn('--bucket "$BUCKET" --day "$day" --all', body)
 
 
+# The account's projects are kept in a file, as Cloudflare's tool lists them: making one shows in the next list.
 NPX = r'''#!/bin/bash
 echo "npx $*" >> "$LOG"
+if [ -n "$FAKE_TOKEN_REFUSED" ]; then echo "Authentication error [code: 10000]" >&2; exit 1; fi
 case "$*" in
-  *"pages project list --json"*) echo "$FAKE_PROJECTS" ;;
-  *"pages project list"*) echo "sazips" ;;
-  *"pages project create"*) echo "Successfully created the project" ;;
+  *"pages project list --json"*) cat "$FAKE_PROJECTS" ;;
+  *"pages project create"*)
+    if [ -n "$FAKE_CREATE_FAILS" ]; then echo "Authentication error [code: 10000]" >&2; exit 1; fi
+    project="$(sed -E 's/.*pages project create ([a-z0-9-]+) .*/\1/' <<<"$*")"
+    python3 -c 'import json, sys; path, name, host = sys.argv[1:]; projects = json.load(open(path)); projects.append({"Project Name": name, "Project Domains": host, "Git Provider": "No", "Last Modified": "now"}); json.dump(projects, open(path, "w"))' "$FAKE_PROJECTS" "$project" "${FAKE_NEW_HOST-$project.pages.dev}"
+    echo "Successfully created the '$project' project. It will be available at https://$project.pages.dev/ once you create your first deployment." ;;
   *"pages deploy"*)
     if [ -n "$FAKE_DEPLOY_FAILS" ]; then echo "Authentication error" >&2; exit 1; fi
+    project="$(sed -E 's/.*--project-name ([a-z0-9-]+) .*/\1/' <<<"$*")"
     echo "Uploading... (4247/4247)"
-    echo "Deployment complete! Take a peek over at https://abc123.sazips.pages.dev"
-    echo "Deployment alias URL: https://$FAKE_ALIAS.sazips.pages.dev" ;;
+    echo "Deployment complete! Take a peek over at https://abc123.$project.pages.dev"
+    if [ -z "$FAKE_NO_ALIAS" ]; then echo "Deployment alias URL: https://$FAKE_ALIAS.$project.pages.dev"; fi ;;
 esac
 '''
+ENGLISH_PROJECT = {"Project Name": "sazips", "Project Domains": "sazips.pages.dev, sazips.com", "Git Provider": "No", "Last Modified": "2 days ago"}
 
 
 class TheReadBack(unittest.TestCase):
@@ -186,12 +244,20 @@ class TheUploadScript(unittest.TestCase):
         (self.root / "bin" / "npx").write_text(NPX)
         (self.root / "bin" / "npx").chmod(0o755)
 
-    def run_it(self, *arguments, **environment):
+    def run_it(self, *arguments, projects=(ENGLISH_PROJECT,), **environment):
+        """Run the script against an account that has `projects`. Returns how it ended and what it asked Cloudflare's tool."""
+        (self.root / "projects.json").write_text(json.dumps(list(projects)))
+        if (self.root / "log").exists():
+            (self.root / "log").unlink()
         env = {"PATH": f"{self.root / 'bin'}:/usr/bin:/bin", "LOG": str(self.root / "log"), "RUNNER_TEMP": str(self.root / "notes"),
-               "GITHUB_STEP_SUMMARY": str(self.root / "summary"), "FAKE_PROJECTS": '[{"Project Name": "sazips"}]', "FAKE_ALIAS": "preview", **environment}
+               "GITHUB_STEP_SUMMARY": str(self.root / "summary"), "FAKE_PROJECTS": str(self.root / "projects.json"), "FAKE_ALIAS": "preview", **environment}
         done = subprocess.run(["bash", str(UPLOAD), *arguments], env=env, capture_output=True, text=True)
         log = (self.root / "log").read_text().splitlines() if (self.root / "log").exists() else []
         return done, log
+
+    def asked(self, log):
+        """What Cloudflare's tool was asked, without the tool's own name and version."""
+        return [line.split(" ", 3)[3] for line in log]
 
     def test_a_site_is_uploaded_under_the_name_given_with_a_header_that_keeps_search_engines_off(self):
         done, log = self.run_it(str(self.root / "site"), "edition-2026-11", FAKE_ALIAS="edition-2026-11")
@@ -200,11 +266,91 @@ class TheUploadScript(unittest.TestCase):
         self.assertEqual(log, [f"npx --yes {version} pages project list --json",
                                f"npx --yes {version} pages deploy {self.root / 'site'} --project-name sazips --branch edition-2026-11"])
         self.assertEqual((self.root / "site" / "_headers").read_text(), "/*\n  X-Robots-Tag: noindex\n")
-        self.assertEqual((self.root / "notes" / "addresses.txt").read_text().split(),
+        self.assertEqual((self.root / "notes" / "addresses-sazips.txt").read_text().split(),
                          ["https://abc123.sazips.pages.dev", "https://edition-2026-11.sazips.pages.dev"])
         summary = (self.root / "summary").read_text()
         self.assertIn("- 4 files in the site. Cloudflare's free plan allows 20,000.", summary)
+        self.assertIn("The preview, under the name `edition-2026-11` in the project `sazips`. Anyone with the address can open it:", summary)
         self.assertIn("- https://edition-2026-11.sazips.pages.dev", summary)
+        self.assertIn('Uploaded to the project "sazips": https://edition-2026-11.sazips.pages.dev', done.stderr)
+
+    def test_the_spanish_site_goes_to_a_project_of_its_own_and_leaves_its_own_addresses(self):
+        spanish = {"Project Name": "sazips-es", "Project Domains": "sazips-es.pages.dev"}
+        done, log = self.run_it(str(self.root / "site"), "preview", projects=(ENGLISH_PROJECT, spanish), PROJECT="sazips-es")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.asked(log), ["pages project list --json", f"pages deploy {self.root / 'site'} --project-name sazips-es --branch preview"])
+        self.assertEqual((self.root / "notes" / "addresses-sazips-es.txt").read_text().split(),
+                         ["https://abc123.sazips-es.pages.dev", "https://preview.sazips-es.pages.dev"])
+        self.assertFalse((self.root / "notes" / "addresses-sazips.txt").exists())          # the English site's upload leaves its own
+        self.assertIn("in the project `sazips-es`", (self.root / "summary").read_text())
+
+    def test_an_upload_that_is_not_where_the_other_sites_pages_were_told_fails(self):
+        """A preview's address is its name and its project's own address: the other site's pages were built with it. If Cloudflare
+        puts the upload anywhere else, their link opens nothing, and the run must be looked at."""
+        done, _ = self.run_it(str(self.root / "site"), "edition-2026-11", FAKE_ALIAS="edition-2026-1")       # another name
+        self.assertEqual(done.returncode, 1)
+        self.assertIn('The upload to the project "sazips" is at https://edition-2026-1.sazips.pages.dev, not at https://edition-2026-11.sazips.pages.dev, '
+                      "where the other site's pages were told it would be.", done.stderr)
+        self.assertIn("- https://edition-2026-1.sazips.pages.dev", (self.root / "summary").read_text())      # the summary still says where it went
+
+    def test_when_cloudflares_tool_does_not_say_where_the_upload_is_the_run_is_warned_and_goes_on(self):
+        """The tool names the preview's address only once Cloudflare confirms the upload, and stops asking after half a minute. An
+        upload it could not confirm is most often fine, so the run goes on, with the address to open."""
+        done, _ = self.run_it(str(self.root / "site"), "preview", FAKE_NO_ALIAS="1")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn('Cloudflare\'s tool did not say where it put the upload named "preview" in the project "sazips". '
+                      "It should be at https://preview.sazips.pages.dev: open it to see.", done.stderr)
+        self.assertNotIn("Uploaded to the project", done.stderr)
+        self.assertEqual((self.root / "notes" / "addresses-sazips.txt").read_text().split(), ["https://abc123.sazips.pages.dev"])
+
+    def test_asked_for_its_host_it_says_where_the_projects_previews_are_served_and_nothing_else(self):
+        done, log = self.run_it("--host")
+        self.assertEqual((done.returncode, done.stdout), (0, "sazips.pages.dev\n"))            # the project's own address, never a domain pointed at it
+        self.assertEqual(self.asked(log), ["pages project list --json"])
+        self.assertIn('Previews of the project "sazips" are served under sazips.pages.dev.', done.stderr)
+        self.assertFalse((self.root / "site" / "_headers").exists())
+        # A project whose own address is not its name: Cloudflare gives a taken name a suffix.
+        other = {"Project Name": "sazips-es", "Project Domains": "sazips-es-7k2.pages.dev, es.sazips.com"}
+        done, _ = self.run_it("--host", projects=(ENGLISH_PROJECT, other), PROJECT="sazips-es")
+        self.assertEqual(done.stdout, "sazips-es-7k2.pages.dev\n")
+
+    def test_asked_for_its_host_it_makes_the_project_when_the_account_has_none(self):
+        done, log = self.run_it("--host", PROJECT="sazips-es")
+        self.assertEqual((done.returncode, done.stdout), (0, "sazips-es.pages.dev\n"))         # what the tool says as it makes one is kept off the answer
+        self.assertEqual(self.asked(log), ["pages project list --json", "pages project create sazips-es --production-branch main", "pages project list --json"])
+        self.assertEqual([project["Project Name"] for project in json.loads((self.root / "projects.json").read_text())], ["sazips", "sazips-es"])
+        # Cloudflare gave it another address than its name: the answer is the address, read back from the list.
+        done, _ = self.run_it("--host", PROJECT="sazips-es", FAKE_NEW_HOST="sazips-es-7k2.pages.dev")
+        self.assertEqual(done.stdout, "sazips-es-7k2.pages.dev\n")
+
+    def test_a_project_that_cannot_be_made_or_has_no_address_of_its_own_stops_it_and_answers_nothing(self):
+        for told in ({"FAKE_CREATE_FAILS": "1"}, {"FAKE_NEW_HOST": ""}, {"FAKE_NEW_HOST": "es.sazips.com"}, {"FAKE_TOKEN_REFUSED": "1"}):
+            with self.subTest(told=told):
+                done, _ = self.run_it("--host", PROJECT="sazips-es", **told)
+                self.assertNotEqual(done.returncode, 0)
+                self.assertEqual(done.stdout, "")                                               # a step that reads the answer reads none
+        done, _ = self.run_it("--host", PROJECT="sazips-es", FAKE_NEW_HOST="es.sazips.com")
+        self.assertIn('refused: Cloudflare lists no address ending in .pages.dev for the project "sazips-es"', done.stderr)
+        # An upload stops there too, before anything is sent.
+        done, log = self.run_it(str(self.root / "site"), "preview", projects=({"Project Name": "sazips", "Project Domains": "sazips.com"},))
+        self.assertEqual(done.returncode, 1)
+        self.assertNotIn("deploy", " ".join(log))
+
+    def test_run_by_github_what_it_says_is_a_note_on_the_run(self):
+        done, _ = self.run_it("--host", GITHUB_ACTIONS="true")
+        self.assertEqual(done.stdout, "sazips.pages.dev\n")                                    # the note is not in the answer
+        self.assertIn('::notice::Previews of the project "sazips" are served under sazips.pages.dev.', done.stderr)
+        done, _ = self.run_it("--check", GITHUB_ACTIONS="true")
+        self.assertEqual(done.stdout, '::notice::Cloudflare accepted the token. Previews of the project "sazips" are served under sazips.pages.dev.\n')
+        done, _ = self.run_it(str(self.root / "site"), "preview", GITHUB_ACTIONS="true")
+        self.assertIn('\n::notice::Uploaded to the project "sazips": https://preview.sazips.pages.dev\n', done.stdout)
+        done, _ = self.run_it(str(self.root / "site"), "preview", FAKE_NO_ALIAS="1", GITHUB_ACTIONS="true")
+        self.assertIn("\n::warning::Cloudflare's tool did not say where it put the upload named", done.stdout)
+        done, _ = self.run_it(str(self.root / "site"), "preview", FAKE_ALIAS="other", GITHUB_ACTIONS="true")
+        self.assertIn('\n::error::The upload to the project "sazips" is at https://other.sazips.pages.dev, not at https://preview.sazips.pages.dev', done.stdout)
+        for arguments in (("--host",), ("--check",), (str(self.root / "site"), "preview")):   # and away from GitHub there is no note at all
+            done, _ = self.run_it(*arguments)
+            self.assertNotIn("::", done.stdout + done.stderr)
 
     def test_the_branch_the_sites_own_address_serves_is_refused_and_nothing_is_run(self):
         done, log = self.run_it(str(self.root / "site"), "main")
@@ -232,21 +378,33 @@ class TheUploadScript(unittest.TestCase):
         self.assertFalse((self.root / "site" / "_headers").exists())
 
     def test_the_project_is_made_only_when_it_is_missing(self):
-        _, log = self.run_it(str(self.root / "site"), "preview", FAKE_PROJECTS="[]")
-        self.assertEqual([line.split("pages ")[1].split(" ")[0:2] for line in log], [["project", "list"], ["project", "create"], ["deploy", str(self.root / "site")]])
+        done, log = self.run_it(str(self.root / "site"), "preview", projects=())
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual([line.split("pages ")[1].split(" ")[0:2] for line in log],
+                         [["project", "list"], ["project", "create"], ["project", "list"], ["deploy", str(self.root / "site")]])
         self.assertIn("pages project create sazips --production-branch main", log[1])
-        (self.root / "log").unlink()
-        _, log = self.run_it(str(self.root / "site"), "preview", FAKE_PROJECTS='[{"Project Name": "sazips-old"}]')
-        self.assertIn("project create", log[1])       # another project whose name only contains this one's is not this one
+        _, log = self.run_it(str(self.root / "site"), "preview", projects=({"Project Name": "sazips-old", "Project Domains": "sazips-old.pages.dev"},
+                                                                          {"Project Name": "old", "Project Domains": "sazips.pages.dev"}))
+        self.assertIn("project create", log[1])       # another project whose name, or whose address, only holds this one's name is not this one
 
     def test_an_upload_that_fails_fails_the_script(self):
         done, _ = self.run_it(str(self.root / "site"), "preview", FAKE_DEPLOY_FAILS="1")
         self.assertNotEqual(done.returncode, 0)
 
-    def test_the_check_only_asks_whether_the_token_is_accepted(self):
+    def test_the_check_only_asks_whether_the_token_is_accepted_and_makes_nothing(self):
         done, log = self.run_it("--check")
         self.assertEqual(done.returncode, 0)
-        self.assertEqual([line.split(" ", 3)[3] for line in log], ["pages project list"])
+        self.assertEqual(self.asked(log), ["pages project list --json"])
+        self.assertIn('Cloudflare accepted the token. Previews of the project "sazips" are served under sazips.pages.dev.', done.stderr)
+        # A project the account does not have is said to be missing, and is not made: the check changes nothing.
+        done, log = self.run_it("--check", PROJECT="sazips-es")
+        self.assertEqual(done.returncode, 0)
+        self.assertEqual(self.asked(log), ["pages project list --json"])
+        self.assertIn('The account has no project named "sazips-es" yet: the first run that uploads makes it.', done.stderr)
+        self.assertEqual([project["Project Name"] for project in json.loads((self.root / "projects.json").read_text())], ["sazips"])
+        done, _ = self.run_it("--check", FAKE_TOKEN_REFUSED="1")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertNotIn("accepted", done.stderr)
 
 
 GH = r'''#!/bin/bash
@@ -388,6 +546,7 @@ class TheScriptThatOpensThePullRequest(unittest.TestCase):
         (self.notes / "body.md").write_text(f"Records through November 30.\n\n{monthly.PREVIEW_MARK}\n\n## November 2026 on the front page\n")
         (self.notes / "commit.txt").write_text("The November 2026 edition\n\nBuild the site from the pull of 2026-12-03.\n")
         (self.notes / "addresses.txt").write_text("https://abc123.sazips.pages.dev\nhttps://edition-2026-11.sazips.pages.dev\n")
+        (self.notes / "spanish.txt").write_text("https://def456.sazips-es.pages.dev\nhttps://edition-2026-11.sazips-es.pages.dev\n")
 
     def run_it(self, **environment):
         env = {"PATH": f"{self.root / 'bin'}:/usr/bin:/bin", "LOG": str(self.root / "log"), "HOME": str(self.root), "GH_TOKEN": "a-token",
@@ -417,7 +576,22 @@ class TheScriptThatOpensThePullRequest(unittest.TestCase):
         body = (self.root / "log.body").read_text()
         self.assertNotIn(monthly.PREVIEW_MARK, body)
         self.assertIn("Anyone with the address can open it:\n\n- https://abc123.sazips.pages.dev\n- https://edition-2026-11.sazips.pages.dev\n", body)
+        self.assertNotIn("Spanish", body)               # no Spanish preview was named
         self.assertIn("The pull request: https://github.com/MrZoller/sa-zips/pull/41", (self.root / "summary").read_text())
+
+    def test_the_pull_request_gives_the_spanish_previews_addresses_under_the_english_ones(self):
+        done, _ = self.run_it(SPANISH_ADDRESSES=str(self.notes / "spanish.txt"))
+        self.assertEqual(done.returncode, 0, done.stderr)
+        body = (self.root / "log.body").read_text()
+        self.assertIn("The preview of the whole site as it would be rebuilt. Anyone with the address can open it:\n\n"
+                      "- https://abc123.sazips.pages.dev\n- https://edition-2026-11.sazips.pages.dev\n\n"
+                      "The same in Spanish:\n\n- https://def456.sazips-es.pages.dev\n- https://edition-2026-11.sazips-es.pages.dev\n", body)
+        # With no address recorded for the English preview, the body says so and names no Spanish one alone.
+        self.setUp()
+        done, _ = self.run_it(ADDRESSES=str(self.notes / "none.txt"), SPANISH_ADDRESSES=str(self.notes / "spanish.txt"))
+        body = (self.root / "log.body").read_text()
+        self.assertIn("No preview address was recorded for this run.", body)
+        self.assertNotIn("Spanish", body)
 
     def test_run_again_for_the_same_pull_it_brings_the_open_pull_request_up_to_date(self):
         self.run_it()

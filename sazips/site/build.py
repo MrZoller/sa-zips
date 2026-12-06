@@ -483,6 +483,16 @@ def site_address(text: str) -> str:
     return text
 
 
+def previews_host(text: str) -> str:
+    """The host a project serves its previews under, as in sazips.pages.dev: a preview named N is at https://N.<host>.
+    Refused when that would not be where a site is served."""
+    try:
+        site_address(f"https://preview.{text}")
+    except argparse.ArgumentTypeError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not a host previews are served under: give a host and nothing else, as in sazips.pages.dev") from None
+    return text
+
+
 def site_words(language: str, other_site: str | None = None) -> sentences.Words:
     """The words a site is built from, with where the other language's site is served when the build is told."""
     words = sentences.Words.load(language)

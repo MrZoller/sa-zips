@@ -298,12 +298,21 @@ class Proposing(unittest.TestCase):
         def build(snapshot, month, out, latest, fonts, revisions=None, **more):
             asked.append((month, more))
             return 0, ""
-        at = {"english_at": "https://edition-2026-10.sazips.pages.dev", "spanish_at": "https://edition-2026-10.sazips-es.pages.dev"}
+        # A proposal names its own preview for its month, which is known only once the pull is read. It is told which host
+        # each project serves its previews under, and tells each site's builds where the other's preview will be.
         with mock.patch.object(job, "build", build):
-            result = self.propose("2026-11-25", spanish="site-es", **at)
+            result = self.propose("2026-11-25", spanish="site-es", english_previews="sazips.pages.dev", spanish_previews="sazips-es.pages.dev")
         self.assertTrue(result["propose"])
         self.assertEqual(len(asked), 33)
+        self.assertEqual(result["preview"], "edition-2026-10")
+        at = {"english_at": "https://edition-2026-10.sazips.pages.dev", "spanish_at": "https://edition-2026-10.sazips-es.pages.dev"}
         self.assertEqual({tuple(sorted(more.items())) for _, more in asked}, {tuple(sorted({"spanish": "site-es", **at}.items()))})
+        # Told only the folder, it builds both and neither is told where the other is.
+        asked.clear()
+        self.published("2026-10-28", "2026-09")
+        with mock.patch.object(job, "build", build):
+            self.propose("2026-11-25", spanish="site-es")
+        self.assertEqual({tuple(sorted(more.items())) for _, more in asked}, {(("spanish", "site-es"),)})
 
     def test_nothing_is_proposed_when_an_edition_cannot_be_built_in_spanish(self):
         def build(snapshot, month, out, latest, fonts, revisions=None, **more):
@@ -350,22 +359,25 @@ class Proposing(unittest.TestCase):
         def build(snapshot, month, out, latest, fonts, revisions=None, **more):
             asked.append(more)
             return 0, ""
-        at = ["--english-at", "https://edition-2026-10.sazips.pages.dev", "--spanish-at", "https://edition-2026-10.sazips-es.pages.dev"]
+        under = ["--english-previews", "sazips.pages.dev", "--spanish-previews", "sazips-es.pages.dev"]
         with mock.patch.object(job, "build", build):
-            # Where the previews will be without a folder for the Spanish site: refused before the bucket is asked, and nothing is written.
-            code, _, failed = self.command(["--day", "2026-11-25", *at])
+            # Where the previews are served without a folder for the Spanish site: refused before the bucket is asked, and nothing is written.
+            code, _, failed = self.command(["--day", "2026-11-25", *under])
             self.assertEqual(code, 2)
             self.assertIn("an English page names the Spanish site only in a run that builds it too", failed)
             self.assertFalse(self.notes.exists())
             self.assertEqual(asked, [])
-            code, said, failed = self.command(["--day", "2026-11-25", "--spanish", "site-es", *at])
+            code, said, failed = self.command(["--day", "2026-11-25", "--spanish", "site-es", *under])
             self.assertEqual((code, failed), (0, ""))
-            self.assertEqual(asked[0], {"spanish": "site-es", "english_at": at[1], "spanish_at": at[3]})
+            self.assertEqual(asked[0], {"spanish": "site-es", "english_at": "https://edition-2026-10.sazips.pages.dev",
+                                        "spanish_at": "https://edition-2026-10.sazips-es.pages.dev"})
             self.assertIn("2026-10: built in English and Spanish", said)
-            for option in ("--english-at", "--spanish-at"):
-                with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as refused:
-                    monthly.main(["snapshots", "--out", "site", "--notes", "notes", "--spanish", "site-es", option, "http://sazips.com"])
-                self.assertIn("is not where a site is served", refused.getvalue())
+            # A host and nothing else: an address, a path or a capital is refused before anything is asked.
+            for option in ("--english-previews", "--spanish-previews"):
+                for bad in ("https://sazips.pages.dev", "sazips.pages.dev/", "sazips.pages.dev/x", "Sazips.pages.dev", "sazips pages.dev", ""):
+                    with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as refused:
+                        monthly.main(["snapshots", "--out", "site", "--notes", "notes", "--spanish", "site-es", option, bad])
+                    self.assertIn("is not a host previews are served under", refused.getvalue(), bad)
 
     def test_the_command_proposes_says_so_and_ends_well(self):
         code, said, failed = self.command(["--day", "2026-11-25"])
