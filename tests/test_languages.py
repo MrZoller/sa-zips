@@ -323,6 +323,102 @@ class TheLineThatSaysAPageIsATranslation(unittest.TestCase):
         self.assertEqual(css.count(".translated a {"), 1)
 
 
+class ThePicturesWithWordsInThem(unittest.TestCase):
+    """Two pictures have words in them: the dated postmark, which names its month, and the picture a shared link's card shows, which says
+    the site's line. Each is drawn once for each language (scripts/mkmark.py, scripts/mkshare.py), English in the folder of the mark and
+    Spanish in a folder of its own there, and each site is built with its own (`build.drawn`)."""
+
+    ENGLISH = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+    SPANISH = "ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC".split()
+
+    def test_the_postmark_says_the_months_short_name_in_capitals(self):
+        """No word of its own: the name an axis of the site's charts gives the month, which the owner approved with the words every page
+        shares. So four months of the twelve are drawn differently in Spanish, and eight are the same letters."""
+        for language, letters in (("en", self.ENGLISH), ("es", self.SPANISH)):
+            words = sentences.Words.load(language)
+            self.assertEqual([sentences.postmark_letters(words, f"2026-{number:02d}") for number in range(1, 13)], letters, language)
+            self.assertEqual([name.upper() for name in words.raw("months.short.names")], letters, language)
+        self.assertEqual([number for number in range(1, 13) if self.ENGLISH[number - 1] != self.SPANISH[number - 1]], [1, 4, 8, 12])
+        self.assertEqual(sentences.postmark_label(sentences.Words.load("en"), "2026-08"), "Postmark: San Antonio, Texas, August 2026")
+        self.assertEqual(sentences.postmark_label(sentences.Words.load("es"), "2026-08"), "Matasellos: San Antonio, Texas, agosto de 2026")
+
+    def test_the_sites_languages_are_the_ones_it_has_a_site_for(self):
+        self.assertEqual(tuple(build.SITES), sentences.LANGUAGES)
+        self.assertEqual(sentences.LANGUAGES[0], "en")                           # the original first
+        self.assertEqual(build.drawn(build.LOGO, "en", "share.png"), build.LOGO / "share.png")
+        self.assertEqual(build.drawn(build.LOGO, "es", "share.png"), build.LOGO / "es" / "share.png")
+
+    def test_every_mark_is_drawn_in_each_language_and_says_which_month_it_is(self):
+        """A mark's letters are outlines, which no test can read. What the file says in place of the picture is written by the same run from
+        the same strings, so a file that says "agosto de 2026" was drawn for Spanish and for August."""
+        english = sorted(path.name for path in build.LOGO.glob("postmark-20*.svg"))
+        self.assertGreater(len(english), 40)
+        for language in sentences.LANGUAGES:
+            words = sentences.Words.load(language)
+            folder = build.drawn(build.LOGO, language, "")
+            self.assertEqual(sorted(path.name for path in folder.glob("postmark-20*.svg")), english, language)      # no month in one language only
+            for name in english:
+                month = name.removeprefix("postmark-").removesuffix(".svg")
+                text = (folder / name).read_text(encoding="utf-8")
+                said = sentences.postmark_label(words, month)
+                self.assertIn(f'aria-label="{said}"><title>{said}</title>', text, f"{language} {month}")
+
+    def test_a_spanish_mark_is_another_drawing_only_where_the_months_letters_differ(self):
+        english, spanish = sentences.Words.load("en"), sentences.Words.load("es")
+        other = set()
+        for path in sorted(build.LOGO.glob("postmark-20*.svg")):
+            month = path.name.removeprefix("postmark-").removesuffix(".svg")
+            same_letters = sentences.postmark_letters(english, month) == sentences.postmark_letters(spanish, month)
+            self.assertEqual(build.postmark(month, build.LOGO, "en") == build.postmark(month, build.LOGO, "es"), same_letters, month)
+            if not same_letters:
+                other.add(month[5:])
+        self.assertEqual(sorted(other), ["01", "04", "08", "12"])
+
+    def test_a_front_page_is_set_with_the_mark_of_its_language(self):
+        from tests import test_site
+        for language in sentences.LANGUAGES:       # August: AUG in one, AGO in the other
+            words = sentences.Words.load(language)
+            context = build.front_context(test_site.OFFENSES, test_site.AREAS, "2026-08", test_site.PULLED, words)
+            self.assertEqual(context["postmark"]["inner"], build.postmark("2026-08", build.LOGO, language), language)
+            self.assertEqual(context["postmark"]["label"], sentences.postmark_label(words, "2026-08"), language)
+            page = build.render_front(context)
+            self.assertIn(f'aria-label="{context["postmark"]["label"]}">{context["postmark"]["inner"]}</svg>', page, language)
+            self.assertNotIn("<title>", context["postmark"]["inner"], language)        # the page says it once, in the label
+        self.assertNotEqual(build.postmark("2026-08", build.LOGO, "en"), build.postmark("2026-08", build.LOGO, "es"))
+        for language in sentences.LANGUAGES:       # and the site as built above, for its month
+            self.assertIn(build.postmark(MONTH, build.LOGO, language), SITES[language][f"{MONTH}/index.html"], language)
+
+    def test_a_month_whose_mark_is_not_drawn_in_the_language_is_refused(self):
+        """Never the English mark on a Spanish page: the builder stops and says how to draw the one it lacks."""
+        with tempfile.TemporaryDirectory() as folder:
+            shutil.copy(build.LOGO / "postmark-2026-08.svg", folder)
+            self.assertIn("<circle", build.postmark("2026-08", Path(folder), "en"))
+            with self.assertRaisesRegex(FileNotFoundError, r"es/postmark-2026-08\.svg is missing: draw it with scripts/mkmark\.py"):
+                build.postmark("2026-08", Path(folder), "es")
+
+    def test_each_site_gets_the_picture_drawn_for_its_language(self):
+        pictures = {}
+        for language, folder in zip(sentences.LANGUAGES, FOLDERS):
+            data = pictures[language] = (Path(folder) / build.SHARE).read_bytes()
+            self.assertEqual(data, build.drawn(build.LOGO, language, build.SHARE).read_bytes(), language)
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n", language)
+            self.assertEqual((int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")), (1200, 630), language)
+            self.assertLess(len(data), 60_000, language)            # ink on paper: a small file, for a phone on a slow line
+            self.assertIn(f'<meta property="og:image" content="{build.SITES[language]}/share.png">', SITES[language]["78213/2026-10/index.html"])
+        self.assertNotEqual(pictures["en"], pictures["es"])
+        # The Spanish picture is drawn with the name and the site's line as they stand here. When either changes, this fails:
+        # draw the picture again (scripts/mkshare.py), look at it, and then change these two lines.
+        spanish = sentences.Words.load("es")
+        self.assertEqual((spanish.raw("ui.site.name"), spanish.raw("ui.site.tagline")), ("SA Zips", "Datos policiales por código postal"))
+        self.assertEqual(sentences.card_picture(spanish), "SA Zips. Datos policiales por código postal.")
+
+    def test_the_icons_have_no_words_and_are_the_same_for_both(self):
+        for name in build.ICONS:
+            english, spanish = (Path(folder) / name for folder in FOLDERS)
+            self.assertEqual(english.read_bytes(), spanish.read_bytes(), name)
+            self.assertFalse(build.drawn(build.LOGO, "es", name).exists(), name)      # no cut of its own
+
+
 class TheStylesheet(unittest.TestCase):
     def test_the_two_controls_stack_wider_on_a_spanish_page(self):
         """Side by side the picker cut "Septiembre de 2026" short at 390 px, by 19 px. Half a row holds it from 440 px."""
