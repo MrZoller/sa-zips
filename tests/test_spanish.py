@@ -440,6 +440,7 @@ class WhatIsReadBack(unittest.TestCase):
         only = lambda key: of(key)[0].spanish
         self.assertEqual(only("ui.copy.verdict"), "78201: Delitos reportados, agosto de 2026. Publicado 336, Dentro de su rango habitual, habitual de 290 a 360. "
                                                   "Ahora 286, Por debajo de su rango habitual, habitual de 290 a 360.")
+        self.assertEqual(only("ui.copy.side"), "Publicado 336, Dentro de su rango habitual, habitual de 290 a 360")    # one side alone: what was published
         self.assertEqual(only("ui.copy.counted"), "82 delitos. Rango habitual de 22 a 62.")
         self.assertEqual(only("ui.copy.counted_few"), "3 delitos (habitual de 1 a 9).")
         self.assertEqual(only("ui.copy.where"), "78235, zona de patrullaje Sur")
