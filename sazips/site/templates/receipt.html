@@ -102,7 +102,7 @@
 
 <footer class="foot" data-address="{{ address }}"><div>{{ computed }}</div>
 <nav class="site-nav" aria-label="{{ ui.site.name }}">{% for link in nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</nav>
-<div>{{ credit | safe }}</div>
+{% include "translated.html" %}<div>{{ credit | safe }}</div>
 </footer>
 
 </div>

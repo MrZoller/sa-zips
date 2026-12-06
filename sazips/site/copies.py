@@ -63,9 +63,16 @@ class Copy:
         """A group of zips under its label and how many it holds, as the page heads it."""
         self.add(self.entry(label, len(rows)), note, *[self.zip_row(row) for row in rows])
 
+    def translated(self) -> list:
+        """What a translated page's copy carries after the lines every page ends on: the line that says the page is a
+        translation, then the same page on the English site, which the page links from its top strip. Nothing in English."""
+        if not self.c.get("translated"):
+            return []
+        return [self.c["translated"]["line"], self.link(self.c["other_language"])]
+
     def text(self, title: str, *foot) -> str:
         """The whole copy: the title, the sections, the lines every page ends on, how to cite the page, and its address."""
-        blocks = [[title], *self.sections, [line for line in foot if line],
+        blocks = [[title], *self.sections, [line for line in (*foot, *self.translated()) if line],
                   [self.t["cite"].format(cite=self.c["cite"]), self.t["address"].format(address=f"{self.site}/{self.at}")]]
         return "\n\n".join("\n".join(str(line) for line in block) for block in blocks if block) + "\n"
 
@@ -194,7 +201,7 @@ def index(c: dict, site: str, listed: dict) -> str:
     blocks = [
         [f'# {ui["site"]["name"]}'],
         [f'> {t["summary"]}'],
-        [" ".join(c["dates"]), listed["source"]],
+        [" ".join(c["dates"]), listed["source"], *listed["translated"]],
         [f'### {ui["front"]["read"]}', "", *[item(line) for line in listed["read"]]],
         [f'### {page["judged"]["heading"]}', "", page["judged"]["intro"], "", *[item(line) for line in readings(k, c)]],
         [f'### {page["counted"]["heading"]}', "", *[item(line) for line in k.entries(c["counted"])]],
