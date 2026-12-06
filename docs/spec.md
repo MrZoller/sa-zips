@@ -952,7 +952,7 @@ It is the last part: 293 strings under 86 tables, and with them every table of t
 - **A month on an example's bar is written small,** as on a chart's axis: "mar 9.6, abr 10.6".
 - **The texts are now more than one run's budget.** The sentences alone come to 109,809 characters, and one run sends at most 100,000 (`readback.BUDGET`). Nothing changes day to day, because a run sends only what the record lacks. Reading everything again from an empty record would be refused whole. That would take the owner raising the budget, or the reading done in parts.
 
-**What was checked.** 52 tests for the sentences, 1,099 in all. Each line of an entry is held to being the line the log says of its made-up pull, in both languages. Broken 158 ways in a scratch copy, 24 of them new for the pages, each is noticed by a test. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
+**What was checked.** 52 tests for the sentences, 1,099 in all. Each line of an entry is held to being the line the log says of its made-up pull, in both languages. Broken 158 ways in a scratch copy, 24 of them new for the pages. One got through: the made-up side of a reading that changed could give the reading as it is now where it should give the one published. The test of a copy's marks now reads that line, and each of the 158 is noticed. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
 
 Google has now been sent 2,502 texts in all, 175,156 characters.
 
