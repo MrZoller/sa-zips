@@ -411,7 +411,7 @@ en = "a pull: one fetch of the city's files"
 term = "a pull, of the city's files"
 es = "descarga"
 use = "La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre."
-differs = "\"Descarga\" is a download, the word a neighbor would use. \"Obtención\" keeps the root of \"obtenidos\", the glossary's word for pulled, and is stiff as a noun. \"Extracción\" is an extraction, a database's word."
+differs = "\"Descarga\" is a download, the word a neighbor would use. In the log's sentence it came back as \"The December download\", and alone as \"discharge\". \"Obtención\" keeps the root of \"obtenidos\", the glossary's word for pulled. It is stiff as a noun, and in the sentence it came back as \"The December figure\". \"Extracción\" is an extraction, a database's word."
 [[choice.other]]
 es = "obtención"
 use = "La obtención de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre."
@@ -425,7 +425,7 @@ en = "flag line: two standard deviations from the average, which a month must be
 term = "flag line"
 es = "límite para quedar marcado"
 use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado."
-differs = "\"Límite para quedar marcado\" is the limit to end up flagged, in the words the site already has for what a flag takes, \"para quedar marcado se necesita\". It came back as \"limit to get marked\" on the chart and \"the threshold for being flagged\" in a sentence. \"Límite para marcar\" is shorter and came back as \"threshold for marking\" in a sentence, but before a number on the chart as \"Limit for scoring\". \"Línea de marca\" is nearer the English and came back as \"brand line\", because \"marca\" is also a brand. \"Línea de marcado\" came back as \"marking line\" and \"target line\"."
+differs = "\"Límite para quedar marcado\" is the limit to end up flagged, in the words the site already has for what a flag takes, \"para quedar marcado se necesita\". It came back as \"limit to get marked\" on the chart and \"the threshold for being flagged\" in a sentence. \"Límite para marcar\" is shorter. In a sentence it came back as \"threshold for marking\" and as \"threshold for setting a rate\", and before a number on the chart as \"Limit for scoring\". \"Línea de marca\" is nearer the English and came back as \"brand line\", because \"marca\" is also a brand. \"Línea de marcado\" came back as \"marking line\" and \"target line\"."
 [[choice.other]]
 es = "límite para marcar"
 use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para marcar."

@@ -416,7 +416,7 @@ class WhatIsReadBack(unittest.TestCase):
                                                                      "The December pull differs from 12 figures published here, in five months from June 2026 to "
                                                                      "October 2026."))
         self.assertEqual(ways("corrections.city.headline_none"), [(spanish.ALONE, "Ninguna cifra publicada cambió", "No published figure changed")])
-        self.assertEqual(ways("corrections.city.others")[0][1:], ("Tipos de delito, tipos de llamada y esperas.", "Types of offense, kinds of call and waits."))
+        self.assertEqual(ways("corrections.city.others")[0][1:], ("Tipos de delito, tipos de llamada y tiempos de espera.", "Types of offense, kinds of call and waits."))
         self.assertEqual(ways("corrections.city.verdicts")[0][1:], ("Dos lecturas cambiaron", "Two verdicts changed"))     # the count opens the line: the code gives it a capital
         self.assertEqual(ways("corrections.city.verdict")[0][1:], ("Delitos reportados, agosto de 2026", "Reported crime, August 2026"))
         self.assertEqual(ways("corrections.city.data_one")[0][1:], ("El único cambio, como archivo de datos", "The 1 change, as a data file"))
