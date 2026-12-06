@@ -1143,8 +1143,10 @@ percent = "Un cambio se da como porcentaje solo cuando el número anterior fue d
 front = "La portada toma en cuenta solo los códigos postales que se evalúan por sus delitos reportados, {judged} hoy. Cualquier página señala como máximo {callouts} cosas."
 dates = "Cada página da el último día que cubren sus registros y el día en que se obtuvieron. Los archivos de datos de la ciudad comienzan en {first}, así que {first_judged} es el primer mes que se puede evaluar."
 
-# The limit a month must be past to count toward a flag: two standard deviations from the average. "Línea de marca"
-# came back as "brand line", and "Límite para marcar," before a number as "Limit for scoring".
+# The limit a month must be past to count toward a flag: two standard deviations from the average. It is said in the
+# site's words for what a flag takes, "para quedar marcado". "Línea de marca" came back as "brand line", and "Límite
+# para marcar," before a number as "Limit for scoring". Each sentence names the side a month is on: "más allá de"
+# came back as "above" of a month below.
 [methods.example]
 line = "Límite para quedar marcado, {line}"
 usual = "Rango habitual, de {low} a {high}"

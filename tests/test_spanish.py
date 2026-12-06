@@ -637,6 +637,22 @@ class TheSitesOwnCode(unittest.TestCase):
                          "Most of the drop is theft. Theft was below its usual range in October. It was below its usual range in September as well. Vandalism went the "
                          "other way in October, above its usual range.")
 
+    def test_the_methods_page_quotes_a_briefs_own_count_of_a_call_named_for_a_crime(self):
+        """The English entry is held to a brief's own count, "calls reporting a rape" (tests/test_methods.py). The Spanish entry quotes the Spanish count."""
+        w = spanish.words(*real())
+        counted = sentences.counted(w, "Rape", 11)
+        self.assertEqual(counted, "11 llamadas que reportan la violación de una persona")
+        self.assertIn('"' + counted.removeprefix("11 ") + '"', w.raw("ui.methods.counted.reporting.text"))
+
+    def test_a_methods_example_says_which_side_of_the_limit_a_month_is_on(self):
+        """English says "past the flag line" on either side. "Más allá de la línea" came back as "above" in the example of a month below, and
+        "pasan el límite" as "exceed" of two months below it, so the Spanish names the side each time."""
+        w = spanish.words(*real())
+        for keys, side, other in ((("below", "low"), "por debajo de", "por encima"), (("above", "high"), "por encima de", "por debajo")):
+            for key in keys:
+                said = w.raw(f"methods.example.{key}")
+                self.assertEqual((key, said.count(side), other in said), (key, 2, False))
+
     def test_a_receipts_copy_says_its_reading_in_the_receipts_own_words(self):
         """The copy as text had taken the reading's words from the rule, which has them in English only."""
         english, w = sentences.Words.load("en"), spanish.words(*real())
@@ -673,6 +689,7 @@ FIXED = [   # where the English says this, the Spanish says that: the glossary's
     (r"\bcorrections log\b", r"historial de correcciones"), (r"\branking\b", r"ranking"), (r"\bpolice calls?\b", r"llamadas? policial(es)?"),
     (r"\bsan antonio police\b(?! data| calls)", r"policía de san antonio"), (r"\bnormal\b", r"normal"), (r"\bthe city's files\b", r"archivos de datos de la ciudad"),
     (r"\bpatrol areas?\b", r"zonas? de patrullaje"), (r"\brecords\b", r"registr(os|a)\b"), (r"\baverage\b", r"promedi(o|an?)\b"), (r"\bmap\b", r"mapa"),
+    (r"\bflag line\b", r"límite para quedar marcado"),
 ]
 SAME = {"lists.comma", "card.picture", "card.title.city", "card.title.front", "areas.names.CENTRAL", "areas.names.DOWNTOWN", "ui.site.name", "ui.site.maker",
         "ui.front.find_example", "ui.front.legend_normal", "dates.month_short",      # a name, a code, or a form both languages write alike
