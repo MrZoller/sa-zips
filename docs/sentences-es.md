@@ -5,7 +5,7 @@ The Spanish strings file is written a part at a time, and each part is the owner
 - **The front page and the words every page shares:** approved by the owner, 2026-12-05. 248 strings.
 - **The brief:** approved by the owner, 2026-12-05. 350 strings.
 - **The receipts:** approved by the owner, 2026-12-05. 149 strings.
-- **The site's own pages:** proposed, not approved. 293 strings.
+- **The site's own pages:** approved by the owner, 2026-12-05. 293 strings.
 
 **Read back.** 1184 of the 1184 Spanish texts here have been read back into English by Google's Cloud Translation. 267 came back as the site's own English, word for word.
 
@@ -1693,7 +1693,7 @@ How to read a row:
 | `ranking`, as it is | This is not a ranking. Each zip is compared only with its own past. | Esto no es un ranking. Cada código postal se compara solo con su propio pasado. | "This is not a ranking. Each postal code is compared only to its own past performance." |
 | `address`, made up | This receipt: https://sazips.com/78216/2026-10/offenses | Este comprobante: https://sazips.com/78216/2026-10/offenses | "This receipt: https://sazips.com/78216/2026-10/offenses" |
 
-## The site's own pages (proposed)
+## The site's own pages
 
 ### `ui.methods`
 

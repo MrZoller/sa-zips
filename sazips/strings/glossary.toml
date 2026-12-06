@@ -406,7 +406,7 @@ use = "Un tipo de delito que promedia menos de 30 al mes también debe pasar una
 # Added with the sentences of the site's own pages, December 5, 2026. Open until the owner approves them.
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "a pull: one fetch of the city's files"
 term = "a pull, of the city's files"
 es = "descarga"
@@ -420,7 +420,7 @@ es = "extracción"
 use = "La extracción de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre."
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "flag line: two standard deviations from the average, which a month must be past to count toward a flag"
 term = "flag line"
 es = "límite para quedar marcado"
@@ -436,7 +436,7 @@ use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.
 es = "línea de marcado"
 use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9."
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "a verdict, in the corrections log: what the rule found for a measure in an edition"
 term = "a verdict, in the corrections log"
 es = "lectura"
@@ -447,7 +447,7 @@ es = "veredicto"
 use = "Dos veredictos cambiaron"
 
 [[choice]]
-open = true
+approved_on = "2026-12-05"
 en = "land outside any city, as changed with the brief's sentences"
 term = "land outside any city"
 es = "terreno que no pertenece a ninguna ciudad"
@@ -1428,7 +1428,7 @@ es = "del mismo lado"
 gloss = "on the same side"
 
 [[group]]
-open = true
+approved_on = "2026-12-05"
 name = "Words the site's own pages lean on"
 note = "Added with the sentences of the methods, questions, About and corrections pages. Each is said one way wherever a sentence needs it."
 

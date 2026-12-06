@@ -4,8 +4,6 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Added since, and not approved:** 5 marked "proposed" below. Each is the owner's to approve.
-
 **Read back.** 419 of the 419 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05 to 2026-12-06). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
@@ -295,42 +293,42 @@ Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamad
 
 "Prueba de azar" keeps "el azar", the glossary's word for luck. "Prueba de probabilidad" is a probability test, a statistician's word. "Verificación de azar" is nearer to "check" and is not something Spanish says.
 
-### 30. a pull: one fetch of the city's files (proposed)
+### 30. a pull: one fetch of the city's files (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | descarga | "discharge" | La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December download differs from the 12 figures published here, from September and October." |
-| Other | obtención | "obtaining" | La obtención de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December figure differs from the 12 figures published here, from September and October." |
-| Other | extracción | "extraction" | La extracción de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December extraction differs from the 12 figures published here, from September and October." |
+| Chosen | descarga | "discharge" | La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December download differs from the 12 figures published here, from September and October." |
+| Not chosen | obtención | "obtaining" | La obtención de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December figure differs from the 12 figures published here, from September and October." |
+| Not chosen | extracción | "extraction" | La extracción de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December extraction differs from the 12 figures published here, from September and October." |
 
 "Descarga" is a download, the word a neighbor would use. In the log's sentence it came back as "The December download", and alone as "discharge". "Obtención" keeps the root of "obtenidos", the glossary's word for pulled. It is stiff as a noun, and in the sentence it came back as "The December figure". "Extracción" is an extraction, a database's word.
 
-### 31. flag line: two standard deviations from the average, which a month must be past to count toward a flag (proposed)
+### 31. flag line: two standard deviations from the average, which a month must be past to count toward a flag (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | límite para quedar marcado | "limit for being marked" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for being flagged." |
-| Other | límite para marcar | "limit to mark" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para marcar. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for setting a rate." |
-| Other | línea de marca | "brand line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marca de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the benchmark line of 7.9." |
-| Other | línea de marcado | "marking line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the target line of 7.9." |
+| Chosen | límite para quedar marcado | "limit for being marked" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for being flagged." |
+| Not chosen | límite para marcar | "limit to mark" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para marcar. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for setting a rate." |
+| Not chosen | línea de marca | "brand line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marca de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the benchmark line of 7.9." |
+| Not chosen | línea de marcado | "marking line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the target line of 7.9." |
 
 "Límite para quedar marcado" is the limit to end up flagged, in the words the site already has for what a flag takes, "para quedar marcado se necesita". It came back as "limit to get marked" on the chart and "the threshold for being flagged" in a sentence. "Límite para marcar" is shorter. In a sentence it came back as "threshold for marking" and as "threshold for setting a rate", and before a number on the chart as "Limit for scoring". "Línea de marca" is nearer the English and came back as "brand line", because "marca" is also a brand. "Línea de marcado" came back as "marking line" and "target line".
 
-### 32. a verdict, in the corrections log: what the rule found for a measure in an edition (proposed)
+### 32. a verdict, in the corrections log: what the rule found for a measure in an edition (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | lectura | "reading" | Dos lecturas cambiaron | "Two readings changed" |
-| Other | veredicto | "verdict" | Dos veredictos cambiaron | "Two verdicts changed" |
+| Chosen | lectura | "reading" | Dos lecturas cambiaron | "Two readings changed" |
+| Not chosen | veredicto | "verdict" | Dos veredictos cambiaron | "Two verdicts changed" |
 
 "Lectura" is the word you chose for what the rule found. The English log says "verdict", and "veredicto" would follow it. The front page says a flag is "no un veredicto", so a log that counts "veredictos" would say the opposite.
 
-### 33. land outside any city, as changed with the brief's sentences (proposed)
+### 33. land outside any city, as changed with the brief's sentences (chosen 2026-12-05)
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | terreno que no pertenece a ninguna ciudad | "land that does not belong to any city" | Parte del código postal 78216 es terreno que no pertenece a ninguna ciudad, que la policía de San Antonio no cubre. | "Part of zip code 78216 is land that does not belong to any city, which the San Antonio police do not cover." |
-| Other | terreno fuera de toda ciudad | "land outside of any city" | Parte del código postal 78216 es terreno fuera de toda ciudad, que la policía de San Antonio no cubre. | "Part of zip code 78216 is land outside of any city, which the San Antonio police do not cover." |
+| Chosen | terreno que no pertenece a ninguna ciudad | "land that does not belong to any city" | Parte del código postal 78216 es terreno que no pertenece a ninguna ciudad, que la policía de San Antonio no cubre. | "Part of zip code 78216 is land that does not belong to any city, which the San Antonio police do not cover." |
+| Not chosen | terreno fuera de toda ciudad | "land outside of any city" | Parte del código postal 78216 es terreno fuera de toda ciudad, que la policía de San Antonio no cubre. | "Part of zip code 78216 is land outside of any city, which the San Antonio police do not cover." |
 
 The glossary's word of December 4 was "terreno fuera de toda ciudad". In the brief's sentences it came back as "outside the city limits", and the sentences you approved with the brief say "terreno que no pertenece a ninguna ciudad". The glossary still had the old word. This brings it in line.
 
@@ -552,7 +550,7 @@ Added with the brief's sentences. Each is said one way wherever a sentence needs
 
 Added with the receipts' sentences. Each is said one way wherever a sentence needs it.
 
-## Words the site's own pages lean on (proposed)
+## Words the site's own pages lean on (approved 2026-12-05)
 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |
