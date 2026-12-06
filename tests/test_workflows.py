@@ -182,9 +182,10 @@ case "$*" in
   *"pages deploy"*)
     if [ -n "$FAKE_DEPLOY_FAILS" ]; then echo "Authentication error" >&2; exit 1; fi
     project="$(sed -E 's/.*--project-name ([a-z0-9-]+) .*/\1/' <<<"$*")"
+    host="$(python3 -c 'import json, sys; print(next(d.strip() for p in json.load(open(sys.argv[1])) if p["Project Name"] == sys.argv[2] for d in p["Project Domains"].split(",") if d.strip().endswith(".pages.dev")))' "$FAKE_PROJECTS" "$project")"
     echo "Uploading... (4247/4247)"
-    echo "Deployment complete! Take a peek over at https://abc123.$project.pages.dev"
-    if [ -z "$FAKE_NO_ALIAS" ]; then echo "Deployment alias URL: https://$FAKE_ALIAS.$project.pages.dev"; fi ;;
+    echo "Deployment complete! Take a peek over at https://abc123.$host"
+    if [ -z "$FAKE_NO_ALIAS" ]; then echo "Deployment alias URL: https://$FAKE_ALIAS.$host"; fi ;;
 esac
 '''
 ENGLISH_PROJECT = {"Project Name": "sazips", "Project Domains": "sazips.pages.dev, sazips.com", "Git Provider": "No", "Last Modified": "2 days ago"}
@@ -283,6 +284,11 @@ class TheUploadScript(unittest.TestCase):
                          ["https://abc123.sazips-es.pages.dev", "https://preview.sazips-es.pages.dev"])
         self.assertFalse((self.root / "notes" / "addresses-sazips.txt").exists())          # the English site's upload leaves its own
         self.assertIn("in the project `sazips-es`", (self.root / "summary").read_text())
+        # A project whose own address is not its name: the preview is checked at the address Cloudflare lists, never at one made from the name.
+        other = {"Project Name": "sazips-es", "Project Domains": "es.sazips.com, sazips-es-7k2.pages.dev"}
+        done, _ = self.run_it(str(self.root / "site"), "preview", projects=(ENGLISH_PROJECT, other), PROJECT="sazips-es")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn('Uploaded to the project "sazips-es": https://preview.sazips-es-7k2.pages.dev', done.stderr)
 
     def test_an_upload_that_is_not_where_the_other_sites_pages_were_told_fails(self):
         """A preview's address is its name and its project's own address: the other site's pages were built with it. If Cloudflare
@@ -309,10 +315,12 @@ class TheUploadScript(unittest.TestCase):
         self.assertEqual(self.asked(log), ["pages project list --json"])
         self.assertIn('Previews of the project "sazips" are served under sazips.pages.dev.', done.stderr)
         self.assertFalse((self.root / "site" / "_headers").exists())
-        # A project whose own address is not its name: Cloudflare gives a taken name a suffix.
-        other = {"Project Name": "sazips-es", "Project Domains": "sazips-es-7k2.pages.dev, es.sazips.com"}
-        done, _ = self.run_it("--host", projects=(ENGLISH_PROJECT, other), PROJECT="sazips-es")
-        self.assertEqual(done.stdout, "sazips-es-7k2.pages.dev\n")
+        # A project whose own address is not its name: Cloudflare gives a taken name a suffix. And a domain pointed at the
+        # project may be listed before it.
+        for domains in ("sazips-es-7k2.pages.dev, es.sazips.com", "es.sazips.com, sazips-es-7k2.pages.dev"):
+            other = {"Project Name": "sazips-es", "Project Domains": domains}
+            done, _ = self.run_it("--host", projects=(ENGLISH_PROJECT, other), PROJECT="sazips-es")
+            self.assertEqual(done.stdout, "sazips-es-7k2.pages.dev\n", domains)
 
     def test_asked_for_its_host_it_makes_the_project_when_the_account_has_none(self):
         done, log = self.run_it("--host", PROJECT="sazips-es")
@@ -331,6 +339,11 @@ class TheUploadScript(unittest.TestCase):
                 self.assertEqual(done.stdout, "")                                               # a step that reads the answer reads none
         done, _ = self.run_it("--host", PROJECT="sazips-es", FAKE_NEW_HOST="es.sazips.com")
         self.assertIn('refused: Cloudflare lists no address ending in .pages.dev for the project "sazips-es"', done.stderr)
+        # A token Cloudflare refuses stops it at the first question: it does not go on to try to make a project.
+        done, log = self.run_it("--host", PROJECT="sazips-es", FAKE_TOKEN_REFUSED="1")
+        self.assertEqual(self.asked(log), ["pages project list --json"])
+        done, log = self.run_it(str(self.root / "site"), "preview", FAKE_TOKEN_REFUSED="1")
+        self.assertEqual((done.returncode != 0, self.asked(log)), (True, ["pages project list --json"]))
         # An upload stops there too, before anything is sent.
         done, log = self.run_it(str(self.root / "site"), "preview", projects=({"Project Name": "sazips", "Project Domains": "sazips.com"},))
         self.assertEqual(done.returncode, 1)
