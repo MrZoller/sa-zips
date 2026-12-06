@@ -1056,7 +1056,7 @@ Built on December 6, 2026. Every Spanish page carries the line the owner approve
 
 **A look at phone width.** Every kind of Spanish page was measured again at 320, 360 and 390 px. Nothing runs past the screen and nothing is cut off. At the foot of a brief the line takes three lines at 390 px and its link a fourth.
 
-**What was checked.** Eight more tests, which makes 22 in `tests/test_languages.py` and 1,124 in all. They hold every Spanish page to carrying the line once, right above the credit; its letter to naming the page; every English page, copy and data file to carrying none of it; each Spanish copy and the index to the line and then the English page; the About page to its entry; and a data file to saying nothing of it.
+**What was checked.** Nine more tests, which makes 23 in `tests/test_languages.py` and 1,125 in all. They hold every Spanish page to carrying the line once, right above the credit; its letter to naming the page; every English page, copy and data file to carrying none of it; each Spanish copy and the index to the line and then the English page; the About page to its entry; and a data file to saying nothing of it. Broken 67 ways in a scratch copy. Three got through: the copy as text of the city's receipt, of a zip's calls and of a kind of call could lose its English page, because the month the tests build flags none of those. A test now builds each of the three in Spanish, from the month its own tests use, and each of the 67 is noticed.
 
 **Left for the next steps,** in the order they depend on each other:
 

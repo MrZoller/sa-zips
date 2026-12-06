@@ -10,6 +10,7 @@ an English page is, is held by each page's own tests: telling the builder a lang
 """
 
 import contextlib
+import dataclasses
 import html
 import io
 import json
@@ -201,23 +202,41 @@ class TheLineThatSaysAPageIsATranslation(unittest.TestCase):
             return f"{MONTH}/"
         return at if at == "404.html" else at.removesuffix("index.html").rstrip("/")
 
+    def foot(self, page: str, at: str) -> None:
+        """The line is on a Spanish page once, right above the credit and in the same foot."""
+        (found,) = self.FOOT.findall(page)
+        self.assertEqual((found[0], found[2]), (self.LINE, "Reportar un problema con la traducción"), at)
+        self.assertEqual(page.count('class="translated"'), 1, at)
+        credit = page.index("Un proyecto de")
+        self.assertLess(page.index('class="translated"'), credit, at)
+        self.assertNotIn("</footer>", page[page.index('class="translated"'):credit], at)
+
+    def letter(self, page: str, own: str, at: str) -> None:
+        """Its link starts a letter to the project's address that names the page, with one line for the reader to finish."""
+        href = html.unescape(self.FOOT.findall(page)[0][1])
+        to, _, rest = href.partition("?")
+        told = urllib.parse.parse_qs(rest, keep_blank_values=True)
+        self.assertEqual(to, "mailto:contact@sazips.com", at)
+        self.assertEqual(told["subject"], ["Un problema con la traducción"], at)
+        self.assertEqual(told["body"], [f"Página: {SPANISH}/{own}\n\nQué se ve mal: "], at)
+
+    def copied(self, text: str, english: str, at: str) -> None:
+        """A copy carries the line with the lines every page ends on, then the same page on the English site, then how to cite the page."""
+        lines = text.split("\n")
+        self.assertEqual(lines.count(self.LINE), 1, at)
+        here = lines.index(self.LINE)
+        self.assertEqual(lines[here + 1:here + 3], [f"English: {english}", ""], at)
+        self.assertTrue(lines[here + 3].startswith("Cómo citar: "), at)
+        self.assertNotEqual(lines[here - 1], "", at)
+        self.assertNotIn("Reportar un problema con la traducción", text, at)
+
     def test_every_spanish_page_carries_it_once_right_above_the_credit(self):
         for at, page in pages("es").items():
-            (found,) = self.FOOT.findall(page)
-            self.assertEqual((found[0], found[2]), (self.LINE, "Reportar un problema con la traducción"), at)
-            self.assertEqual(page.count('class="translated"'), 1, at)
-            credit = page.index("Un proyecto de")
-            self.assertLess(page.index('class="translated"'), credit, at)
-            self.assertNotIn("</footer>", page[page.index('class="translated"'):credit], at)      # in the same foot as the credit
+            self.foot(page, at)
 
     def test_its_link_starts_a_letter_to_the_projects_address_that_names_the_page(self):
         for at, page in pages("es").items():
-            href = html.unescape(self.FOOT.findall(page)[0][1])
-            to, _, rest = href.partition("?")
-            told = urllib.parse.parse_qs(rest, keep_blank_values=True)
-            self.assertEqual(to, "mailto:contact@sazips.com", at)
-            self.assertEqual(told["subject"], ["Un problema con la traducción"], at)
-            self.assertEqual(told["body"], [f"Página: {SPANISH}/{self.own(at)}\n\nQué se ve mal: "], at)
+            self.letter(page, self.own(at), at)
         words = sentences.Words.load("es")
         self.assertEqual(sentences.translation_mail(words, "https://es.sazips.com/about"),
                          ["Un problema con la traducción", "Página: https://es.sazips.com/about", "Qué se ve mal: "])
@@ -239,15 +258,27 @@ class TheLineThatSaysAPageIsATranslation(unittest.TestCase):
         copies = {at: text for at, text in SITES["es"].items() if at.endswith(".txt") and at != "llms.txt"}
         self.assertGreater(len(copies), 10)
         for at, text in copies.items():
-            lines = text.split("\n")
-            self.assertEqual(lines.count(self.LINE), 1, at)
-            here = lines.index(self.LINE)
             where = at.removesuffix(".txt")
-            english = f"{ENGLISH}/{where}/" if where == MONTH else f"{ENGLISH}/{where}"
-            self.assertEqual(lines[here + 1:here + 3], [f"English: {english}", ""], at)
-            self.assertTrue(lines[here + 3].startswith("Cómo citar: "), at)               # then how to cite the page, and its address
-            self.assertNotEqual(lines[here - 1], "", at)                                   # with the lines every page ends on
-            self.assertNotIn("Reportar un problema con la traducción", text, at)
+            self.copied(text, f"{ENGLISH}/{where}/" if where == MONTH else f"{ENGLISH}/{where}", at)
+
+    def test_the_citys_receipt_a_zips_calls_and_a_kind_of_calls_carry_it_too(self):
+        """The month the site is built for above flags no city, no zip's calls and no kind of call. Each of those receipts is built here in
+        Spanish, from the month and the brief its own tests use."""
+        from tests import test_brief, test_calls_receipt, test_city_receipt, test_kind_receipt, test_site
+        calls = {"78213": test_calls_receipt.LOW, "78239": dataclasses.replace(test_brief.BRIEFS["78239"], month="2026-08")}
+        with tempfile.TemporaryDirectory() as folder:
+            build.build_front(test_site.OFFENSES_PATH, test_site.AREAS_PATH, "2024-11", test_city_receipt.PULLED, folder, language="es",
+                              types_path=test_site.TYPES_PATH, reports_path=test_site.REPORTS_PATH, city_types_path=test_city_receipt.CITY_TYPES_PATH)
+            with mock.patch.object(build.brief_module, "build", lambda tables, zip_code, month: calls[zip_code]):
+                build.build_briefs(test_brief.TABLES, test_brief.AREAS_PATH, "2026-08", test_brief.PULLED, folder, language="es")
+            with mock.patch.object(build.brief_module, "build", lambda tables, zip_code, month: test_kind_receipt.SHOTS_BRIEF):
+                build.build_briefs(test_brief.TABLES, test_brief.AREAS_PATH, "2026-09", test_brief.PULLED, folder, zips=["78213"], language="es")
+            for where in ("2024-11/offenses", "78213/2026-08/calls", "78213/2026-09/calls/shot-fired-heard"):
+                page = (Path(folder) / where / "index.html").read_text(encoding="utf-8")
+                self.assertIn('<html lang="es"', page, where)
+                self.foot(page, where)
+                self.letter(page, where, where)
+                self.copied((Path(folder) / f"{where}.txt").read_text(encoding="utf-8"), f"{ENGLISH}/{where}", where)
 
     def test_the_spanish_index_for_agents_says_the_site_is_a_translation(self):
         lines = SITES["es"]["llms.txt"].split("\n")
