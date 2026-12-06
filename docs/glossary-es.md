@@ -6,7 +6,7 @@
 
 **Added since, and not approved:** 5 marked "proposed" below. Each is the owner's to approve.
 
-**Read back.** 413 of the 417 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 417 of the 417 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -309,7 +309,7 @@ Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamad
 
 | | Spanish | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- |
-| Proposed | límite para marcar | "limit to mark" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo del límite para marcar de 7.9. | not read yet |
+| Proposed | límite para marcar | "limit to mark" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo del límite para marcar de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below the threshold for setting a rate of 7.9." |
 | Other | línea de marca | "brand line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marca de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the benchmark line of 7.9." |
 | Other | línea de marcado | "marking line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the target line of 7.9." |
 
@@ -570,13 +570,13 @@ Added with the receipts' sentences. Each is said one way wherever a sentence nee
 | military bases | bases militares | military bases | "military bases" |  |  |
 | campus police | la policía de los campus | the police of the campuses | "campus police" |  |  |
 | hang-ups | llamadas colgadas | hung-up calls | "Hang-up calls" | Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar. | "Many calls are hang-ups, alarms, or well-being checks." |
-| an entry, of the corrections log | entrada | entry | "entrance" | Las entradas no se editan ni se quitan. | not read yet |
-| Correction, City revision, Rule change | Corrección, Cambio de la ciudad, Cambio de regla | Correction, Change by the city, Change of rule | not read yet |  |  |
+| an entry, of the corrections log | entrada | entry | "entrance" | Las entradas no se editan ni se quitan. | "Entries are not edited or removed." |
+| Correction, City revision, Rule change | Corrección, Cambio de la ciudad, Cambio de regla | Correction, Change by the city, Change of rule | "Correction, City change, Rule change" |  |  |
 | Published, Now, Before | Publicado, Ahora, Antes | Published, Now, Before | "Published, Now, Before" |  |  |
 | non-commercial | no comercial | not commercial | "non-commercial" | Es un proyecto no comercial de Chris Zoller, hecho con datos que la ciudad publica. | "It is a non-commercial project by Chris Zoller, made with data published by the city." |
 | ads | anuncios | advertisements | "ads" | Sin anuncios, y nada a la venta. | "No ads, and nothing for sale." |
 | software developer | desarrollador de software | software developer | "software developer" |  |  |
-| Get in touch | Contacto | Contact | not read yet |  |  |
+| Get in touch | Contacto | Contact | "Contact" |  |  |
 | reuse with credit | reutilizar con atribución | reuse with attribution | "reuse with attribution" | La ciudad permite reutilizarlos con atribución. | "The city allows them to be reused with attribution." |
 | How to cite | Cómo citar | How to cite | "How to cite" |  |  |
 | in lower case with hyphens | en minúsculas y con guiones | in lower case and with hyphens | "in lowercase and with hyphens" |  |  |
@@ -603,7 +603,7 @@ A word that did not come back meaning the same thing was changed. What was tried
 | dashboard | tablero | "board" | tablero de datos | "data dashboard" |
 | What drove it | Qué lo movió | "What moved him" | Qué movió el número | "What moved the number" |
 | flag line | línea de marca | "brand line" | límite para marcar | "limit to mark" |
-| Correction, City revision, Rule change | Corrección, Revisión de la ciudad, Cambio de regla | "Correction, City Review, Rule Change" | Corrección, Cambio de la ciudad, Cambio de regla | not read yet |
+| Correction, City revision, Rule change | Corrección, Revisión de la ciudad, Cambio de regla | "Correction, City Review, Rule Change" | Corrección, Cambio de la ciudad, Cambio de regla | "Correction, City change, Rule change" |
 
 ## What the Spanish sentences must carry
 

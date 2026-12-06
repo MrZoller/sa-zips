@@ -1646,11 +1646,10 @@ corrections = "SA Zips · historial de correcciones"
 "receipt.city.report_mail.zip" = ["Para: toda la ciudad"]
 "receipt.text.title" = ["SA Zips · comprobante del código postal 78216 · octubre de 2026"]
 "ui.methods.headline" = ["Cómo cuenta, compara y marca SA Zips.",
-    "Cómo SA Zips cuenta, compara y marca un código postal."]
+    "Cómo SA Zips cuenta, compara y marca."]
 "ui.methods.counted.calls.text" = ["Una llamada de servicio no es un delito. Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar. Las llamadas y los delitos reportados se mantienen separados en cada página."]
 "ui.methods.waits.emergency.text" = ["El archivo de la ciudad clasifica cada llamada como de emergencia o no de emergencia. Las llamadas de emergencia son poco frecuentes en un solo código postal, así que reciben una espera típica y un conteo, y nada más detallado. La cifra de la ciudad sale de todas sus llamadas con una espera registrada juntas, no de promediar los códigos postales."]
-"ui.methods.limits.reported.term" = ["Reportado, no probado",
-    "Reportado, no comprobado"]
+"ui.methods.limits.reported.term" = ["Reportado, no probado"]
 "ui.methods.limits.change.term" = ["Los meses recientes cambian"]
 "ui.methods.limits.places.text" = ["Muchos reportes se toman en hospitales y subestaciones de policía. Un código postal que tiene uno puede mostrar reportes de cosas que pasaron en otro lugar."]
 "ui.methods.check.text" = ["Cada número marcado tiene un comprobante. Muestra los meses detrás del número, la regla que lo marcó y un enlace a los mismos registros en el sitio de la ciudad."]
@@ -1661,19 +1660,39 @@ corrections = "SA Zips · historial de correcciones"
 "ui.corrections.kinds.city.term" = ["Revisión de la ciudad"]
 "ui.about.wrong.log" = ["Cada corrección va a un historial de correcciones público, junto a las notas sobre las cifras que la ciudad ha revisado."]
 "ui.corrections.kinds.rule.text" = ["Cambió una regla de la página de métodos."]
-"ui.corrections.works.problem.text" = ["Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante indica cómo llegar a la ciudad, que es la que los lleva."]
-"ui.questions.more.answer" = ["La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página indica cómo llegar a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio."]
-"ui.about.wrong.city.text" = ["La página indica cómo llegar a la ciudad, que es la que lleva los registros."]
-"ui.about.wrong.use" = ["Use el enlace \"Reportar un problema\" del comprobante de ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice."]
+"ui.corrections.works.problem.text" = ["Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante indica cómo llegar a la ciudad, que es la que los lleva.",
+    "Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante dirige al lector a la ciudad, que es la que lleva esos registros."]
+"ui.questions.more.answer" = ["La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página indica cómo llegar a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio.",
+    "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página dirige al lector a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio."]
+"ui.about.wrong.city.text" = ["La página indica cómo llegar a la ciudad, que es la que lleva los registros.",
+    "La página dirige al lector a la ciudad, que es la que lleva los registros."]
+"ui.about.wrong.use" = ["Use el enlace \"Reportar un problema\" del comprobante de ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice.",
+    "Use el enlace \"Reportar un problema\" del comprobante donde aparece ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice."]
 "ui.index.addresses" = ["Direcciones"]
-"ui.index.page.receipt" = ["El comprobante de los delitos reportados de un código postal"]
-"ui.index.page.calls" = ["El comprobante de las llamadas policiales de un código postal"]
-"ui.index.page.kind" = ["El comprobante de un tipo de llamada en un código postal"]
-"ui.index.page.city" = ["El comprobante de los delitos reportados de toda la ciudad"]
+"ui.index.page.receipt" = ["El comprobante de los delitos reportados de un código postal",
+    "La página del comprobante de los delitos reportados de un código postal",
+    "El comprobante, para los delitos reportados de un código postal"]
+"ui.index.page.calls" = ["El comprobante de las llamadas policiales de un código postal",
+    "La página del comprobante de las llamadas policiales de un código postal",
+    "El comprobante, para las llamadas policiales de un código postal"]
+"ui.index.page.kind" = ["El comprobante de un tipo de llamada en un código postal",
+    "La página del comprobante de un tipo de llamada en un código postal",
+    "El comprobante, para un tipo de llamada en un código postal"]
+"ui.index.page.city" = ["El comprobante de los delitos reportados de toda la ciudad",
+    "La página del comprobante de los delitos reportados de toda la ciudad",
+    "El comprobante, para los delitos reportados de toda la ciudad"]
 "methods.data.offenses" = ["El archivo SAPD Offenses de la ciudad. Una fila es un delito listado en un reporte policial. Contiene 559,843 delitos desde enero de 2023."]
-"methods.judged.few" = ["El código postal tiene en promedio menos de 30 al mes de lo que se cuenta, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes así de lejos menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta."]
-"methods.example.line" = ["Línea de marca, 9.9"]
-"methods.example.below" = ["En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y más allá de la línea de marca de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado."]
+"methods.judged.few" = ["El código postal tiene en promedio menos de 30 al mes de lo que se cuenta, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes así de lejos menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.",
+    "El código postal tiene en promedio menos de 30 al mes de lo que se cuenta. El azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.",
+    "De lo que se cuenta, el código postal tiene en promedio menos de 30 al mes, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.",
+    "El código postal tiene en promedio menos de 30 al mes en esa medida, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta."]
+"methods.example.line" = ["Línea de marca, 9.9",
+    "Línea para marcar, 9.9",
+    "Umbral para marcar, 9.9",
+    "Límite para marcar: 9.9"]
+"methods.example.below" = ["En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y más allá de la línea de marca de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.",
+    "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y también por debajo de la línea para marcar de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.",
+    "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y también por debajo del umbral para marcar de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado."]
 "methods.example.above" = ["En abril hubo 10.6 delitos por día, por encima del rango habitual de 8.0 a 9.8 y más allá de la línea de marca de 9.9. En marzo hubo 9.6, dentro del rango. Eso es un mes, no dos, así que no queda marcado."]
 
 
