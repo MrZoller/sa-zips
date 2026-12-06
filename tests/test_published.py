@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sazips import months, published, store
+from sazips import months, published, sentences, store
 from sazips.published import Published
 
 REPO = Path(__file__).parent.parent
@@ -49,9 +49,12 @@ class TheRecord(unittest.TestCase):
     def test_the_mark_is_drawn_for_the_months_the_site_will_need_next(self):
         # An edition cannot be built without its month's postmark (scripts/mkmark.py). The job runs the tests before it
         # asks the city anything, so a mark that is missing stops it there and not after a pull.
+        # The mark names its month, so each language has its own, in a folder under its code: one run of the script draws both.
         record = Published.read(REPO / published.RECORD)
-        for month in months.span(months.shift(record.edition, 1), months.shift(record.edition, 6)):
-            self.assertTrue((REPO / "design" / "logo" / f"postmark-{month}.svg").is_file(), f"draw the mark for {month}: scripts/mkmark.py")
+        for language in sentences.LANGUAGES:
+            folder = REPO / "design" / "logo" / ("" if language == "en" else language)
+            for month in months.span(months.shift(record.edition, 1), months.shift(record.edition, 6)):
+                self.assertTrue((folder / f"postmark-{month}.svg").is_file(), f"draw the mark for {month} ({language}): scripts/mkmark.py")
 
     def test_asking_needs_nothing_installed(self):
         # The job asks whether a month is due before it installs anything.

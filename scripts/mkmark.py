@@ -13,14 +13,18 @@ Three cuts of one mark:
          ring lettering would be a smudge.
   dated  the full cut with a month and year in the middle in place of SA.
          For the front page's masthead: each month's edition is postmarked.
-         One file is written for each YYYY-MM given.
+         One file is written for each YYYY-MM given, in each language the
+         site is written in: English in <out dir> and each other language in
+         a folder of its own there, as <out dir>/es. The month is the
+         language's short name for it, in capitals (the strings file's
+         `months.short.names`): OCT in both, AUG in one and AGO in the other.
+         The page builder reads them from there (sazips/site/build.py, `drawn`).
 
 Ink on paper only. Red and navy mean unusually high and unusually low and
 nothing else, so the mark never uses them.
 
 Needs: pip install fonttools brotli uharfbuzz
 """
-import calendar
 import math
 import sys
 from io import BytesIO
@@ -31,6 +35,9 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from sazips import sentences  # noqa: E402
 
 PAPER, INK = "#F3F0E8", "#15130F"
 U = 16  # the mark is designed on a 32-unit grid and written out on a 512-unit one
@@ -112,9 +119,6 @@ def svg(body, ground, title):
             f'<title>{title}</title>{back}{body}</svg>\n')
 
 
-MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
-
-
 def frame(sans):
     """The two rings and the lettering between them, shared by the full and dated cuts."""
     outer, outer_w, inner, inner_w, size = 13.6, 1.5, 8.3, 0.8, 3.3
@@ -133,11 +137,25 @@ def full(serif, sans):
     return rings + f'<path fill="{INK}" d="{letters}"/>'
 
 
-def dated(sans, month):
+MONTH_BASELINE, MONTH_SIZE, MONTH_SPACING = 15.1, 4.6, 0.3
+INSIDE = 8.3 - 0.8 / 2      # the inner ring's inner edge
+
+
+def room(sans):
+    """How wide the month's letters may be: the inner ring's width where the tops of the letters meet it, less a
+    letter space at each end."""
+    top = CY - (MONTH_BASELINE - MONTH_SIZE * sans.cap)
+    return 2 * math.sqrt(INSIDE ** 2 - top ** 2) - 2 * MONTH_SPACING
+
+
+def dated(sans, month, letters_of_month):
     """The full cut with a month in the middle, such as OCT over 2026 for "2026-10"."""
-    year, number = month.split("-")
+    year = month.split("-")[0]
+    width = sans.shape(letters_of_month, MONTH_SIZE, MONTH_SPACING)[1]
+    if width > room(sans):
+        raise SystemExit(f"{letters_of_month} is {width:.1f} wide and the ring has room for {room(sans):.1f}: the mark cannot say {month} this way")
     rings, letters = frame(sans)
-    letters += sans.line(MONTHS[int(number) - 1], 16, 15.1, 4.6, 0.3) + sans.line(year, 16, 20.4, 4.1, 0.2)
+    letters += sans.line(letters_of_month, 16, MONTH_BASELINE, MONTH_SIZE, MONTH_SPACING) + sans.line(year, 16, 20.4, 4.1, 0.2)
     rule = f'<rect x="{num(11.2 * U)}" y="{num(16.15 * U)}" width="{num(9.6 * U)}" height="{num(0.45 * U)}" fill="{INK}"/>'
     return rings + rule + f'<path fill="{INK}" d="{letters}"/>'
 
@@ -157,10 +175,16 @@ def main(fonts, out, *months):
         "postmark-plain.svg": svg(plain(serif), False, "SA Zips"),
         "favicon.svg": svg(plain(serif), True, "SA Zips"),                    # the plain cut on a paper square
     }
-    for month in months:
-        name = f"{calendar.month_name[int(month[5:])]} {month[:4]}"
-        files[f"postmark-{month}.svg"] = svg(dated(sans, month), False, f"Postmark: San Antonio, Texas, {name}")
+    # The dated cut names its month, so it is drawn once for each language, with the month's letters and the words
+    # said in its place both from that language's strings.
+    for language in sentences.LANGUAGES:
+        words = sentences.Words.load(language)
+        folder = "" if language == "en" else f"{language}/"
+        for month in months:
+            files[f"{folder}postmark-{month}.svg"] = svg(dated(sans, month, sentences.postmark_letters(words, month)), False,
+                                                         sentences.postmark_label(words, month))
     for name, text in files.items():
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(text, encoding="utf-8")
         print(name, len(text), "bytes")
 

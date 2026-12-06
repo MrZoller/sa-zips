@@ -44,7 +44,7 @@ FONTS = ("fraunces/files/fraunces-latin-opsz-normal.woff2", "newsreader/files/ne
          "newsreader/files/newsreader-latin-opsz-italic.woff2", "libre-franklin/files/libre-franklin-latin-wght-normal.woff2")
 ICONS = ("favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png")
 # The one picture every shared link's card shows, at the top of the site: the mark, the name and the site's line
-# (scripts/mkshare.py). A picture for each page is a later version.
+# (scripts/mkshare.py), one cut for each language. A picture for each page is a later version.
 SHARE = "share.png"
 SITES = {"en": "https://sazips.com", "es": "https://es.sazips.com"}     # each language is a site of its own (the spec, "A site of its own")
 SITE = SITES["en"]
@@ -272,12 +272,20 @@ def featured(ed: edition.Edition) -> str | None:
     return min(ed.flagged, key=lambda z: (-ed.zips[z].this.count, z)) if ed.flagged else None
 
 
-def postmark(month: str, logo: Path) -> str:
-    """The inside of the dated postmark for a month, to set in the masthead."""
-    path = Path(logo) / f"postmark-{month}.svg"
+def drawn(logo: Path, language: str, name: str) -> Path:
+    """Where a picture with words in it is kept: the dated postmark, which names its month, and the picture a shared
+    link's card shows, which says the site's line. English, the original, is in the folder of the mark itself, and each
+    other language in a folder of its own there, under its code. A picture with no words in it is the same file for
+    every language."""
+    return Path(logo) / name if language == "en" else Path(logo) / language / name
+
+
+def postmark(month: str, logo: Path, language: str = "en") -> str:
+    """The inside of the dated postmark for a month, to set in the masthead, with the month as the language writes it."""
+    path = drawn(logo, language, f"postmark-{month}.svg")
     if not path.exists():
         raise FileNotFoundError(f"{path} is missing: draw it with scripts/mkmark.py")
-    inner = re.search(r"<svg[^>]*>(.*)</svg>", path.read_text(), re.S).group(1)
+    inner = re.search(r"<svg[^>]*>(.*)</svg>", path.read_text(encoding="utf-8"), re.S).group(1)
     return re.sub(r"<title>.*?</title>", "", inner, flags=re.S).strip()
 
 
@@ -364,7 +372,7 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         "title": ui["front"]["title"].format(month=name, year=year),
         "edition": edition_label(words, month),
         "other_language": other_language(words, root, front_address(month)), "translated": translated(words, front_address(month)),
-        "postmark": {"label": ui["site"]["postmark"].format(month=name, year=year), "inner": postmark(month, logo)},
+        "postmark": {"label": sentences.postmark_label(words, month), "inner": postmark(month, logo, words.language)},
         "months": [{"href": root + front_address(m), "selected": m == month,
                     "label": edition_label(words, m)} for m in reversed(editions)],
         "headline": said["headline"].text, "city": said["city"].text, "with_city": said["with_city"].text if said["with_city"] else None,
@@ -1406,9 +1414,11 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
                 written.append(out / CORRECTIONS / e.data)
     for name in ("site.css", "site.js"):
         write(out / "assets" / name, (HERE / "static" / name).read_text(encoding="utf-8"))
-    for name in (*ICONS, SHARE):        # and the picture a shared link's card shows
-        if (Path(logo) / name).exists():
-            shutil.copy(Path(logo) / name, out / name)
+    # The icons have no words in them and are the same for every language. The picture a shared link's card shows says
+    # the site's line, and is the cut drawn for the site's language.
+    for name, source in (*((name, Path(logo) / name) for name in ICONS), (SHARE, drawn(logo, language, SHARE))):
+        if source.exists():
+            shutil.copy(source, out / name)
             written.append(out / name)
     if fonts:    # the faces are open-licensed and served from the site itself, never from a third party
         (out / "assets" / "fonts").mkdir(parents=True, exist_ok=True)

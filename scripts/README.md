@@ -119,8 +119,8 @@ Three shell scripts that GitHub's jobs run. Their tests run them against stand-i
 | Script | What it does |
 | --- | --- |
 | `render_boards.py` | Renders mockup screens at phone width with the real fonts. See [`design/README.md`](../design/README.md) |
-| `mkmark.py <fonts dir> <out dir> [YYYY-MM ...]` | Draws the mark, a postmark, as SVG files with every letter turned into an outline. Each month given gets a dated cut |
-| `mkshare.py <fonts dir> <out dir>` | Draws the one picture every shared link's card shows, `share.png`: the front page's masthead on paper, 1200 by 630, with its words from the strings file |
+| `mkmark.py <fonts dir> <out dir> [YYYY-MM ...]` | Draws the mark, a postmark, as SVG files with every letter turned into an outline. Each month given gets a dated cut in each language the site is written in, with the month's short name from that language's strings: English in the folder, Spanish in `es` under it |
+| `mkshare.py <fonts dir> <out dir> [language ...]` | Draws the one picture every shared link's card shows, `share.png`: the front page's masthead on paper, 1200 by 630, with its words from the strings file. One for each language, or for each one named: English in the folder, Spanish in `es` under it |
 | `export_mark.py <dir>` | Turns those SVG files into the PNG and ICO files a site needs |
 | `spec_pdf_to_md.py <spec.pdf> <out.md>` | Turns a PDF export of the planning doc into Markdown. It produced `docs/spec.md` |
 | `explore.py`, `analyze.py`, `extra.py` | First looks at one zip's calls file: volumes, waits, call types and outcomes |
@@ -153,6 +153,5 @@ These ran once and will not run again as they stand.
 ## Known gaps
 
 - The month under study is written into `rules2.py` and `receipt2.py`.
-- `mkmark.py` writes the dated cut with English month abbreviations only. The Spanish pages will need their own.
 - Calls for 78213 and 78239 sit in two different folders, `data/sapd` and `data/small`, for no good reason.
 - There is no script yet that saves a dated snapshot of the city's files, which the monthly job will need in order to see revisions.

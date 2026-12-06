@@ -62,6 +62,11 @@ def minutes(seconds: int) -> int:
     return (int(seconds) + 30) // 60
 
 
+# The languages the site is written in, the original first. Each is a site of its own (sazips/site/build.py, `SITES`),
+# and each has its own cut of the two pictures that have words in them (scripts/mkmark.py, scripts/mkshare.py).
+LANGUAGES = ("en", "es")
+
+
 class Words:
     """One language's strings, and the few ways a figure is turned into words."""
 
@@ -742,6 +747,18 @@ def report_mail(words: Words, zip_code: str | None, month: str, claim: str, addr
     told = {"zip": zip_code, "month": words.month_year(month), "claim": claim, "address": address}
     city = words.raw("receipt.city.report_mail") if zip_code is None else {}
     return [words.line(f"receipt.city.report_mail.{key}" if key in city else f"receipt.report_mail.{key}", **told) for key in ("subject", *MAIL)]
+
+
+def postmark_letters(words: Words, month: str) -> str:
+    """What the dated postmark draws over the year: the month's short name, in capitals. "OCT" for October in both
+    languages, "AUG" for August and "AGO" for agosto. The picture is drawn from this (scripts/mkmark.py), so it says the
+    month as an axis of the site's own charts does, and takes no word of its own."""
+    return words.raw("months.short.names")[months.split(month)[1] - 1].upper()
+
+
+def postmark_label(words: Words, month: str) -> str:
+    """The dated postmark, said in place of the picture: "Postmark: San Antonio, Texas, October 2026"."""
+    return words.raw("ui.site.postmark").format(month=words.month(month), year=months.split(month)[0])
 
 
 def translated(words: Words) -> str | None:
