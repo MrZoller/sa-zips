@@ -79,7 +79,7 @@ def ended(ending) -> dict:
 
 
 def brief(words: sentences.Words, b, tables, said: dict, at: dict, last_day: str, pulled: str, area: str | None,
-          crime_from: str, calls_from: str, language: str = "en") -> dict:
+          crime_from: str, calls_from: str, language: str | None = None) -> dict:
     """What a brief's data file holds. `b` is the brief (sazips/brief.py), `said` its page's sentences, and `at` every
     address the file gives, each in full: the page, its copy as text, the two files at the city, the corrections log,
     the receipts by measure and by kind, and the month's records at the city by measure. `area` is where the zip
@@ -101,7 +101,7 @@ def brief(words: sentences.Words, b, tables, said: dict, at: dict, last_day: str
     by_year = lambda years: [{"year": int(year), "count": count} for year, count in years]
     covered, listing, waited = b.coverage, b.listing, b.waited
     return {
-        **head("brief", at, language, zip=zip_code, month=month),
+        **head("brief", at, language or words.language, zip=zip_code, month=month),
         "summary": [line.text for line in said["lead"]],
         "cite": sentences.cite(words, "brief", at["page"], month, zip_code),
         "source": source(words.raw("brief.text.source").format(records=" ".join(line.text for line in sentences.dates(words, last_day, pulled))),
@@ -155,7 +155,7 @@ def brief(words: sentences.Words, b, tables, said: dict, at: dict, last_day: str
 
 
 def receipt(words: sentences.Words, zip_code: str | None, v: rules.Verdict, said: dict, at: dict, pulled: str, of: str,
-            kind: str | None = None, by_officers: bool = False, reports: int | None = None, language: str = "en") -> dict:
+            kind: str | None = None, by_officers: bool = False, reports: int | None = None, language: str | None = None) -> dict:
     """What a receipt's data file holds, for a zip's reported crime, its calls or one kind of call in it, or for the
     whole city's reported crime, which has no zip. `v` is the flagged verdict, `said` the receipt's sentences, and
     `of` what was counted: "reported_crime", "police_calls" or "kind_of_call". `kind` is the city's name for the one
@@ -173,7 +173,7 @@ def receipt(words: sentences.Words, zip_code: str | None, v: rules.Verdict, said
                   "started_by_officers": [row("kind", name, verdict) for name, verdict in said["judged_officers"]]})
     place = sentences.receipt_place(zip_code, of == "police_calls", kind)
     return {
-        **head("receipt", at, language, zip=zip_code, month=month, of=of,
+        **head("receipt", at, language or words.language, zip=zip_code, month=month, of=of,
                kind_of_call={"kind": words.call(kind)["label"], "city_name": kind, "started_by_officers": by_officers} if kind else None),
         "summary": [line.text for line in (said["headline"], said["last"], said["why"], said["extreme"], said.get("began"), said["small"]) if line],
         "cite": sentences.cite(words, f"receipt.{place}", at["page"], month, zip_code, words.call(kind)["label"] if kind else None),
@@ -200,13 +200,13 @@ def zip_row(zip_code: str, v: rules.Verdict, area: str | None, brief: str | None
 
 
 def front(words: sentences.Words, ed, said: dict, rows: dict, at: dict, last_day: str, pulled: str, featured: str | None,
-          language: str = "en") -> dict:
+          language: str | None = None) -> dict:
     """What a month's front page's data file holds. `ed` is the edition (sazips/edition.py), `said` the page's
     sentences, and `rows` the zips the page lists, by the page's four groups, each a row made by `zip_row`. `featured`
     is the flagged zip the page's box leads into, in a month with one."""
     page, month = words.raw("ui.front"), ed.month
     return {
-        **head("front_page", at, language, month=month),
+        **head("front_page", at, language or words.language, month=month),
         "summary": [line.text for line in (said["headline"], said["city"], said["with_city"], said["rest"]) if line],
         "cite": sentences.cite(words, "front", at["page"], month),
         "source": source(" ".join([words.raw("ui.zips.source"), *[line.text for line in sentences.dates(words, last_day, pulled)]]), last_day, pulled, at),
@@ -226,13 +226,13 @@ def front(words: sentences.Words, ed, said: dict, rows: dict, at: dict, last_day
 
 
 def every_zip(words: sentences.Words, said: dict, rows: dict, notes: dict, at: dict, month: str, last_day: str, pulled: str,
-              language: str = "en") -> dict:
+              language: str | None = None) -> dict:
     """What the data file of a month's list of every zip holds: each zip with an offense on file, under its reading,
     as the page lists them. `rows` is those zips by the page's five groups, and `notes` the line the page sets over
     a group, by the group it is over. A group with no zip in it keeps no line: the page does not draw that group."""
     page = words.raw("ui.front")
     return {
-        **head("every_zip", at, language, month=month),
+        **head("every_zip", at, language or words.language, month=month),
         "summary": [said["headline"].text, page["box_all_text"].format(month=words.month(month))],
         "cite": sentences.cite(words, "zips", at["page"], month),
         "source": source(" ".join([words.raw("ui.zips.source"), *[line.text for line in sentences.dates(words, last_day, pulled)]]), last_day, pulled, at),

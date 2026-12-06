@@ -46,7 +46,8 @@ ICONS = ("favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-192.png", "
 # The one picture every shared link's card shows, at the top of the site: the mark, the name and the site's line
 # (scripts/mkshare.py). A picture for each page is a later version.
 SHARE = "share.png"
-SITE = "https://sazips.com"
+SITES = {"en": "https://sazips.com", "es": "https://es.sazips.com"}     # each language is a site of its own (the spec, "A site of its own")
+SITE = SITES["en"]
 SCALE = 80     # on a range bar, the larger of this month's count and the top of the usual range sits at 80%
 TALL = 56      # the small chart's tallest month, in px
 CHART = 110    # the receipt chart's tallest month, in px
@@ -137,10 +138,11 @@ def all_zips_link(words: sentences.Words, judged: int, month: str, root: str) ->
     return {"href": root + all_zips_address(month), "label": words.raw("ui.front.box_all_link").format(judged=words.count(judged))}
 
 
-def site_addresses(at: str) -> dict:
+def site_addresses(at: str, site: str = SITE) -> dict:
     """The addresses every page's data file gives, each in full: the page at `at`, its copy as text, and the site's
-    corrections log and methods page, with the license of the city's files."""
-    return {"page": f"{SITE}/{at}", "text": f"{SITE}/{at}.txt", "license": LICENSE, "corrections": f"{SITE}/{CORRECTIONS}", "methods": f"{SITE}/{METHODS}"}
+    corrections log and methods page, with the license of the city's files. `site` is the address of the site the page
+    is built for, which is its language's own."""
+    return {"page": f"{site}/{at}", "text": f"{site}/{at}.txt", "license": LICENSE, "corrections": f"{site}/{CORRECTIONS}", "methods": f"{site}/{METHODS}"}
 
 
 def locator_address(zip_code: str) -> str:
@@ -317,8 +319,8 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         """A zip's row in the page's data file: its count as a number, and its brief and receipt where the site has them."""
         v = ed.zips[zip_code]
         return data_module.zip_row(zip_code, v, words.area(areas_module.named(areas[zip_code])) if areas.get(zip_code) else None,
-                                   f"{SITE}/{brief_address(zip_code, month)}" if has_brief(zip_code) else None,
-                                   f"{SITE}/{receipt_address(zip_code, month)}" if v.flagged else None, **more)
+                                   f"{site_of(words)}/{brief_address(zip_code, month)}" if has_brief(zip_code) else None,
+                                   f"{site_of(words)}/{receipt_address(zip_code, month)}" if v.flagged else None, **more)
 
     groups = []
     for status, label in ((rules.HIGH, ui["front"]["group_high"]), (rules.LOW, ui["front"]["group_low"])):
@@ -360,11 +362,11 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
     return {
         **shared(words, root), "month": month,
         "title": ui["front"]["title"].format(month=name, year=year),
-        "edition": ui["site"]["edition"].format(month=name, year=year),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{front_address(month)}"},
+        "edition": edition_label(words, month),
+        "other_language": other_language(words, root, front_address(month)),
         "postmark": {"label": ui["site"]["postmark"].format(month=name, year=year), "inner": postmark(month, logo)},
         "months": [{"href": root + front_address(m), "selected": m == month,
-                    "label": ui["site"]["edition"].format(month=words.month(m), year=months.split(m)[0])} for m in reversed(editions)],
+                    "label": edition_label(words, m)} for m in reversed(editions)],
         "headline": said["headline"].text, "city": said["city"].text, "with_city": said["with_city"].text if said["with_city"] else None,
         # Every flag gets a receipt, and the city's own total can be one: the sentence that says so opens it.
         "city_how": {"href": root + city_receipt_address(month), "label": ui["front"]["how_we_know"]} if ed.city.flagged else None,
@@ -379,11 +381,11 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
         "no_brief": no_brief(words, ed, month, root, shapes["zips"], briefed, called),
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{month}.txt",
-        "cite": sentences.cite(words, "front", f"{SITE}/{front_address(month).rstrip('/')}", month),      # how to cite it, in both copies
+        "cite": sentences.cite(words, "front", f"{site_of(words)}/{front_address(month).rstrip('/')}", month),      # how to cite it, in both copies
         # A shared link's card: the month and the headline, then the line on the city. The site's first page is the
         # newest month's front page, drawn from the top of the site, and its card gives the site's own address.
         "card": card(words, sentences.card_front(words, month, said["headline"].text).text, f'{said["city"].text} {sentences.ranking(words)}',
-                     f"{SITE}/" if root == "" else f"{SITE}/{front_address(month).rstrip('/')}"),
+                     f"{site_of(words)}/" if root == "" else f"{site_of(words)}/{front_address(month).rstrip('/')}"),
         # The data file beside the page: the same zips in the same groups, as numbers (sazips/site/data.py).
         "data": data_module.front(words, ed, said, {
             "unusually_high": [counted(z) for z in ed.flagged if ed.zips[z].status == rules.HIGH],
@@ -391,11 +393,11 @@ def front_context(counts, areas: dict, month: str, pulled: str, words: sentences
             "no_longer_unusual": [counted(z, reading_last_month=ed.flagged_last_month[z]) for z in said["no_longer"]],
             # Listed on the page only in a month with no flag. The list of every zip has them every month.
             "outside_usual_range": [counted(z) for z in sorted(said["outside"], key=lambda z: (ed.zips[z].status != rules.ABOVE, z))],
-        }, {**site_addresses(front_address(month).rstrip("/")), "offenses_file": DATASET,
-            "city_receipt": f"{SITE}/{city_receipt_address(month)}" if ed.city.flagged else None,
-            "featured_receipt": f"{SITE}/{receipt_address(lead, month)}" if lead else None,
-            "every_zip": {"page": f"{SITE}/{all_zips_address(month)}", "as_text": f"{SITE}/{all_zips_address(month)}.txt",
-                          "data": f"{SITE}/{all_zips_address(month)}.json"}}, last_day, pulled, lead),
+        }, {**site_addresses(front_address(month).rstrip("/"), site_of(words)), "offenses_file": DATASET,
+            "city_receipt": f"{site_of(words)}/{city_receipt_address(month)}" if ed.city.flagged else None,
+            "featured_receipt": f"{site_of(words)}/{receipt_address(lead, month)}" if lead else None,
+            "every_zip": {"page": f"{site_of(words)}/{all_zips_address(month)}", "as_text": f"{site_of(words)}/{all_zips_address(month)}.txt",
+                          "data": f"{site_of(words)}/{all_zips_address(month)}.json"}}, last_day, pulled, lead),
         "data_href": f"{root}{month}.json",
     }
 
@@ -437,14 +439,38 @@ def card(words: sentences.Words, title: str, description: str, address: str) -> 
     """What a page's head says for a shared link's preview card: the title an app shows, the line under it, the
     page's own address and the picture. An app reads these from the page and draws the card itself. The address and
     the picture's are given in full, because an app does not read them from where the page sits."""
-    return {"title": title, "description": description, "url": address, "image": f"{SITE}/{SHARE}", "picture": sentences.card_picture(words)}
+    return {"title": title, "description": description, "url": address, "image": f"{site_of(words)}/{SHARE}", "picture": sentences.card_picture(words)}
+
+
+def site_of(words: sentences.Words) -> str:
+    """The address of the site a page is built for. Each language is a site of its own, with the other's addresses."""
+    return SITES[words.language]
+
+
+def other_language(words: sentences.Words, root: str, at: str) -> dict:
+    """The link in a page's top strip to the same page in the other language.
+
+    A Spanish page names the English page in full, host and path, because the two are sites of their own. An English
+    page will name the Spanish page the same way once the Spanish site is built. Until then its link points under
+    `es/` on its own site, where it opens the not-found page, so that no page links a host that does not answer.
+    """
+    label = words.raw("ui.site.other_language")
+    if words.language == "en":
+        return {"label": label, "code": "es", "href": f"{root}es/{at}"}
+    return {"label": label, "code": "en", "href": f"{SITES['en']}/{at}"}
+
+
+def edition_label(words: sentences.Words, month: str) -> str:
+    """A month as a label that stands alone: in a page's top strip and in the month picker. Spanish writes a month
+    small, so a label that opens with one is given its capital here. English is unchanged by it."""
+    return sentences.capital(words.raw("ui.site.edition").format(month=words.month(month), year=months.split(month)[0]))
 
 
 def shared(words: sentences.Words, root: str) -> dict:
     """What every page carries: the footer's links and the credit."""
     ui = words.raw("ui")
     return {
-        "lang": "en", "root": root, "ui": ui,
+        "lang": words.language, "root": root, "ui": ui,
         "nav": [{"href": root + page, "label": ui["site"][page]} for page in ("questions", "about", "methods", "corrections")],
         "credit": credit(words, root),
     }
@@ -476,7 +502,7 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
     named = areas_module.named(areas[zip_code]) if areas.get(zip_code) else []
     linked = [area for area in named if area in SUBSTATIONS]
     look = sentences.look_further(words, zip_code, linked, "receipt")
-    address = f"{SITE}/{at}"
+    address = f"{site_of(words)}/{at}"
     span = [m for m, _ in v.baseline]
     cells = [{"month": words.raw("months.short.names")[months.split(m)[1] - 1], "rate": sentences.rate(Fraction(n, months.days_in(m)), places)} for m, n in v.baseline]
     return {
@@ -484,7 +510,7 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
         "card": card(words, sentences.card_receipt(words, zip_code, v, calls=of == "police_calls", kind=kind).text,
                      f'{said["last"].text} {sentences.ranking(words, city=zip_code is None)}', address),
         "postmark": plain_postmark(logo),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{at}"},
+        "other_language": other_language(words, root, at),
         "close": close,
         "headline": said["headline"].text, "last": said["last"].text,
         "chart": {"alt": said["chart_alt"].text, "bars": month_bars(series, v, CHART), **usual_band(series, v),
@@ -516,7 +542,7 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
         "text": text, "text_href": f"../{at.rsplit('/', 1)[1]}.txt",
         "data": data_module.receipt(words, zip_code, v, said, {
             "page": address, "text": f"{address}.txt", "license": LICENSE, "offenses_file" if of == "reported_crime" else "calls_file": dataset,
-            "corrections": f"{SITE}/{CORRECTIONS}", "records": records}, pulled, of, kind=kind, by_officers=by_officers, reports=reports),
+            "corrections": f"{site_of(words)}/{CORRECTIONS}", "records": records}, pulled, of, kind=kind, by_officers=by_officers, reports=reports),
         "data_href": f"../{at.rsplit('/', 1)[1]}.json",
     }
 
@@ -536,7 +562,7 @@ def receipt_context(counts, areas: dict, types: dict, reports: dict, zip_code: s
         title=ui["receipt"]["title"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0]),
         close=root + front_address(month), count="receipt.count", records=records_address(zip_code, v.last.month, month), dataset=DATASET,
         table=table_address(zip_code, v.last.month, month),
-        text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}"), pulled=pulled, reports=reports.get((zip_code, month)))
+        text=sentences.receipt_text(words, zip_code, v, said, f"{site_of(words)}/{at}"), pulled=pulled, reports=reports.get((zip_code, month)))
 
 
 def city_receipt_context(counts, city_types: dict, month: str, pulled: str, words: sentences.Words,
@@ -560,7 +586,7 @@ def city_receipt_context(counts, city_types: dict, month: str, pulled: str, word
         title=ui["receipt"]["title_city"].format(month=words.month(month), year=months.split(month)[0]),
         close=root + front_address(month), count="receipt.count", records=city_records_address(v.last.month, month), dataset=DATASET,
         table=table_address(None, v.last.month, month),
-        text=sentences.receipt_text(words, None, v, said, f"{SITE}/{at}"), pulled=pulled)
+        text=sentences.receipt_text(words, None, v, said, f"{site_of(words)}/{at}"), pulled=pulled)
 
 
 def calls_receipt_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dict, pulled: str, words: sentences.Words,
@@ -579,7 +605,7 @@ def calls_receipt_context(b: brief_module.Brief, tables: brief_module.Tables, ar
         words, zip_code, v, series, said, areas, month, logo, root, at,
         title=ui["receipt"]["title_calls"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0]),
         close=root + brief_address(zip_code, month), count="receipt.calls.count", records=calls_records_address(zip_code, v.last.month, month),
-        dataset=CALLS_DATASET, text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}", calls=True), pulled=pulled, officers=officers, fold=True,
+        dataset=CALLS_DATASET, text=sentences.receipt_text(words, zip_code, v, said, f"{site_of(words)}/{at}", calls=True), pulled=pulled, officers=officers, fold=True,
         of="police_calls")
 
 
@@ -604,7 +630,7 @@ def kind_receipt_context(b: brief_module.Brief, kind, by_officers: bool, tables:
         title=ui["receipt"]["title_kind"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0], kind=named["label"]),
         close=root + brief_address(zip_code, month), count="receipt.calls.count",
         records=kind_records_address(zip_code, kind.name, v.last.month, month), dataset=CALLS_DATASET,
-        text=sentences.receipt_text(words, zip_code, v, said, f"{SITE}/{at}", kind=named["label"]), pulled=pulled,
+        text=sentences.receipt_text(words, zip_code, v, said, f"{site_of(words)}/{at}", kind=named["label"]), pulled=pulled,
         of="kind_of_call", kind=kind.name, by_officers=by_officers)
 
 
@@ -669,7 +695,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     # Each chart of months starts two years back, or at the first month on file: what is said of it starts there too.
     back = months.shift(month, -BRIEF_MONTHS)
     said = sentences.brief_page(words, b, crime_from=max(tables.offenses.first, back), calls_from=max(tables.calls.first, back))
-    address = f"{SITE}/{brief_address(zip_code, month)}"
+    address = f"{site_of(words)}/{brief_address(zip_code, month)}"
     last_day = f"{month}-{months.days_in(month):02d}"
     v, wait, emergency = b.calls, b.waited.non_emergency, b.waited.emergency
 
@@ -801,16 +827,16 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     named = areas_module.named(areas[zip_code]) if areas.get(zip_code) else []
     look = sentences.look_further(words, zip_code, [area for area in named if area in SUBSTATIONS], "brief")
     # Each receipt's address in full, for the two copies beside the page: by measure, and by the city's name for a kind.
-    whole = {measure: f"{SITE}/{at}" for measure, at in receipts.items()}
-    whole_kinds = {kind_name: f"{SITE}/{at}" for kind_name, at in kind_receipts.items()}
+    whole = {measure: f"{site_of(words)}/{at}" for measure, at in receipts.items()}
+    whole_kinds = {kind_name: f"{site_of(words)}/{at}" for kind_name, at in kind_receipts.items()}
     return {
         **shared(words, root), "address": address, "zip": zip_code, "small": b.small,
         # A shared link's card: the zip's reported crime in one line, then its calls as the copy as text gives them.
         "card": card(words, sentences.card_brief(words, zip_code, b.crime).text, f"{sentences.calls_line(words, b.calls)} {sentences.ranking(words)}", address),
         "title": page["title"].format(zip=zip_code, month=name, year=year), "description": " ".join(lead[:2]),
         "postmark": plain_postmark(logo), "home": root + front_address(month),
-        "edition": ui["site"]["edition"].format(month=name, year=year),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{brief_address(zip_code, month)}"},
+        "edition": edition_label(words, month),
+        "other_language": other_language(words, root, brief_address(zip_code, month)),
         "lead": page["lead"].format(day=words.day(last_day)), "opening": opening,
         "map": locator_context(locator, b.coverage, month, words, root, briefed),
         "crime": crime, "calls": calls, "waits": waited, "ended": ended, "city": city,
@@ -826,7 +852,7 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
         # The data file beside the page: the same figures as numbers, for a program (sazips/site/data.py).
         "data": data_module.brief(words, b, tables, said, {
             "page": address, "text": f"{address}.txt", "license": LICENSE, "offenses_file": DATASET, "calls_file": CALLS_DATASET,
-            "corrections": f"{SITE}/{CORRECTIONS}", "receipts": {**whole, "kinds": whole_kinds},
+            "corrections": f"{site_of(words)}/{CORRECTIONS}", "receipts": {**whole, "kinds": whole_kinds},
             "records": {"crime": crime["records"]["raw"] if crime["records"] else None, "calls": calls["records"]["href"] if calls["records"] else None},
         }, last_day, pulled, words.area(named) if named else None, crime_from=max(tables.offenses.first, back), calls_from=max(tables.calls.first, back)),
         "data_href": f"../{month}.json",
@@ -915,8 +941,8 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
     offense_names, call_names = words.raw("names.offenses"), words.raw("names.calls")
     judged = page["judged"]
     return {
-        "lang": "en", "title": page["title"], "root": root, "home": root, "ui": ui, "page": page, "postmark": plain_postmark(logo),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/methods"},
+        "lang": words.language, "title": page["title"], "root": root, "home": root, "ui": ui, "page": page, "postmark": plain_postmark(logo),
+        "other_language": other_language(words, root, "methods"),
         "contents": [{"href": f"#{key}", "label": label} for key, label in page["contents"].items()],
         "data": {"entries": [{"term": page["data"]["offenses"], "text": text("offenses")}, {"term": page["data"]["calls"], "text": text("calls")}],
                  "links": [{"href": DATASET, "label": page["data"]["offenses_link"]}, {"href": CALLS_DATASET, "label": page["data"]["calls_link"]}]},
@@ -948,8 +974,8 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
         "credit": credit(words, root),
         "text_href": f"{root}{METHODS}.txt",
-        "cite": sentences.cite(words, "methods", f"{SITE}/{METHODS}", month),       # the page is written with the newest edition
-        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{SITE}/{METHODS}"),
+        "cite": sentences.cite(words, "methods", f"{site_of(words)}/{METHODS}", month),       # the page is written with the newest edition
+        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{site_of(words)}/{METHODS}"),
     }
 
 
@@ -972,7 +998,7 @@ def index_context(words: sentences.Words, methods: dict, month: str, editions: l
     patterns = {"front": front_address(m).rstrip("/"), "zips": all_zips_address(m), "brief": brief_address(z, m),
                 "receipt": receipt_address(z, m), "calls": calls_receipt_address(z, m), "kind": f"{calls_receipt_address(z, m)}/{kind}",
                 "city": city_receipt_address(m)}
-    copy = lambda at: f"{SITE}/{at}.txt"
+    copy = lambda at: f"{site_of(words)}/{at}.txt"
     front = lambda edition: {"title": title["front"].format(month=said(edition)), "address": copy(front_address(edition).rstrip("/"))}
     return {
         "source": ui["questions"]["foot"]["source"],
@@ -981,7 +1007,7 @@ def index_context(words: sentences.Words, methods: dict, month: str, editions: l
         "read": [*ui["front"]["read_lines"], ui["brief"]["read"]["call"], words.raw("receipt.text.ranking"), methods["notcovered"]["zips"]],
         "where": [t["copies"], t["parts"].format(month=m, zip=z, kind=kind, example=month, said=said(month)),
                   t["span"].format(first=said(editions[0]), newest=said(editions[-1])), t["receipts"], t["briefs"]],
-        "patterns": [{"address": f"{SITE}/{address}", "what": t["page"][name]} for name, address in patterns.items()],
+        "patterns": [{"address": f"{site_of(words)}/{address}", "what": t["page"][name]} for name, address in patterns.items()],
         "newest": [front(month), {"title": title["zips"].format(month=said(month)), "address": copy(all_zips_address(month))}],
         "site": [{"title": title[name], "address": copy(name)} for name in (METHODS, QUESTIONS, ABOUT, CORRECTIONS)],
         "months": [front(edition) for edition in reversed(editions)],
@@ -1001,11 +1027,11 @@ def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, lan
     words = sentences.Words.load(language)
     context = methods_context(tables, month, pulled, words, logo, briefed=briefed)
     path.write_text(render_methods(context), encoding="utf-8")
-    text.write_text(copies.methods(context, SITE, METHODS), encoding="utf-8")       # and its copy as plain text beside it
+    text.write_text(copies.methods(context, site_of(words), METHODS), encoding="utf-8")       # and its copy as plain text beside it
     editions = sorted(editions) if editions else months.span(edition.first_judgeable(tables.offenses), month)
     if editions[-1] != month:
         raise ValueError(f"the index for agents is written with the newest edition, and the editions named run to {editions[-1]}, not {month}")
-    index.write_text(copies.index(context, SITE, index_context(words, context, month, editions)), encoding="utf-8")
+    index.write_text(copies.index(context, site_of(words), index_context(words, context, month, editions)), encoding="utf-8")
     return [path, text, index]
 
 
@@ -1030,15 +1056,15 @@ def questions_context(tables: brief_module.Tables, month: str, pulled: str, word
         return {"question": fixed["question"], "answer": said[key].text if key in said else fixed["answer"], "link": link}
 
     return {
-        "lang": "en", "title": page["title"], "root": root, "home": root, "ui": ui, "page": page, "postmark": plain_postmark(logo),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/questions"},
+        "lang": words.language, "title": page["title"], "root": root, "home": root, "ui": ui, "page": page, "postmark": plain_postmark(logo),
+        "other_language": other_language(words, root, "questions"),
         "asked": [asked(key) for key in sentences.QUESTIONS],
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "nav": [{"href": root + name, "label": ui["site"][name]} for name in ("questions", "about", "methods", "corrections")],
         "credit": credit(words, root),
         "text_href": f"{root}{QUESTIONS}.txt",
-        "cite": sentences.cite(words, "questions", f"{SITE}/{QUESTIONS}", month),       # the page is written with the newest edition
-        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{SITE}/{QUESTIONS}"),
+        "cite": sentences.cite(words, "questions", f"{site_of(words)}/{QUESTIONS}", month),       # the page is written with the newest edition
+        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{site_of(words)}/{QUESTIONS}"),
     }
 
 
@@ -1051,9 +1077,10 @@ def build_questions(tables: brief_module.Tables, month: str, pulled: str, out, b
     Like the methods page it is the site's, not a month's: write it only when the newest edition is built."""
     path, text = Path(out) / QUESTIONS / "index.html", Path(out) / f"{QUESTIONS}.txt"
     path.parent.mkdir(parents=True, exist_ok=True)
-    context = questions_context(tables, month, pulled, sentences.Words.load(language), briefed, logo)
+    words = sentences.Words.load(language)
+    context = questions_context(tables, month, pulled, words, briefed, logo)
     path.write_text(render_questions(context), encoding="utf-8")
-    text.write_text(copies.questions(context, SITE, QUESTIONS), encoding="utf-8")   # and its copy as plain text beside it
+    text.write_text(copies.questions(context, site_of(words), QUESTIONS), encoding="utf-8")   # and its copy as plain text beside it
     return [path, text]
 
 
@@ -1076,7 +1103,7 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
     link = lambda href, label: Markup('<a href="{}">{}</a>').format(href, label)
     return {
         **shared(words, root), "title": page["title"], "home": root, "page": page, "postmark": plain_postmark(logo),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/about"},
+        "other_language": other_language(words, root, "about"),
         "made": Markup(escape(page["who"]["made"])).format(maker=ui["site"]["maker"]),
         "credit": credit(words, root, linked=False),
         "what": [page["what"][key] for key in ("independent", "noncommercial", "ranking", "open")],
@@ -1086,8 +1113,8 @@ def about_context(month: str, pulled: str, words: sentences.Words, logo: Path = 
         "corrections": root + "corrections",
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{ABOUT}.txt",
-        "cite": sentences.cite(words, "about", f"{SITE}/{ABOUT}", month),       # the page is written with the newest edition
-        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{SITE}/{ABOUT}"),
+        "cite": sentences.cite(words, "about", f"{site_of(words)}/{ABOUT}", month),       # the page is written with the newest edition
+        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{site_of(words)}/{ABOUT}"),
     }
 
 
@@ -1151,14 +1178,14 @@ def corrections_context(counts, month: str, pulled: str, words: sentences.Words,
         log[-1]["entries"].append(log_entry(words, e, root))
     return {
         **shared(words, root), "title": page["title"], "home": root, "page": page, "postmark": plain_postmark(logo),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{CORRECTIONS}"},
+        "other_language": other_language(words, root, CORRECTIONS),
         "kinds": [page["kinds"][key] for key in ("correction", "city", "rule")],
         "works": [page["works"][key] for key in ("pull", "verdict", "erased", "problem")],
         "links": [receipt, {"href": root + "methods", "label": page["works"]["methods"]}],
         "log": log, "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
         "text_href": f"{root}{CORRECTIONS}.txt",
-        "cite": sentences.cite(words, "corrections", f"{SITE}/{CORRECTIONS}", month),       # the page is written with the newest edition
-        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{SITE}/{CORRECTIONS}"),
+        "cite": sentences.cite(words, "corrections", f"{site_of(words)}/{CORRECTIONS}", month),       # the page is written with the newest edition
+        "card": card(words, page["title"], f'{page["headline"]} {page["lead"]}', f"{site_of(words)}/{CORRECTIONS}"),
     }
 
 
@@ -1212,8 +1239,8 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
         """A zip's row in the page's data file: its count as a number, with every address its row on the page opens."""
         v = ed.zips[zip_code]
         return data_module.zip_row(zip_code, v, words.area(areas_module.named(areas[zip_code])) if areas.get(zip_code) else None,
-                                   f"{SITE}/{brief_address(zip_code, month)}" if has_brief(zip_code) else None,
-                                   f"{SITE}/{receipt_address(zip_code, month)}" if v.flagged else None,
+                                   f"{site_of(words)}/{brief_address(zip_code, month)}" if has_brief(zip_code) else None,
+                                   f"{site_of(words)}/{receipt_address(zip_code, month)}" if v.flagged else None,
                                    records_at_the_city=records_address(zip_code, month, month) if v.this.count else None)
 
     # The page's five groups under the file's own names, each in the page's order.
@@ -1222,18 +1249,18 @@ def zips_context(counts, areas: dict, month: str, pulled: str, words: sentences.
     return {
         **shared(words, root), "month": month, "title": ui["zips"]["title"].format(month=name, year=year),
         "kicker": ui["zips"]["kicker"].format(month=name, year=year), "headline": said["headline"].text,
-        "lead": front["box_all_text"].format(month=name), "edition": ui["site"]["edition"].format(month=name, year=year),
+        "lead": front["box_all_text"].format(month=name), "edition": edition_label(words, month),
         "postmark": plain_postmark(logo), "home": root + front_address(month),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{root}es/{all_zips_address(month)}"},
+        "other_language": other_language(words, root, all_zips_address(month)),
         "groups": [group for group in groups if group["rows"]], "bar_caption": front["bar_caption"].format(month=name),
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)], "source": ui["zips"]["source"],
         "today": sentences.today(words, pulled).text,       # once, for every row's link to the city's records
         "text_href": f"{root}{all_zips_address(month)}.txt",
-        "cite": sentences.cite(words, "zips", f"{SITE}/{all_zips_address(month)}", month),
+        "cite": sentences.cite(words, "zips", f"{site_of(words)}/{all_zips_address(month)}", month),
         "card": card(words, ui["zips"]["title"].format(month=name, year=year), f'{said["headline"].text} {front["box_all_text"].format(month=name)} {sentences.ranking(words)}',
-                     f"{SITE}/{all_zips_address(month)}"),
+                     f"{site_of(words)}/{all_zips_address(month)}"),
         "data": data_module.every_zip(words, said, data_rows, {name: note for name, (_, _, note) in zip(named, parts) if note},
-                                      {**site_addresses(all_zips_address(month)), "offenses_file": DATASET}, month, last_day, pulled),
+                                      {**site_addresses(all_zips_address(month), site_of(words)), "offenses_file": DATASET}, month, last_day, pulled),
         "data_href": f"{root}{all_zips_address(month)}.json",
     }
 
@@ -1257,7 +1284,7 @@ def not_found_context(month: str, pulled: str, words: sentences.Words, logo: Pat
     last_day = f"{month}-{months.days_in(month):02d}"
     return {
         **shared(words, TOP), "title": page["title"], "home": TOP, "page": page, "postmark": plain_postmark(logo),
-        "other_language": {"label": ui["site"]["other_language"], "code": "es", "href": f"{TOP}es/{front_address(month)}"},
+        "other_language": other_language(words, TOP, front_address(month)),
         "dates": [line.text for line in sentences.dates(words, last_day, pulled)],
     }
 
@@ -1304,12 +1331,12 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
     write(out / month / "map.svg", context["map"]["svg"])
     write(out / month / "index.html", render_front(context))
     # Each page that follows has its copy as plain text beside it, as a brief and a receipt do (sazips/site/copies.py).
-    write(out / f"{month}.txt", copies.front(context, SITE, month))
+    write(out / f"{month}.txt", copies.front(context, site_of(words), month))
     write(out / f"{month}.json", data_module.dumps(context["data"]))      # and its data file, as a brief has
     # The list of every zip: the receipt for the page's count of zips, and in a month with no flag the only one.
     listed = zips_context(counts, areas, month, pulled, words, logo, briefed=briefed)
     write(out / all_zips_address(month) / "index.html", render_zips(listed))
-    write(out / f"{all_zips_address(month)}.txt", copies.zips(listed, SITE, all_zips_address(month)))
+    write(out / f"{all_zips_address(month)}.txt", copies.zips(listed, site_of(words), all_zips_address(month)))
     write(out / f"{all_zips_address(month)}.json", data_module.dumps(listed["data"]))
     if types_path:   # a receipt, and its copy as plain text, for each zip the month flags
         types = counts_module.load_types(types_path, "offenses")
@@ -1335,7 +1362,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         # The About page is the site's too, and needs no table: every page's footer links to it.
         about = about_context(month, pulled, words, logo)
         write(out / ABOUT / "index.html", render_about(about))
-        write(out / f"{ABOUT}.txt", copies.about(about, SITE, ABOUT))
+        write(out / f"{ABOUT}.txt", copies.about(about, site_of(words), ABOUT))
         # And the corrections log, which the dates line of every page points to: one entry for each revision note, and
         # beside the page the file each entry links to, which lists every count that differed.
         notes = Path(revisions) if revisions else REVISIONS
@@ -1344,7 +1371,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
         hand = corrections_module.written(Path(by_hand) if by_hand else ENTRIES, language)
         log = corrections_context(counts, month, pulled, words, logo, entries=[*entries, *hand])
         write(out / CORRECTIONS / "index.html", render_corrections(log))
-        write(out / f"{CORRECTIONS}.txt", copies.corrections(log, SITE, CORRECTIONS))
+        write(out / f"{CORRECTIONS}.txt", copies.corrections(log, site_of(words), CORRECTIONS))
         for e in entries:
             if e.data:
                 shutil.copy(notes / e.data, out / CORRECTIONS / e.data)
@@ -1407,6 +1434,8 @@ def main(argv=None) -> int:
     parser.add_argument("--pulled", required=True, help="the day the city's files were pulled, YYYY-MM-DD")
     parser.add_argument("--out", default="build", help="where to write the site (default: build)")
     parser.add_argument("--logo", default=str(LOGO), help="folder with the mark and icon files")
+    parser.add_argument("--language", default="en", choices=sorted(SITES), help="the language to build the site in (default: en). Each language "
+                                                                                 "is a site of its own: give each its own --out")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")
     parser.add_argument("--latest", action="store_true", help="this is the newest edition: also write it as the site's first page, with the "
                                                               "site's not-found page, and, with the tables a brief needs, write the "
@@ -1440,17 +1469,17 @@ def main(argv=None) -> int:
                               fonts=Path(args.fonts) if args.fonts else None, latest=args.latest,
                               types_path=args.types, reports_path=args.reports, briefed=args.has_brief or args.briefs or None,
                               editions=args.editions or None, revisions=args.revisions, city_types_path=args.city_types,
-                              by_hand=args.entries, calls_path=args.calls)
+                              by_hand=args.entries, calls_path=args.calls, language=args.language)
         if given:
             tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
                                  args.city_types, args.city_waits)
             written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo),
-                                    briefed=args.has_brief)
+                                    briefed=args.has_brief, language=args.language)
             if args.latest:     # pages that are the site's, not a month's: rebuilding an older month must not put its figures there
                 briefed = args.has_brief or args.briefs or sorted({key[0] for key in tables.waits.cells})
                 written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo), briefed=briefed,
-                                         editions=args.editions or None)
-                written += build_questions(tables, args.month, args.pulled, args.out, briefed, logo=Path(args.logo))
+                                         editions=args.editions or None, language=args.language)
+                written += build_questions(tables, args.month, args.pulled, args.out, briefed, logo=Path(args.logo), language=args.language)
     except (rules.NotEnoughHistory, brief_module.NoBrief, corrections_module.LogError, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2

@@ -476,7 +476,7 @@ The owner chose the first: it costs nothing and moves nothing that is built. Its
 - **A second project at the host,** in the same account. `scripts/upload_site.sh` already takes the project's name from `PROJECT`, and what it refuses holds for both.
 - **Room.** The Spanish site holds what the English one does, so each is 9,287 files at 33 editions and gains about 279 a month: about three years before either reaches 20,000. What to do then is the owner's choice then: a paid plan, fewer files, or the move to Workers.
 
-**Not built, and not settled.** The Español link on every page still points under `/es/` on the English site, where it opens the not-found page. It changes when the Spanish site is built and not before, so that no page links a host that does not answer. How a preview of one site finds the preview of the other, which has a different address at the host, is settled when the Spanish site is built. Pointing es.sazips.com at the Spanish project is the owner's, as the domain's other records were.
+**Not built, and not settled.** The builder can build the Spanish site since December 5, 2026 ("Building the Spanish site", below), and no job does yet. The Español link on every page still points under `/es/` on the English site, where it opens the not-found page. It changes when the Spanish site is built and not before, so that no page links a host that does not answer. How a preview of one site finds the preview of the other, which has a different address at the host, is settled when the Spanish site is built. Pointing es.sazips.com at the Spanish project is the owner's, as the domain's other records were.
 
 ### The glossary
 
@@ -552,7 +552,7 @@ What else it showed:
 - **"Usted" and "tú" came back the same,** word for word, as expected.
 - **No word for "flagged" comes back as "flagged".** "Marcado" came back "marked", and "señalado" came back "indicated" alone and "listed" in a sentence.
 
-**Not built.** The Spanish site itself. Its sentences are written in four parts and the line that says a page is a translation in a fifth, each read back filled as a reader meets it, and a test holds every Spanish string to its reading ("The site's sentences in Spanish" and "The line that says a page is a translation", below).
+**Not built.** The Spanish site itself, which is built in steps ("Building the Spanish site", below). Its sentences are written in four parts and the line that says a page is a translation in a fifth, each read back filled as a reader meets it, and a test holds every Spanish string to its reading ("The site's sentences in Spanish" and "The line that says a page is a translation", below).
 
 **What was checked.** 24 tests for the command and the glossary, and three for the job, with a stand-in for Google that keeps what it was sent. Broken 70 ways in a scratch copy, each was noticed by a test, once two checks were added: that a text given twice is sent once, and that what was tried for a term is a list and not one word. One of the tests searches everything a run prints or writes for the key, with Google refusing and with Google saying the key back. The job's first run, with no key, wrote "no key" to the record's status, which showed that its checkout, its one permission and its push work. With the key it failed twice more, as it should: once with every reading missing from the pull request's copy, and once with the three new ones missing. It passed when the copy held all 111.
 
@@ -1006,6 +1006,50 @@ Written on December 5, 2026, and **approved by the owner that day**. He chose wh
 **What was checked.** 54 tests for the sentences, 1,102 in all. Broken 165 ways in a scratch copy, seven of them new for the line, each is noticed by a test. The job failed after the reading, as it should, until the pull request's copy held every reading, and then passed.
 
 Google has now been sent 2,520 texts in all, 176,679 characters.
+
+### Building the Spanish site
+
+The Spanish site is built in steps, each merged before the next. Nothing is uploaded until the last.
+
+#### Step 1: the builder takes a language
+
+Built on December 5, 2026. The page builder is told a language (`--language`, English when it is told none) and builds that language's site whole. The job is not told one yet, so no job builds Spanish, and nothing is uploaded.
+
+**What a language changes.**
+
+- **The words.** `sentences.Words.load("es")` gives the Spanish strings file laid over the English one it was written from (`spanish.site`). It is refused, and nothing is written, while a part of the Spanish waits on the owner or a string is still the English one. A language the site is not written in is refused too.
+- **The language a page says it is in.** `<html lang="es">`, where each page had said "en" whatever it was built from.
+- **The site's own address.** Each language is a site of its own (`build.SITES`), so a Spanish page's card, its copy as text, its data file, the line that says how to cite it and the index for agents all give es.sazips.com. They had given sazips.com.
+- **The link to the other language.** A Spanish page names the same page on the English site in full, host and path: "English", to `https://sazips.com/78213/2026-10`. The English link is unchanged: it still points under `/es/` on its own site, until the Spanish site answers.
+- **A month that opens a label has its capital** (`build.edition_label`): "Octubre de 2026" in the top strip and in the month picker. Spanish writes a month small, and the strings file has it small. Inside a sentence it stays small.
+- **A data file says its language.** It had said "en" whatever words it was built from.
+
+**No English page changes.** The October 2026 edition was built from the pull of November 29 before and after: 360 files, and every page, copy as text and data file is the same, byte for byte. The one file that differs is the stylesheet, which gains a rule that applies only to a Spanish page.
+
+**A look at phone width.** The same edition was built in Spanish, 99 pages, and each kind of page was measured at 320, 360 and 390 px wide in both languages: the front page, a brief, the three kinds of receipt, the list of every zip, the methods, questions and About pages, the corrections log and the not-found page.
+
+- **Nothing runs past the screen and no text is cut off,** but for one control. Beside the zip box the month picker cut "Septiembre de 2026" short at 390 px, by 19 px. Half a row holds it with room to spare from 440 px, so on a Spanish page the two controls stack below that (`html[lang="es"]`, the one place the stylesheet goes by the language). English still stacks below 390 px.
+- **No English sentence is left.** The Spanish site's 290 pages, copies and data files were searched for each of the 336 fixed English sentences the Spanish says another way, and none was found. A test makes the same search over the site the pinned tables build. What stays in English is the city's own: its files' names, its labels for kinds of call, its dashboard's name.
+- **Tighter in Spanish, and left as they are.** Each wraps where the English does at a narrower width, and none is cut off. Lines counted at 320, 360 and 390 px:
+
+| Where | English | Spanish |
+| --- | --- | --- |
+| The line under the name | One at every width | Two at 320 and 360 px: "Datos policiales por código / postal". One at 390 |
+| A receipt's top strip | Two at 320 and 360 px, one at 390 | "SA Zips · Cómo lo sabemos" takes two at every width |
+| The footer's four links | Two rows at 320 and 360 px, one at 390 | Two rows at every width: "Correcciones" goes to the next |
+| The button that opens the city's records | Two lines at 320 px, one at 390 | Two at every width |
+| A patrol area beside a zip on the front page | Two at 320 px, one from 360 | Three at 320 px, "zona de / patrullaje / Noroeste", two at 360, one at 390 |
+
+**Left for the next steps,** in the order they depend on each other:
+
+1. **Draw the line that says a page is a translation,** with its link and the About page's entry, and give the line to each copy as text. The owner's two questions from that part go with it: whether the Spanish index for agents says the site is a translation, and whether a Spanish data file does.
+2. **The pictures with words in them.** The dated postmark names its month in English: four of the twelve differ in Spanish (ENE, ABR, AGO, DIC). The picture a shared link shows has the site's line in English.
+3. **The job builds both sites,** and the English link names the Spanish page in full once the Spanish site answers. How a preview of one site finds the preview of the other is settled here.
+4. **The upload,** to a second project at the host. Pointing es.sazips.com at it is the owner's.
+
+Also for a later step: the hour a brief sets in bold takes in its article in Spanish, "**la 1 p.m.**".
+
+**What was checked.** 14 tests in `tests/test_languages.py`, which build the whole site once in each language from the pinned tables. 1,116 in all.
 
 ## Agent access
 
@@ -2233,7 +2277,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
 | 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. The check that works each flag out again from the city's service was built on December 1 too ("Each flag, worked out again") | The quiet period starts with the first edition published this way |
 | 3. The missing pages | About and the list of every zip, both built December 1, 2026, and the corrections log, built December 2 (How it runs, "The About page", "The list of every zip" and "The corrections log"); receipts for a brief's flags, built December 2, 2026: a zip's calls and each kind of call (How it runs, "Which claims get a receipt"); and the button on every brief that opens the month's calls at the city, a receipt for the whole city when its own total is flagged, answer 7 in the owner's words, and the two methods entries in his words ("The methods page"), all built December 3; and what the zip box says of a zip with no brief, built December 4 ("The zip box, for a zip with no brief") | Alongside the quiet period. The corrections log's first entry comes with the first monthly proposal |
-| 4. Copies | A text copy for every page and a data file for every page that states a reading, then Spanish. Every page has had its text copy since December 3, 2026 (How it runs, "The copies as text"), and every brief, receipt, front page and list of every zip its data file ("The data file beside a brief" and the section after it). Every copy as text says how to cite its page, and the index for agents is written, since the same day ("How to cite a page, and the index for agents"). The site's four other pages state no reading, and the owner left the data file off them on December 4, 2026. Spanish is left, and it is a site of its own at es.sazips.com, by the owner's choice of the same day (Spanish, "A site of its own"). Its glossary and its plain names are written and approved. Its sentences are written and approved, in four parts: the front page, the brief, the receipts and the site's own pages (Spanish, "The site's sentences in Spanish"). The line that says a page is a translation is written and approved too (Spanish, "The line that says a page is a translation"). Left is the build of the Spanish site | Once the pages stop changing, so each is done once |
+| 4. Copies | A text copy for every page and a data file for every page that states a reading, then Spanish. Every page has had its text copy since December 3, 2026 (How it runs, "The copies as text"), and every brief, receipt, front page and list of every zip its data file ("The data file beside a brief" and the section after it). Every copy as text says how to cite its page, and the index for agents is written, since the same day ("How to cite a page, and the index for agents"). The site's four other pages state no reading, and the owner left the data file off them on December 4, 2026. Spanish is left, and it is a site of its own at es.sazips.com, by the owner's choice of the same day (Spanish, "A site of its own"). Its glossary and its plain names are written and approved. Its sentences are written and approved, in four parts: the front page, the brief, the receipts and the site's own pages (Spanish, "The site's sentences in Spanish"). The line that says a page is a translation is written and approved too (Spanish, "The line that says a page is a translation"). Left is the build of the Spanish site, which goes in steps: the builder takes a language since December 5, 2026, and no job builds Spanish yet (Spanish, "Building the Spanish site") | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. A link pasted into a message shows its card, picture and all, which cannot be seen until sazips.com serves the site (How it runs, "The card a shared link shows"). Then share, through the channels above | Last |
 
 The owner's along the way: sending the note to the city; which zips get a brief; the 988 question; and pointing es.sazips.com at the Spanish site once it is built. The Cloudflare account, its storage, the domain's records and the mailbox for contact@sazips.com were the owner's too, and he set them up on November 30, 2026. The About page is small and can be built at any point. Per-resident rates and the named sides of town stay in later versions.
