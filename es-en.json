@@ -2527,6 +2527,10 @@
   "en": "How SA Zips counts, compares, and marks a postal code.",
   "read": "2026-12-05"
  },
+ "Cómo SA Zips cuenta, compara y marca.": {
+  "en": "How SA Zips counts, compares, and brands.",
+  "read": "2026-12-06"
+ },
  "Cómo citar": {
   "en": "How to cite",
   "read": "2026-12-05"
@@ -2626,6 +2630,10 @@
  "De las 20 horas con suficientes llamadas para evaluar, las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 61 minutos. En las otras fue de 14 a 40.": {
   "en": "Of the 20 hours with enough calls to evaluate, calls made around 1 p.m. had longer wait times than others: a typical wait of 61 minutes. For the other hours, the wait ranged from 14 to 40 minutes.",
   "read": "2026-12-05"
+ },
+ "De lo que se cuenta, el código postal tiene en promedio menos de 30 al mes, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.": {
+  "en": "According to the data, the postal code averages fewer than 30 per month, and chance alone can significantly affect such a small number. It's only flagged when chance would place the month so far outside its range less than once in 1,000. Otherwise, the summary shows the total and the usual range, without a label.",
+  "read": "2026-12-06"
  },
  "De los 51 códigos postales que se evalúan por sus delitos reportados, 30 incluyen terreno fuera de San Antonio. Cada uno de esos resúmenes lo dice, y su mapa muestra la parte que queda fuera.": {
   "en": "Of the 51 zip codes evaluated for reported crime, 30 include land outside of San Antonio. Each summary states this, and its map shows the area that is excluded.",
@@ -3695,6 +3703,22 @@
   "en": "Proof of a type of call in a postal code",
   "read": "2026-12-05"
  },
+ "El comprobante, para las llamadas policiales de un código postal": {
+  "en": "The receipt, for police calls from a postal code",
+  "read": "2026-12-06"
+ },
+ "El comprobante, para los delitos reportados de toda la ciudad": {
+  "en": "The receipt, for reported crimes from all over the city",
+  "read": "2026-12-06"
+ },
+ "El comprobante, para los delitos reportados de un código postal": {
+  "en": "The receipt, for reported crimes from a postal code",
+  "read": "2026-12-06"
+ },
+ "El comprobante, para un tipo de llamada en un código postal": {
+  "en": "The receipt, for a type of call in a postal code",
+  "read": "2026-12-06"
+ },
  "El código": {
   "en": "The code",
   "read": "2026-12-05"
@@ -4419,6 +4443,14 @@
   "en": "The postal code averages fewer than 30 cases per month than are counted, and chance alone significantly impacts such a small number. It is only flagged when chance would place the month so far outside its range less than once in 1,000. Otherwise, the summary displays the total and the usual range, without a label.",
   "read": "2026-12-05"
  },
+ "El código postal tiene en promedio menos de 30 al mes de lo que se cuenta. El azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.": {
+  "en": "The postal code averages fewer than 30 cases per month than are counted. Chance alone can significantly affect such a small number. It is only flagged when chance would place the month so far outside its range less than 1 in 1,000 times. Otherwise, the summary shows the total and the usual range, without a label.",
+  "read": "2026-12-06"
+ },
+ "El código postal tiene en promedio menos de 30 al mes en esa medida, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.": {
+  "en": "The postal code averages fewer than 30 per month in that metric, and chance alone can significantly affect such a small number. It's only flagged when chance would place the month so far outside its range less than once in 1,000. Otherwise, the summary shows the total and the usual range, without a label.",
+  "read": "2026-12-06"
+ },
  "El desfalco estuvo por encima de su rango habitual en octubre.": {
   "en": "The embezzlement was above its usual range in October.",
   "read": "2026-12-05"
@@ -4723,9 +4755,17 @@
   "en": "In October there were 10.0 crimes per day, below the usual range of 10.5 to 13.6 and above the 10.6 mark. In September there were 11.2, within the range. That's one month, not two, so it's not marked.",
   "read": "2026-12-05"
  },
+ "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y también por debajo de la línea para marcar de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.": {
+  "en": "In October there were 10.0 crimes per day, below the usual range of 10.5 to 13.6 and also below the threshold of 10.6. In September there were 11.2, within the range. That's one month, not two, so it's not flagged.",
+  "read": "2026-12-06"
+ },
  "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y también por debajo del límite para marcar de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.": {
   "en": "In October there were 10.0 crimes per day, below the usual range of 10.5 to 13.6 and also below the threshold of 10.6 for marking. In September there were 11.2, within the range. That's one month, not two, so it's not marked.",
   "read": "2026-12-05"
+ },
+ "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y también por debajo del umbral para marcar de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.": {
+  "en": "In October there were 10.0 crimes per day, below the usual range of 10.5 to 13.6 and also below the threshold of 10.6 for triggering a flag. In September there were 11.2, within the range. That's one month, not two, so it's not flagged.",
+  "read": "2026-12-06"
  },
  "En octubre hubo 120 delitos de agresión.": {
   "en": "In October there were 120 assault crimes.",
@@ -5819,6 +5859,10 @@
   "en": "Prostitution was above its usual range in October.",
   "read": "2026-12-05"
  },
+ "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página dirige al lector a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio.": {
+  "en": "The methods page explains each rule, and the city's Police Response Dashboard is based on the same files. To report a bug, use the \"Report a Problem\" link on any voucher. Errors in the site's calculations are corrected and logged, and errors in city data are directed to the city's website. Ideas for making the site more useful are welcome at the address listed on the About page. This site cannot receive crime reports; for those, please contact the San Antonio Police Department.",
+  "read": "2026-12-06"
+ },
  "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página indica cómo llegar a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio.": {
   "en": "The methods page explains each rule, and the city's Police Response Dashboard is based on the same files. To report a bug, use the \"Report a Problem\" link on any voucher. Errors in the site's calculations are corrected and logged, and for errors in city data, the page provides directions to the city. Ideas for making the site more useful are welcome at the address listed on the About page. This site cannot receive crime reports; for that, please contact the San Antonio Police Department.",
   "read": "2026-12-05"
@@ -5826,6 +5870,26 @@
  "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página remite a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio.": {
   "en": "The methods page explains each rule, and the city's Police Response Dashboard is based on the same files. To report a bug, use the \"Report a Problem\" link on any voucher. Errors in the site's calculations are corrected and logged, and errors in city data are reported to the city. Ideas for making the site more useful are welcome at the address listed on the About page. This site cannot receive crime reports; for that, please contact the San Antonio Police Department.",
   "read": "2026-12-05"
+ },
+ "La página del comprobante de las llamadas policiales de un código postal": {
+  "en": "The page for the police call receipt for a postal code",
+  "read": "2026-12-06"
+ },
+ "La página del comprobante de los delitos reportados de toda la ciudad": {
+  "en": "The page for proof of reported crimes from across the city",
+  "read": "2026-12-06"
+ },
+ "La página del comprobante de los delitos reportados de un código postal": {
+  "en": "The page for proof of reported crimes for a postal code",
+  "read": "2026-12-06"
+ },
+ "La página del comprobante de un tipo de llamada en un código postal": {
+  "en": "The receipt page for a type of call in a postal code",
+  "read": "2026-12-06"
+ },
+ "La página dirige al lector a la ciudad, que es la que lleva los registros.": {
+  "en": "The page directs the reader to the city, which is the one that keeps the records.",
+  "read": "2026-12-06"
  },
  "La página indica cómo llegar a la ciudad, que es la que lleva los registros.": {
   "en": "The page indicates how to get to the city, which is the one that keeps the records.",
@@ -6575,6 +6639,10 @@
   "en": "Limit for scoring, 9.9",
   "read": "2026-12-05"
  },
+ "Límite para marcar: 9.9": {
+  "en": "Marking limit: 9.9",
+  "read": "2026-12-06"
+ },
  "Límites conocidos": {
   "en": "Known limits",
   "read": "2026-12-05"
@@ -6582,6 +6650,10 @@
  "Línea de marca, 9.9": {
   "en": "Brand line, 9.9",
   "read": "2026-12-05"
+ },
+ "Línea para marcar, 9.9": {
+  "en": "Dial line, 9.9",
+  "read": "2026-12-06"
  },
  "Mapa de los códigos postales de San Antonio.": {
   "en": "Map of San Antonio postal codes.",
@@ -8043,6 +8115,10 @@
   "en": "Three types of entry",
   "read": "2026-12-05"
  },
+ "Umbral para marcar, 9.9": {
+  "en": "Threshold for dialing, 9.9",
+  "read": "2026-12-06"
+ },
  "Un 20% más desde 2023.": {
   "en": "20% more since 2023.",
   "read": "2026-12-05"
@@ -8315,6 +8391,10 @@
   "en": "One was unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9.",
   "read": "2026-12-05"
  },
+ "Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante dirige al lector a la ciudad, que es la que lleva esos registros.": {
+  "en": "Use the \"Report a Problem\" link on any receipt. If the city records are incorrect, the receipt directs the reader to the city, which maintains those records.",
+  "read": "2026-12-06"
+ },
  "Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante indica cómo llegar a la ciudad, que es la que los lleva.": {
   "en": "Use the \"Report a Problem\" link on any receipt. If the city records are incorrect, the receipt will tell you how to get to the city, which is where you'll find them.",
   "read": "2026-12-05"
@@ -8330,6 +8410,10 @@
  "Use el enlace \"Reportar un problema\" del comprobante de ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice.": {
   "en": "Use the \"Report a Problem\" link on that billing receipt. It already includes the postal code, month, and the information on the receipt.",
   "read": "2026-12-05"
+ },
+ "Use el enlace \"Reportar un problema\" del comprobante donde aparece ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice.": {
+  "en": "Use the \"Report a problem\" link on the receipt where that number appears. It already includes the postal code, month, and the information on the receipt.",
+  "read": "2026-12-06"
  },
  "Vandalismo": {
   "en": "Vandalism",
