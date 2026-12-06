@@ -36,7 +36,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 
-from . import catalogue, sentences
+from . import catalogue, corrections, months, rules, sentences
 
 STRINGS = Path(__file__).parent / "strings"
 SPANISH, ENGLISH, READINGS = STRINGS / "es.toml", STRINGS / "en.toml", STRINGS / "readback.json"
@@ -239,6 +239,8 @@ def figures(w: sentences.Words, key: str = "") -> dict:
         made.update(of_a_brief(w, key, made))
     if key.startswith(RECEIPT):
         made.update(of_a_receipt(w, key, made))
+    if key.startswith(PAGES):
+        made.update(of_a_page(w, key, made))
     return made
 
 
@@ -384,6 +386,78 @@ def of_a_receipt(w: sentences.Words, key: str, made: dict) -> dict:
     return more
 
 
+PAGES = ("methods.", "questions.", "corrections.", "data.", "ui.methods.", "ui.questions.", "ui.corrections.", "ui.about.", "ui.index.", "ui.copy.")
+SITE = "https://sazips.com"
+WAS, NOW = corrections.Reading(rules.INSIDE, 336, 290, 360), corrections.Reading(rules.BELOW, 286, 290, 360)       # a reading the city's change moved
+MOVED = corrections.Moved("2026-08", corrections.CRIME, "78201", "", False, WAS, NOW)
+CITED = {"brief": "78216/2026-10", "front": "2026-10", "zips": "2026-10/zips", "methods": "methods", "questions": "questions", "about": "about",
+         "corrections": "corrections", "receipt.zip": "78216/2026-10/offenses", "receipt.calls": "78216/2026-10/calls",
+         "receipt.kind": "78216/2026-10/calls/fight", "receipt.city": "2026-10/offenses"}      # a page of each kind a cite line is written for
+
+
+def a_pull(key: str) -> corrections.Entry:
+    """A made-up pull set beside the one before it, such that the corrections log says the line `key` names of it."""
+    last = key.rpartition(".")[2]
+    figures = 0 if last.endswith("_none") else 1 if last.endswith("_one") else 12
+    several = months.span("2026-06", "2026-10") if last == "text_span" else ("2026-10",) if figures == 1 else ("2026-09", "2026-10")
+    others = () if last == "data_one" else (("offense-types.csv", 40), ("call-kinds.csv", 12), ("waits.csv", 3))
+    again = corrections.Moved("2026-09", corrections.KIND, "78216", "Fight", True, WAS, NOW)
+    return corrections.Entry(day="2026-12-03", replaced="2026-11-29", offenses=figures, calls=0, months=tuple(several) if figures else (), others=others,
+                             verdicts=(MOVED,) if last == "verdicts_one" else (MOVED, again), data="2026-12-03.csv")
+
+
+def of_the_log(w: sentences.Words, key: str) -> str:
+    """One line of a corrections entry, as the site's own code says it of a made-up pull."""
+    if key == "corrections.city.verdict":
+        return sentences.moved_verdict(w, MOVED).text
+    line = sentences.correction(w, a_pull(key))[key.rpartition(".")[2].partition("_")[0]]
+    if line.key != key:
+        raise ValueError(f"the made-up pull for {key} is said as {line.key}")
+    return line.text
+
+
+def cited(w: sentences.Words, page: str) -> str:
+    """How to cite a made-up page of one kind, as the site's own code says it."""
+    return sentences.cite(w, page, f"{SITE}/{CITED[page]}", THIS, "78216", w.call("Fight")["label"])
+
+
+def of_a_page(w: sentences.Words, key: str, made: dict) -> dict:
+    """The made-up figures of the strings of the site's own pages, their copies as text and the index for agents."""
+    copy, entry, status = w.raw("ui.copy"), w.raw("ui.corrections.entry"), w.raw("ui.brief.status")
+    side = lambda label, reading: copy["side"].format(label=label, count=w.number(reading.count), status=status[reading.status],
+                                                     usual=w.raw("usual.range").format(low=w.number(reading.usual_low), high=w.number(reading.usual_high)))
+    more = {"address": f"{SITE}/methods", "cite": cited(w, "methods"), "label": w.raw("ui.methods.check.receipt"),
+            "term": w.raw("ui.methods.judged.inside.term"), "text": w.raw("ui.methods.judged.inside.text"), "zip": "78235", "area": w.area(["SOUTH"]),
+            "offenses": w.raw("brief.reported.offenses.other").format(count=w.number(82)),
+            "note": w.raw("front.row.inside.range").format(low=w.number(22), high=w.number(62)),
+            "says": w.offense("Larceny/Theft Offenses")["label"], "city": "Larceny/Theft Offenses", "status": w.raw("ui.brief.status.low"),
+            "number": 1, "question": w.raw("ui.questions.official.question"), "who": "78201", "what": sentences.moved_verdict(w, MOVED).text,
+            "published": side(entry["published"], WAS), "now": side(entry["now"], NOW), "month": w.month_year(THIS),
+            "first": w.month_year("2024-02"), "newest": w.month_year(THIS), "title": w.raw("ui.copy.title.methods")}
+    if key == "ui.copy.brief":
+        more["address"] = f"{SITE}/78235/2026-10"
+    if key == "ui.copy.link":
+        more["address"] = f"{SITE}/78216/2026-10/offenses"
+    if key == "ui.copy.counted_few":                            # a zip too few to judge: its count and its usual range, no sentence
+        more.update(offenses=w.raw("brief.reported.offenses.other").format(count=w.number(3)), note=w.raw("usual.range").format(low=w.number(1), high=w.number(9)))
+    if key == "ui.copy.example":
+        more["zip"] = "78216"
+    if key == "ui.copy.side":                                   # one side of a reading that changed: what was published
+        more.update(label=entry["published"], count=w.number(WAS.count), status=status[WAS.status],
+                    usual=w.raw("usual.range").format(low=w.number(WAS.usual_low), high=w.number(WAS.usual_high)))
+    if key == "ui.about.touch.write":
+        more["address"] = "contact@sazips.com"
+    if key == "ui.index.parts":                                 # the parts of an address stand for themselves
+        more.update(month="{month}", zip="{zip}", kind="{kind}", example="2026-10", said=w.month_year(THIS))
+    if key == "ui.index.item":
+        more["text"] = w.raw("ui.index.briefs")
+    if key == "ui.index.pattern":
+        more.update(address="{month}/zips", what=w.raw("ui.index.page.zips"))
+    if key == "ui.index.link":
+        more["address"] = f"{SITE}/methods.txt"
+    return more
+
+
 # A string a figure is not simply set into: the site says it through its own code, so it is read back as that says it.
 SAID = {
     "dates.day": lambda w: w.day("2026-10-31"),
@@ -408,6 +482,10 @@ def said(w: sentences.Words, key: str, value: str) -> str:
     """One string as the site says it, with made-up figures."""
     if key in SAID:
         return SAID[key](w)
+    if key.startswith("corrections.city."):
+        return of_the_log(w, key)
+    if key.startswith("data.cite."):
+        return cited(w, key.removeprefix("data.cite."))
     if key.startswith("areas.names."):
         return w.area([key.rpartition(".")[2]])
     return value.format(**figures(w, key))

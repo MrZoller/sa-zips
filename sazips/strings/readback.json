@@ -43,8 +43,24 @@
   "en": "while the city rose by 5%",
   "read": "2026-12-05"
  },
+ "- La lista de todos los códigos postales de un mes da la dirección del resumen de cada código postal.": {
+  "en": "- The list of all postal codes for a month gives the summary address for each postal code.",
+  "read": "2026-12-05"
+ },
+ "- [SA Zips · métodos](https://sazips.com/methods.txt)": {
+  "en": "- [SA Zips · methods](https://sazips.com/methods.txt)",
+  "read": "2026-12-05"
+ },
+ "- `{month}/zips`: La lista de todos los códigos postales de un mes": {
+  "en": "- `{month}/zips`: The list of all postal codes for a month",
+  "read": "2026-12-05"
+ },
  "1 a.m.": {
   "en": "1 a.m.",
+  "read": "2026-12-05"
+ },
+ "1 cifra publicada cambió": {
+  "en": "1 published figure changed",
   "read": "2026-12-05"
  },
  "1 delito": {
@@ -671,6 +687,10 @@
   "en": "1 second",
   "read": "2026-12-05"
  },
+ "1. ¿Es este un sitio oficial de la ciudad o de la policía?": {
+  "en": "1. Is this an official city or police website?",
+  "read": "2026-12-05"
+ },
  "10 a.m.": {
   "en": "10 a.m.",
   "read": "2026-12-05"
@@ -741,6 +761,10 @@
  },
  "12 a.m.": {
   "en": "12 a.m.",
+  "read": "2026-12-05"
+ },
+ "12 cifras publicadas cambiaron": {
+  "en": "12 published figures changed",
   "read": "2026-12-05"
  },
  "12 delitos": {
@@ -837,6 +861,10 @@
  },
  "3 de cada 4 en": {
   "en": "3 out of 4 in",
+  "read": "2026-12-05"
+ },
+ "3 delitos (habitual de 1 a 9).": {
+  "en": "3 offenses (usual from 1 to 9).",
   "read": "2026-12-05"
  },
  "3 p.m.": {
@@ -971,6 +999,10 @@
   "en": "78148 has no summary. The San Antonio Police Department has no records there. It does not cover the other cities or the county land around San Antonio.",
   "read": "2026-12-05"
  },
+ "78201: Delitos reportados, agosto de 2026. Publicado 336, Dentro de su rango habitual, habitual de 290 a 360. Ahora 286, Por debajo de su rango habitual, habitual de 290 a 360.": {
+  "en": "78201: Crimes reported, August 2026. Published 336, Within its usual range, usual 290 to 360. Now 286, Below its usual range, usual 290 to 360.",
+  "read": "2026-12-05"
+ },
  "78206 no tiene resumen. Es un código postal sin área en los mapas del Censo, así que no hay un mapa suyo que dibujar. El número de delitos reportados en ese código postal está en la lista de todos los códigos postales.": {
   "en": "78206 has no summary. It's a ZIP code with no area on the Census maps, so there's no map to draw for it. The number of crimes reported in that ZIP code is listed for all ZIP codes.",
   "read": "2026-12-05"
@@ -1063,6 +1095,10 @@
   "en": "78216 and 78240",
   "read": "2026-12-05"
  },
+ "78216, Inusualmente bajo": {
+  "en": "78216, Unusually low",
+  "read": "2026-12-05"
+ },
  "78216, octubre de 2026: Pelea, cómo lo sabemos | SA Zips": {
   "en": "78216, October 2026: Fight, how do we know | SA Zips",
   "read": "2026-12-05"
@@ -1077,6 +1113,10 @@
  },
  "78216, octubre de 2026: resumen del código postal | SA Zips": {
   "en": "78216, October 2026: Postal Code Summary | SA Zips",
+  "read": "2026-12-05"
+ },
+ "78235, zona de patrullaje Sur": {
+  "en": "78235, South patrol zone",
   "read": "2026-12-05"
  },
  "78240: 247 delitos reportados en octubre de 2026, por debajo de su rango habitual de 269 a 334 por segundo mes": {
@@ -1101,6 +1141,10 @@
  },
  "8 p.m.": {
   "en": "8 p.m.",
+  "read": "2026-12-05"
+ },
+ "82 delitos. Rango habitual de 22 a 62.": {
+  "en": "82 offenses. Usual range of 22 to 62.",
   "read": "2026-12-05"
  },
  "9 a.m.": {
@@ -1143,6 +1187,10 @@
   "en": "Please note: A call is a request for police assistance, not a confirmed crime.",
   "read": "2026-12-05"
  },
+ "Abierto": {
+  "en": "Open",
+  "read": "2026-12-05"
+ },
  "Abrir 1 registro en el sitio de la ciudad": {
   "en": "Open 1 record on the city website",
   "read": "2026-12-05"
@@ -1175,8 +1223,20 @@
   "en": "About",
   "read": "2026-12-05"
  },
+ "Acerca de SA Zips": {
+  "en": "About SA Zips",
+  "read": "2026-12-05"
+ },
  "Acerca de este conjunto de datos": {
   "en": "About this dataset",
+  "read": "2026-12-05"
+ },
+ "Acerca de este sitio": {
+  "en": "About this site",
+  "read": "2026-12-05"
+ },
+ "Acerca de | SA Zips": {
+  "en": "About | SA Zips",
   "read": "2026-12-05"
  },
  "Actividad en el lugar": {
@@ -1195,12 +1255,20 @@
   "en": "Drowning",
   "read": "2026-12-05"
  },
+ "Ahora": {
+  "en": "Now",
+  "read": "2026-12-05"
+ },
  "Al mismo nivel": {
   "en": "At the same level",
   "read": "2026-12-05"
  },
  "Al mismo nivel que en 2023.": {
   "en": "At the same level as in 2023.",
+  "read": "2026-12-05"
+ },
+ "Alamo Heights, Balcones Heights, Castle Hills, China Grove, Elmendorf, Helotes, Hill Country Village, Hollywood Park, Kirby, Leon Valley, Live Oak, Olmos Park, Shavano Park, Terrell Hills, Universal City y Windcrest.": {
+  "en": "Alamo Heights, Balcones Heights, Castle Hills, China Grove, Elmendorf, Helotes, Hill Country Village, Hollywood Park, Kirby, Leon Valley, Live Oak, Olmos Park, Shavano Park, Terrell Hills, Universal City and Windcrest.",
   "read": "2026-12-05"
  },
  "Alarma": {
@@ -1229,6 +1297,10 @@
  },
  "Alerta automática de choque vehicular": {
   "en": "Automatic vehicle collision alert",
+  "read": "2026-12-05"
+ },
+ "Algunos tipos de llamada llevan el nombre de un delito. Siguen siendo llamadas: \"llamadas que reportan la violación de una persona\" es un conteo de llamadas, no de violaciones.": {
+  "en": "Some types of calls are named after a crime. They are still calls: \"calls reporting the rape of a person\" is a count of calls, not rapes.",
   "read": "2026-12-05"
  },
  "Alrededor de 1 de cada 8 llamadas que no son de emergencia esperó más de una hora.": {
@@ -1261,6 +1333,10 @@
  },
  "Amenazas": {
   "en": "Threats",
+  "read": "2026-12-05"
+ },
+ "Antes": {
+  "en": "Before",
   "read": "2026-12-05"
  },
  "Apuñalamiento o cortadura": {
@@ -1301,6 +1377,14 @@
  },
  "Aquí hay demasiado pocas llamadas con una espera registrada para dar una espera típica.": {
   "en": "There are too few calls here with a recorded wait time to give a typical wait time.",
+  "read": "2026-12-05"
+ },
+ "Archivo de delitos en el sitio de la ciudad": {
+  "en": "City site crime archive",
+  "read": "2026-12-05"
+ },
+ "Archivo de llamadas en el sitio de la ciudad": {
+  "en": "Call log at the city site",
   "read": "2026-12-05"
  },
  "Armas": {
@@ -1371,12 +1455,64 @@
   "en": "Find an address on the city website",
   "read": "2026-12-05"
  },
+ "Cada corrección va a un historial de correcciones público, junto a las notas sobre las cifras que la ciudad ha cambiado.": {
+  "en": "Each correction goes to a public correction history, along with notes on the figures the city has changed.",
+  "read": "2026-12-05"
+ },
+ "Cada corrección va a un historial de correcciones público, junto a las notas sobre las cifras que la ciudad ha revisado.": {
+  "en": "Each correction goes to a public correction history, along with notes on the figures the city has reviewed.",
+  "read": "2026-12-05"
+ },
+ "Cada código postal donde la policía de San Antonio ha registrado delitos tiene un resumen. Donde un código postal promedia menos de 30 delitos al mes, sus cifras de delitos llevan la etiqueta de demasiado pocos para evaluar, porque el azar por sí solo mueve mucho un número pequeño. Un código postal así se señala solo cuando un cambio es más de lo que el azar podría explicar. Muchos códigos postales también llegan a otras ciudades, como Castle Hills o Alamo Heights, que tienen su propia policía. Solo la parte de San Antonio entra en el conteo, y el mapa de cada resumen muestra lo que queda fuera.": {
+  "en": "Every ZIP code where San Antonio police have recorded crimes has a summary. Where a ZIP code averages fewer than 30 crimes per month, its crime figures are labeled \"too low to evaluate,\" because chance alone can significantly skew a small number. Such a ZIP code is flagged only when a change is more than chance could explain. Many ZIP codes also extend into other cities, such as Castle Hills or Alamo Heights, which have their own police departments. Only the San Antonio portion is included in the count, and the map for each summary shows what is excluded.",
+  "read": "2026-12-05"
+ },
+ "Cada código postal se compara solo con su propio pasado, nunca con otros códigos postales.": {
+  "en": "Each postal code is compared only to its own past, never to other postal codes.",
+  "read": "2026-12-05"
+ },
  "Cada código postal se compara solo con su propio pasado.": {
   "en": "Each postal code is only comparable to its own past.",
   "read": "2026-12-05"
  },
  "Cada código postal se evalúa frente a su propio año anterior, nunca frente a otros códigos postales.": {
   "en": "Each postal code is evaluated against its own previous year, never against other postal codes.",
+  "read": "2026-12-05"
+ },
+ "Cada código postal se mide frente a su propio año anterior. Nunca se hace un ranking de códigos postales, y un código postal se compara con la ciudad solo por cuánto cambió cada uno.": {
+  "en": "Each postal code is measured against its own previous year. Postal codes are never ranked, and a postal code is compared to the city only by how much each has changed.",
+  "read": "2026-12-05"
+ },
+ "Cada descarga mensual se compara con todas las cifras publicadas aquí, tanto de los meses anteriores como de los nuevos. Se lista todo lo que cambió.": {
+  "en": "Each monthly download is compared to all figures published here, both from previous and new months. Everything that changed is listed.",
+  "read": "2026-12-05"
+ },
+ "Cada mes se vuelve a revisar": {
+  "en": "It is reviewed again every month.",
+  "read": "2026-12-05"
+ },
+ "Cada número marcado tiene un comprobante. Muestra los meses de los que sale el número, la regla que lo marcó y un enlace a los mismos registros en el sitio de la ciudad.": {
+  "en": "Each number marked has a receipt. It shows the months from which the number comes, the rule that marked it, and a link to the same records on the city's website.",
+  "read": "2026-12-05"
+ },
+ "Cada número marcado tiene un comprobante. Muestra los meses detrás del número, la regla que lo marcó y un enlace a los mismos registros en el sitio de la ciudad.": {
+  "en": "Each number marked has a receipt. It shows the months following the number, the rule that marked it, and a link to the same records on the city's website.",
+  "read": "2026-12-05"
+ },
+ "Cada número que es inusualmente alto o bajo tiene un enlace \"Cómo lo sabemos\". Abre un comprobante con los meses de los que sale el número, qué se incluyó en el conteo y un enlace a los mismos registros en el sitio de la ciudad. Para los demás, la página de cada código postal tiene botones que abren los registros del mes en el sitio de la ciudad.": {
+  "en": "Each unusually high or low number has a \"How We Know\" link. This opens a document showing the months the number comes from, what was included in the count, and a link to the same records on the city's website. For all other numbers, each ZIP code's page has buttons that open the records for that month on the city's website.",
+  "read": "2026-12-05"
+ },
+ "Cada número que es inusualmente alto o bajo tiene un enlace \"Cómo lo sabemos\". Abre un comprobante con los meses detrás del número, qué se incluyó en el conteo y un enlace a los mismos registros en el sitio de la ciudad. Para los demás, la página de cada código postal tiene botones que abren los registros del mes en el sitio de la ciudad.": {
+  "en": "Each unusually high or low number has a \"How We Know\" link. This opens a document showing the months following the number, what was included in the count, and a link to the same records on the city's website. For all other numbers, each ZIP code's page has buttons that open the records for that month on the city's website.",
+  "read": "2026-12-05"
+ },
+ "Cada página da el último día que cubren sus registros y el día en que se obtuvieron. Los archivos de datos de la ciudad comienzan en enero de 2023, así que febrero de 2024 es el primer mes que se puede evaluar.": {
+  "en": "Each page gives the last day their records cover and the day they were obtained. The city's data archives begin in January 2023, so February 2024 is the first month that can be evaluated.",
+  "read": "2026-12-05"
+ },
+ "Cada página tiene una copia en texto en su dirección terminada en .txt. Una portada, una lista de todos los códigos postales, un resumen y un comprobante tienen además un archivo de datos, en la dirección terminada en .json.": {
+  "en": "Each page has a text copy at its address ending in .txt. A cover page, a list of all postal codes, a summary, and a receipt also have a data file, at the address ending in .json.",
   "read": "2026-12-05"
  },
  "Cada tipo con 50 llamadas tiene una fila.": {
@@ -1389,6 +1525,10 @@
  },
  "Cada tipo con 50 llamadas tiene una fila. Con menos, una proporción varía demasiado para significar algo, así que los 60 tipos más pequeños se suman en la última fila.": {
   "en": "Each type with 50 calls has a row. With fewer, the ratio varies too much to be meaningful, so the 60 smallest types are added together in the last row.",
+  "read": "2026-12-05"
+ },
+ "Cada tipo con al menos 50 llamadas tiene su propia fila en la tabla, y los tipos más pequeños se suman. Los tipos que los oficiales inician en su mayoría por su cuenta, como las detenciones de tránsito, se listan aparte.": {
+  "en": "Each type with at least 50 calls has its own row in the table, and smaller types are added together. Types that officers mostly initiate on their own, such as traffic stops, are listed separately.",
   "read": "2026-12-05"
  },
  "Cada una de las otras cuatro horas tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica.": {
@@ -1411,12 +1551,32 @@
   "en": "Calculated on November 29, 2026.",
   "read": "2026-12-05"
  },
+ "Cambio de la ciudad": {
+  "en": "City change",
+  "read": "2026-12-05"
+ },
+ "Cambio de regla": {
+  "en": "Rule change",
+  "read": "2026-12-05"
+ },
+ "Cambios en porcentaje": {
+  "en": "Percentage changes",
+  "read": "2026-12-05"
+ },
+ "Cambió una regla de la página de métodos.": {
+  "en": "He changed a rule on the methods page.",
+  "read": "2026-12-05"
+ },
  "Campamento de personas sin hogar": {
   "en": "Homeless people camp",
   "read": "2026-12-05"
  },
  "Cancelada": {
   "en": "Cancelled",
+  "read": "2026-12-05"
+ },
+ "Cancelled Call": {
+  "en": "Cancelled Call",
   "read": "2026-12-05"
  },
  "Castle Hills y Balcones Heights, que tienen su propia policía": {
@@ -1519,6 +1679,10 @@
   "en": "City",
   "read": "2026-12-05"
  },
+ "Cleared": {
+  "en": "Cleared",
+  "read": "2026-12-05"
+ },
  "Comparado con la ciudad": {
   "en": "Compared to the city",
   "read": "2026-12-05"
@@ -1547,12 +1711,28 @@
   "en": "Share this summary",
   "read": "2026-12-05"
  },
+ "Compruébelo usted mismo": {
+  "en": "See for yourself",
+  "read": "2026-12-05"
+ },
  "Conducta lasciva": {
   "en": "Lewd behavior",
   "read": "2026-12-05"
  },
  "Conductor en sentido contrario": {
   "en": "Driver going the wrong way",
+  "read": "2026-12-05"
+ },
+ "Contacto": {
+  "en": "Contact",
+  "read": "2026-12-05"
+ },
+ "Conteos mensuales de delitos reportados": {
+  "en": "Monthly counts of reported crimes",
+  "read": "2026-12-05"
+ },
+ "Conteos mensuales de llamadas": {
+  "en": "Monthly call counts",
   "read": "2026-12-05"
  },
  "Copia este resumen y haz tu propia pregunta.": {
@@ -1591,8 +1771,28 @@
   "en": "Corrections",
   "read": "2026-12-05"
  },
+ "Correcciones | SA Zips": {
+  "en": "Corrections | SA Zips",
+  "read": "2026-12-05"
+ },
+ "Corrección": {
+  "en": "Correction",
+  "read": "2026-12-05"
+ },
+ "Corrección, Cambio de la ciudad, Cambio de regla": {
+  "en": "Correction, City change, Rule change",
+  "read": "2026-12-05"
+ },
+ "Corrección, Revisión de la ciudad, Cambio de regla": {
+  "en": "Correction, City Review, Rule Change",
+  "read": "2026-12-05"
+ },
  "Crueldad contra animales": {
   "en": "Animal cruelty",
+  "read": "2026-12-05"
+ },
+ "Cuando cambia una lectura": {
+  "en": "When a reading changes",
   "read": "2026-12-05"
  },
  "Cuatro de cada cinco llamadas terminaron sin un reporte escrito.": {
@@ -1647,6 +1847,34 @@
   "en": "Postal code: 78240",
   "read": "2026-12-05"
  },
+ "Cómo SA Zips cuenta, compara y decide qué marcar.": {
+  "en": "How SA Zips counts, compares, and decides what to tick.",
+  "read": "2026-12-05"
+ },
+ "Cómo SA Zips cuenta, compara y decide qué queda marcado.": {
+  "en": "How SA Zips counts, compares, and decides what gets ticked.",
+  "read": "2026-12-06"
+ },
+ "Cómo SA Zips cuenta, compara y marca.": {
+  "en": "How SA Zips counts, compares, and brands.",
+  "read": "2026-12-06"
+ },
+ "Cómo citar": {
+  "en": "How to cite",
+  "read": "2026-12-05"
+ },
+ "Cómo citar: SA Zips, métodos, octubre de 2026, https://sazips.com/methods. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "How to cite: SA Zips, methods, October 2026, https://sazips.com/methods. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "Cómo cuenta, compara y marca SA Zips.": {
+  "en": "How SA Zips counts, compares, and brands.",
+  "read": "2026-12-05"
+ },
+ "Cómo funciona este historial": {
+  "en": "How this history works",
+  "read": "2026-12-05"
+ },
  "Cómo leer esto": {
   "en": "How to read this",
   "read": "2026-12-05"
@@ -1665,6 +1893,14 @@
  },
  "Cómo lo sabemos: https://sazips.com/78213/2026-10": {
   "en": "How we know: https://sazips.com/78213/2026-10",
+  "read": "2026-12-05"
+ },
+ "Cómo se evalúa un mes": {
+  "en": "How to evaluate a month",
+  "read": "2026-12-05"
+ },
+ "Cómo terminan las llamadas": {
+  "en": "How calls end",
   "read": "2026-12-05"
  },
  "Cómo terminaron las llamadas en los últimos 12 meses, por tipo, con el número de llamadas y la proporción con un reporte escrito: Hurto en tienda 412, 88%; Alarma antirrobo 380, 3%.": {
@@ -1691,6 +1927,14 @@
   "en": "Damage to third-party property in progress",
   "read": "2026-12-05"
  },
+ "De dos archivos que el Departamento de Policía de San Antonio publica en Open Data SA, el sitio de datos abiertos de la ciudad: Calls for Service y Offenses. La ciudad permite reutilizarlos con atribución. Las formas del mapa vienen de la Oficina del Censo de los Estados Unidos y de la ciudad.": {
+  "en": "From two files published by the San Antonio Police Department on Open Data SA, the city's open data site: Calls for Service and Offenses. The city allows their reuse with attribution. The map shapes come from the United States Census Bureau and the city.",
+  "read": "2026-12-05"
+ },
+ "De dónde vienen los números": {
+  "en": "Where do the numbers come from?",
+  "read": "2026-12-05"
+ },
  "De dónde vino el cambio": {
   "en": "Where did the change come from?",
   "read": "2026-12-05"
@@ -1715,6 +1959,14 @@
   "en": "Of the 20 hours with enough calls to evaluate, calls made around 1 p.m. had longer wait times than others: a typical wait of 61 minutes. For the other hours, the wait ranged from 14 to 40 minutes.",
   "read": "2026-12-05"
  },
+ "De lo que se cuenta, el código postal tiene en promedio menos de 30 al mes, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.": {
+  "en": "According to the data, the postal code averages fewer than 30 per month, and chance alone can significantly affect such a small number. It's only flagged when chance would place the month so far outside its range less than once in 1,000. Otherwise, the summary shows the total and the usual range, without a label.",
+  "read": "2026-12-06"
+ },
+ "De los 51 códigos postales que se evalúan por sus delitos reportados, 30 incluyen terreno fuera de San Antonio. Cada uno de esos resúmenes lo dice, y su mapa muestra la parte que queda fuera.": {
+  "en": "Of the 51 zip codes evaluated for reported crime, 30 include land outside of San Antonio. Each summary states this, and its map shows the area that is excluded.",
+  "read": "2026-12-05"
+ },
  "De los tres códigos postales marcados, uno estuvo bajo junto con la ciudad.": {
   "en": "Of the three postal codes marked, one was under the city code.",
   "read": "2026-12-05"
@@ -1729,6 +1981,10 @@
  },
  "Delito sexual contra un menor": {
   "en": "Sexual offense against a minor",
+  "read": "2026-12-05"
+ },
+ "Delitos": {
+  "en": "Crimes",
   "read": "2026-12-05"
  },
  "Delitos en octubre": {
@@ -1843,6 +2099,10 @@
   "en": "Crimes reported per day, month by month, from October 2024 to October 2026. In October 2026 there were 4 crimes, above the usual range of 0 to 3.",
   "read": "2026-12-05"
  },
+ "Delitos reportados, agosto de 2026": {
+  "en": "Crimes reported, August 2026",
+  "read": "2026-12-05"
+ },
  "Delitos reportados: demasiado pocos para evaluar": {
   "en": "Reported crimes: too few to assess",
   "read": "2026-12-05"
@@ -1861,6 +2121,10 @@
  },
  "Delitos sexuales sin fuerza": {
   "en": "Sexual offenses without force",
+  "read": "2026-12-05"
+ },
+ "Delitos, no reportes": {
+  "en": "Crimes, not reports",
   "read": "2026-12-05"
  },
  "Demasiado pocas": {
@@ -1883,6 +2147,10 @@
   "en": "Within its usual range",
   "read": "2026-12-05"
  },
+ "Dentro de su rango habitual: Entre esos dos números. La mayoría de los meses quedan ahí.": {
+  "en": "Within its usual range: Between those two numbers. Most months it falls within that range.",
+  "read": "2026-12-05"
+ },
  "Depredador en internet": {
   "en": "Internet predator",
   "read": "2026-12-05"
@@ -1891,8 +2159,28 @@
   "en": "Embezzlement",
   "read": "2026-12-05"
  },
+ "Después de cada descarga mensual": {
+  "en": "After each monthly download",
+  "read": "2026-12-05"
+ },
+ "Desviación estándar": {
+  "en": "Standard deviation",
+  "read": "2026-12-05"
+ },
  "Detención de tránsito": {
   "en": "Traffic stop",
+  "read": "2026-12-05"
+ },
+ "Dieciséis ciudades más comparten estos códigos postales, y los registros de sus policías no están en los archivos de datos de la ciudad.": {
+  "en": "Sixteen other cities share these postal codes, and their police records are not in the city's data files.",
+  "read": "2026-12-05"
+ },
+ "Direcciones": {
+  "en": "Directions",
+  "read": "2026-12-05"
+ },
+ "Direcciones de las páginas": {
+  "en": "Page addresses",
   "read": "2026-12-05"
  },
  "Disparos hechos o escuchados": {
@@ -1971,6 +2259,10 @@
   "en": "Two of the three marked postal codes were low along with the city.",
   "read": "2026-12-05"
  },
+ "Dos ejemplos de octubre": {
+  "en": "Two examples from October",
+  "read": "2026-12-05"
+ },
  "Dos estuvieron inusualmente altos o bajos: 12 llamadas sobre música a alto volumen, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9, y 14 llamadas sobre vehículo sospechoso, un número inusualmente alto, por segundo mes seguido por encima del rango habitual de 3 a 9.": {
   "en": "Two were unusually high or low: 12 calls about loud music, an unusually high number, for the second month in a row above the usual range of 3 to 9, and 14 calls about suspicious vehicles, an unusually high number, for the second month in a row above the usual range of 3 to 9.",
   "read": "2026-12-05"
@@ -1991,6 +2283,10 @@
   "en": "Two hours is enough time for calls to be evaluated. Calls made around 1 p.m. had a typical wait time of 55 minutes, and those made around 4 p.m., 11 minutes.",
   "read": "2026-12-05"
  },
+ "Dos lecturas cambiaron": {
+  "en": "Two readings changed",
+  "read": "2026-12-05"
+ },
  "Dos meses altos cuentan como inusualmente altos solo cuando los dos están muy fuera del rango.": {
   "en": "Two high months only count as unusually high when both are well outside the range.",
   "read": "2026-12-05"
@@ -2009,6 +2305,10 @@
  },
  "Dos tipos de llamada estuvieron fuera de su rango habitual: 32 llamadas sobre disparos hechos o escuchados, un número inusualmente bajo, por segundo mes seguido por debajo del rango habitual de 48 a 101, y 120 llamadas sobre verificación de bienestar, por encima del rango habitual de 79 a 113.": {
   "en": "Two types of calls were outside their usual range: 32 calls about shots fired or heard, an unusually low number, for the second month in a row below the usual range of 48 to 101, and 120 calls about welfare checks, above the usual range of 79 to 113.",
+  "read": "2026-12-05"
+ },
+ "Dos veredictos cambiaron": {
+  "en": "Two verdicts changed",
   "read": "2026-12-05"
  },
  "Downtown": {
@@ -2067,8 +2367,80 @@
   "en": "The 78216 had 11 calls for assistance from an external agency in October.",
   "read": "2026-12-05"
  },
+ "El archivo SAPD Calls for Service de la ciudad. Una fila es una llamada. Contiene 6.58 millones de llamadas, de enero de 2023 en adelante.": {
+  "en": "The city's SAPD Calls for Service file. One row represents one call. It contains 6.58 million calls, from January 2023 onwards.",
+  "read": "2026-12-05"
+ },
+ "El archivo SAPD Offenses de la ciudad. Una fila es un delito listado en un reporte policial. Contiene 559,843 delitos desde enero de 2023.": {
+  "en": "The city's SAPD Offenses file. A row is a crime listed in a police report. It contains 559,843 crimes as of January 2023.",
+  "read": "2026-12-05"
+ },
+ "El archivo SAPD Offenses de la ciudad. Una fila es un delito listado en un reporte policial. Contiene 559,843 delitos, de enero de 2023 en adelante.": {
+  "en": "The city's SAPD Offenses file. A row is a crime listed in a police report. It contains 559,843 crimes, from January 2023 onward.",
+  "read": "2026-12-05"
+ },
+ "El archivo de la ciudad clasifica cada llamada como de emergencia o no de emergencia. Las llamadas de emergencia son poco frecuentes en un solo código postal, así que reciben una espera típica y un conteo, y nada más detallado. La cifra de la ciudad sale de todas sus llamadas con una espera registrada juntas, no de promediar los códigos postales.": {
+  "en": "The city records each call as either an emergency or a non-emergency. Emergency calls are infrequent within a single ZIP code, so they receive a typical wait time and count, and nothing more detailed. The city's total number of calls with recorded wait times is calculated by combining all of its calls with recorded wait times, not by averaging across ZIP codes.",
+  "read": "2026-12-05"
+ },
+ "El archivo de la ciudad clasifica cada llamada como de emergencia o no de emergencia. Las llamadas de emergencia son poco frecuentes en un solo código postal, así que reciben una espera típica y un conteo, y nada más detallado. La espera típica de la ciudad se calcula con todas las llamadas de la ciudad que tienen una espera registrada, no promediando las de los códigos postales.": {
+  "en": "The city records each call as either an emergency or a non-emergency. Emergency calls are infrequent within a single ZIP code, so they receive a typical wait time and count, and no further details. The city's typical wait time is calculated using all citywide calls with a recorded wait time, not by averaging those across ZIP codes.",
+  "read": "2026-12-05"
+ },
+ "El archivo de la ciudad le da a casi cada llamada uno de tres finales.": {
+  "en": "The city archive gives almost every call one of three endings.",
+  "read": "2026-12-05"
+ },
+ "El comprobante de las llamadas policiales de un código postal": {
+  "en": "Proof of police calls from a postal code",
+  "read": "2026-12-05"
+ },
+ "El comprobante de los delitos reportados de toda la ciudad": {
+  "en": "Proof of reported crimes from across the city",
+  "read": "2026-12-05"
+ },
+ "El comprobante de los delitos reportados de un código postal": {
+  "en": "Proof of reported crimes from a postal code",
+  "read": "2026-12-05"
+ },
+ "El comprobante de un tipo de llamada en un código postal": {
+  "en": "Proof of a type of call in a postal code",
+  "read": "2026-12-05"
+ },
  "El comprobante dice: El código postal 78240 tuvo 247 delitos reportados en octubre. Su rango habitual es de 269 a 334.": {
   "en": "The receipt states: Zip code 78240 had 247 reported crimes in October. Its usual range is 269 to 334.",
+  "read": "2026-12-05"
+ },
+ "El comprobante sobre las llamadas policiales de un código postal": {
+  "en": "Proof of police calls from a postal code",
+  "read": "2026-12-05"
+ },
+ "El comprobante sobre los delitos reportados de un código postal": {
+  "en": "Proof of reported crimes for a postal code",
+  "read": "2026-12-05"
+ },
+ "El comprobante sobre un tipo de llamada en un código postal": {
+  "en": "Proof of a type of call in a postal code",
+  "read": "2026-12-05"
+ },
+ "El comprobante, para las llamadas policiales de un código postal": {
+  "en": "The receipt, for police calls from a postal code",
+  "read": "2026-12-06"
+ },
+ "El comprobante, para los delitos reportados de toda la ciudad": {
+  "en": "The receipt, for reported crimes from all over the city",
+  "read": "2026-12-06"
+ },
+ "El comprobante, para los delitos reportados de un código postal": {
+  "en": "The receipt, for reported crimes from a postal code",
+  "read": "2026-12-06"
+ },
+ "El comprobante, para un tipo de llamada en un código postal": {
+  "en": "The receipt, for a type of call in a postal code",
+  "read": "2026-12-06"
+ },
+ "El código": {
+  "en": "The code",
   "read": "2026-12-05"
  },
  "El código postal 78213 aparece en negro donde está dentro de San Antonio, alrededor del 70% de su área. La parte rayada es Castle Hills y Balcones Heights, que tienen su propia policía. Lo que pasa allí no entra en el conteo de esta página. El recuadro muestra toda la ciudad.": {
@@ -2759,6 +3131,26 @@
   "en": "Zip code 78240 had 247 reported crimes in October. Its usual range is 269 to 334.",
   "read": "2026-12-05"
  },
+ "El código postal es la única ubicación en los archivos de datos de la ciudad. En este sitio no hay direcciones, ni nada sobre ninguna persona. Alrededor de 3 de cada 100 llamadas no indican un código postal, y solo entran en el total de la ciudad.": {
+  "en": "The postal code is the only location in the city's data files. There are no addresses or personal information on this site. About 3 out of every 100 calls don't include a postal code and are simply included in the city total.",
+  "read": "2026-12-05"
+ },
+ "El código postal tiene en promedio menos de 30 al mes de lo que se cuenta, así que el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.": {
+  "en": "The postal code averages fewer than 30 cases per month, so chance alone significantly impacts such a small number. It's only flagged when chance would place the month so far outside its range less than once in 1,000. Otherwise, the summary displays the total and the usual range, without a label.",
+  "read": "2026-12-06"
+ },
+ "El código postal tiene en promedio menos de 30 al mes de lo que se cuenta, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes así de lejos menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.": {
+  "en": "The postal code averages fewer than 30 cases per month, and chance alone significantly impacts such a small number. It's only flagged when chance would place the month less than once in 1,000. Otherwise, the summary displays the total and the typical range, without a label.",
+  "read": "2026-12-05"
+ },
+ "El código postal tiene en promedio menos de 30 al mes de lo que se cuenta, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.": {
+  "en": "The postal code averages fewer than 30 cases per month than are counted, and chance alone significantly impacts such a small number. It is only flagged when chance would place the month so far outside its range less than once in 1,000. Otherwise, the summary displays the total and the usual range, without a label.",
+  "read": "2026-12-05"
+ },
+ "El código postal tiene en promedio menos de 30 al mes de lo que se cuenta. El azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.": {
+  "en": "The postal code averages fewer than 30 cases per month than are counted. Chance alone can significantly affect such a small number. It is only flagged when chance would place the month so far outside its range less than 1 in 1,000 times. Otherwise, the summary shows the total and the usual range, without a label.",
+  "read": "2026-12-06"
+ },
  "El fraude estuvo por encima de su rango habitual en octubre.": {
   "en": "Fraud was above its usual range in October.",
   "read": "2026-12-05"
@@ -2843,8 +3235,16 @@
   "en": "The month in five sentences",
   "read": "2026-12-05"
  },
+ "El mes más nuevo": {
+  "en": "The newest month",
+  "read": "2026-12-05"
+ },
  "El más alejado de su rango entre los demás: 12 llamadas sobre música a alto volumen, por encima del rango habitual de 3 a 9.": {
   "en": "The furthest from its range among the others: 12 calls over loud music, above the usual range of 3 to 9.",
+  "read": "2026-12-05"
+ },
+ "El más bajo y el más alto de los 12 meses anteriores al mes pasado. Este mes y el mes pasado se miden los dos frente a ese rango.": {
+  "en": "The lowest and highest values from the 12 months prior to last month. This month and last month are measured against that range.",
   "read": "2026-12-05"
  },
  "El número de delitos reportados fue inusualmente alto.": {
@@ -2875,12 +3275,28 @@
   "en": "The October number for each postal code, its usual range, and its result are all in one list.",
   "read": "2026-12-05"
  },
+ "El primer mes es febrero de 2024 y el más nuevo es octubre de 2026.": {
+  "en": "The first month is February 2024 and the newest is October 2026.",
+  "read": "2026-12-05"
+ },
+ "El rango habitual de un código postal va del número más bajo al más alto de su propio año anterior. Un código postal es inusualmente alto o inusualmente bajo cuando está fuera de ese rango dos meses seguidos, por un margen amplio las dos veces. Un solo mes fuera se llama por encima o por debajo de su rango habitual y no se marca, porque alrededor de ocho códigos postales quedan ahí cada mes por azar. La página de métodos tiene la regla exacta.": {
+  "en": "The usual range for a postal code is from the lowest to the highest number of its own previous year. A postal code is unusually high or unusually low when it falls outside that range for two consecutive months, by a wide margin both times. A single month outside the range is called above or below its usual range and is not marked, because around eight postal codes fall into that range each month by chance. The methods page has the exact rule.",
+  "read": "2026-12-05"
+ },
  "El recuadro muestra toda la ciudad.": {
   "en": "The box shows the entire city.",
   "read": "2026-12-05"
  },
+ "El resumen de un código postal en un mes": {
+  "en": "A one-month summary of a postal code",
+  "read": "2026-12-05"
+ },
  "El resumen del código postal 78216": {
   "en": "Summary of postal code 78216",
+  "read": "2026-12-05"
+ },
+ "El resumen: https://sazips.com/78235/2026-10": {
+  "en": "The summary: https://sazips.com/78235/2026-10",
   "read": "2026-12-05"
  },
  "El soborno estuvo por encima de su rango habitual en octubre.": {
@@ -2893,6 +3309,10 @@
  },
  "El tipo de llamada con más probabilidad de terminar en un reporte escrito fue hurto en tienda, con un 88%. El de menos probabilidad fue alarma antirrobo, con un 3%. De todas las llamadas, un 29% terminó así.": {
   "en": "The type of call most likely to result in a written report was shoplifting, at 88%. The least likely was burglar alarms, at 3%. Of all calls, 29% ended in a written report.",
+  "read": "2026-12-05"
+ },
+ "El total de la ciudad se prueba con la misma regla antes que cualquier código postal. Si la ciudad está fuera de su rango habitual, la portada lo dice una vez. Eso no cambia qué códigos postales quedan marcados.": {
+  "en": "The city total is checked using the same rule before any postal code. If the city is outside its usual range, the cover page indicates this once. This does not change which postal codes are flagged.",
   "read": "2026-12-05"
  },
  "El vandalismo estuvo por debajo de su rango habitual en octubre.": {
@@ -2919,6 +3339,10 @@
   "en": "Vandalism was also above its usual range in September.",
   "read": "2026-12-05"
  },
+ "El único cambio, como archivo de datos": {
+  "en": "The only change, as a data file",
+  "read": "2026-12-05"
+ },
  "El único código postal marcado estuvo alto junto con la ciudad.": {
   "en": "The only marked postal code was high along with the city.",
   "read": "2026-12-05"
@@ -2943,6 +3367,14 @@
   "en": "Choose a postal code to see your full summary.",
   "read": "2026-12-05"
  },
+ "En abril hubo 10.6 delitos por día, por encima del rango habitual de 8.0 a 9.8 y más allá de la línea de marca de 9.9. En marzo hubo 9.6, dentro del rango. Eso es un mes, no dos, así que no queda marcado.": {
+  "en": "In April there were 10.6 crimes per day, above the usual range of 8.0 to 9.8 and beyond the 9.9 mark. In March there were 9.6, within the range. That's one month, not two, so it's not marked.",
+  "read": "2026-12-05"
+ },
+ "En abril hubo 10.6 delitos por día, por encima del rango habitual de 8.0 a 9.8 y también por encima de 9.9, el límite para quedar marcado. En marzo hubo 9.6, dentro del rango. Eso es un mes, no dos, así que no queda marcado.": {
+  "en": "In April there were 10.6 crimes per day, above the usual range of 8.0 to 9.8 and also above 9.9, the threshold for triggering a flag. In March there were 9.6, within the range. That's one month, not two, so it doesn't trigger a flag.",
+  "read": "2026-12-06"
+ },
  "En agosto del año pasado hubo el mismo número.": {
   "en": "There was the same number in August of last year.",
   "read": "2026-12-05"
@@ -2953,6 +3385,14 @@
  },
  "En el código postal 78216 están el aeropuerto y un centro comercial grande, así que sus números reflejan tanto a visitantes como a residentes.": {
   "en": "The 78216 zip code includes the airport and a large shopping center, so its numbers reflect both visitors and residents.",
+  "read": "2026-12-05"
+ },
+ "En el código postal, lo que se cuenta promedia menos de 30 al mes, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.": {
+  "en": "In the postal code system, the count averages less than 30 per month, and chance alone significantly impacts such a small number. It is only flagged when chance would place the month so far from its range less than 1 in 1,000 times. Otherwise, the summary displays the total and the usual range, without a label.",
+  "read": "2026-12-06"
+ },
+ "En esta página": {
+  "en": "On this page",
   "read": "2026-12-05"
  },
  "En octubre del año pasado": {
@@ -2982,6 +3422,14 @@
  "En octubre hubo 1,234 llamadas policiales.": {
   "en": "In October there were 1,234 police calls.",
   "read": "2026-12-05"
+ },
+ "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y más allá de la línea de marca de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.": {
+  "en": "In October there were 10.0 crimes per day, below the usual range of 10.5 to 13.6 and above the 10.6 mark. In September there were 11.2, within the range. That's one month, not two, so it's not marked.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y también por debajo de 10.6, el límite para quedar marcado. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.": {
+  "en": "In October there were 10.0 crimes per day, below the usual range of 10.5 to 13.6 and also below 10.6, the threshold for triggering a flag. In September there were 11.2, within the range. That's one month, not two, so it doesn't trigger a flag.",
+  "read": "2026-12-06"
  },
  "En octubre hubo 120 delitos de agresión.": {
   "en": "In October there were 120 assault crimes.",
@@ -3030,6 +3478,22 @@
  "En octubre hubo 45 delitos de robo con allanamiento.": {
   "en": "In October there were 45 robbery crimes involving breaking and entering.",
   "read": "2026-12-05"
+ },
+ "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marca de 7.9.": {
+  "en": "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the benchmark line of 7.9.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9.": {
+  "en": "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the target line of 7.9.",
+  "read": "2026-12-05"
+ },
+ "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para marcar.": {
+  "en": "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for setting a rate.",
+  "read": "2026-12-06"
+ },
+ "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado.": {
+  "en": "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for being flagged.",
+  "read": "2026-12-06"
  },
  "En septiembre del año pasado hubo 8, y un reporte más se leería como un salto del 13%.": {
   "en": "In September of last year there were 8, and one more report would read as a jump of 13%.",
@@ -3115,6 +3579,10 @@
   "en": "Citywide, October 2026: How we know | SA Zips",
   "read": "2026-12-05"
  },
+ "En una dirección, {month} es un año y un mes, como 2026-10 para octubre de 2026. {zip} son los cinco dígitos de un código postal. {kind} es el nombre que la ciudad da a un tipo de llamada, en minúsculas y con guiones.": {
+  "en": "In an address, {month} is a year and a month, such as 2026-10 for October 2026. {zip} is the five digits of a postal code. {kind} is the city's name for a type of call, in lowercase and with hyphens.",
+  "read": "2026-12-05"
+ },
  "Enero, por año": {
   "en": "January, per year",
   "read": "2026-12-05"
@@ -3127,12 +3595,28 @@
   "en": "English",
   "read": "2026-12-05"
  },
+ "Entre esos dos números. La mayoría de los meses quedan ahí.": {
+  "en": "Between those two numbers. Most months fall within that range.",
+  "read": "2026-12-05"
+ },
  "Es posible que la dirección esté mal escrita, o que sea de un código postal o de un mes para el que SA Zips no tiene página.": {
   "en": "The address may be misspelled, or it may be from a postal code or month for which SA Zips does not have a page.",
   "read": "2026-12-05"
  },
+ "Es un proyecto no comercial de Chris Zoller, hecho con datos que la ciudad publica.": {
+  "en": "It is a non-commercial project by Chris Zoller, made with data published by the city.",
+  "read": "2026-12-05"
+ },
+ "Es un proyecto personal, hecho en su tiempo libre.": {
+  "en": "It's a personal project, done in his free time.",
+  "read": "2026-12-05"
+ },
  "Es una razón para mirar más de cerca, no un veredicto. Los códigos postales pequeños pueden dar un salto con unos pocos reportes.": {
   "en": "It's a reason to look more closely, not a verdict. Small postal codes can jump with just a few reports.",
+  "read": "2026-12-05"
+ },
+ "Escriba a contact@sazips.com.": {
+  "en": "Write to contact@sazips.com.",
   "read": "2026-12-05"
  },
  "Eso está dentro del rango habitual de este código postal, de 1 a 9, pero números tan pequeños varían demasiado para evaluar.": {
@@ -3177,6 +3661,10 @@
  },
  "Esperas en los últimos 12 meses, llamadas que no son de emergencia: la mitad en 17 minutos o menos, 3 de cada 4 en 31 o menos, 9 de cada 10 en 68 o menos, de 2,310 llamadas con una espera registrada.": {
   "en": "Waiting times in the last 12 months, non-emergency calls: half in 17 minutes or less, 3 out of 4 in 31 or less, 9 out of 10 in 68 or less, out of 2,310 calls with a recorded wait.",
+  "read": "2026-12-05"
+ },
+ "Esta página: https://sazips.com/methods": {
+  "en": "This page: https://sazips.com/methods",
   "read": "2026-12-05"
  },
  "Estas cifras muestran qué cambió. No pueden decir por qué. Aquí está adónde llevar la pregunta.": {
@@ -3331,8 +3819,16 @@
   "en": "These callers average fewer than 30 calls per month here. Such a small number is only flagged when its change is more than can be explained by chance. They receive a typical number and range, and no label.",
   "read": "2026-12-05"
  },
+ "Estos son solo registros de la policía de San Antonio.": {
+  "en": "These are just records from the San Antonio police.",
+  "read": "2026-12-05"
+ },
  "Estos tipos de llamada promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta.": {
   "en": "These types of calls average fewer than 30 calls per month here. Such a small number is only noted when its change is more than can be explained by chance. For each type, the number of calls and the usual range are given, without a label.",
+  "read": "2026-12-05"
+ },
+ "Estos totales difieren de los conteos oficiales que la policía de San Antonio envía al FBI.": {
+  "en": "These totals differ from the official counts that the San Antonio police send to the FBI.",
   "read": "2026-12-05"
  },
  "Extorsión o chantaje": {
@@ -3367,6 +3863,18 @@
   "en": "Fountain",
   "read": "2026-12-05"
  },
+ "Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de los Estados Unidos.": {
+  "en": "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: United States Census Bureau.",
+  "read": "2026-12-05"
+ },
+ "Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. Formas del mapa: Oficina del Censo de los Estados Unidos. Independiente, sin afiliación con la Ciudad de San Antonio.": {
+  "en": "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: United States Census Bureau. Independent, no affiliation with the City of San Antonio.",
+  "read": "2026-12-05"
+ },
+ "Fuente: SAPD Calls for Service y SAPD Offenses, Open Data SA, CC BY. Independiente, sin afiliación con la Ciudad de San Antonio.": {
+  "en": "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Independent, no affiliation with the City of San Antonio.",
+  "read": "2026-12-05"
+ },
  "Fuente: SAPD Offenses, Open Data SA, CC BY.": {
   "en": "Source: SAPD Offenses, Open Data SA, CC BY.",
   "read": "2026-12-05"
@@ -3395,6 +3903,14 @@
   "en": "Outside of their usual range: Fight 12 (usual 3 to 9, above their usual range); Wellness Check 120 (usual 79 to 113, above their usual range).",
   "read": "2026-12-05"
  },
+ "Fuera del rango este mes y el mes pasado, del mismo lado, y al menos a dos desviaciones estándar del promedio de 12 meses las dos veces.": {
+  "en": "Out of range this month and last month, on the same side, and at least two standard deviations from the 12-month average both times.",
+  "read": "2026-12-05"
+ },
+ "Fuera del rango este mes, pero no por un margen amplio dos meses seguidos. No está marcado. Alrededor de 8 de 51 códigos postales quedan aquí cada mes por azar.": {
+  "en": "Out of range this month, but not by a wide margin two months in a row. It's not marked. Around 8 out of 51 postal codes fall into this range each month by chance.",
+  "read": "2026-12-05"
+ },
  "Grafiti en curso": {
   "en": "Graffiti in progress",
   "read": "2026-12-05"
@@ -3411,8 +3927,16 @@
   "en": "The numbers go so far: The entire zip code is within San Antonio.",
   "read": "2026-12-05"
  },
+ "Historial de correcciones": {
+  "en": "Correction history",
+  "read": "2026-12-05"
+ },
  "Homicidio": {
   "en": "Homicide",
+  "read": "2026-12-05"
+ },
+ "Hospitales y subestaciones": {
+  "en": "Hospitals and substations",
   "read": "2026-12-05"
  },
  "Hurto": {
@@ -3441,6 +3965,10 @@
  },
  "Hurto en tienda en curso": {
   "en": "Shoplifting in progress",
+  "read": "2026-12-05"
+ },
+ "Hurto | Larceny/Theft Offenses": {
+  "en": "Theft | Larceny/Theft Offenses",
   "read": "2026-12-05"
  },
  "Hurto: 82 en los últimos 12 meses, 25 el año anterior.": {
@@ -3493,6 +4021,10 @@
  },
  "Incumplimiento del régimen de visitas": {
   "en": "Non-compliance with the visitation schedule",
+  "read": "2026-12-05"
+ },
+ "Independiente": {
+  "en": "Independent",
   "read": "2026-12-05"
  },
  "Independiente, sin afiliación con la Ciudad de San Antonio.": {
@@ -3627,6 +4159,18 @@
   "en": "The city address search tells you who the city council member is and what the residents' association is for an address.",
   "read": "2026-12-05"
  },
+ "La ciudad": {
+  "en": "The city",
+  "read": "2026-12-05"
+ },
+ "La ciudad agrega cada mes después de que termina. SA Zips descarga entonces los dos archivos y guarda una copia fechada de cada descarga, así que cualquier cifra pasada se puede reconstruir.": {
+  "en": "The city adds each month after it ends. SA Zips then downloads both files and saves a dated copy of each download, so any past figures can be reconstructed.",
+  "read": "2026-12-05"
+ },
+ "La ciudad cambió sus registros después de que SA Zips los publicó.": {
+  "en": "The city changed its records after SA Zips published them.",
+  "read": "2026-12-05"
+ },
  "La ciudad muestra sus registros tal como están hoy. Esta página hizo su conteo con los registros tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos.": {
   "en": "The city displays its records as they stand today. This page compiled its count using records as they stood on November 25, 2026, so the two numbers may differ.",
   "read": "2026-12-05"
@@ -3635,8 +4179,36 @@
   "en": "The city displays its records as they stand today. This page shows them as they stood on November 25, 2026, so the two numbers may differ.",
   "read": "2026-12-05"
  },
+ "La ciudad permite reutilizarlos con atribución.": {
+  "en": "The city allows them to be reused with attribution.",
+  "read": "2026-12-05"
+ },
+ "La ciudad puede cambiar cualquier mes en cualquier momento. Cuando cambia una cifra ya publicada aquí, el cambio va al historial de correcciones.": {
+  "en": "The city can change any month at any time. When a figure already published here changes, the change is added to the corrections history.",
+  "read": "2026-12-05"
+ },
+ "La ciudad va primero": {
+  "en": "The city comes first",
+  "read": "2026-12-05"
+ },
  "La crueldad contra animales estuvo por encima de su rango habitual en octubre.": {
   "en": "Animal cruelty was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La descarga de diciembre coincide con todas las cifras publicadas aquí.": {
+  "en": "The December download matches all the figures published here.",
+  "read": "2026-12-05"
+ },
+ "La descarga de diciembre difiere de 1 cifra publicada aquí, de octubre.": {
+  "en": "The December download differs by 1 figure from October published here.",
+  "read": "2026-12-05"
+ },
+ "La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre.": {
+  "en": "The December download differs from the 12 figures published here, from September and October.",
+  "read": "2026-12-05"
+ },
+ "La descarga de diciembre difiere de 12 cifras publicadas aquí, en cinco meses de junio de 2026 a octubre de 2026.": {
+  "en": "The December download differs from 12 figures published here, in five months from June 2026 to October 2026.",
   "read": "2026-12-05"
  },
  "La espera típica aquí para llamadas que no son de emergencia es alrededor de cuatro minutos más corta que la de la ciudad.": {
@@ -3667,8 +4239,16 @@
   "en": "The typical wait time here for non-emergency calls is the same as in the city.",
   "read": "2026-12-05"
  },
+ "La etiqueta de la ciudad": {
+  "en": "The city label",
+  "read": "2026-12-05"
+ },
  "La extorsión o chantaje estuvo por encima de su rango habitual en octubre.": {
   "en": "Extortion or blackmail was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La extracción de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre.": {
+  "en": "The December extraction differs from the 12 figures published here, from September and October.",
   "read": "2026-12-05"
  },
  "La falsificación estuvo por debajo de su rango habitual en octubre.": {
@@ -3681,6 +4261,18 @@
  },
  "La franja oscura de cada barra es el rango habitual del código postal. El símbolo es octubre.": {
   "en": "The dark band on each bar represents the standard postal code range. The symbol is October.",
+  "read": "2026-12-05"
+ },
+ "La letra pequeña": {
+  "en": "The fine print",
+  "read": "2026-12-05"
+ },
+ "La lista de todos los códigos postales de un mes": {
+  "en": "The list of all postal codes for one month",
+  "read": "2026-12-05"
+ },
+ "La lista de todos los códigos postales de un mes da la dirección del resumen de cada código postal.": {
+  "en": "The list of all postal codes for a month gives the summary address for each postal code.",
   "read": "2026-12-05"
  },
  "La mayor parte de la baja está en los hurtos.": {
@@ -3707,12 +4299,20 @@
   "en": "Most non-emergency calls waited more than an hour.",
   "read": "2026-12-05"
  },
+ "La mediana. La mitad de las llamadas esperó menos, y la mitad esperó más. Los resúmenes también dan la espera por debajo de la cual quedaron 3 de cada 4 llamadas y 9 de cada 10, y la proporción que esperó más de una hora.": {
+  "en": "The median. Half of the calls waited less, and half waited more. The summaries also give the wait time below which 3 out of 4 calls and 9 out of 10 were left, and the proportion that waited more than an hour.",
+  "read": "2026-12-05"
+ },
  "La mitad de las llamadas terminaron sin un reporte escrito.": {
   "en": "Half of the calls ended without a written report.",
   "read": "2026-12-05"
  },
  "La mitad en": {
   "en": "Half in",
+  "read": "2026-12-05"
+ },
+ "La obtención de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre.": {
+  "en": "The December figure differs from the 12 figures published here, from September and October.",
   "read": "2026-12-05"
  },
  "La otra hora tiene menos de 50 llamadas con una espera registrada, demasiado pocas para dar una espera típica.": {
@@ -3739,6 +4339,10 @@
   "en": "San Antonio police recorded a crime here in October.",
   "read": "2026-12-05"
  },
+ "La policía de los campus y fuerzas similares llevan sus propios registros. Esos no están aquí.": {
+  "en": "Campus police and similar forces keep their own records. Those are not here.",
+  "read": "2026-12-05"
+ },
  "La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o un patrullaje frente a un domicilio se registra como una llamada. Se evalúan de la misma manera y se listan aparte.": {
   "en": "The police initiate most of these on their own: a traffic stop or a patrol outside a residence is recorded as a call. They are evaluated in the same way and listed separately.",
   "read": "2026-12-05"
@@ -3759,8 +4363,48 @@
   "en": "Pornography or obscene material was above its usual range in October.",
   "read": "2026-12-05"
  },
+ "La portada de un mes": {
+  "en": "The cover of a month",
+  "read": "2026-12-05"
+ },
+ "La portada toma en cuenta solo los códigos postales que se evalúan por sus delitos reportados, 51 hoy. Cualquier página señala como máximo tres cosas.": {
+  "en": "The front page only considers postal codes evaluated for reported crimes, 51 today. Any page lists a maximum of three things.",
+  "read": "2026-12-05"
+ },
+ "La portada y lo que se señala": {
+  "en": "The cover and what is highlighted",
+  "read": "2026-12-05"
+ },
  "La prostitución estuvo por encima de su rango habitual en octubre.": {
   "en": "Prostitution was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página dirige al lector a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio.": {
+  "en": "The methods page explains each rule, and the city's Police Response Dashboard is based on the same files. To report a bug, use the \"Report a Problem\" link on any voucher. Errors in the site's calculations are corrected and logged, and errors in city data are directed to the city's website. Ideas for making the site more useful are welcome at the address listed on the About page. This site cannot receive crime reports; for those, please contact the San Antonio Police Department.",
+  "read": "2026-12-06"
+ },
+ "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página indica cómo llegar a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio.": {
+  "en": "The methods page explains each rule, and the city's Police Response Dashboard is based on the same files. To report a bug, use the \"Report a Problem\" link on any voucher. Errors in the site's calculations are corrected and logged, and for errors in city data, the page provides directions to the city. Ideas for making the site more useful are welcome at the address listed on the About page. This site cannot receive crime reports; for that, please contact the San Antonio Police Department.",
+  "read": "2026-12-05"
+ },
+ "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra, y para un error en los datos de la ciudad la página remite a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio.": {
+  "en": "The methods page explains each rule, and the city's Police Response Dashboard is based on the same files. To report a bug, use the \"Report a Problem\" link on any voucher. Errors in the site's calculations are corrected and logged, and errors in city data are reported to the city. Ideas for making the site more useful are welcome at the address listed on the About page. This site cannot receive crime reports; for that, please contact the San Antonio Police Department.",
+  "read": "2026-12-05"
+ },
+ "La página de métodos explica cada regla, y el tablero de datos Police Response Dashboard de la ciudad se basa en los mismos archivos. Para reportar un error, use el enlace \"Reportar un problema\" de cualquier comprobante. Un error en los cálculos del sitio se corrige y se registra. Si el error está en los datos de la ciudad, la página dirige al lector a la ciudad. Las ideas para hacer el sitio más útil son bienvenidas en la dirección que aparece en la página Acerca de. Este sitio no puede recibir reportes de delitos, así que para eso hay que comunicarse con la policía de San Antonio.": {
+  "en": "The methods page explains each rule, and the city's Police Response Dashboard is based on the same files. To report a bug, use the \"Report a Problem\" link on any voucher. Errors in the site's calculations are corrected and logged. If the error is in the city's data, the page directs the reader to the city's website. Ideas for making the site more useful are welcome at the address listed on the About page. This site cannot receive crime reports; for that, please contact the San Antonio Police Department.",
+  "read": "2026-12-06"
+ },
+ "La página dirige al lector a la ciudad, que es la que lleva los registros.": {
+  "en": "The page directs the reader to the city, which is the one that keeps the records.",
+  "read": "2026-12-06"
+ },
+ "La página indica cómo llegar a la ciudad, que es la que lleva los registros.": {
+  "en": "The page indicates how to get to the city, which is the one that keeps the records.",
+  "read": "2026-12-05"
+ },
+ "La página remite a la ciudad, que es la que lleva los registros.": {
+  "en": "The page refers to the city, which is the one that keeps the records.",
   "read": "2026-12-05"
  },
  "La regla: el total de la ciudad es inusualmente alto o inusualmente bajo cuando este mes y el mes pasado están los dos fuera de su rango habitual, del mismo lado, y cada uno está al menos a dos desviaciones estándar del promedio de 12 meses. El rango habitual va del mes más bajo al más alto de los 12 meses anteriores al mes pasado, comparados por día. Un tipo de delito que promedia menos de 30 al mes también debe pasar una prueba de azar: un mes cuenta como fuera de su rango solo cuando el azar por sí solo lo pondría así de lejos menos de 1 vez en 1,000.": {
@@ -3795,12 +4439,28 @@
   "en": "The two navy blue bars are September and October.",
   "read": "2026-12-05"
  },
+ "Las entradas no se editan ni se quitan.": {
+  "en": "Entries are not edited or removed.",
+  "read": "2026-12-05"
+ },
+ "Las entradas no se editan ni se quitan. Si una entrada está mal, una entrada nueva la corrige.": {
+  "en": "Entries cannot be edited or deleted. If an entry is incorrect, a new entry corrects it.",
+  "read": "2026-12-05"
+ },
  "Las esperas abarcan el 59% de las llamadas que tienen una llegada registrada. \"Típica\" significa la mediana.": {
   "en": "Waiting accounts for 59% of calls with a recorded arrival. \"Typical\" means the median.",
   "read": "2026-12-05"
  },
  "Las esperas se calculan con el 59% de las llamadas, las que tienen una llegada registrada. \"Típica\" significa la mediana.": {
   "en": "Waiting times are calculated using 59% of calls, those with a recorded arrival. \"Typical\" means the median.",
+  "read": "2026-12-05"
+ },
+ "Las fechas y el primer mes": {
+  "en": "The dates and the first month",
+  "read": "2026-12-05"
+ },
+ "Las ideas para hacer esto más útil son bienvenidas. Hay tres cosas que no se agregarán: rankings de códigos postales, direcciones de calles y mapas de incidentes individuales.": {
+  "en": "Ideas for making this more useful are welcome. There are three things that will not be added: postal code rankings, street addresses, and maps of individual incidents.",
   "read": "2026-12-05"
  },
  "Las infracciones de armas estuvieron por debajo de su rango habitual en octubre.": {
@@ -3817,6 +4477,10 @@
  },
  "Las llamadas hechas alrededor de la 1 p.m. esperaron más que las demás: una espera típica de 55 minutos. En las otras horas fue de 11 a 39.": {
   "en": "Calls made around 1 p.m. had longer wait times than others: a typical wait of 55 minutes. At other times it ranged from 11 to 39 minutes.",
+  "read": "2026-12-05"
+ },
+ "Las llamadas no son delitos": {
+  "en": "The calls are not crimes",
   "read": "2026-12-05"
  },
  "Las llamadas policiales aquí son demasiado pocas para evaluar: 1 en octubre.": {
@@ -3923,12 +4587,32 @@
   "en": "Calls initiated by the police on their own are also included in the count: a traffic stop or a patrol in front of a residence is recorded as a call.",
   "read": "2026-12-05"
  },
+ "Las llamadas sin una llegada registrada, alrededor de 1 de cada 4, no tienen una espera que medir. Las esperas de menos de cuatro segundos, alrededor de 3 de cada 10, son llamadas que inició un oficial, y la ciudad también las deja fuera. Cada resumen dice cuántas llamadas tienen una espera registrada. Las esperas aparecen cuando un código postal tiene 100 llamadas con una espera registrada en los últimos 12 meses, y para una hora del día cuando tiene 50.": {
+  "en": "Calls without a recorded arrival, about 1 in 4, don't have a wait time to measure. Waits of less than four seconds, about 3 in 10, are calls initiated by an officer, and the city also excludes these. Each summary shows how many calls have a recorded wait time. Wait times appear when a ZIP code has 100 calls with a recorded wait time in the last 12 months, and for a specific hour of the day when it has 50.",
+  "read": "2026-12-05"
+ },
  "Las líneas punteadas indican el rango habitual.": {
   "en": "The dotted lines indicate the usual range.",
   "read": "2026-12-05"
  },
+ "Las mismas reglas se aplican a cada código postal, cada mes. Aquí están completas.": {
+  "en": "The same rules apply to every postal code, every month. Here they are in full.",
+  "read": "2026-12-05"
+ },
  "Las otras cuatro horas tienen menos de 50 llamadas con espera registrada cada una, demasiado pocas para dar una espera típica.": {
   "en": "The other four hours each have fewer than 50 recorded calls with waiting time, too few to give a typical waiting time.",
+  "read": "2026-12-05"
+ },
+ "Las palabras después de un código postal nombran la zona de patrullaje de la policía que aparece en la mayoría de sus registros de los últimos 12 meses, y una segunda zona cuando aparece en una quinta parte o más. Los archivos de datos de la ciudad las llaman áreas de servicio, y a la Noroeste la llaman \"Prue\".": {
+  "en": "The words following a ZIP code designate the police patrol zone that appears in most of its records over the past 12 months, and a second zone when it appears in one-fifth or more of them. City data files call these service areas, and the Northwest area is referred to as \"Prue.\"",
+  "read": "2026-12-05"
+ },
+ "Las páginas del sitio": {
+  "en": "The site pages",
+  "read": "2026-12-05"
+ },
+ "Las reglas y el código son públicos, así que cualquiera puede volver a calcular los números.": {
+  "en": "The rules and code are public, so anyone can recalculate the numbers.",
   "read": "2026-12-05"
  },
  "Lectura": {
@@ -3953,6 +4637,10 @@
  },
  "Llamada de emergencia de SAPD": {
   "en": "SAPD Emergency Call",
+  "read": "2026-12-05"
+ },
+ "Llamadas": {
+  "en": "Calls",
   "read": "2026-12-05"
  },
  "Llamadas a la policía de San Antonio que la ciudad clasifica como \"Fight\".": {
@@ -4059,12 +4747,56 @@
   "en": "Non-emergency calls",
   "read": "2026-12-05"
  },
+ "Llamadas que quedan fuera": {
+  "en": "Calls that are left out",
+  "read": "2026-12-05"
+ },
+ "Llamadas que reportan": {
+  "en": "Calls that report",
+  "read": "2026-12-05"
+ },
  "Llamadas, 12 meses": {
   "en": "Calls, 12 months",
   "read": "2026-12-05"
  },
+ "Lo creó porque la ciudad publica sus datos policiales, pero con esos datos es difícil saber qué es normal en el código postal de uno.": {
+  "en": "He created it because the city publishes its police data, but with that data it's hard to know what's normal in one's postal code.",
+  "read": "2026-12-05"
+ },
+ "Lo más nuevo primero. Ninguna cifra publicada cambia sin una línea aquí.": {
+  "en": "Newest first. No published figure changes without a line here.",
+  "read": "2026-12-05"
+ },
+ "Lo más nuevo primero. Ningún número publicado cambia sin una línea aquí.": {
+  "en": "Newest first. No published issue changes without a line here.",
+  "read": "2026-12-05"
+ },
+ "Lo que cambió después de publicarse.": {
+  "en": "What changed after it was published.",
+  "read": "2026-12-05"
+ },
+ "Lo que la gente pregunta sobre SA Zips.": {
+  "en": "What people ask about SA Zips.",
+  "read": "2026-12-05"
+ },
+ "Lo que no se cubre": {
+  "en": "What is not covered",
+  "read": "2026-12-05"
+ },
  "Lo que pasa allí no entra en el conteo de esta página.": {
   "en": "What happens there is not included in this page's count.",
+  "read": "2026-12-05"
+ },
+ "Los 12 meses anteriores a marzo fueron de 1.96 a 2.52 delitos por día, con un promedio de 2.17. Dos desviaciones estándar por encima de ese promedio es 2.49. En marzo hubo 2.55 por día y en abril, 2.77. Los dos están por encima de ese límite, así que el código postal queda marcado.": {
+  "en": "The 12 months prior to March saw between 1.96 and 2.52 crimes per day, with an average of 2.17. Two standard deviations above that average is 2.49. In March there were 2.55 crimes per day, and in April, 2.77. Both are above that threshold, so the postal code is flagged.",
+  "read": "2026-12-06"
+ },
+ "Los 12 meses anteriores a septiembre fueron de 14.3 a 18.8 delitos por día, con un promedio de 16.5. Dos desviaciones estándar por debajo de ese promedio es 14.0. En septiembre hubo 12.9 por día y en octubre, 13.3. Los dos están por debajo de ese límite, así que el código postal queda marcado.": {
+  "en": "The 12 months prior to September saw between 14.3 and 18.8 crimes per day, with an average of 16.5. Two standard deviations below that average is 14.0. In September there were 12.9 crimes per day and in October, 13.3. Both are below that threshold, so the postal code is flagged.",
+  "read": "2026-12-06"
+ },
+ "Los 12 meses anteriores a septiembre fueron de 14.3 a 18.8 delitos por día, con un promedio de 16.5. Dos desviaciones estándar por debajo de ese promedio es 14.0. En septiembre hubo 12.9 por día y en octubre, 13.3. Los dos pasan el límite, así que el código postal queda marcado.": {
+  "en": "The 12 months prior to September saw between 14.3 and 18.8 crimes per day, with an average of 16.5. Two standard deviations below that average is 14.0. In September there were 12.9 crimes per day, and in October, 13.3. Both exceed the threshold, so the postal code is flagged.",
   "read": "2026-12-05"
  },
  "Los 12 meses anteriores, de julio de 2025 a junio de 2026, en llamadas por día": {
@@ -4095,12 +4827,24 @@
   "en": "The 60 smallest types, in total: 412 calls, 9%.",
   "read": "2026-12-05"
  },
+ "Los 67 cambios, como archivo de datos": {
+  "en": "The 67 changes, as a data file",
+  "read": "2026-12-05"
+ },
+ "Los archivos de datos de la ciudad las llaman áreas de servicio.": {
+  "en": "The city's data files call them service areas.",
+  "read": "2026-12-05"
+ },
  "Los cinco códigos postales marcados estuvieron bajos junto con la ciudad.": {
   "en": "The five marked postal codes were low along with the city.",
   "read": "2026-12-05"
  },
  "Los códigos postales pequeños pueden dar un salto con unos pocos reportes.": {
   "en": "Small postal codes can jump with just a few reports.",
+  "read": "2026-12-05"
+ },
+ "Los datos": {
+  "en": "The data",
   "read": "2026-12-05"
  },
  "Los delitos de agresión estuvieron por encima de su rango habitual en octubre.": {
@@ -4157,6 +4901,10 @@
  },
  "Los delitos reportados fueron normales: 84 delitos, dentro del rango habitual de 80 a 122 y un 9% menos que en octubre del año pasado, frente a un 9% en toda la ciudad.": {
   "en": "The reported crimes were normal: 84 crimes, within the usual range of 80 to 122 and 9% less than in October of last year, compared to 9% across the city.",
+  "read": "2026-12-05"
+ },
+ "Los delitos reportados y las llamadas se evalúan cada uno por separado, y también cada tipo de delito o de llamada.": {
+  "en": "Reported crimes and calls are evaluated separately, as well as each type of crime or call.",
   "read": "2026-12-05"
  },
  "Los delitos sexuales con fuerza estuvieron por encima de su rango habitual en octubre.": {
@@ -4237,6 +4985,14 @@
  },
  "Los juegos de azar estuvieron por encima de su rango habitual en octubre.": {
   "en": "Gambling was above its usual range in October.",
+  "read": "2026-12-05"
+ },
+ "Los meses recientes cambian": {
+  "en": "Recent months have changed",
+  "read": "2026-12-05"
+ },
+ "Los meses recientes pueden cambiar": {
+  "en": "Recent months may change",
   "read": "2026-12-05"
  },
  "Los meses se comparan por día, porque unos son más largos que otros.": {
@@ -4323,6 +5079,10 @@
   "en": "Records for zip code 78758 are mostly in the South patrol zone. SAFFE officers in that zone are police officers assigned to specific streets and neighborhoods. A city address search shows who the council member is and what the neighborhood association is for a given address.",
   "read": "2026-12-05"
  },
+ "Los resúmenes usan palabras sencillas en lugar de las etiquetas de la ciudad.": {
+  "en": "The summaries use simple words instead of city labels.",
+  "read": "2026-12-05"
+ },
  "Los robos con allanamiento estuvieron por encima de su rango habitual en octubre.": {
   "en": "Burglaries were above their usual range in October.",
   "read": "2026-12-05"
@@ -4358,6 +5118,26 @@
  "Los tres tipos también estuvieron por encima de su rango habitual en septiembre.": {
   "en": "All three types were also above their usual range in September.",
   "read": "2026-12-05"
+ },
+ "Límite para marcar, 9.9": {
+  "en": "Limit for scoring, 9.9",
+  "read": "2026-12-05"
+ },
+ "Límite para quedar marcado, 9.9": {
+  "en": "Limit to get marked, 9.9",
+  "read": "2026-12-06"
+ },
+ "Límites conocidos": {
+  "en": "Known limits",
+  "read": "2026-12-05"
+ },
+ "Línea de marca, 9.9": {
+  "en": "Brand line, 9.9",
+  "read": "2026-12-05"
+ },
+ "Línea para marcar, 9.9": {
+  "en": "Dial line, 9.9",
+  "read": "2026-12-06"
  },
  "Mapa de los códigos postales de San Antonio.": {
   "en": "Map of San Antonio postal codes.",
@@ -4455,6 +5235,18 @@
   "en": "Show the 61 types",
   "read": "2026-12-05"
  },
+ "Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar.": {
+  "en": "Many calls are hang-ups, alarms, or well-being checks.",
+  "read": "2026-12-05"
+ },
+ "Muchos reportes se toman en hospitales y subestaciones de policía. Un código postal donde hay un hospital o una subestación puede mostrar reportes de cosas que pasaron en otro lugar.": {
+  "en": "Many reports are filed at hospitals and police substations. A postal code that includes a hospital or substation may show reports of events that occurred elsewhere.",
+  "read": "2026-12-05"
+ },
+ "Muchos reportes se toman en hospitales y subestaciones de policía. Un código postal que tiene uno puede mostrar reportes de cosas que pasaron en otro lugar.": {
+  "en": "Many reports are filed at hospitals and police substations. A postal code you have can show reports of things that happened elsewhere.",
+  "read": "2026-12-05"
+ },
  "Muerte": {
   "en": "Death",
   "read": "2026-12-05"
@@ -4483,8 +5275,28 @@
   "en": "Methods",
   "read": "2026-12-05"
  },
+ "Métodos | SA Zips": {
+  "en": "Methods | SA Zips",
+  "read": "2026-12-05"
+ },
  "Música a alto volumen": {
   "en": "Loud music",
+  "read": "2026-12-05"
+ },
+ "NOR": {
+  "en": "NOR",
+  "read": "2026-12-05"
+ },
+ "NOR es la etiqueta de la ciudad para No Official Report, sin reporte oficial. El oficial no escribió un reporte y cerró la llamada con un código corto.": {
+  "en": "NOR is the city's label for No Official Report. The officer did not write a report and closed the call with a short code.",
+  "read": "2026-12-05"
+ },
+ "Nada se borra": {
+  "en": "Nothing is erased",
+  "read": "2026-12-05"
+ },
+ "Ninguna cifra publicada cambió": {
+  "en": "No published figures changed.",
   "read": "2026-12-05"
  },
  "Ninguna hora del día tiene las 50 llamadas con espera registrada que se necesitan para dar una espera típica.": {
@@ -4547,12 +5359,20 @@
   "en": "Child locked in a vehicle",
   "read": "2026-12-05"
  },
+ "No comercial": {
+  "en": "Non-commercial",
+  "read": "2026-12-05"
+ },
  "No de emergencia, típica": {
   "en": "Not an emergency, typical",
   "read": "2026-12-05"
  },
  "No encontrada": {
   "en": "Not found",
+  "read": "2026-12-05"
+ },
+ "No es un ranking": {
+  "en": "It's not a ranking",
   "read": "2026-12-05"
  },
  "No es una condena, y los totales difieren de los conteos oficiales del FBI.": {
@@ -4569,6 +5389,18 @@
  },
  "No marcado": {
   "en": "Not marked",
+  "read": "2026-12-05"
+ },
+ "No son los totales del FBI": {
+  "en": "These are not the FBI totals.",
+  "read": "2026-12-05"
+ },
+ "No. SA Zips es independiente y no tiene afiliación con la Ciudad de San Antonio ni con el Departamento de Policía de San Antonio. Es un proyecto no comercial de Chris Zoller, hecho con datos que la ciudad publica.": {
+  "en": "No. SA Zips is independent and has no affiliation with the City of San Antonio or the San Antonio Police Department. It is a non-commercial project by Chris Zoller, created using data published by the city.",
+  "read": "2026-12-05"
+ },
+ "Nombres sencillos": {
+  "en": "Simple names",
   "read": "2026-12-05"
  },
  "Normal": {
@@ -4615,6 +5447,22 @@
   "en": "United States Census Bureau",
   "read": "2026-12-05"
  },
+ "Open Data SA": {
+  "en": "Open Data SA",
+  "read": "2026-12-05"
+ },
+ "Otras ciudades": {
+  "en": "Other cities",
+  "read": "2026-12-05"
+ },
+ "Otras policías dentro de la ciudad": {
+  "en": "Other police forces within the city",
+  "read": "2026-12-05"
+ },
+ "Otros conteos": {
+  "en": "Other counts",
+  "read": "2026-12-05"
+ },
  "Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta.": {
   "en": "For each one, the number of calls and the usual range are given, without a label.",
   "read": "2026-12-05"
@@ -4637,6 +5485,14 @@
  },
  "Parada de tránsito": {
   "en": "Transit stop",
+  "read": "2026-12-05"
+ },
+ "Parte del código postal 78216 es terreno fuera de toda ciudad, que la policía de San Antonio no cubre.": {
+  "en": "Part of zip code 78216 is land outside of any city, which the San Antonio police do not cover.",
+  "read": "2026-12-05"
+ },
+ "Parte del código postal 78216 es terreno que no pertenece a ninguna ciudad, que la policía de San Antonio no cubre.": {
+  "en": "Part of zip code 78216 is land that does not belong to any city, which the San Antonio police do not cover.",
   "read": "2026-12-05"
  },
  "Paso de patrulla": {
@@ -4715,6 +5571,10 @@
   "en": "Proactive anti-crime plan",
   "read": "2026-12-05"
  },
+ "Police Response Dashboard": {
+  "en": "Police Response Dashboard",
+  "read": "2026-12-05"
+ },
  "Por debajo de su rango habitual": {
   "en": "Below its usual range",
   "read": "2026-12-05"
@@ -4747,12 +5607,20 @@
   "en": "Above its usual range of 310 to 398.",
   "read": "2026-12-05"
  },
+ "Por encima o por debajo de su rango habitual": {
+  "en": "Above or below its usual range",
+  "read": "2026-12-05"
+ },
  "Por eso aquí los delitos se señalan solo cuando un cambio es más de lo que el azar podría explicar.": {
   "en": "That's why crimes are only reported here when a change is more than chance could explain.",
   "read": "2026-12-05"
  },
  "Por eso esta página señala un cambio en los delitos de aquí solo cuando es más de lo que el azar podría explicar.": {
   "en": "That's why this page only points to a change in crime here when it's more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "Por qué dos meses": {
+  "en": "Why two months?",
   "read": "2026-12-05"
  },
  "Por qué llama la gente, y cómo termina": {
@@ -4791,6 +5659,14 @@
   "en": "Questions",
   "read": "2026-12-05"
  },
+ "Preguntas y respuestas": {
+  "en": "Questions and answers",
+  "read": "2026-12-05"
+ },
+ "Preguntas | SA Zips": {
+  "en": "Questions | SA Zips",
+  "read": "2026-12-05"
+ },
  "Promedio de 12 meses": {
   "en": "12-month average",
   "read": "2026-12-05"
@@ -4819,12 +5695,36 @@
   "en": "Prostitution",
   "read": "2026-12-05"
  },
+ "Publicado": {
+  "en": "Published",
+  "read": "2026-12-05"
+ },
+ "Publicado 336, Dentro de su rango habitual, habitual de 290 a 360": {
+  "en": "Published 336, Within its usual range, typically from 290 to 360",
+  "read": "2026-12-05"
+ },
+ "Publicado, Ahora, Antes": {
+  "en": "Published, Now, Before",
+  "read": "2026-12-05"
+ },
  "Página no encontrada | SA Zips": {
   "en": "Page not found | SA Zips",
   "read": "2026-12-05"
  },
  "Página: https://sazips.com/78240/2026-10/offenses": {
   "en": "Page: https://sazips.com/78240/2026-10/offenses",
+  "read": "2026-12-05"
+ },
+ "Quién lo hace": {
+  "en": "Who does it",
+  "read": "2026-12-05"
+ },
+ "Qué entra en el conteo": {
+  "en": "What's included in the count",
+  "read": "2026-12-05"
+ },
+ "Qué es": {
+  "en": "What is",
   "read": "2026-12-05"
  },
  "Qué lo impulsó": {
@@ -4855,8 +5755,16 @@
   "en": "What looks bad:",
   "read": "2026-12-05"
  },
+ "Qué significa NOR": {
+  "en": "What does NOR mean?",
+  "read": "2026-12-05"
+ },
  "Qué tan actual es esto": {
   "en": "How current is this?",
+  "read": "2026-12-05"
+ },
+ "Rango habitual": {
+  "en": "Typical range",
   "read": "2026-12-05"
  },
  "Rango habitual de 135 a 176. Inusualmente bajo en julio. Por debajo de su rango en agosto, pero ya no está marcado.": {
@@ -4899,12 +5807,28 @@
   "en": "Typical range of 80 to 122.",
   "read": "2026-12-05"
  },
+ "Rango habitual, de 8.0 a 9.8": {
+  "en": "Typical range, from 8.0 to 9.8",
+  "read": "2026-12-05"
+ },
+ "Recibe su propia línea, con el número de antes y el de después.": {
+  "en": "It receives its own line, with the number before and the number after.",
+  "read": "2026-12-05"
+ },
  "Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 25 de noviembre de 2026.": {
   "en": "Records up to October 31, 2026, as obtained from the city's data files on November 25, 2026.",
   "read": "2026-12-05"
  },
  "Registros hasta el 31 de octubre de 2026, tal como se obtuvieron de los archivos de datos de la ciudad el 29 de noviembre de 2026.": {
   "en": "Records up to October 31, 2026, as obtained from the city's data files on November 29, 2026.",
+  "read": "2026-12-05"
+ },
+ "Reportado, no demostrado": {
+  "en": "Reported, not proven",
+  "read": "2026-12-05"
+ },
+ "Reportado, no probado": {
+  "en": "Reported, not tested",
   "read": "2026-12-05"
  },
  "Reportar un problema": {
@@ -4927,6 +5851,10 @@
   "en": "Arson Response",
   "read": "2026-12-05"
  },
+ "Respuestas cortas, cada una con un enlace al detalle.": {
+  "en": "Short answers, each with a link to the details.",
+  "read": "2026-12-05"
+ },
  "Resultado": {
   "en": "Result",
   "read": "2026-12-05"
@@ -4941,6 +5869,10 @@
  },
  "Resumen del código postal": {
   "en": "Postal code summary",
+  "read": "2026-12-05"
+ },
+ "Revisión de la ciudad": {
+  "en": "City review",
   "read": "2026-12-05"
  },
  "Robo al interior de un vehículo": {
@@ -4995,6 +5927,34 @@
   "en": "SA Zips",
   "read": "2026-12-05"
  },
+ "SA Zips compara los archivos de datos de la ciudad con su última copia fechada, para cada mes que ha publicado. Cada descarga recibe una entrada que dice cuántas cifras se movieron, con la lista completa en un archivo de datos. Una cifra es el conteo de un código postal en un mes, de delitos reportados o de llamadas.": {
+  "en": "SA Zips compares the city's data files with its latest dated copy for each month it has published. Each download receives an entry indicating how many figures have changed, with the complete list in a data file. A figure represents the count for a zip code in a given month, whether for reported crimes or phone calls.",
+  "read": "2026-12-05"
+ },
+ "SA Zips convierte los datos policiales públicos de San Antonio en un resumen mensual sencillo para cada código postal.": {
+  "en": "SA Zips turns San Antonio's public police data into a simple monthly summary for each zip code.",
+  "read": "2026-12-05"
+ },
+ "SA Zips dice": {
+  "en": "SA Zips says",
+  "read": "2026-12-05"
+ },
+ "SA Zips es obra de Chris Zoller, un desarrollador de software de San Antonio.": {
+  "en": "SA Zips is the work of Chris Zoller, a software developer from San Antonio.",
+  "read": "2026-12-05"
+ },
+ "SA Zips no hace un ranking de códigos postales y nunca dice que uno es seguro o peligroso. Los números dependen de cuánta gente vive, trabaja y visita un código postal, y de cuánta actividad policial hay, así que los códigos postales no se pueden comparar de manera justa unos con otros. Cada código postal se compara solo con su propio pasado.": {
+  "en": "SA Zips does not rank postal codes and never states that one is safe or dangerous. The numbers depend on how many people live, work, and visit a postal code, and how much police activity there is, so postal codes cannot be fairly compared to one another. Each postal code is only compared to its own history.",
+  "read": "2026-12-05"
+ },
+ "SA Zips se equivocó en algo y lo corrigió.": {
+  "en": "SA Zips made a mistake and corrected it.",
+  "read": "2026-12-05"
+ },
+ "SA Zips usa la forma muestral, que divide entre 11.": {
+  "en": "SA Zips uses the sample form, which divides by 11.",
+  "read": "2026-12-05"
+ },
  "SA Zips · Cómo lo sabemos": {
   "en": "SA Zips · How do we know?",
   "read": "2026-12-05"
@@ -5019,8 +5979,72 @@
   "en": "SA Zips · receipt · citywide · October 2026",
   "read": "2026-12-05"
  },
+ "SA Zips · historial de correcciones": {
+  "en": "SA Zips · Correction history",
+  "read": "2026-12-05"
+ },
+ "SA Zips · lista de todos los códigos postales · octubre de 2026": {
+  "en": "SA Zips · List of all postal codes · October 2026",
+  "read": "2026-12-05"
+ },
+ "SA Zips · métodos": {
+  "en": "SA Zips · methods",
+  "read": "2026-12-05"
+ },
+ "SA Zips · portada · octubre de 2026": {
+  "en": "SA Zips · cover · October 2026",
+  "read": "2026-12-05"
+ },
+ "SA Zips · preguntas y respuestas": {
+  "en": "SA Zips · Questions and Answers",
+  "read": "2026-12-05"
+ },
  "SA Zips · resumen del código postal 78216 · octubre de 2026": {
   "en": "SA Zips · Zip Code Summary 78216 · October 2026",
+  "read": "2026-12-05"
+ },
+ "SA Zips, Acerca de, octubre de 2026, https://sazips.com/about.": {
+  "en": "SA Zips, About, October 2026, https://sazips.com/about.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, código postal 78216, delitos reportados, octubre de 2026, https://sazips.com/78216/2026-10/offenses. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, zip code 78216, reported crimes, October 2026, https://sazips.com/78216/2026-10/offenses. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, código postal 78216, llamadas policiales, Pelea, octubre de 2026, https://sazips.com/78216/2026-10/calls/fight. Datos: SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, zip code 78216, police calls, Fight, October 2026, https://sazips.com/78216/2026-10/calls/fight. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, código postal 78216, llamadas policiales, octubre de 2026, https://sazips.com/78216/2026-10/calls. Datos: SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, zip code 78216, police calls, October 2026, https://sazips.com/78216/2026-10/calls. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, código postal 78216, octubre de 2026, https://sazips.com/78216/2026-10. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, zip code 78216, October 2026, https://sazips.com/78216/2026-10. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, historial de correcciones, octubre de 2026, https://sazips.com/corrections. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, correction history, October 2026, https://sazips.com/corrections. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, métodos, octubre de 2026, https://sazips.com/methods. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, Methods, October 2026, https://sazips.com/methods. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, octubre de 2026, https://sazips.com/2026-10. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, October 2026, https://sazips.com/2026-10. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, preguntas y respuestas, octubre de 2026, https://sazips.com/questions. Datos: SAPD Offenses y SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, Questions and Answers, October 2026, https://sazips.com/questions. Data: SAPD Offenses and SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, toda la ciudad, delitos reportados, octubre de 2026, https://sazips.com/2026-10/offenses. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, Citywide, Reported Offenses, October 2026, https://sazips.com/2026-10/offenses. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.",
+  "read": "2026-12-05"
+ },
+ "SA Zips, todos los códigos postales, octubre de 2026, https://sazips.com/2026-10/zips. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY.": {
+  "en": "SA Zips, all zip codes, October 2026, https://sazips.com/2026-10/zips. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY.",
   "read": "2026-12-05"
  },
  "SA Zips. Datos policiales por código postal.": {
@@ -5067,8 +6091,16 @@
   "en": "San Antonio: 10,409 crimes reported in October 2026, below its usual range of 11,022 to 12,093 for the second month in a row",
   "read": "2026-12-05"
  },
+ "Se corrigen, y la corrección queda registrada.": {
+  "en": "They are corrected, and the correction is recorded.",
+  "read": "2026-12-05"
+ },
  "Se listan los tipos que promedian 30 o más al mes aquí. Un tipo más pequeño se lista solo cuando su cambio es más de lo que el azar podría explicar.": {
   "en": "Types that average 30 or more per month are listed here. A smaller type is listed only when its change is more than chance could explain.",
+  "read": "2026-12-05"
+ },
+ "Se toma como terreno del condado y bases militares, que atienden otras agencias. SA Zips no ha revisado cada área.": {
+  "en": "It is taken as county land and military bases, which are served by other agencies. SA Zips has not reviewed every area.",
   "read": "2026-12-05"
  },
  "Secuestro o rapto": {
@@ -5093,6 +6125,34 @@
  },
  "Si la ciudad cambia más adelante una cifra que aparece aquí, el historial de correcciones lo indica.": {
   "en": "If the city later changes a number shown here, the correction history will indicate it.",
+  "read": "2026-12-05"
+ },
+ "Si los cálculos del sitio están mal": {
+  "en": "If the site's calculations are wrong",
+  "read": "2026-12-05"
+ },
+ "Si los datos de la ciudad están mal": {
+  "en": "If the city data is wrong",
+  "read": "2026-12-05"
+ },
+ "Si un número parece estar mal": {
+  "en": "If a number seems to be wrong",
+  "read": "2026-12-05"
+ },
+ "Si usted ve un problema": {
+  "en": "If you see a problem",
+  "read": "2026-12-05"
+ },
+ "Sin afiliación con la Ciudad de San Antonio ni con el Departamento de Policía de San Antonio.": {
+  "en": "No affiliation with the City of San Antonio or the San Antonio Police Department.",
+  "read": "2026-12-05"
+ },
+ "Sin anuncios, nada a la venta, y sin conexión con la ciudad.": {
+  "en": "No ads, nothing for sale, and no connection to the city.",
+  "read": "2026-12-05"
+ },
+ "Sin anuncios, y nada a la venta.": {
+  "en": "No ads, and nothing for sale.",
   "read": "2026-12-05"
  },
  "Sin barra: menos de 50 llamadas con espera registrada": {
@@ -5121,6 +6181,10 @@
  },
  "Sobredosis en curso": {
   "en": "Overdose in progress",
+  "read": "2026-12-05"
+ },
+ "Solo códigos postales": {
+  "en": "Postcodes only",
   "read": "2026-12-05"
  },
  "Solo las llamadas hechas alrededor de la 1 a.m. tienen suficientes llamadas con una espera registrada para evaluar. Tuvieron una espera típica de 55 minutos.": {
@@ -5283,6 +6347,18 @@
   "en": "Both September and October were lower than any of the previous twelve months, and were well below their average.",
   "read": "2026-12-05"
  },
+ "Terreno que no pertenece a ninguna ciudad": {
+  "en": "Land that does not belong to any city",
+  "read": "2026-12-05"
+ },
+ "Tiempos de espera": {
+  "en": "Waiting times",
+  "read": "2026-12-05"
+ },
+ "Tipos de delito, tipos de llamada y tiempos de espera.": {
+  "en": "Types of crime, types of calls, and waiting times.",
+  "read": "2026-12-05"
+ },
  "Tipos de llamada en octubre, cada uno frente a su propio rango habitual.": {
   "en": "Types of calls in October, each compared to its own usual range.",
   "read": "2026-12-05"
@@ -5295,12 +6371,20 @@
   "en": "Shooting in progress",
   "read": "2026-12-05"
  },
+ "Todavía no hay entradas. Nada de lo publicado aquí ha cambiado.": {
+  "en": "There are no entries yet. Nothing posted here has changed.",
+  "read": "2026-12-05"
+ },
  "Todo el código postal está dentro de San Antonio.": {
   "en": "The entire zip code is within San Antonio.",
   "read": "2026-12-05"
  },
  "Todo lo demás": {
   "en": "Everything else",
+  "read": "2026-12-05"
+ },
+ "Todo lo que hay aquí viene de dos archivos que la Ciudad de San Antonio publica en su sitio de datos abiertos.": {
+  "en": "Everything here comes from two files that the City of San Antonio publishes on its open data site.",
   "read": "2026-12-05"
  },
  "Todos los 14 tipos de llamada con suficientes llamadas para evaluar estuvieron dentro de su rango habitual.": {
@@ -5323,6 +6407,14 @@
   "en": "All postal codes, October 2026 | SA Zips",
   "read": "2026-12-05"
  },
+ "Todos los meses": {
+  "en": "Every month",
+  "read": "2026-12-05"
+ },
+ "Todos los meses publicados se vuelven a revisar": {
+  "en": "All published months are reviewed again.",
+  "read": "2026-12-05"
+ },
  "Traslado a otro lugar": {
   "en": "Transfer to another location",
   "read": "2026-12-05"
@@ -5342,6 +6434,14 @@
  "Tres de cada cuatro llamadas terminaron sin un reporte escrito.": {
   "en": "Three out of every four calls ended without a written report.",
   "read": "2026-12-05"
+ },
+ "Tres tipos de entrada": {
+  "en": "Three types of entry",
+  "read": "2026-12-05"
+ },
+ "Umbral para marcar, 9.9": {
+  "en": "Threshold for dialing, 9.9",
+  "read": "2026-12-06"
  },
  "Un 20% más desde 2023.": {
   "en": "20% more since 2023.",
@@ -5367,12 +6467,40 @@
   "en": "A change is reported as a percentage when there were 30 or more crimes in the previous year. With fewer, a few reports would significantly alter the figure, so the number for that year is used.",
   "read": "2026-12-05"
  },
+ "Un cambio se da como porcentaje solo cuando el número anterior fue de 30 o más. Con menos, unos pocos reportes lo moverían mucho, así que en su lugar se da el número anterior. Ese cambio no se compara entonces con el de la ciudad, porque no hay un porcentaje que poner al lado.": {
+  "en": "A change is reported as a percentage only when the previous number was 30 or higher. With a lower number, a few reports would significantly alter the total, so the previous number is used instead. This change is not then compared to the citywide change because there is no percentage to compare it to.",
+  "read": "2026-12-05"
+ },
+ "Un comprobante se escribe solo para una lectura que es inusualmente alta o inusualmente baja. El archivo de datos de un resumen da la dirección de cada comprobante que tiene.": {
+  "en": "A voucher is written only for unusually high or unusually low readings. A summary data file provides the address of each voucher it contains.",
+  "read": "2026-12-05"
+ },
  "Un código postal marcado estuvo fuera de su propio rango habitual dos meses seguidos, por un margen amplio las dos veces.": {
   "en": "A marked postal code was outside its own usual range two months in a row, by a wide margin both times.",
   "read": "2026-12-05"
  },
  "Un código postal se marca solo cuando está muy fuera de su rango dos meses seguidos.": {
   "en": "A postal code is only marked when it is significantly out of its range for two consecutive months.",
+  "read": "2026-12-05"
+ },
+ "Un ejemplo de marzo": {
+  "en": "An example from March",
+  "read": "2026-12-05"
+ },
+ "Un error en los cálculos del sitio se corrige y se registra.": {
+  "en": "An error in the site's calculations is corrected and logged.",
+  "read": "2026-12-05"
+ },
+ "Un mes": {
+  "en": "A month",
+  "read": "2026-12-05"
+ },
+ "Un mes del calendario. Los delitos van por la fecha del reporte, y las llamadas por la fecha de la llamada. Los meses se comparan por día, así que un febrero corto no queda marcado como bajo, y cada resumen muestra el rango habitual para un mes de esa duración.": {
+  "en": "One calendar month. Crimes are listed by the date of the report, and calls by the date of the call. Months are compared by day, so a short February isn't marked as low, and each summary shows the typical range for a month of that length.",
+  "read": "2026-12-05"
+ },
+ "Un mes fuera del rango pasa a menudo por azar. Dos seguidos, rara vez: alrededor de un código postal cada tres meses.": {
+  "en": "One month outside the range often happens by chance. Two in a row, rarely: about one postal code every three months.",
   "read": "2026-12-05"
  },
  "Un mes típico": {
@@ -5391,12 +6519,20 @@
   "en": "A project by Chris Zoller.",
   "read": "2026-12-05"
  },
+ "Un reporte de delito registra un posible delito tal como se escribió por primera vez. No es una condena, y el delito que nadie reporta no entra en el conteo.": {
+  "en": "A crime report records a possible crime as it was first written. It is not a conviction, and crimes that go unreported are not counted.",
+  "read": "2026-12-05"
+ },
  "Un reporte de delito registra un posible delito tal como se escribió por primera vez. No es una condena, y los totales difieren de los conteos oficiales del FBI.": {
   "en": "A crime report records a possible crime as it was first written. It is not a conviction, and the totals differ from official FBI counts.",
   "read": "2026-12-05"
  },
  "Un reporte más se leería como un salto del 13%.": {
   "en": "One more report would read as a 13% jump.",
+  "read": "2026-12-05"
+ },
+ "Un reporte policial puede listar varios delitos. En el conteo de SA Zips entra cada delito, que es como la ciudad hace sus totales.": {
+  "en": "A police report can list multiple offenses. Each offense is entered into the SA Zips count, which is how the city compiles its totals.",
   "read": "2026-12-05"
  },
  "Un solo mes alto no cuenta como inusualmente alto; se necesitan dos seguidos.": {
@@ -5503,12 +6639,48 @@
   "en": "One in three calls ended without a written report.",
   "read": "2026-12-05"
  },
+ "Una espera va desde que el 911 contesta hasta que llega el primer oficial.": {
+  "en": "A wait lasts from when 911 answers until the first officer arrives.",
+  "read": "2026-12-05"
+ },
+ "Una lectura cambió": {
+  "en": "One reading changed",
+  "read": "2026-12-05"
+ },
+ "Una llamada de servicio no es un delito. Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar. Las llamadas y los delitos reportados se mantienen separados en cada página.": {
+  "en": "A service call is not a crime. Many calls are hang-ups, alarms, or welfare checks. Reported calls and crimes are kept separate on each page.",
+  "read": "2026-12-05"
+ },
+ "Una llamada de servicio no es un delito. Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar. Los delitos reportados y las llamadas se mantienen separados en cada página.": {
+  "en": "A service call is not a crime. Many calls are hang-ups, alarms, or welfare checks. Reported crimes and calls are kept separate on each page.",
+  "read": "2026-12-05"
+ },
  "Una llamada es una solicitud de policía, no un delito confirmado.": {
   "en": "A call is a request for police assistance, not a confirmed crime.",
   "read": "2026-12-05"
  },
  "Una llamada típica que no es de emergencia esperó 17 minutos. Una de cada diez esperó más de 68 minutos.": {
   "en": "A typical non-emergency call waited 17 minutes. One in ten waited more than 68 minutes.",
+  "read": "2026-12-05"
+ },
+ "Una medida de cuánto varían los 12 meses. SA Zips usa la forma muestral, que divide entre 11.": {
+  "en": "A measure of how much the 12 months vary. SA Zips uses the sample form, which divides by 11.",
+  "read": "2026-12-05"
+ },
+ "Una mirada independiente a los datos policiales de San Antonio.": {
+  "en": "An independent look at San Antonio police data.",
+  "read": "2026-12-05"
+ },
+ "Una regla de la página de métodos cambió.": {
+  "en": "A rule on the methods page changed.",
+  "read": "2026-12-05"
+ },
+ "Una respuesta puede tardar. Este es el proyecto de una sola persona.": {
+  "en": "A response may take some time. This is a one-person project.",
+  "read": "2026-12-05"
+ },
+ "Una vez al mes, después de que la ciudad agrega el mes que acaba de terminar. Cada página da el día en que se obtuvieron sus registros. La ciudad puede cambiar cualquier mes en cualquier momento, y cuando cambia una cifra que el sitio ha publicado, el historial de correcciones lo registra.": {
+  "en": "Once a month, after the city adds the month that just ended, each page shows the date its records were obtained. The city can change any month at any time, and when it changes a figure the site has published, the correction history records it.",
   "read": "2026-12-05"
  },
  "Uno de los tres códigos postales marcados estuvo alto, junto con la ciudad.": {
@@ -5531,6 +6703,26 @@
   "en": "One was unusually low: 2 calls about loud music, for the second month in a row below the usual range of 3 to 9.",
   "read": "2026-12-05"
  },
+ "Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante dirige al lector a la ciudad, que es la que lleva esos registros.": {
+  "en": "Use the \"Report a Problem\" link on any receipt. If the city records are incorrect, the receipt directs the reader to the city, which maintains those records.",
+  "read": "2026-12-06"
+ },
+ "Use el enlace \"Reportar un problema\" de cualquier comprobante. Si los registros de la ciudad están mal, el comprobante indica cómo llegar a la ciudad, que es la que los lleva.": {
+  "en": "Use the \"Report a Problem\" link on any receipt. If the city records are incorrect, the receipt will tell you how to get to the city, which is where you'll find them.",
+  "read": "2026-12-05"
+ },
+ "Use el enlace \"Reportar un problema\" del comprobante de esa cifra. Ya trae escritos el código postal, el mes y lo que el comprobante dice.": {
+  "en": "Use the \"Report a problem\" link on the receipt for that amount. It already includes the postal code, month, and the information on the receipt.",
+  "read": "2026-12-05"
+ },
+ "Use el enlace \"Reportar un problema\" del comprobante de ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice.": {
+  "en": "Use the \"Report a Problem\" link on that billing receipt. It already includes the postal code, month, and the information on the receipt.",
+  "read": "2026-12-05"
+ },
+ "Use el enlace \"Reportar un problema\" del comprobante donde aparece ese número. Ya trae escritos el código postal, el mes y lo que el comprobante dice.": {
+  "en": "Use the \"Report a problem\" link on the receipt where that number appears. It already includes the postal code, month, and the information on the receipt.",
+  "read": "2026-12-06"
+ },
  "Vandalismo": {
   "en": "Vandalism",
   "read": "2026-12-05"
@@ -5551,6 +6743,10 @@
   "en": "Suspicious vehicle with firearm",
   "read": "2026-12-05"
  },
+ "Ver el comprobante": {
+  "en": "View receipt",
+  "read": "2026-12-05"
+ },
  "Ver el comprobante completo": {
   "en": "View full receipt",
   "read": "2026-12-05"
@@ -5559,8 +6755,28 @@
   "en": "View full receipt",
   "read": "2026-12-05"
  },
+ "Ver el resumen": {
+  "en": "View summary",
+  "read": "2026-12-05"
+ },
  "Ver los 51 códigos postales": {
   "en": "View all 51 postal codes",
+  "read": "2026-12-05"
+ },
+ "Ver un comprobante": {
+  "en": "View a receipt",
+  "read": "2026-12-05"
+ },
+ "Ver un comprobante: 78216": {
+  "en": "View receipt: 78216",
+  "read": "2026-12-05"
+ },
+ "Ver un comprobante: https://sazips.com/78216/2026-10/offenses": {
+  "en": "View proof: https://sazips.com/78216/2026-10/offenses",
+  "read": "2026-12-05"
+ },
+ "Ver un ejemplo: 78239": {
+  "en": "See an example: 78239",
   "read": "2026-12-05"
  },
  "Verificación de bienestar": {
@@ -5601,6 +6817,10 @@
  },
  "Ya no es inusual": {
   "en": "It's no longer unusual",
+  "read": "2026-12-05"
+ },
+ "Zonas de patrullaje": {
+  "en": "Patrol zones",
   "read": "2026-12-05"
  },
  "abr 2026": {
@@ -5647,6 +6867,10 @@
   "en": "altercation",
   "read": "2026-12-05"
  },
+ "anuncios": {
+  "en": "ads",
+  "read": "2026-12-05"
+ },
  "archivo de datos": {
   "en": "data file",
   "read": "2026-12-05"
@@ -5677,6 +6901,10 @@
  },
  "azul marino": {
   "en": "navy blue",
+  "read": "2026-12-05"
+ },
+ "bases militares": {
+  "en": "military bases",
   "read": "2026-12-05"
  },
  "boletín": {
@@ -5763,6 +6991,10 @@
   "en": "zip code",
   "read": "2026-12-05"
  },
+ "cómo terminaron las llamadas": {
+  "en": "how the calls ended",
+  "read": "2026-12-05"
+ },
  "datos abiertos": {
   "en": "open data",
   "read": "2026-12-05"
@@ -5829,6 +7061,14 @@
  },
  "dentro de su rango habitual de 310 a 398": {
   "en": "within its usual range of 310 to 398",
+  "read": "2026-12-05"
+ },
+ "desarrollador de software": {
+  "en": "software developer",
+  "read": "2026-12-05"
+ },
+ "descarga": {
+  "en": "discharge",
   "read": "2026-12-05"
  },
  "desde que comienzan los registros de la ciudad": {
@@ -5919,6 +7159,10 @@
   "en": "on the city site",
   "read": "2026-12-05"
  },
+ "en minúsculas y con guiones": {
+  "en": "in lowercase and with hyphens",
+  "read": "2026-12-05"
+ },
  "en toda la ciudad": {
   "en": "throughout the city",
   "read": "2026-12-05"
@@ -5935,8 +7179,16 @@
   "en": "enter the count",
   "read": "2026-12-05"
  },
+ "entrada": {
+  "en": "entrance",
+  "read": "2026-12-05"
+ },
  "espera": {
   "en": "wait",
+  "read": "2026-12-05"
+ },
+ "esperas": {
+  "en": "you wait",
   "read": "2026-12-05"
  },
  "etiqueta": {
@@ -5945,6 +7197,10 @@
  },
  "evaluación": {
   "en": "assessment",
+  "read": "2026-12-05"
+ },
+ "extracción": {
+  "en": "extraction",
   "read": "2026-12-05"
  },
  "feb 2026": {
@@ -6079,8 +7335,16 @@
   "en": "the city, at the same level",
   "read": "2026-12-05"
  },
+ "la clase que la ciudad da a un tipo de delito": {
+  "en": "the classification that the city gives to a type of crime",
+  "read": "2026-12-05"
+ },
  "la falsificación": {
   "en": "counterfeiting",
+  "read": "2026-12-05"
+ },
+ "la forma muestral": {
+  "en": "the sample form",
   "read": "2026-12-05"
  },
  "la lista de todos los códigos postales": {
@@ -6093,6 +7357,10 @@
  },
  "la policía de San Antonio": {
   "en": "San Antonio police",
+  "read": "2026-12-05"
+ },
+ "la policía de los campus": {
+  "en": "campus police",
   "read": "2026-12-05"
  },
  "la regla": {
@@ -6219,6 +7487,10 @@
   "en": "calls to the police",
   "read": "2026-12-05"
  },
+ "llamadas colgadas": {
+  "en": "Hang-up calls",
+  "read": "2026-12-05"
+ },
  "llamadas con espera registrada": {
   "en": "calls with recorded waiting",
   "read": "2026-12-05"
@@ -6247,8 +7519,28 @@
   "en": "the city archives",
   "read": "2026-12-05"
  },
+ "los cálculos del sitio": {
+  "en": "the site calculations",
+  "read": "2026-12-05"
+ },
  "los hurtos": {
   "en": "thefts",
+  "read": "2026-12-05"
+ },
+ "límite para marcar": {
+  "en": "limit to mark",
+  "read": "2026-12-05"
+ },
+ "límite para quedar marcado": {
+  "en": "limit for being marked",
+  "read": "2026-12-06"
+ },
+ "línea de marca": {
+  "en": "brand line",
+  "read": "2026-12-05"
+ },
+ "línea de marcado": {
+  "en": "marking line",
   "read": "2026-12-05"
  },
  "líneas punteadas": {
@@ -6261,6 +7553,14 @@
  },
  "mar 2026": {
   "en": "March 2026",
+  "read": "2026-12-05"
+ },
+ "mar 9.6": {
+  "en": "March 9.6",
+  "read": "2026-12-05"
+ },
+ "mar 9.6, abr 10.6": {
+  "en": "Mar 9.6, Apr 10.6",
   "read": "2026-12-05"
  },
  "marcado": {
@@ -6319,6 +7619,10 @@
   "en": "no crime reported",
   "read": "2026-12-05"
  },
+ "no comercial": {
+  "en": "non-commercial",
+  "read": "2026-12-05"
+ },
  "no cuenta como inusual": {
   "en": "does not count as unusual",
   "read": "2026-12-05"
@@ -6353,6 +7657,10 @@
  },
  "número": {
   "en": "number",
+  "read": "2026-12-05"
+ },
+ "obtención": {
+  "en": "obtaining",
   "read": "2026-12-05"
  },
  "obtenidos el": {
@@ -6487,6 +7795,10 @@
   "en": "fifteen",
   "read": "2026-12-05"
  },
+ "quién inició una llamada": {
+  "en": "who initiated a call",
+  "read": "2026-12-05"
+ },
  "rango habitual": {
   "en": "usual range",
   "read": "2026-12-05"
@@ -6523,6 +7835,10 @@
   "en": "arrest reports",
   "read": "2026-12-05"
  },
+ "reportes policiales": {
+  "en": "police reports",
+  "read": "2026-12-05"
+ },
  "representa la mayor parte de": {
   "en": "represents the majority of",
   "read": "2026-12-05"
@@ -6533,6 +7849,10 @@
  },
  "resumen": {
   "en": "summary",
+  "read": "2026-12-05"
+ },
+ "reutilizar con atribución": {
+  "en": "reuse with attribution",
   "read": "2026-12-05"
  },
  "robo": {
@@ -6647,6 +7967,10 @@
   "en": "data dashboard",
   "read": "2026-12-05"
  },
+ "terreno del condado": {
+  "en": "county land",
+  "read": "2026-12-05"
+ },
  "terreno fuera de toda ciudad": {
   "en": "land outside of any city",
   "read": "2026-12-05"
@@ -6655,12 +7979,24 @@
   "en": "land that does not belong to any city",
   "read": "2026-12-05"
  },
+ "tiempos de espera": {
+  "en": "waiting times",
+  "read": "2026-12-05"
+ },
  "tipo de delito": {
   "en": "type of crime",
   "read": "2026-12-05"
  },
  "tipo de llamada": {
   "en": "type of call",
+  "read": "2026-12-05"
+ },
+ "tipos de delito": {
+  "en": "types of crime",
+  "read": "2026-12-05"
+ },
+ "tipos de llamada": {
+  "en": "call types",
   "read": "2026-12-05"
  },
  "trece": {
@@ -6697,6 +8033,10 @@
  },
  "un 9% más que en octubre del año pasado": {
   "en": "9% more than in October of last year",
+  "read": "2026-12-05"
+ },
+ "un final": {
+  "en": "an ending",
   "read": "2026-12-05"
  },
  "un minuto": {
@@ -6745,6 +8085,10 @@
  },
  "veinte": {
   "en": "twenty",
+  "read": "2026-12-05"
+ },
+ "veredicto": {
+  "en": "verdict",
   "read": "2026-12-05"
  },
  "verificación de azar": {
@@ -6811,12 +8155,48 @@
   "en": "Southern patrol zone",
   "read": "2026-12-05"
  },
+ "zonas de patrullaje": {
+  "en": "patrol zones",
+  "read": "2026-12-05"
+ },
  "zonas de patrullaje Noroeste y Norte": {
   "en": "Northwest and North patrol zones",
   "read": "2026-12-05"
  },
+ "¿Cada cuánto se actualiza, y pueden cambiar los números?": {
+  "en": "How often is it updated, and can the numbers change?",
+  "read": "2026-12-05"
+ },
+ "¿Cuál es el código postal más seguro?": {
+  "en": "Which is the safest postal code?",
+  "read": "2026-12-05"
+ },
  "¿Cuánto dura la espera?": {
   "en": "How long is the wait?",
+  "read": "2026-12-05"
+ },
+ "¿Cómo puedo comprobar un número por mi cuenta?": {
+  "en": "How can I check a number myself?",
+  "read": "2026-12-05"
+ },
+ "¿De dónde vienen los datos?": {
+  "en": "Where does the data come from?",
+  "read": "2026-12-05"
+ },
+ "¿Dónde puedo obtener más detalle, reportar un error o sugerir algo?": {
+  "en": "Where can I get more details, report a bug, or suggest something?",
+  "read": "2026-12-05"
+ },
+ "¿Es este un sitio oficial de la ciudad o de la policía?": {
+  "en": "Is this an official city or police website?",
+  "read": "2026-12-05"
+ },
+ "¿Por qué mi código postal dice \"demasiado pocos para evaluar\", o muestra solo una parte del código postal?": {
+  "en": "Why does my postal code say \"too few to evaluate\", or show only part of the postal code?",
+  "read": "2026-12-05"
+ },
+ "¿Qué significan \"rango habitual\" e \"inusualmente alto\"?": {
+  "en": "What do \"usual range\" and \"unusually high\" mean?",
   "read": "2026-12-05"
  },
  "Últimos 12 meses, desde que el 911 contesta hasta que llega el primer oficial.": {
@@ -6825,6 +8205,10 @@
  },
  "Últimos 12 meses. Proporción de llamadas que terminaron en un reporte escrito.": {
   "en": "Last 12 months. Proportion of calls that resulted in a written report.",
+  "read": "2026-12-05"
+ },
+ "áreas de servicio": {
+  "en": "service areas",
   "read": "2026-12-05"
  }
 }

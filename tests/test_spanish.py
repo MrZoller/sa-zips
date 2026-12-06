@@ -177,7 +177,11 @@ class TheSpanishWordsOverTheEnglish(unittest.TestCase):
         self.assertEqual(w.raw("front.headline.one"), es["front"]["headline"]["one"])
         self.assertEqual(w.raw("brief.crime.inside"), es["brief"]["crime"]["inside"])
         self.assertEqual(w.raw("receipt.count.other"), es["receipt"]["count"]["other"])
-        borrowed = w.raw("methods.counted.zip")                 # the methods page is another part, not written yet
+        self.assertEqual(w.raw("methods.counted.zip"), es["methods"]["counted"]["zip"])
+        fewer = copy.deepcopy(es)                               # every table is written now: take one away to see it borrowed
+        del fewer["methods"], fewer["ui"]["methods"]
+        w = spanish.words(fewer, en)
+        borrowed = w.raw("methods.counted.zip")
         self.assertEqual(borrowed, spanish.OPEN + en["methods"]["counted"]["zip"] + spanish.CLOSE)
         self.assertFalse(spanish.whole(borrowed))
         self.assertTrue(spanish.whole(w.raw("front.headline.one")))
@@ -396,6 +400,55 @@ class WhatIsReadBack(unittest.TestCase):
         self.assertEqual(ways("receipt.types.named.feminine_plural")[1][1:], ("Las infracciones de armas estuvieron por debajo de su rango habitual en octubre.",
                                                                               "Weapons violations were below their usual range in October."))
 
+    def test_a_line_of_the_corrections_log_is_said_by_the_sites_own_code_of_a_made_up_pull(self):
+        """No pull is pinned yet, so each line is said of a made-up one. The made-up pull must be one the log says that line of."""
+        english = sentences.Words.load("en")
+        lines = [key for key, _ in spanish.strings(real()[1]) if key.startswith("corrections.city.") and key != "corrections.city.verdict"]
+        self.assertEqual(len(lines), 12)
+        for key in lines:
+            said = sentences.correction(english, spanish.a_pull(key))
+            self.assertEqual(said[key.rpartition(".")[2].partition("_")[0]].key, key)
+        ways = lambda key: [(text.how, text.spanish, text.english) for text in of(key)]
+        self.assertEqual(ways("corrections.city.text"), [(spanish.MADE_UP, "La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre.",
+                                                         "The December pull differs from 12 figures published here, for September and October.")])
+        self.assertEqual(ways("corrections.city.text_span")[0][1:], ("La descarga de diciembre difiere de 12 cifras publicadas aquí, en cinco meses de junio de 2026 a "
+                                                                     "octubre de 2026.",
+                                                                     "The December pull differs from 12 figures published here, in five months from June 2026 to "
+                                                                     "October 2026."))
+        self.assertEqual(ways("corrections.city.headline_none"), [(spanish.ALONE, "Ninguna cifra publicada cambió", "No published figure changed")])
+        self.assertEqual(ways("corrections.city.others")[0][1:], ("Tipos de delito, tipos de llamada y tiempos de espera.", "Types of offense, kinds of call and waits."))
+        self.assertEqual(ways("corrections.city.verdicts")[0][1:], ("Dos lecturas cambiaron", "Two verdicts changed"))     # the count opens the line: the code gives it a capital
+        self.assertEqual(ways("corrections.city.verdict")[0][1:], ("Delitos reportados, agosto de 2026", "Reported crime, August 2026"))
+        self.assertEqual(ways("corrections.city.data_one")[0][1:], ("El único cambio, como archivo de datos", "The 1 change, as a data file"))
+        with mock.patch.object(spanish, "a_pull", return_value=spanish.a_pull("corrections.city.text_none")), self.assertRaisesRegex(ValueError, "is said as"):
+            spanish.of_the_log(english, "corrections.city.text")       # a made-up pull the log says another line of is refused
+
+    def test_how_to_cite_a_page_is_said_by_the_sites_own_code(self):
+        english = real()[1]
+        self.assertEqual(sorted(spanish.CITED), sorted(key.removeprefix("data.cite.") for key, _ in spanish.strings(english) if key.startswith("data.cite.")))
+        (kind,) = of("data.cite.receipt.kind")
+        self.assertEqual(kind.spanish, "SA Zips, código postal 78216, llamadas policiales, Pelea, octubre de 2026, https://sazips.com/78216/2026-10/calls/fight. "
+                                       "Datos: SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY.")
+        self.assertEqual(kind.english, "SA Zips, zip 78216, police calls, Fight, October 2026, https://sazips.com/78216/2026-10/calls/fight. Data: SAPD Calls for "
+                                       "Service, Open Data SA, City of San Antonio, CC BY.")
+        (about,) = of("data.cite.about")
+        self.assertEqual(about.spanish, "SA Zips, Acerca de, octubre de 2026, https://sazips.com/about.")
+        (cite,) = of("ui.copy.cite")                            # and under its label, as a copy as text carries it
+        self.assertTrue(cite.spanish.startswith("Cómo citar: SA Zips, métodos, octubre de 2026, https://sazips.com/methods. Datos: "))
+
+    def test_a_copys_marks_are_read_with_a_pages_own_lines_between_them(self):
+        only = lambda key: of(key)[0].spanish
+        self.assertEqual(only("ui.copy.verdict"), "78201: Delitos reportados, agosto de 2026. Publicado 336, Dentro de su rango habitual, habitual de 290 a 360. "
+                                                  "Ahora 286, Por debajo de su rango habitual, habitual de 290 a 360.")
+        self.assertEqual(only("ui.copy.side"), "Publicado 336, Dentro de su rango habitual, habitual de 290 a 360")    # one side alone: what was published
+        self.assertEqual(only("ui.copy.counted"), "82 delitos. Rango habitual de 22 a 62.")
+        self.assertEqual(only("ui.copy.counted_few"), "3 delitos (habitual de 1 a 9).")
+        self.assertEqual(only("ui.copy.where"), "78235, zona de patrullaje Sur")
+        self.assertEqual(only("ui.copy.question"), "1. ¿Es este un sitio oficial de la ciudad o de la policía?")
+        self.assertEqual(only("ui.index.pattern"), "- `{month}/zips`: La lista de todos los códigos postales de un mes")
+        self.assertTrue(only("ui.index.parts").startswith("En una dirección, {month} es un año y un mes, como 2026-10 para octubre de 2026. {zip} son"))
+        self.assertEqual(only("ui.about.touch.write"), "Escriba a contact@sazips.com.")
+
     def test_an_hour_is_read_as_an_axis_writes_it_and_as_a_sentence_says_it(self):
         self.assertEqual([(text.spanish, text.english) for text in of("hours.names[13]")], [("1 p.m.", "1 pm")])
         alone, inside = of("brief.hours.said[13]")
@@ -440,13 +493,20 @@ class WhatIsReadBack(unittest.TestCase):
             return contextlib.closing(io.BytesIO(json.dumps({"data": {"translations": [{"translatedText": f"en:{text}"} for text in asked]}}).encode("utf-8")))
 
         arguments = ["--sentences", str(spanish.SPANISH), "--record", str(record), "--held", str(held)]
+        every_text = spanish.spanish_texts(*real(), FOUND)
+        self.assertGreater(sum(map(len, every_text)), readback.BUDGET)       # more than one run may send: the record is what makes a run small
+        already = every_text[:len(every_text) * 3 // 4]
         with mock.patch.dict(os.environ, {readback.ENVIRONMENT: "k"}, clear=True), mock.patch.object(spanish, "examples", return_value=FOUND), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertNotEqual(readback.main(arguments, opener=google, today="2026-12-05"), 0)     # from nothing, the run is refused whole
+            self.assertEqual(sent, [])
+            readback.save(record / readback.RECORD, {text: {"en": f"en:{text}", "read": "2026-12-04"} for text in already})
             self.assertEqual(readback.main(arguments, opener=google, today="2026-12-05"), 1)        # read, and the copy is still empty
-            self.assertEqual(sent, spanish.spanish_texts(*real(), FOUND))
+            self.assertEqual(sent, every_text[len(already):])
             self.assertEqual(readback.main([*arguments, "--take"]), 0)
             self.assertEqual(readback.main(arguments, opener=google), 0)
-        self.assertEqual(len(sent), len(json.loads(held.read_text(encoding="utf-8"))))             # nothing was sent a second time
+        self.assertEqual(len(every_text), len(json.loads(held.read_text(encoding="utf-8"))))
+        self.assertEqual(len(sent), len(every_text) - len(already))                                 # nothing was sent a second time
 
 
 class ThePage(unittest.TestCase):
@@ -578,6 +638,22 @@ class TheSitesOwnCode(unittest.TestCase):
                          "Most of the drop is theft. Theft was below its usual range in October. It was below its usual range in September as well. Vandalism went the "
                          "other way in October, above its usual range.")
 
+    def test_the_methods_page_quotes_a_briefs_own_count_of_a_call_named_for_a_crime(self):
+        """The English entry is held to a brief's own count, "calls reporting a rape" (tests/test_methods.py). The Spanish entry quotes the Spanish count."""
+        w = spanish.words(*real())
+        counted = sentences.counted(w, "Rape", 11)
+        self.assertEqual(counted, "11 llamadas que reportan la violación de una persona")
+        self.assertIn('"' + counted.removeprefix("11 ") + '"', w.raw("ui.methods.counted.reporting.text"))
+
+    def test_a_methods_example_says_which_side_of_the_limit_a_month_is_on(self):
+        """English says "past the flag line" on either side. "Más allá de la línea" came back as "above" in the example of a month below, and
+        "pasan el límite" as "exceed" of two months below it, so the Spanish names the side each time."""
+        w = spanish.words(*real())
+        for keys, side, other in ((("below", "low"), "por debajo de", "por encima"), (("above", "high"), "por encima de", "por debajo")):
+            for key in keys:
+                said = w.raw(f"methods.example.{key}")
+                self.assertEqual((key, said.count(side), other in said), (key, 2, False))
+
     def test_a_receipts_copy_says_its_reading_in_the_receipts_own_words(self):
         """The copy as text had taken the reading's words from the rule, which has them in English only."""
         english, w = sentences.Words.load("en"), spanish.words(*real())
@@ -614,18 +690,26 @@ FIXED = [   # where the English says this, the Spanish says that: the glossary's
     (r"\bcorrections log\b", r"historial de correcciones"), (r"\branking\b", r"ranking"), (r"\bpolice calls?\b", r"llamadas? policial(es)?"),
     (r"\bsan antonio police\b(?! data| calls)", r"policía de san antonio"), (r"\bnormal\b", r"normal"), (r"\bthe city's files\b", r"archivos de datos de la ciudad"),
     (r"\bpatrol areas?\b", r"zonas? de patrullaje"), (r"\brecords\b", r"registr(os|a)\b"), (r"\baverage\b", r"promedi(o|an?)\b"), (r"\bmap\b", r"mapa"),
+    (r"\bflag line\b", r"límite para quedar marcado"),
 ]
 SAME = {"lists.comma", "card.picture", "card.title.city", "card.title.front", "areas.names.CENTRAL", "areas.names.DOWNTOWN", "ui.site.name", "ui.site.maker",
         "ui.front.find_example", "ui.front.legend_normal", "dates.month_short",      # a name, a code, or a form both languages write alike
         "brief.text.type", "brief.text.type_alone", "brief.text.year", "brief.text.part", "brief.text.kind", "brief.text.kind_out", "brief.text.ended_item",
         "ui.brief.waits.minutes",                                                    # a line of the copy as text that is fields and marks, and "min"
-        "receipt.text.month", "receipt.text.type"}
+        "receipt.text.month", "receipt.text.type",
+        "ui.methods.outcomes.city.report", "ui.methods.outcomes.city.none", "ui.methods.outcomes.city.cancelled",       # the city's own labels
+        "ui.questions.source.link", "ui.questions.more.link",                                                            # and its own names for things
+        "ui.index.item", "ui.index.pattern", "ui.index.link", "ui.copy.link", "ui.copy.entry", "ui.copy.where", "ui.copy.counted", "ui.copy.counted_few",
+        "ui.copy.pair", "ui.copy.example", "ui.copy.question", "ui.copy.verdict", "ui.copy.side",                        # the marks that set a copy's parts apart
+        "methods.example.both", "methods.example.one", "methods.notcovered.names", "corrections.city.others", "corrections.city.verdict"}
 # A string that opens with a small letter where the English opens with a capital. A month and a patrol area are
 # written small in Spanish, and each of these stands inside a line, after other words. `ui.site.edition` does not:
 # it is a label that opens with a month, and the builder gives it its capital when the Spanish site is built.
 # An hour inside a sentence opens with its article, "la 1 p.m.", where the English opens with its digit.
 # A month in the copy's list of twelve stands after other words, as a chart's axis writes it: "sep 2025 9.4".
-SMALL = ("months.", "dates.month", "dates.span", "areas.", "ui.site.edition", "brief.hours.said", "receipt.text.month")
+# So does a month on a bar of the methods page's example: "sep 7.5, oct 8.0".
+SMALL = ("months.", "dates.month", "dates.span", "areas.", "ui.site.edition", "brief.hours.said", "receipt.text.month", "methods.example.both",
+         "methods.example.one")
 
 
 class TheSentencesThemselves(unittest.TestCase):

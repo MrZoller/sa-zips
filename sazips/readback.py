@@ -42,8 +42,9 @@ BY = "Google Cloud Translation, Basic, Spanish to English"
 # Google takes at most 128 texts in one request and recommends at most 5,000 characters (its documentation, as read
 # on December 4, 2026). Both are kept under.
 SEGMENTS, CHARACTERS = 100, 4500
-# The most one run may send. The whole Spanish site is about 80,000 characters, and Google's first 500,000 a month
-# are free.
+# The most one run may send. Google's first 500,000 characters a month are free. The Spanish site's texts, each
+# filled the ways it is read back, are more than this in all: a run sends only what the record does not hold, so a
+# part is well under it, and a reading of everything from an empty record would be refused whole.
 BUDGET = 100_000
 
 

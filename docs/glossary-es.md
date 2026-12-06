@@ -4,7 +4,7 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Read back.** 365 of the 365 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 419 of the 419 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05 to 2026-12-06). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -293,6 +293,45 @@ Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamad
 
 "Prueba de azar" keeps "el azar", the glossary's word for luck. "Prueba de probabilidad" is a probability test, a statistician's word. "Verificación de azar" is nearer to "check" and is not something Spanish says.
 
+### 30. a pull: one fetch of the city's files (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | descarga | "discharge" | La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December download differs from the 12 figures published here, from September and October." |
+| Not chosen | obtención | "obtaining" | La obtención de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December figure differs from the 12 figures published here, from September and October." |
+| Not chosen | extracción | "extraction" | La extracción de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December extraction differs from the 12 figures published here, from September and October." |
+
+"Descarga" is a download, the word a neighbor would use. In the log's sentence it came back as "The December download", and alone as "discharge". "Obtención" keeps the root of "obtenidos", the glossary's word for pulled. It is stiff as a noun, and in the sentence it came back as "The December figure". "Extracción" is an extraction, a database's word.
+
+### 31. flag line: two standard deviations from the average, which a month must be past to count toward a flag (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | límite para quedar marcado | "limit for being marked" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for being flagged." |
+| Not chosen | límite para marcar | "limit to mark" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para marcar. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for setting a rate." |
+| Not chosen | línea de marca | "brand line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marca de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the benchmark line of 7.9." |
+| Not chosen | línea de marcado | "marking line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the target line of 7.9." |
+
+"Límite para quedar marcado" is the limit to end up flagged, in the words the site already has for what a flag takes, "para quedar marcado se necesita". It came back as "limit to get marked" on the chart and "the threshold for being flagged" in a sentence. "Límite para marcar" is shorter. In a sentence it came back as "threshold for marking" and as "threshold for setting a rate", and before a number on the chart as "Limit for scoring". "Línea de marca" is nearer the English and came back as "brand line", because "marca" is also a brand. "Línea de marcado" came back as "marking line" and "target line".
+
+### 32. a verdict, in the corrections log: what the rule found for a measure in an edition (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | lectura | "reading" | Dos lecturas cambiaron | "Two readings changed" |
+| Not chosen | veredicto | "verdict" | Dos veredictos cambiaron | "Two verdicts changed" |
+
+"Lectura" is the word you chose for what the rule found. The English log says "verdict", and "veredicto" would follow it. The front page says a flag is "no un veredicto", so a log that counts "veredictos" would say the opposite.
+
+### 33. land outside any city, as changed with the brief's sentences (chosen 2026-12-05)
+
+| | Spanish | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- |
+| Chosen | terreno que no pertenece a ninguna ciudad | "land that does not belong to any city" | Parte del código postal 78216 es terreno que no pertenece a ninguna ciudad, que la policía de San Antonio no cubre. | "Part of zip code 78216 is land that does not belong to any city, which the San Antonio police do not cover." |
+| Not chosen | terreno fuera de toda ciudad | "land outside of any city" | Parte del código postal 78216 es terreno fuera de toda ciudad, que la policía de San Antonio no cubre. | "Part of zip code 78216 is land outside of any city, which the San Antonio police do not cover." |
+
+The glossary's word of December 4 was "terreno fuera de toda ciudad". In the brief's sentences it came back as "outside the city limits", and the sentences you approved with the brief say "terreno que no pertenece a ninguna ciudad". The glossary still had the old word. This brings it in line.
+
 One more follows from the second choice: where the city has a Spanish word, the site uses it. That gives "oficiales" for officers, not "agentes", which in the city's own papers means federal agents, and "reporte policial" for a police report.
 
 ## The fixed terms
@@ -348,7 +387,7 @@ Not chosen, and why: "rango normal", because the site says "normal" of a month w
 | luck, chance | el azar | chance | "chance" |  |  |
 | a day | por día | per day | "per day" |  |  |
 | other cities | otras ciudades | other cities | "other cities" |  |  |
-| land outside any city | terreno fuera de toda ciudad | land outside every city | "land outside of any city" |  |  |
+| land outside any city | terreno que no pertenece a ninguna ciudad | land that belongs to no city | "land that does not belong to any city" |  |  |
 | corrections log | historial de correcciones | history of corrections | "correction history" |  |  |
 | front page | portada | front page | "front page" |  |  |
 | list of every zip | lista de todos los códigos postales | list of all the postal codes | "list of all postal codes" |  |  |
@@ -511,6 +550,39 @@ Added with the brief's sentences. Each is said one way wherever a sentence needs
 
 Added with the receipts' sentences. Each is said one way wherever a sentence needs it.
 
+## Words the site's own pages lean on (approved 2026-12-05)
+
+| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- | --- |
+| a pull, of the city's files | descarga | download | "discharge" |  |  |
+| flag line | límite para quedar marcado | limit to end up flagged | "limit for being marked" |  |  |
+| a verdict, in the corrections log | lectura | reading | "reading" |  |  |
+| Plain names | Nombres sencillos | Simple names | "Simple names" | Los resúmenes usan palabras sencillas en lugar de las etiquetas de la ciudad. | "The summaries use simple words instead of city labels." |
+| Check it yourself | Compruébelo usted mismo | Check it yourself | "See for yourself" |  |  |
+| The fine print | La letra pequeña | The small print | "The fine print" |  |  |
+| Known limits | Límites conocidos | Known limits | "Known limits" |  |  |
+| Not covered | Lo que no se cubre | What is not covered | "What is not covered" |  |  |
+| the sample form, of a standard deviation | la forma muestral | the sample form | "the sample form" | SA Zips usa la forma muestral, que divide entre 11. | "SA Zips uses the sample form, which divides by 11." |
+| service areas, the city's name for patrol areas | áreas de servicio | service areas | "service areas" | Los archivos de datos de la ciudad las llaman áreas de servicio. | "The city's data files call them service areas." |
+| an ending, of a call | un final | an ending | "an ending" | El archivo de la ciudad le da a casi cada llamada uno de tres finales. | "The city archive gives almost every call one of three endings." |
+| county land | terreno del condado | land of the county | "county land" |  |  |
+| military bases | bases militares | military bases | "military bases" |  |  |
+| campus police | la policía de los campus | the police of the campuses | "campus police" |  |  |
+| hang-ups | llamadas colgadas | hung-up calls | "Hang-up calls" | Muchas llamadas son llamadas colgadas, alarmas o verificaciones de bienestar. | "Many calls are hang-ups, alarms, or well-being checks." |
+| an entry, of the corrections log | entrada | entry | "entrance" | Las entradas no se editan ni se quitan. | "Entries are not edited or removed." |
+| Correction, City revision, Rule change | Corrección, Cambio de la ciudad, Cambio de regla | Correction, Change by the city, Change of rule | "Correction, City change, Rule change" |  |  |
+| Published, Now, Before | Publicado, Ahora, Antes | Published, Now, Before | "Published, Now, Before" |  |  |
+| non-commercial | no comercial | not commercial | "non-commercial" | Es un proyecto no comercial de Chris Zoller, hecho con datos que la ciudad publica. | "It is a non-commercial project by Chris Zoller, made with data published by the city." |
+| ads | anuncios | advertisements | "ads" | Sin anuncios, y nada a la venta. | "No ads, and nothing for sale." |
+| software developer | desarrollador de software | software developer | "software developer" |  |  |
+| Get in touch | Contacto | Contact | "Contact" |  |  |
+| reuse with credit | reutilizar con atribución | reuse with attribution | "reuse with attribution" | La ciudad permite reutilizarlos con atribución. | "The city allows them to be reused with attribution." |
+| How to cite | Cómo citar | How to cite | "How to cite" |  |  |
+| in lower case with hyphens | en minúsculas y con guiones | in lower case and with hyphens | "in lowercase and with hyphens" |  |  |
+| the site's math | los cálculos del sitio | the site's calculations | "the site calculations" | Un error en los cálculos del sitio se corrige y se registra. | "An error in the site's calculations is corrected and logged." |
+
+Added with the sentences of the methods, questions, About and corrections pages. Each is said one way wherever a sentence needs it.
+
 ## Reworked after reading back
 
 A word that did not come back meaning the same thing was changed. What was tried is kept here, with what it read back as.
@@ -519,6 +591,7 @@ A word that did not come back meaning the same thing was changed. What was tried
 | --- | --- | --- | --- | --- |
 | the city's files | los archivos de la ciudad | "the city archives" | los archivos de datos de la ciudad | "the city's data files" |
 | a second month | por segundo mes | "for the second month" | por segundo mes seguido | "for the second month in a row" |
+| land outside any city | terreno fuera de toda ciudad | "land outside of any city" | terreno que no pertenece a ninguna ciudad | "land that does not belong to any city" |
 | What was counted | Qué se contó | "What was said" | Qué se incluyó en el conteo | "What was included in the count" |
 | rape | 11 llamadas que reportan una violación | "11 calls reporting a violation" | violación | "rape" |
 | crash | Choque grave | "Severe shock" | choque vehicular | "vehicle collision" |
@@ -528,6 +601,8 @@ A word that did not come back meaning the same thing was changed. What was tried
 | timed calls | llamadas con espera registrada | "calls with recorded waiting" | llamadas con una espera registrada | "calls with a recorded wait time" |
 | dashboard | tablero | "board" | tablero de datos | "data dashboard" |
 | What drove it | Qué lo movió | "What moved him" | Qué movió el número | "What moved the number" |
+| flag line | línea de marca | "brand line" | límite para quedar marcado | "limit for being marked" |
+| Correction, City revision, Rule change | Corrección, Revisión de la ciudad, Cambio de regla | "Correction, City Review, Rule Change" | Corrección, Cambio de la ciudad, Cambio de regla | "Correction, City change, Rule change" |
 
 ## What the Spanish sentences must carry
 
