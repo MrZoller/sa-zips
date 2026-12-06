@@ -106,6 +106,7 @@ Written as markup. Sizes are in px.
 - **Dates line.** In the footer of the front page and of every brief, above the source credit: "How current this is" in `kicker`, then two sentences in the footer's own text. The first gives the last day the records cover and the day SA Zips pulled them. The second says that a later change by the city goes in the corrections log. On a receipt the first sentence closes the Source paragraph, and the second sits under "Keep in mind". The date is always the site's pull date, never the city's last-modified stamp.
 - **Footer links.** At the end of every page: Questions, About, Methods and Corrections in `kicker` style, underlined, each 44px tall, then the credit line in `label`.
 - **Footer note.** `label` text in `ink-soft` over a 1px `ink` rule.
+- **Translation line.** On a page of a translated site only, between the footer links and the credit line: one sentence in the footer's own text, then "Report a problem with the translation", underlined, on a touch target of 44px or more that stops short of the credit line. On a receipt it is in the footer note's text. A printed page keeps the sentence and leaves the link off. An English page has none.
 
 ## Iconography
 

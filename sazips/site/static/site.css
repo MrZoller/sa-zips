@@ -142,8 +142,9 @@ h2.group { margin: 0; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-family: var(--label); font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .site-nav a { display: flex; align-items: center; min-height: 44px; }
 .credit { font-family: var(--label); font-size: 12px; line-height: 1.6; font-weight: 500; color: var(--ink-soft); }
-/* What a page of a translated site says of itself, above the credit. Its link starts a letter, and has a finger's room. */
-.translated a { text-decoration: underline; display: inline-block; padding: 12px 0; margin: -12px 0; }
+/* What a page of a translated site says of itself, above the credit, in its foot's own text. Its link starts a letter. The link has a
+   finger's room, 44px and more, and the room under it is real: the credit below holds a link of its own, and the two must not meet. */
+.translated a { text-decoration: underline; display: inline-block; padding: 13px 0; margin: -13px 0 0; }
 
 /* ---------------------------------------------------------------- receipt */
 .masthead.receipt { gap: 16px; }

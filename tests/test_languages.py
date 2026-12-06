@@ -314,6 +314,14 @@ class TheLineThatSaysAPageIsATranslation(unittest.TestCase):
         self.assertIn(".translated a,", hidden)
         self.assertNotRegex(hidden, r"\.translated[ ,]*(?!a)[,{]")
 
+    def test_the_links_room_stops_short_of_the_credit(self):
+        """The credit under the line holds a link of its own. The room over the link lies on the line's own words, and the room under it is
+        real space, so the two links never meet. 13 px each way makes 45 px in a receipt's small print and 49 px in every other foot: the
+        brand book asks for 44. At 12 px each way a receipt's was 43, and with the room under it taken back it lay over the credit's link."""
+        css = (build.HERE / "static" / "site.css").read_text(encoding="utf-8")
+        self.assertIn(".translated a { text-decoration: underline; display: inline-block; padding: 13px 0; margin: -13px 0 0; }", css)
+        self.assertEqual(css.count(".translated a {"), 1)
+
 
 class TheStylesheet(unittest.TestCase):
     def test_the_two_controls_stack_wider_on_a_spanish_page(self):
