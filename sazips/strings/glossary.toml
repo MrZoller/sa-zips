@@ -423,19 +423,18 @@ use = "La extracción de diciembre difiere de 12 cifras publicadas aquí, de sep
 open = true
 en = "flag line: two standard deviations from the average, which a month must be past to count toward a flag"
 term = "flag line"
+es = "límite para quedar marcado"
+use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado."
+differs = "\"Límite para quedar marcado\" is the limit to end up flagged, in the words the site already has for what a flag takes, \"para quedar marcado se necesita\". It came back as \"limit to get marked\" on the chart and \"the threshold for being flagged\" in a sentence. \"Límite para marcar\" is shorter and came back as \"threshold for marking\" in a sentence, but before a number on the chart as \"Limit for scoring\". \"Línea de marca\" is nearer the English and came back as \"brand line\", because \"marca\" is also a brand. \"Línea de marcado\" came back as \"marking line\" and \"target line\"."
+[[choice.other]]
 es = "límite para marcar"
-use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo del límite para marcar de 7.9."
-differs = "\"Límite para marcar\" is the limit for flagging: it says what the line does, and came back as \"threshold for marking\". \"Línea de marca\" is nearer the English and came back as \"brand line\", because \"marca\" is also a brand. \"Línea de marcado\" came back as \"marking line\" and \"target line\"."
+use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para marcar."
 [[choice.other]]
 es = "línea de marca"
 use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marca de 7.9."
 [[choice.other]]
 es = "línea de marcado"
 use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9."
-[[choice.other]]
-es = "límite para quedar marcado"
-use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado."
-
 [[choice]]
 open = true
 en = "a verdict, in the corrections log: what the rule found for a measure in an edition"
@@ -1440,8 +1439,8 @@ gloss = "download"
 
 [[group.term]]
 en = "flag line"
-es = "límite para marcar"
-gloss = "limit for flagging"
+es = "límite para quedar marcado"
+gloss = "limit to end up flagged"
 tried = ["línea de marca"]
 
 [[group.term]]

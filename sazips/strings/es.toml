@@ -1135,7 +1135,7 @@ zip = "El código postal es la única ubicación en los archivos de datos de la 
 
 [methods.judged]
 outside = "Fuera del rango este mes, pero no por un margen amplio dos meses seguidos. No está marcado. Alrededor de {by_chance} de {judged} códigos postales quedan aquí cada mes por azar."
-few = "En el código postal, lo que se cuenta promedia menos de {minimum} al mes, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en {chance}. Si no, el resumen muestra el total y el rango habitual, sin etiqueta."
+few = "El código postal tiene en promedio menos de {minimum} al mes de lo que se cuenta, así que el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en {chance}. Si no, el resumen muestra el total y el rango habitual, sin etiqueta."
 examples = "Dos ejemplos de {month}"
 one_example = "Un ejemplo de {month}"
 why = "Un mes fuera del rango pasa a menudo por azar. Dos seguidos, rara vez: alrededor de un código postal cada {months} meses."
@@ -1144,16 +1144,16 @@ front = "La portada toma en cuenta solo los códigos postales que se evalúan po
 dates = "Cada página da el último día que cubren sus registros y el día en que se obtuvieron. Los archivos de datos de la ciudad comienzan en {first}, así que {first_judged} es el primer mes que se puede evaluar."
 
 # The limit a month must be past to count toward a flag: two standard deviations from the average. "Línea de marca"
-# came back as "brand line".
+# came back as "brand line", and "Límite para marcar," before a number as "Limit for scoring".
 [methods.example]
-line = "Límite para marcar: {line}"
+line = "Límite para quedar marcado, {line}"
 usual = "Rango habitual, de {low} a {high}"
 both = "{last_month} {last}, {month} {this}"
 one = "{month} {rate}"
-low = "Los 12 meses anteriores a {last_month} fueron de {low} a {high} delitos por día, con un promedio de {average}. Dos desviaciones estándar por debajo de ese promedio es {line}. En {last_month} hubo {last} por día y en {month}, {this}. Los dos pasan el límite, así que el código postal queda marcado."
-below = "En {month} hubo {this} delitos por día, por debajo del rango habitual de {low} a {high} y también por debajo del límite para marcar de {line}. En {last_month} hubo {last}, dentro del rango. Eso es un mes, no dos, así que no queda marcado."
-high = "Los 12 meses anteriores a {last_month} fueron de {low} a {high} delitos por día, con un promedio de {average}. Dos desviaciones estándar por encima de ese promedio es {line}. En {last_month} hubo {last} por día y en {month}, {this}. Los dos pasan el límite, así que el código postal queda marcado."
-above = "En {month} hubo {this} delitos por día, por encima del rango habitual de {low} a {high} y también por encima del límite para marcar de {line}. En {last_month} hubo {last}, dentro del rango. Eso es un mes, no dos, así que no queda marcado."
+low = "Los 12 meses anteriores a {last_month} fueron de {low} a {high} delitos por día, con un promedio de {average}. Dos desviaciones estándar por debajo de ese promedio es {line}. En {last_month} hubo {last} por día y en {month}, {this}. Los dos están por debajo de ese límite, así que el código postal queda marcado."
+below = "En {month} hubo {this} delitos por día, por debajo del rango habitual de {low} a {high} y también por debajo de {line}, el límite para quedar marcado. En {last_month} hubo {last}, dentro del rango. Eso es un mes, no dos, así que no queda marcado."
+high = "Los 12 meses anteriores a {last_month} fueron de {low} a {high} delitos por día, con un promedio de {average}. Dos desviaciones estándar por encima de ese promedio es {line}. En {last_month} hubo {last} por día y en {month}, {this}. Los dos están por encima de ese límite, así que el código postal queda marcado."
+above = "En {month} hubo {this} delitos por día, por encima del rango habitual de {low} a {high} y también por encima de {line}, el límite para quedar marcado. En {last_month} hubo {last}, dentro del rango. Eso es un mes, no dos, así que no queda marcado."
 
 [methods.waits]
 left = "Las llamadas sin una llegada registrada, alrededor de 1 de cada {no_arrival}, no tienen una espera que medir. Las esperas de menos de cuatro segundos, alrededor de {by_officer} de cada 10, son llamadas que inició un oficial, y la ciudad también las deja fuera. Cada resumen dice cuántas llamadas tienen una espera registrada. Las esperas aparecen cuando un código postal tiene {needed} llamadas con una espera registrada en los últimos 12 meses, y para una hora del día cuando tiene {hourly}."
@@ -1682,18 +1682,14 @@ corrections = "SA Zips · historial de correcciones"
     "El código postal tiene en promedio menos de 30 al mes de lo que se cuenta, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.",
     "El código postal tiene en promedio menos de 30 al mes de lo que se cuenta. El azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.",
     "De lo que se cuenta, el código postal tiene en promedio menos de 30 al mes, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta.",
-    "El código postal tiene en promedio menos de 30 al mes de lo que se cuenta, así que el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta."]
+    "En el código postal, lo que se cuenta promedia menos de 30 al mes, y el azar por sí solo mueve mucho un número tan pequeño. Se señala solo cuando el azar pondría el mes tan lejos de su rango menos de 1 vez en 1,000. Si no, el resumen muestra el total y el rango habitual, sin etiqueta."]
 "methods.example.line" = ["Línea de marca, 9.9",
     "Límite para marcar, 9.9",
     "Línea para marcar, 9.9",
-    "Umbral para marcar, 9.9",
-    "Límite para quedar marcado, 9.9",
-    "Límite para quedar marcado: 9.9"]
-"methods.example.below" = ["En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y más allá de la línea de marca de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.",
-    "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y también por debajo del límite para quedar marcado de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.",
-    "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y también por debajo de 10.6, el límite para quedar marcado. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado.",
-    "En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y también por debajo de 10.6, el límite para marcar. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado."]
+    "Umbral para marcar, 9.9"]
+"methods.example.below" = ["En octubre hubo 10.0 delitos por día, por debajo del rango habitual de 10.5 a 13.6 y más allá de la línea de marca de 10.6. En septiembre hubo 11.2, dentro del rango. Eso es un mes, no dos, así que no queda marcado."]
 "methods.example.above" = ["En abril hubo 10.6 delitos por día, por encima del rango habitual de 8.0 a 9.8 y más allá de la línea de marca de 9.9. En marzo hubo 9.6, dentro del rango. Eso es un mes, no dos, así que no queda marcado."]
+"methods.example.low" = ["Los 12 meses anteriores a septiembre fueron de 14.3 a 18.8 delitos por día, con un promedio de 16.5. Dos desviaciones estándar por debajo de ese promedio es 14.0. En septiembre hubo 12.9 por día y en octubre, 13.3. Los dos pasan el límite, así que el código postal queda marcado."]
 
 
 # Types of offense. `said` is the name inside a sentence, where it is not the label in lower case: an offense that can
