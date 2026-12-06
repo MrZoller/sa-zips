@@ -1683,6 +1683,10 @@
   "en": "Cleared",
   "read": "2026-12-05"
  },
+ "Cloud Translation de Google tradujo cada oración de vuelta al inglés.": {
+  "en": "Google's Cloud Translation translated each sentence back into English.",
+  "read": "2026-12-06"
+ },
  "Comparado con la ciudad": {
   "en": "Compared to the city",
   "read": "2026-12-05"
@@ -3663,9 +3667,17 @@
   "en": "Waiting times in the last 12 months, non-emergency calls: half in 17 minutes or less, 3 out of 4 in 31 or less, 9 out of 10 in 68 or less, out of 2,310 calls with a recorded wait.",
   "read": "2026-12-05"
  },
+ "Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés.": {
+  "en": "This page is a translation from English and may contain errors. If the two do not say the same thing, refer to the English page.",
+  "read": "2026-12-06"
+ },
  "Esta página: https://sazips.com/methods": {
   "en": "This page: https://sazips.com/methods",
   "read": "2026-12-05"
+ },
+ "Esta traducción": {
+  "en": "This translation",
+  "read": "2026-12-06"
  },
  "Estas cifras muestran qué cambió. No pueden decir por qué. Aquí está adónde llevar la pregunta.": {
   "en": "These figures show what changed. They can't say why. Here's where to take the question.",
@@ -5311,6 +5323,10 @@
   "en": "No non-emergency call waited more than an hour.",
   "read": "2026-12-05"
  },
+ "Ninguna persona que domine el español ha revisado esta traducción.": {
+  "en": "No one fluent in Spanish has reviewed this translation.",
+  "read": "2026-12-06"
+ },
  "Ninguno cambió más de lo que el azar podría explicar, así que ninguno se muestra por separado.": {
   "en": "None of them changed more than chance could explain, so none are shown separately.",
   "read": "2026-12-05"
@@ -5711,6 +5727,10 @@
   "en": "Page not found | SA Zips",
   "read": "2026-12-05"
  },
+ "Página: https://es.sazips.com/78216/2026-10": {
+  "en": "Page: https://es.sazips.com/78216/2026-10",
+  "read": "2026-12-06"
+ },
  "Página: https://sazips.com/78240/2026-10/offenses": {
   "en": "Page: https://sazips.com/78240/2026-10/offenses",
   "read": "2026-12-05"
@@ -5838,6 +5858,10 @@
  "Reportar un problema con este comprobante": {
   "en": "Report a problem with this receipt",
   "read": "2026-12-05"
+ },
+ "Reportar un problema con la traducción": {
+  "en": "Report a problem with the translation",
+  "read": "2026-12-06"
  },
  "Reporte escrito": {
   "en": "Written report",
@@ -6126,6 +6150,10 @@
  "Si la ciudad cambia más adelante una cifra que aparece aquí, el historial de correcciones lo indica.": {
   "en": "If the city later changes a number shown here, the correction history will indicate it.",
   "read": "2026-12-05"
+ },
+ "Si las dos no dicen lo mismo, guíese por la página en inglés.": {
+  "en": "If the two don't say the same thing, go by the English page.",
+  "read": "2026-12-06"
  },
  "Si los cálculos del sitio están mal": {
   "en": "If the site's calculations are wrong",
@@ -6506,6 +6534,14 @@
  "Un mes típico": {
   "en": "A typical month",
   "read": "2026-12-05"
+ },
+ "Un modelo de inteligencia artificial escribió el español a partir de un glosario de los términos del sitio. Después, Cloud Translation de Google tradujo cada oración de vuelta al inglés, y las que volvieron con otro significado se escribieron de nuevo. Ninguna persona que domine el español ha revisado esta traducción.": {
+  "en": "An artificial intelligence model wrote the Spanish translation using a glossary of the site's terms. Google Cloud Translation then translated each sentence back into English, and those that returned with a different meaning were rewritten. No one fluent in Spanish has reviewed this translation.",
+  "read": "2026-12-06"
+ },
+ "Un problema con la traducción": {
+  "en": "A problem with the translation",
+  "read": "2026-12-06"
  },
  "Un problema con un comprobante: 78240, octubre de 2026": {
   "en": "A problem with a receipt: 78240, October 2026",
@@ -7227,6 +7263,10 @@
   "en": "outside its usual range",
   "read": "2026-12-05"
  },
+ "guíese por la página en inglés": {
+  "en": "Please refer to the English page.",
+  "read": "2026-12-06"
+ },
  "habitual de 310 a 398": {
   "en": "usual from 310 to 398",
   "read": "2026-12-05"
@@ -7599,6 +7639,10 @@
   "en": "member of the city council",
   "read": "2026-12-05"
  },
+ "modelo de inteligencia artificial": {
+  "en": "artificial intelligence model",
+  "read": "2026-12-06"
+ },
  "muy fuera de su rango": {
   "en": "way out of its range",
   "read": "2026-12-05"
@@ -7790,6 +7834,10 @@
  "prueba de probabilidad": {
   "en": "probability test",
   "read": "2026-12-05"
+ },
+ "puede tener errores": {
+  "en": "It may contain errors.",
+  "read": "2026-12-06"
  },
  "quince": {
   "en": "fifteen",
@@ -7999,6 +8047,10 @@
   "en": "call types",
   "read": "2026-12-05"
  },
+ "tradujo de vuelta al inglés": {
+  "en": "translated back into English",
+  "read": "2026-12-06"
+ },
  "trece": {
   "en": "thirteen",
   "read": "2026-12-05"
@@ -8070,6 +8122,14 @@
  "una de cada tres llamadas": {
   "en": "one in three calls",
   "read": "2026-12-05"
+ },
+ "una persona que domine el español": {
+  "en": "a person who is fluent in Spanish",
+  "read": "2026-12-06"
+ },
+ "una traducción del inglés": {
+  "en": "a translation from English",
+  "read": "2026-12-06"
  },
  "uno": {
   "en": "one",

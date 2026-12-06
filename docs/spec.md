@@ -439,9 +439,9 @@ No fluent reviewer is available, so on November 25, 2026 the owner chose a revie
 
 1. An AI model writes the Spanish strings, with the screens and a glossary of the fixed terms in view.
 2. A second, independent system, Google's Cloud Translation, turns each Spanish string back into English. A string that does not come back meaning the same thing is reworked. Until December 4, 2026 this step named Google Translate, whose page does not answer a program ("Reading the Spanish back", below).
-3. Every Spanish page says it is a translation and invites corrections through the "Report a problem" link.
+3. Every Spanish page says it is a translation and invites corrections through a "Report a problem" link of its own ("The line that says a page is a translation", below).
 
-The same three steps apply to every string added later. This is not a native reader's review, which is why the label stays until one has read the pages.
+The same three steps apply to every string added later. This is not a native reader's review, which is why every Spanish page carries the label. No such review is planned: until December 5, 2026 this line said the label stays until a native reader has read the pages, and the owner is not looking for one.
 
 - Every word on the site lives in one strings file per language. Summary sentences are filled from templates in each language, never machine-translated at build time.
 - Spanish pages are a site of their own at es.sazips.com, with the English site's addresses: es.sazips.com/78213/2026-10 is the Spanish of sazips.com/78213/2026-10. The owner's choice of December 4, 2026, over one site with the Spanish under /es/ ("A site of its own", below). A language link sits in the masthead strip of every page.
@@ -483,7 +483,7 @@ The owner chose the first: it costs nothing and moves nothing that is built. Its
 Written and approved on December 4, 2026. The owner chose among the ways offered for eight of its words, and approved the rest as written by merging it. A new or changed word is his to approve.
 
 - **Where it is.** The words are in `sazips/strings/glossary.toml`, and `python -m sazips.glossary` writes the page that lists them, `docs/glossary-es.md`, with what Google read each one back as. A test keeps the page in step with both.
-- **What it holds.** 195 terms in eight groups: the fixed terms, the words every page leans on, page names and labels, and, since December 5, 2026, the words the plain names lean on ("The plain names in Spanish", below) and the words each of the four parts of the sentences leans on: the front page, the brief, the receipts and the site's own pages ("The site's sentences in Spanish", below that). The first three, 67 terms, are the ones approved on December 4. Each has the English, one Spanish form and the writer's own English for the Spanish, which is not an independent reading. Some have a sentence that uses the word, so that it is read back in its place and not only alone. A term whose Spanish was changed after it was read back keeps the form that was tried, and the page lists it with what it read as. A file that lists a term twice, or leaves a part out, is refused.
+- **What it holds.** 201 terms in nine groups: the fixed terms, the words every page leans on, page names and labels, and, since December 5, 2026, the words the plain names lean on ("The plain names in Spanish", below) and the words each of the four parts of the sentences leans on: the front page, the brief, the receipts and the site's own pages ("The site's sentences in Spanish", below that). The ninth is the words the translation line leans on. The first three, 67 terms, are the ones approved on December 4. Each has the English, one Spanish form and the writer's own English for the Spanish, which is not an independent reading. Some have a sentence that uses the word, so that it is read back in its place and not only alone. A term whose Spanish was changed after it was read back keeps the form that was tried, and the page lists it with what it read as. A file that lists a term twice, or leaves a part out, is refused.
 - **Eight choices were the owner's,** each offered with the other ways to say it, what differs, and what Google read each way back as. He took the way proposed for all eight:
 
   | English | Chosen | Read back as | Not chosen |
@@ -552,7 +552,7 @@ What else it showed:
 - **"Usted" and "tú" came back the same,** word for word, as expected.
 - **No word for "flagged" comes back as "flagged".** "Marcado" came back "marked", and "señalado" came back "indicated" alone and "listed" in a sentence.
 
-**Not built.** Three of the four parts of the site's sentences, the line that says a page is a translation, and the Spanish site itself. The first part is written and read back, each sentence filled with real figures as a reader meets it, and a test holds every Spanish string to its reading ("The site's sentences in Spanish", below).
+**Not built.** The Spanish site itself. Its sentences are written in four parts and the line that says a page is a translation in a fifth, each read back filled as a reader meets it, and a test holds every Spanish string to its reading ("The site's sentences in Spanish" and "The line that says a page is a translation", below).
 
 **What was checked.** 24 tests for the command and the glossary, and three for the job, with a stand-in for Google that keeps what it was sent. Broken 70 ways in a scratch copy, each was noticed by a test, once two checks were added: that a text given twice is sent once, and that what was tried for a term is a list and not one word. One of the tests searches everything a run prints or writes for the key, with Google refusing and with Google saying the key back. The job's first run, with no key, wrote "no key" to the record's status, which showed that its checkout, its one permission and its push work. With the key it failed twice more, as it should: once with every reading missing from the pull request's copy, and once with the three new ones missing. It passed when the copy held all 111.
 
@@ -646,7 +646,7 @@ The Spanish strings file is written a part at a time, and each part is the owner
 - **Part 2 is the brief:** 350 strings under 65 tables. They are the brief's opening sentences, reported crime, police calls, the kinds of call, the waits, how calls end, the comparison with the city, the map's words, "How to read this", a zip whose crime is too few to judge, the "Look further" block and the brief's copy as text.
 - **Part 3 is the receipts:** 149 strings under 46 tables. They are the receipt for a flagged zip, for a zip's calls, for one kind of call and for the city's own total, the letter that "Report a problem" starts, and the receipt's copy as text.
 - **Part 4 is the site's own pages:** 293 strings under 86 tables. They are the methods page, the questions page, the About page and the corrections log, the copies as text of those pages, of a front page and of a list of every zip, the index for agents, and the line that says how to cite a page, which a brief's and a receipt's copy as text take too.
-- **Not written yet:** the line that says a page is a translation. No page is built from the file until the Spanish site is.
+- **The line that says a page is a translation** is a part of its own, seven strings under one table, written on December 5, 2026 ("The line that says a page is a translation", below). No page is built from the file until the Spanish site is.
 - **The page.** `python -m sazips.spanish` writes `docs/sentences-es.md`, which sets each string beside its English and beside what Google read it back as. A test keeps the page in step with the two strings files and the readings.
 
 **How a string is read back.** Filled, as a reader meets it, by the site's own code.
@@ -866,7 +866,7 @@ Written on December 5, 2026, and **approved by the owner that day**: he took the
 
 **What was checked.** 47 tests for the sentences, 1,094 in all. A type's article is tried in "What drove it" with made-up counts, in both languages, and so is a receipt's copy as text. Broken 134 ways in a scratch copy, 17 of them new for the receipts, each is noticed by a test. One of the older ways matched the code in two places after this part and was written again. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
 
-Google has now been sent 2,130 texts in all, 140,898 characters.
+Google had by then been sent 2,130 texts in all, 140,898 characters.
 
 #### Part 4: the site's own pages
 
@@ -946,7 +946,7 @@ It is the last part: 293 strings under 86 tables, and with them every table of t
 
 **Left for the build of the Spanish site,** besides what parts 1 to 3 left:
 
-- **The line that says a page is a translation** is not written. It is the next piece.
+- **The line that says a page is a translation** was not written. It came next, in a part of its own.
 - **The line that says how to cite a page gives the page's address.** The Spanish site's are at es.sazips.com.
 - **The label on an example's bar is longer:** "Límite para quedar marcado, 9.9" where the English has "Flag line, 9.9". `scripts/check_examples.py` draws every month, and must be run for the Spanish page.
 - **A month on an example's bar is written small,** as on a chart's axis: "mar 9.6, abr 10.6".
@@ -954,7 +954,58 @@ It is the last part: 293 strings under 86 tables, and with them every table of t
 
 **What was checked.** 52 tests for the sentences, 1,099 in all. Each line of an entry is held to being the line the log says of its made-up pull, in both languages. Broken 158 ways in a scratch copy, 24 of them new for the pages. One got through: the made-up side of a reading that changed could give the reading as it is now where it should give the one published. The test of a copy's marks now reads that line, and each of the 158 is noticed. The job failed after each reading, as it should, until the pull request's copy held every reading, and then passed.
 
-Google has now been sent 2,502 texts in all, 175,156 characters.
+Google had by then been sent 2,502 texts in all, 175,156 characters.
+
+### The line that says a page is a translation
+
+Written on December 5, 2026, and **approved by the owner that day**. He chose what the line says, where it sits, what its link does and where the site says how the Spanish was made, and then approved the words of the link, the letter and the About page's entry as written. The part and the group of words it leans on in the glossary each give the day.
+
+**What the owner chose,** on December 5, 2026:
+
+| Question | Chosen | Not chosen |
+| --- | --- | --- |
+| What the line says | That the page is a translation from English and may have mistakes, and that the English page is the one to go by where the two differ | Only that it is a translation. Or that no fluent Spanish reader has checked it "yet" |
+| Where the site says how the Spanish was made | One entry on the Spanish site's About page | In the line itself, on every page. Or nowhere on the site |
+| Where the line sits | At the foot of every page, above the credit, so that it prints with the page | Under the top strip. Or a short tag at the top and the line at the foot |
+| What its link does | Starts a letter to the project's address with the page's address filled in, as a receipt's link does | No link, and the address in words |
+
+**It promises no review.** The line first proposed said that no fluent Spanish reader had checked the page "yet". The owner is not looking for one, and "yet" said that he was. So the line says the page may have mistakes, and the About page's entry says plainly that no fluent Spanish reader has reviewed the Spanish. A test holds what a translated page says of itself to never saying "yet", "soon" or "until", in either language. The sentence at the top of this section that said the label stays until a native reader has read the pages was reworded with it.
+
+**The words.** Seven strings under `ui.translation`, in both strings files:
+
+| What | English | Spanish | Read back as |
+| --- | --- | --- | --- |
+| The line | This page is a translation from English and may have mistakes. Where the two differ, go by the English page. | Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés. | "This page is a translation from English and may contain errors. If the two do not say the same thing, refer to the English page." |
+| Its link | Report a problem with the translation | Reportar un problema con la traducción | "Report a problem with the translation" |
+| The letter's subject | A problem with the translation | Un problema con la traducción | "A problem with the translation" |
+| The letter's two lines | Page: and What looks wrong: | Página: and Qué se ve mal: | A receipt's letter's own lines, approved with the receipts |
+| The About entry's name | This translation | Esta traducción | "This translation" |
+| The About entry | An AI model wrote the Spanish from a glossary of the site's terms. Google's Cloud Translation then turned each sentence back into English, and any that came back meaning something else was written again. No fluent Spanish reader has reviewed it. | Un modelo de inteligencia artificial escribió el español a partir de un glosario de los términos del sitio. Después, Cloud Translation de Google tradujo cada oración de vuelta al inglés, y las que volvieron con otro significado se escribieron de nuevo. Ninguna persona que domine el español ha revisado esta traducción. | "An artificial intelligence model wrote the Spanish translation using a glossary of the site's terms. Google Cloud Translation then translated each sentence back into English, and those that returned with a different meaning were rewritten. No one fluent in Spanish has reviewed this translation." |
+
+- **The English is in the English strings file and on no English page.** Every Spanish string is written from an English one and read back against it, so the line's English sits in `sazips/strings/en.toml` with the rest. English is the original. A test holds every English page and copy as text to carrying none of it: not the line, its link's words or the About entry.
+- **The entry is the first place the site says an AI model wrote something.** It says what the three steps at the top of this section say, and no more: a model wrote the Spanish, Google's Cloud Translation read it back, and no fluent reader has reviewed it.
+- **The letter** names the page a reader is on, at the Spanish site, and asks what looks wrong. Its last two lines are a receipt's letter's own, and a test holds the two together.
+
+**How it was read back, and what the reading found.** One reading on December 5, 2026. Each string is read as it is, and the letter's line with a made-up page of the Spanish site. Every one came back meaning the same. Two other ways to end the line were read beside the one kept, and so was "que hable español con fluidez" for a fluent reader. Each came back right too, "vale la página en inglés" as "the English version prevails", so none is kept as tried.
+
+**Where the Spanish does not follow the English word for word, and why.**
+
+- **"Where the two differ" is "Si las dos no dicen lo mismo":** if the two do not say the same thing.
+- **"Go by" is "guíese por",** which addresses the reader as "usted".
+- **"Has reviewed it" names the thing again,** "ha revisado esta traducción": "lo" alone is read as a man.
+- **"A fluent Spanish reader" is "una persona que domine el español".**
+
+**Left for the build of the Spanish site.**
+
+- **Drawing it.** The line and its link go at the foot of every page of the Spanish site, above the credit, in each of the eleven templates. The entry goes on the Spanish About page under "What it is". No English page changes.
+- **The copies as text.** A copy carries every fixed word its page shows, so each Spanish copy as text carries the line.
+- **The index for agents.** Whether the Spanish site's index says the site is a translation, in the line's own words, is settled with the build.
+- **The data file.** Its shape is the owner's choice of December 3, 2026. Whether a Spanish page's data file says it is a translation is his to choose then.
+- **The words "la página en inglés"** can carry the link to the same page on the English site, which the top strip already gives.
+
+**What was checked.** 54 tests for the sentences, 1,102 in all. Broken 165 ways in a scratch copy, seven of them new for the line, each is noticed by a test. The job failed after the reading, as it should, until the pull request's copy held every reading, and then passed.
+
+Google has now been sent 2,520 texts in all, 176,679 characters.
 
 ## Agent access
 
@@ -2182,7 +2233,7 @@ Written November 29, 2026, with the owner: what is left, in the order the pieces
 | 1. One command builds a month | One script fetches every table an edition needs and saves the dated snapshot. Maps for the zips still without one, once "which zips get a brief" is settled. Then every month the rule can judge is built with it: 33, from February 2024 through October 2026. The command was built on November 29, 2026 and builds them. The maps wait on which zips get a brief | Building an edition is several scripts run by hand today. Running every past month through one command is its test, and it gives the site its history |
 | 2. The job runs on its own | When the daily watch reports a new month, GitHub Actions builds the edition and opens a pull request. It compares against the last snapshot and notes each published figure that changed: the comparison was built on November 29, 2026 (How it runs, "Comparing two pulls"). Cloudflare serves the site at sazips.com, published when the owner merges. Built in parts: the bucket that keeps each snapshot and a job started by hand, on November 30, 2026; and on December 1 the evening job that proposes a month in a pull request once the watch's record shows it whole, and the rebuild that follows a merge (How it runs, "The bucket", "The job started by hand" and "The month's edition"). Until launch a merge uploads a preview. The check that works each flag out again from the city's service was built on December 1 too ("Each flag, worked out again") | The quiet period starts with the first edition published this way |
 | 3. The missing pages | About and the list of every zip, both built December 1, 2026, and the corrections log, built December 2 (How it runs, "The About page", "The list of every zip" and "The corrections log"); receipts for a brief's flags, built December 2, 2026: a zip's calls and each kind of call (How it runs, "Which claims get a receipt"); and the button on every brief that opens the month's calls at the city, a receipt for the whole city when its own total is flagged, answer 7 in the owner's words, and the two methods entries in his words ("The methods page"), all built December 3; and what the zip box says of a zip with no brief, built December 4 ("The zip box, for a zip with no brief") | Alongside the quiet period. The corrections log's first entry comes with the first monthly proposal |
-| 4. Copies | A text copy for every page and a data file for every page that states a reading, then Spanish. Every page has had its text copy since December 3, 2026 (How it runs, "The copies as text"), and every brief, receipt, front page and list of every zip its data file ("The data file beside a brief" and the section after it). Every copy as text says how to cite its page, and the index for agents is written, since the same day ("How to cite a page, and the index for agents"). The site's four other pages state no reading, and the owner left the data file off them on December 4, 2026. Spanish is left, and it is a site of its own at es.sazips.com, by the owner's choice of the same day (Spanish, "A site of its own"). Its glossary and its plain names are written and approved. Its sentences are written and approved, in four parts: the front page, the brief, the receipts and the site's own pages (Spanish, "The site's sentences in Spanish"). Left are the line that says a page is a translation and the build of the Spanish site | Once the pages stop changing, so each is done once |
+| 4. Copies | A text copy for every page and a data file for every page that states a reading, then Spanish. Every page has had its text copy since December 3, 2026 (How it runs, "The copies as text"), and every brief, receipt, front page and list of every zip its data file ("The data file beside a brief" and the section after it). Every copy as text says how to cite its page, and the index for agents is written, since the same day ("How to cite a page, and the index for agents"). The site's four other pages state no reading, and the owner left the data file off them on December 4, 2026. Spanish is left, and it is a site of its own at es.sazips.com, by the owner's choice of the same day (Spanish, "A site of its own"). Its glossary and its plain names are written and approved. Its sentences are written and approved, in four parts: the front page, the brief, the receipts and the site's own pages (Spanish, "The site's sentences in Spanish"). The line that says a page is a translation is written and approved too (Spanish, "The line that says a page is a translation"). Left is the build of the Spanish site | Once the pages stop changing, so each is done once |
 | 5. Launch checks | Every answer on the questions page is true of the site. The city's replies are in, or a name it has not confirmed goes back to the city's wording. The 988 question is settled. A link pasted into a message shows its card, picture and all, which cannot be seen until sazips.com serves the site (How it runs, "The card a shared link shows"). Then share, through the channels above | Last |
 
 The owner's along the way: sending the note to the city; which zips get a brief; the 988 question; and pointing es.sazips.com at the Spanish site once it is built. The Cloudflare account, its storage, the domain's records and the mailbox for contact@sazips.com were the owner's too, and he set them up on November 30, 2026. The About page is small and can be built at any point. Per-resident rates and the named sides of town stay in later versions.

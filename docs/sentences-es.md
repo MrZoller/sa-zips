@@ -6,8 +6,9 @@ The Spanish strings file is written a part at a time, and each part is the owner
 - **The brief:** approved by the owner, 2026-12-05. 350 strings.
 - **The receipts:** approved by the owner, 2026-12-05. 149 strings.
 - **The site's own pages:** approved by the owner, 2026-12-05. 293 strings.
+- **The line that says a page is a translation:** approved by the owner, 2026-12-05. 7 strings.
 
-**Read back.** 1184 of the 1184 Spanish texts here have been read back into English by Google's Cloud Translation. 267 came back as the site's own English, word for word.
+**Read back.** 1191 of the 1191 Spanish texts here have been read back into English by Google's Cloud Translation. 271 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -2422,6 +2423,30 @@ How to read a row:
 | `calls`, made up | SA Zips, zip 78216, police calls, October 2026, https://sazips.com/78216/2026-10/calls. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | SA Zips, código postal 78216, llamadas policiales, octubre de 2026, https://sazips.com/78216/2026-10/calls. Datos: SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | "SA Zips, zip code 78216, police calls, October 2026, https://sazips.com/78216/2026-10/calls. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY." |
 | `kind`, made up | SA Zips, zip 78216, police calls, Fight, October 2026, https://sazips.com/78216/2026-10/calls/fight. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | SA Zips, código postal 78216, llamadas policiales, Pelea, octubre de 2026, https://sazips.com/78216/2026-10/calls/fight. Datos: SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | "SA Zips, zip code 78216, police calls, Fight, October 2026, https://sazips.com/78216/2026-10/calls/fight. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY." |
 | `city`, made up | SA Zips, the whole city, reported crime, October 2026, https://sazips.com/2026-10/offenses. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY. | SA Zips, toda la ciudad, delitos reportados, octubre de 2026, https://sazips.com/2026-10/offenses. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY. | "SA Zips, Citywide, Reported Offenses, October 2026, https://sazips.com/2026-10/offenses. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY." |
+
+## The line that says a page is a translation
+
+### `ui.translation`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `line`, as it is | This page is a translation from English and may have mistakes. Where the two differ, go by the English page. | Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés. | "This page is a translation from English and may contain errors. If the two do not say the same thing, refer to the English page." |
+| `report`, as it is | Report a problem with the translation | Reportar un problema con la traducción | "Report a problem with the translation" |
+
+### `ui.translation.mail`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `subject`, as it is | A problem with the translation | Un problema con la traducción | "A problem with the translation" |
+| `page`, made up | Page: https://es.sazips.com/78216/2026-10 | Página: https://es.sazips.com/78216/2026-10 | "Page: https://es.sazips.com/78216/2026-10" |
+| `ask`, as it is | What looks wrong:  | Qué se ve mal:  | "What looks bad:" |
+
+### `ui.translation.about`
+
+| String | English | Spanish | Read back |
+| --- | --- | --- | --- |
+| `term`, as it is | This translation | Esta traducción | "This translation" |
+| `text`, as it is | An AI model wrote the Spanish from a glossary of the site's terms. Google's Cloud Translation then turned each sentence back into English, and any that came back meaning something else was written again. No fluent Spanish reader has reviewed it. | Un modelo de inteligencia artificial escribió el español a partir de un glosario de los términos del sitio. Después, Cloud Translation de Google tradujo cada oración de vuelta al inglés, y las que volvieron con otro significado se escribieron de nuevo. Ninguna persona que domine el español ha revisado esta traducción. | "An artificial intelligence model wrote the Spanish translation using a glossary of the site's terms. Google Cloud Translation then translated each sentence back into English, and those that returned with a different meaning were rewritten. No one fluent in Spanish has reviewed this translation." |
 
 ## Reworked after reading back
 

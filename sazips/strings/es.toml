@@ -40,6 +40,11 @@ name = "The site's own pages"
 holds = ["methods.", "questions.", "corrections.", "data.", "ui.methods.", "ui.questions.", "ui.corrections.", "ui.about.", "ui.index.", "ui.copy."]
 approved_on = "2026-12-05"
 
+[[part]]
+name = "The line that says a page is a translation"
+holds = ["ui.translation."]
+approved_on = "2026-12-05"
+
 [brief.kinds.counted]
 # How a count of a kind of call is said, for a name with no forms of its own: "11 llamadas sobre pelea".
 # Not "por": "11 llamadas por persona sospechosa" also reads as 11 calls for each suspicious person.
@@ -1588,6 +1593,24 @@ methods = "SA Zips · métodos"
 questions = "SA Zips · preguntas y respuestas"
 about = "Acerca de SA Zips"
 corrections = "SA Zips · historial de correcciones"
+
+# ------------------------------------------------------------------ the line that says a page is a translation
+# At the foot of every page of this site, above the credit, with a link that starts a letter to the project's
+# address; and the entry on this site's About page that says how the Spanish was made. The line promises no review
+# by a fluent reader. "Guíese" addresses the reader as "usted".
+[ui.translation]
+line = "Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés."
+report = "Reportar un problema con la traducción"
+
+# The letter's last two lines are the receipt's letter's own.
+[ui.translation.mail]
+subject = "Un problema con la traducción"
+page = "Página: {address}"
+ask = "Qué se ve mal: "
+
+[ui.translation.about]
+term = "Esta traducción"
+text = "Un modelo de inteligencia artificial escribió el español a partir de un glosario de los términos del sitio. Después, Cloud Translation de Google tradujo cada oración de vuelta al inglés, y las que volvieron con otro significado se escribieron de nuevo. Ninguna persona que domine el español ha revisado esta traducción."
 
 # What was tried for a sentence and dropped after it was read back, as it was read: the page lists each with what it
 # came back as.

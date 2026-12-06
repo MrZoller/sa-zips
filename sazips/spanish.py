@@ -241,6 +241,8 @@ def figures(w: sentences.Words, key: str = "") -> dict:
         made.update(of_a_receipt(w, key, made))
     if key.startswith(PAGES):
         made.update(of_a_page(w, key, made))
+    if key.startswith(TRANSLATED):
+        made["address"] = f"{SPANISH_SITE}/78216/2026-10"       # the letter names the page a reader is on, at the translated site
     return made
 
 
@@ -387,6 +389,8 @@ def of_a_receipt(w: sentences.Words, key: str, made: dict) -> dict:
 
 
 PAGES = ("methods.", "questions.", "corrections.", "data.", "ui.methods.", "ui.questions.", "ui.corrections.", "ui.about.", "ui.index.", "ui.copy.")
+TRANSLATED = "ui.translation."      # what a page of a translated site says about itself: no English page shows it
+SPANISH_SITE = "https://es.sazips.com"
 SITE = "https://sazips.com"
 WAS, NOW = corrections.Reading(rules.INSIDE, 336, 290, 360), corrections.Reading(rules.BELOW, 286, 290, 360)       # a reading the city's change moved
 MOVED = corrections.Moved("2026-08", corrections.CRIME, "78201", "", False, WAS, NOW)
