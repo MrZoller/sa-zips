@@ -1071,7 +1071,7 @@ Built on December 6, 2026. Two pictures have words in them, and each now has a S
 
 **No English page or picture changes.** The changed scripts drew each of the 59 English marks, the four plain cuts and the English share picture again: every one is the same file, byte for byte. The October 2026 edition, built again, is still the same as before step 1 but for the stylesheet.
 
-**What was checked.** TESTS_LINE
+**What was checked.** Eight more tests, which makes 32 in `tests/test_languages.py` and 1,134 in all. They hold the mark's letters to the month's short name in capitals, in both languages; every month to being drawn in each language, and each file to saying its own language and month; a Spanish mark to being another drawing in the four months whose letters differ and the same drawing in the other eight; a front page to the mark of its language; a month not drawn in a language to being refused; each site to the picture drawn for its language; and the icons to being the same files. The test that holds the marks drawn six months ahead now reads both folders. Broken 26 ways in a scratch copy, the code and the picture files both, each is noticed by a test. The two scripts need the faces and run in no test: what they drew is held instead. The August 2026 edition was then built in Spanish from the pull of November 29 and its front page looked at: AGO over 2026.
 
 **Left for the next steps,** in the order they depend on each other:
 
