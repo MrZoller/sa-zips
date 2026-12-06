@@ -273,6 +273,20 @@ class EveryFixedWordAPageShows(unittest.TestCase):
             "All 190 changes, as a data file: https://sazips.com/corrections/2026-11-12.csv", ""]), copy)
 
 
+class NoEnglishPage(unittest.TestCase):
+    def test_says_it_is_a_translation(self):
+        """What a translated page says of itself is in the English strings file, as the original each translation is written from. No English
+        page shows it, and no copy as text carries it."""
+        own = WORDS.raw("ui.translation")
+        words = [tokens(text) for text in (own["line"], own["report"], own["about"]["term"], own["about"]["text"])]
+        self.assertEqual(len(PAGES), 11)
+        for name, (context, render, _, _) in PAGES.items():
+            page, copy = shown(render(context)), tokens(COPIES[name])
+            for text in words:
+                self.assertNotIn(text, page, name)
+                self.assertNotIn(text, copy, name)
+
+
 class TheFrontPage(unittest.TestCase):
     def test_a_month_with_flags(self):
         self.assertEqual(COPIES["front"].split("\n"), [

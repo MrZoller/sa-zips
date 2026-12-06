@@ -1986,6 +1986,28 @@ text = "The page points you to the city, which keeps the records."
 current = "How current this is"
 source = "Source: SAPD Calls for Service and SAPD Offenses, Open Data SA, CC BY. Map shapes: U.S. Census Bureau."
 
+# ---------------------------------------------------------------- a translated page's own words
+# What a page of a translated site says about itself. No English page shows any of these: English is the original, and
+# they are in this file because every translated string is written from an English one and read back against it.
+# The owner's choices of December 5, 2026: the line sits at the foot of every page, above the credit, so that it
+# prints with the page; its link starts a letter to the project's address with the page's address filled in, as a
+# receipt's does; and the About page of the translated site says how the translation was made. The line promises no
+# review by a fluent reader: none is planned. A new or changed word here is the owner's to approve.
+[ui.translation]
+line = "This page is a translation from English and may have mistakes. Where the two differ, go by the English page."
+report = "Report a problem with the translation"
+
+# The letter that link starts, to the project's address. Its last two lines are a receipt's letter's own.
+[ui.translation.mail]
+subject = "A problem with the translation"
+page = "Page: {address}"
+ask = "What looks wrong: "
+
+# The entry on the translated site's About page, under "What it is".
+[ui.translation.about]
+term = "This translation"
+text = "An AI model wrote the Spanish from a glossary of the site's terms. Google's Cloud Translation then turned each sentence back into English, and any that came back meaning something else was written again. No fluent Spanish reader has reviewed it."
+
 # ---------------------------------------------------------------- the city's records
 # A button that opens reported crime's records opens the city's own table of them, set to the zip and the month. The
 # city's query, whose answer is raw data, is the link under it. The city's table cannot be set to a month of calls, so

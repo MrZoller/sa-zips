@@ -4,7 +4,9 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Read back.** 419 of the 419 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05 to 2026-12-06). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Added since, and not approved:** 1 marked "proposed" below. Each is the owner's to approve.
+
+**Read back.** 419 of the 428 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05 to 2026-12-06). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -582,6 +584,19 @@ Added with the receipts' sentences. Each is said one way wherever a sentence nee
 | the site's math | los cálculos del sitio | the site's calculations | "the site calculations" | Un error en los cálculos del sitio se corrige y se registra. | "An error in the site's calculations is corrected and logged." |
 
 Added with the sentences of the methods, questions, About and corrections pages. Each is said one way wherever a sentence needs it.
+
+## Words the translation line leans on (proposed)
+
+| English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
+| --- | --- | --- | --- | --- | --- |
+| a translation from English | una traducción del inglés | a translation from the English | not read yet |  |  |
+| may have mistakes | puede tener errores | can have errors | not read yet |  |  |
+| go by the English page | guíese por la página en inglés | be guided by the page in English | not read yet | Si las dos no dicen lo mismo, guíese por la página en inglés. | not read yet |
+| AI model | modelo de inteligencia artificial | model of artificial intelligence | not read yet |  |  |
+| turned back into English | tradujo de vuelta al inglés | translated back to the English | not read yet | Cloud Translation de Google tradujo cada oración de vuelta al inglés. | not read yet |
+| a fluent Spanish reader | una persona que domine el español | a person who has mastered Spanish | not read yet | Ninguna persona que domine el español ha revisado esta traducción. | not read yet |
+
+Added with the line that says a page is a translation, and the entry on the About page that says how the Spanish was made.
 
 ## Reworked after reading back
 

@@ -1573,3 +1573,41 @@ en = "the site's math"
 es = "los cálculos del sitio"
 gloss = "the site's calculations"
 use = "Un error en los cálculos del sitio se corrige y se registra."
+
+[[group]]
+open = true
+name = "Words the translation line leans on"
+note = "Added with the line that says a page is a translation, and the entry on the About page that says how the Spanish was made."
+
+[[group.term]]
+en = "a translation from English"
+es = "una traducción del inglés"
+gloss = "a translation from the English"
+
+[[group.term]]
+en = "may have mistakes"
+es = "puede tener errores"
+gloss = "can have errors"
+
+[[group.term]]
+en = "go by the English page"
+es = "guíese por la página en inglés"
+gloss = "be guided by the page in English"
+use = "Si las dos no dicen lo mismo, guíese por la página en inglés."
+
+[[group.term]]
+en = "AI model"
+es = "modelo de inteligencia artificial"
+gloss = "model of artificial intelligence"
+
+[[group.term]]
+en = "turned back into English"
+es = "tradujo de vuelta al inglés"
+gloss = "translated back to the English"
+use = "Cloud Translation de Google tradujo cada oración de vuelta al inglés."
+
+[[group.term]]
+en = "a fluent Spanish reader"
+es = "una persona que domine el español"
+gloss = "a person who has mastered Spanish"
+use = "Ninguna persona que domine el español ha revisado esta traducción."

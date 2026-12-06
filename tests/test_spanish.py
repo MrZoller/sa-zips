@@ -449,6 +449,16 @@ class WhatIsReadBack(unittest.TestCase):
         self.assertTrue(only("ui.index.parts").startswith("En una dirección, {month} es un año y un mes, como 2026-10 para octubre de 2026. {zip} son"))
         self.assertEqual(only("ui.about.touch.write"), "Escriba a contact@sazips.com.")
 
+    def test_a_translated_pages_letter_names_the_page_at_the_translated_site(self):
+        """ "Report a problem with the translation" starts a letter that gives the page a reader is on, which is the Spanish site's. Its last two
+        lines are a receipt's letter's own, in both languages."""
+        (page,) = of("ui.translation.mail.page")
+        self.assertEqual((page.how, page.spanish, page.english),
+                         (spanish.MADE_UP, "Página: https://es.sazips.com/78216/2026-10", "Page: https://es.sazips.com/78216/2026-10"))
+        for words in real():
+            letter, receipts = words["ui"]["translation"]["mail"], words["receipt"]["report_mail"]
+            self.assertEqual([letter[line] for line in ("page", "ask")], [receipts[line] for line in ("page", "ask")])
+
     def test_an_hour_is_read_as_an_axis_writes_it_and_as_a_sentence_says_it(self):
         self.assertEqual([(text.spanish, text.english) for text in of("hours.names[13]")], [("1 p.m.", "1 pm")])
         alone, inside = of("brief.hours.said[13]")
@@ -690,7 +700,7 @@ FIXED = [   # where the English says this, the Spanish says that: the glossary's
     (r"\bcorrections log\b", r"historial de correcciones"), (r"\branking\b", r"ranking"), (r"\bpolice calls?\b", r"llamadas? policial(es)?"),
     (r"\bsan antonio police\b(?! data| calls)", r"policía de san antonio"), (r"\bnormal\b", r"normal"), (r"\bthe city's files\b", r"archivos de datos de la ciudad"),
     (r"\bpatrol areas?\b", r"zonas? de patrullaje"), (r"\brecords\b", r"registr(os|a)\b"), (r"\baverage\b", r"promedi(o|an?)\b"), (r"\bmap\b", r"mapa"),
-    (r"\bflag line\b", r"límite para quedar marcado"),
+    (r"\bflag line\b", r"límite para quedar marcado"), (r"(?<!cloud )\btranslation\b", r"traducción"),
 ]
 SAME = {"lists.comma", "card.picture", "card.title.city", "card.title.front", "areas.names.CENTRAL", "areas.names.DOWNTOWN", "ui.site.name", "ui.site.maker",
         "ui.front.find_example", "ui.front.legend_normal", "dates.month_short",      # a name, a code, or a form both languages write alike
@@ -747,6 +757,16 @@ class TheSentencesThemselves(unittest.TestCase):
         for text in every():
             if text.english is not None and opens(text.english) and not text.key.startswith(SMALL):
                 self.assertTrue(opens(text.spanish), f"{text.key}: {text.spanish!r}")
+
+    def test_what_a_translated_page_says_of_itself_promises_no_review(self):
+        """The owner's words of December 5, 2026: no fluent reader is being sought, so the line and the About page's entry say what is so and
+        never "yet", in either language."""
+        es, en = real()
+        said = lambda words: [value for key, value in spanish.strings(words) if key.startswith("ui.translation.")]
+        self.assertEqual(len(said(es)), 7)
+        for ours, english in zip(said(es), said(en)):
+            self.assertNotRegex(ours.lower(), r"\b(todavía|aún|pronto|por ahora|hasta que)\b")
+            self.assertNotRegex(english.lower(), r"\b(yet|soon|for now|until)\b")
 
     def test_the_reader_is_never_addressed_as_tu(self):
         for key, ours, _ in self.pairs():
