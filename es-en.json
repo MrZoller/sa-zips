@@ -4711,6 +4711,10 @@
   "en": "In April there were 10.6 crimes per day, above the usual range of 8.0 to 9.8 and beyond the 9.9 mark. In March there were 9.6, within the range. That's one month, not two, so it's not marked.",
   "read": "2026-12-05"
  },
+ "En abril hubo 10.6 delitos por día, por encima del rango habitual de 8.0 a 9.8 y también por encima de 9.9, el límite para quedar marcado. En marzo hubo 9.6, dentro del rango. Eso es un mes, no dos, así que no queda marcado.": {
+  "en": "In April there were 10.6 crimes per day, above the usual range of 8.0 to 9.8 and also above 9.9, the threshold for triggering a flag. In March there were 9.6, within the range. That's one month, not two, so it doesn't trigger a flag.",
+  "read": "2026-12-06"
+ },
  "En abril hubo 10.6 delitos por día, por encima del rango habitual de 8.0 a 9.8 y también por encima del límite para marcar de 9.9. En marzo hubo 9.6, dentro del rango. Eso es un mes, no dos, así que no queda marcado.": {
   "en": "In April there were 10.6 crimes per day, above the usual range of 8.0 to 9.8 and also above the threshold of 9.9 for marking. In March there were 9.6, within the range. That's one month, not two, so it's not marked.",
   "read": "2026-12-05"
@@ -4850,6 +4854,10 @@
  "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá del límite para marcar de 7.9.": {
   "en": "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the threshold for marking of 7.9.",
   "read": "2026-12-05"
+ },
+ "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para marcar.": {
+  "en": "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for setting a rate.",
+  "read": "2026-12-06"
  },
  "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado.": {
   "en": "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below 7.9, the threshold for being flagged.",
@@ -6327,6 +6335,10 @@
   "en": "What happens there is not included in this page's count.",
   "read": "2026-12-05"
  },
+ "Los 12 meses anteriores a marzo fueron de 1.96 a 2.52 delitos por día, con un promedio de 2.17. Dos desviaciones estándar por encima de ese promedio es 2.49. En marzo hubo 2.55 por día y en abril, 2.77. Los dos están por encima de ese límite, así que el código postal queda marcado.": {
+  "en": "The 12 months prior to March saw between 1.96 and 2.52 crimes per day, with an average of 2.17. Two standard deviations above that average is 2.49. In March there were 2.55 crimes per day, and in April, 2.77. Both are above that threshold, so the postal code is flagged.",
+  "read": "2026-12-06"
+ },
  "Los 12 meses anteriores a marzo fueron de 1.96 a 2.52 delitos por día, con un promedio de 2.17. Dos desviaciones estándar por encima de ese promedio es 2.49. En marzo hubo 2.55 por día y en abril, 2.77. Los dos pasan el límite, así que el código postal queda marcado.": {
   "en": "The 12 months prior to March saw between 1.96 and 2.52 crimes per day, with an average of 2.17. Two standard deviations above that average is 2.49. In March there were 2.55 crimes per day, and in April, 2.77. Both exceed the threshold, so the postal code is flagged.",
   "read": "2026-12-05"
@@ -6334,6 +6346,10 @@
  "Los 12 meses anteriores a marzo fueron de 1.96 a 2.52 delitos por día, con un promedio de 2.17. Dos desviaciones estándar por encima de ese promedio es 2.49. En marzo hubo 2.55 por día y en abril, 2.77. Los dos pasan la línea, así que el código postal queda marcado.": {
   "en": "The 12 months prior to March saw between 1.96 and 2.52 crimes per day, with an average of 2.17. Two standard deviations above that average is 2.49. In March there were 2.55 crimes per day, and in April, 2.77. Both exceed the threshold, so the postal code is flagged.",
   "read": "2026-12-05"
+ },
+ "Los 12 meses anteriores a septiembre fueron de 14.3 a 18.8 delitos por día, con un promedio de 16.5. Dos desviaciones estándar por debajo de ese promedio es 14.0. En septiembre hubo 12.9 por día y en octubre, 13.3. Los dos están por debajo de ese límite, así que el código postal queda marcado.": {
+  "en": "The 12 months prior to September saw between 14.3 and 18.8 crimes per day, with an average of 16.5. Two standard deviations below that average is 14.0. In September there were 12.9 crimes per day and in October, 13.3. Both are below that threshold, so the postal code is flagged.",
+  "read": "2026-12-06"
  },
  "Los 12 meses anteriores a septiembre fueron de 14.3 a 18.8 delitos por día, con un promedio de 16.5. Dos desviaciones estándar por debajo de ese promedio es 14.0. En septiembre hubo 12.9 por día y en octubre, 13.3. Los dos pasan el límite, así que el código postal queda marcado.": {
   "en": "The 12 months prior to September saw between 14.3 and 18.8 crimes per day, with an average of 16.5. Two standard deviations below that average is 14.0. In September there were 12.9 crimes per day, and in October, 13.3. Both exceed the threshold, so the postal code is flagged.",
