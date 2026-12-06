@@ -8,7 +8,7 @@ The Spanish strings file is written a part at a time, and each part is the owner
 - **The site's own pages:** approved by the owner, 2026-12-05. 293 strings.
 - **The line that says a page is a translation:** proposed, not approved. 7 strings.
 
-**Read back.** 1185 of the 1191 Spanish texts here have been read back into English by Google's Cloud Translation. 267 came back as the site's own English, word for word.
+**Read back.** 1191 of the 1191 Spanish texts here have been read back into English by Google's Cloud Translation. 271 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -2430,23 +2430,23 @@ How to read a row:
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
-| `line`, as it is | This page is a translation from English and may have mistakes. Where the two differ, go by the English page. | Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés. | not read yet |
-| `report`, as it is | Report a problem with the translation | Reportar un problema con la traducción | not read yet |
+| `line`, as it is | This page is a translation from English and may have mistakes. Where the two differ, go by the English page. | Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés. | "This page is a translation from English and may contain errors. If the two do not say the same thing, refer to the English page." |
+| `report`, as it is | Report a problem with the translation | Reportar un problema con la traducción | "Report a problem with the translation" |
 
 ### `ui.translation.mail`
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
-| `subject`, as it is | A problem with the translation | Un problema con la traducción | not read yet |
-| `page`, made up | Page: https://es.sazips.com/78216/2026-10 | Página: https://es.sazips.com/78216/2026-10 | not read yet |
+| `subject`, as it is | A problem with the translation | Un problema con la traducción | "A problem with the translation" |
+| `page`, made up | Page: https://es.sazips.com/78216/2026-10 | Página: https://es.sazips.com/78216/2026-10 | "Page: https://es.sazips.com/78216/2026-10" |
 | `ask`, as it is | What looks wrong:  | Qué se ve mal:  | "What looks bad:" |
 
 ### `ui.translation.about`
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
-| `term`, as it is | This translation | Esta traducción | not read yet |
-| `text`, as it is | An AI model wrote the Spanish from a glossary of the site's terms. Google's Cloud Translation then turned each sentence back into English, and any that came back meaning something else was written again. No fluent Spanish reader has reviewed it. | Un modelo de inteligencia artificial escribió el español a partir de un glosario de los términos del sitio. Después, Cloud Translation de Google tradujo cada oración de vuelta al inglés, y las que volvieron con otro significado se escribieron de nuevo. Ninguna persona que domine el español ha revisado esta traducción. | not read yet |
+| `term`, as it is | This translation | Esta traducción | "This translation" |
+| `text`, as it is | An AI model wrote the Spanish from a glossary of the site's terms. Google's Cloud Translation then turned each sentence back into English, and any that came back meaning something else was written again. No fluent Spanish reader has reviewed it. | Un modelo de inteligencia artificial escribió el español a partir de un glosario de los términos del sitio. Después, Cloud Translation de Google tradujo cada oración de vuelta al inglés, y las que volvieron con otro significado se escribieron de nuevo. Ninguna persona que domine el español ha revisado esta traducción. | "An artificial intelligence model wrote the Spanish translation using a glossary of the site's terms. Google Cloud Translation then translated each sentence back into English, and those that returned with a different meaning were rewritten. No one fluent in Spanish has reviewed this translation." |
 
 ## Reworked after reading back
 
@@ -2454,9 +2454,6 @@ A sentence that did not come back meaning the same thing was changed. What was t
 
 | String | Tried | Read back | Now |
 | --- | --- | --- | --- |
-| `ui.translation.line` | Esta página es una traducción del inglés y puede tener errores. Donde las dos difieran, vale la página en inglés. | not read yet | Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés. |
-| `ui.translation.line` | Esta página es una traducción del inglés y puede tener errores. Si esta página y la página en inglés no dicen lo mismo, guíese por la página en inglés. | not read yet | Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés. |
-| `ui.translation.about.text` | Un modelo de inteligencia artificial escribió el español a partir de un glosario de los términos del sitio. Después, Cloud Translation de Google tradujo cada oración de vuelta al inglés, y las que volvieron con otro significado se escribieron de nuevo. Ninguna persona que hable español con fluidez ha revisado esta traducción. | not read yet | Un modelo de inteligencia artificial escribió el español a partir de un glosario de los términos del sitio. Después, Cloud Translation de Google tradujo cada oración de vuelta al inglés, y las que volvieron con otro significado se escribieron de nuevo. Ninguna persona que domine el español ha revisado esta traducción. |
 | `dates.today` | La ciudad muestra sus registros tal como están hoy. Esta página los cuenta tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos. | "The city displays its records as they stand today. This page shows them as they stood on November 25, 2026, so the two numbers may differ." | La ciudad muestra sus registros tal como están hoy. Esta página hizo su conteo con los registros tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos. |
 | `fractions.about` | Cerca de dos de cada tres llamadas terminaron sin un reporte escrito. | "Nearly two out of every three calls ended without a written report." | Alrededor de dos de cada tres llamadas terminaron sin un reporte escrito. |
 | `front.rest.flags.some` | Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Cerca de ocho lo están en cualquier mes, por azar. | "The other 48 postal codes were not unusual. Nine of them were outside their usual range in October without being marked. About eight of them are marked in any given month, by chance." | Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Alrededor de ocho quedan fuera de su rango en cualquier mes, por azar. |

@@ -1615,9 +1615,6 @@ text = "Un modelo de inteligencia artificial escribió el español a partir de u
 # What was tried for a sentence and dropped after it was read back, as it was read: the page lists each with what it
 # came back as.
 [tried]
-"ui.translation.line" = ["Esta página es una traducción del inglés y puede tener errores. Donde las dos difieran, vale la página en inglés.",
-    "Esta página es una traducción del inglés y puede tener errores. Si esta página y la página en inglés no dicen lo mismo, guíese por la página en inglés."]
-"ui.translation.about.text" = ["Un modelo de inteligencia artificial escribió el español a partir de un glosario de los términos del sitio. Después, Cloud Translation de Google tradujo cada oración de vuelta al inglés, y las que volvieron con otro significado se escribieron de nuevo. Ninguna persona que hable español con fluidez ha revisado esta traducción."]
 "dates.today" = ["La ciudad muestra sus registros tal como están hoy. Esta página los cuenta tal como estaban el 25 de noviembre de 2026, así que los dos números pueden ser distintos."]
 "fractions.about" = ["Cerca de dos de cada tres llamadas terminaron sin un reporte escrito."]
 "front.rest.flags.some" = ["Los otros 48 códigos postales no fueron inusuales. Nueve de ellos estuvieron fuera de su rango habitual en octubre sin quedar marcados. Cerca de ocho lo están en cualquier mes, por azar."]
