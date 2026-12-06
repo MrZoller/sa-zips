@@ -1052,7 +1052,7 @@ Built on December 6, 2026. Every Spanish page carries the line the owner approve
 - **In the index for agents,** by the owner's choice of December 6, 2026: the line, in its own words, and under it the English index, "English: https://sazips.com/llms.txt". It stands above everything the index gives to read a figure by, so that a program reading es.sazips.com knows which site to go by.
 - **Not in a data file,** by his choice of the same day. A data file says its language, and its names stay the same in both languages. The other way was a field that names the English page, which the English files would have had to carry too, left empty.
 
-**No English page changes.** The October 2026 edition was built again: every page, copy as text and data file is still the same as before step 1, byte for byte. The stylesheet gains the line's two rules.
+**No English page changes.** The October 2026 edition was built again: every page, copy as text and data file is still the same as before step 1, byte for byte. The stylesheet gains one rule, for the line's link, and its rule for a printed page leaves that link off.
 
 **A look at phone width.** Every kind of Spanish page was measured again at 320, 360 and 390 px. Nothing runs past the screen and nothing is cut off. At the foot of a brief the line takes three lines at 390 px and its link a fourth.
 
