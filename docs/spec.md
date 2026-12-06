@@ -1088,7 +1088,7 @@ Built on December 6, 2026. One run builds each edition in English and in Spanish
 
 **No English page changes.** The October 2026 edition, built again with no Spanish site, is still the same as before step 1 but for the stylesheet.
 
-**What was checked.** TESTS_LINE
+**What was checked.** 16 more tests, 1,150 in all: five build each site from the pinned tables told where the other is, eight hold the command and three the proposal. They hold every page's language link to the same page on the site it was told, and everything else on either site to being as it was; a Spanish copy to the English site's own address; an address to https and a host; the builder to being told Spanish for the second site, and each site the other's address; a month to being built in both or reported; and a run that says where the sites are with no folder for the Spanish one to being refused before the city or the bucket is asked. Broken 56 ways in a scratch copy, each is noticed by a test. Both sites were then built in one run from the pull of November 29, with the two addresses and without, and compared file by file, as said above.
 
 **Left for the next steps,** in the order they depend on each other:
 
