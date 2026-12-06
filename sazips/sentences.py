@@ -744,6 +744,26 @@ def report_mail(words: Words, zip_code: str | None, month: str, claim: str, addr
     return [words.line(f"receipt.city.report_mail.{key}" if key in city else f"receipt.report_mail.{key}", **told) for key in ("subject", *MAIL)]
 
 
+def translated(words: Words) -> str | None:
+    """What a page of a translated site says of itself: that it is a translation from English and may have mistakes,
+    and which page to go by. English is the original, and an English page says none of it."""
+    return None if words.language == "en" else words.raw("ui.translation.line")
+
+
+def translation_mail(words: Words, address: str) -> list:
+    """The letter a translated page's "Report a problem with the translation" link starts: its subject, then its
+    lines. It names the page a reader is on and asks what looks wrong, as a receipt's letter does."""
+    mail = words.raw("ui.translation.mail")
+    return [mail["subject"], mail["page"].format(address=address), mail["ask"]]
+
+
+def copy_translated(words: Words, english: str) -> list:
+    """The lines a translated page's copy as text carries for it: the line, then the same page on the English site,
+    as a copy gives each link, its words and its address in full. A copy has no top strip to find it in."""
+    line = translated(words)
+    return [] if line is None else [line, words.raw("ui.copy.link").format(label=words.raw("ui.site.other_language"), address=english)]
+
+
 def cite(words: Words, page: str, address: str, month: str, zip_code: str | None = None, kind: str | None = None) -> str:
     """The line that says how to cite a page, in its data file and in its copy as text. `page` names the line under
     `data.cite`: "brief", "front", "zips", "methods", or "receipt.zip" for a receipt of a zip's reported crime. `month`
@@ -775,7 +795,8 @@ def receipt_words(words: Words, zip_code: str | None, calls: bool = False, kind:
     return t
 
 
-def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dict, address: str, calls: bool = False, kind: str | None = None) -> str:
+def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dict, address: str, calls: bool = False, kind: str | None = None,
+                 english: str | None = None) -> str:
     """The receipt as plain text: what its copy button copies, and the file beside the page. With `calls` it is the
     receipt for a zip's calls, which words four of its lines for calls and lists the kinds police start apart. With
     `kind`, the site's name for one kind of call, it is that kind's receipt: the one for calls, with its own first line
@@ -799,7 +820,7 @@ def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dic
         lines.append(" ".join(line.text for line in said["drove"]))
     lines += ["", " ".join(line.text for line in said["counted"]), t["rule"],
               t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
-              said["source"].text + " " + said["today"].text, "",
+              said["source"].text + " " + said["today"].text, *copy_translated(words, english), "",
               cited(words, cite(words, f"receipt.{receipt_place(zip_code, calls, kind)}", address, v.this.month, zip_code, kind)),
               t["address"].format(address=address)]
     return "\n".join(lines) + "\n"
@@ -1303,7 +1324,7 @@ def keep_in_mind(words: Words, said: dict) -> list:
     return [call] + [line for line in read if line != call]
 
 
-def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled: str, receipts=None) -> str:
+def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled: str, receipts=None, english: str | None = None) -> str:
     """The brief as plain text: what its copy button copies, and the file beside the page. Every list is whole here.
     `receipts` gives the address of the receipt for each flagged measure, which goes with that measure's line: under
     "crime" and "calls" the zip's two, and under "kinds" one for each flagged kind of call, by the city's name for it."""
@@ -1376,7 +1397,8 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
         city_wait=ui["city"]["few"] if b.city_wait.median is None else clock(b.city_wait.median)) + " " + said["city"].text)
     mind = keep_in_mind(words, said)
     lines += ["", words.raw("receipt.text.rule"), t["mind"].format(lines=" ".join(mind)) + " " + words.raw("receipt.text.ranking"),
-              t["source"].format(records=" ".join(line.text for line in dates(words, last_day, pulled))) + " " + today(words, pulled).text, "",
+              t["source"].format(records=" ".join(line.text for line in dates(words, last_day, pulled))) + " " + today(words, pulled).text,
+              *copy_translated(words, english), "",
               cited(words, cite(words, "brief", address, b.month, b.zip_code)), t["address"].format(address=address)]
     return "\n".join(lines) + "\n"
 

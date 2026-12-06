@@ -95,7 +95,7 @@
 {% for line in dates %}<div>{{ line }}</div>
 {% endfor %}<div>{{ ui.front.source }}</div>
 <nav class="site-nav" aria-label="{{ ui.site.name }}">{% for link in nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</nav>
-<div class="credit">{{ credit | safe }}</div>
+{% include "translated.html" %}<div class="credit">{{ credit | safe }}</div>
 </footer>
 
 </div>

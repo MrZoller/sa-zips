@@ -17,6 +17,7 @@ import re
 import shutil
 import tempfile
 import unittest
+import urllib.parse
 from pathlib import Path
 from unittest import mock
 
@@ -164,8 +165,9 @@ class TheAddressesOfASpanishPage(unittest.TestCase):
 
     def test_every_other_address_it_gives_is_the_spanish_sites_own(self):
         for at, text in SITES["es"].items():
-            there = text.count(ENGLISH)
-            self.assertEqual(there, 1 if at.endswith(".html") else 0, at)        # a page's one link to English, and nothing else
+            there = text.count(ENGLISH)                 # a page's one link to English, which its copy as text gives too
+            held = 1 if 'id="page-text"' in text else 0     # and a brief or a receipt holds its copy, for the button that copies it
+            self.assertEqual(there, 0 if at.endswith(".json") else 1 + held, at)
         brief = pages("es")["78213/2026-10/index.html"]
         self.assertIn(f'<meta property="og:url" content="{SPANISH}/78213/2026-10">', brief)
         self.assertIn(f'<meta property="og:image" content="{SPANISH}/share.png">', brief)
@@ -183,6 +185,103 @@ class TheAddressesOfASpanishPage(unittest.TestCase):
                 self.assertEqual(data["page"], f"{site}/{at.removesuffix('.json')}", at)
         ours, theirs = (json.loads(SITES[language]["78213/2026-10.json"]) for language in ("es", "en"))
         self.assertEqual(sorted(ours), sorted(theirs))                           # the names are the same in every language
+
+
+class TheLineThatSaysAPageIsATranslation(unittest.TestCase):
+    """The owner's choices of December 5 and 6, 2026: the line sits at the foot of every Spanish page, above the credit; its link starts a
+    letter to the project's address with the page's own address in it; the About page says how the Spanish was made; the index for
+    agents says the site is a translation, in the line's own words; and a data file is left as it is."""
+
+    LINE = "Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés."
+    FOOT = re.compile(r'<div class="translated">([^<]*) <a href="([^"]*)">([^<]*)</a></div>\n<div(?: class="credit")?>')
+
+    def own(self, at: str) -> str:
+        """Where a page sits under its site, as its letter names it."""
+        if at in ("index.html", f"{MONTH}/index.html"):
+            return f"{MONTH}/"
+        return at if at == "404.html" else at.removesuffix("index.html").rstrip("/")
+
+    def test_every_spanish_page_carries_it_once_right_above_the_credit(self):
+        for at, page in pages("es").items():
+            (found,) = self.FOOT.findall(page)
+            self.assertEqual((found[0], found[2]), (self.LINE, "Reportar un problema con la traducción"), at)
+            self.assertEqual(page.count('class="translated"'), 1, at)
+            credit = page.index("Un proyecto de")
+            self.assertLess(page.index('class="translated"'), credit, at)
+            self.assertNotIn("</footer>", page[page.index('class="translated"'):credit], at)      # in the same foot as the credit
+
+    def test_its_link_starts_a_letter_to_the_projects_address_that_names_the_page(self):
+        for at, page in pages("es").items():
+            href = html.unescape(self.FOOT.findall(page)[0][1])
+            to, _, rest = href.partition("?")
+            told = urllib.parse.parse_qs(rest, keep_blank_values=True)
+            self.assertEqual(to, "mailto:contact@sazips.com", at)
+            self.assertEqual(told["subject"], ["Un problema con la traducción"], at)
+            self.assertEqual(told["body"], [f"Página: {SPANISH}/{self.own(at)}\n\nQué se ve mal: "], at)
+        words = sentences.Words.load("es")
+        self.assertEqual(sentences.translation_mail(words, "https://es.sazips.com/about"),
+                         ["Un problema con la traducción", "Página: https://es.sazips.com/about", "Qué se ve mal: "])
+
+    def test_no_english_page_copy_or_data_file_carries_any_of_it(self):
+        english = sentences.Words.load("en")
+        self.assertIsNone(sentences.translated(english))
+        self.assertIsNone(build.translated(english, "about"))
+        self.assertEqual(sentences.copy_translated(english, "anywhere"), [])
+        own = english.raw("ui.translation")
+        for at, text in SITES["en"].items():
+            self.assertNotIn("translated", text, at)
+            for words in (own["line"], own["report"], own["about"]["term"] + "<", own["about"]["text"], own["mail"]["subject"]):
+                self.assertNotIn(words, html.unescape(text), at)
+
+    def test_a_spanish_copy_as_text_carries_the_line_and_then_the_english_page(self):
+        """A copy has no top strip, so it gives the page the line says to go by, as a copy gives each link: its words and its address in full.
+        The link that starts a letter steers the page, and is not in a copy, as a receipt's "Report a problem" is not."""
+        copies = {at: text for at, text in SITES["es"].items() if at.endswith(".txt") and at != "llms.txt"}
+        self.assertGreater(len(copies), 10)
+        for at, text in copies.items():
+            lines = text.split("\n")
+            self.assertEqual(lines.count(self.LINE), 1, at)
+            here = lines.index(self.LINE)
+            where = at.removesuffix(".txt")
+            english = f"{ENGLISH}/{where}/" if where == MONTH else f"{ENGLISH}/{where}"
+            self.assertEqual(lines[here + 1:here + 3], [f"English: {english}", ""], at)
+            self.assertTrue(lines[here + 3].startswith("Cómo citar: "), at)               # then how to cite the page, and its address
+            self.assertNotEqual(lines[here - 1], "", at)                                   # with the lines every page ends on
+            self.assertNotIn("Reportar un problema con la traducción", text, at)
+
+    def test_the_spanish_index_for_agents_says_the_site_is_a_translation(self):
+        lines = SITES["es"]["llms.txt"].split("\n")
+        here = lines.index(self.LINE)
+        self.assertEqual(lines[here + 1:here + 3], [f"English: {ENGLISH}/llms.txt", ""])
+        self.assertLess(here, lines.index("### Cómo leer esto"))                           # before anything is read by it
+        self.assertNotIn("translation", SITES["en"]["llms.txt"])
+
+    def test_the_spanish_about_page_says_how_the_spanish_was_made(self):
+        entry = sentences.Words.load("es").raw("ui.translation.about")
+        self.assertEqual(entry["term"], "Esta traducción")
+        about = html.unescape(pages("es")["about/index.html"])
+        row = f'<div class="entry"><span class="term">{entry["term"]}</span><span class="body">{entry["text"]}</span></div>'
+        self.assertEqual(about.count(row), 1)
+        terms = re.findall(r'<div class="entry"><span class="term">([^<]*)</span>', about)
+        self.assertEqual(terms[:5], ["Independiente", "No comercial", "No es un ranking", "Abierto", "Esta traducción"])
+        self.assertIn(f'{entry["term"]}: {entry["text"]}', SITES["es"]["about.txt"])
+        english = re.findall(r'<div class="entry"><span class="term">([^<]*)</span>', pages("en")["about/index.html"])
+        self.assertEqual(english, ["Independent", "Non-commercial", "Not a ranking", "Open"])
+        self.assertEqual(terms, ["Independiente", "No comercial", "No es un ranking", "Abierto", "Esta traducción"])
+
+    def test_a_data_file_is_left_as_it_is(self):
+        """It says its language, and its names are the same in both: nothing in it says it is a translation."""
+        for at, text in SITES["es"].items():
+            if at.endswith(".json"):
+                self.assertNotIn("traducción", text, at)
+                self.assertNotIn("translat", text, at)
+
+    def test_the_link_is_left_off_a_printed_page_and_the_line_is_not(self):
+        css = (build.HERE / "static" / "site.css").read_text(encoding="utf-8")
+        printed = css[css.index("@media print"):]
+        hidden = printed[:printed.index("{ display: none; }")]
+        self.assertIn(".translated a,", hidden)
+        self.assertNotRegex(hidden, r"\.translated[ ,]*(?!a)[,{]")
 
 
 class TheStylesheet(unittest.TestCase):
