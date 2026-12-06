@@ -11,7 +11,8 @@
 # It changes nothing on main and publishes nothing. Merging is the owner's.
 #
 # It needs git, the GitHub CLI with GH_TOKEN set, and python3. ADDRESSES names a file of preview addresses,
-# one a line, to put in the pull request; OWNER is who to assign it to.
+# one a line, to put in the pull request, and SPANISH_ADDRESSES the same for the Spanish site's preview;
+# OWNER is who to assign it to.
 
 set -euo pipefail
 
@@ -26,14 +27,18 @@ branch="$(read_note branch)"
 title="$(read_note title)"
 
 # Put the preview's address where the body leaves room for it.
-python3 - "$notes/body.md" "${ADDRESSES:-}" <<'PY'
+python3 - "$notes/body.md" "${ADDRESSES:-}" "${SPANISH_ADDRESSES:-}" <<'PY'
 import sys
 from pathlib import Path
-body, addresses = Path(sys.argv[1]), sys.argv[2]
+body = Path(sys.argv[1])
 mark = "<!-- the preview's address goes here -->"
-found = [line.strip() for line in Path(addresses).read_text().splitlines() if line.strip()] if addresses and Path(addresses).exists() else []
+read = lambda name: [line.strip() for line in Path(name).read_text().splitlines() if line.strip()] if name and Path(name).exists() else []
+found, spanish = read(sys.argv[2]), read(sys.argv[3])
+listed = lambda addresses: "\n".join(f"- {address}" for address in addresses)
 if found:
-    said = "The preview of the whole site as it would be rebuilt. Anyone with the address can open it:\n\n" + "\n".join(f"- {address}" for address in found)
+    said = "The preview of the whole site as it would be rebuilt. Anyone with the address can open it:\n\n" + listed(found)
+    if spanish:
+        said += "\n\nThe same in Spanish:\n\n" + listed(spanish)
 else:
     said = "No preview address was recorded for this run."
 text = body.read_text(encoding="utf-8")

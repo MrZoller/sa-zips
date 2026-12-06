@@ -2,16 +2,17 @@ name: Rebuild the site from the published pull
 
 # Runs when published/site.toml changes on main, which only a pull request
 # the owner merged can do, and it can be started by hand. It fetches the pull
-# that file names from the project's bucket, builds every edition from it and
-# uploads the site.
+# that file names from the project's bucket, builds every edition from it in
+# English and in Spanish, and uploads the two sites.
 #
 # It runs too when an entry of the corrections log that was written by hand is
 # merged, under published/entries/: a correction or a rule change is on the
 # site only once the site is built again.
 #
-# Until launch the upload is a preview, under the name "staging", and not the
-# address sazips.com will serve: the site is not finished. Launch changes
-# that, in a pull request of its own. See docs/spec.md, "The month's edition".
+# Until launch each upload is a preview, under the name "staging" in its
+# site's project, and not the address sazips.com or es.sazips.com will serve:
+# the site is not finished. Launch changes that, in a pull request of its
+# own. See docs/spec.md, "The month's edition".
 
 on:
   push:
@@ -34,6 +35,9 @@ defaults:
 
 env:
   BUCKET: sazips-snapshots
+  # Each language is a site of its own, in a Cloudflare Pages project of its own. The English one is the
+  # upload script's own, sazips.
+  SPANISH_PROJECT: sazips-es
   # The faces the site serves, at the version every name on a map was measured from.
   FONTS: >-
     @fontsource-variable/fraunces@5.3.0
@@ -44,7 +48,7 @@ jobs:
   rebuild:
     name: Rebuild and upload
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -59,13 +63,32 @@ jobs:
       - name: Fetch the typefaces
         run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/fonts" $FONTS
 
-      # The pull is fetched from the bucket and the city is asked nothing. One edition
-      # that cannot be built fails the step, so a site with a month missing is never uploaded.
+      # A preview's address is its name and its project's own address at the host, so both are known
+      # before anything is built, and each site's pages are told where the other's will be. This makes
+      # the Spanish site's project the first time it runs.
+      - name: Ask where each project serves its previews
+        id: where
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          english="$(scripts/upload_site.sh --host)"
+          spanish="$(PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh --host)"
+          {
+            echo "english=$english"
+            echo "spanish=$spanish"
+          } >> "$GITHUB_OUTPUT"
+
+      # The pull is fetched from the bucket and the city is asked nothing. Each edition is built in
+      # English and in Spanish. One that cannot be built in either fails the step, so a site with a
+      # month missing is never uploaded.
       - name: Build every edition from the published pull
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          ENGLISH: ${{ steps.where.outputs.english }}
+          SPANISH: ${{ steps.where.outputs.spanish }}
         run: |
           day="$(python3 -m sazips.published snapshot)"
           {
@@ -74,12 +97,17 @@ jobs:
             echo "- published/site.toml names the pull of $day."
           } >> "$GITHUB_STEP_SUMMARY"
           .venv/bin/python -u -m sazips.job "$RUNNER_TEMP/snapshots" --bucket "$BUCKET" --day "$day" --all \
-            --out "$RUNNER_TEMP/site" --fonts "$RUNNER_TEMP/fonts/node_modules/@fontsource-variable" | tee "$RUNNER_TEMP/built.txt"
+            --out "$RUNNER_TEMP/site" --spanish "$RUNNER_TEMP/site-es" \
+            --english-at "https://staging.$ENGLISH" --spanish-at "https://staging.$SPANISH" \
+            --fonts "$RUNNER_TEMP/fonts/node_modules/@fontsource-variable" | tee "$RUNNER_TEMP/built.txt"
           grep -E "the bucket|editions built" "$RUNNER_TEMP/built.txt" | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY" || true
 
-      # Not the address sazips.com will serve. The script refuses that one.
-      - name: Upload the site as a preview
+      # Not the address a site's domain will serve. The script refuses that one. The Spanish site
+      # goes first, so that the English pages' link to it opens a page from the start.
+      - name: Upload the two sites as previews
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: scripts/upload_site.sh "$RUNNER_TEMP/site" staging
+        run: |
+          PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh "$RUNNER_TEMP/site-es" staging
+          scripts/upload_site.sh "$RUNNER_TEMP/site" staging

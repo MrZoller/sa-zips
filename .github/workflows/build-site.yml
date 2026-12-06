@@ -2,12 +2,13 @@ name: Build the site and preview it
 
 # Started by hand. It gets the day's snapshot of the city's files, from the
 # project's bucket if it is there and from the city if it is not, keeps it in
-# the bucket, builds every edition from it, and uploads the site as a preview.
+# the bucket, builds every edition from it in English and in Spanish, and
+# uploads the two sites as previews, each of which links the other.
 #
-# Nothing here reaches sazips.com. The upload goes under the name "preview"
-# in the site's Cloudflare Pages project, never to the branch the domain will
-# serve, so starting this job cannot publish. See docs/spec.md, "The job
-# started by hand".
+# Nothing here reaches sazips.com or es.sazips.com. Each upload goes under the
+# name "preview" in its site's Cloudflare Pages project, never to the branch a
+# domain will serve, so starting this job cannot publish. See docs/spec.md,
+# "The job started by hand".
 #
 # On a pull request that touches this file or the store, it only checks that
 # the bucket's key and the upload token are accepted from GitHub's network.
@@ -39,6 +40,9 @@ defaults:
 
 env:
   BUCKET: sazips-snapshots
+  # Each language is a site of its own, in a Cloudflare Pages project of its own. The English one is the
+  # upload script's own, sazips.
+  SPANISH_PROJECT: sazips-es
   # The faces the site serves, at the version every name on a map was measured from.
   FONTS: >-
     @fontsource-variable/fraunces@5.3.0
@@ -64,11 +68,15 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: python3 -m sazips.store --bucket "$BUCKET" has
 
+      # It asks for the account's projects and says where each of the two serves its previews, or that
+      # it is not made yet. It makes nothing.
       - name: Cloudflare accepts the upload token
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: scripts/upload_site.sh --check
+        run: |
+          scripts/upload_site.sh --check
+          PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh --check
 
       - name: The typefaces can be fetched
         run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/fonts" $FONTS
@@ -92,28 +100,51 @@ jobs:
       - name: Fetch the typefaces
         run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/fonts" $FONTS
 
+      # A preview's address is its name and its project's own address at the host, so both are known
+      # before anything is built, and each site's pages are told where the other's will be. This makes
+      # the Spanish site's project the first time it runs.
+      - name: Ask where each project serves its previews
+        id: where
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          english="$(scripts/upload_site.sh --host)"
+          spanish="$(PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh --host)"
+          {
+            echo "english=$english"
+            echo "spanish=$spanish"
+          } >> "$GITHUB_OUTPUT"
+
       # A day already in the bucket is fetched and the city is asked nothing.
       # Today's, if the bucket does not hold it, is pulled and stored before
-      # anything is built from it. One edition that cannot be built fails the
-      # step, so a site with a month missing is never uploaded.
+      # anything is built from it. Each edition is built in English and in
+      # Spanish. One that cannot be built in either fails the step, so a site
+      # with a month missing is never uploaded.
       - name: Get the snapshot and build every edition
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           DAY: ${{ inputs.day }}
+          ENGLISH: ${{ steps.where.outputs.english }}
+          SPANISH: ${{ steps.where.outputs.spanish }}
         run: |
-          options=(--all --bucket "$BUCKET" --out "$RUNNER_TEMP/site")
+          options=(--all --bucket "$BUCKET" --out "$RUNNER_TEMP/site" --spanish "$RUNNER_TEMP/site-es")
+          options+=(--english-at "https://preview.$ENGLISH" --spanish-at "https://preview.$SPANISH")
           options+=(--fonts "$RUNNER_TEMP/fonts/node_modules/@fontsource-variable")
           if [ -n "$DAY" ]; then options+=(--day "$DAY"); fi
           .venv/bin/python -u -m sazips.job "$RUNNER_TEMP/snapshots" "${options[@]}" | tee "$RUNNER_TEMP/built.txt"
 
-      # Under the name "preview", never the address sazips.com will serve. The script refuses that one.
-      - name: Upload the site as a preview
+      # Under the name "preview", never the address a site's domain will serve. The script refuses that one.
+      # The Spanish site goes first, so that the English pages' link to it opens a page from the start.
+      - name: Upload the two sites as previews
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: scripts/upload_site.sh "$RUNNER_TEMP/site" preview
+        run: |
+          PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh "$RUNNER_TEMP/site-es" preview
+          scripts/upload_site.sh "$RUNNER_TEMP/site" preview
 
       - name: Say what was built
         if: ${{ !cancelled() }}

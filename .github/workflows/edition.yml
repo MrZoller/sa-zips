@@ -8,10 +8,10 @@ name: The month's edition
 # When a month is due and no pull request for it is open, it gets the day's
 # snapshot of the city's files through the project's bucket.
 # If that pull holds a whole month the site does not have, it sets the pull
-# beside the one the site is built from, builds every edition, uploads the
-# site as a preview, and opens a pull request that names the new pull in
-# published/site.toml. If the pull adds no month, the snapshot is stored and
-# nothing else happens.
+# beside the one the site is built from, builds every edition in English and
+# in Spanish, uploads the two sites as previews, and opens a pull request
+# that names the new pull in published/site.toml. If the pull adds no month,
+# the snapshot is stored and nothing else happens.
 #
 # It publishes nothing. Merging the pull request is the owner's, and the
 # rebuild that follows is .github/workflows/publish.yml. See docs/spec.md,
@@ -45,6 +45,9 @@ defaults:
 
 env:
   BUCKET: sazips-snapshots
+  # Each language is a site of its own, in a Cloudflare Pages project of its own. The English one is the
+  # upload script's own, sazips.
+  SPANISH_PROJECT: sazips-es
   # The faces the site serves, at the version every name on a map was measured from.
   FONTS: >-
     @fontsource-variable/fraunces@5.3.0
@@ -98,7 +101,25 @@ jobs:
         if: ${{ steps.due.outputs.due == 'true' }}
         run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/fonts" $FONTS
 
-      # Nothing is proposed unless every edition builds from the pull.
+      # A preview's address is its name and its project's own address at the host, so both are known
+      # before anything is built, and each site's pages are told where the other's will be. This makes
+      # the Spanish site's project the first time it runs.
+      - name: Ask where each project serves its previews
+        if: ${{ steps.due.outputs.due == 'true' }}
+        id: where
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          english="$(scripts/upload_site.sh --host)"
+          spanish="$(PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh --host)"
+          {
+            echo "english=$english"
+            echo "spanish=$spanish"
+          } >> "$GITHUB_OUTPUT"
+
+      # Nothing is proposed unless every edition builds from the pull, in English and in Spanish. The
+      # proposal names its own preview for its month, so it is told the two hosts and not two addresses.
       - name: Get the day's pull and see whether it holds a new month
         if: ${{ steps.due.outputs.due == 'true' }}
         id: month
@@ -108,8 +129,11 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           DAY: ${{ inputs.day }}
           EVEN_WITHOUT: ${{ inputs.even_without_a_new_month }}
+          ENGLISH: ${{ steps.where.outputs.english }}
+          SPANISH: ${{ steps.where.outputs.spanish }}
         run: |
           options=(--bucket "$BUCKET" --out "$RUNNER_TEMP/site" --notes "$RUNNER_TEMP/notes")
+          options+=(--spanish "$RUNNER_TEMP/site-es" --english-previews "$ENGLISH" --spanish-previews "$SPANISH")
           options+=(--fonts "$RUNNER_TEMP/fonts/node_modules/@fontsource-variable")
           if [ -n "$DAY" ]; then options+=(--day "$DAY"); fi
           if [ "$EVEN_WITHOUT" = "true" ]; then options+=(--even-without-a-new-month); fi
@@ -124,20 +148,25 @@ jobs:
             echo
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload the proposal's preview
+      # The Spanish site goes first, so that the English pages' link to it opens a page from the start.
+      - name: Upload the proposal's two previews
         if: ${{ steps.month.outputs.propose == 'True' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PREVIEW: ${{ steps.month.outputs.preview }}
-        run: scripts/upload_site.sh "$RUNNER_TEMP/site" "$PREVIEW"
+        run: |
+          PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh "$RUNNER_TEMP/site-es" "$PREVIEW"
+          scripts/upload_site.sh "$RUNNER_TEMP/site" "$PREVIEW"
 
       - name: Open the pull request
         if: ${{ steps.month.outputs.propose == 'True' }}
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
-        run: ADDRESSES="$RUNNER_TEMP/addresses.txt" scripts/open_proposal.sh "$RUNNER_TEMP/notes"
+        run: |
+          ADDRESSES="$RUNNER_TEMP/addresses-sazips.txt" SPANISH_ADDRESSES="$RUNNER_TEMP/addresses-$SPANISH_PROJECT.txt" \
+            scripts/open_proposal.sh "$RUNNER_TEMP/notes"
 
       # One open issue at a time. While it is open the evening run does nothing, so a
       # job that stays broken does not pull and store a snapshot every day.
