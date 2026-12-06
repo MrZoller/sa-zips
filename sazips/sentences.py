@@ -65,11 +65,16 @@ def minutes(seconds: int) -> int:
 class Words:
     """One language's strings, and the few ways a figure is turned into words."""
 
-    def __init__(self, table: dict):
-        self.table = table
+    def __init__(self, table: dict, language: str = "en"):
+        self.table, self.language = table, language
 
     @classmethod
     def load(cls, language: str = "en") -> "Words":
+        """English is its file as it is. Spanish is its file laid over the English one it was written from, and is
+        refused while a part of it waits on the owner or a string of it is still the English one (sazips/spanish.py)."""
+        if language != "en":
+            from . import spanish       # not at the top: that module is built on this one
+            return spanish.site(language)
         with open(STRINGS / f"{language}.toml", "rb") as handle:
             return cls(tomllib.load(handle))
 

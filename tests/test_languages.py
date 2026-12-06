@@ -1,0 +1,199 @@
+"""The site in each of its languages (`--language`, `sentences.Words.load`, `spanish.site`).
+
+English is the original. Each language is a site of its own, with the other's addresses: es.sazips.com/78213/2026-10
+is the Spanish of sazips.com/78213/2026-10 (the spec, "A site of its own"). The builder is told a language and builds
+that site whole: its words, the language its pages say they are in, its own addresses, and the link to the same page on
+the other site.
+
+These build the whole site once in each language, from the pinned tables, and hold what a Spanish page must be. What
+an English page is, is held by each page's own tests: telling the builder a language changes none of them.
+"""
+
+import contextlib
+import html
+import io
+import json
+import re
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from sazips import sentences, spanish
+from sazips.site import build
+from tests import test_methods
+
+MONTH, PULLED = test_methods.MONTH, test_methods.PULLED
+FIXTURES = test_methods.FIXTURES
+TOLD = [str(test_methods.COUNTS / "offenses.csv"), str(FIXTURES / "areas-2026-11-25" / "areas.csv"), MONTH, "--pulled", PULLED,
+        "--types", str(test_methods.TYPES), "--reports", str(FIXTURES / "reports-2026-11-25" / "reports.csv"),
+        "--groups", str(FIXTURES / "groups-2026-11-26" / "offense-groups.csv"), "--city-types", str(FIXTURES / "types-2026-11-25" / "city-offenses.csv"),
+        "--calls", str(test_methods.COUNTS / "calls.csv"), "--kinds", str(test_methods.TYPES), "--waits", str(test_methods.CALL_TABLES / "waits.csv"),
+        "--outcomes", str(test_methods.CALL_TABLES / "outcomes.csv"), "--starts", str(test_methods.CALL_TABLES / "starts.csv"),
+        "--city-waits", str(test_methods.CALL_TABLES / "city-waits.csv"), "--editions", "2026-08", "2026-09", "2026-10", "--latest"]
+ENGLISH, SPANISH = "https://sazips.com", "https://es.sazips.com"
+LINK = re.compile(r'<a href="([^"]*)" lang="([a-z]+)" hreflang="([a-z]+)">([^<]*)</a>')
+SITES = {}          # each language's site, as built: {address under the site: the file's text}
+FOLDERS = []
+
+
+def setUpModule():
+    for language in ("en", "es"):
+        folder = tempfile.mkdtemp(prefix=f"sazips-{language}-")
+        FOLDERS.append(folder)
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert build.main(TOLD + ["--out", folder, "--language", language]) == 0
+        SITES[language] = {str(path.relative_to(folder)): path.read_text(encoding="utf-8")
+                           for path in sorted(Path(folder).rglob("*")) if path.suffix in (".html", ".txt", ".json")}
+
+
+def tearDownModule():
+    for folder in FOLDERS:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def pages(language: str) -> dict:
+    return {at: text for at, text in SITES[language].items() if at.endswith(".html")}
+
+
+def strings(table: dict, at: str = ""):
+    for key, value in table.items():
+        if isinstance(value, dict):
+            yield from strings(value, f"{at}{key}.")
+        elif isinstance(value, str):
+            yield at + key, value
+
+
+class TheBuilderIsToldALanguage(unittest.TestCase):
+    def test_each_language_builds_the_same_pages_at_the_same_addresses(self):
+        self.assertEqual(sorted(SITES["es"]), sorted(SITES["en"]))
+        self.assertGreater(len(pages("es")), 10)                # the front page, the list, briefs, receipts and the site's own pages
+        for kind in (f"{MONTH}/index.html", "78213/2026-10/index.html", "methods/index.html", "questions/index.html", "about/index.html",
+                     "corrections/index.html", "404.html", f"{MONTH}/zips/index.html", "llms.txt", "78213/2026-10.json", "78213/2026-10.txt"):
+            self.assertIn(kind, SITES["es"])
+        self.assertTrue(any(at.endswith("/offenses/index.html") for at in SITES["es"]))         # a receipt
+
+    def test_every_page_says_the_language_it_is_in(self):
+        for language in ("en", "es"):
+            for at, page in pages(language).items():
+                self.assertIn(f'<html lang="{language}">', page, at)
+
+    def test_a_language_the_site_is_not_written_in_is_refused(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            build.main(TOLD + ["--out", "nowhere", "--language", "fr"])
+        with self.assertRaisesRegex(ValueError, "written in English and Spanish, and has no words for 'fr'"):
+            sentences.Words.load("fr")
+
+    def test_english_is_the_language_when_none_is_told(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(build.main(TOLD + ["--out", folder]), 0)
+            for at, text in SITES["en"].items():
+                self.assertEqual((Path(folder) / at).read_text(encoding="utf-8"), text, at)
+
+
+class TheWordsOfASpanishPage(unittest.TestCase):
+    def test_they_are_the_spanish_file_laid_over_the_english_one(self):
+        words = sentences.Words.load("es")
+        self.assertEqual((words.language, sentences.Words.load("en").language), ("es", "en"))
+        self.assertEqual(words.raw("ui.site.tagline"), "Datos policiales por código postal")
+        self.assertEqual(words.offense("Larceny/Theft Offenses")["label"], "Hurto")
+        self.assertEqual(sorted(dict(strings(words.raw("ui")))), sorted(dict(strings(sentences.Words.load("en").raw("ui")))))
+
+    def test_a_part_that_waits_on_the_owner_stops_the_build(self):
+        with mock.patch.object(spanish, "still_open", return_value=["The brief"]):
+            with self.assertRaisesRegex(ValueError, "only from parts the owner has approved, and these wait on him: The brief"):
+                sentences.Words.load("es")
+            with contextlib.redirect_stderr(io.StringIO()) as said, tempfile.TemporaryDirectory() as folder:
+                self.assertEqual(build.main(TOLD + ["--out", folder, "--language", "es"]), 2)
+                self.assertEqual(list(Path(folder).rglob("*.html")), [])            # and nothing is written
+            self.assertIn("these wait on him: The brief", said.getvalue())
+
+    def test_a_string_still_in_english_stops_the_build(self):
+        whole = spanish.load()
+        without = {**whole, "ui": {**whole["ui"], "site": {name: text for name, text in whole["ui"]["site"].items() if name != "tagline"}}}
+        with mock.patch.object(spanish, "load", return_value=without):
+            with self.assertRaisesRegex(ValueError, "the Spanish file does not hold ui.site.tagline"):
+                sentences.Words.load("es")
+
+    def test_no_english_sentence_is_left_on_a_spanish_page(self):
+        """Every fixed English sentence of three words or more that the Spanish says another way: none is in any page,
+        copy as text or data file of the Spanish site. The city's own names stay in English, and are not sentences of the site's."""
+        english, ours = dict(strings(sentences.Words.load("en").table)), dict(strings(sentences.Words.load("es").table))
+        fixed = {key: text for key, text in english.items()
+                 if "{" not in text and len(text.split()) >= 3 and not key.startswith(("names.", "ui.translation.")) and ours.get(key) != text}
+        self.assertGreater(len(fixed), 300)
+        files = {at: html.unescape(text) for at, text in SITES["es"].items()}
+        left = sorted({key for key, text in fixed.items() for page in files.values() if text in page})
+        self.assertEqual(left, [])
+        shown = sum(1 for text in fixed.values() if any(html.unescape(text) in html.unescape(page) for page in SITES["en"].values()))
+        self.assertGreater(shown, 200)          # and the English site does show them: the search is not an empty one
+
+    def test_a_month_that_opens_a_label_has_its_capital(self):
+        """Spanish writes a month small. A label that opens with one, in the top strip and in the month picker, is given its capital."""
+        spanish_words, english = sentences.Words.load("es"), sentences.Words.load("en")
+        self.assertEqual(spanish_words.raw("ui.site.edition"), "{month} de {year}")
+        self.assertEqual([build.edition_label(words, "2026-09") for words in (spanish_words, english)], ["Septiembre de 2026", "September 2026"])
+        front = pages("es")[f"{MONTH}/index.html"]
+        self.assertIn('<div class="strip"><span>Octubre de 2026</span>', front)
+        picked = re.findall(r"<option[^>]*>([^<]+)</option>", front)
+        self.assertEqual(picked[:3], ["Octubre de 2026", "Septiembre de 2026", "Agosto de 2026"])
+        self.assertIn("<span>Octubre de 2026</span>", pages("es")["78213/2026-10/index.html"])
+        self.assertIn("tuvieron un octubre normal", html.unescape(front))       # inside a sentence a month stays small
+        self.assertIn("octubre de 2026", SITES["es"]["llms.txt"])                # and after other words: "SA Zips · portada · octubre de 2026"
+
+
+class TheAddressesOfASpanishPage(unittest.TestCase):
+    def test_its_link_to_english_names_the_same_page_on_the_english_site_in_full(self):
+        """The two are sites of their own, so the link gives host and path. The site's first page and its not-found page
+        send a reader to the month's front page, as they do in English."""
+        for at, page in pages("es").items():
+            (found,) = LINK.findall(page)
+            where = at.removesuffix("index.html").rstrip("/")
+            expected = f"{ENGLISH}/{MONTH}/" if at in ("index.html", "404.html", f"{MONTH}/index.html") else f"{ENGLISH}/{where}"
+            self.assertEqual(found, (expected, "en", "en", "English"), at)
+
+    def test_the_english_link_still_points_under_its_own_site(self):
+        """Until the Spanish site is built and answers, the Español link opens the English site's not-found page. It names no other host."""
+        for at, page in pages("en").items():
+            (found,) = LINK.findall(page)
+            self.assertEqual(found[1:], ("es", "es", "Español"), at)
+            self.assertRegex(found[0], r"^(\.\./)*es/|^/es/", at)
+            self.assertNotIn("es.sazips.com", page, at)
+        self.assertEqual(LINK.findall(pages("en")["78213/2026-10/index.html"])[0][0], "../../es/78213/2026-10")
+
+    def test_every_other_address_it_gives_is_the_spanish_sites_own(self):
+        for at, text in SITES["es"].items():
+            there = text.count(ENGLISH)
+            self.assertEqual(there, 1 if at.endswith(".html") else 0, at)        # a page's one link to English, and nothing else
+        brief = pages("es")["78213/2026-10/index.html"]
+        self.assertIn(f'<meta property="og:url" content="{SPANISH}/78213/2026-10">', brief)
+        self.assertIn(f'<meta property="og:image" content="{SPANISH}/share.png">', brief)
+        self.assertIn(f"Cómo citar: SA Zips, código postal 78213, octubre de 2026, {SPANISH}/78213/2026-10.", SITES["es"]["78213/2026-10.txt"])
+        self.assertIn(f"]({SPANISH}/2026-10.txt)", SITES["es"]["llms.txt"])
+        for at, text in SITES["en"].items():
+            self.assertNotIn(SPANISH, text, at)
+
+    def test_a_data_file_says_its_language_and_gives_its_own_sites_addresses(self):
+        for language, site in (("en", ENGLISH), ("es", SPANISH)):
+            files = {at: json.loads(text) for at, text in SITES[language].items() if at.endswith(".json")}
+            self.assertGreater(len(files), 4)
+            for at, data in files.items():
+                self.assertEqual(data["language"], language, at)
+                self.assertEqual(data["page"], f"{site}/{at.removesuffix('.json')}", at)
+        ours, theirs = (json.loads(SITES[language]["78213/2026-10.json"]) for language in ("es", "en"))
+        self.assertEqual(sorted(ours), sorted(theirs))                           # the names are the same in every language
+
+
+class TheStylesheet(unittest.TestCase):
+    def test_the_two_controls_stack_wider_on_a_spanish_page(self):
+        """Side by side the picker cut "Septiembre de 2026" short at 390 px, by 19 px. Half a row holds it from 440 px."""
+        css = (build.HERE / "static" / "site.css").read_text(encoding="utf-8")
+        rule = '@media (max-width: 439px) { html[lang="es"] .controls { grid-template-columns: minmax(0, 1fr); } }'
+        self.assertIn(rule, css)
+        self.assertLess(css.index("@media (max-width: 389px) { .controls"), css.index(rule))
+        self.assertEqual(css.count('html[lang="es"]'), 1)                       # the one place the stylesheet goes by the language
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -62,6 +62,9 @@ input::placeholder { color: var(--ink-soft); opacity: 1; }
 /* The month picker needs 119px for "September 2026", the longest it shows, and beside the zip box it has that only from
    390px wide. On a narrower phone the two stack, each the full width, so no month is cut short. */
 @media (max-width: 389px) { .controls { grid-template-columns: minmax(0, 1fr); } }
+/* In Spanish the longest month the picker must hold is "Septiembre de 2026", 19 px more than half a row gives it at
+   390 px wide. Half a row holds it with 6 px to spare from 440 px, so the two controls stack below that on a Spanish page. */
+@media (max-width: 439px) { html[lang="es"] .controls { grid-template-columns: minmax(0, 1fr); } }
 /* What the zip box says to a reader who types a zip with no brief: under both controls, in the caption's voice. */
 .zip-answer { margin: 0; }
 /* Its link sits in a line of words: room to tap it is added above and below, and taken back from the line. */

@@ -156,7 +156,21 @@ def over(ours, theirs):
 def words(spanish: dict, english: dict) -> sentences.Words:
     """The site's words in Spanish where the file holds them, and in English, marked, where it does not yet."""
     table = over({name: item for name, item in spanish.items() if name not in WHOLE}, english)
-    return sentences.Words({**table, **{name: spanish[name] for name in WHOLE if name in spanish}})
+    return sentences.Words({**table, **{name: spanish[name] for name in WHOLE if name in spanish}}, language="es")
+
+
+def site(language: str = "es") -> sentences.Words:
+    """The words the Spanish site is built from: every part approved by the owner, and no string still the English one."""
+    if language != "es":
+        raise ValueError(f"the site is written in English and Spanish, and has no words for {language!r}")
+    spanish = load()
+    if still_open(spanish):
+        raise ValueError("the Spanish site is built only from parts the owner has approved, and these wait on him: " + ", ".join(still_open(spanish)))
+    ours = words(spanish, toml(ENGLISH))
+    borrowed_still = [key for key, value in strings(ours.table) if OPEN in (value if isinstance(value, str) else " ".join(value))]
+    if borrowed_still:
+        raise ValueError("the Spanish site cannot be built: the Spanish file does not hold " + ", ".join(borrowed_still[:5]))
+    return ours
 
 
 def whole(text: str) -> bool:
