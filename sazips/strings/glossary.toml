@@ -1575,7 +1575,7 @@ gloss = "the site's calculations"
 use = "Un error en los cálculos del sitio se corrige y se registra."
 
 [[group]]
-open = true
+approved_on = "2026-12-05"
 name = "Words the translation line leans on"
 note = "Added with the line that says a page is a translation, and the entry on the About page that says how the Spanish was made."
 

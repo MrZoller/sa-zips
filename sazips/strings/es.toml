@@ -43,7 +43,7 @@ approved_on = "2026-12-05"
 [[part]]
 name = "The line that says a page is a translation"
 holds = ["ui.translation."]
-open = true
+approved_on = "2026-12-05"
 
 [brief.kinds.counted]
 # How a count of a kind of call is said, for a name with no forms of its own: "11 llamadas sobre pelea".

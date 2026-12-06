@@ -4,8 +4,6 @@
 
 **Added since, and approved by him:** each choice and each group below that gives a day of its own (2026-12-05).
 
-**Added since, and not approved:** 1 marked "proposed" below. Each is the owner's to approve.
-
 **Read back.** 428 of the 428 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05 to 2026-12-06). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
@@ -585,7 +583,7 @@ Added with the receipts' sentences. Each is said one way wherever a sentence nee
 
 Added with the sentences of the methods, questions, About and corrections pages. Each is said one way wherever a sentence needs it.
 
-## Words the translation line leans on (proposed)
+## Words the translation line leans on (approved 2026-12-05)
 
 | English | Spanish | Writer's gloss | Read back | In a sentence | Read back |
 | --- | --- | --- | --- | --- | --- |

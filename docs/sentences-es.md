@@ -6,7 +6,7 @@ The Spanish strings file is written a part at a time, and each part is the owner
 - **The brief:** approved by the owner, 2026-12-05. 350 strings.
 - **The receipts:** approved by the owner, 2026-12-05. 149 strings.
 - **The site's own pages:** approved by the owner, 2026-12-05. 293 strings.
-- **The line that says a page is a translation:** proposed, not approved. 7 strings.
+- **The line that says a page is a translation:** approved by the owner, 2026-12-05. 7 strings.
 
 **Read back.** 1191 of the 1191 Spanish texts here have been read back into English by Google's Cloud Translation. 271 came back as the site's own English, word for word.
 
@@ -2424,7 +2424,7 @@ How to read a row:
 | `kind`, made up | SA Zips, zip 78216, police calls, Fight, October 2026, https://sazips.com/78216/2026-10/calls/fight. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY. | SA Zips, código postal 78216, llamadas policiales, Pelea, octubre de 2026, https://sazips.com/78216/2026-10/calls/fight. Datos: SAPD Calls for Service, Open Data SA, Ciudad de San Antonio, CC BY. | "SA Zips, zip code 78216, police calls, Fight, October 2026, https://sazips.com/78216/2026-10/calls/fight. Data: SAPD Calls for Service, Open Data SA, City of San Antonio, CC BY." |
 | `city`, made up | SA Zips, the whole city, reported crime, October 2026, https://sazips.com/2026-10/offenses. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY. | SA Zips, toda la ciudad, delitos reportados, octubre de 2026, https://sazips.com/2026-10/offenses. Datos: SAPD Offenses, Open Data SA, Ciudad de San Antonio, CC BY. | "SA Zips, Citywide, Reported Offenses, October 2026, https://sazips.com/2026-10/offenses. Data: SAPD Offenses, Open Data SA, City of San Antonio, CC BY." |
 
-## The line that says a page is a translation (proposed)
+## The line that says a page is a translation
 
 ### `ui.translation`
 
