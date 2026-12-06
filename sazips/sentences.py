@@ -68,10 +68,14 @@ LANGUAGES = ("en", "es")
 
 
 class Words:
-    """One language's strings, and the few ways a figure is turned into words."""
+    """One language's strings, and the few ways a figure is turned into words.
+
+    `other_site` is where the site in the other language is served, when a build is told (sazips/site/build.py,
+    `--other-site`): the address a page's language link opens. It is no word, and rides here because a page is
+    built from its words and nothing else that says which site it is for."""
 
     def __init__(self, table: dict, language: str = "en"):
-        self.table, self.language = table, language
+        self.table, self.language, self.other_site = table, language, None
 
     @classmethod
     def load(cls, language: str = "en") -> "Words":

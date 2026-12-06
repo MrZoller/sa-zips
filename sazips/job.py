@@ -6,9 +6,17 @@
     python -m sazips.job snapshots --snapshot snapshots/2026-11-29 --all     build from a snapshot already pulled
     python -m sazips.job snapshots --bucket --all     keep the snapshot in the project's bucket (sazips/store.py)
     python -m sazips.job snapshots --bucket --day 2026-11-29 --all           build from the snapshot stored for that day
+    python -m sazips.job snapshots --all --out site --spanish site-es        build the Spanish site too, from the same pull
 
 The site is written under `build/` (`--out`). The newest whole month is also written as the site's first page, with
 the pages that are the site's and not a month's.
+
+Each language is a site of its own. With `--spanish`, each edition is built in English under `--out` and in Spanish
+under the folder named, from the same cut of the same pull: a month is built in both or reported as not built. Each
+site's pages link the other's. `--english-at` and `--spanish-at` say where each will be served, so that a preview of
+one opens the preview of the other. Not told, a Spanish page names sazips.com and an English page's link stays as it
+is, under es/ on its own site: an English page names the Spanish site only when this run builds it and is told where
+it will be.
 
 An edition is built from the records through its last day, as they stood on the day of the pull: every table is cut
 at the edition's month before the builder sees it, so a page for March 2025 cannot lean on a month after it. The
@@ -96,19 +104,23 @@ def briefed(tables: dict, locators=coverage.MEASURED) -> list:
     return sorted(zip_code for zip_code in coverage.load(locators) if zip_code in with_calls)
 
 
-def arguments(tables: dict, month: str, pulled: str, out, latest: bool, zips: list, fonts=None, editions=(), revisions=None) -> list:
+def arguments(tables: dict, month: str, pulled: str, out, latest: bool, zips: list, fonts=None, editions=(), revisions=None,
+              language: str = "en", other_site: str | None = None) -> list:
     """What the page builder is told (sazips/site/build.py).
 
     `editions` is every edition the snapshot can build. The tables are cut at the month, so the builder cannot see
     the months after it: it is told them by name, for the month picker and nothing else. `revisions` is the folder of
     revision notes the corrections log is written from, when it is not the checkout's own `published/revisions`.
+    `language` is named when it is not English, and `other_site` when the run says where the other language's site
+    will be served.
     """
     told = [str(tables["offenses.csv"]), str(tables["areas.csv"]), month, "--pulled", pulled, "--out", str(out),
             "--types", str(tables["offense-types.csv"]), "--reports", str(tables["reports.csv"]), "--groups", str(tables["offense-groups.csv"]),
             "--calls", str(tables["calls.csv"]), "--kinds", str(tables["call-kinds.csv"]), "--waits", str(tables["waits.csv"]),
             "--outcomes", str(tables["outcomes.csv"]), "--starts", str(tables["starts.csv"]),
             "--briefs", *zips, "--has-brief", *zips, "--editions", *editions]
-    return told + (["--latest"] if latest else []) + (["--fonts", str(fonts)] if fonts else []) + (["--revisions", str(revisions)] if revisions else [])
+    return (told + (["--latest"] if latest else []) + (["--fonts", str(fonts)] if fonts else []) + (["--revisions", str(revisions)] if revisions else [])
+            + (["--language", language] if language != "en" else []) + (["--other-site", other_site] if other_site else []))
 
 
 def where(error: Exception) -> str:
@@ -118,36 +130,66 @@ def where(error: Exception) -> str:
     return f"{type(error).__name__}: {error}{place}"
 
 
-def build(snapshot: Snapshot, month: str, out, latest: bool = False, fonts=None, revisions=None) -> tuple:
+IN_SPANISH = "the Spanish site: "      # before what the builder said, when it is the Spanish site that could not be built
+
+
+def build(snapshot: Snapshot, month: str, out, latest: bool = False, fonts=None, revisions=None, spanish=None,
+          english_at: str | None = None, spanish_at: str | None = None) -> tuple:
     """Build one edition from a snapshot. Returns (the builder's exit code, what it said when it failed).
 
     The builder says why when it knows it cannot build a month. An error it did not expect is a fault in the code, not in
     the month: it is handed back the same way, as code 1 with the line it came from, so one month's fault does not stop
     the months after it from being tried.
+
+    With `spanish`, the edition is built in English under `out` and then in Spanish under that folder, from the same
+    cut. The Spanish one is not tried when the English one could not be built, and what stopped the Spanish one is
+    handed back with `IN_SPANISH` before it. `english_at` and `spanish_at` are where each site will be served: each
+    site's pages are told the other's.
     """
     if month not in snapshot.editions:
         raise JobError(f"the snapshot of {snapshot.pulled} has editions from {snapshot.first} to {snapshot.newest}, not {month}: "
                        f"the first is the first month with {rules.BASELINE + 1} months of records behind it, and the last is the newest whole month")
+    sites = [("en", out, spanish_at)] + ([("es", spanish, english_at)] if spanish else [])
     with tempfile.TemporaryDirectory(prefix="sazips-edition-") as work:
         tables = cut(snapshot, month, work)
-        said = io.StringIO()
-        with contextlib.redirect_stderr(said), contextlib.redirect_stdout(io.StringIO()):
-            try:
-                code = site.main(arguments(tables, month, snapshot.pulled, out, latest, briefed(tables), fonts, snapshot.editions, revisions))
-            except Exception as error:      # noqa: BLE001: every fault is reported, whatever its kind
-                return 1, where(error)
-    return code, said.getvalue().strip()
+        zips = briefed(tables)
+        for language, folder, other_site in sites:
+            said, before = io.StringIO(), "" if language == "en" else IN_SPANISH
+            with contextlib.redirect_stderr(said), contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    code = site.main(arguments(tables, month, snapshot.pulled, folder, latest, zips, fonts, snapshot.editions, revisions,
+                                               language, other_site))
+                except Exception as error:      # noqa: BLE001: every fault is reported, whatever its kind
+                    return 1, before + where(error)
+            if code:
+                return code, before + said.getvalue().strip()
+    return 0, ""
 
 
-def build_each(snapshot: Snapshot, wanted: list, out, fonts=None, say=None, revisions=None) -> list:
+def both_or_one(out, spanish=None, english_at: str | None = None, spanish_at: str | None = None) -> None:
+    """Refuse a run that says where the sites will be served and builds only the English one, or that would build both in
+    one folder. A command asks this before it asks the city anything, and it is asked again where the editions are built."""
+    if (english_at or spanish_at) and not spanish:
+        raise JobError("where the two sites will be served is told so that each links the other, and this run builds only the English one: "
+                       "an English page names the Spanish site only in a run that builds it too. Name the Spanish site's folder as well")
+    if spanish and Path(spanish).resolve() == Path(out).resolve():
+        raise JobError(f"the Spanish site cannot be built in {out}, where the English one is: each language is a site of its own, in a folder of its own")
+
+
+def build_each(snapshot: Snapshot, wanted: list, out, fonts=None, say=None, revisions=None, spanish=None,
+               english_at: str | None = None, spanish_at: str | None = None) -> list:
     """Build each edition wanted, one after another, saying how each went. Returns the months that could not be built.
-    `revisions` is the folder of revision notes the corrections log is written from, when it is not the checkout's own."""
+    `revisions` is the folder of revision notes the corrections log is written from, when it is not the checkout's own.
+    `spanish` is the folder the Spanish site is built in as well, and the two addresses are where each site will be
+    served (`build`). A month is built in both languages or it is not built."""
     say = say or (lambda line: print(line, flush=True))
+    both_or_one(out, spanish, english_at, spanish_at)
     failed = []
     for month in wanted:
-        told = {"revisions": revisions} if revisions else {}      # named only when it is not the checkout's own
+        told = {"revisions": revisions} if revisions else {}      # each is named only when the run gives it
+        told |= {name: value for name, value in (("spanish", spanish), ("english_at", english_at), ("spanish_at", spanish_at)) if value}
         code, said = build(snapshot, month, out, latest=month == snapshot.newest, fonts=fonts, **told)
-        say(f"{month}: {'built' if code == 0 else 'not built: ' + said}")
+        say(f"{month}: {('built in English and Spanish' if spanish else 'built') if code == 0 else 'not built: ' + said}")
         if code:
             failed.append(month)
     return failed
@@ -164,6 +206,13 @@ def main(argv=None) -> int:
     parser.add_argument("--month", help="the edition to build, YYYY-MM (default: the newest whole month)")
     parser.add_argument("--all", action="store_true", help="build every edition: each month the rule can judge")
     parser.add_argument("--out", default="build", help="where to write the site (default: build)")
+    parser.add_argument("--spanish", metavar="FOLDER", help="build the Spanish site too, in this folder, from the same pull")
+    parser.add_argument("--english-at", type=site.site_address, metavar="ADDRESS",
+                        help="with --spanish: where the English site will be served, which the Spanish pages' link to English opens "
+                             f"(default: {site.SITES['en']})")
+    parser.add_argument("--spanish-at", type=site.site_address, metavar="ADDRESS",
+                        help="with --spanish: where the Spanish site will be served, which the English pages' link to Spanish opens. "
+                             "Without it that link stays under es/ on the English site, which opens the not-found page")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")
     args = parser.parse_args(argv)
     if args.all and args.month:
@@ -173,6 +222,7 @@ def main(argv=None) -> int:
     if args.day and not args.bucket:
         parser.error("--day names a snapshot in the bucket; give --bucket with it")
     try:
+        both_or_one(args.out, args.spanish, args.english_at, args.spanish_at)       # before the city is asked anything
         if args.snapshot:
             folder = args.snapshot
         elif args.bucket:
@@ -181,11 +231,12 @@ def main(argv=None) -> int:
             folder = pull.pull(args.snapshots, pull.Service().ask)
         snapshot = Snapshot.load(folder)
         wanted = snapshot.editions if args.all else [args.month or snapshot.newest]
-        failed = build_each(snapshot, wanted, args.out, args.fonts)
+        failed = build_each(snapshot, wanted, args.out, args.fonts, spanish=args.spanish, english_at=args.english_at, spanish_at=args.spanish_at)
     except (pull.PullError, SnapshotError, JobError, store.StoreError) as error:
         print(error, file=sys.stderr)
         return 2
-    print(f"{len(wanted) - len(failed)} of {len(wanted)} editions built under {args.out}, from the city's files as pulled on {snapshot.pulled}")
+    where_built = f"{args.out} and, in Spanish, under {args.spanish}" if args.spanish else args.out
+    print(f"{len(wanted) - len(failed)} of {len(wanted)} editions built under {where_built}, from the city's files as pulled on {snapshot.pulled}")
     if failed:
         print(f"not built: {', '.join(failed)}", file=sys.stderr)
     return 1 if failed else 0

@@ -292,6 +292,30 @@ class Proposing(unittest.TestCase):
             self.propose("2026-11-03")
         self.assertEqual(self.built, [])
 
+    def test_the_proposal_builds_the_spanish_site_too_when_given_a_folder_for_it(self):
+        asked = []
+
+        def build(snapshot, month, out, latest, fonts, revisions=None, **more):
+            asked.append((month, more))
+            return 0, ""
+        at = {"english_at": "https://edition-2026-10.sazips.pages.dev", "spanish_at": "https://edition-2026-10.sazips-es.pages.dev"}
+        with mock.patch.object(job, "build", build):
+            result = self.propose("2026-11-25", spanish="site-es", **at)
+        self.assertTrue(result["propose"])
+        self.assertEqual(len(asked), 33)
+        self.assertEqual({tuple(sorted(more.items())) for _, more in asked}, {tuple(sorted({"spanish": "site-es", **at}.items()))})
+
+    def test_nothing_is_proposed_when_an_edition_cannot_be_built_in_spanish(self):
+        def build(snapshot, month, out, latest, fonts, revisions=None, **more):
+            return (2, job.IN_SPANISH + "no mark") if month == "2025-03" else (0, "")
+        said = []
+        with mock.patch.object(job, "build", build):
+            with self.assertRaisesRegex(monthly.MonthlyError, "1 of 33 editions could not be built from the pull of 2026-11-25: 2025-03. Nothing is proposed."):
+                self.propose("2026-11-25", spanish="site-es", say=said.append)
+        self.assertIn("2025-03: not built: the Spanish site: no mark", said)
+        self.assertEqual(self.record(), monthly.Published("2026-10-28", "2026-09"))
+        self.assertFalse((self.repo / monthly.REVISIONS).exists())
+
     def test_nothing_is_proposed_when_an_edition_cannot_be_built(self):
         with mock.patch.object(job, "build", lambda snapshot, month, out, latest, fonts, revisions=None: (1, "a fault") if month == "2025-03" else (0, "")):
             with self.assertRaisesRegex(monthly.MonthlyError, "1 of 33 editions could not be built from the pull of 2026-11-25: 2025-03. Nothing is proposed."):
@@ -319,6 +343,29 @@ class Proposing(unittest.TestCase):
             code = monthly.main([str(Path(self.work.name) / "snapshots"), "--repo", str(self.repo), "--out", str(Path(self.work.name) / "site"),
                                  "--notes", str(self.notes), *argv])
         return code, said.getvalue(), failed.getvalue()
+
+    def test_the_command_is_told_the_spanish_sites_folder_and_where_each_preview_will_be(self):
+        asked = []
+
+        def build(snapshot, month, out, latest, fonts, revisions=None, **more):
+            asked.append(more)
+            return 0, ""
+        at = ["--english-at", "https://edition-2026-10.sazips.pages.dev", "--spanish-at", "https://edition-2026-10.sazips-es.pages.dev"]
+        with mock.patch.object(job, "build", build):
+            # Where the previews will be without a folder for the Spanish site: refused before the bucket is asked, and nothing is written.
+            code, _, failed = self.command(["--day", "2026-11-25", *at])
+            self.assertEqual(code, 2)
+            self.assertIn("an English page names the Spanish site only in a run that builds it too", failed)
+            self.assertFalse(self.notes.exists())
+            self.assertEqual(asked, [])
+            code, said, failed = self.command(["--day", "2026-11-25", "--spanish", "site-es", *at])
+            self.assertEqual((code, failed), (0, ""))
+            self.assertEqual(asked[0], {"spanish": "site-es", "english_at": at[1], "spanish_at": at[3]})
+            self.assertIn("2026-10: built in English and Spanish", said)
+            for option in ("--english-at", "--spanish-at"):
+                with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as refused:
+                    monthly.main(["snapshots", "--out", "site", "--notes", "notes", "--spanish", "site-es", option, "http://sazips.com"])
+                self.assertIn("is not where a site is served", refused.getvalue())
 
     def test_the_command_proposes_says_so_and_ends_well(self):
         code, said, failed = self.command(["--day", "2026-11-25"])

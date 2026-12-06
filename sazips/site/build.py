@@ -458,14 +458,36 @@ def site_of(words: sentences.Words) -> str:
 def other_language(words: sentences.Words, root: str, at: str) -> dict:
     """The link in a page's top strip to the same page in the other language.
 
-    A Spanish page names the English page in full, host and path, because the two are sites of their own. An English
-    page will name the Spanish page the same way once the Spanish site is built. Until then its link points under
-    `es/` on its own site, where it opens the not-found page, so that no page links a host that does not answer.
+    The two are sites of their own, so the link names the other site in full, host and path. A build that is told where
+    the other site is served (`--other-site`) links there: a preview of one site opens the preview of the other, and at
+    launch each opens the other's own address. Not told, a Spanish page names the English site's own address, and an
+    English page's link points under `es/` on its own site, where it opens the not-found page: an English page names
+    the Spanish site only in a build that is told it is there, so that no page links a host that does not answer.
     """
-    label = words.raw("ui.site.other_language")
+    label, code = words.raw("ui.site.other_language"), "es" if words.language == "en" else "en"
+    if words.other_site:
+        return {"label": label, "code": code, "href": f"{words.other_site}/{at}"}
     if words.language == "en":
-        return {"label": label, "code": "es", "href": f"{root}es/{at}"}
-    return {"label": label, "code": "en", "href": f"{SITES['en']}/{at}"}
+        return {"label": label, "code": code, "href": f"{root}es/{at}"}
+    return {"label": label, "code": code, "href": f"{SITES['en']}/{at}"}
+
+
+ADDRESS = re.compile(r"https://[a-z0-9]([a-z0-9.-]*[a-z0-9])?")
+
+
+def site_address(text: str) -> str:
+    """Where a site is served, as a build may be told it: https, a host, and nothing after it. It is written into every
+    page as the start of a link, so anything else is refused."""
+    if not ADDRESS.fullmatch(text):
+        raise argparse.ArgumentTypeError(f"{text!r} is not where a site is served: give https, a host and nothing after it, as in {SITES['es']}")
+    return text
+
+
+def site_words(language: str, other_site: str | None = None) -> sentences.Words:
+    """The words a site is built from, with where the other language's site is served when the build is told."""
+    words = sentences.Words.load(language)
+    words.other_site = site_address(other_site) if other_site else None
+    return words
 
 
 def letter(subject: str, lines: list) -> str:
@@ -485,12 +507,13 @@ def translated(words: sentences.Words, at: str) -> dict | None:
     if line is None:
         return None
     subject, *lines = sentences.translation_mail(words, f"{site_of(words)}/{at}")
-    return {"line": line, "report": words.raw("ui.translation.report"), "href": letter(subject, lines)}
+    return {"line": line, "report": words.raw("ui.translation.report"), "href": letter(subject, lines), "english": english_page(words, at)}
 
 
 def english_page(words: sentences.Words, at: str) -> str | None:
     """The same page on the English site, in full, which a translated page's copy as text gives after the line. None
-    for an English page."""
+    for an English page. It is the English site's own address whatever the page's language link opens: a copy names
+    every page by its own address, as it names itself, and a preview's address is only in a link a reader taps."""
     return None if words.language == "en" else f"{SITES['en']}/{at}"
 
 
@@ -1052,7 +1075,7 @@ def index_context(words: sentences.Words, methods: dict, month: str, editions: l
 
 
 def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO, briefed=None,
-                  editions=None) -> list:
+                  editions=None, other_site: str | None = None) -> list:
     """Write the methods page under `out`, from the tables for the newest edition, and the index for agents, which
     says what a reading means in the methods page's own entries. Returns the files written. Both are the site's, not
     a month's: write them only when the newest edition is built.
@@ -1061,7 +1084,7 @@ def build_methods(tables: brief_module.Tables, month: str, pulled: str, out, lan
     tables can judge, as the front page's month picker is."""
     path, text, index = Path(out) / METHODS / "index.html", Path(out) / f"{METHODS}.txt", Path(out) / INDEX
     path.parent.mkdir(parents=True, exist_ok=True)
-    words = sentences.Words.load(language)
+    words = site_words(language, other_site)
     context = methods_context(tables, month, pulled, words, logo, briefed=briefed)
     path.write_text(render_methods(context), encoding="utf-8")
     text.write_text(copies.methods(context, site_of(words), METHODS), encoding="utf-8")       # and its copy as plain text beside it
@@ -1109,12 +1132,13 @@ def render_questions(context: dict) -> str:
     return environment().get_template("questions.html").render(**context)
 
 
-def build_questions(tables: brief_module.Tables, month: str, pulled: str, out, briefed, language: str = "en", logo: Path = LOGO) -> list:
+def build_questions(tables: brief_module.Tables, month: str, pulled: str, out, briefed, language: str = "en", logo: Path = LOGO,
+                    other_site: str | None = None) -> list:
     """Write the questions page under `out`, from the tables for the newest edition. Returns the files written.
     Like the methods page it is the site's, not a month's: write it only when the newest edition is built."""
     path, text = Path(out) / QUESTIONS / "index.html", Path(out) / f"{QUESTIONS}.txt"
     path.parent.mkdir(parents=True, exist_ok=True)
-    words = sentences.Words.load(language)
+    words = site_words(language, other_site)
     context = questions_context(tables, month, pulled, words, briefed, logo)
     path.write_text(render_questions(context), encoding="utf-8")
     text.write_text(copies.questions(context, site_of(words), QUESTIONS), encoding="utf-8")   # and its copy as plain text beside it
@@ -1340,7 +1364,7 @@ def render_front(context: dict) -> str:
 
 def build_front(counts_path, areas_path, month: str, pulled: str, out, language: str = "en", logo: Path = LOGO,
                 fonts: Path | None = None, latest: bool = False, types_path=None, reports_path=None, briefed=None, editions=None,
-                revisions=None, city_types_path=None, by_hand=None, calls_path=None) -> list:
+                revisions=None, city_types_path=None, by_hand=None, calls_path=None, other_site: str | None = None) -> list:
     """Write a month's front page, its map and the site's shared files under `out`. Returns the files written.
 
     With a table of counts by type, a receipt is written for each flagged zip as well, and one for the whole city in a
@@ -1352,7 +1376,7 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
     from one the city's files hold nothing for.
     """
     out = Path(out)
-    counts, areas, words = counts_module.load(counts_path), areas_module.load(areas_path), sentences.Words.load(language)
+    counts, areas, words = counts_module.load(counts_path), areas_module.load(areas_path), site_words(language, other_site)
     # Every zip with a call on file up to this edition's month, for the zip box.
     called = None if calls_path is None else {zip_code for zip_code, series in counts_module.load(calls_path).by_zip.items()
                                               if any(count and m <= month for m, count in series.items())}
@@ -1429,13 +1453,13 @@ def build_front(counts_path, areas_path, month: str, pulled: str, out, language:
 
 
 def build_briefs(tables: brief_module.Tables, areas_path, month: str, pulled: str, out, zips=None, language: str = "en", logo: Path = LOGO,
-                 briefed=None, locators=coverage_module.MEASURED) -> list:
+                 briefed=None, locators=coverage_module.MEASURED, other_site: str | None = None) -> list:
     """Write a brief, its copy as plain text and its map, for each zip named, or for every zip the wait table holds. Returns the files written.
 
     `briefed` names every zip the site has a brief for, when the wait table does not hold them all: on a brief's map,
     a bordering zip is a link only when it is one of them.
     """
-    out, areas, words = Path(out), areas_module.load(areas_path), sentences.Words.load(language)
+    out, areas, words = Path(out), areas_module.load(areas_path), site_words(language, other_site)
     written = []
     for zip_code in sorted(zips or {key[0] for key in tables.waits.cells}):
         b = brief_module.build(tables, zip_code, month)
@@ -1474,6 +1498,10 @@ def main(argv=None) -> int:
     parser.add_argument("--logo", default=str(LOGO), help="folder with the mark and icon files")
     parser.add_argument("--language", default="en", choices=sorted(SITES), help="the language to build the site in (default: en). Each language "
                                                                                  "is a site of its own: give each its own --out")
+    parser.add_argument("--other-site", type=site_address, metavar="ADDRESS",
+                        help="where the site in the other language is served, as in https://es.sazips.com: each page's language link "
+                             "opens the same page there. Not told, a Spanish page names sazips.com, and an English page's link stays "
+                             "under es/ on its own site, which opens the not-found page")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")
     parser.add_argument("--latest", action="store_true", help="this is the newest edition: also write it as the site's first page, with the "
                                                               "site's not-found page, and, with the tables a brief needs, write the "
@@ -1507,17 +1535,17 @@ def main(argv=None) -> int:
                               fonts=Path(args.fonts) if args.fonts else None, latest=args.latest,
                               types_path=args.types, reports_path=args.reports, briefed=args.has_brief or args.briefs or None,
                               editions=args.editions or None, revisions=args.revisions, city_types_path=args.city_types,
-                              by_hand=args.entries, calls_path=args.calls, language=args.language)
+                              by_hand=args.entries, calls_path=args.calls, language=args.language, other_site=args.other_site)
         if given:
             tables = load_tables(args.counts, args.calls, args.types, args.groups, args.kinds, args.waits, args.outcomes, args.starts,
                                  args.city_types, args.city_waits)
             written += build_briefs(tables, args.areas, args.month, args.pulled, args.out, zips=args.briefs, logo=Path(args.logo),
-                                    briefed=args.has_brief, language=args.language)
+                                    briefed=args.has_brief, language=args.language, other_site=args.other_site)
             if args.latest:     # pages that are the site's, not a month's: rebuilding an older month must not put its figures there
                 briefed = args.has_brief or args.briefs or sorted({key[0] for key in tables.waits.cells})
                 written += build_methods(tables, args.month, args.pulled, args.out, logo=Path(args.logo), briefed=briefed,
-                                         editions=args.editions or None, language=args.language)
-                written += build_questions(tables, args.month, args.pulled, args.out, briefed, logo=Path(args.logo), language=args.language)
+                                         editions=args.editions or None, language=args.language, other_site=args.other_site)
+                written += build_questions(tables, args.month, args.pulled, args.out, briefed, logo=Path(args.logo), language=args.language, other_site=args.other_site)
     except (rules.NotEnoughHistory, brief_module.NoBrief, corrections_module.LogError, FileNotFoundError, ValueError) as error:
         print(error, file=sys.stderr)
         return 2
