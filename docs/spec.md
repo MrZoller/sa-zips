@@ -1049,7 +1049,7 @@ Built on December 5, 2026. The page builder is told a language (`--language`, En
 
 Also for a later step: the hour a brief sets in bold takes in its article in Spanish, "**la 1 p.m.**".
 
-**What was checked.** 14 tests in `tests/test_languages.py`, which build the whole site once in each language from the pinned tables. 1,116 in all.
+**What was checked.** 14 tests in `tests/test_languages.py`, which build the whole site once in each language from the pinned tables. 1,116 in all. Broken 26 ways in a scratch copy, each is noticed by a test. A 27th changed nothing the site writes and was dropped: the index for agents never prints the address it is handed, and takes each address from the list it is given. The 165 ways of breaking the Spanish sentences' code were not run again: that code is unchanged, and each still finds its target.
 
 ## Agent access
 
