@@ -273,6 +273,94 @@ class AnEdition(unittest.TestCase):
                 job.build(made_up(folder), "2026-11", "out")
 
 
+class BothSites(unittest.TestCase):
+    """With a folder for the Spanish site, an edition is built in English and then in Spanish, from the same cut of the same pull, and
+    each site's pages are told where the other will be served."""
+
+    ENGLISH_AT, SPANISH_AT = "https://preview.sazips.pages.dev", "https://preview.sazips-es.pages.dev"
+
+    def told(self, main=None, **options):
+        """What the builder is told, build by build, and what the job hands back."""
+        told = []
+        main = main or (lambda argv: 0)
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(job, "briefed", return_value=["78201"]), \
+                mock.patch.object(site, "main", side_effect=lambda argv: told.append(list(argv)) or main(argv)):
+            back = job.build(made_up(folder), "2026-10", "out", latest=True, **options)
+        return told, back
+
+    def test_the_builder_is_told_spanish_for_the_second_site_and_where_the_other_site_is(self):
+        (english, spanish), back = self.told(spanish="out-es", english_at=self.ENGLISH_AT, spanish_at=self.SPANISH_AT)
+        self.assertEqual(back, (0, ""))
+        self.assertEqual(english[english.index("--out"):english.index("--out") + 2], ["--out", "out"])
+        self.assertEqual(spanish[spanish.index("--out"):spanish.index("--out") + 2], ["--out", "out-es"])
+        self.assertEqual(english[english.index("--latest"):], ["--latest", "--other-site", self.SPANISH_AT])          # English is not named: it is the default
+        self.assertEqual(spanish[spanish.index("--latest"):], ["--latest", "--language", "es", "--other-site", self.ENGLISH_AT])
+        # The same cut of the same pull: but for its folder, its language and the other site, each is told what the other is.
+        rest = lambda argv: [word for word in argv[:argv.index("--latest") + 1] if word not in ("out", "out-es")]
+        self.assertEqual(rest(english), rest(spanish))
+        self.assertTrue(english[0].endswith("offenses.csv"))
+
+    def test_not_told_where_the_sites_are_neither_build_names_the_other(self):
+        (english, spanish), _ = self.told(spanish="out-es")
+        self.assertNotIn("--other-site", english + spanish)
+        self.assertEqual(spanish[-2:], ["--language", "es"])
+        (alone,), _ = self.told()
+        tables = lambda argv: [Path(word).name if word.endswith(".csv") else word for word in argv]      # each build cuts in a folder of its own
+        self.assertEqual(tables(alone), tables(english))    # the English site is built as it is with no Spanish one
+
+    def test_told_only_where_the_english_site_is_the_english_pages_still_name_no_spanish_site(self):
+        (english, spanish), _ = self.told(spanish="out-es", english_at=self.ENGLISH_AT)
+        self.assertNotIn("--other-site", english)
+        self.assertEqual(spanish[-2:], ["--other-site", self.ENGLISH_AT])
+
+    def test_the_spanish_site_is_not_tried_when_the_english_one_could_not_be_built(self):
+        def refuses(argv):
+            print("78201 has 11 months before 2026-10; the rule needs 13", file=site.sys.stderr)
+            return 2
+        told, back = self.told(refuses, spanish="out-es")
+        self.assertEqual(len(told), 1)
+        self.assertEqual(back, (2, "78201 has 11 months before 2026-10; the rule needs 13"))
+
+    def test_what_stops_the_spanish_site_is_said_as_that(self):
+        def refuses_spanish(argv):
+            if "es" in argv:
+                print("design/logo/es/postmark-2026-10.svg is missing: draw it with scripts/mkmark.py", file=site.sys.stderr)
+                return 2
+            return 0
+        told, back = self.told(refuses_spanish, spanish="out-es")
+        self.assertEqual(len(told), 2)
+        self.assertEqual(back, (2, "the Spanish site: design/logo/es/postmark-2026-10.svg is missing: draw it with scripts/mkmark.py"))
+
+        def faulty_spanish(argv):
+            return job.header(Path("no such table")) if "es" in argv else 0
+        _, (code, said) = self.told(faulty_spanish, spanish="out-es")
+        self.assertEqual(code, 1)
+        self.assertRegex(said, r"^the Spanish site: FileNotFoundError: .*no such table.* \(job\.py, line \d+\)$")
+
+    def test_a_month_is_built_in_both_or_it_is_not_built(self):
+        said, asked = [], []
+
+        def build(snapshot, month, out, latest, fonts, **more):
+            asked.append((month, out, more))
+            return (2, job.IN_SPANISH + "no mark") if month == "2026-09" else (0, "")
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(job, "build", build):
+            snapshot = made_up(folder)
+            failed = job.build_each(snapshot, snapshot.editions, "site", say=said.append, spanish="site-es", english_at=self.ENGLISH_AT, spanish_at=self.SPANISH_AT)
+        self.assertEqual(failed, ["2026-09"])
+        self.assertEqual(said, ["2026-09: not built: the Spanish site: no mark", "2026-10: built in English and Spanish"])
+        self.assertEqual(asked[1], ("2026-10", "site", {"spanish": "site-es", "english_at": self.ENGLISH_AT, "spanish_at": self.SPANISH_AT}))
+
+    def test_an_english_page_names_the_spanish_site_only_in_a_run_that_builds_it(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(job, "build", side_effect=AssertionError("something was built")):
+            snapshot = made_up(folder)
+            for told in ({"spanish_at": self.SPANISH_AT}, {"english_at": self.ENGLISH_AT}, {"english_at": self.ENGLISH_AT, "spanish_at": self.SPANISH_AT}):
+                with self.assertRaisesRegex(job.JobError, "an English page names the Spanish site only in a run that builds it too"):
+                    job.build_each(snapshot, snapshot.editions, "site", **told)
+            for same in ("site", "./site", "site/"):
+                with self.assertRaisesRegex(job.JobError, "the Spanish site cannot be built in site, where the English one is"):
+                    job.build_each(snapshot, snapshot.editions, "site", spanish=same)
+
+
 class TheCommand(unittest.TestCase):
     def run_it(self, argv, build):
         said, failed = io.StringIO(), io.StringIO()
@@ -289,6 +377,35 @@ class TheCommand(unittest.TestCase):
                                         lambda *given, **more: asked.append((given[1:], more)) or (0, ""))
         self.assertEqual((code, asked), (0, [(("2026-10", "site"), {"latest": True, "fonts": None})]))
         self.assertIn("1 of 1 editions built under site, from the city's files as pulled on 2026-11-29", said)
+
+    def test_with_a_folder_for_it_the_spanish_site_is_built_too(self):
+        asked = []
+        at = ["--english-at", "https://preview.sazips.pages.dev", "--spanish-at", "https://preview.sazips-es.pages.dev"]
+        with tempfile.TemporaryDirectory() as folder:
+            snapshot = made_up(folder)
+            code, said, _ = self.run_it(["snapshots", "--snapshot", str(snapshot.folder), "--out", "site", "--spanish", "site-es", *at],
+                                        lambda *given, **more: asked.append((given[1:], more)) or (0, ""))
+            self.assertEqual((code, asked), (0, [(("2026-10", "site"), {"latest": True, "fonts": None, "spanish": "site-es",
+                                                                       "english_at": "https://preview.sazips.pages.dev",
+                                                                       "spanish_at": "https://preview.sazips-es.pages.dev"})]))
+            self.assertEqual(said.splitlines(), ["2026-10: built in English and Spanish",
+                                                 "1 of 1 editions built under site and, in Spanish, under site-es, from the city's files as pulled on 2026-11-29"])
+            # Where a site will be served is https and a host, and is told only in a run that builds the Spanish site.
+            never = lambda *given, **more: self.fail("something was built")
+            code, _, failed = self.run_it(["snapshots", "--snapshot", str(snapshot.folder), "--out", "site", *at], never)
+            self.assertEqual(code, 2)
+            self.assertIn("an English page names the Spanish site only in a run that builds it too", failed)
+            # And it is refused before the city is asked anything: a pull takes minutes.
+            code, _, failed = self.run_it(["snapshots", "--out", "site", *at], never)
+            self.assertEqual(code, 2)
+            self.assertIn("an English page names the Spanish site only in a run that builds it too", failed)
+            code, _, failed = self.run_it(["snapshots", "--out", "site", "--spanish", "./site"], never)
+            self.assertEqual(code, 2)
+            self.assertIn("the Spanish site cannot be built in site, where the English one is", failed)
+            for option in ("--english-at", "--spanish-at"):
+                with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as refused:
+                    job.main(["snapshots", "--snapshot", str(snapshot.folder), "--spanish", "site-es", option, "http://es.sazips.com"])
+                self.assertIn("is not where a site is served", refused.getvalue())
 
     def test_with_all_a_month_that_cannot_be_built_is_reported_and_the_rest_go_on(self):
         built = lambda snapshot, month, out, latest, fonts: (2, "not enough history") if month == "2026-09" else (0, "")

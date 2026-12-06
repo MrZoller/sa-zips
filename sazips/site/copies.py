@@ -65,10 +65,11 @@ class Copy:
 
     def translated(self) -> list:
         """What a translated page's copy carries after the lines every page ends on: the line that says the page is a
-        translation, then the same page on the English site, which the page links from its top strip. Nothing in English."""
+        translation, then the same page on the English site, under the words the page's top strip links it by. Its
+        address is the English site's own, whatever a preview's link opens. Nothing in English."""
         if not self.c.get("translated"):
             return []
-        return [self.c["translated"]["line"], self.link(self.c["other_language"])]
+        return [self.c["translated"]["line"], self.t["link"].format(label=self.c["other_language"]["label"], address=self.c["translated"]["english"])]
 
     def text(self, title: str, *foot) -> str:
         """The whole copy: the title, the sections, the lines every page ends on, how to cite the page, and its address."""

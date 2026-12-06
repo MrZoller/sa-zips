@@ -9,6 +9,7 @@ These build the whole site once in each language, from the pinned tables, and ho
 an English page is, is held by each page's own tests: telling the builder a language changes none of them.
 """
 
+import argparse
 import contextlib
 import dataclasses
 import html
@@ -321,6 +322,93 @@ class TheLineThatSaysAPageIsATranslation(unittest.TestCase):
         css = (build.HERE / "static" / "site.css").read_text(encoding="utf-8")
         self.assertIn(".translated a { text-decoration: underline; display: inline-block; padding: 13px 0; margin: -13px 0 0; }", css)
         self.assertEqual(css.count(".translated a {"), 1)
+
+
+class ASiteToldWhereTheOtherIs(unittest.TestCase):
+    """Each language is a site of its own, and a page's language link names the other site in full. A build told where the
+    other site is served links there, so that a preview of one opens the preview of the other (`--other-site`). Nothing
+    else on a page goes by it: a copy as text and a data file name every page by its own address."""
+
+    OTHER = {"en": "https://preview.sazips-es.pages.dev", "es": "https://preview.sazips.pages.dev"}
+    TOLD, FOLDERS = {}, []
+
+    @classmethod
+    def setUpClass(cls):
+        for language, other in cls.OTHER.items():
+            folder = tempfile.mkdtemp(prefix=f"sazips-told-{language}-")
+            cls.FOLDERS.append(folder)
+            with contextlib.redirect_stdout(io.StringIO()):
+                assert build.main(TOLD + ["--out", folder, "--language", language, "--other-site", other]) == 0
+            cls.TOLD[language] = {str(path.relative_to(folder)): path.read_text(encoding="utf-8")
+                                  for path in sorted(Path(folder).rglob("*")) if path.suffix in (".html", ".txt", ".json")}
+
+    @classmethod
+    def tearDownClass(cls):
+        for folder in cls.FOLDERS:
+            shutil.rmtree(folder, ignore_errors=True)
+
+    def same_page(self, at: str) -> str:
+        """Where a page's language link leads, under the other site: the same page, or the month's front page from the first
+        page and from the not-found page, which is served at any address."""
+        if at in ("index.html", "404.html", f"{MONTH}/index.html"):
+            return f"{MONTH}/"
+        return at.removesuffix("index.html").rstrip("/")
+
+    def test_every_page_links_the_same_page_on_the_site_it_was_told(self):
+        for language, other in self.OTHER.items():
+            pages_told = {at: text for at, text in self.TOLD[language].items() if at.endswith(".html")}
+            self.assertGreater(len(pages_told), 10)
+            for at, page in pages_told.items():
+                (found,) = LINK.findall(page)
+                code, label = ("es", "Español") if language == "en" else ("en", "English")
+                self.assertEqual(found, (f"{other}/{self.same_page(at)}", code, code, label), f"{language} {at}")
+
+    def test_nothing_else_on_either_site_changes(self):
+        for language in self.OTHER:
+            told, plain = self.TOLD[language], SITES[language]
+            self.assertEqual(sorted(told), sorted(plain), language)
+            for at, text in told.items():
+                if at.endswith(".html"):
+                    link = lambda page: LINK.sub(lambda found: found.group(0).replace(found.group(1), "", 1), page)
+                    self.assertEqual(link(text), link(plain[at]), f"{language} {at}")
+                    self.assertNotEqual(text, plain[at], f"{language} {at}")
+                else:
+                    self.assertEqual(text, plain[at], f"{language} {at}")           # a copy as text and a data file say nothing of a preview
+
+    def test_a_spanish_copy_still_names_the_english_page_by_its_own_address(self):
+        """The link a reader taps opens the preview. What a copy says is where the page is, as it says of itself."""
+        told = self.TOLD["es"]
+        self.assertIn(f"English: {ENGLISH}/78213/2026-10\n", told["78213/2026-10.txt"])
+        self.assertIn(f"English: {ENGLISH}/about\n", told["about.txt"])
+        self.assertIn(f"English: {ENGLISH}/llms.txt\n", told["llms.txt"])
+        for at, text in told.items():
+            if not at.endswith(".html"):
+                self.assertNotIn("pages.dev", text, at)
+
+    def test_not_told_a_spanish_page_names_sazips_com_and_an_english_page_stays_under_es(self):
+        english, spanish = build.site_words("en"), build.site_words("es")
+        self.assertEqual((english.other_site, spanish.other_site, sentences.Words.load("en").other_site), (None, None, None))
+        self.assertEqual(build.other_language(english, "../../", "78213/2026-10"), {"label": "Español", "code": "es", "href": "../../es/78213/2026-10"})
+        self.assertEqual(build.other_language(spanish, "../../", "78213/2026-10"), {"label": "English", "code": "en", "href": f"{ENGLISH}/78213/2026-10"})
+        told = build.site_words("en", SPANISH)                # at launch: the English site is told the Spanish site's own address
+        self.assertEqual(build.other_language(told, "../../", "78213/2026-10")["href"], f"{SPANISH}/78213/2026-10")
+
+    def test_only_https_and_a_host_can_be_where_a_site_is(self):
+        """The address starts a link on every page, so nothing else is written there."""
+        for good in ("https://es.sazips.com", "https://sazips.com", "https://preview.sazips-es.pages.dev", "https://edition-2026-11.sazips.pages.dev"):
+            self.assertEqual(build.site_address(good), good)
+        for bad in ("http://es.sazips.com", "https://es.sazips.com/", "https://es.sazips.com/es", "es.sazips.com", "https://ES.sazips.com",
+                    "https://es.sazips.com?x=1", "https://es.sazips.com#top", "javascript:alert(1)", "https://", "https://a b", "//es.sazips.com",
+                    "https://es.sazips.com\n", "https://-es.sazips.com", "https://es.sazips.com.", ""):
+            with self.assertRaises(argparse.ArgumentTypeError, msg=bad):
+                build.site_address(bad)
+        with self.assertRaises(argparse.ArgumentTypeError):
+            build.site_words("en", "http://es.sazips.com")
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stderr(io.StringIO()) as said:
+            with self.assertRaises(SystemExit):
+                build.main(TOLD + ["--out", folder, "--other-site", "http://es.sazips.com"])
+            self.assertEqual(list(Path(folder).iterdir()), [])              # refused before anything is written
+        self.assertIn("is not where a site is served", said.getvalue())
 
 
 class ThePicturesWithWordsInThem(unittest.TestCase):

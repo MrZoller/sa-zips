@@ -119,12 +119,15 @@ def body(before: Published, new: Snapshot, added: list, comparison: compare.Comp
 
 
 def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, forced: bool = False, fonts=None, say=print,
-            words: sentences.Words | None = None) -> dict:
+            words: sentences.Words | None = None, spanish=None, english_at: str | None = None, spanish_at: str | None = None) -> dict:
     """Get the day's snapshot and propose it if it holds a month the site does not have. Returns what `proposal.json` says.
 
     `repo` is the repository's working tree: the record is read from it, and a proposal's three files are written in it.
-    `forced` proposes a pull that adds no month, which the automatic run never does.
+    `forced` proposes a pull that adds no month, which the automatic run never does. `spanish` is the folder the
+    Spanish site is built in as well, and the two addresses are where each site's preview will be served
+    (`job.build_each`): an edition that cannot be built in either language stops the proposal.
     """
+    job.both_or_one(out, spanish, english_at, spanish_at)       # before the bucket or the city is asked anything
     repo, notes = Path(repo), Path(notes)
     notes.mkdir(parents=True, exist_ok=True)
     words = words or sentences.Words.load("en")
@@ -164,7 +167,7 @@ def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, force
     staged.mkdir(parents=True, exist_ok=True)
     shutil.copy(notes / "revision.json", staged / f"{new.pulled}.json")
     shutil.copy(notes / "changes.csv", staged / f"{new.pulled}.csv")
-    failed = job.build_each(new, new.editions, out, fonts, say, revisions=staged)
+    failed = job.build_each(new, new.editions, out, fonts, say, revisions=staged, spanish=spanish, english_at=english_at, spanish_at=spanish_at)
     if failed:
         raise MonthlyError(f"{len(failed)} of {len(new.editions)} editions could not be built from the pull of {new.pulled}: {', '.join(failed)}. Nothing is proposed.")
 
@@ -208,10 +211,17 @@ def main(argv=None) -> int:
     parser.add_argument("--even-without-a-new-month", action="store_true", dest="forced",
                         help="propose the pull even when it adds no month. By hand only: the site is a monthly edition")
     parser.add_argument("--fonts", help="folder of @fontsource-variable packages to copy the faces from")
+    parser.add_argument("--spanish", metavar="FOLDER", help="build the Spanish site too, in this folder: an edition that cannot be built in "
+                                                            "either language stops the proposal")
+    parser.add_argument("--english-at", type=job.site.site_address, metavar="ADDRESS",
+                        help="with --spanish: where the English site's preview will be served, which the Spanish pages' link to English opens")
+    parser.add_argument("--spanish-at", type=job.site.site_address, metavar="ADDRESS",
+                        help="with --spanish: where the Spanish site's preview will be served, which the English pages' link to Spanish opens")
     args = parser.parse_args(argv)
     try:
         propose(args.repo, args.snapshots, store.Bucket.from_environment(args.bucket), pull.Service().ask, args.out, args.notes,
-                day=args.day, forced=args.forced, fonts=args.fonts, say=lambda line: print(line, flush=True))
+                day=args.day, forced=args.forced, fonts=args.fonts, say=lambda line: print(line, flush=True),
+                spanish=args.spanish, english_at=args.english_at, spanish_at=args.spanish_at)
     except (MonthlyError, RecordError, pull.PullError, SnapshotError, job.JobError, store.StoreError, compare.CompareError) as error:
         print(error, file=sys.stderr)
         return 2
