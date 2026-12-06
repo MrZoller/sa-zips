@@ -432,6 +432,9 @@ use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.
 [[choice.other]]
 es = "línea de marcado"
 use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9."
+[[choice.other]]
+es = "límite para quedar marcado"
+use = "En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado."
 
 [[choice]]
 open = true

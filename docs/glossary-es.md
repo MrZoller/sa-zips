@@ -6,7 +6,7 @@
 
 **Added since, and not approved:** 5 marked "proposed" below. Each is the owner's to approve.
 
-**Read back.** 417 of the 417 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
+**Read back.** 417 of the 419 Spanish texts here were read back into English by Google's Cloud Translation (2026-12-05). "Read back" is Google's English for the Spanish, word for word as it gave it. "Writer's gloss" is the writer's own English, which is not an independent reading.
 
 This page is written by `python -m sazips.glossary` from `sazips/strings/glossary.toml` and `sazips/strings/readback.json`. To change a word, change the first and run that.
 
@@ -312,6 +312,7 @@ Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamad
 | Proposed | límite para marcar | "limit to mark" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo del límite para marcar de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and also below the threshold for setting a rate of 7.9." |
 | Other | línea de marca | "brand line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marca de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the benchmark line of 7.9." |
 | Other | línea de marcado | "marking line" | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y más allá de la línea de marcado de 7.9. | "In October there were 7.5 crimes per day, below the usual range of 8.1 to 10.9 and beyond the target line of 7.9." |
+| Other | límite para quedar marcado | not read yet | En octubre hubo 7.5 delitos por día, por debajo del rango habitual de 8.1 a 10.9 y también por debajo de 7.9, el límite para quedar marcado. | not read yet |
 
 "Límite para marcar" is the limit for flagging: it says what the line does, and came back as "threshold for marking". "Línea de marca" is nearer the English and came back as "brand line", because "marca" is also a brand. "Línea de marcado" came back as "marking line" and "target line".
 
