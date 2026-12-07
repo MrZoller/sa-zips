@@ -8,6 +8,8 @@ service is the stand-in from tests/test_recheck.py: it holds what the day's pull
 import contextlib
 import io
 import json
+import re
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -307,9 +309,11 @@ class Proposing(unittest.TestCase):
         self.assertEqual(result["preview"], "edition-2026-10")
         at = {"english_at": "https://edition-2026-10.sazips.pages.dev", "spanish_at": "https://edition-2026-10.sazips-es.pages.dev"}
         self.assertEqual({tuple(sorted(more.items())) for _, more in asked}, {tuple(sorted({"spanish": "site-es", **at}.items()))})
-        # Told only the folder, it builds both and neither is told where the other is.
+        # Told only the folder, it builds both and neither is told where the other is. The working tree is set back to
+        # what a job starts from: the record as it was, and no note for this pull.
         asked.clear()
         self.published("2026-10-28", "2026-09")
+        shutil.rmtree(self.repo / monthly.REVISIONS)
         with mock.patch.object(job, "build", build):
             self.propose("2026-11-25", spanish="site-es")
         self.assertEqual({tuple(sorted(more.items())) for _, more in asked}, {(("spanish", "site-es"),)})
@@ -324,6 +328,29 @@ class Proposing(unittest.TestCase):
         self.assertIn("2025-03: not built: the Spanish site: no mark", said)
         self.assertEqual(self.record(), monthly.Published("2026-10-28", "2026-09"))
         self.assertFalse((self.repo / monthly.REVISIONS).exists())
+
+    def test_a_note_already_on_file_is_never_written_over(self):
+        """A pull's note is an entry of the corrections log, which is not edited or removed. A proposal only adds one."""
+        for names in (["2026-11-25.json"], ["2026-11-25.csv"], ["2026-11-25.json", "2026-11-25.csv"]):
+            with self.subTest(names=names):
+                (self.repo / monthly.REVISIONS).mkdir(parents=True, exist_ok=True)
+                for name in names:
+                    (self.repo / monthly.REVISIONS / name).write_text("as it was merged\n")
+                self.built.clear()
+                on_file = " and ".join(f"published/revisions/{name}" for name in names)
+                with self.assertRaisesRegex(monthly.MonthlyError, re.escape(f"{on_file} {'is' if len(names) == 1 else 'are'} already on file for the pull of 2026-11-25, "
+                                                                           "and an entry of the corrections log is not edited or removed: nothing is proposed.")):
+                    self.propose("2026-11-25")
+                self.assertEqual(self.built, [])                # refused before an edition is built
+                self.assertEqual(self.record(), monthly.Published("2026-10-28", "2026-09"))
+                for name in names:
+                    self.assertEqual((self.repo / monthly.REVISIONS / name).read_text(), "as it was merged\n")
+                shutil.rmtree(self.repo / monthly.REVISIONS)
+        # A note for another day is no obstacle: each pull leaves its own.
+        (self.repo / monthly.REVISIONS).mkdir(parents=True)
+        (self.repo / monthly.REVISIONS / "2026-10-28.json").write_text("{}\n")
+        self.assertTrue(self.propose("2026-11-25")["propose"])
+        self.assertEqual((self.repo / monthly.REVISIONS / "2026-10-28.json").read_text(), "{}\n")
 
     def test_nothing_is_proposed_when_an_edition_cannot_be_built(self):
         with mock.patch.object(job, "build", lambda snapshot, month, out, latest, fonts, revisions=None: (1, "a fault") if month == "2025-03" else (0, "")):

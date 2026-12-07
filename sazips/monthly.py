@@ -157,6 +157,14 @@ def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, force
                                           f"{files['offenses']['last']} and the calls file to {files['calls']['last']}. "
                                           "The snapshot is stored. Nothing is proposed."})
 
+    # The note this pull would leave is an entry of the corrections log, and an entry is not edited or removed
+    # (sazips/kept.py). A proposal only ever adds one: it never writes over a note that is on file.
+    note, full = REVISIONS / f"{new.pulled}.json", REVISIONS / f"{new.pulled}.csv"
+    on_file = [name.as_posix() for name in (note, full) if (repo / name).exists()]
+    if on_file:
+        raise MonthlyError(f"{' and '.join(on_file)} {'is' if len(on_file) == 1 else 'are'} already on file for the pull of {new.pulled}, and an "
+                           "entry of the corrections log is not edited or removed: nothing is proposed.")
+
     older = Snapshot.load(store.fetch(bucket, before.snapshot, folder, say))
     comparison = compare.compare(older, new)
     compare.write(comparison, notes)       # the full list of changed counts, beside a copy of the summary
@@ -183,7 +191,6 @@ def propose(repo, folder, bucket, ask, out, notes, day: str | None = None, force
         raise MonthlyError(f"the {month} edition could not be worked out again from the city's service: {error}. Nothing is proposed.") from None
     name = f"{words.month(month)} {months.split(month)[0]}"
     title = f"The {name} edition" if added else f"{name}, rebuilt from the pull of {words.day(new.pulled)}"
-    note, full = REVISIONS / f"{new.pulled}.json", REVISIONS / f"{new.pulled}.csv"
     (repo / RECORD).write_text(after.text(), encoding="utf-8")
     (repo / note).parent.mkdir(parents=True, exist_ok=True)
     (repo / note).write_text(json.dumps(compare.summary(comparison), indent=2) + "\n", encoding="utf-8")
