@@ -13,7 +13,7 @@
     },
     "AlmanacBriefRest.dc.html": {
       "expand": "fill",
-      "h": 5596,
+      "h": 5601,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78213, continued",
@@ -23,7 +23,7 @@
     },
     "AlmanacBriefSmall.dc.html": {
       "expand": "fill",
-      "h": 7818,
+      "h": 7823,
       "is_interactive": true,
       "page": "almanac",
       "title": "Brief for 78239, crime too few to judge",
@@ -43,7 +43,7 @@
     },
     "AlmanacCorrections.dc.html": {
       "expand": "fill",
-      "h": 3315,
+      "h": 3320,
       "is_interactive": true,
       "page": "almanac",
       "title": "Corrections log",
@@ -53,7 +53,7 @@
     },
     "AlmanacFaq.dc.html": {
       "expand": "fill",
-      "h": 3419,
+      "h": 3424,
       "is_interactive": true,
       "page": "almanac",
       "title": "Questions and answers",
@@ -71,7 +71,7 @@
     },
     "AlmanacFront.dc.html": {
       "expand": "fill",
-      "h": 2798,
+      "h": 2803,
       "is_interactive": true,
       "page": "almanac",
       "title": "Front page",
@@ -81,7 +81,7 @@
     },
     "AlmanacFrontQuiet.dc.html": {
       "expand": "fill",
-      "h": 2558,
+      "h": 2563,
       "is_interactive": true,
       "page": "almanac",
       "title": "Front page, nothing unusual (July)",
@@ -107,7 +107,7 @@
     },
     "AlmanacMethodsRest.dc.html": {
       "expand": "fill",
-      "h": 4423,
+      "h": 4428,
       "is_interactive": true,
       "page": "almanac",
       "title": "Methods, continued",
@@ -127,7 +127,7 @@
     },
     "AlmanacReceipt.dc.html": {
       "expand": "fill",
-      "h": 3506,
+      "h": 3519,
       "is_interactive": true,
       "page": "almanac",
       "title": "Receipt for 78216",
