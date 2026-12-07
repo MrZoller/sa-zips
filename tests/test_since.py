@@ -245,6 +245,17 @@ Readings in the 33 editions the site has (2024-02 to 2026-10), judged again from
         self.assertEqual([(c.zip_code, c.month, c.before, c.after, c.more) for c in found.changes], [("78229", "2026-09", gone, None, -gone), ("78299", "2026-10", None, 3, 3)])
         self.assertIn(f"The counts behind it that changed: 2026-09, {gone} now none.", since.report(found))
 
+    def test_a_record_with_no_usable_date_is_in_no_month_and_behind_no_reading(self):
+        """The watch keeps such records under a blank month. A count of them that comes, goes or changes is no change to a published month."""
+        undated = [("2026-12-03T23:24:16Z", "offenses", "78229", "", "", 4), ("2026-12-05T23:19:45Z", "offenses", "78229", "", 4, 9),
+                   ("2026-12-05T23:19:45Z", "calls", "", "", "", 2), ("2026-12-05T23:19:45Z", "calls", "78229", "2026", "", 1)]
+        found = self.since(undated)
+        self.assertEqual((found.changes, found.moved), ((), ()))
+        self.assertEqual(since.report(found).splitlines()[0], "No published reading would change.")
+        found = self.since(undated + [("2026-12-05T23:19:45Z", *self.OCTOBER)])             # and it does not hide a change that is one
+        self.assertEqual([(c.zip_code, c.month) for c in found.changes], [("78229", "2026-10")])
+        self.assertEqual(len(found.moved), 1)
+
     def test_only_the_editions_the_site_has_are_judged(self):
         """The site's newest edition is the record's. With September as its newest, October's count is no revision and October has no reading."""
         found = self.since([("2026-12-03T23:24:16Z", *self.OCTOBER)], Published("2026-11-30", "2026-09"))
@@ -354,6 +365,14 @@ class ARecordThatDoesNotAddUp(Records):
         self.refused("the watch's record does not give the counts the site was built from: the pull of 2026-11-30 counted 559,843 records in the offenses file, "
                      "and the watch's counts with every later change undone add up to 559,836. A change the watch saw on the day of the pull may not have been in it. "
                      "Nothing is said about the site's readings.")
+
+    def test_records_with_no_usable_date_still_count_toward_the_pulls_records(self):
+        """The pull counted every record, dated or not. Undated ones the watch saw later are undone with the rest, so the counts still add up."""
+        a_record(self.root / "record", [("2026-12-05T23:19:45Z", "offenses", "78229", "", "", 9)])
+        self.note(559843, 6577152)
+        self.assertEqual(self.main()[0], 0)
+        a_record(self.root / "record", [("2026-11-30T23:20:04Z", "offenses", "78229", "", "", 9)])       # dated the day of the pull, and not in what it counted
+        self.refused("the watch's counts with every later change undone add up to 559,852")
 
     def test_a_note_that_cannot_be_read_is_not_passed_over(self):
         a_record(self.root / "record")

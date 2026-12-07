@@ -209,9 +209,11 @@ def since(record, published: Published, revisions=REVISIONS, briefed=None) -> Si
         raise SinceError(f"the site's newest edition is {published.edition}, and the watch's counts can judge no edition before {first}")
     editions = months.span(first, published.edition)
     whole = (min(before[name].first for name in FILES), published.edition)
+    # A record with no usable date is in no month: the watch keeps its count under a blank month. It stays in the
+    # counts, which must add up to the pull's records, and it is behind no edition's reading.
     found = tuple(Change(name, zip_code, month, then[name].get((zip_code, month)), now[name].get((zip_code, month)), last_seen[name, zip_code, month])
                   for name in FILES for zip_code, month in sorted(then[name].keys() | now[name].keys())
-                  if month <= published.edition and then[name].get((zip_code, month)) != now[name].get((zip_code, month)))
+                  if counts.MONTH.match(month) and month <= published.edition and then[name].get((zip_code, month)) != now[name].get((zip_code, month)))
     cells = [compare.Cell(TABLES[c.file], (c.zip_code, c.month), c.month, None if c.before is None else (str(c.before),), None if c.after is None else (str(c.after),))
              for c in found]
     briefed = set(coverage.load()) if briefed is None else set(briefed)
