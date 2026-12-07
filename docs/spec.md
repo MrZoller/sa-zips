@@ -1106,7 +1106,13 @@ Built on December 6, 2026. The job started by hand, the proposal and the rebuild
 
 **What the check found.** It ran on the pull request that made this change, against Cloudflare, and left two notes: previews of the project `sazips` are served under sazips.pages.dev, and the account has no project named `sazips-es` yet. So the token was accepted and Cloudflare's list was read as the script expects.
 
-**Not tried yet.** No job has run with this change. The first run of the job started by hand will be the first time the Spanish project is made, the first time a job builds both sites, and the first time two previews are uploaded and checked. What it finds is recorded here.
+**What its first run found.** The owner started the job by hand at 2:57 pm the same day, right after the change was merged. It finished in 29 minutes with every step done. It was the first time the Spanish project was made, the first time a job built both sites, and the first time two previews were uploaded and checked.
+
+- The token could make a project. Cloudflare serves the Spanish project's previews under sazips-es.pages.dev, its own name, and the English one's under sazips.pages.dev.
+- Every edition was built in both languages, and the two sites were uploaded, the Spanish one first.
+- Cloudflare's tool said where it put each upload, and each was where the other site's pages had been told: preview.sazips-es.pages.dev and preview.sazips.pages.dev. No warning was left.
+- The run left four notes: where each project serves its previews, and where each upload is. They were read without its log, which showed that GitHub keeps a note the script writes to the error stream, as it does when another step reads the script's answer.
+- The owner then opened the two previews and checked the links between them.
 
 **What was checked.** Nine more tests, 1,159 in all. The upload script is run for real against a stand-in for Cloudflare's tool, which keeps an account's projects as the tool lists them. Asked for a host, the script answers the project's own address and nothing else, also when a domain is listed before it and when the address is not the project's name. It makes a missing project and reads its address back. A token that is refused stops it at the first question. The check makes nothing. An upload the tool places somewhere else fails, and one it does not place gets the warning. The three workflows are held to asking for both hosts before they build, to handing the answers to the shell through the environment, to building both sites with each told the other's preview under the name it is then uploaded by, and to uploading the Spanish site first. Broken 52 ways in a scratch copy, the two scripts, the three workflows and the proposal, each is noticed by a test.
 
@@ -1239,6 +1245,8 @@ A snapshot is about 146 MB. Cloudflare stores the first 10 GB free, which is abo
 The owner started the job itself at 9:04 pm the same day. It finished in 23 minutes with every step done: today's snapshot was pulled and stored in the bucket, every edition was built, the Pages project was made and the site was uploaded as a preview. The pull, the 146 MB sent to the bucket and read back, the write that can only create, and the upload of the whole site had none of them been tried against the real services before. Looking at the preview, the owner found that a reader who picked an older month could not pick a newer one. That gap was known from the first full run and is closed ("The first page").
 
 A second run, on December 1, 2026, was given the day of the first. It fetched that snapshot from the bucket, asked the city nothing, and finished in 16 minutes. Building and uploading are most of a run: the pull and its storing added about 7 minutes to the first.
+
+The first run that built both sites and uploaded both was on December 6, 2026, and finished in 29 minutes (Spanish, "Building the Spanish site", step 5).
 
 ### The month's edition
 
