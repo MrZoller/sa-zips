@@ -19,6 +19,7 @@ on:
   pull_request:
     paths:
       - "watch/**"
+      - "sazips/since.py"
       - ".github/workflows/data-watch.yml"
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write # to add to the watch-data branch
-      issues: write # to tell the owner about a new month, a table that has moved or a failing watch
+      issues: write # to tell the owner about a new month, a table that has moved, a published reading that would change or a failing watch
     env:
       DRY_RUN: ${{ github.event_name == 'pull_request' }}
       OWNER: ${{ github.repository_owner }}
@@ -109,6 +110,51 @@ jobs:
               || gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
           fi
 
+      # The site's pages keep the counts of their pull until a newer pull is
+      # merged. Each day every edition the site has is judged again from the
+      # watch's counts, and the owner is told when a reading the site shows
+      # would be another. It reads the record and asks the city nothing, so
+      # it runs on a day the check failed too. See sazips/since.py.
+      - name: See whether a published reading would change
+        id: readings
+        if: ${{ !cancelled() && steps.check.conclusion != 'skipped' }}
+        run: |
+          if ! python3 -m sazips.since record --notices "$RUNNER_TEMP/notices" \
+              > "$RUNNER_TEMP/readings.txt" 2> "$RUNNER_TEMP/readings-error.txt"; then
+            cat "$RUNNER_TEMP/readings-error.txt" >&2
+            echo "::error title=Published readings::$(head -n 1 "$RUNNER_TEMP/readings-error.txt")"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/readings.txt"
+          echo "::notice title=Published readings::$(head -n 1 "$RUNNER_TEMP/readings.txt")"
+          {
+            printf '### Published readings\n\n```\n'
+            cat "$RUNNER_TEMP/readings.txt"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # One issue for one finding. The title says how many readings would
+      # change and the day the change was seen, so the same finding opens no
+      # second issue, whether the first is open or closed.
+      - name: Tell the owner a published reading would change
+        if: ${{ !cancelled() && steps.readings.conclusion == 'success' && env.DRY_RUN != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEADLINE: Published readings would change after a city revision
+        run: |
+          if [ -s "$RUNNER_TEMP/notices/readings-title.txt" ]; then
+            title="$(cat "$RUNNER_TEMP/notices/readings-title.txt")"
+            body="$RUNNER_TEMP/notices/readings-body.md"
+            said="$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 1000 \
+              --search "in:title \"$HEADLINE\"" --json title --jq '.[].title')"
+            if grep -Fxq -- "$title" <<< "$said"; then
+              echo "An issue already says this."
+              exit 0
+            fi
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body" --assignee "$OWNER" \
+              || gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+          fi
+
       # One open issue at a time, so a watch that stays broken does not
       # open a new issue every day.
       - name: Tell the owner the watch is failing
@@ -116,6 +162,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TITLE: The daily data watch is failing
+          READINGS: ${{ steps.readings.conclusion }}
         run: |
           open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
             --search "in:title \"$TITLE\"" --json number --jq length)
@@ -124,7 +171,15 @@ jobs:
             exit 0
           fi
           {
-            echo "The daily watch on the city's files failed."
+            if [ "$READINGS" = "failure" ]; then
+              echo "The daily job failed at the step that judges the site's published readings again from the watch's counts. It said:"
+              echo
+              sed -e 's/^/> /' "$RUNNER_TEMP/readings-error.txt"
+              echo
+              echo "What the watch itself did:"
+            else
+              echo "The daily watch on the city's files failed."
+            fi
             echo
             if [ -s "$RUNNER_TEMP/notices/commit.txt" ]; then
               sed -e '1,2d' -e 's/^/- /' "$RUNNER_TEMP/notices/commit.txt"
