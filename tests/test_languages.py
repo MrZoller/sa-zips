@@ -195,7 +195,7 @@ class TheLineThatSaysAPageIsATranslation(unittest.TestCase):
     agents says the site is a translation, in the line's own words; and a data file is left as it is."""
 
     LINE = "Esta página es una traducción del inglés y puede tener errores. Si las dos no dicen lo mismo, guíese por la página en inglés."
-    FOOT = re.compile(r'<div class="translated">([^<]*) <a href="([^"]*)">([^<]*)</a></div>\n<div(?: class="credit")?>')
+    FOOT = re.compile(r'<div class="translated">([^<]*) <a href="([^"]*)">([^<]*)</a></div>\n<div class="credit">')
 
     def own(self, at: str) -> str:
         """Where a page sits under its site, as its letter names it."""
@@ -505,6 +505,74 @@ class ThePicturesWithWordsInThem(unittest.TestCase):
             english, spanish = (Path(folder) / name for folder in FOLDERS)
             self.assertEqual(english.read_bytes(), spanish.read_bytes(), name)
             self.assertFalse(build.drawn(build.LOGO, "es", name).exists(), name)      # no cut of its own
+
+
+def declared(css: str, selector: str, inside: bool = False) -> dict:
+    """What the stylesheet's one rule for a selector declares, {property: value}: its own rule, or the one inside a block for a medium."""
+    (found,) = re.findall(rf"^{'  ' if inside else ''}{re.escape(selector)} {{ ([^}}]*) }}$", css, re.M)
+    return {name.strip(): value.strip() for name, _, value in (line.partition(":") for line in found.split(";") if line.strip())}
+
+
+def px(value: str) -> float:
+    assert value.endswith("px"), value
+    return float(value.removesuffix("px"))
+
+
+class TheCreditsLinkHasAFingersRoom(unittest.TestCase):
+    """The maker's name in a page's credit opens the About page. As a line of small print it was 15 px tall, against the brand book's
+    44 px for anything tapped. It has 45 px, with the name in the middle: the room over the name is real space, so it stops short of the
+    links above it, and the room under it lies on the page's own margin. Measured in a browser on every kind of page at 320, 360, 390
+    and 800 px wide, in both languages (the spec, "The About page"). These hold the stylesheet and the pages to what was measured."""
+
+    CSS = (build.HERE / "static" / "site.css").read_text(encoding="utf-8")
+    SCREEN, _, PAPER = CSS.partition("@media print {")
+
+    def test_every_page_ends_its_foot_with_the_credit_the_rule_reaches(self):
+        """One rule gives the link its room, by the credit's class. A receipt's credit had no class, and the rule would have missed it."""
+        for language, credit in (("en", "A project by {}."), ("es", "Un proyecto de {}.")):
+            for at, page in pages(language).items():
+                (found,) = re.findall(r'<div class="credit">(.*?)</div>\n</footer>', page)
+                if at == "about/index.html":                                     # the page the name would open: plain words, no room
+                    self.assertEqual(found, credit.format("Chris Zoller"), at)
+                else:
+                    self.assertRegex(found, "^" + re.escape(credit).replace(r"\{\}", '<a href="[^"]*about">Chris Zoller</a>') + "$", at)
+                self.assertEqual(page.count("Chris Zoller</a>"), 0 if at == "about/index.html" else 1, at)
+
+    def test_every_page_template_ends_its_foot_the_same_way(self):
+        """A new page template takes it too."""
+        templates = [path for path in sorted((build.HERE / "templates").glob("*.html")) if "<footer" in path.read_text(encoding="utf-8")]
+        self.assertEqual(len(templates), 9)
+        for path in templates:
+            self.assertIn('{% include "translated.html" %}<div class="credit">{{ credit | safe }}</div>\n</footer>', path.read_text(encoding="utf-8"), path.name)
+
+    def test_the_room_is_44_px_and_more_with_the_name_in_the_middle(self):
+        """The credit's line is 12 px at 1.6, 19.2 px, and the link has 13 px over it and under it: 45.2 px. At 12 px each way it is 43.2."""
+        credit, link = declared(self.SCREEN, ".credit"), declared(self.SCREEN, ".credit a")
+        line = px(credit["font-size"]) * float(credit["line-height"])
+        self.assertEqual(link["display"], "inline-block")                        # an inline link takes no room from its padding
+        over, across = link["padding"].split()
+        self.assertEqual(across, "0")
+        self.assertGreaterEqual(line + 2 * px(over), 44)
+        self.assertLess(line + 2 * px(over), 48)                                 # and no more than it needs: the room is real space
+
+    def test_the_room_under_the_name_lies_on_the_pages_own_margin(self):
+        """Nothing is under the credit but the page's margin, 36 px, so the room under the name moves nothing and meets nothing."""
+        link = declared(self.SCREEN, ".credit a")
+        top, sides, bottom = link["margin"].split()
+        self.assertEqual((top, sides), ("0", "0"))
+        self.assertEqual(px(bottom), -px(link["padding"].split()[0]))
+        self.assertLessEqual(-px(bottom) + 20, px(declared(self.SCREEN, ".page")["padding"].split()[2]))
+
+    def test_the_room_over_the_name_stops_short_of_the_links_above(self):
+        """Over the name the room is real space. A foot that sets its lines 8 px apart counts that gap as part of the room, and no more
+        than the gap: taken back by more, the room would lie over the links above it. A receipt's foot sets no gap, and takes none back."""
+        self.assertEqual(declared(self.SCREEN, ".footer .credit a"), {"margin-top": "-" + declared(self.SCREEN, ".footer")["gap"]})
+        self.assertNotIn("gap", declared(self.SCREEN, ".foot"))
+        self.assertEqual(len(re.findall(r"\.credit a\b[^{]*{", self.SCREEN)), 2)  # the two rules, and no third for another foot
+
+    def test_a_printed_page_is_as_it_was(self):
+        """On paper the name is plain words and nothing is tapped, so the line takes no room."""
+        self.assertEqual(declared(self.PAPER, ".credit a, .footer .credit a", inside=True), {"padding": "0", "margin": "0"})
 
 
 class TheStylesheet(unittest.TestCase):

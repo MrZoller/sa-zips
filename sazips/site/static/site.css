@@ -142,6 +142,11 @@ h2.group { margin: 0; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0 18px; font-family: var(--label); font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .site-nav a { display: flex; align-items: center; min-height: 44px; }
 .credit { font-family: var(--label); font-size: 12px; line-height: 1.6; font-weight: 500; color: var(--ink-soft); }
+/* The maker's name in the credit opens the About page. It has a finger's room, 45px, with the name in the middle. The room over the
+   name is real space, so it stops short of the links above it, and the room under it lies on the page's own margin. Where the foot sets
+   its lines 8px apart, that gap is part of the room, so the credit sits one row under the links on every page. */
+.credit a { display: inline-block; padding: 13px 0; margin: 0 0 -13px; }
+.footer .credit a { margin-top: -8px; }
 /* What a page of a translated site says of itself, above the credit, in its foot's own text. Its link starts a letter. The link has a
    finger's room, 44px and more, and the room under it is real: the credit below holds a link of its own, and the two must not meet. */
 .translated a { text-decoration: underline; display: inline-block; padding: 13px 0; margin: -13px 0 0; }
@@ -443,5 +448,6 @@ a.button.outline:hover { color: var(--ink); }
   .pairs.fold .more { display: grid !important; }
   .page { padding: 0; }
   a { text-decoration: none; }
+  .credit a, .footer .credit a { padding: 0; margin: 0; }
   .foot::after, .footer::after { content: attr(data-address); display: block; }
 }
