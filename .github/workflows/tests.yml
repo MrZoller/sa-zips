@@ -29,3 +29,16 @@ jobs:
 
       - name: The daily watch
         run: python3 -m unittest discover -s watch
+
+      # The corrections log says its entries are not edited or removed. A change that edits or removes
+      # a file of one that main already holds fails here, and says which. The base is a pull request's
+      # own, or main as it was before the change, and this copy of the code holds one commit, so it is
+      # fetched first. With no commit before, there is nothing to compare and nothing to fetch.
+      - name: Every entry of the corrections log is left as it was
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE"
+          fi
+          python3 -m sazips.kept "$BASE"

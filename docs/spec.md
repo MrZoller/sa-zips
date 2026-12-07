@@ -2095,12 +2095,23 @@ Built December 2, 2026: the third of the missing pages (step 3 of the road to Ve
 - **Held by tests.** Sixteen new tests. Thirty-eight ways of breaking it were tried in a scratch clone. Three got through at first and were closed: a headline with no words at all, the order on a day with both kinds, and the builder's option that names the folder. A test now catches each of the 38, and each of three more for the day.
 - **One test counted on the site's own log being empty,** against "No test counts on the log being empty", above: the one that holds every page to linking its copy, added with the copies as text. With a note put under `published/revisions/` in a scratch copy it failed. The rebuild runs the tests before it builds, so the rebuild that follows the first monthly proposal would have stopped there, and the month would not have gone up. It now builds its site from an empty folder. With a note and an entry put under `published/` in a scratch copy, all 956 tests pass.
 
+**An entry is left as it was.** Built December 6, 2026. The log's page says "Entries are not edited or removed. If an entry is wrong, a new entry corrects it." Nothing held the repository to that until then.
+
+- **An entry's files** are a pull's revision note and the full list of changed counts beside it, under `published/revisions/`, and an entry written by hand, under `published/entries/`.
+- **The check** is `python -m sazips.kept <base commit>`. It asks git which of those files the base holds, and whether each is still there and the same, byte for byte. A new file is a new entry, and is fine. A file that was changed or removed is named, and the check fails with the page's own reason. A file moved to another name counts as removed, because the log links an entry's file by its name.
+- **When it runs.** On every pull request, against the pull request's base, and on every change to main, against main as it was before (`.github/workflows/tests.yml`).
+- **A month's proposal holds itself to it.** A pull request a job opens starts no checks of its own ("The month's edition"). So the proposal refuses to write over a note that is already on file, before it builds anything, and the check runs on main when the owner merges.
+- **A check, not a lock.** The owner can still merge a change that fails it. What it gives is that an entry cannot be edited or removed unseen.
+- **What it does not see.** How an entry from a pull reads is its note and the log's sentences in the strings file. A change to one of those sentences rewords every such entry and leaves its figures as they were. Those sentences are the owner's to approve, and the check holds the files only.
+- **A check that cannot be made is an error of its own,** not a pass: a base commit that git cannot find ends it with another code than an entry that was touched.
+- **Held by tests.** Seventeen new tests, 1,176 in all. Each test of the check makes a small repository of its own, so none counts on what the site's own two folders hold. Broken 27 ways in a scratch copy, the check, the proposal's refusal and the job's step, each is noticed by a test.
+
 What the page says that the site does not do yet. Each must be true before launch:
 
 | What the page says | What is so today |
 | --- | --- |
 | "Three kinds of entry": a correction, a city revision and a rule change | True since December 4, 2026: a correction or a rule change is a file written by hand under `published/entries/` ("Entries written by hand", above). None is written yet |
-| "Entries are not edited or removed" | A note changes only through a pull request the owner merges. Nothing checks that a merged note is left alone |
+| "Entries are not edited or removed" | True since December 6, 2026: a check fails any change that edits or removes a file of an entry that main holds ("An entry is left as it was", above) |
 
 Every limit, and its reason, is in "Every limit, and its reason".
 
