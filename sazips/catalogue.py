@@ -637,10 +637,12 @@ def examples(words: sentences.Words) -> dict:
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
     keep(sentences.today(words, PULLED), months.name(offenses.last))
-    # The corrections log: one entry for each revision note pinned beside the tables. None is pinned yet, because no
-    # pull has replaced another, so its sentences are listed as not needed yet. Pin the first real one when it comes.
+    # The corrections log: one entry for each revision note pinned beside the tables. The first real one is pinned, the
+    # pull of December 7, 2026, which replaced the pull of November 30. A line the log has not had to say of a real pull
+    # is listed as not needed yet. Where an example is from is said the same way in every language, as a month's is.
     for entry in reversed(corrections.read(REVISIONS)):
-        where = f"the pull of {words.day(entry.day)}"
+        month, year = months.name(entry.day[:7]).rsplit(" ", 1)
+        where = f"the pull of {month} {int(entry.day[8:])}, {year}"
         for line in sentences.correction(words, entry).values():
             keep(line, where)
         for moved in entry.verdicts[:1]:

@@ -14,6 +14,7 @@ published/entries/, with words of its own. The mockup's sample of each is pinned
 """
 
 import contextlib
+import csv
 import html
 import io
 import json
@@ -218,6 +219,69 @@ class ANoteFromTheComparison(test_compare.Pulls):
         self.assertEqual((corrections.CRIME, corrections.CALLED, corrections.TYPE, corrections.KIND), (compare.CRIME, compare.CALLS, compare.TYPE, compare.KIND))
         self.assertEqual({corrections.OFFENSES, corrections.CALLS, *corrections.OTHERS}, set(compare.TABLES))
         self.assertEqual(json.loads((self.notes / "2026-12-08.json").read_text()), json.loads(json.dumps(compare.summary(self.found))))
+
+
+class TheFirstRealEntry(unittest.TestCase):
+    """The first note a real pull made, pinned as the job wrote it: the pull of December 7, 2026 set beside the pull of November 30
+    (docs/spec.md, "The first real month"). It is the tests' own copy, so none of this counts on what the site has published."""
+
+    NOTES = FIXTURES / "revisions"
+
+    @classmethod
+    def setUpClass(cls):
+        (cls.entry,) = corrections.read(cls.NOTES)
+
+    def test_what_the_pull_changed_in_the_months_already_published(self):
+        e = self.entry
+        self.assertEqual((e.day, e.replaced, e.offenses, e.calls), ("2026-12-07", "2026-11-30", 82, 0))
+        self.assertEqual((len(e.months), e.months[0], e.months[-1]), (24, "2023-04", "2026-10"))
+        self.assertEqual(e.others, (("offense-types.csv", 196), ("reports.csv", 63), ("areas.csv", 95)))
+        self.assertEqual((e.detail, e.total, e.data), (354, 436, "2026-12-07.csv"))
+
+    def test_the_two_readings_it_moved(self):
+        """January 2026 for 78250 gains a flag with its count unchanged, and October 2026 for 78229 leaves its usual range: the two the
+        daily watch's counts gave after the city's first refresh (tests/test_since.py)."""
+        said = [(m.month, m.zip_code, m.measure, m.flag, (m.before.status, m.before.count), (m.after.status, m.after.count), (m.after.usual_low, m.after.usual_high))
+                for m in self.entry.verdicts]
+        self.assertEqual(said, [("2026-01", "78250", corrections.CRIME, True, (rules.BELOW, 134), (rules.LOW, 134), (178, 226)),
+                                ("2026-10", "78229", corrections.CRIME, False, (rules.INSIDE, 311), (rules.BELOW, 304), (308, 343))])
+
+    def test_what_the_log_says_of_it_in_each_language(self):
+        for language, lines in (("en", ["82 published figures changed",
+                                        "The December pull differs from 82 figures published here, in 24 months from April 2023 to October 2026.",
+                                        "Types of offense, police reports and patrol areas.", "Two verdicts changed", "All 436 changes, as a data file"]),
+                                ("es", ["82 cifras publicadas cambiaron",
+                                        "La descarga de diciembre difiere de 82 cifras publicadas aquí, en 24 meses de abril de 2023 a octubre de 2026.",
+                                        "Tipos de delito, reportes policiales y zonas de patrullaje.", "Dos lecturas cambiaron", "Los 436 cambios, como archivo de datos"])):
+            words = sentences.Words.load(language)
+            self.assertEqual([line.text for line in sentences.correction(words, self.entry).values()], lines, language)
+        self.assertEqual([sentences.moved_verdict(WORDS, m).text for m in self.entry.verdicts], ["Reported crime, January 2026", "Reported crime, October 2026"])
+
+    def test_the_page_draws_it(self):
+        page = build.render_corrections(log([self.entry], month="2026-11"))
+        said = read(page)
+        at = said.index("December 2026")
+        self.assertEqual(said[at:at + 13], ["December 2026", "1", "December 7, 2026", "City revision", "82 published figures changed",
+                                            "The December pull differs from 82 figures published here, in 24 months from April 2023 to October 2026.",
+                                            "Monthly counts of offenses reported", "82", "Monthly counts of calls", "0", "Other counts", "354",
+                                            "Types of offense, police reports and patrol areas."])
+        self.assertEqual((page.count("<article"), page.count('<div class="verdict">')), (1, 2))
+        for run in (["78250", "Reported crime, January 2026", "Published", "134", "Below its usual range", "usual 178 to 226", "Now", "134", "Unusually low", "usual 178 to 226"],
+                    ["78229", "Reported crime, October 2026", "Published", "311", "Inside its usual range", "usual 308 to 343", "Now", "304", "Below its usual range", "usual 308 to 343"]):
+            start = said.index(run[0])
+            self.assertEqual(said[start:start + len(run)], run)
+        self.assertIn('href="../corrections/2026-12-07.csv">All 436 changes, as a data file</a>', page)
+
+    def test_the_full_list_beside_it_holds_every_change_the_note_counts(self):
+        with open(self.NOTES / "2026-12-07.csv", newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        counted = {table: sum(1 for row in rows if row["table"] == table) for table in sorted({row["table"] for row in rows})}
+        self.assertEqual(counted, {"areas.csv": 95, "offense-types.csv": 196, "offenses.csv": 82, "reports.csv": 63})
+        self.assertEqual(len(rows), self.entry.total)
+        behind = {(row["row"], row["before"], row["after"]) for row in rows if row["table"] == "offenses.csv"}
+        self.assertIn(("78250 | 2025-12", "165", "164"), behind)             # the one record, a year old, that adds a flag to January's edition
+        self.assertIn(("78229 | 2026-10", "311", "304"), behind)
+        self.assertIn(("78201 | 2026-10", "336", "326"), behind)             # the largest change
 
 
 class WhatAnEntrySays(unittest.TestCase):

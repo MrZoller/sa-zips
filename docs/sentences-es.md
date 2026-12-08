@@ -2389,18 +2389,18 @@ How to read a row:
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
-| `headline`, made up | 12 published figures changed | 12 cifras publicadas cambiaron | "12 published figures changed" |
+| `headline`, example: the pull of December 7, 2026 | 82 published figures changed | 82 cifras publicadas cambiaron | "82 published figures changed" |
 | `headline_one`, as it is | 1 published figure changed | 1 cifra publicada cambió | "1 published figure changed" |
 | `headline_none`, as it is | No published figure changed | Ninguna cifra publicada cambió | "No published figures changed." |
 | `text`, made up | The December pull differs from 12 figures published here, for September and October. | La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre. | "The December download differs from the 12 figures published here, from September and October." |
 | `text_one`, made up | The December pull differs from 1 figure published here, for October. | La descarga de diciembre difiere de 1 cifra publicada aquí, de octubre. | "The December download differs by 1 figure from October published here." |
-| `text_span`, made up | The December pull differs from 12 figures published here, in five months from June 2026 to October 2026. | La descarga de diciembre difiere de 12 cifras publicadas aquí, en cinco meses de junio de 2026 a octubre de 2026. | "The December download differs from 12 figures published here, in five months from June 2026 to October 2026." |
+| `text_span`, example: the pull of December 7, 2026 | The December pull differs from 82 figures published here, in 24 months from April 2023 to October 2026. | La descarga de diciembre difiere de 82 cifras publicadas aquí, en 24 meses de abril de 2023 a octubre de 2026. | "The December download differs from 82 figures published here, in 24 months from April 2023 to October 2026." |
 | `text_none`, made up | The December pull matches every figure published here. | La descarga de diciembre coincide con todas las cifras publicadas aquí. | "The December download matches all the figures published here." |
-| `others`, made up | Types of offense, kinds of call and waits. | Tipos de delito, tipos de llamada y tiempos de espera. | "Types of crime, types of calls, and waiting times." |
-| `verdicts`, made up | Two verdicts changed | Dos lecturas cambiaron | "Two readings changed" |
+| `others`, example: the pull of December 7, 2026 | Types of offense, police reports and patrol areas. | Tipos de delito, reportes policiales y zonas de patrullaje. | "Types of crime, police reports, and patrol zones." |
+| `verdicts`, example: the pull of December 7, 2026 | Two verdicts changed | Dos lecturas cambiaron | "Two readings changed" |
 | `verdicts_one`, as it is | One verdict changed | Una lectura cambió | "One reading changed" |
-| `verdict`, made up | Reported crime, August 2026 | Delitos reportados, agosto de 2026 | "Crimes reported, August 2026" |
-| `data`, made up | All 67 changes, as a data file | Los 67 cambios, como archivo de datos | "The 67 changes, as a data file" |
+| `verdict`, example: the pull of December 7, 2026 | Reported crime, January 2026 | Delitos reportados, enero de 2026 | "Crimes reported, January 2026" |
+| `data`, example: the pull of December 7, 2026 | All 436 changes, as a data file | Los 436 cambios, como archivo de datos | "The 436 changes, as a data file" |
 | `data_one`, as it is | The 1 change, as a data file | El único cambio, como archivo de datos | "The only change, as a data file" |
 
 ### `data.cite`

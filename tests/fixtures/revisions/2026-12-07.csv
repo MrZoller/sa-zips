@@ -1,0 +1,437 @@
+table,month,row,before,after
+offenses.csv,2026-04,78201 | 2026-04,336,335
+offenses.csv,2026-10,78201 | 2026-10,336,326
+offenses.csv,2026-10,78202 | 2026-10,158,156
+offenses.csv,2026-10,78203 | 2026-10,71,67
+offenses.csv,2025-12,78204 | 2025-12,133,132
+offenses.csv,2026-10,78204 | 2026-10,114,112
+offenses.csv,2025-04,78205 | 2025-04,333,332
+offenses.csv,2026-10,78205 | 2026-10,354,351
+offenses.csv,2024-09,78207 | 2024-09,591,590
+offenses.csv,2026-08,78207 | 2026-08,672,671
+offenses.csv,2026-10,78207 | 2026-10,662,655
+offenses.csv,2026-10,78208 | 2026-10,49,46
+offenses.csv,2023-04,78209 | 2023-04,275,274
+offenses.csv,2026-08,78209 | 2026-08,264,263
+offenses.csv,2026-10,78209 | 2026-10,232,231
+offenses.csv,2026-06,78210 | 2026-06,328,327
+offenses.csv,2026-10,78210 | 2026-10,297,291
+offenses.csv,2024-10,78211 | 2024-10,234,233
+offenses.csv,2023-06,78212 | 2023-06,251,250
+offenses.csv,2024-10,78212 | 2024-10,351,350
+offenses.csv,2026-09,78213 | 2026-09,201,200
+offenses.csv,2026-10,78213 | 2026-10,171,170
+offenses.csv,2026-10,78214 | 2026-10,188,187
+offenses.csv,2026-10,78215 | 2026-10,130,131
+offenses.csv,2026-09,78216 | 2026-09,387,386
+offenses.csv,2026-10,78216 | 2026-10,411,409
+offenses.csv,2026-10,78217 | 2026-10,240,239
+offenses.csv,2024-03,78218 | 2024-03,370,369
+offenses.csv,2026-10,78218 | 2026-10,312,308
+offenses.csv,2026-10,78219 | 2026-10,123,121
+offenses.csv,2026-10,78221 | 2026-10,228,227
+offenses.csv,2025-01,78222 | 2025-01,123,122
+offenses.csv,2026-07,78222 | 2026-07,171,172
+offenses.csv,2023-09,78223 | 2023-09,520,519
+offenses.csv,2023-11,78223 | 2023-11,491,490
+offenses.csv,2024-09,78223 | 2024-09,463,462
+offenses.csv,2026-10,78223 | 2026-10,430,427
+offenses.csv,2026-10,78224 | 2026-10,284,282
+offenses.csv,2026-10,78225 | 2026-10,71,70
+offenses.csv,2026-10,78227 | 2026-10,311,308
+offenses.csv,2024-05,78228 | 2024-05,502,501
+offenses.csv,2026-09,78228 | 2026-09,361,362
+offenses.csv,2026-10,78228 | 2026-10,390,382
+offenses.csv,2026-10,78229 | 2026-10,311,304
+offenses.csv,2025-08,78230 | 2025-08,312,311
+offenses.csv,2026-10,78230 | 2026-10,254,251
+offenses.csv,2026-09,78232 | 2026-09,177,176
+offenses.csv,2026-02,78233 | 2026-02,178,179
+offenses.csv,2026-10,78235 | 2026-10,82,81
+offenses.csv,2026-08,78237 | 2026-08,330,329
+offenses.csv,2026-09,78237 | 2026-09,320,319
+offenses.csv,2026-10,78237 | 2026-10,290,289
+offenses.csv,2026-10,78238 | 2026-10,230,229
+offenses.csv,2024-03,78240 | 2024-03,367,366
+offenses.csv,2026-10,78240 | 2026-10,247,244
+offenses.csv,2026-10,78242 | 2026-10,169,170
+offenses.csv,2026-10,78244 | 2026-10,65,62
+offenses.csv,2026-10,78245 | 2026-10,253,255
+offenses.csv,2026-10,78247 | 2026-10,205,202
+offenses.csv,2026-10,78248 | 2026-10,27,26
+offenses.csv,2026-01,78249 | 2026-01,320,319
+offenses.csv,2026-03,78249 | 2026-03,303,302
+offenses.csv,2026-05,78249 | 2026-05,304,303
+offenses.csv,2026-10,78249 | 2026-10,298,296
+offenses.csv,2025-12,78250 | 2025-12,165,164
+offenses.csv,2026-06,78250 | 2026-06,182,183
+offenses.csv,2024-10,78251 | 2024-10,309,308
+offenses.csv,2025-02,78251 | 2025-02,352,351
+offenses.csv,2026-10,78251 | 2026-10,313,311
+offenses.csv,2023-04,78254 | 2023-04,158,157
+offenses.csv,2026-02,78254 | 2026-02,90,89
+offenses.csv,2026-10,78256 | 2026-10,105,106
+offenses.csv,2026-10,78257 | 2026-10,134,128
+offenses.csv,2024-11,78258 | 2024-11,178,177
+offenses.csv,2026-03,78258 | 2026-03,169,168
+offenses.csv,2026-09,78258 | 2026-09,163,162
+offenses.csv,2026-10,78258 | 2026-10,195,194
+offenses.csv,2024-05,78259 | 2024-05,85,84
+offenses.csv,2026-08,78259 | 2026-08,80,78
+offenses.csv,2026-10,78259 | 2026-10,84,83
+offenses.csv,2026-10,78260 | 2026-10,12,13
+offenses.csv,2026-10,Out of Jurisdiction | 2026-10,121,120
+offense-types.csv,2026-04,78201 | 2026-04 | Stolen Property Offenses,3,2
+offense-types.csv,2026-10,78201 | 2026-10 | Assault Offenses,84,82
+offense-types.csv,2026-10,78201 | 2026-10 | Breaking & Entering,17,13
+offense-types.csv,2026-10,78201 | 2026-10 | Drug/Narcotics Offenses,57,55
+offense-types.csv,2026-10,78201 | 2026-10 | Embezzlement,,1
+offense-types.csv,2026-10,78201 | 2026-10 | Larceny/Theft Offenses,100,97
+offense-types.csv,2026-10,78201 | 2026-10 | Motor Vehicle Theft,19,18
+offense-types.csv,2026-10,78201 | 2026-10 | Stolen Property Offenses,1,2
+offense-types.csv,2026-10,78202 | 2026-10 | Breaking & Entering,13,12
+offense-types.csv,2026-10,78202 | 2026-10 | Robbery,4,3
+offense-types.csv,2026-10,78203 | 2026-10 | Breaking & Entering,6,4
+offense-types.csv,2026-10,78203 | 2026-10 | Destruction/Damage/Vandalism of Property,7,6
+offense-types.csv,2026-10,78203 | 2026-10 | Larceny/Theft Offenses,10,9
+offense-types.csv,2025-12,78204 | 2025-12 | Assault Offenses,27,26
+offense-types.csv,2026-10,78204 | 2026-10 | Assault Offenses,19,18
+offense-types.csv,2026-10,78204 | 2026-10 | Embezzlement,,1
+offense-types.csv,2026-10,78204 | 2026-10 | Fraud Offenses,7,5
+offense-types.csv,2026-10,78204 | 2026-10 | Kidnapping/Abduction,,1
+offense-types.csv,2026-10,78204 | 2026-10 | Motor Vehicle Theft,16,14
+offense-types.csv,2026-10,78204 | 2026-10 | Stolen Property Offenses,,1
+offense-types.csv,2025-04,78205 | 2025-04 | Larceny/Theft Offenses,86,85
+offense-types.csv,2026-10,78205 | 2026-10 | Breaking & Entering,4,3
+offense-types.csv,2026-10,78205 | 2026-10 | Larceny/Theft Offenses,79,77
+offense-types.csv,2024-09,78207 | 2024-09 | Assault Offenses,157,156
+offense-types.csv,2026-08,78207 | 2026-08 | Larceny/Theft Offenses,115,114
+offense-types.csv,2026-10,78207 | 2026-10 | Assault Offenses,147,151
+offense-types.csv,2026-10,78207 | 2026-10 | Destruction/Damage/Vandalism of Property,59,58
+offense-types.csv,2026-10,78207 | 2026-10 | Drug/Narcotics Offenses,223,216
+offense-types.csv,2026-10,78207 | 2026-10 | Larceny/Theft Offenses,117,116
+offense-types.csv,2026-10,78207 | 2026-10 | Motor Vehicle Theft,22,20
+offense-types.csv,2026-10,"78207 | 2026-10 | Sex Offenses, Forcible",15,14
+offense-types.csv,2026-10,78207 | 2026-10 | Stolen Property Offenses,2,3
+offense-types.csv,2026-10,78208 | 2026-10 | Fraud Offenses,1,
+offense-types.csv,2026-10,78208 | 2026-10 | Larceny/Theft Offenses,13,12
+offense-types.csv,2026-10,78208 | 2026-10 | Motor Vehicle Theft,4,3
+offense-types.csv,2023-04,78209 | 2023-04 | Assault Offenses,42,41
+offense-types.csv,2026-08,78209 | 2026-08 | Robbery,3,2
+offense-types.csv,2026-10,78209 | 2026-10 | Assault Offenses,36,35
+offense-types.csv,2026-10,78209 | 2026-10 | Larceny/Theft Offenses,84,83
+offense-types.csv,2026-10,78209 | 2026-10 | Motor Vehicle Theft,9,10
+offense-types.csv,2026-06,78210 | 2026-06 | Breaking & Entering,29,28
+offense-types.csv,2026-10,78210 | 2026-10 | Assault Offenses,79,77
+offense-types.csv,2026-10,78210 | 2026-10 | Breaking & Entering,16,15
+offense-types.csv,2026-10,78210 | 2026-10 | Drug/Narcotics Offenses,47,45
+offense-types.csv,2026-10,78210 | 2026-10 | Fraud Offenses,16,17
+offense-types.csv,2026-10,78210 | 2026-10 | Larceny/Theft Offenses,63,61
+offense-types.csv,2024-10,78211 | 2024-10 | Drug/Narcotics Offenses,22,21
+offense-types.csv,2023-06,78212 | 2023-06 | Assault Offenses,58,57
+offense-types.csv,2024-10,78212 | 2024-10 | Assault Offenses,81,80
+offense-types.csv,2026-10,78212 | 2026-10 | Assault Offenses,81,82
+offense-types.csv,2026-10,78212 | 2026-10 | Fraud Offenses,20,22
+offense-types.csv,2026-10,78212 | 2026-10 | Larceny/Theft Offenses,68,67
+offense-types.csv,2026-10,78212 | 2026-10 | Motor Vehicle Theft,15,12
+offense-types.csv,2026-10,78212 | 2026-10 | Stolen Property Offenses,1,2
+offense-types.csv,2026-09,78213 | 2026-09 | Larceny/Theft Offenses,59,58
+offense-types.csv,2026-10,78213 | 2026-10 | Fraud Offenses,12,11
+offense-types.csv,2026-05,78214 | 2026-05 | Assault Offenses,65,64
+offense-types.csv,2026-05,78214 | 2026-05 | Homicide Offenses,,1
+offense-types.csv,2026-10,78214 | 2026-10 | Breaking & Entering,17,16
+offense-types.csv,2026-10,78215 | 2026-10 | Assault Offenses,21,22
+offense-types.csv,2026-09,78216 | 2026-09 | Motor Vehicle Theft,16,15
+offense-types.csv,2026-10,78216 | 2026-10 | Fraud Offenses,33,34
+offense-types.csv,2026-10,78216 | 2026-10 | Larceny/Theft Offenses,147,145
+offense-types.csv,2026-10,78216 | 2026-10 | Motor Vehicle Theft,29,27
+offense-types.csv,2026-10,78216 | 2026-10 | Stolen Property Offenses,1,2
+offense-types.csv,2026-10,78217 | 2026-10 | Assault Offenses,54,53
+offense-types.csv,2026-10,78217 | 2026-10 | Fraud Offenses,20,21
+offense-types.csv,2026-10,78217 | 2026-10 | Larceny/Theft Offenses,82,81
+offense-types.csv,2024-03,78218 | 2024-03 | Assault Offenses,85,84
+offense-types.csv,2026-10,78218 | 2026-10 | Assault Offenses,78,77
+offense-types.csv,2026-10,78218 | 2026-10 | Breaking & Entering,24,22
+offense-types.csv,2026-10,78218 | 2026-10 | Drug/Narcotics Offenses,24,23
+offense-types.csv,2026-10,78218 | 2026-10 | Motor Vehicle Theft,19,18
+offense-types.csv,2026-10,78218 | 2026-10 | Stolen Property Offenses,1,2
+offense-types.csv,2026-10,78219 | 2026-10 | Assault Offenses,35,34
+offense-types.csv,2026-10,78219 | 2026-10 | Motor Vehicle Theft,16,15
+offense-types.csv,2026-10,78220 | 2026-10 | Assault Offenses,48,49
+offense-types.csv,2026-10,78220 | 2026-10 | Breaking & Entering,8,7
+offense-types.csv,2026-10,78221 | 2026-10 | Extortion/Blackmail,,1
+offense-types.csv,2026-10,78221 | 2026-10 | Fraud Offenses,21,20
+offense-types.csv,2026-10,78221 | 2026-10 | Pornography/Obscene Material,3,2
+offense-types.csv,2025-01,78222 | 2025-01 | Assault Offenses,30,29
+offense-types.csv,2026-07,78222 | 2026-07 | Bribery,,1
+offense-types.csv,2023-09,78223 | 2023-09 | Breaking & Entering,16,15
+offense-types.csv,2023-11,"78223 | 2023-11 | Sex Offenses, Forcible",7,6
+offense-types.csv,2024-09,78223 | 2024-09 | Assault Offenses,109,108
+offense-types.csv,2026-10,78223 | 2026-10 | Assault Offenses,113,115
+offense-types.csv,2026-10,78223 | 2026-10 | Breaking & Entering,26,25
+offense-types.csv,2026-10,78223 | 2026-10 | Fraud Offenses,18,17
+offense-types.csv,2026-10,78223 | 2026-10 | Larceny/Theft Offenses,114,113
+offense-types.csv,2026-10,78223 | 2026-10 | Motor Vehicle Theft,43,42
+offense-types.csv,2026-10,78223 | 2026-10 | Weapon Law Violations,5,4
+offense-types.csv,2026-10,78224 | 2026-10 | Breaking & Entering,18,17
+offense-types.csv,2026-10,78224 | 2026-10 | Larceny/Theft Offenses,121,120
+offense-types.csv,2026-10,78225 | 2026-10 | Assault Offenses,23,22
+offense-types.csv,2026-10,78227 | 2026-10 | Drug/Narcotics Offenses,49,46
+offense-types.csv,2026-10,78227 | 2026-10 | Fraud Offenses,20,19
+offense-types.csv,2026-10,78227 | 2026-10 | Larceny/Theft Offenses,76,75
+offense-types.csv,2026-10,78227 | 2026-10 | Motor Vehicle Theft,19,18
+offense-types.csv,2026-10,78227 | 2026-10 | Robbery,5,6
+offense-types.csv,2026-10,"78227 | 2026-10 | Sex Offenses, Forcible",5,6
+offense-types.csv,2026-10,78227 | 2026-10 | Stolen Property Offenses,3,4
+offense-types.csv,2024-05,78228 | 2024-05 | Assault Offenses,133,132
+offense-types.csv,2026-09,78228 | 2026-09 | Larceny/Theft Offenses,110,111
+offense-types.csv,2026-10,78228 | 2026-10 | Assault Offenses,97,96
+offense-types.csv,2026-10,78228 | 2026-10 | Breaking & Entering,27,25
+offense-types.csv,2026-10,78228 | 2026-10 | Drug/Narcotics Offenses,38,35
+offense-types.csv,2026-10,78228 | 2026-10 | Embezzlement,1,2
+offense-types.csv,2026-10,78228 | 2026-10 | Fraud Offenses,22,20
+offense-types.csv,2026-10,78228 | 2026-10 | Larceny/Theft Offenses,111,110
+offense-types.csv,2026-10,78229 | 2026-10 | Destruction/Damage/Vandalism of Property,41,40
+offense-types.csv,2026-10,78229 | 2026-10 | Drug/Narcotics Offenses,24,20
+offense-types.csv,2026-10,78229 | 2026-10 | Fraud Offenses,30,29
+offense-types.csv,2026-10,78229 | 2026-10 | Larceny/Theft Offenses,81,80
+offense-types.csv,2025-08,78230 | 2025-08 | Destruction/Damage/Vandalism of Property,44,43
+offense-types.csv,2026-10,78230 | 2026-10 | Fraud Offenses,26,27
+offense-types.csv,2026-10,78230 | 2026-10 | Larceny/Theft Offenses,90,87
+offense-types.csv,2026-10,78230 | 2026-10 | Motor Vehicle Theft,11,9
+offense-types.csv,2026-10,78230 | 2026-10 | Stolen Property Offenses,,1
+offense-types.csv,2026-09,78232 | 2026-09 | Fraud Offenses,16,15
+offense-types.csv,2026-10,78232 | 2026-10 | Drug/Narcotics Offenses,10,11
+offense-types.csv,2026-10,78232 | 2026-10 | Larceny/Theft Offenses,76,75
+offense-types.csv,2026-02,78233 | 2026-02 | Fraud Offenses,16,17
+offense-types.csv,2026-10,78233 | 2026-10 | Assault Offenses,43,45
+offense-types.csv,2026-10,78233 | 2026-10 | Breaking & Entering,7,5
+offense-types.csv,2026-10,78233 | 2026-10 | Motor Vehicle Theft,21,20
+offense-types.csv,2026-10,78233 | 2026-10 | Stolen Property Offenses,,1
+offense-types.csv,2026-10,78235 | 2026-10 | Assault Offenses,9,8
+offense-types.csv,2026-10,78235 | 2026-10 | Extortion/Blackmail,,1
+offense-types.csv,2026-10,78235 | 2026-10 | Fraud Offenses,4,3
+offense-types.csv,2026-08,78237 | 2026-08 | Assault Offenses,85,84
+offense-types.csv,2026-08,78237 | 2026-08 | Larceny/Theft Offenses,80,79
+offense-types.csv,2026-08,78237 | 2026-08 | Robbery,5,6
+offense-types.csv,2026-09,78237 | 2026-09 | Drug/Narcotics Offenses,69,68
+offense-types.csv,2026-10,78237 | 2026-10 | Assault Offenses,85,86
+offense-types.csv,2026-10,78237 | 2026-10 | Breaking & Entering,16,15
+offense-types.csv,2026-10,78237 | 2026-10 | Fraud Offenses,12,13
+offense-types.csv,2026-10,78237 | 2026-10 | Larceny/Theft Offenses,82,80
+offense-types.csv,2026-10,78238 | 2026-10 | Larceny/Theft Offenses,78,77
+offense-types.csv,2024-03,78240 | 2024-03 | Assault Offenses,67,66
+offense-types.csv,2026-03,78240 | 2026-03 | Motor Vehicle Theft,30,32
+offense-types.csv,2026-03,78240 | 2026-03 | Stolen Property Offenses,3,1
+offense-types.csv,2026-10,78240 | 2026-10 | Breaking & Entering,10,8
+offense-types.csv,2026-10,78240 | 2026-10 | Motor Vehicle Theft,15,14
+offense-types.csv,2026-10,78242 | 2026-10 | Assault Offenses,53,54
+offense-types.csv,2026-10,78244 | 2026-10 | Assault Offenses,12,11
+offense-types.csv,2026-10,78244 | 2026-10 | Larceny/Theft Offenses,20,19
+offense-types.csv,2026-10,78244 | 2026-10 | Motor Vehicle Theft,10,9
+offense-types.csv,2026-10,78245 | 2026-10 | Assault Offenses,44,46
+offense-types.csv,2026-10,78245 | 2026-10 | Fraud Offenses,13,14
+offense-types.csv,2026-10,78245 | 2026-10 | Larceny/Theft Offenses,112,110
+offense-types.csv,2026-10,78245 | 2026-10 | Robbery,,1
+offense-types.csv,2026-10,78247 | 2026-10 | Assault Offenses,51,50
+offense-types.csv,2026-10,78247 | 2026-10 | Extortion/Blackmail,,1
+offense-types.csv,2026-10,78247 | 2026-10 | Larceny/Theft Offenses,75,73
+offense-types.csv,2026-10,78247 | 2026-10 | Pornography/Obscene Material,2,1
+offense-types.csv,2026-10,78248 | 2026-10 | Fraud Offenses,8,7
+offense-types.csv,2026-01,78249 | 2026-01 | Assault Offenses,51,50
+offense-types.csv,2026-03,78249 | 2026-03 | Fraud Offenses,24,23
+offense-types.csv,2026-05,78249 | 2026-05 | Larceny/Theft Offenses,134,133
+offense-types.csv,2026-10,78249 | 2026-10 | Breaking & Entering,10,9
+offense-types.csv,2026-10,78249 | 2026-10 | Fraud Offenses,29,30
+offense-types.csv,2026-10,78249 | 2026-10 | Larceny/Theft Offenses,132,129
+offense-types.csv,2026-10,78249 | 2026-10 | Stolen Property Offenses,1,2
+offense-types.csv,2025-12,78250 | 2025-12 | Assault Offenses,40,39
+offense-types.csv,2026-06,78250 | 2026-06 | Assault Offenses,51,52
+offense-types.csv,2026-10,78250 | 2026-10 | Assault Offenses,30,31
+offense-types.csv,2026-10,78250 | 2026-10 | Larceny/Theft Offenses,46,45
+offense-types.csv,2024-10,78251 | 2024-10 | Drug/Narcotics Offenses,9,8
+offense-types.csv,2025-02,78251 | 2025-02 | Assault Offenses,62,61
+offense-types.csv,2026-10,78251 | 2026-10 | Assault Offenses,66,67
+offense-types.csv,2026-10,78251 | 2026-10 | Counterfeiting/Forgery,4,5
+offense-types.csv,2026-10,78251 | 2026-10 | Destruction/Damage/Vandalism of Property,40,39
+offense-types.csv,2026-10,78251 | 2026-10 | Fraud Offenses,24,25
+offense-types.csv,2026-10,78251 | 2026-10 | Larceny/Theft Offenses,118,115
+offense-types.csv,2026-10,"78251 | 2026-10 | Sex Offenses, Forcible",9,8
+offense-types.csv,2026-10,78253 | 2026-10 | Fraud Offenses,3,4
+offense-types.csv,2026-10,78253 | 2026-10 | Larceny/Theft Offenses,20,19
+offense-types.csv,2023-04,78254 | 2023-04 | Assault Offenses,27,26
+offense-types.csv,2026-02,78254 | 2026-02 | Stolen Property Offenses,1,
+offense-types.csv,2026-10,78256 | 2026-10 | Fraud Offenses,8,9
+offense-types.csv,2026-10,78256 | 2026-10 | Larceny/Theft Offenses,56,55
+offense-types.csv,2026-10,78256 | 2026-10 | Stolen Property Offenses,,1
+offense-types.csv,2026-10,78257 | 2026-10 | Counterfeiting/Forgery,4,3
+offense-types.csv,2026-10,78257 | 2026-10 | Larceny/Theft Offenses,66,61
+offense-types.csv,2024-11,78258 | 2024-11 | Assault Offenses,40,39
+offense-types.csv,2026-03,78258 | 2026-03 | Larceny/Theft Offenses,64,63
+offense-types.csv,2026-09,78258 | 2026-09 | Breaking & Entering,8,7
+offense-types.csv,2026-10,78258 | 2026-10 | Larceny/Theft Offenses,71,70
+offense-types.csv,2024-05,"78259 | 2024-05 | Sex Offenses, Forcible",2,1
+offense-types.csv,2026-08,78259 | 2026-08 | Destruction/Damage/Vandalism of Property,11,10
+offense-types.csv,2026-08,78259 | 2026-08 | Robbery,1,
+offense-types.csv,2026-10,78259 | 2026-10 | Fraud Offenses,9,10
+offense-types.csv,2026-10,78259 | 2026-10 | Larceny/Theft Offenses,36,34
+offense-types.csv,2026-10,78260 | 2026-10 | Assault Offenses,1,2
+offense-types.csv,2026-10,Out of Jurisdiction | 2026-10 | Fraud Offenses,11,10
+reports.csv,2026-04,78201 | 2026-04,312,311
+reports.csv,2026-10,78201 | 2026-10,306,300
+reports.csv,2026-10,78202 | 2026-10,148,147
+reports.csv,2026-10,78203 | 2026-10,66,64
+reports.csv,2025-12,78204 | 2025-12,114,113
+reports.csv,2025-04,78205 | 2025-04,299,298
+reports.csv,2026-10,78205 | 2026-10,311,309
+reports.csv,2024-09,78207 | 2024-09,537,536
+reports.csv,2023-04,78209 | 2023-04,260,259
+reports.csv,2026-08,78209 | 2026-08,246,245
+reports.csv,2026-10,78209 | 2026-10,212,214
+reports.csv,2026-06,78210 | 2026-06,294,293
+reports.csv,2026-10,78210 | 2026-10,270,268
+reports.csv,2024-10,78211 | 2024-10,217,216
+reports.csv,2023-06,78212 | 2023-06,239,238
+reports.csv,2026-09,78213 | 2026-09,185,184
+reports.csv,2026-10,78213 | 2026-10,164,165
+reports.csv,2026-10,78214 | 2026-10,182,181
+reports.csv,2026-10,78215 | 2026-10,117,118
+reports.csv,2026-09,78216 | 2026-09,364,363
+reports.csv,2026-10,78217 | 2026-10,225,224
+reports.csv,2024-03,78218 | 2024-03,329,328
+reports.csv,2026-10,78218 | 2026-10,292,290
+reports.csv,2026-10,78219 | 2026-10,112,111
+reports.csv,2025-01,78222 | 2025-01,115,114
+reports.csv,2026-07,78222 | 2026-07,154,155
+reports.csv,2023-09,78223 | 2023-09,486,485
+reports.csv,2023-11,78223 | 2023-11,458,457
+reports.csv,2024-09,78223 | 2024-09,409,408
+reports.csv,2026-10,78223 | 2026-10,395,396
+reports.csv,2026-10,78224 | 2026-10,258,257
+reports.csv,2026-10,78227 | 2026-10,279,281
+reports.csv,2024-05,78228 | 2024-05,446,445
+reports.csv,2026-09,78228 | 2026-09,333,334
+reports.csv,2026-10,78228 | 2026-10,358,357
+reports.csv,2025-08,78230 | 2025-08,286,285
+reports.csv,2026-09,78232 | 2026-09,158,157
+reports.csv,2026-10,78233 | 2026-10,169,168
+reports.csv,2024-03,78240 | 2024-03,322,321
+reports.csv,2026-10,78240 | 2026-10,225,224
+reports.csv,2026-10,78242 | 2026-10,152,153
+reports.csv,2026-10,78245 | 2026-10,229,231
+reports.csv,2026-01,78249 | 2026-01,295,294
+reports.csv,2026-03,78249 | 2026-03,289,288
+reports.csv,2026-05,78249 | 2026-05,285,284
+reports.csv,2026-10,78249 | 2026-10,271,270
+reports.csv,2025-12,78250 | 2025-12,146,145
+reports.csv,2026-06,78250 | 2026-06,168,169
+reports.csv,2024-10,78251 | 2024-10,272,271
+reports.csv,2025-02,78251 | 2025-02,333,332
+reports.csv,2026-10,78251 | 2026-10,293,292
+reports.csv,2023-04,78254 | 2023-04,150,149
+reports.csv,2026-02,78254 | 2026-02,87,86
+reports.csv,2026-10,78256 | 2026-10,98,99
+reports.csv,2026-10,78257 | 2026-10,126,122
+reports.csv,2024-11,78258 | 2024-11,160,159
+reports.csv,2026-03,78258 | 2026-03,161,160
+reports.csv,2026-09,78258 | 2026-09,152,151
+reports.csv,2024-05,78259 | 2024-05,77,76
+reports.csv,2026-08,78259 | 2026-08,73,72
+reports.csv,2026-10,78259 | 2026-10,74,73
+reports.csv,2026-10,78260 | 2026-10,10,11
+reports.csv,2026-10,Out of Jurisdiction | 2026-10,115,114
+areas.csv,2026-04,78201 | 2026-04 | WEST,3311,3310
+areas.csv,2026-10,78201 | 2026-10 | CENTRAL,1373,1370
+areas.csv,2026-10,78201 | 2026-10 | DOWNTOWN,388,386
+areas.csv,2026-10,78201 | 2026-10 | WEST,3817,3812
+areas.csv,2026-10,78202 | 2026-10 | EAST,1565,1563
+areas.csv,2026-10,78203 | 2026-10 | DOWNTOWN,76,75
+areas.csv,2026-10,78203 | 2026-10 | EAST,762,759
+areas.csv,2025-12,78204 | 2025-12 | DOWNTOWN,1176,1175
+areas.csv,2026-10,78204 | 2026-10 | DOWNTOWN,1151,1149
+areas.csv,2025-04,78205 | 2025-04 | DOWNTOWN,5335,5334
+areas.csv,2026-10,78205 | 2026-10 | CENTRAL,2,1
+areas.csv,2026-10,78205 | 2026-10 | DOWNTOWN,4338,4336
+areas.csv,2024-09,78207 | 2024-09 | CENTRAL,8019,8018
+areas.csv,2026-08,78207 | 2026-08 | CENTRAL,9208,9207
+areas.csv,2026-10,78207 | 2026-10 | CENTRAL,8344,8338
+areas.csv,2026-10,78207 | 2026-10 | DOWNTOWN,1096,1095
+areas.csv,2026-10,78208 | 2026-10 | DOWNTOWN,49,48
+areas.csv,2026-10,78208 | 2026-10 | EAST,613,611
+areas.csv,2023-04,78209 | 2023-04 | NORTH,2005,2004
+areas.csv,2026-08,78209 | 2026-08 | NORTH,2246,2245
+areas.csv,2026-10,78209 | 2026-10 | DOWNTOWN,595,596
+areas.csv,2026-10,78209 | 2026-10 | NORTH,2579,2577
+areas.csv,2026-06,78210 | 2026-06 | EAST,2445,2444
+areas.csv,2026-10,78210 | 2026-10 | CENTRAL,4,2
+areas.csv,2026-10,78210 | 2026-10 | DOWNTOWN,848,845
+areas.csv,2026-10,78210 | 2026-10 | EAST,2434,2433
+areas.csv,2024-10,78211 | 2024-10 | SOUTH,3146,3145
+areas.csv,2023-06,78212 | 2023-06 | CENTRAL,4398,4397
+areas.csv,2024-10,78212 | 2024-10 | CENTRAL,793,792
+areas.csv,2026-09,78213 | 2026-09 | CENTRAL,1250,1249
+areas.csv,2026-10,78213 | 2026-10 | NORTH,874,873
+areas.csv,2026-10,78214 | 2026-10 | SOUTH,2784,2783
+areas.csv,2026-10,78215 | 2026-10 | DOWNTOWN,1932,1933
+areas.csv,2026-09,78216 | 2026-09 | NORTH,4584,4583
+areas.csv,2026-10,78216 | 2026-10 | NORTH,4744,4742
+areas.csv,2026-10,78217 | 2026-10 | NORTH,2874,2873
+areas.csv,2024-03,78218 | 2024-03 | EAST,5019,5018
+areas.csv,2026-10,78218 | 2026-10 | EAST,4204,4200
+areas.csv,2026-10,78219 | 2026-10 | EAST,2179,2177
+areas.csv,2026-10,78221 | 2026-10 | SOUTH,3014,3013
+areas.csv,2025-01,78222 | 2025-01 | EAST,1718,1717
+areas.csv,2026-07,78222 | 2026-07 | EAST,1885,1886
+areas.csv,2023-09,78223 | 2023-09 | SOUTH,3011,3010
+areas.csv,2023-11,78223 | 2023-11 | EAST,2188,2187
+areas.csv,2024-09,78223 | 2024-09 | SOUTH,2845,2844
+areas.csv,2026-10,78223 | 2026-10 | EAST,2340,2339
+areas.csv,2026-10,78223 | 2026-10 | SOUTH,2729,2727
+areas.csv,2026-10,78224 | 2026-10 | SOUTH,2685,2683
+areas.csv,2026-10,78225 | 2026-10 | SOUTH,1124,1123
+areas.csv,2026-10,78227 | 2026-10 | SOUTH,1390,1392
+areas.csv,2026-10,78227 | 2026-10 | WEST,3983,3978
+areas.csv,2024-05,78228 | 2024-05 | WEST,5138,5137
+areas.csv,2026-09,78228 | 2026-09 | WEST,4524,4525
+areas.csv,2026-10,78228 | 2026-10 | CENTRAL,208,204
+areas.csv,2026-10,78228 | 2026-10 | WEST,4638,4634
+areas.csv,2026-10,78229 | 2026-10 | PRUE,4046,4039
+areas.csv,2025-08,78230 | 2025-08 | PRUE,4315,4314
+areas.csv,2026-10,78230 | 2026-10 | CENTRAL,119,118
+areas.csv,2026-10,78230 | 2026-10 | PRUE,4037,4035
+areas.csv,2026-09,78232 | 2026-09 | NORTH,1960,1959
+areas.csv,2026-02,78233 | 2026-02 | NORTH,2197,2198
+areas.csv,2026-10,78235 | 2026-10 | SOUTH,449,448
+areas.csv,2026-08,78237 | 2026-08 | WEST,3670,3669
+areas.csv,2026-09,78237 | 2026-09 | WEST,3529,3528
+areas.csv,2026-10,78237 | 2026-10 | SOUTH,431,432
+areas.csv,2026-10,78237 | 2026-10 | WEST,3706,3704
+areas.csv,2026-10,78238 | 2026-10 | WEST,3100,3099
+areas.csv,2024-03,78240 | 2024-03 | PRUE,4078,4077
+areas.csv,2026-10,78240 | 2026-10 | PRUE,3275,3272
+areas.csv,2026-10,78242 | 2026-10 | SOUTH,2138,2139
+areas.csv,2026-10,78244 | 2026-10 | EAST,702,699
+areas.csv,2026-10,78245 | 2026-10 | WEST,2872,2874
+areas.csv,2026-10,78247 | 2026-10 | NORTH,2948,2945
+areas.csv,2026-10,78248 | 2026-10 | PRUE,415,414
+areas.csv,2026-01,78249 | 2026-01 | PRUE,4022,4021
+areas.csv,2026-03,78249 | 2026-03 | PRUE,3942,3941
+areas.csv,2026-05,78249 | 2026-05 | PRUE,3768,3767
+areas.csv,2026-10,78249 | 2026-10 | PRUE,3986,3984
+areas.csv,2025-12,78250 | 2025-12 | PRUE,2121,2120
+areas.csv,2026-06,78250 | 2026-06 | PRUE,2014,2015
+areas.csv,2024-10,78251 | 2024-10 | WEST,3344,3343
+areas.csv,2025-02,78251 | 2025-02 | WEST,3046,3045
+areas.csv,2026-10,78251 | 2026-10 | WEST,3561,3559
+areas.csv,2023-04,78254 | 2023-04 | WEST,200,199
+areas.csv,2026-02,78254 | 2026-02 | PRUE,901,900
+areas.csv,2026-10,78256 | 2026-10 | PRUE,953,954
+areas.csv,2026-10,78257 | 2026-10 | PRUE,1571,1565
+areas.csv,2024-11,78258 | 2024-11 | NORTH,2276,2275
+areas.csv,2026-03,78258 | 2026-03 | NORTH,2277,2276
+areas.csv,2026-09,78258 | 2026-09 | NORTH,2278,2277
+areas.csv,2026-10,78258 | 2026-10 | NORTH,2452,2451
+areas.csv,2024-05,78259 | 2024-05 | NORTH,987,986
+areas.csv,2026-08,78259 | 2026-08 | NORTH,1008,1006
+areas.csv,2026-10,78259 | 2026-10 | NORTH,870,869
+areas.csv,2026-10,78260 | 2026-10 | NORTH,254,255
