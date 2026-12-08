@@ -7,7 +7,7 @@ A first draft of every sentence SA Zips fills in from its figures, taken from th
 - Each example is real: the code was run over every month on record, from the counts pinned under `tests/fixtures`. The example shown is the most recent.
 - A brief's sentence on kinds of call is run for the two zips whose kinds are pinned, 78213 and 78239. Before October 2026 it takes the kinds officers start from the 12 months to October 2026, the one window pinned.
 - The receipt for a zip's calls, and the one for each flagged kind of call, are run for those two zips as well. Other zips need sentences of theirs that these two do not: the spec says how often ("The receipt for a zip's calls", "The receipt for a kind of call").
-- 252 of the 356 sentences have been needed so far. The rest are marked "not needed yet".
+- 258 of the 356 sentences have been needed so far. The rest are marked "not needed yet".
 - Counts of zips, kinds and months up to ten are written as words. Counts of records are digits.
 - This file is written by `python -m sazips.catalogue`. Change the strings file, not this.
 
@@ -979,7 +979,7 @@ Not needed yet.
 
 > {count} published figures changed
 
-Not needed yet.
+the pull of December 7, 2026: 82 published figures changed
 
 **It differs from one.** `corrections.city.headline_one`
 
@@ -1009,7 +1009,7 @@ Not needed yet.
 
 > The {pull} pull differs from {count} figures published here, in {n} months from {first} to {last}.
 
-Not needed yet.
+the pull of December 7, 2026: The December pull differs from 82 figures published here, in 24 months from April 2023 to October 2026.
 
 **No figure differs.** `corrections.city.text_none`
 
@@ -1021,13 +1021,13 @@ Not needed yet.
 
 > {tables}.
 
-Not needed yet.
+the pull of December 7, 2026: Types of offense, police reports and patrol areas.
 
 **Two or more verdicts are not what was published.** `corrections.city.verdicts`
 
 > {count} verdicts changed
 
-Not needed yet.
+the pull of December 7, 2026: Two verdicts changed
 
 **One verdict is not what was published.** `corrections.city.verdicts_one`
 
@@ -1039,13 +1039,13 @@ Not needed yet.
 
 > {measure}, {month}
 
-Not needed yet.
+the pull of December 7, 2026: Reported crime, January 2026
 
 **The link to the file that lists every count that differs, when there are two or more.** `corrections.city.data`
 
 > All {count} changes, as a data file
 
-Not needed yet.
+the pull of December 7, 2026: All 436 changes, as a data file
 
 **The same, for one.** `corrections.city.data_one`
 

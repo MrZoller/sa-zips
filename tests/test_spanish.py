@@ -400,8 +400,9 @@ class WhatIsReadBack(unittest.TestCase):
         self.assertEqual(ways("receipt.types.named.feminine_plural")[1][1:], ("Las infracciones de armas estuvieron por debajo de su rango habitual en octubre.",
                                                                               "Weapons violations were below their usual range in October."))
 
-    def test_a_line_of_the_corrections_log_is_said_by_the_sites_own_code_of_a_made_up_pull(self):
-        """No pull is pinned yet, so each line is said of a made-up one. The made-up pull must be one the log says that line of."""
+    def test_a_line_of_the_corrections_log_is_said_of_the_pinned_pull_or_of_a_made_up_one(self):
+        """The first real pull is pinned: December 7, 2026. The six lines the log says of it are read back as it says them, with its
+        figures. Every other line is said of a made-up pull, and the made-up pull must be one the log says that line of."""
         english = sentences.Words.load("en")
         lines = [key for key, _ in spanish.strings(real()[1]) if key.startswith("corrections.city.") and key != "corrections.city.verdict"]
         self.assertEqual(len(lines), 12)
@@ -409,16 +410,23 @@ class WhatIsReadBack(unittest.TestCase):
             said = sentences.correction(english, spanish.a_pull(key))
             self.assertEqual(said[key.rpartition(".")[2].partition("_")[0]].key, key)
         ways = lambda key: [(text.how, text.spanish, text.english) for text in of(key)]
+        pinned = {"corrections.city.headline": ("82 cifras publicadas cambiaron", "82 published figures changed"),
+                  "corrections.city.text_span": ("La descarga de diciembre difiere de 82 cifras publicadas aquí, en 24 meses de abril de 2023 a octubre de 2026.",
+                                                 "The December pull differs from 82 figures published here, in 24 months from April 2023 to October 2026."),
+                  "corrections.city.others": ("Tipos de delito, reportes policiales y zonas de patrullaje.", "Types of offense, police reports and patrol areas."),
+                  "corrections.city.verdicts": ("Dos lecturas cambiaron", "Two verdicts changed"),      # the count opens the line: the code gives it a capital
+                  "corrections.city.verdict": ("Delitos reportados, enero de 2026", "Reported crime, January 2026"),
+                  "corrections.city.data": ("Los 436 cambios, como archivo de datos", "All 436 changes, as a data file")}
+        for key, (ours, theirs) in pinned.items():
+            self.assertEqual(ways(key), [(spanish.EXAMPLE, ours, theirs)], key)
+            self.assertEqual([text.where for text in of(key)], ["the pull of December 7, 2026"], key)     # said the same way in both languages
+        made_up = [key for key in lines if key not in pinned]
+        self.assertEqual(len(made_up), 7)
+        for key in made_up:
+            self.assertNotIn(spanish.EXAMPLE, [text.how for text in of(key)], key)
         self.assertEqual(ways("corrections.city.text"), [(spanish.MADE_UP, "La descarga de diciembre difiere de 12 cifras publicadas aquí, de septiembre y octubre.",
                                                          "The December pull differs from 12 figures published here, for September and October.")])
-        self.assertEqual(ways("corrections.city.text_span")[0][1:], ("La descarga de diciembre difiere de 12 cifras publicadas aquí, en cinco meses de junio de 2026 a "
-                                                                     "octubre de 2026.",
-                                                                     "The December pull differs from 12 figures published here, in five months from June 2026 to "
-                                                                     "October 2026."))
         self.assertEqual(ways("corrections.city.headline_none"), [(spanish.ALONE, "Ninguna cifra publicada cambió", "No published figure changed")])
-        self.assertEqual(ways("corrections.city.others")[0][1:], ("Tipos de delito, tipos de llamada y tiempos de espera.", "Types of offense, kinds of call and waits."))
-        self.assertEqual(ways("corrections.city.verdicts")[0][1:], ("Dos lecturas cambiaron", "Two verdicts changed"))     # the count opens the line: the code gives it a capital
-        self.assertEqual(ways("corrections.city.verdict")[0][1:], ("Delitos reportados, agosto de 2026", "Reported crime, August 2026"))
         self.assertEqual(ways("corrections.city.data_one")[0][1:], ("El único cambio, como archivo de datos", "The 1 change, as a data file"))
         with mock.patch.object(spanish, "a_pull", return_value=spanish.a_pull("corrections.city.text_none")), self.assertRaisesRegex(ValueError, "is said as"):
             spanish.of_the_log(english, "corrections.city.text")       # a made-up pull the log says another line of is refused
