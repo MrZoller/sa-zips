@@ -108,7 +108,7 @@
 <h2>{{ ui.brief.waits.heading }}</h2>
 <p class="caption">{{ ui.brief.waits.intro }}</p>
 <div class="pair">
-{% for cell in waits.cells %}<div><span class="label">{{ cell.label }}</span><span class="figure">{{ cell.value }}</span><span class="label">{{ cell.note }}</span></div>
+{% for cell in waits.cells %}<div><span class="label">{{ cell.label }}</span><span class="figure{% if cell.words %} words{% endif %}">{{ cell.value }}</span><span class="label">{{ cell.note }}</span></div>
 {% endfor %}</div>
 {% if waits.within %}<div class="within">
 {% for cell in waits.within %}<div><span class="label">{{ cell.label }}</span><span class="figure">{{ cell.value }}</span></div>

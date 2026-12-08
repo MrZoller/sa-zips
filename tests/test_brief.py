@@ -429,8 +429,8 @@ class Brief78213(unittest.TestCase):
 
     def test_the_wait(self):
         waited = self.page["waits"]
-        self.assertEqual(waited["cells"], [{"label": "Non-emergency, typical", "value": "17 min", "note": "14,714 calls"},
-                                           {"label": "Emergency, typical", "value": "4 min", "note": "107 calls"}])
+        self.assertEqual(waited["cells"], [{"label": "Non-emergency, typical", "value": "17 min", "note": "14,714 calls", "words": False},
+                                           {"label": "Emergency, typical", "value": "4 min", "note": "107 calls", "words": False}])
         self.assertEqual([(cell["label"], cell["value"]) for cell in waited["within"]], [("Half within", "17 min"), ("3 in 4 within", "35 min"), ("9 in 10 within", "68 min")])
         self.assertEqual(waited["over"], "About 1 in 8 non-emergency calls waited more than an hour.")
 
@@ -521,7 +521,9 @@ class Brief78239(unittest.TestCase):
 
     def test_too_few_emergency_calls_for_a_wait(self):
         waited = self.page["waits"]
-        self.assertEqual(waited["cells"][1], {"label": "Emergency, typical", "value": "Too few", "note": "13 calls"})
+        # The wait is said in words, and the page is told so: it sets words to fit their half of the row (tests/test_languages.py).
+        self.assertEqual(waited["cells"][1], {"label": "Emergency, typical", "value": "Too few", "note": "13 calls", "words": True})
+        self.assertEqual((waited["cells"][0]["value"], waited["cells"][0]["words"]), ("22 min", False))      # the figure beside it is a figure
         self.assertEqual([cell["value"] for cell in waited["within"]], ["22 min", "43 min", "78 min"])
 
     def test_four_hours_have_no_bar_and_the_page_says_why(self):

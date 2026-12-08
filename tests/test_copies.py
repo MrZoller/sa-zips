@@ -74,6 +74,7 @@ def tokens(text: str) -> str:
 def shown(page: str) -> str:
     """Every word a reader of the page sees, or hears read in place of a picture, in order."""
     body = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", page[page.index("<body"):], flags=re.S)
+    body = body.replace("<wbr>", "")       # where a line may break inside a word: it adds no space, and "Drug/Narcotics" is one word
     return tokens(html.unescape(re.sub(r"<[^>]+>", " ", body)))
 
 

@@ -18,7 +18,7 @@
 {% endfor %}</div>{% endmacro %}
 {% macro pairs(rows, kind="", fold="") %}<div class="pairs{% if kind %} {{ kind }}{% endif %}{% if fold %} fold{% endif %}"{% if fold %} id="{{ fold }}"{% endif %}>
 <div class="head"><span>{{ page.says }}</span><span>{{ page.label }}</span></div>
-{% for row in rows %}<div class="row{% if row.more is defined and row.more %} more{% endif %}"><span class="says">{{ row.says }}</span><span class="city">{{ row.city }}</span></div>
+{% for row in rows %}<div class="row{% if row.more is defined and row.more %} more{% endif %}"><span class="says">{{ row.says }}</span><span class="city">{{ row.city | replace("/", "/<wbr>" | safe) }}</span></div>
 {% endfor %}</div>{% endmacro %}
 <div class="page">
 <div class="column reference">
