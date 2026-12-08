@@ -1775,6 +1775,10 @@
   "en": "8 p.m.",
   "read": "2026-12-05"
  },
+ "82 cifras publicadas cambiaron": {
+  "en": "82 published figures changed",
+  "read": "2026-12-08"
+ },
  "82 delitos. Rango habitual de 22 a 62.": {
   "en": "82 offenses. Usual range of 22 to 62.",
   "read": "2026-12-05"
@@ -2790,6 +2794,10 @@
  "Delitos reportados, agosto de 2026": {
   "en": "Crimes reported, August 2026",
   "read": "2026-12-05"
+ },
+ "Delitos reportados, enero de 2026": {
+  "en": "Crimes reported, January 2026",
+  "read": "2026-12-08"
  },
  "Delitos reportados: demasiado pocos para evaluar": {
   "en": "Reported crimes: too few to assess",
@@ -5639,6 +5647,10 @@
   "en": "The December download differs from 12 figures published here, in five months from June 2026 to October 2026.",
   "read": "2026-12-05"
  },
+ "La descarga de diciembre difiere de 82 cifras publicadas aquí, en 24 meses de abril de 2023 a octubre de 2026.": {
+  "en": "The December download differs from 82 figures published here, in 24 months from April 2023 to October 2026.",
+  "read": "2026-12-08"
+ },
  "La espera típica aquí para llamadas que no son de emergencia es alrededor de cuatro minutos más corta que la de la ciudad.": {
   "en": "The typical wait time here for non-emergency calls is about four minutes shorter than in the city.",
   "read": "2026-12-05"
@@ -6402,6 +6414,10 @@
  "Los 247 delitos de octubre salieron de 225 reportes, ya que un reporte puede incluir varios.": {
   "en": "The 247 crimes in October came from 225 reports, since one report can include several.",
   "read": "2026-12-05"
+ },
+ "Los 436 cambios, como archivo de datos": {
+  "en": "The 436 changes, as a data file",
+  "read": "2026-12-08"
  },
  "Los 60 tipos más pequeños, en conjunto: 412 llamadas, 9%.": {
   "en": "The 60 smallest types, in total: 412 calls, 9%.",
@@ -8118,6 +8134,10 @@
  "Tiempos de espera": {
   "en": "Waiting times",
   "read": "2026-12-05"
+ },
+ "Tipos de delito, reportes policiales y zonas de patrullaje.": {
+  "en": "Types of crime, police reports, and patrol zones.",
+  "read": "2026-12-08"
  },
  "Tipos de delito, tipos de llamada y esperas.": {
   "en": "Types of crime, types of calls and waiting times.",
