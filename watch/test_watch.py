@@ -327,7 +327,7 @@ class TheCitysTable(unittest.TestCase):
     def test_the_workflow_opens_one_issue_and_none_on_a_dry_run(self):
         text = (Path(__file__).parent.parent / ".github" / "workflows" / "data-watch.yml").read_text()
         start = text.index("- name: Tell the owner the city's table has moved")
-        step = text[start:text.index("- name: Tell the owner the watch is failing")]
+        step = text[start:text.index("- name: See whether a published reading would change")]
         self.assertIn("if: ${{ !cancelled() && steps.check.conclusion != 'skipped' && env.DRY_RUN != 'true' }}", step)
         self.assertIn('if [ -s "$RUNNER_TEMP/notices/table-title.txt" ]; then', step)
         self.assertIn('--search "in:title \\"$title\\""', step)

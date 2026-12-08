@@ -44,9 +44,10 @@ Everything goes through GitHub's own notifications, so there is nothing else to 
 - **A new month.** The first time a month appears in either file, the job opens an issue that says so.
 - **A failing watch.** When the job fails, it opens one issue and leaves it open until someone closes it.
 - **The city's table has moved.** See "The city's table" below. One issue, left open until someone closes it.
+- **A published reading that would change.** Once the record is saved, a later step of the same job sets the counts the site was built from beside the counts as they are now, judges every edition the site has again, and opens an issue when a reading the site shows would be another, flags first. One issue for one finding: the same finding opens no second, open or closed. The judging is not the watch's: it is [`sazips/since.py`](../sazips/since.py), which reads this record and the rule in `sazips/rules.py`. See "A published reading that would change" in the spec.
 - **A weekly summary.** Every Monday morning a second job, in [`data-watch-weekly.yml`](../.github/workflows/data-watch-weekly.yml), reads the record and adds a comment to one standing issue: which posted months the city changed and by how much, any new month, and whether the check ran every day. Without it, a change to a posted month would be written down and never mentioned.
 
-All three are assigned to the repository's owner, so they arrive even if the owner stops watching the repository.
+Each issue is assigned to the repository's owner, so it arrives even if the owner stops watching the repository.
 
 ## The city's table
 
@@ -63,18 +64,19 @@ The watch keeps its own copy of the id (`TABLE` in `watch/watch.py`), because it
 ## What it does not do
 
 - **It does not publish or republish.** The site is a monthly edition. What the watch records feeds the next entry in the corrections log.
-- **It does not judge.** No usual ranges, no flags. Once the site is live, a change that would alter a published verdict should be raised with the owner. That check is not built yet.
+- **It does not judge.** No usual ranges, no flags. A change that would alter a published reading is raised with the owner by a later step of the job, since December 7, 2026: `python -m sazips.since record`, which judges with the site's one rule and reads this record. The watch's own code still judges nothing, and a failure of that step leaves the record saved.
 - **It does not see inside a zip's month.** It watches totals. A record that moves from one offense type to another, without changing the zip's total for the month, goes unseen. The monthly job's dated snapshots will cover that.
 
 ## Running it
 
-It needs Python 3.9 or later and nothing else.
+It needs Python 3.9 or later and nothing else. The step that judges published readings is the site's code and needs Python 3.11, with nothing to install either.
 
 ```
 python watch/watch.py work/watch --dry-run     # check against a local record, write nothing
 python watch/watch.py work/watch               # check and record
 python watch/summary.py work/watch             # the weekly summary, for the week ending yesterday
 python -m unittest discover -s watch           # the tests, which never touch the network
+python -m sazips.since record                  # what the city has changed since the published pull, and which readings it would move
 ```
 
 The first run against an empty folder takes about two minutes, because it reads each file twice. To check against the real record, check out the `watch-data` branch into a folder and point the script at it:

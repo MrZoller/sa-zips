@@ -219,6 +219,16 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
     editions = older.editions
     if not editions or not any(cell.table in MEASURES for cell in changed):
         return []
+    return judged_again(editions, changed, series_of(older), series_of(newer), briefed, f"the pull of {newer.pulled}")
+
+
+def judged_again(editions, changed: list, earlier: tuple, later: tuple, briefed, later_named: str) -> list:
+    """Every verdict, in the editions given, that the later counts judge differently: each a Moved, flags first.
+
+    `earlier` and `later` are each what `series_of` gives: every series the rule judges, and each file's first month.
+    `changed` is every Cell that differs between the two, and `later_named` says where the later counts are from.
+    The daily watch's counts are judged through here too (sazips/since.py), so what is on a page is decided in one place.
+    """
     # The series to judge again, each with the editions a changed count reaches. A record the city gives no zip, or
     # a word in place of one ("Not Listed"), counts toward the city's totals and toward no zip: no page judges the
     # kinds or types of those records on their own.
@@ -234,7 +244,7 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
         last = months.shift(cell.month, REACH)
         for key in keys:
             reached.setdefault(key, set()).update(month for month in editions if cell.month <= month <= last)
-    (before, first_before), (after, first_after) = series_of(older), series_of(newer)
+    (before, first_before), (after, first_after) = earlier, later
     receipts, briefs = {}, {}
 
     def had_receipt(zip_code: str, month: str) -> bool:
@@ -268,7 +278,7 @@ def moved(older: Snapshot, newer: Snapshot, changed: list, briefed) -> list:
             try:
                 then, again = rules.judge(was, month, first_before[measure]), rules.judge(now, month, first_after[measure])
             except rules.NotEnoughHistory as error:     # the later pull's file starts later than the earlier one's did
-                raise CompareError(f"the edition for {month} cannot be judged again from the pull of {newer.pulled}: {error}") from None
+                raise CompareError(f"the edition for {month} cannot be judged again from {later_named}: {error}") from None
             if then.status != again.status:
                 found.append(Moved(measure, zip_code, name, month, then, again))
     order = (CRIME, CALLS, TYPE, KIND)
