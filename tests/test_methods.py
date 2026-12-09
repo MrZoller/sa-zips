@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 from sazips import brief, edition, methods, months, rules, sentences
-from sazips.site import build
+from sazips.site import build, copies
 
 FIXTURES = Path(__file__).parent / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
@@ -291,6 +291,26 @@ class ThePage(unittest.TestCase):
         self.assertIsNone(build.CODE)
         self.assertEqual([link["label"] for link in PAGE["check"]], ["See a receipt", "Corrections log"])
         self.assertNotIn("github.com", build.render_methods(PAGE))
+
+    def test_one_address_turns_the_link_to_the_code_on_everywhere(self):
+        """The About page says the rules and the code are public. The owner chose on December 8, 2026 to make the repository
+        public at launch. Until then the link stays off: a link to a private repository opens GitHub's not-found page. The launch
+        sets `build.CODE` and nothing else: this page and the About page, in each language, and their copies as text go by it."""
+        address = "https://github.com/MrZoller/sa-zips"
+        for language, label in (("en", "The code"), ("es", "El código")):
+            words = sentences.Words.load(language)
+            with mock.patch.object(build, "CODE", address):
+                page = build.methods_context(TABLES, MONTH, PULLED, words)
+                about = build.about_context(MONTH, PULLED, words)
+            self.assertEqual([link["href"] for link in page["check"]][1:], [address, "../corrections"], language)
+            self.assertEqual(page["check"][1]["label"], label)
+            self.assertEqual(about["links"][1], {"href": address, "label": label})
+            for drawn in (build.render_methods(page), build.render_about(about)):
+                self.assertEqual(drawn.count(f'<a href="{address}">{label}</a>'), 1, language)
+                self.assertEqual(drawn.count("github.com"), 1, language)
+            site = build.site_of(words)
+            for copy in (copies.methods(page, site, build.METHODS), copies.about(about, site, build.ABOUT)):
+                self.assertEqual(copy.count(f"{label}: {address}"), 1, language)
 
 
 class TheTwoEntriesOfDecember3(unittest.TestCase):

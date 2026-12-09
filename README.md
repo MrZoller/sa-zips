@@ -2,7 +2,7 @@
 
 SA Zips turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal, and every claim has a receipt one tap behind it.
 
-**Status, November 26, 2026: designed, and building has started.** The spec and the mockups are done. A daily watch on the city's files is running. The rules engine reproduces the spec's worked example, the sentences come from templates, and the first pages, the citywide front page and the receipt behind each flag, are built from them and match their mockups. A zip's brief is built whole for the two zips with a mockup, map included, and matches both. A map is drawn for each of the 51 zips judged on reported crime. Briefs for those zips wait on their call tables, and the other pages and the monthly job that publishes it all are not built yet.
+**Status, December 8, 2026: built, and not yet launched.** Every page of the first version is built, in English and in Spanish, for 34 monthly editions, February 2024 through November 2026: the citywide front page, a brief with its map for each of 61 zips, a receipt behind every flag, the list of every zip, the methods, questions and About pages, and the corrections log. A daily watch on the city's files is running, and the monthly job proposed its first real month, November 2026, on December 7. Each build is uploaded as a preview: sazips.com does not serve the site yet. What is left is the launch and a few decisions of the owner's, which the [spec](docs/spec.md#the-road-to-version-1) lists.
 
 ![The front page, a zip brief and a receipt](design/screens/overview.png)
 
@@ -26,7 +26,7 @@ SA Zips turns San Antonio's public police data into a plain-language monthly bri
 | [`design/`](design/README.md) | Mockups of every screen in the first version, as images and as source files, and the mark with its icon files |
 | [`design/design-system/`](design/design-system/README.md) | The Almanac design system: voice, color, type and components |
 | [`sazips/`](sazips/rules.py) | The rules engine: it judges every zip and month from a table of counts. The rule itself is one file, `rules.py`. It also fills the site's sentences from the templates in `strings/en.toml`, reads wait times and call outcomes from three tables of counts (`waits.py`, `outcomes.py`, `starts.py`), judges every kind of call in a zip (`kinds.py`), reads how much of a zip lies inside San Antonio (`coverage.py`) and gathers a brief's figures (`brief.py`) |
-| [`sazips/site/`](sazips/site/build.py) | The page builder: a template for each page, a stylesheet and the map, laid out from the engine's verdicts and the sentences. So far the front page, the receipt, and a zip's brief with its map. `data/locators/` holds each zip's map and how much of the zip lies inside San Antonio |
+| [`sazips/site/`](sazips/site/build.py) | The page builder: a template for each page, a stylesheet and the map, laid out from the engine's verdicts and the sentences. It writes the front page, a zip's brief with its map, the receipts, the list of every zip, the methods, questions and About pages and the corrections log, each in English and in Spanish, with a copy as plain text beside every page and a data file beside every page that states a reading. `data/locators/` holds each zip's map and how much of the zip lies inside San Antonio |
 | `tests/` | Tests for the engine, the sentences and the pages, which reproduce the spec's worked examples and the mockups' words from pinned tables of counts |
 | [`watch/`](watch/README.md) | The daily watch: a job that records when the city posts a new month and when it changes an old one |
 | [`scripts/`](scripts/README.md) | Exploration scripts that fetch the city's data, apply the rules and draw the maps |
@@ -89,6 +89,8 @@ With `--bucket`, the snapshot is kept in the project's storage bucket: the day's
 
 Every evening a second job, [`edition.yml`](.github/workflows/edition.yml), reads the watch's record. Once both of the city's files hold a whole month the site does not have, it pulls and stores a snapshot, compares it with the one the site is built from, builds every edition, works the newest one's flags out again straight from the city's service ([`sazips/recheck.py`](sazips/recheck.py)), uploads a preview and opens a pull request for the owner. [`published/site.toml`](published/site.toml) names the pull the site is built from, and merging a change to it rebuilds the site ([`publish.yml`](.github/workflows/publish.yml)). Until launch that rebuild goes to a preview address.
 
+`python -m sazips.recheck data/snapshots/2026-12-08` works an edition's flags out again straight from the city's service, one zip at a time, and says whether each reading holds. The monthly job runs it before it proposes a month.
+
 A snapshot is whole or it is nothing: the tables are checked against each other and against the records each file holds, and only then does the folder get its `manifest.json`. The [spec](docs/spec.md#the-one-command) says what a snapshot holds, how an edition is cut from it, and what the first run over every month found.
 
 ## Data
@@ -105,7 +107,7 @@ The city's records are never committed here. The scripts fetch them into `data/`
 
 The city states no schedule for its files, and its "last modified" stamp moves on days when nothing in the file changed. So once a day a job asks the city's service for the count of records by zip and month, compares it with the day before, and writes down what moved. It publishes nothing. [`watch/README.md`](watch/README.md) explains what it records and why.
 
-## How it will be built
+## How it is built
 
 - **Python**, with pages filled in from Jinja2 templates. No map library: every map is a static image.
 - **GitHub Actions** for the daily watch and the monthly job. The monthly job opens a pull request, and nothing is published until the owner merges it.
@@ -135,9 +137,9 @@ python scripts/flag_fixes.py
 
 The phases are set out in the [spec](docs/spec.md#phases). In short:
 
-1. Settle the remaining open questions, and let the daily watch build a record of how the city's files change.
-2. Build version 1: offenses and calls, zips and the city, in English and Spanish. The rules engine, the sentences, the front page and the receipts are done; the zip brief is next.
-3. Run two or three monthly cycles quietly, to see how much the city revises its files, before sharing the site widely.
+1. The launch: sazips.com and es.sazips.com serve the site, and this repository becomes public, so that anyone can rerun the numbers.
+2. Two or three monthly cycles run quietly, to see how much the city revises its files, before the site is shared widely.
+3. Later versions, which the spec lists.
 
 ## About
 
