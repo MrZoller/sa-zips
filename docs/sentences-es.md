@@ -3,12 +3,12 @@
 The Spanish strings file is written a part at a time, and each part is the owner's to approve.
 
 - **The front page and the words every page shares:** approved by the owner, 2026-12-05. 248 strings.
-- **The brief:** approved by the owner, 2026-12-05. 350 strings.
+- **The brief:** approved by the owner, 2026-12-05. 351 strings.
 - **The receipts:** approved by the owner, 2026-12-05. 149 strings.
 - **The site's own pages:** approved by the owner, 2026-12-05. 293 strings.
 - **The line that says a page is a translation:** approved by the owner, 2026-12-05. 7 strings.
 
-**Read back.** 1191 of the 1191 Spanish texts here have been read back into English by Google's Cloud Translation. 271 came back as the site's own English, word for word.
+**Read back.** 1192 of the 1192 Spanish texts here have been read back into English by Google's Cloud Translation. 271 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -1220,6 +1220,7 @@ How to read a row:
 | `officers`, as it is | Started by officers | Iniciadas por oficiales | "Initiated by officers" |
 | `few`, as it is | Too few to judge | Demasiado pocos para evaluar | "Too few to evaluate" |
 | `officers_note`, as it is | Police mostly start these themselves: a traffic stop or a patrol past an address is logged as a call. They are judged the same way and listed apart. | La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o un patrullaje frente a un domicilio se registra como una llamada. Se evalúan de la misma manera y se listan aparte. | "The police initiate most of these on their own: a traffic stop or a patrol outside a residence is recorded as a call. They are evaluated in the same way and listed separately." |
+| `lifeline`, as it is | If you or someone you know is in crisis, call or text 988, the Suicide & Crisis Lifeline, at any hour. It is free. | Si usted o alguien que conoce está en crisis, la Línea 988 de Prevención del Suicidio y Crisis atiende a cualquier hora: llame al 988 y presione 2, o envíe la palabra AYUDA por mensaje de texto al 988. Es gratis. | "If you or someone you know is in crisis, the 988 Suicide and Crisis Prevention Hotline is available 24/7: call 988 and press 2, or text HELP to 988. It's free." |
 | `few_note`, as it is | These average fewer than 30 calls a month here. A kind that small is called out only when its change is more than luck could explain. They get a count and a usual range, and no label. | Estos tipos de llamada promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta. | "These types of calls average fewer than 30 calls per month here. Such a small number is only noted when its change is more than can be explained by chance. For each type, the number of calls and the usual range are given, without a label." |
 
 ### `ui.look`
