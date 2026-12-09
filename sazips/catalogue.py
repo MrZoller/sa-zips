@@ -631,8 +631,9 @@ def examples(words: sentences.Words) -> dict:
                 keep(line, f"{example.zip_code}, {months.name(month)}")
     flagged, one_month = methods.picked(edition.build(offenses, "2026-03"))
     keep(sentences.methods(words, dataclasses.replace(facts, month="2026-03", flagged=flagged, one_month=one_month))["examples"], "March 2026")
-    # The questions page fills its answers from the same tables. The two zips with pinned tables stand for the zips with a brief.
-    for line in sentences.questions(words, questions.facts(brief_tables(), offenses.last, ("78213", "78239"))).values():
+    # The questions page fills its answers from the same tables. The two zips with pinned tables stand for the zips with a brief,
+    # and the zips with no brief are counted from the site's own maps.
+    for line in sentences.questions(words, questions.facts(brief_tables(), offenses.last, ("78213", "78239"), maps.load_shapes()["zips"])).values():
         keep(line, months.name(offenses.last))
     for line in sentences.dates(words, f"{offenses.last}-{months.days_in(offenses.last):02d}", PULLED):
         keep(line, months.name(offenses.last))
