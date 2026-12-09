@@ -555,7 +555,8 @@ WIDE_FIGURE = 5     # characters in a per-day figure with more than one decimal,
 def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series: dict, said: dict, areas: dict, month: str, logo: Path, root: str,
                  at: str, title: str, close: str, count: str, records: str, dataset: str, text: str, pulled: str, officers: dict | None = None,
                  table: str | None = None,
-                 fold: bool = False, of: str = "reported_crime", kind: str | None = None, by_officers: bool = False, reports: int | None = None) -> dict:
+                 fold: bool = False, of: str = "reported_crime", kind: str | None = None, by_officers: bool = False, reports: int | None = None,
+                 lifeline: str | None = None) -> dict:
     """What the receipt's template is given, for a zip's reported crime, for its calls or for one kind of call in it,
     or for the whole city's reported crime, which has no zip. `said` is the receipt's filled sentences, `at` its
     address on the site, `count` the strings that say a month's count, and `officers` the kinds of call police start,
@@ -603,6 +604,7 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
         # What opens is the city's records as they are that day, and the page says so under the button.
         "today": said["today"].text,
         "mind": [line.text for line in said["mind"]],
+        "lifeline": lifeline,       # where to call, on a receipt that gives a count of suicide calls (sentences.lifeline)
         "look": {"lead": look["lead"].text, "who": look["who"].text, "ai": look["copy"].text, "lookup": LOOKUP, "dashboard": DASHBOARD,
                  "saffe": [{"href": SUBSTATION + SUBSTATIONS[area], "label": label} for area, label in look["saffe"]]},
         "report": report_address(words, zip_code, month, said["headline"].text, address), "computed": said["computed"].text,
@@ -669,12 +671,13 @@ def calls_receipt_context(b: brief_module.Brief, tables: brief_module.Tables, ar
     said = sentences.receipt_calls(words, zip_code, v, series, tables.calls.first, b.kinds, pulled)
     at = calls_receipt_address(zip_code, month)
     officers = {"heading": ui["brief"]["kinds"]["officers"], "rows": said["officers"], "note": ui["brief"]["kinds"]["officers_note"]} if said["officers"] else None
+    crisis = sentences.lifeline(words, [kind.name for kind in list(b.kinds.judged) + list(b.kinds.officers)])     # the kinds this receipt lists
     return receipt_page(
         words, zip_code, v, series, said, areas, month, logo, root, at,
         title=ui["receipt"]["title_calls"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0]),
         close=root + brief_address(zip_code, month), count="receipt.calls.count", records=calls_records_address(zip_code, v.last.month, month),
-        dataset=CALLS_DATASET, text=sentences.receipt_text(words, zip_code, v, said, f"{site_of(words)}/{at}", calls=True, english=english_page(words, at)), pulled=pulled, officers=officers, fold=True,
-        of="police_calls")
+        dataset=CALLS_DATASET, text=sentences.receipt_text(words, zip_code, v, said, f"{site_of(words)}/{at}", calls=True, english=english_page(words, at), lifeline=crisis), pulled=pulled, officers=officers, fold=True,
+        of="police_calls", lifeline=crisis)
 
 
 def flagged_kinds(b: brief_module.Brief) -> list:
@@ -693,13 +696,14 @@ def kind_receipt_context(b: brief_module.Brief, kind, by_officers: bool, tables:
     series, ui, named = tables.kinds[zip_code, kind.name], words.raw("ui"), words.call(kind.name)
     said = sentences.receipt_kind(words, zip_code, kind.name, v, series, tables.calls.first, by_officers, pulled)
     at = kind_receipt_address(zip_code, month, kind.name)
+    crisis = sentences.lifeline(words, [kind.name])
     return receipt_page(
         words, zip_code, v, series, said, areas, month, logo, root, at,
         title=ui["receipt"]["title_kind"].format(zip=zip_code, month=words.month(month), year=months.split(month)[0], kind=named["label"]),
         close=root + brief_address(zip_code, month), count="receipt.calls.count",
         records=kind_records_address(zip_code, kind.name, v.last.month, month), dataset=CALLS_DATASET,
-        text=sentences.receipt_text(words, zip_code, v, said, f"{site_of(words)}/{at}", kind=named["label"], english=english_page(words, at)), pulled=pulled,
-        of="kind_of_call", kind=kind.name, by_officers=by_officers)
+        text=sentences.receipt_text(words, zip_code, v, said, f"{site_of(words)}/{at}", kind=named["label"], english=english_page(words, at), lifeline=crisis), pulled=pulled,
+        of="kind_of_call", kind=kind.name, by_officers=by_officers, lifeline=crisis)
 
 
 MAP_ORDER = ("focus", "city", "road", "zip")   # the order a brief's map names things in, for someone hearing the page
@@ -840,6 +844,8 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
                           "rows": [kind_row(kind, place) for place, kind in enumerate(listed)],
                           "show": words.line("brief.kinds.fold.show", count=words.count(len(listed))).text if len(listed) > sentences.FOLD else None})
     calls["parts"] = parts
+    # Under them, on a brief that lists a kind of suicide call: where to call. One fixed line, and nothing about the count.
+    calls["lifeline"] = sentences.lifeline(words, [kind.name for part in (b.kinds.outside, b.kinds.inside, b.kinds.officers, b.kinds.few) for kind in part])
     # Under the list of kinds, as under "Reported crime": the month's calls at the city, behind every count in the section.
     calls["records"] = {"label": said["calls_records"].text, "href": calls_records_address(zip_code, month, month)} if said["calls_records"] else None
 

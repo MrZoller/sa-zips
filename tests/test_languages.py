@@ -593,6 +593,33 @@ class TheStylesheet(unittest.TestCase):
         self.assertNotIn('lang="en"', css)
 
 
+class TheLifelinesLine(unittest.TestCase):
+    """Where to call, on a page that gives a count of suicide calls (tests/test_lifeline.py). The site built whole from the pinned
+    tables has two briefs, each of which lists such a kind, and every other kind of page."""
+
+    def test_only_the_briefs_and_their_copies_carry_it(self):
+        for language, words in (("en", "call or text 988"), ("es", "llame al 988")):
+            self.assertEqual(sorted(at for at, page in SITES[language].items() if words in page),
+                             ["78213/2026-10.txt", "78213/2026-10/index.html", "78239/2026-10.txt", "78239/2026-10/index.html"], language)
+
+    def test_each_language_says_it_in_its_own_words(self):
+        for language in ("en", "es"):
+            line = sentences.Words.load(language).raw("ui.brief.kinds.lifeline")
+            for zip_code in ("78213", "78239"):
+                self.assertEqual(SITES[language][f"{zip_code}/2026-10/index.html"].count(html.escape(line, quote=False)), 2, language)   # on the page, and in the copy its button copies
+                self.assertEqual(SITES[language][f"{zip_code}/2026-10.txt"].count(line), 1, language)
+                self.assertNotIn(json.dumps(line, ensure_ascii=False)[1:-1], SITES[language][f"{zip_code}/2026-10.json"], language)   # no figure: not in the data file
+        self.assertNotIn("Lifeline", SITES["es"]["78213/2026-10/index.html"])
+        self.assertNotIn("Línea 988", SITES["en"]["78213/2026-10/index.html"])
+
+    def test_no_receipt_for_reported_crime_and_no_page_of_the_sites_own_has_it(self):
+        for language in ("en", "es"):
+            for at, page in pages(language).items():
+                if not re.fullmatch(r"782\d\d/2026-10/index\.html", at):
+                    self.assertNotIn("988,", page, at)
+                    self.assertNotIn("Línea 988", page, at)
+
+
 def narrower(css: str, than: int, selector: str) -> dict:
     """What the stylesheet declares for a selector on a screen narrower than `than` px: its one rule, of one line, for that width."""
     (found,) = re.findall(rf"^@media \(max-width: {than - 1}px\) {{ {re.escape(selector)} {{ ([^}}]*) }} }}$", css, re.M)

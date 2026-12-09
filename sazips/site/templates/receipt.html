@@ -41,7 +41,8 @@
 <div class="rows">
 {% for row in months %}<div class="month-row"><span class="what"><span class="kicker">{{ row.month }}</span><span class="label">{{ row.count }}</span></span><span class="rate">{{ row.rate }}</span></div>
 {% endfor %}</div>
-</section>
+{% if lifeline and not types %}<p class="body small">{{ lifeline }}</p>
+{% endif %}</section>
 
 <section class="stack">
 <div class="group kicker"><span>{{ ui.receipt.why }}</span><span class="rule"></span></div>
@@ -63,6 +64,7 @@
 <p class="caption">{{ types.officers.note }}</p>
 {% endif %}{% if types.said %}<p class="body">{{ types.said }}</p>
 {% endif %}{% if types.listed %}<p class="caption">{{ types.listed }}</p>
+{% endif %}{% if lifeline %}<p class="body small">{{ lifeline }}</p>
 {% endif %}</section>
 {% endif %}
 <section class="stack">
