@@ -180,6 +180,12 @@ h2.group { margin: 0; }
 .axis { display: flex; justify-content: space-between; }
 .year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; }
 .year.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Four to a row is the mockup's, at 390px, where a quarter of the row is 77px. Beside the widest month's name, "May", a
+   figure of four characters needs up to 70px and one of five, as "156.9", 75px. A narrower phone has less: a quarter
+   stops holding "156.9" below 383px and "0.00" below 362px, and at 320px it is 59px, where "0.00" ran 10px past its cell,
+   toward the next month's name or off the column. So below 390px every table of 12 months is three to a row, 84px
+   each at 320px, which holds "0.000", the widest figure, 83px. */
+@media (max-width: 389px) { .year { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .year div { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding: 7px 0; border-bottom: 1px solid var(--hairline); }
 .year .m { font-family: var(--label); font-size: 11px; font-weight: 600; color: var(--ink-soft); }
 .year .v { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1; }
@@ -265,6 +271,10 @@ a.button.outline:hover { color: var(--ink); }
 .pair > div { display: flex; flex-direction: column; gap: 6px; padding-right: 14px; }
 .pair > div + div { padding: 0 0 0 14px; border-left: 1px solid var(--hairline); }
 .pair .figure { font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1; }
+/* A wait from too few timed calls is said in words. In Spanish they are "Demasiado pocas", and at 28px the first of them
+   is 150px wide: more than half a row holds below 371px. On a narrow Spanish page the words are set at 22px, 119px wide,
+   which half a row holds at 320px with 6px to spare. English says "Too few", which half a row holds at every width. */
+@media (max-width: 379px) { html[lang="es"] .pair .figure.words { font-size: 22px; } }
 .within { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
 .within > div { display: flex; flex-direction: column; gap: 5px; padding: 10px 0; }
 .within > div + div { padding-left: 12px; border-left: 1px solid var(--hairline); }
@@ -299,7 +309,11 @@ a.button.outline:hover { color: var(--ink); }
 
 /* Kinds of call, each against its own usual range */
 .kinds { display: flex; flex-direction: column; border-top: 1px solid var(--hairline); }
-.kind { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+/* A row keeps its figures beside the name, and the name wraps to make room. Where the name's longest word and the figures
+   cannot share a line, as with a four-digit range on a 320px phone in Spanish, the figures take a line of their own at
+   the right, as a type of offense's do. Before, they ran off the side of the screen. */
+.kind { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.kind > .name, .kind > .named { flex: 1 1 0; }
 .kind .name { font-size: 18px; }
 .kind .named { display: flex; flex-direction: column; gap: 3px; }
 .kind .mark { display: flex; align-items: center; gap: 7px; }
@@ -309,7 +323,7 @@ a.button.outline:hover { color: var(--ink); }
 /* A kind that is unusually high or low opens its receipt. The link keeps its 44 px to tap and takes less room:
    it reaches up over the mark's line and down into the row's own padding, where nothing else can be tapped. */
 .kind .named .text-link { align-self: flex-start; margin: -11px 0 -14px; }
-.kind .figures { display: flex; align-items: baseline; gap: 10px; }
+.kind .figures { display: flex; align-items: baseline; gap: 10px; margin-left: auto; }
 .kind .figures .label { white-space: nowrap; }
 .kind .n { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1; min-width: 30px; text-align: right; }
 
@@ -337,6 +351,11 @@ a.button.outline:hover { color: var(--ink); }
 /* The zip beside the city */
 .beside { display: flex; flex-direction: column; font-size: 18px; line-height: 1.25; }
 .beside > div { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; }
+/* In Spanish the zip's column must hold "demasiado", 94px wide, and its share of the row is under that below 371px: at
+   320px it is 80px, and the word ran 14px into the city's figure. On a narrow Spanish page the zip's column takes the
+   label's share, 100px each at 320px, which still holds "septiembre", the label's longest word, 81px. English says
+   "too few", which the column holds at every width. */
+@media (max-width: 379px) { html[lang="es"] .beside > div { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, 1fr); } }
 .beside .head { padding: 6px 0; font-family: var(--label); font-size: 12px; font-weight: 500; color: var(--ink-soft); }
 .beside .head .here { font-weight: 700; color: var(--ink); }
 .beside .head span, .beside .here, .beside .there { text-align: right; }
@@ -388,10 +407,16 @@ a.button.outline:hover { color: var(--ink); }
 .pairs { display: flex; flex-direction: column; border-bottom: 1px solid var(--hairline); }
 .pairs .head, .pairs .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; column-gap: 12px; }
 .pairs.names .head, .pairs.names .row { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); }
+/* On a narrow phone the two columns are nearer equal. A name's longest word is 108px in English, "Embezzlement", and
+   119px in Spanish, "estacionamiento": more than the first column holds below 378px, where the word ran toward the city's
+   label beside it. At 320px the first column is now 122px. The city's label then has 146px, and its longest run of
+   letters, "Destruction/Damage/Vandalism", is 196px: it ran off the screen at 320px before this, too. A label may go to
+   the next line after a slash (the template), and a word that still does not fit breaks where the line ends. */
+@media (max-width: 379px) { .pairs.names .head, .pairs.names .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
 .pairs .head { padding: 0 0 6px; font-family: var(--label); font-size: 12px; font-weight: 500; color: var(--ink-soft); }
 .pairs .row { padding: 10px 0; border-top: 1px solid var(--hairline); }
 .pairs .says { font-size: 18px; line-height: 1.3; }
-.pairs .city { font-family: var(--label); font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--ink-soft); }
+.pairs .city { font-family: var(--label); font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--ink-soft); overflow-wrap: anywhere; }
 /* The corrections log before its first entry: one line where the entries will be. */
 .log-empty { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 14px 0; }
 /* Its entries, newest first under the month of each. */

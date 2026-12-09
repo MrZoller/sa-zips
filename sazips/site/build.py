@@ -582,8 +582,8 @@ def receipt_page(words: sentences.Words, zip_code: str, v: rules.Verdict, series
         "headline": said["headline"].text, "last": said["last"].text,
         "chart": {"alt": said["chart_alt"].text, "bars": month_bars(series, v, CHART), **usual_band(series, v),
                   "first": words.month_year(span[0], short=True), "last": words.month_year(month, short=True), "caption": said["chart_caption"].text},
-        # Four months to a row, or three when a kind's figures have more decimals and run to five characters: on a phone
-        # 320 px wide a quarter of the row holds "156.9" and not "0.000".
+        # Four months to a row, or three when a kind's figures have more decimals and run to five characters: at 390 px
+        # a quarter of the row holds "156.9" and not "0.000". Below 390 px every table is three to a row (the stylesheet).
         "table": {"label": said["table"].text, "cells": cells, "wide": places > 1 and max(len(cell["rate"]) for cell in cells) >= WIDE_FIGURE},
         "months": [{"month": words.month_year(r.month), "rate": sentences.rate(r.per_day, places),
                     "count": words.raw(f"{count}.one" if r.count == 1 else f"{count}.other").format(count=words.number(r.count))}
@@ -854,8 +854,9 @@ def brief_context(b: brief_module.Brief, tables: brief_module.Tables, areas: dic
     hours = sentences.hours(words, b.waited.by_hour, MARK)
     plain = sentences.hours(words, b.waited.by_hour)
     waited = {
-        "cells": [{"label": page["waits"]["non_emergency"], "value": typical(wait), "note": timed(wait)},
-                  {"label": page["waits"]["emergency"], "value": typical(emergency), "note": timed(emergency)}],
+        # A wait from too few timed calls is said in words, not as a figure: the page sets words to fit their half of the row.
+        "cells": [{"label": page["waits"]["non_emergency"], "value": typical(wait), "note": timed(wait), "words": wait.median is None},
+                  {"label": page["waits"]["emergency"], "value": typical(emergency), "note": timed(emergency), "words": emergency.median is None}],
         "within": None if wait.median is None else [
             {"label": page["waits"][key], "value": page["waits"]["minutes"].format(minutes=sentences.minutes(seconds))}
             for key, seconds in (("half", wait.median), ("three", wait.three_in_four), ("nine", wait.nine_in_ten))],

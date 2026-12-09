@@ -216,7 +216,8 @@ class TheDecimals(unittest.TestCase):
         self.assertEqual(sentences.places_for(near), 3)
 
     def test_long_figures_go_three_months_to_a_row(self):
-        # On a phone 320 px wide a quarter of the row holds "156.9" and not "0.000": eight receipts ran 2 or 3 px past the edge.
+        # A quarter of the row holds "156.9" and not "0.000" at 390 px: at 320, eight receipts ran 2 or 3 px past the screen's edge.
+        # Below 390 px every table is three to a row since December 8, 2026, whatever its figures (tests/test_languages.py).
         b = dataclasses.replace(SHOTS_BRIEF, month="2026-10")
         long = kinds.Kind("Shot Fired/Heard", judged([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5]))
         tables = dataclasses.replace(TABLES, kinds={**TABLES.kinds, ("78213", "Shot Fired/Heard"): series([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5])})

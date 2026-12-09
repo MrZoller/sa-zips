@@ -582,7 +582,153 @@ class TheStylesheet(unittest.TestCase):
         rule = '@media (max-width: 439px) { html[lang="es"] .controls { grid-template-columns: minmax(0, 1fr); } }'
         self.assertIn(rule, css)
         self.assertLess(css.index("@media (max-width: 389px) { .controls"), css.index(rule))
-        self.assertEqual(css.count('html[lang="es"]'), 1)                       # the one place the stylesheet goes by the language
+
+    def test_three_rules_go_by_the_language_and_no_more(self):
+        """Each is for a Spanish word that is longer than the English one and cannot go to the next line: a month's name in the picker,
+        "Demasiado" where a wait is said in words, and "demasiado" in the table beside the city. An English page meets none of them."""
+        css = (build.HERE / "static" / "site.css").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'^@media \(max-width: (\d+)px\) \{ html\[lang="es"\] ([^{]+) \{', css, re.M),
+                         [("439", ".controls"), ("379", ".pair .figure.words"), ("379", ".beside > div")])
+        self.assertEqual(css.count('html[lang="es"]'), 3)
+        self.assertNotIn('lang="en"', css)
+
+
+def narrower(css: str, than: int, selector: str) -> dict:
+    """What the stylesheet declares for a selector on a screen narrower than `than` px: its one rule, of one line, for that width."""
+    (found,) = re.findall(rf"^@media \(max-width: {than - 1}px\) {{ {re.escape(selector)} {{ ([^}}]*) }} }}$", css, re.M)
+    return {name.strip(): value.strip() for name, _, value in (line.partition(":") for line in found.split(";") if line.strip())}
+
+
+def shares(columns: str) -> list:
+    """The share of its row each column of a grid takes: [1.5, 1, 1] from `minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr)`."""
+    found = re.findall(r"minmax\(0, ([0-9.]+)fr\)", columns)
+    assert " ".join(f"minmax(0, {share}fr)" for share in found) == columns, columns
+    return [float(share) for share in found]
+
+
+class NothingRunsPastItsBoxOnANarrowPhone(unittest.TestCase):
+    """Every page of the November 2026 edition was opened in a browser in both languages, from 320 to 390 px wide, with its long
+    lists folded and opened, and each run of words was measured against the box it sits in and against the page's column (the spec,
+    "Words past their box on a narrow phone"). Six places ran over, and each has a rule now. No test opens a browser: these hold each
+    rule to the widths that were measured there, in px, in the faces the site serves and at the size the page sets. A new word, a new
+    size or a new share of a row is measured in a browser first."""
+
+    CSS = (build.HERE / "static" / "site.css").read_text(encoding="utf-8")
+    SCREEN = CSS.partition("@media print {")[0]
+    # Each the widest thing its place must hold on one line, measured December 8, 2026.
+    DEMASIADO = {28: 150.1, 22: 118.6, 18: 94.3}      # "Demasiado" as a wait's figure, at the pair's size and at the narrow one; "demasiado" beside the city
+    SEPTIEMBRE = 80.7                                 # the longest word of a label in the table beside the city
+    NAME = {"en": 107.8, "es": 118.5}                 # the longest word of a plain name: "Embezzlement", "estacionamiento"
+    LABEL, LABEL_PART = 195.6, 141.1                  # the city's "Destruction/Damage/Vandalism", and "Counterfeiting/Forgery", which no part of a label is wider than
+    MAY = 22.4                                        # the widest month's name in a table of 12 months
+    FIGURE = {"0.00": 43.5, "156.9": 48.6, "0.000": 56.3}
+
+    @classmethod
+    def column(cls, screen: int) -> float:
+        """The width of the page's column on a phone: the screen less the page's margin at each side."""
+        _, sides, _ = declared(cls.SCREEN, ".page")["padding"].split()
+        return screen - 2 * px(sides)
+
+    def test_the_column_is_the_screen_less_20_px_at_each_side(self):
+        self.assertEqual([self.column(screen) for screen in (320, 360, 390)], [280, 320, 350])
+
+    # ----- a wait said in words, on a brief
+
+    def test_a_wait_said_in_words_is_marked_and_a_figure_is_not(self):
+        """78239's emergency wait is from 13 timed calls, so it is said in words. The page is told, and marks it for the stylesheet."""
+        for language, few in (("en", "Too few"), ("es", "Demasiado pocas")):
+            briefs = [page for at, page in pages(language).items() if re.fullmatch(r"\d{5}/\d{4}-\d{2}/index\.html", at)]
+            self.assertEqual(len(briefs), 2)
+            figures = [found for page in briefs for found in re.findall(r'<span class="figure( words)?">([^<]*)</span>', page)]
+            self.assertEqual([text for marked, text in figures if marked], [few], language)
+            self.assertEqual([text for _, text in figures if text == few], [few], language)        # and it is marked wherever it is said
+            self.assertEqual(len(figures), 26, language)
+
+    def test_the_spanish_words_fit_half_a_row_from_320_px(self):
+        figure, words = declared(self.SCREEN, ".pair .figure"), narrower(self.SCREEN, 380, 'html[lang="es"] .pair .figure.words')
+        self.assertEqual((figure["font-size"], words), ("28px", {"font-size": "22px"}))
+        second = declared(self.SCREEN, ".pair > div + div")                      # the narrower half: its padding, and the rule between the two
+        half = lambda screen: self.column(screen) / 2 - px(second["padding"].split()[3]) - px(second["border-left"].split()[0])
+        self.assertEqual(half(320), 125)
+        self.assertGreater(self.DEMASIADO[28], half(370))                        # at the pair's own size the word ran over below 371 px,
+        self.assertAlmostEqual(self.DEMASIADO[28] - half(320), 25.1)             # by 25 px at 320, where the page was 5 px wider than the screen
+        self.assertLessEqual(self.DEMASIADO[22], half(320))                      # at the narrow size half a row holds it from 320 px,
+        self.assertLessEqual(self.DEMASIADO[28], half(380))                      # and from 380 px, where the rule stops, it holds the full size
+
+    # ----- the list of kinds of call, on a brief
+
+    def test_a_kinds_figures_take_a_line_of_their_own_only_when_they_cannot_share_one(self):
+        """A row may wrap. The name is offered no width of its own, so its words go to the next line before the figures leave the row:
+        where both fit, the row is drawn as it was. Where the name's longest word and the figures cannot share a line, the figures
+        take the next one, at the right. Their range stays on one line, as before."""
+        kind = declared(self.SCREEN, ".kind")
+        self.assertEqual((kind["display"], kind["flex-wrap"], kind["gap"]), ("flex", "wrap", "6px 12px"))
+        self.assertEqual(declared(self.SCREEN, ".kind > .name, .kind > .named"), {"flex": "1 1 0"})
+        self.assertEqual(declared(self.SCREEN, ".kind .figures")["margin-left"], "auto")
+        self.assertEqual(declared(self.SCREEN, ".kind .figures .label"), {"white-space": "nowrap"})
+
+    # ----- the table that sets a zip beside the city, on a brief
+
+    def test_the_spanish_table_beside_the_city_holds_demasiado_from_320_px(self):
+        usual = shares(declared(self.SCREEN, ".beside > div")["grid-template-columns"])
+        spanish = shares(narrower(self.SCREEN, 380, 'html[lang="es"] .beside > div')["grid-template-columns"])
+        self.assertEqual((usual, spanish), ([1.5, 1, 1], [1.25, 1.25, 1]))
+        self.assertNotIn("gap", " ".join(declared(self.SCREEN, ".beside > div")))            # nothing between the columns: a share is a width
+        share = lambda screen, split, column: self.column(screen) * split[column] / sum(split)
+        self.assertAlmostEqual(self.DEMASIADO[18] - share(320, usual, 1), 14.3)              # it ran 14 px into the city's figure at 320 px,
+        self.assertGreater(self.DEMASIADO[18], share(370, usual, 1))                         # and over its column below 371
+        self.assertLessEqual(self.DEMASIADO[18], share(380, usual, 1))                       # from 380 px, where the rule stops, the usual share holds it
+        self.assertLessEqual(self.DEMASIADO[18], share(320, spanish, 1))                     # on a narrow Spanish page the zip's column holds it
+        self.assertLessEqual(self.SEPTIEMBRE, share(320, spanish, 0))                        # and the label's column still holds its longest word
+
+    # ----- the table of 12 months, on a receipt
+
+    def test_the_table_of_12_months_is_three_to_a_row_below_390_px(self):
+        table = declared(self.SCREEN, ".year")
+        self.assertEqual(table["grid-template-columns"], "repeat(4, minmax(0, 1fr))")
+        self.assertEqual(narrower(self.SCREEN, 390, ".year"), {"grid-template-columns": "repeat(3, minmax(0, 1fr))"})
+        between, inside = px(table["gap"].split()[1]), px(declared(self.SCREEN, ".year div")["gap"])
+        cell = lambda screen, to_a_row: (self.column(screen) - (to_a_row - 1) * between) / to_a_row
+        need = lambda figure: self.MAY + inside + self.FIGURE[figure]           # the month's name, the room between, the figure
+        self.assertLessEqual(need("156.9"), cell(390, 4))                        # four to a row, as the mockup draws it at 390 px
+        self.assertGreater(need("156.9"), cell(381, 4))                          # a narrower phone's quarter stops holding a figure of five
+        self.assertGreater(need("0.00"), cell(361, 4))                           # and then one of four,
+        self.assertAlmostEqual(need("0.00") - cell(320, 4), 10.4)                # which ran 10 px past its cell at 320 px
+        for figure in self.FIGURE:
+            self.assertLessEqual(need(figure), cell(320, 3), figure)             # a third holds each of them from 320 px
+        self.assertGreater(need("0.000"), cell(390, 4))                          # the widest still needs three at 390 px: `build.WIDE_FIGURE`
+
+    # ----- the table of plain names, on the methods page
+
+    def test_the_table_of_names_holds_a_names_longest_word_from_320_px(self):
+        rows = ".pairs.names .head, .pairs.names .row"
+        usual, narrow = shares(declared(self.SCREEN, rows)["grid-template-columns"]), shares(narrower(self.SCREEN, 380, rows)["grid-template-columns"])
+        self.assertEqual((usual, narrow), ([0.8, 1.4], [1, 1.2]))
+        between = px(declared(self.SCREEN, ".pairs .head, .pairs .row")["column-gap"])
+        column = lambda screen, split, which: (self.column(screen) - between) * split[which] / sum(split)
+        self.assertGreater(self.NAME["en"], column(348, usual, 0))               # "Embezzlement" ran over below 349 px,
+        self.assertGreater(self.NAME["es"], column(377, usual, 0))               # and "estacionamiento" below 378
+        for language, word in self.NAME.items():
+            self.assertLessEqual(word, column(320, narrow, 0), language)         # the narrow share holds each from 320 px,
+            self.assertLessEqual(word, column(380, usual, 0), language)          # and from 380 px, where the rule stops, the usual one does
+        # The city's label is in the other column. Whole, its longest run of letters fits neither share at 320 px: it must be let to break.
+        self.assertGreater(self.LABEL, column(320, usual, 1))
+        self.assertGreater(self.LABEL, column(320, narrow, 1))
+        self.assertLessEqual(self.LABEL_PART, column(320, narrow, 1))
+
+    def test_a_citys_label_may_go_to_the_next_line_after_a_slash(self):
+        """The city writes "Destruction/Damage/Vandalism of Property", and a browser takes the first three words for one. The page marks
+        where the line may break. The mark is no character: the label reads the same, and is the same when copied."""
+        for language in ("en", "es"):
+            labels = re.findall(r'<span class="city">(.*?)</span>', pages(language)["methods/index.html"])
+            slashed = [label for label in labels if "/" in label]
+            self.assertGreaterEqual(len(slashed), 10, language)
+            for label in slashed:
+                self.assertEqual(label.count("/<wbr>"), label.count("/"), label)
+                self.assertEqual(label.count("<"), label.count("/"), label)                  # and no other markup comes of it
+            self.assertIn("Destruction/<wbr>Damage/<wbr>Vandalism of Property", labels, language)
+            self.assertIn("Breaking &amp; Entering", labels, language)                      # a label is still written as text
+        self.assertEqual(declared(self.SCREEN, ".pairs .city")["overflow-wrap"], "anywhere") # a word with no slash that does not fit breaks at the line's end
 
 
 if __name__ == "__main__":
