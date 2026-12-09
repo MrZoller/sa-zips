@@ -138,7 +138,7 @@ python scripts/flag_fixes.py
 The phases are set out in the [spec](docs/spec.md#phases). In short:
 
 1. The launch: sazips.com and es.sazips.com serve the site, and this repository becomes public, so that anyone can rerun the numbers.
-2. Two or three monthly cycles run quietly, to see how much the city revises its files, before the site is shared widely.
+2. The site runs quietly through two of the city's monthly refreshes, to see whether its flags hold when the city revises its files, before it is shared widely. The first was in December 2026, and the second is due in January 2027.
 3. Later versions, which the spec lists.
 
 ## About
