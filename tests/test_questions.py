@@ -15,7 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 from sazips import edition, questions, sentences
-from sazips.site import build
+from sazips.site import build, maps
 
 FIXTURES = Path(__file__).parent / "fixtures"
 COUNTS = FIXTURES / "counts-2026-11-25"
@@ -27,7 +27,8 @@ TABLES = build.load_tables(COUNTS / "offenses.csv", COUNTS / "calls.csv", TYPES,
 WORDS = sentences.Words.load("en")
 MONTH, PULLED = "2026-10", "2026-11-24"
 BRIEFED = ("78213", "78239")        # the two zips with pinned call tables stand for the zips with a brief
-FACTS = questions.facts(TABLES, MONTH, BRIEFED)
+MAPPED = maps.load_shapes()["zips"] # every zip the site has a map of
+FACTS = questions.facts(TABLES, MONTH, BRIEFED, MAPPED)
 PAGE = build.questions_context(TABLES, MONTH, PULLED, WORDS, BRIEFED)
 MOCKUP = (Path(__file__).parent.parent / "design" / "mockups" / "AlmanacFaq.dc.html").read_text()
 
@@ -49,8 +50,8 @@ class TheFigures(unittest.TestCase):
         too_few = edition.build(TABLES.offenses, MONTH).too_few
         self.assertEqual((FACTS.few, len(too_few)), ("78239", 16))
         # Were every zip to get a brief, the same zip would be picked: it has the most offenses of the 16.
-        self.assertEqual(questions.facts(TABLES, MONTH, too_few).few, "78239")
-        self.assertIsNone(questions.facts(TABLES, MONTH, ("78213",)).few)
+        self.assertEqual(questions.facts(TABLES, MONTH, too_few, MAPPED).few, "78239")
+        self.assertIsNone(questions.facts(TABLES, MONTH, ("78213",), MAPPED).few)
 
     def test_the_example_of_a_receipt_is_the_flagged_zip_with_the_most_offenses(self):
         ed = edition.build(TABLES.offenses, MONTH)
@@ -60,8 +61,27 @@ class TheFigures(unittest.TestCase):
     def test_a_city_the_answer_names_must_hold_part_of_a_zip_the_site_judges(self):
         with mock.patch.object(questions, "NAMED", ("Castle Hills", "Austin")):
             with self.assertRaisesRegex(ValueError, "names Austin"):
-                questions.facts(TABLES, MONTH, BRIEFED)
+                questions.facts(TABLES, MONTH, BRIEFED, MAPPED)
 
+    def test_the_zips_with_no_brief_are_the_ones_the_site_has_no_map_of(self):
+        """Answer 5 said every zip with offenses on file has a brief, and 61 of the 67 do. The owner chose on December 8, 2026
+        to say how many do not. They are counted from the site's own maps, never from the zips a build was handed: these
+        tables were handed two."""
+        on_file = set(edition.build(TABLES.offenses, MONTH).zips)
+        without = sorted(on_file - set(MAPPED))
+        self.assertEqual((len(on_file), len(on_file & set(MAPPED)), FACTS.without), (67, 61, 6))
+        self.assertEqual(without, ["78206", "78241", "78246", "78279", "78284", "78288"])
+        # A zip the build is told has a brief has one, mapped or not, as the zip box takes it.
+        self.assertEqual(questions.facts(TABLES, MONTH, BRIEFED + ("78288",), MAPPED).without, 5)
+        self.assertEqual(questions.facts(TABLES, MONTH, BRIEFED, [z for z in MAPPED if z != "78213"]).without, 6)    # told it has a brief
+        self.assertEqual(questions.facts(TABLES, MONTH, BRIEFED, [z for z in MAPPED if z != "78201"]).without, 7)    # no map and not told
+
+    def test_they_are_the_zips_the_front_pages_zip_box_answers_in_place(self):
+        """The answer says they are in the list of every zip. The front page's zip box says the same of each of them when a
+        reader types one, and tests/test_zip_box.py holds each of those to its row in the list: one count in all three places."""
+        box = build.no_brief(WORDS, edition.build(TABLES.offenses, MONTH), MONTH, "../", MAPPED, BRIEFED, None)
+        self.assertEqual(box["offenses"].split(), ["78206", "78241", "78246", "78279", "78284", "78288"])
+        self.assertEqual(len(box["offenses"].split()), FACTS.without)
 
 class TheAnswers(unittest.TestCase):
     def test_every_word_is_the_mockups(self):
@@ -72,9 +92,19 @@ class TheAnswers(unittest.TestCase):
     def test_the_lines_with_a_figure(self):
         said = {key: line.text for key, line in sentences.questions(WORDS, FACTS).items()}
         self.assertIn("because about eight zips land there every month by chance", said["range"])
-        self.assertIn("averages fewer than 30 offenses a month", said["few"])
+        self.assertTrue(said["few"].startswith("Every zip where San Antonio police have recorded offenses has a brief, except 6 that have no area "
+                                               "on the Census's maps. Those are in the list of every zip. Where a zip averages fewer than 30 offenses a month"))
         self.assertIn("such as Castle Hills or Alamo Heights, which have their own police", said["few"])
         self.assertEqual((said["few_link"], said["check_link"]), ("See an example: 78239", "See a receipt: 78216"))
+
+    def test_the_answer_is_worded_for_several_zips_with_no_brief(self):
+        """ "Except 6 that have": with one the words would be wrong, and with none the answer would say another thing. Neither has
+        words the owner approved, so the page is not written. Six zips have no area on the Census's maps, and that does not change
+        from month to month."""
+        for count in (0, 1):
+            with self.assertRaisesRegex(ValueError, f"no wording for {count} zips with offenses on file and no brief"):
+                sentences.questions(WORDS, dataclasses.replace(FACTS, without=count))
+        self.assertIn("except 2 that have no area", sentences.questions(WORDS, dataclasses.replace(FACTS, without=2))["few"].text)
 
     def test_every_question_has_its_words(self):
         fixed, filled = WORDS.raw("ui.questions"), WORDS.raw("questions")

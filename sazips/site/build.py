@@ -1111,7 +1111,7 @@ def questions_context(tables: brief_module.Tables, month: str, pulled: str, word
     from the tables for `month`, the newest edition. `briefed` names every zip the site has a brief for."""
     ui = words.raw("ui")
     page = ui["questions"]
-    f = questions_module.facts(tables, month, briefed)
+    f = questions_module.facts(tables, month, briefed, maps.load_shapes()["zips"])     # the site's own maps, as the front page's zip box goes by
     said = sentences.questions(words, f)
     last_day = f"{month}-{months.days_in(month):02d}"
     opens = {"official": root + "about", "source": OPEN_DATA, "updated": root + "corrections", "range": root + "methods",

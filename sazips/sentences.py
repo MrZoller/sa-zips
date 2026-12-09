@@ -881,8 +881,10 @@ QUESTIONS = ("official", "source", "updated", "range", "few", "ranking", "check"
 def questions(words: Words, f) -> dict:
     """The questions page's lines that carry a figure or a zip. `f` is a questions.Facts: each comes from the tables.
     An example link is left out when the month has no such zip."""
+    if f.without < 2:   # "except 1 that have no area": the answer is worded for several, and for none it would say another thing
+        raise ValueError(f"the questions page has no wording for {f.without} zips with offenses on file and no brief")
     said = {"range": words.line("questions.range", zips=words.spelled(f.by_chance)),
-            "few": words.line("questions.few", minimum=f.minimum, first=f.named[0], second=f.named[1])}
+            "few": words.line("questions.few", without=f.without, minimum=f.minimum, first=f.named[0], second=f.named[1])}
     if f.few:
         said["few_link"] = words.line("questions.few_link", zip=f.few)
     if f.receipt:
