@@ -1528,6 +1528,8 @@ inside = "Inside their usual range"
 officers = "Started by officers"
 few = "Too few to judge"
 officers_note = "Police mostly start these themselves: a traffic stop or a patrol past an address is logged as a call. They are judged the same way and listed apart."
+# Under the kinds of call on any page that gives a count of suicide calls: the same words on every such page (sentences.lifeline).
+lifeline = "If you or someone you know is in crisis, call or text 988, the Suicide & Crisis Lifeline, at any hour. It is free."
 few_note = "These average fewer than 30 calls a month here. A kind that small is called out only when its change is more than luck could explain. They get a count and a usual range, and no label."
 
 [ui.look]

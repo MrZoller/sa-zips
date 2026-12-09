@@ -847,6 +847,8 @@ inside = "Dentro de su rango habitual"
 officers = "Iniciadas por oficiales"
 few = "Demasiado pocos para evaluar"
 officers_note = "La policía inicia la mayoría de estas por su cuenta: una detención de tránsito o un patrullaje frente a un domicilio se registra como una llamada. Se evalúan de la misma manera y se listan aparte."
+# The lifeline's own directions for Spanish: option 2 on a call, the word AYUDA by text. Its name is the one it uses in Spanish.
+lifeline = "Si usted o alguien que conoce está en crisis, la Línea 988 de Prevención del Suicidio y Crisis atiende a cualquier hora: llame al 988 y presione 2, o envíe la palabra AYUDA por mensaje de texto al 988. Es gratis."
 few_note = "Estos tipos de llamada promedian menos de 30 llamadas al mes aquí. Un tipo tan pequeño se señala solo cuando su cambio es más de lo que el azar podría explicar. Para cada uno se da el número de llamadas y el rango habitual, sin etiqueta."
 
 [ui.look]

@@ -99,7 +99,8 @@
 {% endfor %}</div>
 {% if part.show %}<div class="show-all"><button type="button" class="text-button" data-do="show" aria-expanded="false" aria-controls="kinds-{{ part.key }}">{{ part.show }}</button></div>
 {% endif %}{% if part.note %}<p class="caption">{{ part.note }}</p>
-{% endif %}{% endfor %}{% if calls.records %}<a class="button outline" href="{{ calls.records.href }}">{{ calls.records.label }}</a>
+{% endif %}{% endfor %}{% if calls.lifeline %}<p class="body small">{{ calls.lifeline }}</p>
+{% endif %}{% if calls.records %}<a class="button outline" href="{{ calls.records.href }}">{{ calls.records.label }}</a>
 <p class="caption">{{ ui.records.calls }}</p>
 <p class="caption">{{ today }}</p>
 {% endif %}</section>

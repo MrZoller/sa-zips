@@ -211,6 +211,17 @@ def offenses(words: Words, count: int) -> str:
     return words.raw("brief.reported.offenses." + ("one" if count == 1 else "other")).format(count=words.number(count))
 
 
+LIFELINE = "suicide"     # a kind of call is one the lifeline's line goes with when the city's name for it says this
+
+
+def lifeline(words: Words, kinds) -> str | None:
+    """Where to call, on a page that gives a count of suicide calls: one fixed line, the same on every such page, by
+    the owner's choice of December 8, 2026. `kinds` are the city's names for the kinds of call the page lists with a
+    count: "Suicide" and "Suicide In Progress" are the two today, and a kind the city adds with the word is one too.
+    It says nothing of the count and nothing of why."""
+    return words.raw("ui.brief.kinds.lifeline") if any(LIFELINE in name.lower() for name in kinds) else None
+
+
 def counted(words: Words, city_name: str, count: int) -> str:
     """A count of one kind of call as a sentence says it: "29 assist the public calls", "1 fight call", "328 hang-up calls to 911"."""
     named = words.call(city_name)
@@ -817,7 +828,7 @@ def receipt_words(words: Words, zip_code: str | None, calls: bool = False, kind:
 
 
 def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dict, address: str, calls: bool = False, kind: str | None = None,
-                 english: str | None = None) -> str:
+                 english: str | None = None, lifeline: str | None = None) -> str:
     """The receipt as plain text: what its copy button copies, and the file beside the page. With `calls` it is the
     receipt for a zip's calls, which words four of its lines for calls and lists the kinds police start apart. With
     `kind`, the site's name for one kind of call, it is that kind's receipt: the one for calls, with its own first line
@@ -839,6 +850,8 @@ def receipt_text(words: Words, zip_code: str | None, v: rules.Verdict, said: dic
             t["type"].format(name=row["name"], count=row["count"], usual=row["usual"]) for row in said["officers"])) + " " + words.raw("ui.brief.kinds.officers_note"))
     if said.get("drove"):
         lines.append(" ".join(line.text for line in said["drove"]))
+    if lifeline:        # the page gives a count of suicide calls: where to call, under the counts as on the page
+        lines.append(lifeline)
     lines += ["", " ".join(line.text for line in said["counted"]), t["rule"],
               t["mind"].format(lines=" ".join(line.text for line in said["mind"])) + " " + t["ranking"],
               said["source"].text + " " + said["today"].text, *copy_translated(words, english), "",
@@ -1388,6 +1401,9 @@ def brief_text(words: Words, b, said: dict, address: str, last_day: str, pulled:
              for name, part in (("outside", b.kinds.outside), ("inside", b.kinds.inside), ("officers", b.kinds.officers), ("few", b.kinds.few)) if part]
     if parts:
         lines.append(" ".join([t["kinds"].format(month=month)] + parts))
+    crisis = lifeline(words, [listed.name for part in (b.kinds.outside, b.kinds.inside, b.kinds.officers, b.kinds.few) for listed in part])
+    if crisis:          # under the kinds of call, as on the page
+        lines.append(crisis)
 
     wait, emergency = b.waited.non_emergency, b.waited.emergency
     waited = [t["waits_few"].format(timed=words.number(wait.timed)) if wait.median is None else

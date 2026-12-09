@@ -566,7 +566,7 @@ class ThePage(unittest.TestCase):
         name, brief = es["part"][0]["name"], es["part"][1]["name"]
         page = spanish.page(proposed, en, {}, FOUND)
         self.assertIn(f"- **{name}:** proposed, not approved. 248 strings.", page)          # a list's words are counted one by one
-        self.assertIn(f"- **{brief}:** proposed, not approved. 350 strings.", page)
+        self.assertIn(f"- **{brief}:** proposed, not approved. 351 strings.", page)         # 350 until the lifeline's line, December 8, 2026
         self.assertIn(f"## {name} (proposed)\n", page)
         page = spanish.page(approved, en, {}, FOUND)
         self.assertIn(f"- **{name}:** approved by the owner, 2026-12-06. ", page)
@@ -575,7 +575,7 @@ class ThePage(unittest.TestCase):
         one_open = copy.deepcopy(approved)                      # each part says its own
         one_open["part"][1] = {**proposed["part"][1]}
         page = spanish.page(one_open, en, {}, FOUND)
-        self.assertIn(f"- **{name}:** approved by the owner, 2026-12-06. 248 strings.\n- **{brief}:** proposed, not approved. 350 strings.\n", page)
+        self.assertIn(f"- **{name}:** approved by the owner, 2026-12-06. 248 strings.\n- **{brief}:** proposed, not approved. 351 strings.\n", page)
         self.assertIn(f"## {name}\n", page)
         self.assertIn(f"## {brief} (proposed)\n", page)
         self.assertEqual(spanish.page({key: value for key, value in es.items() if key != "part" and key in spanish.WHOLE + ("brief", "approved")}, en, {}, ({}, {})),
