@@ -268,7 +268,7 @@ class EveryFixedWordAPageShows(unittest.TestCase):
             "", "November 12, 2026: City revision",
             "38 published figures changed: The November pull differs from 38 figures published here, for August and September.",
             "Monthly counts of offenses reported: 30", "Monthly counts of calls: 8", "Other counts: 152",
-            "Types of offense, police reports, kinds of call, waits and how calls ended.", "Two verdicts changed",
+            "Types of offense, police reports, kinds of call, waits and how calls ended.", "Two readings changed",
             "78217: Reported crime, September 2026. Published 221, Unusually low, usual 234 to 303. Now 221, Below its usual range, usual 234 to 303.",
             "78217: Reported crime, August 2026. Published 233, Below its usual range, usual 234 to 303. Now 234, Inside its usual range, usual 234 to 303.",
             "All 190 changes, as a data file: https://sazips.com/corrections/2026-11-12.csv", ""]), copy)

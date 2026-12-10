@@ -441,7 +441,7 @@ en = "a verdict, in the corrections log: what the rule found for a measure in an
 term = "a verdict, in the corrections log"
 es = "lectura"
 use = "Dos lecturas cambiaron"
-differs = "\"Lectura\" is the word you chose for what the rule found. The English log says \"verdict\", and \"veredicto\" would follow it. The front page says a flag is \"no un veredicto\", so a log that counts \"veredictos\" would say the opposite."
+differs = "\"Lectura\" is the word you chose for what the rule found. The English log said \"verdict\" when you chose, and \"veredicto\" would have followed it. The front page says a flag is \"no un veredicto\", so a log that counts \"veredictos\" would say the opposite. Since December 9, 2026 the English log says \"reading\" too."
 [[choice.other]]
 es = "veredicto"
 use = "Dos veredictos cambiaron"

@@ -9,6 +9,13 @@ name: Rebuild the site from the published pull
 # merged, under published/entries/: a correction or a rule change is on the
 # site only once the site is built again.
 #
+# And it runs when a merge changes what the site is built from: the code, the
+# strings and the maps under sazips/, the marks under design/logo/, the
+# version of Jinja2, or this job itself, which names the typefaces. The
+# owner's choice of December 9, 2026: until then a fix to a page reached the
+# site only with the next month. Merges close together do not pile up: one
+# run finishes, and of those that wait only the newest is kept.
+#
 # Until launch each upload is a preview, under the name "staging" in its
 # site's project, and not the address sazips.com or es.sazips.com will serve:
 # the site is not finished. Launch changes that, in a pull request of its
@@ -20,11 +27,17 @@ on:
     paths:
       - "published/site.toml"
       - "published/entries/**"
+      - "sazips/**"
+      - "design/logo/**"
+      - "requirements-site.txt"
+      - ".github/workflows/publish.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# One rebuild at a time. A run under way is never cut short, which could leave one site uploaded and
+# the other not; of the runs that wait behind it GitHub keeps only the newest.
 concurrency:
   group: publish
   cancel-in-progress: false

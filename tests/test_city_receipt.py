@@ -96,7 +96,7 @@ class WhatDroveIt(unittest.TestCase):
             ("Assault", "usual 2,211 to 2,613", "2,299")])
         self.assertEqual(len(types["rows"]), 13)       # of the city's 24 types, the 13 that can be judged
         self.assertEqual(len(BY_TYPE), 24)
-        self.assertEqual(types["said"], "No one type accounts for most of the drop. Theft, vandalism, vehicle theft and forgery and counterfeiting were below their usual range in November. "
+        self.assertEqual(types["said"], "No one type accounts for most of the drop. Theft, vandalism, vehicle theft, and forgery and counterfeiting were below their usual range in November. "
                                         "Theft and vehicle theft were below their usual range in October as well.")
         self.assertEqual(types["listed"], "Types that average 30 or more a month here are listed. A smaller type is listed only when its change is more than luck could explain.")
         self.assertIsNone(types["officers"])

@@ -1859,8 +1859,10 @@ text_none = "The {pull} pull matches every figure published here."
 # What the other counts are counts of, for the tables that changed: "Types of offense, kinds of call and waits."
 others = "{tables}."
 # A verdict that changed: how many, and which measure in which edition.
-verdicts = "{count} verdicts changed"
-verdicts_one = "One verdict changed"
+# The page calls it a reading, by the owner's choice of December 9, 2026: the front page says a flag is "not a verdict",
+# and a log that counted verdicts said the opposite. The keys keep the code's word.
+verdicts = "{count} readings changed"
+verdicts_one = "One reading changed"
 verdict = "{measure}, {month}"
 # The link to the file that lists every count that differs.
 data = "All {count} changes, as a data file"
@@ -1915,7 +1917,7 @@ rule = { term = "Rule change", text = "A rule on the methods page changed." }
 [ui.corrections.works]
 heading = "How this log works"
 pull = { term = "After each monthly pull", text = "SA Zips compares the city's files with its last dated copy, for every month it has published. Each pull gets one entry that counts the figures that moved, with the full list in a data file. A figure is one zip's count for one month, of offenses reported or of calls." }
-verdict = { term = "When a verdict changes", text = "It gets its own line, with the number before and after." }
+verdict = { term = "When a reading changes", text = "It gets its own line, with the number before and after." }
 erased = { term = "Nothing is erased", text = "Entries are not edited or removed. If an entry is wrong, a new entry corrects it." }
 problem = { term = "If you spot a problem", text = "Use the \"Report a problem\" link on any receipt. If the city's records are wrong, the receipt points you to the city, which keeps them." }
 receipt = "See a receipt"

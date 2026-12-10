@@ -161,11 +161,44 @@ class TheWorkflows(unittest.TestCase):
     def test_the_rebuild_runs_when_the_record_changes_on_main_and_may_write_nothing(self):
         body = text("publish.yml")
         # It runs when the record changes on main, and when an entry of the corrections log written by hand is merged:
-        # a correction is on the site only once the site is built again. Nothing else starts it but the owner, by hand.
-        self.assertIn('  push:\n    branches: [main]\n    paths:\n      - "published/site.toml"\n      - "published/entries/**"\n  workflow_dispatch:\n', body)
+        # a correction is on the site only once the site is built again. Since December 9, 2026 it runs too when a
+        # merge changes what the site is built from. Nothing else starts it but the owner, by hand.
+        self.assertIn('  push:\n    branches: [main]\n    paths:\n      - "published/site.toml"\n      - "published/entries/**"\n'
+                      '      - "sazips/**"\n      - "design/logo/**"\n      - "requirements-site.txt"\n      - ".github/workflows/publish.yml"\n'
+                      '  workflow_dispatch:\n', body)
         self.assertNotIn(": write", body)
         self.assertIn('day="$(python3 -m sazips.published snapshot)"', body)
         self.assertIn('--bucket "$BUCKET" --day "$day" --all', body)
+
+    def test_a_merge_that_changes_what_the_site_is_built_from_rebuilds_it(self):
+        """The owner's choice of December 9, 2026. Until then a fix to a page reached the site only with the next month."""
+        body = text("publish.yml")
+        on = body.split("\non:\n")[1].split("\npermissions:")[0]
+        self.assertEqual(re.findall(r"(?m)^  (\w+):", on), ["push", "workflow_dispatch"])        # a merge or the owner, and never a pull request
+        self.assertIn("    branches: [main]\n", on)
+        paths = re.findall(r'(?m)^      - "([^"]+)"$', on)
+        covered = lambda path: any(path == each or (each.endswith("/**") and str(path).startswith(each[:-2])) for each in paths)
+        # Everything in the repository that a build reads: the builder's own folder, with the strings and the maps,
+        # the marks, the published record with its notes' entries, and what is installed to build with.
+        package = Path(site.__file__).parent.parent
+        for read in (package / "sentences.py", package / "strings" / "en.toml", package / "strings" / "es.toml", Path(site.__file__),
+                     package / "site" / "static" / "site.css", package / "site" / "data" / "zip_shapes.json", site.LOGO / "share.png",
+                     site.ENTRIES / "2026-12-09-a-few-words.toml", REPO / "published" / "site.toml", REPO / "requirements-site.txt"):
+            with self.subTest(read=read):
+                self.assertTrue(covered(read.relative_to(REPO).as_posix()), read)
+        # The typefaces are named in the job itself, so a change to it rebuilds too.
+        self.assertIn("FONTS: >-\n", body)
+        self.assertTrue(covered(".github/workflows/publish.yml"))
+        # What changes no page starts nothing: the spec, the tests, the mockups, the watch, the other jobs.
+        for unread in ("docs/spec.md", "README.md", "CLAUDE.md", "tests/test_site.py", "design/mockups/AlmanacFront.dc.html", "design/screens/front.png",
+                       "watch/watch.py", "scripts/upload_site.sh", ".github/workflows/tests.yml"):
+            with self.subTest(unread=unread):
+                self.assertFalse(covered(unread), unread)
+
+    def test_rebuilds_do_not_pile_up_and_none_is_cut_short(self):
+        """Merges close together: the run under way finishes, and of those that wait GitHub keeps the newest. A run cut
+        short between its two uploads would leave one site new and the other old."""
+        self.assertIn("\nconcurrency:\n  group: publish\n  cancel-in-progress: false\n", text("publish.yml"))
 
 
 # The account's projects are kept in a file, as Cloudflare's tool lists them: making one shows in the next list.

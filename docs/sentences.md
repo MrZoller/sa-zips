@@ -1025,13 +1025,13 @@ the pull of December 7, 2026: Types of offense, police reports and patrol areas.
 
 **Two or more verdicts are not what was published.** `corrections.city.verdicts`
 
-> {count} verdicts changed
+> {count} readings changed
 
-the pull of December 7, 2026: Two verdicts changed
+the pull of December 7, 2026: Two readings changed
 
 **One verdict is not what was published.** `corrections.city.verdicts_one`
 
-> One verdict changed
+> One reading changed
 
 Not needed yet.
 

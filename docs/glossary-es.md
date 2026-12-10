@@ -321,7 +321,7 @@ Calls are feminine, so a sentence about them says "demasiado pocas": "Las llamad
 | Chosen | lectura | "reading" | Dos lecturas cambiaron | "Two readings changed" |
 | Not chosen | veredicto | "verdict" | Dos veredictos cambiaron | "Two verdicts changed" |
 
-"Lectura" is the word you chose for what the rule found. The English log says "verdict", and "veredicto" would follow it. The front page says a flag is "no un veredicto", so a log that counts "veredictos" would say the opposite.
+"Lectura" is the word you chose for what the rule found. The English log said "verdict" when you chose, and "veredicto" would have followed it. The front page says a flag is "no un veredicto", so a log that counts "veredictos" would say the opposite. Since December 9, 2026 the English log says "reading" too.
 
 ### 33. land outside any city, as changed with the brief's sentences (chosen 2026-12-05)
 

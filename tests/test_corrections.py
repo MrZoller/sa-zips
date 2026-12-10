@@ -166,7 +166,7 @@ class ANoteFromTheComparison(test_compare.Pulls):
         said = {key: line.text for key, line in sentences.correction(WORDS, self.entry).items()}
         self.assertEqual(said["headline"], "2 published figures changed")
         self.assertEqual(said["text"], "The December pull differs from 2 figures published here, for August and September.")
-        self.assertEqual(said["verdicts"], f"{sentences.capital(WORDS.count(len(self.entry.verdicts)))} verdicts changed")
+        self.assertEqual(said["verdicts"], f"{sentences.capital(WORDS.count(len(self.entry.verdicts)))} readings changed")
         self.assertEqual(said["data"], f"All {self.entry.total} changes, as a data file")
         names = WORDS.raw("ui.corrections.entry.tables")
         listed = WORDS.listed([names[name.removesuffix(".csv").replace("-", "_")] for name, _ in self.entry.others])
@@ -249,7 +249,7 @@ class TheFirstRealEntry(unittest.TestCase):
     def test_what_the_log_says_of_it_in_each_language(self):
         for language, lines in (("en", ["82 published figures changed",
                                         "The December pull differs from 82 figures published here, in 24 months from April 2023 to October 2026.",
-                                        "Types of offense, police reports and patrol areas.", "Two verdicts changed", "All 436 changes, as a data file"]),
+                                        "Types of offense, police reports and patrol areas.", "Two readings changed", "All 436 changes, as a data file"]),
                                 ("es", ["82 cifras publicadas cambiaron",
                                         "La descarga de diciembre difiere de 82 cifras publicadas aquí, en 24 meses de abril de 2023 a octubre de 2026.",
                                         "Tipos de delito, reportes policiales y zonas de patrullaje.", "Dos lecturas cambiaron", "Los 436 cambios, como archivo de datos"])):
@@ -331,7 +331,7 @@ class WhatAnEntrySays(unittest.TestCase):
     def test_one_verdict_is_said_as_one_and_each_reading_carries_its_mark(self):
         moved = [verdict("2026-09", corrections.CALLED, "78217", "", True, ("low", 2301, 2400, 2900), ("below", 2352, 2400, 2900))]
         said, e = self.said(tables={"calls.csv": (1, ["2026-09"])}, verdicts=moved)
-        self.assertEqual(said["verdicts"], "One verdict changed")
+        self.assertEqual(said["verdicts"], "One reading changed")
         drawn = log([e])["log"][0]["entries"][0]["verdicts"][0]
         self.assertEqual((drawn["who"], drawn["what"]), ("78217", "Police calls, September 2026"))
         self.assertEqual(drawn["sides"], [
@@ -400,7 +400,7 @@ class WhatAnEntrySays(unittest.TestCase):
             "text_one": "The {pull} pull differs from 1 figure published here, for {months}.",
             "text_span": "The {pull} pull differs from {count} figures published here, in {n} months from {first} to {last}.",
             "text_none": "The {pull} pull matches every figure published here.", "others": "{tables}.",
-            "verdicts": "{count} verdicts changed", "verdicts_one": "One verdict changed", "verdict": "{measure}, {month}",
+            "verdicts": "{count} readings changed", "verdicts_one": "One reading changed", "verdict": "{measure}, {month}",
             "data": "All {count} changes, as a data file", "data_one": "The 1 change, as a data file"})
         self.assertEqual(WORDS.raw("ui.corrections.entry"), {
             "offenses": "Monthly counts of offenses reported", "calls": "Monthly counts of calls", "others": "Other counts", "city": "The city",
