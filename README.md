@@ -2,11 +2,11 @@
 
 SA Zips turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal, and every claim has a receipt one tap behind it.
 
-**Status, December 8, 2026: built, and not yet launched.** Every page of the first version is built, in English and in Spanish, for 34 monthly editions, February 2024 through November 2026: the citywide front page, a brief with its map for each of 61 zips, a receipt behind every flag, the list of every zip, the methods, questions and About pages, and the corrections log. A daily watch on the city's files is running, and the monthly job proposed its first real month, November 2026, on December 7. Each build is uploaded as a preview: sazips.com does not serve the site yet. What is left is the launch and a few decisions of the owner's, which the [spec](docs/spec.md#the-road-to-version-1) lists.
+**Status: launched.** [sazips.com](https://sazips.com) serves the site in English and [es.sazips.com](https://es.sazips.com) in Spanish. The first version covers 34 monthly editions, February 2024 through November 2026: the citywide front page, a brief with its map for each of 61 zips, a receipt behind every flag, the list of every zip, the methods, questions and About pages, and the corrections log. A daily watch on the city's files is running. Each new month is proposed in a pull request by the monthly job, and merging it rebuilds and publishes both sites. What comes after the launch is in the [spec](docs/spec.md#the-road-to-version-1).
 
 ![The front page, a zip brief and a receipt](design/screens/overview.png)
 
-## What the site will do
+## What the site does
 
 - **Front page.** One sentence on the month, such as "48 of 51 zip codes had a normal October. Three didn't."
 - **A brief for every zip.** Reported crime, police calls, wait times and how calls end, each compared with the zip's own past year.
@@ -87,7 +87,7 @@ It asks the city's query service to add up the tables, which takes about 13 minu
 
 With `--bucket`, the snapshot is kept in the project's storage bucket: the day's snapshot is fetched if the bucket holds it, and today's is pulled and stored if it does not. A stored snapshot is never changed. That needs the bucket's key in the environment, so it is for the job on GitHub. That job, [`build-site.yml`](.github/workflows/build-site.yml), is started by hand: it builds every edition and uploads the site to Cloudflare as a preview. It cannot publish.
 
-Every evening a second job, [`edition.yml`](.github/workflows/edition.yml), reads the watch's record. Once both of the city's files hold a whole month the site does not have, it pulls and stores a snapshot, compares it with the one the site is built from, builds every edition, works the newest one's flags out again straight from the city's service ([`sazips/recheck.py`](sazips/recheck.py)), uploads a preview and opens a pull request for the owner. [`published/site.toml`](published/site.toml) names the pull the site is built from, and merging a change to it rebuilds the site ([`publish.yml`](.github/workflows/publish.yml)). So does merging a change to what the site is built from: the code, the strings, the maps or the marks. Until launch that rebuild goes to a preview address.
+Every evening a second job, [`edition.yml`](.github/workflows/edition.yml), reads the watch's record. Once both of the city's files hold a whole month the site does not have, it pulls and stores a snapshot, compares it with the one the site is built from, builds every edition, works the newest one's flags out again straight from the city's service ([`sazips/recheck.py`](sazips/recheck.py)), uploads a preview and opens a pull request for the owner. [`published/site.toml`](published/site.toml) names the pull the site is built from, and merging a change to it rebuilds the site ([`publish.yml`](.github/workflows/publish.yml)). So does merging a change to what the site is built from: the code, the strings, the maps or the marks. That rebuild publishes: it is the one job that uploads to the addresses sazips.com and es.sazips.com serve, and only from `main`.
 
 `python -m sazips.recheck data/snapshots/2026-12-08` works an edition's flags out again straight from the city's service, one zip at a time, and says whether each reading holds. The monthly job runs it before it proposes a month.
 
@@ -137,8 +137,8 @@ python scripts/flag_fixes.py
 
 The phases are set out in the [spec](docs/spec.md#phases). In short:
 
-1. The launch: sazips.com and es.sazips.com serve the site, and this repository becomes public, so that anyone can rerun the numbers.
-2. The site runs quietly through two of the city's monthly refreshes, to see whether its flags hold when the city revises its files, before it is shared widely. The first was in December 2026, and the second is due in January 2027.
+1. The site runs quietly through two of the city's monthly refreshes, to see whether its flags hold when the city revises its files, before it is shared widely. The first was in December 2026, and the second is due in January 2027.
+2. Seven kinds of call go by the city's own label until SAPD confirms what a short form in each means. The spec lists them under "Plain names".
 3. Later versions, which the spec lists.
 
 ## About

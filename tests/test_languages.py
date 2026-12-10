@@ -633,6 +633,41 @@ def shares(columns: str) -> list:
     return [float(share) for share in found]
 
 
+class TheNamesTheCityHasNotConfirmed(unittest.TestCase):
+    """From launch a kind of call whose plain name reads a short form SAPD has not confirmed goes by the city's own
+    name, in both languages (`sentences.UNCONFIRMED`; the spec, "The launch does not wait for the answer"). So no page,
+    no copy as text and no data file of either site says one of those names, in any form it has on file."""
+
+    def on_file(self, language: str) -> set:
+        names = sentences.Words.load(language).raw("names.calls")
+        return {form.replace("{count} ", "").lower() for city in sentences.UNCONFIRMED
+                for form in (names[city]["label"], names[city].get("said", ""), *names[city].get("counted", {}).values()) if form}
+
+    def test_there_are_names_to_look_for(self):
+        # Seven labels, one said another way in a sentence, and two with a form for a count of one and of many.
+        self.assertEqual(len(self.on_file("en")), 7 + 1 + 2 * 2)
+        self.assertEqual(len(self.on_file("es")), 7 + 1)
+        self.assertIn("major crash involving an officer", self.on_file("en"))
+        self.assertIn("choque vehicular grave con un oficial involucrado", self.on_file("es"))
+
+    def test_no_page_copy_or_data_file_says_one(self):
+        for language in ("en", "es"):
+            forms = self.on_file(language) | self.on_file("en")        # and no Spanish page falls back to the English name
+            files = {at: html.unescape(text).lower() for at, text in SITES[language].items() if at.endswith((".html", ".txt", ".json"))}
+            self.assertGreater(len(files), 30)
+            for at, text in files.items():
+                for form in forms:
+                    self.assertNotIn(form, text, (language, at, form))
+
+    def test_the_methods_page_lists_only_the_names_in_use(self):
+        for language, show in (("en", "Show all 142 kinds"), ("es", "142")):
+            page = SITES[language]["methods/index.html"]
+            self.assertIn(show, page)
+            self.assertNotIn("149", page)
+            for city in sentences.UNCONFIRMED:
+                self.assertNotIn(f">{city}<", page, (language, city))       # no row sets a city's label beside itself
+
+
 class NothingRunsPastItsBoxOnANarrowPhone(unittest.TestCase):
     """Every page of the November 2026 edition was opened in a browser in both languages, from 320 to 390 px wide, with its long
     lists folded and opened, and each run of words was measured against the box it sits in and against the page's column (the spec,

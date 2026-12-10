@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Upload a built site to one of the project's Cloudflare Pages projects, as a preview.
+# Upload a built site to one of the project's Cloudflare Pages projects: as a preview, or to publish it.
 #
 #   scripts/upload_site.sh <built site> <name>     upload it under <name>: its address is <name>.<the project's own address>
+#   scripts/upload_site.sh --publish <built site>  publish it: upload it to the branch the project's own address serves,
+#                                                  which is what the site's domain shows. Only GitHub's run on that
+#                                                  branch may, so only what is merged is published
 #   scripts/upload_site.sh --host                  say where the project's previews are served, as in sazips.pages.dev,
 #                                                  and nothing else. It makes the project first if the account has none
 #   scripts/upload_site.sh --check                 only ask Cloudflare whether it accepts the upload token, and say
@@ -10,9 +13,13 @@
 # Each language is a site of its own, in a Pages project of its own. PROJECT names the project: sazips, the English
 # site's, unless it is set. The Spanish site's is sazips-es.
 #
-# A Pages project serves one branch at the project's own address, which is where the site's domain will point, and
-# gives an upload under any other name a preview address. This script refuses that one branch. Publishing is
-# not built, and when it is it will be a step of its own that says so.
+# A Pages project serves one branch at the project's own address, which is where the site's domain points, and
+# gives an upload under any other name a preview address. A preview may not take that branch's name. Publishing is
+# a step of its own that says so, --publish, and since launch the rebuild that follows a merge is the one job that
+# takes it (.github/workflows/publish.yml): a test holds every other job to previews.
+#
+# A preview carries a header that asks search engines not to list it. A published site does not, at its own domain:
+# only the project's own address at the host, which serves the same pages, is kept out of their lists.
 #
 # A preview's address is its name and the project's own address, so it is known before anything is uploaded: a job
 # asks for it with --host and tells each site's build where the other will be. After an upload this script reads
@@ -90,17 +97,35 @@ if [ "${1:-}" = "--host" ]; then
   exit 0
 fi
 
+publish=""
+if [ "${1:-}" = "--publish" ]; then
+  publish=1
+  shift
+fi
 site="${1:?the built site folder}"
-name="${2:?the name to upload it under}"
 notes="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
 
-if [ "$name" = "$SERVED" ]; then
-  echo "refused: \"$SERVED\" is the branch the site's own address serves. This script uploads previews only." >&2
-  exit 2
-fi
-if ! [[ "$name" =~ ^[a-z0-9]([a-z0-9-]{0,26}[a-z0-9])?$ ]]; then
-  echo "refused: \"$name\" cannot name a preview. Use lower-case letters, digits and hyphens, 28 characters at most." >&2
-  exit 2
+if [ -n "$publish" ]; then
+  # Only what is merged is published: this is the rebuild's step, run by GitHub on the branch a merge changes.
+  if [ $# -ne 1 ]; then
+    echo "refused: --publish takes the built site and nothing else. A published site has no name of its own." >&2
+    exit 2
+  fi
+  if [ -z "${GITHUB_ACTIONS:-}" ] || [ "${GITHUB_REF:-}" != "refs/heads/$SERVED" ]; then
+    echo "refused: a site is published only by GitHub's run on \"$SERVED\", so that nothing is published that is not merged." >&2
+    exit 2
+  fi
+  name="$SERVED"
+else
+  name="${2:?the name to upload it under}"
+  if [ "$name" = "$SERVED" ]; then
+    echo "refused: \"$SERVED\" is the branch the site's own address serves. A preview cannot take its name: publishing is --publish." >&2
+    exit 2
+  fi
+  if ! [[ "$name" =~ ^[a-z0-9]([a-z0-9-]{0,26}[a-z0-9])?$ ]]; then
+    echo "refused: \"$name\" cannot name a preview. Use lower-case letters, digits and hyphens, 28 characters at most." >&2
+    exit 2
+  fi
 fi
 if [ ! -f "$site/index.html" ]; then
   echo "refused: $site holds no index.html, so it is not a built site." >&2
@@ -111,12 +136,19 @@ if [ ! -f "$site/404.html" ]; then
   exit 2
 fi
 
-# The site is not launched: ask search engines to leave a preview alone.
-printf '/*\n  X-Robots-Tag: noindex\n' > "$site/_headers"
+if [ -n "$publish" ]; then
+  # The published site may be listed by search engines at its own domain. The project's own address at the host
+  # serves the same pages, and so does each upload's own address: those two are kept out, so a page is listed once.
+  printf 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n' > "$site/_headers"
+else
+  # A preview is not the site: ask search engines to leave it alone.
+  printf '/*\n  X-Robots-Tag: noindex\n' > "$site/_headers"
+fi
 
 projects="$(npx --yes "$WRANGLER" pages project list --json)"
 host="$(host_or_make "$projects")"
 expected="https://$name.$host"
+if [ -n "$publish" ]; then expected="https://$host"; fi
 
 npx --yes "$WRANGLER" pages deploy "$site" --project-name "$PROJECT" --branch "$name" | tee "$notes/uploaded-$PROJECT.txt"
 
@@ -126,11 +158,21 @@ if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   {
     echo "- $(find "$site" -type f | wc -l) files in the site. Cloudflare's free plan allows 20,000."
     echo
-    echo "The preview, under the name \`$name\` in the project \`$PROJECT\`. Anyone with the address can open it:"
+    if [ -n "$publish" ]; then
+      echo "Published to the project \`$PROJECT\`. It is served at $expected and at the domain that points to the project. This upload's own address:"
+    else
+      echo "The preview, under the name \`$name\` in the project \`$PROJECT\`. Anyone with the address can open it:"
+    fi
     echo
     sed 's/^/- /' "$notes/addresses-$PROJECT.txt"
     echo
   } >> "$GITHUB_STEP_SUMMARY"
+fi
+
+# A published site is at the project's own address, which no upload moves: there is nothing to compare.
+if [ -n "$publish" ]; then
+  say "Published the project \"$PROJECT\": it is served at $expected and at the domain that points to the project."
+  exit 0
 fi
 
 # The other site's pages were told this preview would be at its name and the project's own address. If Cloudflare's

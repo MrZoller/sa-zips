@@ -27,6 +27,15 @@ from .edition import Edition
 STRINGS = Path(__file__).parent / "strings"
 CALLOUTS = 3                       # a page calls out at most three things
 FOLD = 8                           # rows of a long list a phone shows before "Show all": room, so a fold and never a cut
+
+# Seven of the plain names for kinds of call read a short form in the city's label that SAPD has not confirmed:
+# "Officer" in two, "Res", "EMS", "Child Protect Serv", "AOA" and "Prim". From launch they are out of use, by the
+# owner's choice of December 8, 2026: the site shows the city's own name for each, in every language, as it does for a
+# kind it has no name for. Each name stays in the strings files, English and Spanish, and comes back by a pull
+# request of its own when the city confirms it: take it off this list. Never add a reading the city has not
+# confirmed (docs/spec.md, "Plain names" and "The launch does not wait for the answer").
+UNCONFIRMED = frozenset({"AOA INSPECTION", "Accident Major Officer", "Accident Minor Officer", "Disturbance Child Protect Serv",
+                         "Holdup Alarm Res In Progress", "INSPECTION PRIM GATE", "Officer EMS In Trouble in Pro"})
 EXACT = Fraction(15, 1000)         # a share within 1.5 points of a plain fraction is said without "about"
 OUTSIDE = (rules.ABOVE, rules.BELOW, rules.HIGH, rules.LOW)
 
@@ -150,9 +159,15 @@ class Words:
         form = "_".join(word for word in ("feminine", "plural") if offense.get(word)) or "one"
         return self.raw("receipt.types.named")[form].format(said=offense["said"])
 
+    def calls(self) -> dict:
+        """The plain names for kinds of call that the site uses, by the city's name for each: every one on file but
+        those whose reading the city has not confirmed (`UNCONFIRMED`)."""
+        return {city_name: named for city_name, named in self.raw("names.calls").items() if city_name not in UNCONFIRMED}
+
     def call(self, city_name: str) -> dict:
-        """The site's plain name for one of the city's kinds of call, as a label and inside a sentence."""
-        named = self.raw("names.calls").get(city_name)
+        """The site's plain name for one of the city's kinds of call, as a label and inside a sentence. A kind the
+        site has no name in use for keeps the city's own."""
+        named = self.calls().get(city_name)
         if named is None:
             return {"label": city_name, "said": city_name}
         plain = {"label": named["label"], "said": named.get("said", named["label"][0].lower() + named["label"][1:])}

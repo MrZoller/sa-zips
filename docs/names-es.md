@@ -6,6 +6,8 @@
 
 "Read back" is Google's English for the Spanish, word for word as it gave it. This page is written by `python -m sazips.names` from `sazips/strings/es.toml`, `sazips/strings/en.toml` and `sazips/strings/readback.json`. To change a name, change the first and run that.
 
+**Out of use: 7 kinds of call.** The English name of each reads a short form in the city's label that SAPD has not confirmed. Since launch the site shows the city's own name for these, in both languages, and the names below stay on file until the city answers: AOA INSPECTION, Accident Major Officer, Accident Minor Officer, Disturbance Child Protect Serv, Holdup Alarm Res In Progress, INSPECTION PRIM GATE, Officer EMS In Trouble in Pro.
+
 ## Types of offense
 
 | English | Spanish | Read back | In a sentence | Read back |

@@ -695,8 +695,11 @@ def render(language: str = "en") -> str:
     out += ["", f"- Fixed text: {len(fixed)} labels, headings and footer lines that do not change with the figures. They are under `ui` in the strings file."]
     named = words.raw("names.offenses")
     out += ["- Plain names for the city's offense groups, so far: " + "; ".join(f"{v['label']} for {k}" for k, v in named.items()) + "."]
-    called = words.raw("names.calls")
+    called = words.calls()
     out += [f"- Plain names for {len(called)} of the city's kinds of call, so far: " + "; ".join(f"{v['label']} for {k}" for k, v in called.items()) + "."]
+    waiting = {city: name for city, name in words.raw("names.calls").items() if city in sentences.UNCONFIRMED}
+    out += [f"- On file and out of use, {len(waiting)} names whose reading SAPD has not confirmed. The site shows the city's own name for each: "
+            + "; ".join(f"{k}, not {v['label']}" for k, v in waiting.items()) + "."]
     out += [f"- Numbers as words: {', '.join(words.raw('numbers.words'))}.", f"- Months: {', '.join(words.raw('months.names'))}.",
             f"- Hours: {', '.join(words.raw('hours.names'))}.", ""]
     return "\n".join(out)

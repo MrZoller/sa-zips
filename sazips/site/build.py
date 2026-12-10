@@ -66,7 +66,9 @@ CALLS_DATASET = "https://data.sanantonio.gov/dataset/sapd-calls-for-service"
 OPEN_DATA = "https://data.sanantonio.gov/"
 LICENSE = "CC BY"     # the city's license for both files, as every page's source line says: a data file gives it by itself too
 CONTACT = "contact@sazips.com"      # the project's address: the only one on the site, and never a person's own
-CODE = None        # where the code can be read. The repository is private, so the methods page has no link to it yet
+# Where the code can be read. Set with the launch, by the owner's choice of December 8, 2026: the repository is public
+# from that day, and the About page says so. Until then this was None and no page linked it.
+CODE = "https://github.com/MrZoller/sa-zips"
 TOGETHER = 25      # on a methods example, two marks closer than this share of the bar are labelled together
 # Room for an example's labels, in percent of the narrowest bar: half the width of a month's label ("Sep 12.9"), and where
 # the usual range's label may be centred when the flag line's label is at the start. An example said to two decimals has
@@ -1014,7 +1016,7 @@ def methods_context(tables: brief_module.Tables, month: str, pulled: str, words:
     # Each table of names is in the order of the site's own words, so a reader can look one up. It folds after eight rows.
     names = lambda table: [{"says": table[city]["label"], "city": city, "more": place >= sentences.FOLD}
                            for place, city in enumerate(sorted(table, key=lambda city: (table[city]["label"].lower(), city)))]
-    offense_names, call_names = words.raw("names.offenses"), words.raw("names.calls")
+    offense_names, call_names = words.raw("names.offenses"), words.calls()        # only the names in use: sentences.UNCONFIRMED
     judged = page["judged"]
     return {
         "lang": words.language, "title": page["title"], "root": root, "home": root, "ui": ui, "page": page, "postmark": plain_postmark(logo),

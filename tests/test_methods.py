@@ -5,6 +5,7 @@ compares the built page with that mockup pixel by pixel; that needs a browser, s
 """
 
 import contextlib
+import html
 import io
 import re
 import unittest
@@ -213,7 +214,8 @@ class ThePage(unittest.TestCase):
         context, html = page(flagged=None)
         self.assertEqual(([shown["zip"] for shown in context["judged"]["examples"]], context["judged"]["examples_heading"]), (["78227"], "One example from October"))
         self.assertEqual((html.count('<figure class="example">'), context["check"]),
-                         (1, [{"href": "../2026-10/zips", "label": "See all 51 zips"}, {"href": "../corrections", "label": "Corrections log"}]))
+                         (1, [{"href": "../2026-10/zips", "label": "See all 51 zips"}, {"href": build.CODE, "label": "The code"},
+                              {"href": "../corrections", "label": "Corrections log"}]))
         self.assertEqual(context["check"][0]["label"], WORDS.raw("ui.front.box_all_link").format(judged=51))
         context, html = page(one_month=None)
         self.assertEqual(([shown["zip"] for shown in context["judged"]["examples"]], context["judged"]["examples_heading"]), (["78216"], "One example from October"))
@@ -264,9 +266,9 @@ class ThePage(unittest.TestCase):
 
     def test_every_name_is_listed_in_the_sites_own_order_and_folds_after_eight(self):
         offenses, calls = PAGE["names"]["offenses"], PAGE["names"]["calls"]
-        self.assertEqual((len(offenses), len(calls), PAGE["names"]["offenses_show"], PAGE["names"]["calls_show"]), (24, 149, "Show all 24 types", "Show all 149 kinds"))
+        self.assertEqual((len(offenses), len(calls), PAGE["names"]["offenses_show"], PAGE["names"]["calls_show"]), (24, 142, "Show all 24 types", "Show all 142 kinds"))
         self.assertEqual([row["says"] for row in offenses[:3]], ["Animal cruelty", "Arson", "Assault"])
-        self.assertEqual((calls[0], calls[2]["says"]), ({"says": "911 hang-up", "city": "911 Hang Up", "more": False}, "Air operations area inspection"))
+        self.assertEqual((calls[0], calls[2]["says"]), ({"says": "911 hang-up", "city": "911 Hang Up", "more": False}, "Alarm"))
         for rows in (offenses, calls):
             self.assertEqual([row["more"] for row in rows], [False] * 8 + [True] * (len(rows) - 8))
             self.assertEqual([row["says"].lower() for row in rows], sorted(row["says"].lower() for row in rows))
@@ -275,9 +277,9 @@ class ThePage(unittest.TestCase):
         page = build.render_methods(PAGE)
         self.assertNotRegex(page, r"\{\{|\}\}|\{%|None|Undefined")
         self.assertEqual((page.count("<h1"), page.count('<section class="section"')), (1, 9))
-        self.assertEqual(len(re.findall(r'<div class="row more">', page)), (24 - 8) + (149 - 8))
-        # Nothing is loaded from a third party: the only addresses off the site are links to the city.
-        self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!data\.sanantonio\.gov)')
+        self.assertEqual(len(re.findall(r'<div class="row more">', page)), (24 - 8) + (142 - 8))
+        # Nothing is loaded from a third party: the only addresses off the site are links to the city and, since launch, to the code.
+        self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!data\.sanantonio\.gov|github\.com/MrZoller/sa-zips")')
         self.assertNotRegex(page, r'src="(https?:)?//')
 
     def test_the_page_is_dated_like_every_other(self):
@@ -287,15 +289,34 @@ class ThePage(unittest.TestCase):
         self.assertLess(page.index("How current this is"), page.index("Records through October 31, 2026"))
         self.assertLess(page.index("Records through October 31, 2026"), page.index(PAGE["page"]["foot"]["source"]))
 
-    def test_the_code_is_not_linked_while_the_repository_is_private(self):
-        self.assertIsNone(build.CODE)
-        self.assertEqual([link["label"] for link in PAGE["check"]], ["See a receipt", "Corrections log"])
-        self.assertNotIn("github.com", build.render_methods(PAGE))
+    def test_the_mockup_shows_the_names_the_page_shows_before_its_fold(self):
+        """The mockup's two tables of names are the page's first eight rows, and its "Show all" lines give the page's counts:
+        142 kinds of call since launch, when the seven names the city has not confirmed went out of use."""
+        mockup = (Path(__file__).parent.parent / "design" / "mockups" / "AlmanacMethods.dc.html").read_text()
+        row = re.compile(r'<span style="font-size: 18px; line-height: 1\.3">([^<]+)</span><span style="[^"]*">([^<]+)</span></div>')
+        for heading, rows, show in (("Offenses", PAGE["names"]["offenses"], PAGE["names"]["offenses_show"]), ("Calls", PAGE["names"]["calls"], PAGE["names"]["calls_show"])):
+            table = mockup[mockup.index(f">{heading}</h3>"):]
+            table = table[:table.index("</button>")]
+            self.assertEqual([(html.unescape(says), html.unescape(city)) for says, city in row.findall(table)], [(each["says"], each["city"]) for each in rows[:8]], heading)
+            self.assertTrue(table.endswith(f">{show}"), (heading, table[-40:]))
+        check = mockup[mockup.index('<section id="check"'):]
+        self.assertEqual(re.findall(r'<a href="[^"]*" style="display: flex; align-items: center; min-height: 44px">([^<]+)</a>', check[:check.index("</section>")]),
+                         [link["label"] for link in PAGE["check"]])
+        self.assertIn(f'<a href="{build.CODE}" style="display: flex; align-items: center; min-height: 44px">The code</a>', check)
+
+    def test_the_code_is_linked_since_launch_and_not_without_an_address(self):
+        self.assertEqual(build.CODE, "https://github.com/MrZoller/sa-zips")
+        self.assertEqual([link["label"] for link in PAGE["check"]], ["See a receipt", "The code", "Corrections log"])
+        self.assertEqual(build.render_methods(PAGE).count('<a href="https://github.com/MrZoller/sa-zips">The code</a>'), 1)
+        with mock.patch.object(build, "CODE", None):        # as it was until launch, while the repository was private
+            page = build.methods_context(TABLES, MONTH, PULLED, WORDS)
+        self.assertEqual([link["label"] for link in page["check"]], ["See a receipt", "Corrections log"])
+        self.assertNotIn("github.com", build.render_methods(page))
 
     def test_one_address_turns_the_link_to_the_code_on_everywhere(self):
         """The About page says the rules and the code are public. The owner chose on December 8, 2026 to make the repository
-        public at launch. Until then the link stays off: a link to a private repository opens GitHub's not-found page. The launch
-        sets `build.CODE` and nothing else: this page and the About page, in each language, and their copies as text go by it."""
+        public at launch. Until then the link stayed off: a link to a private repository opens GitHub's not-found page. The launch
+        set `build.CODE` and nothing else: this page and the About page, in each language, and their copies as text go by it."""
         address = "https://github.com/MrZoller/sa-zips"
         for language, label in (("en", "The code"), ("es", "El código")):
             words = sentences.Words.load(language)

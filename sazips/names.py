@@ -22,6 +22,8 @@ import sys
 import tomllib
 from pathlib import Path
 
+from .sentences import UNCONFIRMED
+
 STRINGS = Path(__file__).parent / "strings"
 SPANISH, ENGLISH, READINGS = STRINGS / "es.toml", STRINGS / "en.toml", STRINGS / "readback.json"
 UNREAD = "not read yet"
@@ -129,6 +131,12 @@ def page(spanish: dict, english: dict, read: dict) -> str:
               "texts here has been read back into English.", ""]
     lines += ["\"Read back\" is Google's English for the Spanish, word for word as it gave it. This page is written by `python -m sazips.names` from "
               "`sazips/strings/es.toml`, `sazips/strings/en.toml` and `sazips/strings/readback.json`. To change a name, change the first and run that.", ""]
+
+    waiting = [city for city in names["calls"] if city in UNCONFIRMED]
+    if waiting:     # on file, and not on the site: the reading of a short form in each is not confirmed
+        lines += [f"**Out of use: {len(waiting)} kinds of call.** The English name of each reads a short form in the city's label that SAPD has not "
+                  "confirmed. Since launch the site shows the city's own name for these, in both languages, and the names below stay on file until "
+                  "the city answers: " + ", ".join(waiting) + ".", ""]
 
     lines += ["## Types of offense", "", "| English | Spanish | Read back | In a sentence | Read back |", "| --- | --- | --- | --- | --- |"]
     for city, name in names["offenses"].items():
