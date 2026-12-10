@@ -16,10 +16,12 @@ name: Rebuild the site from the published pull
 # site only with the next month. Merges close together do not pile up: one
 # run finishes, and of those that wait only the newest is kept.
 #
-# Until launch each upload is a preview, under the name "staging" in its
-# site's project, and not the address sazips.com or es.sazips.com will serve:
-# the site is not finished. Launch changes that, in a pull request of its
-# own. See docs/spec.md, "The month's edition".
+# Since launch this job publishes: each site is uploaded to the branch its
+# project's own address serves, which is what sazips.com and es.sazips.com
+# show, and each site's pages are told the other's address. It is the one
+# job that may, and only on main, so nothing is published that the owner has
+# not merged. Until launch each upload was a preview, under the name
+# "staging". See docs/spec.md, "The month's edition" and "The launch".
 
 on:
   push:
@@ -51,6 +53,10 @@ env:
   # Each language is a site of its own, in a Cloudflare Pages project of its own. The English one is the
   # upload script's own, sazips.
   SPANISH_PROJECT: sazips-es
+  # Where each site is served. Each site's pages are told the other's, for the link to the same page in the
+  # other language.
+  ENGLISH_SITE: https://sazips.com
+  SPANISH_SITE: https://es.sazips.com
   # The faces the site serves, at the version every name on a map was measured from.
   FONTS: >-
     @fontsource-variable/fraunces@5.3.0
@@ -63,6 +69,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      # Started by hand on another branch, it would build for half an hour and then be refused the upload.
+      - name: Publish from main only
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::The site is published from main only: what is published is what the owner merged."
+          exit 1
+
       - name: Get the code
         uses: actions/checkout@v7
 
@@ -76,9 +89,9 @@ jobs:
       - name: Fetch the typefaces
         run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/fonts" $FONTS
 
-      # A preview's address is its name and its project's own address at the host, so both are known
-      # before anything is built, and each site's pages are told where the other's will be. This makes
-      # the Spanish site's project the first time it runs.
+      # Before anything is built: Cloudflare is asked for each project's own address at the host, which
+      # shows the token is accepted and that both projects are there. A published site is served at that
+      # address and at the domain that points to the project.
       - name: Ask where each project serves its previews
         id: where
         env:
@@ -108,19 +121,21 @@ jobs:
             echo "### Rebuild the site from the published pull"
             echo
             echo "- published/site.toml names the pull of $day."
+            echo "- The English site is published to $ENGLISH, which $ENGLISH_SITE shows, and the Spanish one to $SPANISH, which $SPANISH_SITE shows."
           } >> "$GITHUB_STEP_SUMMARY"
           .venv/bin/python -u -m sazips.job "$RUNNER_TEMP/snapshots" --bucket "$BUCKET" --day "$day" --all \
             --out "$RUNNER_TEMP/site" --spanish "$RUNNER_TEMP/site-es" \
-            --english-at "https://staging.$ENGLISH" --spanish-at "https://staging.$SPANISH" \
+            --english-at "$ENGLISH_SITE" --spanish-at "$SPANISH_SITE" \
             --fonts "$RUNNER_TEMP/fonts/node_modules/@fontsource-variable" | tee "$RUNNER_TEMP/built.txt"
           grep -E "the bucket|editions built" "$RUNNER_TEMP/built.txt" | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY" || true
 
-      # Not the address a site's domain will serve. The script refuses that one. The Spanish site
-      # goes first, so that the English pages' link to it opens a page from the start.
-      - name: Upload the two sites as previews
+      # Each site goes to the branch its project's own address serves, which is what its domain shows.
+      # The script takes that step only from GitHub's run on main. The Spanish site goes first, so that
+      # the English pages' link to it opens a page from the start.
+      - name: Publish the two sites
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh "$RUNNER_TEMP/site-es" staging
-          scripts/upload_site.sh "$RUNNER_TEMP/site" staging
+          PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh --publish "$RUNNER_TEMP/site-es"
+          scripts/upload_site.sh --publish "$RUNNER_TEMP/site"

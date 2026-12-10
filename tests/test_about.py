@@ -34,10 +34,11 @@ def read(page: str) -> list:
 
 class TheAboutPage(unittest.TestCase):
     def test_every_word_is_the_mockups(self):
-        # But for the link to the code, which the mockup marks as still to come: the page has none until the code can be read.
+        # The link to the code too, since launch: until then the mockup marked it "[link to come]" and the page had none.
         there = read(MOCKUP)
-        self.assertIn("The code [link to come]", there)
-        self.assertEqual(read(PAGE), [words for words in there if words != "The code [link to come]"])
+        self.assertIn("The code", there)
+        self.assertNotIn("link to come", MOCKUP)
+        self.assertEqual(read(PAGE), there)
         self.assertIn("<title>About | SA Zips</title>", PAGE)
 
     def test_the_address_is_the_projects_and_no_other_is_on_the_page(self):
@@ -50,12 +51,12 @@ class TheAboutPage(unittest.TestCase):
     def test_the_maker_is_named_and_no_employer_is(self):
         self.assertIn('<p class="body">SA Zips is made by Chris Zoller, a software developer in San Antonio.</p>', PAGE)
 
-    def test_his_name_is_plain_words_here_and_no_link_leaves_the_site(self):
+    def test_his_name_is_plain_words_here_and_the_one_link_that_leaves_the_site_is_to_the_code(self):
         # Every other page's credit opens this page for his name. Here it has nowhere to go: the project's address is
-        # the one way to reach him, and the page links no other site.
+        # the one way to reach him. The page links one other site, since launch: where the code can be read.
         self.assertIn('<div class="credit">A project by Chris Zoller.</div>', PAGE)
         self.assertEqual(PAGE.count("Chris Zoller"), 2)
-        self.assertEqual(re.findall(r'href="(https?:)?//[^"]*"', PAGE), [])
+        self.assertEqual(re.findall(r'href="((?:https?:)?//[^"]*)"', PAGE), [build.CODE])
 
     def test_it_says_what_the_site_is_and_whose_it_is_not(self):
         for words in ("Not affiliated with the City of San Antonio or the San Antonio Police Department.", "No ads, and nothing for sale.",
@@ -64,13 +65,15 @@ class TheAboutPage(unittest.TestCase):
                       "Open Data SA, CC BY."):
             self.assertIn(words, html.unescape(PAGE))
 
-    def test_the_code_is_linked_only_once_it_can_be_read(self):
-        self.assertIsNone(build.CODE)
-        self.assertIn('<div class="link-row"><a href="../methods">Methods</a></div>', PAGE)
+    def test_the_code_is_linked_since_launch_and_only_where_it_can_be_read(self):
+        # The repository is public from launch, by the owner's choice of December 8, 2026, and the launch set the address.
+        self.assertEqual(build.CODE, "https://github.com/MrZoller/sa-zips")
+        self.assertIn('<div class="link-row"><a href="../methods">Methods</a><a href="https://github.com/MrZoller/sa-zips">The code</a></div>', PAGE)
         from unittest import mock
-        with mock.patch.object(build, "CODE", "https://example.org/sa-zips"):
+        with mock.patch.object(build, "CODE", None):        # with no address there is no link, as before launch
             page = build.render_about(build.about_context(MONTH, PULLED, WORDS))
-        self.assertIn('<a href="../methods">Methods</a><a href="https://example.org/sa-zips">The code</a>', page)
+        self.assertIn('<div class="link-row"><a href="../methods">Methods</a></div>', page)
+        self.assertNotIn("github.com", page)
 
     def test_where_its_links_open(self):
         self.assertIn('<a class="home" href="../">', PAGE)
@@ -142,7 +145,10 @@ class TheCreditOnEveryOtherPage(unittest.TestCase):
     def test_no_page_links_a_site_of_his_own(self):
         for name, page in {**self.pages, "about": PAGE}.items():
             self.assertNotIn("zoller.ai", page, name)
-            for address in re.findall(r'href="(?:https?:)?//([^"/]+)', page):
+            for whole, address in re.findall(r'href="((?:https?:)?//([^"/]+)[^"]*)"', page):
+                if whole == build.CODE:     # the project's code, since launch, on the two pages that say it is public
+                    self.assertIn(name, ("about", "methods"))
+                    continue
                 self.assertIn(address, ("data.sanantonio.gov", "www.sa.gov", "gis.sanantonio.gov", "www.sanantonio.gov", "webapp3.sanantonio.gov"), name)
         self.assertFalse(hasattr(build, "MAKER"))
 

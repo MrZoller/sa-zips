@@ -44,7 +44,7 @@ class TheWorkflows(unittest.TestCase):
                 for package, version in pinned.items():
                     self.assertEqual(render[f"@fontsource-variable/{package}"], f"^{version}")
 
-    def test_the_site_is_uploaded_only_through_the_script_and_only_as_a_preview(self):
+    def test_the_site_is_uploaded_only_through_the_script_and_only_the_rebuild_publishes(self):
         uploads = {}
         for path in sorted(WORKFLOWS.glob("*.yml")):
             body = path.read_text(encoding="utf-8")
@@ -56,13 +56,20 @@ class TheWorkflows(unittest.TestCase):
                     project, told = re.search(r'(PROJECT="\$SPANISH_PROJECT" )?scripts/upload_site\.sh (.*)$', line).groups()
                     uploads[path.name].append((project or "", told.removesuffix(')"') if '="$(' in line else told))
         # Each of the three asks where each project serves its previews, then uploads the Spanish site and the English one, each
-        # to its own project under the same name. The job started by hand has its check too, which makes and uploads nothing.
+        # to its own project. The job started by hand and the proposal upload previews, each under one name. The job started by
+        # hand has its check too, which makes and uploads nothing. Since launch the rebuild that follows a merge publishes.
         spanish, english = 'PROJECT="$SPANISH_PROJECT" ', ""
         where = [(english, "--host"), (spanish, "--host")]
         both = lambda name: [(spanish, f'"$RUNNER_TEMP/site-es" {name}'), (english, f'"$RUNNER_TEMP/site" {name}')]
         self.assertEqual({name: found for name, found in uploads.items() if found},
                          {"build-site.yml": [(english, "--check"), (spanish, "--check"), *where, *both("preview")],
-                          "edition.yml": [*where, *both('"$PREVIEW"')], "publish.yml": [*where, *both("staging")]})
+                          "edition.yml": [*where, *both('"$PREVIEW"')],
+                          "publish.yml": [*where, (spanish, '--publish "$RUNNER_TEMP/site-es"'), (english, '--publish "$RUNNER_TEMP/site"')]})
+        # No other job can publish: the word is in the rebuild alone, and a preview cannot take the published branch's name.
+        for path in sorted(WORKFLOWS.glob("*.yml")):
+            if path.name != "publish.yml":
+                self.assertNotIn("--publish", path.read_text(encoding="utf-8"), path.name)
+                self.assertNotRegex(path.read_text(encoding="utf-8"), r"upload_site\.sh .*\bmain\b", path.name)
         # The one name that is not fixed in the workflow is the proposal's own, which the code makes.
         self.assertIn("PREVIEW: ${{ steps.month.outputs.preview }}", text("edition.yml"))
         self.assertTrue(monthly.preview("2026-11").startswith("edition-"))
@@ -73,12 +80,19 @@ class TheWorkflows(unittest.TestCase):
 
     def test_each_that_builds_builds_both_sites_and_tells_each_where_the_other_will_be(self):
         """A preview's address is its name and its project's own address at the host. Each job asks the host for the two before it
-        builds, and each site's pages are told the other's. The name is the one the site is then uploaded under."""
-        told = {"build-site.yml": "preview", "publish.yml": "staging"}
+        builds, and each site's pages are told the other's. The name is the one the site is then uploaded under. The rebuild
+        publishes, since launch, so it tells each site the other's own address."""
+        told = {"build-site.yml": "preview"}
         for name, preview in told.items():
             body = text(name)
             self.assertIn('--out "$RUNNER_TEMP/site" --spanish "$RUNNER_TEMP/site-es"', body, name)
             self.assertIn(f'--english-at "https://{preview}.$ENGLISH" --spanish-at "https://{preview}.$SPANISH"', body, name)
+        body = text("publish.yml")
+        self.assertIn('--out "$RUNNER_TEMP/site" --spanish "$RUNNER_TEMP/site-es"', body)
+        self.assertIn('--english-at "$ENGLISH_SITE" --spanish-at "$SPANISH_SITE"', body)
+        self.assertEqual((re.findall(r"(?m)^  ENGLISH_SITE: (\S+)$", body), re.findall(r"(?m)^  SPANISH_SITE: (\S+)$", body)),
+                         ([site.SITES["en"]], [site.SITES["es"]]))
+        self.assertNotIn("staging", re.sub(r"(?m)^\s*#.*$", "", body))       # no preview's address is left in what it runs
         # The proposal names its own preview for its month, so it is told the two hosts and makes the two addresses itself.
         body = text("edition.yml")
         self.assertIn('options+=(--spanish "$RUNNER_TEMP/site-es" --english-previews "$ENGLISH" --spanish-previews "$SPANISH")', body)
@@ -89,7 +103,7 @@ class TheWorkflows(unittest.TestCase):
             names = [step.splitlines()[0] for step in steps]
             where = names.index("Ask where each project serves its previews")
             building = next(index for index, step in enumerate(steps) if "-m sazips.job" in step or "-m sazips.monthly" in step)
-            uploading = next(index for index, step in enumerate(steps) if 'scripts/upload_site.sh "$RUNNER_TEMP/site"' in step)
+            uploading = next(index for index, step in enumerate(steps) if re.search(r'scripts/upload_site\.sh (--publish )?"\$RUNNER_TEMP/site"', step))
             self.assertLess(where, building, name)
             self.assertLess(building, uploading, name)
             # What Cloudflare answered reaches the shell through the environment, and each answer is read into a name of its own
@@ -99,7 +113,9 @@ class TheWorkflows(unittest.TestCase):
             self.assertNotIn("steps.where.outputs", re.sub(r"(?m)^          [A-Z]+: \$\{\{ steps\.where\.outputs\.[a-z]+ \}\}$", "", body), name)
             # The Spanish site is uploaded first, so that the English pages' link to it opens a page from the start.
             upload = steps[uploading]
-            self.assertLess(upload.index('PROJECT="$SPANISH_PROJECT" scripts/upload_site.sh "$RUNNER_TEMP/site-es"'), upload.index('          scripts/upload_site.sh "$RUNNER_TEMP/site"'), name)
+            first = re.search(r'PROJECT="\$SPANISH_PROJECT" scripts/upload_site\.sh (--publish )?"\$RUNNER_TEMP/site-es"', upload)
+            second = re.search(r'          scripts/upload_site\.sh (--publish )?"\$RUNNER_TEMP/site"', upload)
+            self.assertLess(first.start(), second.start(), name)
 
     def test_the_tool_that_is_handed_the_upload_token_is_fetched_at_one_exact_version(self):
         script = UPLOAD.read_text()
@@ -169,6 +185,14 @@ class TheWorkflows(unittest.TestCase):
         self.assertNotIn(": write", body)
         self.assertIn('day="$(python3 -m sazips.published snapshot)"', body)
         self.assertIn('--bucket "$BUCKET" --day "$day" --all', body)
+
+    def test_the_rebuild_publishes_from_main_and_stops_at_once_anywhere_else(self):
+        """Since launch. Started by hand on another branch it would build for half an hour and then be refused the upload, so
+        its first step refuses it. The upload script refuses it too: this step only saves the half hour."""
+        steps = text("publish.yml").split("\n      - name: ")[1:]
+        self.assertTrue(steps[0].startswith("Publish from main only\n        if: ${{ github.ref != 'refs/heads/main' }}\n"), steps[0][:120])
+        self.assertIn("exit 1", steps[0])
+        self.assertEqual([step.splitlines()[0] for step in steps][-1], "Publish the two sites")
 
     def test_a_merge_that_changes_what_the_site_is_built_from_rebuilds_it(self):
         """The owner's choice of December 9, 2026. Until then a fix to a page reached the site only with the next month."""
@@ -398,11 +422,81 @@ class TheUploadScript(unittest.TestCase):
             done, _ = self.run_it(*arguments)
             self.assertNotIn("::", done.stdout + done.stderr)
 
-    def test_the_branch_the_sites_own_address_serves_is_refused_and_nothing_is_run(self):
-        done, log = self.run_it(str(self.root / "site"), "main")
+    def test_a_preview_cannot_take_the_name_of_the_branch_the_sites_own_address_serves(self):
+        for environment in ({}, self.ON_MAIN):         # not even from the run that may publish: publishing is a step of its own
+            done, log = self.run_it(str(self.root / "site"), "main", **environment)
+            self.assertEqual((done.returncode, log), (2, []))
+            self.assertIn('refused: "main" is the branch the site\'s own address serves. A preview cannot take its name: publishing is --publish.', done.stderr)
+            self.assertFalse((self.root / "site" / "_headers").exists())
+
+    # ---- publishing, since launch: the rebuild that follows a merge, and no other job
+
+    ON_MAIN = {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/heads/main", "FAKE_NO_ALIAS": "1"}    # Cloudflare's tool names no alias for that branch
+
+    def test_published_a_site_goes_to_the_branch_the_projects_own_address_serves(self):
+        done, log = self.run_it("--publish", str(self.root / "site"), **self.ON_MAIN)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.asked(log), ["pages project list --json", f"pages deploy {self.root / 'site'} --project-name sazips --branch main"])
+        summary = (self.root / "summary").read_text()
+        self.assertIn("Published to the project `sazips`. It is served at https://sazips.pages.dev and at the domain that points to the project. This upload's own address:", summary)
+        self.assertIn("- https://abc123.sazips.pages.dev", summary)
+        self.assertNotIn("preview", summary)
+        said = 'Published the project "sazips": it is served at https://sazips.pages.dev and at the domain that points to the project.'
+        self.assertIn(said, done.stderr)
+        self.assertIn(f"::notice::{said}", done.stdout)
+        self.assertNotIn("warning", done.stdout + done.stderr)              # that the tool names no alias is as it should be
+
+    def test_a_published_site_may_be_listed_by_search_engines_at_its_own_domain_and_nowhere_else(self):
+        self.run_it("--publish", str(self.root / "site"), **self.ON_MAIN)
+        headers = (self.root / "site" / "_headers").read_text()
+        # The project's own address at the host, and each upload's own, serve the same pages: those are kept out.
+        self.assertEqual(headers, "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
+        self.assertNotIn("\n/*", "\n" + headers)                             # no rule for every address, which a preview has
+
+    def test_the_spanish_site_is_published_to_its_own_project(self):
+        spanish = {"Project Name": "sazips-es", "Project Domains": "sazips-es.pages.dev"}
+        done, log = self.run_it("--publish", str(self.root / "site"), projects=(ENGLISH_PROJECT, spanish), PROJECT="sazips-es", **self.ON_MAIN)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("--project-name sazips-es --branch main", log[-1])
+        self.assertIn('Published the project "sazips-es": it is served at https://sazips-es.pages.dev', done.stderr)
+
+    def test_only_githubs_run_on_main_publishes(self):
+        """Nothing reaches the site that the owner has not merged. A run started by hand on another branch, a run for a
+        pull request, and a person at a keyboard are each refused before Cloudflare is asked anything."""
+        for environment in ({}, {"GITHUB_ACTIONS": "true"}, {"GITHUB_REF": "refs/heads/main"}, {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/heads/launch"},
+                            {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/pull/100/merge"}, {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/heads/main2"},
+                            {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/tags/main"}):
+            with self.subTest(environment=environment):
+                done, log = self.run_it("--publish", str(self.root / "site"), **environment)
+                self.assertEqual((done.returncode, log), (2, []))
+                self.assertIn('refused: a site is published only by GitHub\'s run on "main", so that nothing is published that is not merged.', done.stderr)
+                self.assertFalse((self.root / "site" / "_headers").exists())
+
+    def test_published_a_site_takes_no_name(self):
+        done, log = self.run_it("--publish", str(self.root / "site"), "staging", **self.ON_MAIN)
         self.assertEqual((done.returncode, log), (2, []))
-        self.assertIn('refused: "main" is the branch the site\'s own address serves. This script uploads previews only.', done.stderr)
-        self.assertFalse((self.root / "site" / "_headers").exists())
+        self.assertIn("refused: --publish takes the built site and nothing else.", done.stderr)
+
+    def test_what_is_published_must_be_a_built_site_with_its_not_found_page(self):
+        done, log = self.run_it("--publish", str(self.root / "notes"), **self.ON_MAIN)
+        self.assertEqual((done.returncode, log), (2, []))
+        (self.root / "site" / "404.html").unlink()
+        done, log = self.run_it("--publish", str(self.root / "site"), **self.ON_MAIN)
+        self.assertEqual((done.returncode, log), (2, []))
+        self.assertIn("holds no 404.html", done.stderr)
+
+    def test_a_publish_that_fails_fails_the_script(self):
+        done, _ = self.run_it("--publish", str(self.root / "site"), FAKE_DEPLOY_FAILS="1", **self.ON_MAIN)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertNotIn("Published", done.stdout + done.stderr)
+
+    def test_a_preview_is_what_it_was(self):
+        """The step that publishes changes nothing for a preview: its name, its header and where it is looked for."""
+        done, log = self.run_it(str(self.root / "site"), "staging", FAKE_ALIAS="staging", **{**self.ON_MAIN, "FAKE_NO_ALIAS": ""})
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("--project-name sazips --branch staging", log[-1])
+        self.assertEqual((self.root / "site" / "_headers").read_text(), "/*\n  X-Robots-Tag: noindex\n")
+        self.assertIn('Uploaded to the project "sazips": https://staging.sazips.pages.dev', done.stderr)
 
     def test_a_name_that_cannot_name_a_preview_is_refused(self):
         for name in ("Main", "MAIN", "a_b", "-x", "x-", "a b", "edition/2026-11", "x" * 29, "main "):

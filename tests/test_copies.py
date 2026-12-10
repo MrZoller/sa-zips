@@ -155,7 +155,7 @@ class EveryCopy(unittest.TestCase):
             # The line that says how to cite the page sets a full stop after the page's address, which is the last line's.
             self.assertEqual(ADDRESS.findall(lines[-3]), ADDRESS.findall(lines[-2] + "."), name)
             for address in ADDRESS.findall("\n".join(lines[:-3] + lines[-2:])):
-                self.assertTrue(ours.match(address) or address.startswith(theirs), f"{name}: {address}")
+                self.assertTrue(ours.match(address) or address.startswith(theirs) or (address == build.CODE and name in ("methods", "about")), f"{name}: {address}")
 
     def test_every_word_but_its_own_is_on_the_page(self):
         for name, (context, render, _, _) in PAGES.items():
@@ -223,7 +223,7 @@ class EveryFixedWordAPageShows(unittest.TestCase):
 
     def test_the_methods_copy_has_every_name_and_the_page_folds_them(self):
         copy = COPIES["methods"]
-        self.assertEqual(copy.count(" | "), 3 + 3 + 24 + 149)       # a heading over each of three tables: how calls end, offenses, calls
+        self.assertEqual(copy.count(" | "), 3 + 3 + 24 + 142)       # a heading over each of three tables: how calls end, offenses, calls
         self.assertIn("\nTheft | Larceny/Theft Offenses\n", copy)
         self.assertIn("\nWrong-way driver | Wrong Way Driver\n", copy)
         self.assertNotIn("Show all", copy)
