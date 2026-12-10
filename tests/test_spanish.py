@@ -414,7 +414,7 @@ class WhatIsReadBack(unittest.TestCase):
                   "corrections.city.text_span": ("La descarga de diciembre difiere de 82 cifras publicadas aquí, en 24 meses de abril de 2023 a octubre de 2026.",
                                                  "The December pull differs from 82 figures published here, in 24 months from April 2023 to October 2026."),
                   "corrections.city.others": ("Tipos de delito, reportes policiales y zonas de patrullaje.", "Types of offense, police reports and patrol areas."),
-                  "corrections.city.verdicts": ("Dos lecturas cambiaron", "Two verdicts changed"),      # the count opens the line: the code gives it a capital
+                  "corrections.city.verdicts": ("Dos lecturas cambiaron", "Two readings changed"),      # the count opens the line: the code gives it a capital
                   "corrections.city.verdict": ("Delitos reportados, enero de 2026", "Reported crime, January 2026"),
                   "corrections.city.data": ("Los 436 cambios, como archivo de datos", "All 436 changes, as a data file")}
         for key, (ours, theirs) in pinned.items():

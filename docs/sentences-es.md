@@ -8,7 +8,7 @@ The Spanish strings file is written a part at a time, and each part is the owner
 - **The site's own pages:** approved by the owner, 2026-12-05. 293 strings.
 - **The line that says a page is a translation:** approved by the owner, 2026-12-05. 7 strings.
 
-**Read back.** 1192 of the 1192 Spanish texts here have been read back into English by Google's Cloud Translation. 271 came back as the site's own English, word for word.
+**Read back.** 1192 of the 1192 Spanish texts here have been read back into English by Google's Cloud Translation. 274 came back as the site's own English, word for word.
 
 How to read a row:
 
@@ -2135,7 +2135,7 @@ How to read a row:
 
 | String | English | Spanish | Read back |
 | --- | --- | --- | --- |
-| `term`, as it is | When a verdict changes | Cuando cambia una lectura | "When a reading changes" |
+| `term`, as it is | When a reading changes | Cuando cambia una lectura | "When a reading changes" |
 | `text`, as it is | It gets its own line, with the number before and after. | Recibe su propia línea, con el número de antes y el de después. | "It receives its own line, with the number before and the number after." |
 
 ### `ui.corrections.works.erased`
@@ -2398,8 +2398,8 @@ How to read a row:
 | `text_span`, example: the pull of December 7, 2026 | The December pull differs from 82 figures published here, in 24 months from April 2023 to October 2026. | La descarga de diciembre difiere de 82 cifras publicadas aquí, en 24 meses de abril de 2023 a octubre de 2026. | "The December download differs from 82 figures published here, in 24 months from April 2023 to October 2026." |
 | `text_none`, made up | The December pull matches every figure published here. | La descarga de diciembre coincide con todas las cifras publicadas aquí. | "The December download matches all the figures published here." |
 | `others`, example: the pull of December 7, 2026 | Types of offense, police reports and patrol areas. | Tipos de delito, reportes policiales y zonas de patrullaje. | "Types of crime, police reports, and patrol zones." |
-| `verdicts`, example: the pull of December 7, 2026 | Two verdicts changed | Dos lecturas cambiaron | "Two readings changed" |
-| `verdicts_one`, as it is | One verdict changed | Una lectura cambió | "One reading changed" |
+| `verdicts`, example: the pull of December 7, 2026 | Two readings changed | Dos lecturas cambiaron | "Two readings changed" |
+| `verdicts_one`, as it is | One reading changed | Una lectura cambió | "One reading changed" |
 | `verdict`, example: the pull of December 7, 2026 | Reported crime, January 2026 | Delitos reportados, enero de 2026 | "Crimes reported, January 2026" |
 | `data`, example: the pull of December 7, 2026 | All 436 changes, as a data file | Los 436 cambios, como archivo de datos | "The 436 changes, as a data file" |
 | `data_one`, as it is | The 1 change, as a data file | El único cambio, como archivo de datos | "The only change, as a data file" |

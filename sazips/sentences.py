@@ -171,11 +171,20 @@ class Words:
         return self.raw("dates.day").format(month=self.raw("months.names")[month - 1], day=day, year=year)
 
     def listed(self, names: list) -> str:
-        """Names in a row: "78209, 78231 and 78259"."""
+        """Names in a row: "78209, 78231 and 78259".
+
+        A name that holds the joining word itself, as "forgery and counterfeiting" does, would run into the name
+        beside it: "vehicle theft and forgery and counterfeiting". So when any name in the row holds that word, the
+        last name takes a comma before the joining word as well: "vehicle theft, and forgery and counterfeiting".
+        The comma and the word are the language's own, and the word counts only when it stands alone in a name.
+        """
         names = list(names)
         if len(names) < 2:
             return "".join(names)
-        return self.raw("lists.comma").join(names[:-1]) + self.raw("lists.last") + names[-1]
+        comma, last = self.raw("lists.comma"), self.raw("lists.last")
+        if any(last.strip().lower() in name.lower().split() for name in names):
+            last = comma.rstrip() + last
+        return comma.join(names[:-1]) + last + names[-1]
 
     def area(self, areas: list) -> str:
         """ "Northwest patrol area", from the city's own names for the one or two areas a row names."""

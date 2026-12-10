@@ -642,6 +642,64 @@ class APluralNameTakesAPluralVerb(unittest.TestCase):
         self.assertEqual(len(offenses), 24)                # every group the city defines
 
 
+class ANameThatHoldsTheJoiningWord(unittest.TestCase):
+    """A row of names is joined with commas and, before the last, "and". One name holds the word itself, "Forgery and
+    counterfeiting", and beside another name it read as three things: "vehicle theft and forgery and counterfeiting".
+    The city's own receipts for November 2024 and December 2025 said so. Since December 9, 2026, by the owner's choice,
+    the last name of such a row takes a comma before the "and" as well, and every other row is as it was.
+    """
+
+    said = APluralNameTakesAPluralVerb.said
+    ZIP, TYPE = APluralNameTakesAPluralVerb.ZIP, APluralNameTakesAPluralVerb.TYPE
+
+    def test_a_row_with_no_such_name_is_as_it_was(self):
+        self.assertEqual([WORDS.listed(names) for names in ([], ["78209"], ["78209", "78231"], ["78209", "78231", "78259"])],
+                         ["", "78209", "78209 and 78231", "78209, 78231 and 78259"])
+        self.assertEqual(WORDS.listed(["theft", "vandalism", "vehicle theft", "embezzlement"]), "theft, vandalism, vehicle theft and embezzlement")
+
+    def test_the_last_name_takes_a_comma_wherever_the_name_stands(self):
+        forgery = "forgery and counterfeiting"
+        self.assertEqual(WORDS.listed(["theft", forgery]), "theft, and forgery and counterfeiting")
+        self.assertEqual(WORDS.listed([forgery, "theft"]), "forgery and counterfeiting, and theft")
+        self.assertEqual(WORDS.listed(["theft", "vandalism", "vehicle theft", forgery]), "theft, vandalism, vehicle theft, and forgery and counterfeiting")
+        self.assertEqual(WORDS.listed(["theft", forgery, "embezzlement"]), "theft, forgery and counterfeiting, and embezzlement")
+        self.assertEqual(WORDS.listed([forgery, "theft", "embezzlement"]), "forgery and counterfeiting, theft, and embezzlement")
+
+    def test_the_word_counts_only_when_it_stands_alone_and_in_any_letters(self):
+        self.assertEqual(WORDS.listed(["Sandy Oaks", "Elmendorf", "Grandview"]), "Sandy Oaks, Elmendorf and Grandview")
+        self.assertEqual(WORDS.listed(["Forgery And Counterfeiting", "theft"]), "Forgery And Counterfeiting, and theft")
+
+    def test_one_name_alone_takes_no_comma(self):
+        self.assertEqual(WORDS.listed(["forgery and counterfeiting"]), "forgery and counterfeiting")
+
+    def test_a_receipt_says_it_so(self):
+        self.assertEqual(self.said((150, 140), ("Larceny/Theft Offenses", (20, 18)), ("Counterfeiting/Forgery", (20, 18))),
+                         "No one type accounts for most of the drop. Forgery and counterfeiting, and theft were below their usual range in October. "
+                         "Both were below their usual range in September as well.")
+        self.assertIn("Theft, and forgery and counterfeiting were below their usual range in October.",
+                      self.said((150, 140), ("Larceny/Theft Offenses", (20, 10)), ("Counterfeiting/Forgery", (20, 18))))
+
+    def test_it_is_the_one_name_in_english_that_holds_the_word(self):
+        """So these are the only sentences the comma changed. A new name that holds "and" brings the comma with it."""
+        names = [name["label"] for table in ("offenses", "calls") for name in WORDS.raw(f"names.{table}").values()]
+        self.assertEqual([name for name in names if "and" in name.lower().split()], ["Forgery and counterfeiting"])
+
+    def test_each_language_goes_by_its_own_word(self):
+        spanish = sentences.Words.load("es")
+        self.assertEqual(spanish.listed(["hurtos y robos", "vandalismo", "desfalcos"]), "hurtos y robos, vandalismo, y desfalcos")
+        self.assertEqual(spanish.listed(["forgery and counterfeiting", "vandalismo"]), "forgery and counterfeiting y vandalismo")
+        self.assertEqual(WORDS.listed(["hurtos y robos", "vandalismo"]), "hurtos y robos and vandalismo")
+
+    def test_no_spanish_name_holds_the_word_today(self):
+        """So no Spanish sentence took the comma, and none was read back for it. A Spanish name that holds "y" changes
+        the sentences that list it: they are read back then, and are the owner's to approve with the name."""
+        spanish = sentences.Words.load("es")
+        for table in ("offenses", "calls"):
+            for city, name in spanish.raw(f"names.{table}").items():
+                for form in (name.get("label", ""), name.get("said", "")):
+                    self.assertNotIn("y", form.lower().split(), city)
+
+
 class TheStringsFile(unittest.TestCase):
     def test_every_sentence_says_when_it_is_used(self):
         for key in WORDS.keys():
