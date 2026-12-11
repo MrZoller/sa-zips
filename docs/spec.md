@@ -2409,8 +2409,8 @@ Before launch, ask the city's Integrated Community Safety Office to confirm the 
 
 - **Seven of the 17 are readings, and those are what the rule is about.** The site reads a short form in seven names: "Officer" in two, "Res", "EMS", "Child Protect Serv", "AOA" and "Prim". At launch each of the seven that the city has not confirmed is taken out of use in both languages, and the site shows the city's own name for that kind of call. Its English and Spanish names stay on file. The launch did that for all seven, the city not having been asked yet: they are one list in the code (`sentences.UNCONFIRMED`), and a name leaves it by a pull request of its own.
 - **The other ten have no reading to take back.** Five are the city's words tidied and say no more than the city does: "SAPD emergency call", "SAPD non-emergency call", "Crime plan, proactive", "Move to another location" and "C-ordinance violation". Five are left as the city writes them. They stay as they are at launch, and the note asks what each records.
-- **Sending the note is the owner's.** The office takes messages through the contact form on [its page](https://www.sa.gov/Directory/Departments/ICSO), and the reply goes to contact@sazips.com. The note was written again on December 8, 2026 from the table under "Plain names", and is below as drafted.
-- **He holds it until the day the site goes up,** by his choice of the same day. sazips.com answers nothing before then, and someone at the city who looks the project up would find an error. Holding it costs nothing: the launch does not wait for the reply. One line of the note changes that day: "when the site launches will be shown" becomes "is shown". The launch pull request changed it below.
+- **Sending the note is the owner's,** and he sent it on launch day, December 10, 2026 (Phases, "Launch day"). The office takes messages through the contact form on [its page](https://www.sa.gov/Directory/Departments/ICSO), and the reply goes to contact@sazips.com. The note was written again on December 8, 2026 from the table under "Plain names", and is below as drafted.
+- **He holds it until the day the site goes up,** by his choice of the same day. sazips.com answers nothing before then, and someone at the city who looks the project up would find an error. Holding it costs nothing: the launch does not wait for the reply. One line of the note changes that day: "when the site launches will be shown" becomes "is shown". The launch pull request changed it below. On launch day the owner asked whether the note should say the site had just launched, and its opening changed too, with his approval: "I am building SA Zips" became "I have just launched SA Zips". He also asked why "ten more" was followed by fewer numbered lines than ten: the 17 call types had been grouped into 11 lines, the ten into five of them. Each call type now has a number of its own, 1 to 7 and 8 to 17, so that the counts the note states are the counts a reader sees.
 - **The note asks one more thing,** since December 9, 2026: why four zips have calls on file and no offense. It is its last paragraph, in the owner's words by his approval of that day, and it is there because the question of a page for those zips waits on the answer (Open questions, "Which zips get a brief?").
 - **A name is restored by a pull request of its own** when the city confirms it, or reworded if the city corrects it, which is a new name for the owner to approve.
 - **What taking the seven out touches,** measured that day: the methods page's table of names and its mockup, where "Air operations area inspection" is one of the first eight rows; four lines of the tests; and the pages written from the strings. No brief's mockup shows any of the seven. What it touched when the launch took them out: the methods page lists 142 names where it listed 149, and the eighth row its mockup shows is now "Assault"; three tests of sentences now hold both the city's name and the name on file; and in November 2026's edition 56 pages show one of the seven under the city's name, among them the receipt for "AOA INSPECTION" in 78216. A sentence reads as it did before the plain names: "3 Accident Major Officer calls", and in Spanish "3 llamadas sobre Accident Major Officer". Nothing runs past its box on a narrow phone in either language.
@@ -2419,24 +2419,30 @@ Before launch, ask the city's Integrated Community Safety Office to confirm the 
 >
 > Hello,
 >
-> I am building SA Zips (sazips.com), an independent, non-commercial site that turns the SAPD Calls for Service and SAPD Offenses files on Open Data SA into a plain-language monthly summary for each zip code. It is not affiliated with the City or SAPD, and every page says so.
+> I have just launched SA Zips (sazips.com), an independent, non-commercial site that turns the SAPD Calls for Service and SAPD Offenses files on Open Data SA into a plain-language monthly summary for each zip code. It is not affiliated with the City or SAPD, and every page says so.
 >
 > The site gives each call type a plain name. In seven of them I am reading a short form, and I would rather ask than guess. Could someone confirm or correct these?
 >
-> 1. Accident Major Officer and Accident Minor Officer: does "Officer" mean an officer was in the crash?
-> 2. Holdup Alarm Res In Progress: is "Res" residential?
-> 3. Officer EMS In Trouble in Pro: who is "EMS" here? I read it as an ambulance crew.
-> 4. Disturbance Child Protect Serv: is this Child Protective Services, and what kind of disturbance does it record?
-> 5. AOA INSPECTION: is AOA the air operations area of the airport?
-> 6. INSPECTION PRIM GATE: is "Prim" primary?
+> 1. Accident Major Officer: does "Officer" mean an officer was in the crash?
+> 2. Accident Minor Officer: the same question.
+> 3. Holdup Alarm Res In Progress: is "Res" residential?
+> 4. Officer EMS In Trouble in Pro: who is "EMS" here? I read it as an ambulance crew.
+> 5. Disturbance Child Protect Serv: is this Child Protective Services, and what kind of disturbance does it record?
+> 6. AOA INSPECTION: is AOA the air operations area of the airport?
+> 7. INSPECTION PRIM GATE: is "Prim" primary?
 >
 > For ten more I do not know what the call type records:
 >
-> 7. SAPD Call - Emerg and SAPD Call - NonEmerg
-> 8. Crime Plan - Proactive
-> 9. Move to Another Location
-> 10. C-Ordinance Viol: what does the "C" stand for?
-> 11. ALARMS DOTL, ALARMS FORCED, Austin-Pot Threat Life/Prop, Austin-Threat to Life, and SAFD CALLTAKER ACA
+> 8. SAPD Call - Emerg
+> 9. SAPD Call - NonEmerg
+> 10. Crime Plan - Proactive
+> 11. Move to Another Location
+> 12. C-Ordinance Viol: what does the "C" stand for?
+> 13. ALARMS DOTL
+> 14. ALARMS FORCED
+> 15. Austin-Pot Threat Life/Prop
+> 16. Austin-Threat to Life
+> 17. SAFD CALLTAKER ACA
 >
 > Any reading I have not confirmed is shown exactly as the City writes it. If there is a data dictionary for the file's call types, a pointer to it would answer all of this at once.
 >
@@ -2503,7 +2509,7 @@ The first version covers offenses and calls for zips and the city. Everything el
 | Phase | What is in it |
 | --- | --- |
 | Now | Settle the open questions. Validate the rules over history. Run the daily watch on the city's files, started November 25, 2026. Build the rules engine, done the same day. Start archiving the 311 file monthly |
-| Version 1 | Offenses and calls. Zips and the city. Front page, zip brief, receipts, month picker, methods page, FAQ, permanent addresses, a data file and text copy of every page. Built in English and Spanish; Spanish goes live once its strings pass the check set out under Spanish, labeled as a translation |
+| Version 1 | Launched December 10, 2026 ("The road to Version 1", "Launch day"). Offenses and calls. Zips and the city. Front page, zip brief, receipts, month picker, methods page, FAQ, permanent addresses, a data file and text copy of every page. Built in English and Spanish; Spanish goes live once its strings pass the check set out under Spanish, labeled as a translation |
 | Quiet period | Wait for two of the city's monthly refreshes before sharing widely, to see whether flags survive the city's revisions. Two is the owner's choice of December 9, 2026 ("The road to Version 1"); this row had said two or three monthly cycles |
 | Version 1.1 | Service areas, build-your-own groups, compare, per-resident rates |
 | Version 2 | Fire and EMS tab, 311 tab, arrest counts |
@@ -2536,13 +2542,33 @@ The owner's along the way: sending the note to the city; which zips get a brief;
 **The launch.** The pull request that launches the site was prepared on December 9, 2026, at the owner's word, and merging it is the launch. Nothing is at the site's own addresses until it is merged.
 
 - **The rebuild publishes.** `.github/workflows/publish.yml` uploads each site to the branch its project's own address serves, which is what its domain shows, and tells each site's pages the other's address, sazips.com and es.sazips.com. Publishing is a step of its own in the upload script, `--publish`. The script takes it only from GitHub's run on `main`: a run started by hand on another branch, a run for a pull request and a person at a keyboard are each refused before Cloudflare is asked anything. The job's own first step refuses another branch too, which saves the half hour of building. No other job has the step, and a preview still cannot take the published branch's name: tests hold both.
-- **Search engines may list the published site,** at its own domain. A preview carries a header that asks them not to, and by Cloudflare's own account, read that day, Cloudflare adds the same to every preview's address. The published site keeps the header for the addresses at the host that serve the same pages, sazips.pages.dev and sazips-es.pages.dev and each upload's own, so that a page is listed once. The quiet period holds back sharing, and being found by a search is not sharing. Whether the whole site should ask not to be listed until the quiet period ends was put to the owner with the pull request.
+- **Search engines may list the published site,** at its own domain. A preview carries a header that asks them not to, and by Cloudflare's own account, read that day, Cloudflare adds the same to every preview's address. The published site keeps the header for the addresses at the host that serve the same pages, sazips.pages.dev and sazips-es.pages.dev and each upload's own, so that a page is listed once. The quiet period holds back sharing, and being found by a search is not sharing. Whether the whole site should ask not to be listed until the quiet period ends was put to the owner with the pull request, twice, and he merged it as proposed.
 - **The link to the code is on.** `build.CODE` is the repository's address, and the About page and the methods page draw "The code" in each language, as their mockups do. The owner makes the repository public before he merges, so that the link opens. It is the one link on the site that leaves it for anywhere but the city.
 - **The seven unconfirmed readings are out of use** (Trust and corrections, "The launch does not wait for the answer"): the site shows the city's own name for each of those kinds of call, in both languages.
 - **The order of the day.** The owner makes the repository public. He merges the pull request, and the merge starts the rebuild, which publishes both sites in about half an hour, the Spanish one first. Both are checked at the host's own addresses. He points es.sazips.com and then sazips.com ("The two addresses are pointed on launch day, last", above). He sends the note to the city. Then the last launch check: a link pasted into a message shows its card.
 - **What stays as it is.** The job started by hand and the monthly proposal upload previews and cannot publish. A month still reaches the site by the proposal's pull request: merging it changes the published record, and the rebuild publishes. So does a merged change to what the site is built from, within about half an hour ("The month's edition").
-- **Not set up: www.sazips.com.** Only the two addresses are pointed. Whether www sends a reader on to sazips.com is the owner's to set at Cloudflare, and nothing on the site links it.
+- **Not set up: www.sazips.com.** Only the two addresses are pointed. Whether www sends a reader on to sazips.com is the owner's to set at Cloudflare, and nothing on the site links it. He set it up on launch day ("Launch day", below).
 - **What was checked before it was proposed.** November 2026's edition was built in both languages as the rebuild will build it, each site told the other's address: every page's language link names sazips.com or es.sazips.com, the link to the code is on the About and methods pages of both, and nothing runs past its box at 320, 360 and 390 px. The built About page matches its mockup in every word and every pixel. The upload script is run for real against a stand-in for Cloudflare's tool: published, a site goes to the branch `main` of its own project, with the header for the host's addresses and none for every address. Twenty more tests, 1,294 in all. Broken 40 ways in a scratch copy, the list of names out of use, the link to the code, the two mockups, the upload script and the three jobs are each noticed by a test.
+
+**Launch day: December 10, 2026.** Times are San Antonio's.
+
+- **The repository went public** at about 5:40 pm, by the owner, and he set its description, its website and its topics.
+- **He gave the word and the launch pull request was merged at 5:49 pm,** after a check that the repository was public. The merge started the rebuild, which published both sites in 31 minutes, the Spanish one first.
+- **At the host's own addresses,** sazips.pages.dev and sazips-es.pages.dev: both front pages showed November 2026, and each site's link to the other named sazips.com or es.sazips.com. "The code" was on the About and methods pages in both languages, and the repository opened. The brief for 78216 showed "AOA INSPECTION", and the methods page offered 142 kinds. The index for agents, a data file, a copy as text, the corrections log, the oldest edition and the not-found page all answered. Both addresses sent the header that asks search engines not to list them.
+- **He pointed es.sazips.com and then sazips.com** at about 6:30 pm. es.sazips.com answered at once. sazips.com answered with Cloudflare's own error for about a minute while it was made active, and then with the site.
+- **At the site's own addresses:** both sites open and each links to the same page on the other. Neither sends the header that asks not to be listed, and the host's addresses still do, so the rule in the upload script works as written. Plain http is sent on to https, and a wrong address gets the not-found page with its 404. A brief's card gives its title, its line and the picture, and the picture at sazips.com is the repository's own file, byte for byte, at 1200 by 630. What a messaging app draws from them cannot be seen from the workspace: the owner pastes a link to see it.
+- **www.sazips.com sends a reader on to sazips.com,** set up by the owner that evening at Cloudflare, as Cloudflare's guide for Pages has it: a bulk redirect list of one entry, a rule that uses it, and a record for `www` that Cloudflare answers itself. A link to a page, what follows a question mark and plain http are all carried over. It is Cloudflare's setting and no file of the site's: nothing in the repository makes it, and nothing on the site links it.
+- **The note went to the city** at about 6:45 pm, sent by the owner through the office's contact form, with the project's address for the reply. The form's receipt number is 9. It is the note as it stands under Trust and corrections: it opens "I have just launched SA Zips" and gives each of the 17 call types a number of its own.
+
+**The repository's settings, as the owner set them on launch day.** They are GitHub's and not in any file, so they are written here.
+
+- **`main` changes only by a pull request,** by a ruleset: a pull request with no approval asked, since he works alone, no force push and no deletion. Nobody is let past it.
+- **No test is required to pass before a merge, on purpose.** The monthly proposal's pull request is opened by a job, and GitHub starts no job for a pull request another job opened: November's, pull request 90, had no check at all. A required check would stop every month's edition from being merged. The tests still run on every pull request a person opens and on every change to `main`.
+- **`watch-data` and `read-back` cannot be force-pushed or deleted,** by a second ruleset. They hold the daily record and Google's readings, and the jobs add to them by plain pushes. The owner's first try named both branches in one pattern, which matched neither: each is a pattern of its own.
+- **A pull request from someone's copy of the repository waits for the owner before any job runs,** by the setting under Actions, as he set it. It cannot be read from the workspace. Such a pull request is given no secret either way.
+- **Jobs may open pull requests.** That setting under Actions stays on: the monthly proposal needs it.
+- **Issues stay on,** because the jobs tell the owner things through issues. Wikis and Projects are off. A merged pull request's branch is deleted by GitHub.
+- **One option was on that nobody chose:** in the ruleset for `main`, an extra approval for changes GitHub calls unattributed. It did not stop the launch's merge. If a merge is refused for it, that is where to look.
 
 **What the quiet period is for, and what a replay cannot show.** The site can go live as soon as step 2 is done: the quiet period only holds back sharing it widely. It tests one thing, whether a flag the site publishes still holds after the city revises the month. Replaying past months tests the build, and step 1 does that. It cannot test revisions, because only today's copy of the city's files exists: nobody kept what they said three months ago. The daily watch has kept that record since November 25, 2026. In its first four days no count moved in either file. The calls file was last changed on November 4 and the offenses file is stamped November 1 inside, so the city seems to refresh both early in the month. The first evidence comes when November is posted: whether October and the months before it change with it. Two or three such refreshes are what the quiet period waits for, and how many is the owner's call once the first one is in. He made it on December 9, 2026: two (below).
 

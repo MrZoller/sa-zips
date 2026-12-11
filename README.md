@@ -2,7 +2,7 @@
 
 SA Zips turns San Antonio's public police data into a plain-language monthly brief for every zip code. A citywide front page says which zips had an unusual month and which were normal, and every claim has a receipt one tap behind it.
 
-**Status: launched.** [sazips.com](https://sazips.com) serves the site in English and [es.sazips.com](https://es.sazips.com) in Spanish. The first version covers 34 monthly editions, February 2024 through November 2026: the citywide front page, a brief with its map for each of 61 zips, a receipt behind every flag, the list of every zip, the methods, questions and About pages, and the corrections log. A daily watch on the city's files is running. Each new month is proposed in a pull request by the monthly job, and merging it rebuilds and publishes both sites. What comes after the launch is in the [spec](docs/spec.md#the-road-to-version-1).
+**Status: launched December 10, 2026.** [sazips.com](https://sazips.com) serves the site in English and [es.sazips.com](https://es.sazips.com) in Spanish. The first version covers 34 monthly editions, February 2024 through November 2026: the citywide front page, a brief with its map for each of 61 zips, a receipt behind every flag, the list of every zip, the methods, questions and About pages, and the corrections log. A daily watch on the city's files is running. Each new month is proposed in a pull request by the monthly job, and merging it rebuilds and publishes both sites. What comes after the launch is in the [spec](docs/spec.md#the-road-to-version-1).
 
 ![The front page, a zip brief and a receipt](design/screens/overview.png)
 
