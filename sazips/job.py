@@ -9,7 +9,8 @@
     python -m sazips.job snapshots --all --out site --spanish site-es        build the Spanish site too, from the same pull
 
 The site is written under `build/` (`--out`). The newest whole month is also written as the site's first page, with
-the pages that are the site's and not a month's.
+the pages that are the site's and not a month's. Once every edition wanted is tried, the site gets `sitemap.xml`, the
+list of every page its folder holds, and the `robots.txt` that points to it (sazips/site/sitemap.py).
 
 Each language is a site of its own. With `--spanish`, each edition is built in English under `--out` and in Spanish
 under the folder named, from the same cut of the same pull: a month is built in both or reported as not built. Each
@@ -48,6 +49,7 @@ from pathlib import Path
 
 from . import coverage, months, pull, rules, store
 from .site import build as site
+from .site import sitemap
 from .snapshot import Snapshot, SnapshotError
 
 A_YEAR = 12
@@ -181,7 +183,8 @@ def build_each(snapshot: Snapshot, wanted: list, out, fonts=None, say=None, revi
     """Build each edition wanted, one after another, saying how each went. Returns the months that could not be built.
     `revisions` is the folder of revision notes the corrections log is written from, when it is not the checkout's own.
     `spanish` is the folder the Spanish site is built in as well, and the two addresses are where each site will be
-    served (`build`). A month is built in both languages or it is not built."""
+    served (`build`). A month is built in both languages or it is not built. Each site then gets the list of the pages
+    its folder holds, and the robots.txt that points to it."""
     say = say or (lambda line: print(line, flush=True))
     both_or_one(out, spanish, english_at, spanish_at)
     failed = []
@@ -192,6 +195,10 @@ def build_each(snapshot: Snapshot, wanted: list, out, fonts=None, say=None, revi
         say(f"{month}: {('built in English and Spanish' if spanish else 'built') if code == 0 else 'not built: ' + said}")
         if code:
             failed.append(month)
+    try:        # once every edition is tried: each site's list of the pages it holds, for a search engine (sazips/site/sitemap.py)
+        sitemap.write({"en": out} | ({"es": spanish} if spanish else {}), snapshot.pulled)
+    except sitemap.SitemapError as error:
+        raise JobError(str(error)) from None
     return failed
 
 
