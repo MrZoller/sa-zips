@@ -24,8 +24,8 @@ from pathlib import Path
 from unittest import mock
 
 from sazips import sentences, spanish
-from sazips.site import build
-from tests import test_methods
+from sazips.site import build, sitemap
+from tests import test_methods, test_sitemap
 
 MONTH, PULLED = test_methods.MONTH, test_methods.PULLED
 FIXTURES = test_methods.FIXTURES
@@ -666,6 +666,41 @@ class TheNamesTheCityHasNotConfirmed(unittest.TestCase):
             self.assertNotIn("149", page)
             for city in sentences.UNCONFIRMED:
                 self.assertNotIn(f">{city}<", page, (language, city))       # no row sets a city's label beside itself
+
+
+class TheListOfEveryPage(unittest.TestCase):
+    """Each site's sitemap, made from the folders the two sites are built in (sazips/site/sitemap.py; the spec, "The sitemap")."""
+
+    def setUp(self):
+        self.held = {language: sitemap.pages(folder) for language, folder in zip(("en", "es"), FOLDERS, strict=True)}
+
+    def test_each_sites_list_names_every_page_it_builds_at_the_address_the_page_gives(self):
+        for language, own in (("en", ENGLISH), ("es", SPANISH)):
+            built = {at for at in pages(language) if at != "404.html"}       # the page for a wrong address has no address of its own
+            self.assertEqual({at + "index.html" for at in self.held[language]}, built)
+            listed = test_sitemap.entries(sitemap.sitemap(language, self.held, PULLED))
+            self.assertGreater(len(listed), 10)
+            for (address, _, _), at in zip(listed, self.held[language], strict=True):
+                (given,) = re.findall(r'<meta property="og:url" content="([^"]*)">', SITES[language][at + "index.html"])
+                self.assertTrue(given.startswith(own), (language, at, given))
+                # The page's own address, as its card gives it, with the closing slash the host serves it at.
+                self.assertEqual(address, given if given.endswith("/") else given + "/", (language, at))
+
+    def test_each_entry_names_the_same_page_on_both_sites_and_the_two_lists_agree(self):
+        self.assertEqual(self.held["en"], self.held["es"])
+        lists = {language: test_sitemap.entries(sitemap.sitemap(language, self.held, PULLED)) for language in ("en", "es")}
+        for at, (_, _, english), (_, _, spanish_twins) in zip(self.held["en"], lists["en"], lists["es"], strict=True):
+            self.assertEqual(english, {"en": f"{ENGLISH}/{at}", "es": f"{SPANISH}/{at}"}, at)
+            self.assertEqual(spanish_twins, english, at)
+
+    def test_the_day_an_entry_gives_is_the_day_its_page_states(self):
+        """Every page says the day its records were pulled, so that day is when each was last what it is."""
+        for language in ("en", "es"):
+            day = sentences.Words.load(language).day(PULLED)
+            for _, given, _ in test_sitemap.entries(sitemap.sitemap(language, self.held, PULLED)):
+                self.assertEqual(given, PULLED)
+            for at in self.held[language]:
+                self.assertIn(day, SITES[language][at + "index.html"], (language, at))
 
 
 class NothingRunsPastItsBoxOnANarrowPhone(unittest.TestCase):
