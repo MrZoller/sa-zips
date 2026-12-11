@@ -37,7 +37,8 @@ SA Zips is a mobile-first static website that turns San Antonio's public police 
 
 - Python 3.11 or later, with pages from Jinja2 templates. A page asks no third party for anything: fonts, styles and the one script are served from the site. GitHub Actions runs the jobs. Cloudflare Pages hosts the site, by direct upload of the built folder, on the free plan: 20,000 files a site. The Spanish site is a second project there, `sazips-es`. Snapshots of the city's files go to object storage, the `sazips-snapshots` bucket. No map library: maps are static images.
 - The daily watch records and never publishes. It compares counts, because the city's last-modified stamp moves when nothing changed. A later step of its job tells the owner when a published reading would change (`sazips/since.py`): that step publishes nothing either, and a failure in it leaves the record saved.
-- Nothing reaches `main` or the live site except through a pull request the owner merges.
+- Nothing reaches `main` or the live site except through a pull request the owner merges. GitHub holds `main` to that by a ruleset since launch day, December 10, 2026, and a second one keeps `watch-data` and `read-back` from being force-pushed or deleted. Never ask for a required status check on `main`: the monthly proposal's pull request is opened by a job and gets no check, so one would block every month's edition. The settings are the owner's, at GitHub, and the spec lists them (Phases, "The repository's settings").
+- www.sazips.com is sent on to sazips.com by a redirect at Cloudflare that the owner set up, not by any file of the site's.
 - A reviewer agent may report on a pull request. It may not change a number, a sentence or a flag, and it may not publish.
 - The city's firewall refuses some query wording. `substr()` gets an HTTP 403; `LEFT()` passes.
 
