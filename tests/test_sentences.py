@@ -17,9 +17,12 @@ FIXTURES = Path(__file__).parent / "fixtures" / "counts-2026-11-25"
 OFFENSES = counts.load(FIXTURES / "offenses.csv")
 CALLS = counts.load(FIXTURES / "calls.csv")
 WORDS = sentences.Words.load("en")
-# A name whose reading the city has not confirmed is on file and out of use. This puts every one back in use, to hold
-# what is on file to reading as it should on the day the city confirms it.
-CONFIRMED = mock.patch.object(sentences, "UNCONFIRMED", frozenset())
+# Seven names read a short form in the city's label. They were out of use from launch until the city confirmed each one,
+# on December 21, 2026. This takes them out again, to hold what a name does while its reading is not confirmed: the
+# list is still there for the next one (`sentences.UNCONFIRMED`).
+SEVEN = frozenset({"AOA INSPECTION", "Accident Major Officer", "Accident Minor Officer", "Disturbance Child Protect Serv",
+                   "Holdup Alarm Res In Progress", "INSPECTION PRIM GATE", "Officer EMS In Trouble in Pro"})
+NOT_CONFIRMED = mock.patch.object(sentences, "UNCONFIRMED", SEVEN)
 DOC = Path(__file__).parent.parent / "docs" / "sentences.md"
 
 
@@ -278,11 +281,11 @@ class HowKindsOfCallEnd(unittest.TestCase):
         self.assertIn("was SAFD CALLTAKER ACA, at 60%. The least likely was DWI, at 30%.", line.text)
 
     def test_a_name_the_city_has_not_confirmed_keeps_the_citys_own_too(self):
-        # "Res" is read as a home, and SAPD has not said so: out of use from launch, and on file for the day it does.
+        # "Res" is read as a home. The city said so on December 21, 2026, and until then the sentence kept the city's name.
         kinds = {"DOA": (98, 2), "Holdup Alarm Res In Progress": (2, 98)}
-        self.assertIn("The least likely was Holdup Alarm Res In Progress, at 2%.", sentences.ended(WORDS, self.listing(kinds)).text)
-        with CONFIRMED:
-            self.assertIn("The least likely was home holdup alarm in progress, at 2%.", sentences.ended(WORDS, self.listing(kinds)).text)
+        self.assertIn("The least likely was home holdup alarm in progress, at 2%.", sentences.ended(WORDS, self.listing(kinds)).text)
+        with NOT_CONFIRMED:
+            self.assertIn("The least likely was Holdup Alarm Res In Progress, at 2%.", sentences.ended(WORDS, self.listing(kinds)).text)
 
     def test_a_kind_named_with_care_reads_whole_in_the_sentence(self):
         # 19 of October 2026's 52 briefs said "was DOA, at ...". 78220's said "was Sexual Offense-Child".
@@ -370,12 +373,12 @@ class AKindOfCallInASentence(unittest.TestCase):
         # 78232's opening read "3 Accident Major Officer calls, above the usual 0 to 0".
         new = made_up([0] * 12, 2, 3)
         self.assertEqual((new.status, new.this.usual_low, new.this.usual_high), (rules.ABOVE, 0, 0))
-        # "Officer" in that name is a reading SAPD has not confirmed, so from launch the sentence keeps the city's name.
+        # "Officer" in that name is a reading the city confirmed on December 21, 2026. Until then the sentence kept the city's name.
         self.assertEqual(self.said(("Accident Major Officer", new)),
-                         "One kind of call was outside its usual range: 3 Accident Major Officer calls, where there are usually none.")
-        with CONFIRMED:
+                         "One kind of call was outside its usual range: 3 calls about a major crash involving an officer, where there are usually none.")
+        with NOT_CONFIRMED:
             self.assertEqual(self.said(("Accident Major Officer", new)),
-                             "One kind of call was outside its usual range: 3 calls about a major crash involving an officer, where there are usually none.")
+                             "One kind of call was outside its usual range: 3 Accident Major Officer calls, where there are usually none.")
         twice = made_up([0] * 12, 61, 81)
         self.assertEqual(twice.status, rules.HIGH)
         self.assertEqual(self.said(("Wrong Way Driver", twice)),
@@ -393,10 +396,10 @@ class AKindOfCallInASentence(unittest.TestCase):
         three = (("Violation of Protective Order", made_up(self.VARIED, 6, 1)), ("Accident Major Officer", made_up([0] * 12, 2, 3)),
                  ("911 Hang Up", made_up([450, 520, 573, 400, 390, 480, 500, 510, 470, 430, 560, 540], 380, 328)))
         rest = "328 hang-up calls to 911, below the usual 390 to 592; and 1 protective order violation call, below the usual 6 to 23."
-        self.assertEqual(self.said(*three), "Three kinds of call were outside their usual range: 3 Accident Major Officer calls, where there are usually none; " + rest)
-        with CONFIRMED:
-            self.assertEqual(self.said(*three), "Three kinds of call were outside their usual range: 3 calls about a major crash involving an officer, "
-                                                "where there are usually none; " + rest)
+        self.assertEqual(self.said(*three), "Three kinds of call were outside their usual range: 3 calls about a major crash involving an officer, "
+                                            "where there are usually none; " + rest)
+        with NOT_CONFIRMED:
+            self.assertEqual(self.said(*three), "Three kinds of call were outside their usual range: 3 Accident Major Officer calls, where there are usually none; " + rest)
 
 
 class WhichKindsTheOpeningNames(unittest.TestCase):
@@ -660,35 +663,72 @@ class APluralNameTakesAPluralVerb(unittest.TestCase):
         self.assertEqual(len(offenses), 24)                # every group the city defines
 
 
-class TheNamesTheCityHasNotConfirmed(unittest.TestCase):
+class TheNamesTheCityConfirmed(unittest.TestCase):
     """Seven plain names read a short form in the city's label: "Officer" in two, "Res", "EMS", "Child Protect Serv",
-    "AOA" and "Prim". SAPD was asked and has not answered. The owner chose on December 8, 2026 that the launch does not
-    wait: from launch each is out of use in both languages, the site shows the city's own name, and the names stay on
-    file for the day the city confirms them (docs/spec.md, "The launch does not wait for the answer").
+    "AOA" and "Prim". They were out of use from launch, when the city had not been asked. The city's Integrated
+    Community Safety Office answered on December 21, 2026 and confirmed each as the site words it, so all seven are in
+    use again, in both languages (docs/spec.md, "The city's answer").
     """
 
-    ON_FILE = {"AOA INSPECTION": "Air operations area inspection", "Accident Major Officer": "Major crash involving an officer",
-               "Accident Minor Officer": "Minor crash involving an officer", "Disturbance Child Protect Serv": "Disturbance, Child Protective Services",
-               "Holdup Alarm Res In Progress": "Home holdup alarm in progress", "INSPECTION PRIM GATE": "Primary gate inspection",
-               "Officer EMS In Trouble in Pro": "Officer or EMS in trouble in progress"}
+    CONFIRMED = {"AOA INSPECTION": ("Air operations area inspection", "Inspección del área de operaciones aéreas"),
+                 "Accident Major Officer": ("Major crash involving an officer", "Choque vehicular grave con un oficial involucrado"),
+                 "Accident Minor Officer": ("Minor crash involving an officer", "Choque vehicular leve con un oficial involucrado"),
+                 "Disturbance Child Protect Serv": ("Disturbance, Child Protective Services", "Disturbio, Servicios de Protección al Menor"),
+                 "Holdup Alarm Res In Progress": ("Home holdup alarm in progress", "Alarma de atraco en casa en curso"),
+                 "INSPECTION PRIM GATE": ("Primary gate inspection", "Inspección del portón principal"),
+                 "Officer EMS In Trouble in Pro": ("Officer or EMS in trouble in progress", "Oficial o EMS en problemas en curso")}
     SPANISH = sentences.Words.load("es")
 
-    def test_they_are_these_seven(self):
-        self.assertEqual(sentences.UNCONFIRMED, frozenset(self.ON_FILE))
+    def test_no_name_waits_on_the_city(self):
+        self.assertEqual(sentences.UNCONFIRMED, frozenset())
+        self.assertEqual(frozenset(self.CONFIRMED), SEVEN)
 
-    def test_each_stays_on_file_in_both_languages(self):
-        for city, label in self.ON_FILE.items():
-            self.assertEqual(WORDS.raw("names.calls")[city]["label"], label)
-            self.assertTrue(self.SPANISH.raw("names.calls")[city]["label"], city)
-            self.assertNotEqual(self.SPANISH.raw("names.calls")[city]["label"], label)
+    def test_each_is_in_use_as_the_city_confirmed_it_in_both_languages(self):
+        """The city confirmed these words. Another wording is a new name, which is the owner's to approve."""
+        for city, (english, spanish) in self.CONFIRMED.items():
+            with self.subTest(city=city):
+                self.assertEqual(WORDS.call(city)["label"], english)
+                self.assertEqual(self.SPANISH.call(city)["label"], spanish)
+
+    def test_a_count_of_one_says_the_plain_name(self):
+        self.assertEqual(sentences.counted(WORDS, "Accident Minor Officer", 1), "1 call about a minor crash involving an officer")
+        self.assertEqual(sentences.counted(WORDS, "Accident Major Officer", 3), "3 calls about a major crash involving an officer")
+        self.assertEqual(sentences.counted(WORDS, "Holdup Alarm Res In Progress", 3), "3 home holdup alarm in progress calls")
+        self.assertEqual(sentences.counted(self.SPANISH, "AOA INSPECTION", 3), "3 llamadas sobre inspección del área de operaciones aéreas")
+
+    def test_every_name_on_file_is_in_use(self):
+        for words in (WORDS, self.SPANISH):
+            on_file, in_use = words.raw("names.calls"), words.calls()
+            self.assertEqual((len(on_file), len(in_use)), (149, 149))
+            self.assertEqual(set(on_file), set(in_use))
+            for city, name in in_use.items():
+                self.assertEqual(words.call(city)["label"], name["label"], city)
+
+
+class ANameTheCityHasNotConfirmed(unittest.TestCase):
+    """A plain name that reads a short form the city has not confirmed is out of use: the site shows the city's own name
+    for that kind of call, in both languages, and the name stays on file. The seven were so from launch, by the
+    owner's choice of December 8, 2026, until the city confirmed them. The list is empty now and is kept for the next
+    such name, so these take the seven out again (`NOT_CONFIRMED`).
+    """
+
+    SPANISH = sentences.Words.load("es")
 
     def test_the_site_shows_the_citys_own_name_in_both_languages(self):
-        for words, counted in ((WORDS, "3 {} calls"), (self.SPANISH, "3 llamadas sobre {}")):
-            for city in self.ON_FILE:
-                with self.subTest(language=words.language, city=city):
-                    self.assertEqual(words.call(city), {"label": city, "said": city})
-                    self.assertEqual(sentences.counted(words, city, 3), counted.format(city))
-        self.assertEqual(sentences.counted(WORDS, "Accident Minor Officer", 1), "1 Accident Minor Officer call")
+        with NOT_CONFIRMED:
+            for words, counted in ((WORDS, "3 {} calls"), (self.SPANISH, "3 llamadas sobre {}")):
+                for city in SEVEN:
+                    with self.subTest(language=words.language, city=city):
+                        self.assertEqual(words.call(city), {"label": city, "said": city})
+                        self.assertEqual(sentences.counted(words, city, 3), counted.format(city))
+            self.assertEqual(sentences.counted(WORDS, "Accident Minor Officer", 1), "1 Accident Minor Officer call")
+
+    def test_its_name_stays_on_file_in_both_languages(self):
+        with NOT_CONFIRMED:
+            for city in SEVEN:
+                self.assertTrue(WORDS.raw("names.calls")[city]["label"], city)
+                self.assertTrue(self.SPANISH.raw("names.calls")[city]["label"], city)
+                self.assertNotEqual(self.SPANISH.raw("names.calls")[city]["label"], WORDS.raw("names.calls")[city]["label"])
 
     def test_it_is_how_a_kind_with_no_name_has_always_read(self):
         self.assertNotIn("ALARMS DOTL", WORDS.raw("names.calls"))
@@ -696,21 +736,31 @@ class TheNamesTheCityHasNotConfirmed(unittest.TestCase):
         self.assertEqual(sentences.counted(WORDS, "ALARMS DOTL", 3), "3 ALARMS DOTL calls")
 
     def test_the_names_in_use_are_every_other_one(self):
-        for words in (WORDS, self.SPANISH):
-            on_file, in_use = words.raw("names.calls"), words.calls()
-            self.assertEqual((len(on_file), len(in_use)), (149, 142))
-            self.assertEqual(set(on_file) - set(in_use), set(self.ON_FILE))
-            for city, name in in_use.items():
-                self.assertEqual(words.call(city)["label"], name["label"], city)
+        with NOT_CONFIRMED:
+            for words in (WORDS, self.SPANISH):
+                on_file, in_use = words.raw("names.calls"), words.calls()
+                self.assertEqual((len(on_file), len(in_use)), (149, 142))
+                self.assertEqual(set(on_file) - set(in_use), set(SEVEN))
+                for city, name in in_use.items():
+                    self.assertEqual(words.call(city)["label"], name["label"], city)
 
     def test_a_name_comes_back_by_leaving_the_list(self):
         """When the city confirms a reading, a pull request of its own takes the name off the list, and nothing else."""
-        with mock.patch.object(sentences, "UNCONFIRMED", sentences.UNCONFIRMED - {"Accident Major Officer"}):
+        with mock.patch.object(sentences, "UNCONFIRMED", SEVEN - {"Accident Major Officer"}):
             self.assertEqual(WORDS.call("Accident Major Officer")["label"], "Major crash involving an officer")
             self.assertEqual(sentences.counted(WORDS, "Accident Major Officer", 3), "3 calls about a major crash involving an officer")
             self.assertEqual(self.SPANISH.call("Accident Major Officer")["label"], "Choque vehicular grave con un oficial involucrado")
             self.assertEqual(len(WORDS.calls()), 143)
             self.assertEqual(WORDS.call("Accident Minor Officer")["label"], "Accident Minor Officer")       # the others still wait
+
+    def test_the_catalogue_lists_a_name_out_of_use_and_says_nothing_when_none_is(self):
+        self.assertNotIn("On file and out of use", catalogue.render())
+        self.assertIn("Plain names for 149 of the city's kinds of call", catalogue.render())
+        with NOT_CONFIRMED:
+            page = catalogue.render()
+        self.assertIn("- On file and out of use, 7 names whose reading SAPD has not confirmed.", page)
+        self.assertIn("AOA INSPECTION, not Air operations area inspection", page)
+        self.assertIn("Plain names for 142 of the city's kinds of call", page)
 
 
 class ANameThatHoldsTheJoiningWord(unittest.TestCase):

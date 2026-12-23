@@ -633,39 +633,47 @@ def shares(columns: str) -> list:
     return [float(share) for share in found]
 
 
-class TheNamesTheCityHasNotConfirmed(unittest.TestCase):
-    """From launch a kind of call whose plain name reads a short form SAPD has not confirmed goes by the city's own
-    name, in both languages (`sentences.UNCONFIRMED`; the spec, "The launch does not wait for the answer"). So no page,
-    no copy as text and no data file of either site says one of those names, in any form it has on file."""
+class TheNamesTheCityConfirmed(unittest.TestCase):
+    """Seven plain names read a short form in the city's label. They went by the city's own name from launch, and came
+    back when the city confirmed each one, on December 21, 2026 (the spec, "The city's answer"). A name whose reading
+    is not confirmed still goes by the city's own, in both languages (`sentences.UNCONFIRMED`), and none is so now."""
 
-    def on_file(self, language: str) -> set:
+    SEVEN = ("AOA INSPECTION", "Accident Major Officer", "Accident Minor Officer", "Disturbance Child Protect Serv",
+             "Holdup Alarm Res In Progress", "INSPECTION PRIM GATE", "Officer EMS In Trouble in Pro")
+
+    def on_file(self, language: str, cities) -> set:
         names = sentences.Words.load(language).raw("names.calls")
-        return {form.replace("{count} ", "").lower() for city in sentences.UNCONFIRMED
+        return {form.replace("{count} ", "").lower() for city in cities
                 for form in (names[city]["label"], names[city].get("said", ""), *names[city].get("counted", {}).values()) if form}
 
-    def test_there_are_names_to_look_for(self):
-        # Seven labels, one said another way in a sentence, and two with a form for a count of one and of many.
-        self.assertEqual(len(self.on_file("en")), 7 + 1 + 2 * 2)
-        self.assertEqual(len(self.on_file("es")), 7 + 1)
-        self.assertIn("major crash involving an officer", self.on_file("en"))
-        self.assertIn("choque vehicular grave con un oficial involucrado", self.on_file("es"))
+    def test_the_methods_page_lists_every_name_and_sets_each_of_the_seven_beside_the_citys_label(self):
+        for language, show in (("en", "Show all {} kinds"), ("es", "Mostrar los {} tipos")):
+            page = html.unescape(SITES[language]["methods/index.html"])
+            names = sentences.Words.load(language).raw("names.calls")
+            self.assertIn(show.format(149), page)
+            self.assertNotIn(show.format(142), page)
+            for city in self.SEVEN:
+                self.assertRegex(page, re.escape(f">{names[city]['label']}</span>") + r"\s*<span[^>]*>" + re.escape(f"{city}<"), (language, city))
 
-    def test_no_page_copy_or_data_file_says_one(self):
+    def test_a_brief_says_one_of_them_in_plain_words_in_each_language(self):
+        """78213's list of kinds holds a holdup alarm at a home, which the city writes "Holdup Alarm Res In Progress"."""
+        for language, plain in (("en", "Home holdup alarm in progress"), ("es", "Alarma de atraco en casa en curso")):
+            for at in ("78213/2026-10/index.html", "78213/2026-10.txt"):
+                self.assertIn(plain, html.unescape(SITES[language][at]), (language, at))
+                self.assertNotIn("Holdup Alarm Res In Progress", SITES[language][at], (language, at))
+        self.assertNotIn("Home holdup alarm in progress", html.unescape(SITES["es"]["78213/2026-10/index.html"]))
+
+    def test_no_page_copy_or_data_file_says_a_name_that_is_out_of_use(self):
+        """Nothing is out of use now, so this looks for nothing: it is here for the next name that waits on the city."""
+        self.assertEqual(sentences.UNCONFIRMED, frozenset())
+        self.assertEqual(len(self.on_file("en", self.SEVEN)), 7 + 1 + 2 * 2)     # seven labels, one said another way, two with a count of one and of many
         for language in ("en", "es"):
-            forms = self.on_file(language) | self.on_file("en")        # and no Spanish page falls back to the English name
+            forms = self.on_file(language, sentences.UNCONFIRMED) | self.on_file("en", sentences.UNCONFIRMED)
             files = {at: html.unescape(text).lower() for at, text in SITES[language].items() if at.endswith((".html", ".txt", ".json"))}
             self.assertGreater(len(files), 30)
             for at, text in files.items():
                 for form in forms:
                     self.assertNotIn(form, text, (language, at, form))
-
-    def test_the_methods_page_lists_only_the_names_in_use(self):
-        for language, show in (("en", "Show all 142 kinds"), ("es", "142")):
-            page = SITES[language]["methods/index.html"]
-            self.assertIn(show, page)
-            self.assertNotIn("149", page)
-            for city in sentences.UNCONFIRMED:
-                self.assertNotIn(f">{city}<", page, (language, city))       # no row sets a city's label beside itself
 
 
 class TheListOfEveryPage(unittest.TestCase):

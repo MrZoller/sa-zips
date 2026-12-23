@@ -698,8 +698,9 @@ def render(language: str = "en") -> str:
     called = words.calls()
     out += [f"- Plain names for {len(called)} of the city's kinds of call, so far: " + "; ".join(f"{v['label']} for {k}" for k, v in called.items()) + "."]
     waiting = {city: name for city, name in words.raw("names.calls").items() if city in sentences.UNCONFIRMED}
-    out += [f"- On file and out of use, {len(waiting)} names whose reading SAPD has not confirmed. The site shows the city's own name for each: "
-            + "; ".join(f"{k}, not {v['label']}" for k, v in waiting.items()) + "."]
+    if waiting:     # none since December 21, 2026, when the city confirmed the seven that were
+        out += [f"- On file and out of use, {len(waiting)} names whose reading SAPD has not confirmed. The site shows the city's own name for each: "
+                + "; ".join(f"{k}, not {v['label']}" for k, v in waiting.items()) + "."]
     out += [f"- Numbers as words: {', '.join(words.raw('numbers.words'))}.", f"- Months: {', '.join(words.raw('months.names'))}.",
             f"- Hours: {', '.join(words.raw('hours.names'))}.", ""]
     return "\n".join(out)

@@ -28,14 +28,15 @@ STRINGS = Path(__file__).parent / "strings"
 CALLOUTS = 3                       # a page calls out at most three things
 FOLD = 8                           # rows of a long list a phone shows before "Show all": room, so a fold and never a cut
 
-# Seven of the plain names for kinds of call read a short form in the city's label that SAPD has not confirmed:
-# "Officer" in two, "Res", "EMS", "Child Protect Serv", "AOA" and "Prim". From launch they are out of use, by the
-# owner's choice of December 8, 2026: the site shows the city's own name for each, in every language, as it does for a
-# kind it has no name for. Each name stays in the strings files, English and Spanish, and comes back by a pull
-# request of its own when the city confirms it: take it off this list. Never add a reading the city has not
-# confirmed (docs/spec.md, "Plain names" and "The launch does not wait for the answer").
-UNCONFIRMED = frozenset({"AOA INSPECTION", "Accident Major Officer", "Accident Minor Officer", "Disturbance Child Protect Serv",
-                         "Holdup Alarm Res In Progress", "INSPECTION PRIM GATE", "Officer EMS In Trouble in Pro"})
+# The plain names on file that are out of use, by the city's name for each kind of call: a name that reads a short
+# form in the city's label that the city has not confirmed. The site shows the city's own name for such a kind, in
+# every language, as it does for a kind it has no name for, and the name stays in the strings files, English and
+# Spanish. Seven names were here from launch, by the owner's choice of December 8, 2026: "Officer" in two, "Res",
+# "EMS", "Child Protect Serv", "AOA" and "Prim". The city confirmed all seven as the site words them, in its answer of
+# December 21, 2026, and they are in use again, so the list is empty. A name comes back by a pull request of its own
+# that takes it off this list. Never put a reading on the site that the city has not confirmed: name it here
+# (docs/spec.md, "Plain names", "The launch does not wait for the answer" and "The city's answer").
+UNCONFIRMED = frozenset()
 EXACT = Fraction(15, 1000)         # a share within 1.5 points of a plain fraction is said without "about"
 OUTSIDE = (rules.ABOVE, rules.BELOW, rules.HIGH, rules.LOW)
 
