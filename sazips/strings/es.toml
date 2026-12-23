@@ -1754,6 +1754,7 @@ text = "Un modelo de inteligencia artificial escribió el español a partir de u
 "ALARMS" = { label = "Alarma" }
 "ALARMS CHECKPOINT" = { label = "Alarma en punto de control" }
 "ALARMS FIRE" = { label = "Alarma de incendio" }
+"ALARMS FORCED" = { label = "Alarma de entrada forzada" }       # new on the city's answer of December 21, 2026
 "AOA INSPECTION" = { label = "Inspección del área de operaciones aéreas" }
 "ARSON RESPONSE" = { label = "Respuesta a incendio provocado" }
 "ASSIST EMS" = { label = "Ayuda a EMS" }
@@ -1777,7 +1778,7 @@ text = "Un modelo de inteligencia artificial escribió el español a partir de u
 "Burglary Alarm" = { label = "Alarma antirrobo" }
 "Burglary Vehicle" = { label = "Robo al interior de un vehículo" }
 "Burglary Vehicle In Progress" = { label = "Robo al interior de un vehículo en curso" }
-"C-Ordinance Viol" = { label = "Infracción de ordenanza C" }
+"C-Ordinance Viol" = { label = "Infracción de ordenanza de clase C" }       # "Infracción de ordenanza C" until the city said what the "C" is
 "CRT Follow Up" = { label = "Seguimiento del Equipo de Respuesta a Crisis" }
 "Child Locked in Vehicle" = { label = "Niño encerrado en un vehículo" }
 "Crime Plan - High Visibility" = { label = "Plan contra el crimen, alta visibilidad", said = "plan contra el crimen de alta visibilidad" }

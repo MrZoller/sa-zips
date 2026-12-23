@@ -266,7 +266,7 @@ class ThePage(unittest.TestCase):
 
     def test_every_name_is_listed_in_the_sites_own_order_and_folds_after_eight(self):
         offenses, calls = PAGE["names"]["offenses"], PAGE["names"]["calls"]
-        self.assertEqual((len(offenses), len(calls), PAGE["names"]["offenses_show"], PAGE["names"]["calls_show"]), (24, 149, "Show all 24 types", "Show all 149 kinds"))
+        self.assertEqual((len(offenses), len(calls), PAGE["names"]["offenses_show"], PAGE["names"]["calls_show"]), (24, 150, "Show all 24 types", "Show all 150 kinds"))
         self.assertEqual([row["says"] for row in offenses[:3]], ["Animal cruelty", "Arson", "Assault"])
         self.assertEqual((calls[0], calls[2]["says"]), ({"says": "911 hang-up", "city": "911 Hang Up", "more": False}, "Air operations area inspection"))
         for rows in (offenses, calls):
@@ -277,7 +277,7 @@ class ThePage(unittest.TestCase):
         page = build.render_methods(PAGE)
         self.assertNotRegex(page, r"\{\{|\}\}|\{%|None|Undefined")
         self.assertEqual((page.count("<h1"), page.count('<section class="section"')), (1, 9))
-        self.assertEqual(len(re.findall(r'<div class="row more">', page)), (24 - 8) + (149 - 8))
+        self.assertEqual(len(re.findall(r'<div class="row more">', page)), (24 - 8) + (150 - 8))
         # Nothing is loaded from a third party: the only addresses off the site are links to the city and, since launch, to the code.
         self.assertNotRegex(page, r'(src|href)="(https?:)?//(?!data\.sanantonio\.gov|github\.com/MrZoller/sa-zips")')
         self.assertNotRegex(page, r'src="(https?:)?//')
@@ -291,8 +291,8 @@ class ThePage(unittest.TestCase):
 
     def test_the_mockup_shows_the_names_the_page_shows_before_its_fold(self):
         """The mockup's two tables of names are the page's first eight rows, and its "Show all" lines give the page's counts:
-        149 kinds of call, as before launch: the seven names that were out of use from launch came back when the city confirmed them, on
-        December 21, 2026."""
+        150 kinds of call: the 149 of before launch, since the seven that were out of use came back when the city confirmed them on
+        December 21, 2026, and "Forced entry alarm", new on that answer."""
         mockup = (Path(__file__).parent.parent / "design" / "mockups" / "AlmanacMethods.dc.html").read_text()
         row = re.compile(r'<span style="font-size: 18px; line-height: 1\.3">([^<]+)</span><span style="[^"]*">([^<]+)</span></div>')
         for heading, rows, show in (("Offenses", PAGE["names"]["offenses"], PAGE["names"]["offenses_show"]), ("Calls", PAGE["names"]["calls"], PAGE["names"]["calls_show"])):
@@ -312,7 +312,7 @@ class ThePage(unittest.TestCase):
         self.assertIn(">AOA INSPECTION<", build.render_methods(PAGE))
         with mock.patch.object(sentences, "UNCONFIRMED", frozenset({"AOA INSPECTION", "Accident Major Officer"})):
             page = build.methods_context(TABLES, MONTH, PULLED, WORDS)
-        self.assertEqual((len(page["names"]["calls"]), page["names"]["calls_show"]), (147, "Show all 147 kinds"))
+        self.assertEqual((len(page["names"]["calls"]), page["names"]["calls_show"]), (148, "Show all 148 kinds"))
         self.assertEqual(page["names"]["calls"][2]["says"], "Alarm")
         said = {row["says"] for row in page["names"]["calls"]} | {row["city"] for row in page["names"]["calls"]}
         for name in ("Air operations area inspection", "AOA INSPECTION", "Major crash involving an officer", "Accident Major Officer"):

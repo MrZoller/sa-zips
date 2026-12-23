@@ -318,9 +318,11 @@ class HowKindsOfCallEnd(unittest.TestCase):
         self.assertEqual(WORDS.call("ALARMS DOTL"), {"label": "ALARMS DOTL", "said": "ALARMS DOTL"})      # no row: the city's own name
         self.assertEqual(WORDS.call("Rape"), {"label": "Rape", "said": "rape", "counted": {"one": "{count} call reporting a rape", "many": "{count} calls reporting a rape"}})
         named = WORDS.raw("names.calls")
-        self.assertEqual(len(named), 149)
-        for left_alone in ("ALARMS DOTL", "ALARMS FORCED", "Austin-Pot Threat Life/Prop", "Austin-Threat to Life", "SAFD CALLTAKER ACA"):
+        self.assertEqual(len(named), 150)
+        # Four kinds keep the city's own name: it is unsure of two, and two are Austin's call types in its file by mistake.
+        for left_alone in ("ALARMS DOTL", "Austin-Pot Threat Life/Prop", "Austin-Threat to Life", "SAFD CALLTAKER ACA"):
             self.assertNotIn(left_alone, named)
+            self.assertEqual(WORDS.call(left_alone), {"label": left_alone, "said": left_alone})
         self.assertEqual(len({name["label"] for name in named.values()}), len(named))      # no two kinds share a label
         self.assertEqual((WORDS.hour(0), WORDS.hour(12), WORDS.hour(23)), ("12 am", "12 pm", "11 pm"))
 
@@ -699,10 +701,45 @@ class TheNamesTheCityConfirmed(unittest.TestCase):
     def test_every_name_on_file_is_in_use(self):
         for words in (WORDS, self.SPANISH):
             on_file, in_use = words.raw("names.calls"), words.calls()
-            self.assertEqual((len(on_file), len(in_use)), (149, 149))
+            self.assertEqual((len(on_file), len(in_use)), (150, 150))
             self.assertEqual(set(on_file), set(in_use))
             for city, name in in_use.items():
                 self.assertEqual(words.call(city)["label"], name["label"], city)
+
+
+class TheTwoNamesFromTheCitysAnswer(unittest.TestCase):
+    """The city said what two labels mean, in its answer of December 21, 2026: the "C" in "C-Ordinance Viol" is a Class C
+    misdemeanor, and "ALARMS FORCED" is an alarm that indicates forced entry. The owner chose a name for each on
+    December 22, 2026: one in place of "C-ordinance violation", and one for a kind that had gone by the city's own name
+    (docs/spec.md, "The city's answer")."""
+
+    SPANISH = sentences.Words.load("es")
+
+    def test_the_c_is_class_c_in_both_languages(self):
+        self.assertEqual(WORDS.call("C-Ordinance Viol"), {"label": "Class C ordinance violation", "said": "Class C ordinance violation"})
+        self.assertEqual(sentences.counted(WORDS, "C-Ordinance Viol", 1), "1 Class C ordinance violation call")
+        self.assertEqual(sentences.counted(WORDS, "C-Ordinance Viol", 3), "3 Class C ordinance violation calls")
+        # The class keeps its capital letter inside a sentence, in each language.
+        self.assertEqual(self.SPANISH.call("C-Ordinance Viol"), {"label": "Infracción de ordenanza de clase C", "said": "infracción de ordenanza de clase C"})
+        self.assertEqual(sentences.counted(self.SPANISH, "C-Ordinance Viol", 3), "3 llamadas sobre infracción de ordenanza de clase C")
+
+    def test_an_alarm_that_indicates_forced_entry_has_a_plain_name_in_both_languages(self):
+        self.assertEqual(WORDS.call("ALARMS FORCED"), {"label": "Forced entry alarm", "said": "forced entry alarm"})
+        self.assertEqual(sentences.counted(WORDS, "ALARMS FORCED", 1), "1 forced entry alarm call")
+        self.assertEqual(self.SPANISH.call("ALARMS FORCED"), {"label": "Alarma de entrada forzada", "said": "alarma de entrada forzada"})
+        self.assertEqual(sentences.counted(self.SPANISH, "ALARMS FORCED", 3), "3 llamadas sobre alarma de entrada forzada")
+
+    def test_the_other_ordinance_violation_and_the_other_alarms_read_as_they_did(self):
+        self.assertEqual(WORDS.call("Ordinance Violation")["label"], "Ordinance violation")
+        self.assertEqual(self.SPANISH.call("Ordinance Violation")["label"], "Infracción de ordenanza")
+        self.assertEqual([WORDS.call(city)["label"] for city in ("ALARMS", "ALARMS CHECKPOINT", "ALARMS FIRE")], ["Alarm", "Checkpoint alarm", "Fire alarm"])
+
+    def test_the_old_name_is_nowhere_on_file(self):
+        for words in (WORDS, self.SPANISH):
+            for name in words.raw("names.calls").values():
+                for form in (name["label"], name.get("said", "")):
+                    self.assertNotIn("C-ordinance", form)
+                    self.assertNotIn("ordenanza C", form)
 
 
 class ANameTheCityHasNotConfirmed(unittest.TestCase):
@@ -739,7 +776,7 @@ class ANameTheCityHasNotConfirmed(unittest.TestCase):
         with NOT_CONFIRMED:
             for words in (WORDS, self.SPANISH):
                 on_file, in_use = words.raw("names.calls"), words.calls()
-                self.assertEqual((len(on_file), len(in_use)), (149, 142))
+                self.assertEqual((len(on_file), len(in_use)), (150, 143))
                 self.assertEqual(set(on_file) - set(in_use), set(SEVEN))
                 for city, name in in_use.items():
                     self.assertEqual(words.call(city)["label"], name["label"], city)
@@ -750,17 +787,17 @@ class ANameTheCityHasNotConfirmed(unittest.TestCase):
             self.assertEqual(WORDS.call("Accident Major Officer")["label"], "Major crash involving an officer")
             self.assertEqual(sentences.counted(WORDS, "Accident Major Officer", 3), "3 calls about a major crash involving an officer")
             self.assertEqual(self.SPANISH.call("Accident Major Officer")["label"], "Choque vehicular grave con un oficial involucrado")
-            self.assertEqual(len(WORDS.calls()), 143)
+            self.assertEqual(len(WORDS.calls()), 144)
             self.assertEqual(WORDS.call("Accident Minor Officer")["label"], "Accident Minor Officer")       # the others still wait
 
     def test_the_catalogue_lists_a_name_out_of_use_and_says_nothing_when_none_is(self):
         self.assertNotIn("On file and out of use", catalogue.render())
-        self.assertIn("Plain names for 149 of the city's kinds of call", catalogue.render())
+        self.assertIn("Plain names for 150 of the city's kinds of call", catalogue.render())
         with NOT_CONFIRMED:
             page = catalogue.render()
         self.assertIn("- On file and out of use, 7 names whose reading SAPD has not confirmed.", page)
         self.assertIn("AOA INSPECTION, not Air operations area inspection", page)
-        self.assertIn("Plain names for 142 of the city's kinds of call", page)
+        self.assertIn("Plain names for 143 of the city's kinds of call", page)
 
 
 class ANameThatHoldsTheJoiningWord(unittest.TestCase):
