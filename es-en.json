@@ -735,6 +735,10 @@
   "en": "1 call regarding an ongoing robbery alarm",
   "read": "2026-12-05"
  },
+ "1 llamada sobre alarma de entrada forzada": {
+  "en": "1 call regarding a forced entry alarm",
+  "read": "2026-12-23"
+ },
  "1 llamada sobre alarma de incendio": {
   "en": "1 fire alarm call",
   "read": "2026-12-05"
@@ -990,6 +994,10 @@
  "1 llamada sobre infracción de ordenanza C": {
   "en": "1 call regarding violation of ordinance C",
   "read": "2026-12-05"
+ },
+ "1 llamada sobre infracción de ordenanza de clase C": {
+  "en": "1 call regarding a Class C ordinance violation",
+  "read": "2026-12-23"
  },
  "1 llamada sobre infracción de seguridad": {
   "en": "1 call regarding a security breach",
@@ -1926,6 +1934,10 @@
  "Alarma de atraco en curso": {
   "en": "Robbery alarm in progress",
   "read": "2026-12-05"
+ },
+ "Alarma de entrada forzada": {
+  "en": "Forced entry alarm",
+  "read": "2026-12-23"
  },
  "Alarma de incendio": {
   "en": "Fire alarm",
@@ -3855,6 +3867,10 @@
   "en": "Zip code 78216 had 11 calls about robbery alarms in progress in October.",
   "read": "2026-12-05"
  },
+ "El código postal 78216 tuvo 11 llamadas sobre alarma de entrada forzada en octubre.": {
+  "en": "Zip code 78216 had 11 calls about forced entry alarms in October.",
+  "read": "2026-12-23"
+ },
  "El código postal 78216 tuvo 11 llamadas sobre alarma de incendio en octubre.": {
   "en": "Zip code 78216 had 11 fire alarm calls in October.",
   "read": "2026-12-05"
@@ -4110,6 +4126,10 @@
  "El código postal 78216 tuvo 11 llamadas sobre infracción de ordenanza C en octubre.": {
   "en": "Zip code 78216 had 11 calls regarding ordinance C violations in October.",
   "read": "2026-12-05"
+ },
+ "El código postal 78216 tuvo 11 llamadas sobre infracción de ordenanza de clase C en octubre.": {
+  "en": "Zip code 78216 had 11 calls regarding Class C ordinance violations in October.",
+  "read": "2026-12-23"
  },
  "El código postal 78216 tuvo 11 llamadas sobre infracción de ordenanza en octubre.": {
   "en": "Zip code 78216 had 11 calls about ordinance violations in October.",
@@ -5494,6 +5514,10 @@
  "Infracción de ordenanza C": {
   "en": "Violation of ordinance C",
   "read": "2026-12-05"
+ },
+ "Infracción de ordenanza de clase C": {
+  "en": "Class C ordinance violation",
+  "read": "2026-12-23"
  },
  "Infracción de seguridad": {
   "en": "Security breach",
