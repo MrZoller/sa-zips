@@ -650,8 +650,8 @@ class TheNamesTheCityConfirmed(unittest.TestCase):
         for language, show in (("en", "Show all {} kinds"), ("es", "Mostrar los {} tipos")):
             page = html.unescape(SITES[language]["methods/index.html"])
             names = sentences.Words.load(language).raw("names.calls")
-            self.assertIn(show.format(149), page)
-            self.assertNotIn(show.format(142), page)
+            self.assertIn(show.format(150), page)
+            self.assertNotIn(show.format(149), page)
             for city in self.SEVEN:
                 self.assertRegex(page, re.escape(f">{names[city]['label']}</span>") + r"\s*<span[^>]*>" + re.escape(f"{city}<"), (language, city))
 

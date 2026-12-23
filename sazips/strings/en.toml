@@ -946,11 +946,13 @@ plural = true
 # a name that starts with a number ("328 911 hang-up calls" reads as one figure), a long name ("3 calls about a
 # major crash involving an officer"), and a kind that is a crime only if confirmed ("11 calls reporting a rape").
 # Every name here was approved by the owner on November 28, 2026: docs/spec.md, "Plain names". A new one is the
-# owner's to approve. Five kinds have no row and keep the city's own name, because nothing found says what they mean:
-# "ALARMS DOTL", "ALARMS FORCED", "Austin-Pot Threat Life/Prop", "Austin-Threat to Life" and "SAFD CALLTAKER ACA".
+# owner's to approve. Four kinds have no row and keep the city's own name: the city is unsure what "ALARMS DOTL" and
+# "SAFD CALLTAKER ACA" record, and "Austin-Pot Threat Life/Prop" and "Austin-Threat to Life" are Austin's call types,
+# in San Antonio's file by mistake.
 # Seventeen names waited on an answer from the city, listed in the spec. It answered on December 21, 2026 and
 # confirmed the seven that read a short form (docs/spec.md, "The city's answer"). A reading that is not confirmed goes
-# by the city's wording: `sentences.UNCONFIRMED`.
+# by the city's wording: `sentences.UNCONFIRMED`. Two names are from that answer, and the owner's choice of
+# December 22, 2026: "Forced entry alarm" is new, and "Class C ordinance violation" was "C-ordinance violation".
 [names.calls."911 Hang Up"]
 label = "911 hang-up"
 counted = { one = "{count} hang-up call to 911", many = "{count} hang-up calls to 911" }
@@ -960,6 +962,8 @@ label = "Alarm"
 label = "Checkpoint alarm"
 [names.calls."ALARMS FIRE"]
 label = "Fire alarm"
+[names.calls."ALARMS FORCED"]
+label = "Forced entry alarm"
 [names.calls."AOA INSPECTION"]
 label = "Air operations area inspection"
 [names.calls."ARSON RESPONSE"]
@@ -1010,8 +1014,8 @@ label = "Vehicle break-in"
 [names.calls."Burglary Vehicle In Progress"]
 label = "Vehicle break-in in progress"
 [names.calls."C-Ordinance Viol"]
-label = "C-ordinance violation"
-said = "C-ordinance violation"
+label = "Class C ordinance violation"
+said = "Class C ordinance violation"
 [names.calls."CRT Follow Up"]
 label = "Crisis Response Team follow-up"
 said = "Crisis Response Team follow-up"
