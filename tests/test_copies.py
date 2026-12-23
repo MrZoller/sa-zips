@@ -223,7 +223,7 @@ class EveryFixedWordAPageShows(unittest.TestCase):
 
     def test_the_methods_copy_has_every_name_and_the_page_folds_them(self):
         copy = COPIES["methods"]
-        self.assertEqual(copy.count(" | "), 3 + 3 + 24 + 142)       # a heading over each of three tables: how calls end, offenses, calls
+        self.assertEqual(copy.count(" | "), 3 + 3 + 24 + 149)       # a heading over each of three tables: how calls end, offenses, calls
         self.assertIn("\nTheft | Larceny/Theft Offenses\n", copy)
         self.assertIn("\nWrong-way driver | Wrong Way Driver\n", copy)
         self.assertNotIn("Show all", copy)

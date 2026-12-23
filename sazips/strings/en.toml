@@ -948,8 +948,9 @@ plural = true
 # Every name here was approved by the owner on November 28, 2026: docs/spec.md, "Plain names". A new one is the
 # owner's to approve. Five kinds have no row and keep the city's own name, because nothing found says what they mean:
 # "ALARMS DOTL", "ALARMS FORCED", "Austin-Pot Threat Life/Prop", "Austin-Threat to Life" and "SAFD CALLTAKER ACA".
-# Seventeen names wait on an answer from SAPD, listed in the spec; a reading still unconfirmed at launch goes back
-# to the city's wording.
+# Seventeen names waited on an answer from the city, listed in the spec. It answered on December 21, 2026 and
+# confirmed the seven that read a short form (docs/spec.md, "The city's answer"). A reading that is not confirmed goes
+# by the city's wording: `sentences.UNCONFIRMED`.
 [names.calls."911 Hang Up"]
 label = "911 hang-up"
 counted = { one = "{count} hang-up call to 911", many = "{count} hang-up calls to 911" }

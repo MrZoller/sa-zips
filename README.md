@@ -138,7 +138,7 @@ python scripts/flag_fixes.py
 The phases are set out in the [spec](docs/spec.md#phases). In short:
 
 1. The site runs quietly through two of the city's monthly refreshes, to see whether its flags hold when the city revises its files, before it is shared widely. The first was in December 2026, and the second is due in January 2027.
-2. Seven kinds of call go by the city's own label until SAPD confirms what a short form in each means. The spec lists them under "Plain names".
+2. The city answered the note about 17 call types on December 21, 2026. The seven names that had gone by the city's own label are back in plain words, and two kinds get new names next. Two kinds the city is unsure of stay in its words until it knows. The spec has the answer under "Trust and corrections".
 3. Later versions, which the spec lists.
 
 ## About
